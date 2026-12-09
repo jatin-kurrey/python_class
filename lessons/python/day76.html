@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 76 — Big-O Notation Deep Dive with Python Examples | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day76.html">Day 76</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 76 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 76</div>
+    <h1>Big-O Notation Deep Dive with Python Examples</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧠 Advanced (DSA Phase 1)</span>
+      <span class="chip">🎯 O(1), O(log n), O(n), O(n²) — code se prove karna</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: Day 58 ka Big-O basics + aaj kya naya hai</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>O(1), O(n), O(n²) — real Python code se</td><td>Live coding</td></tr>
+    <tr><td>25–40 min</td><td>O(log n) — binary search step counting</td><td>Board + Code</td></tr>
+    <tr><td>40–55 min</td><td>Growth table — input double hua toh time kya hua?</td><td>Board + Code</td></tr>
+    <tr><td>55–70 min</td><td>Space Complexity + Big-O rules (drop constants)</td><td>Live coding</td></tr>
+    <tr><td>70–85 min</td><td>Linear vs Binary timing demo + Test</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Big-O kya sawaal poochta hai? 🤔</h3>
+    <div class="speak">"Big-O ek tarika hai yeh poochne ka — 'agar data 10 guna bada ho gaya, toh mera program kitna slow hoga?' Time ka exact number nahi, <b>growth ka pattern</b> dekhte hain. Jaise doctor temperature exact nahi, pattern dekhta hai — bukhar badh raha hai ya nahi."</div>
+    <p>Yaad rakho: Big-O <b>machine speed nahi</b>, <b>algorithm ki shape</b> batata hai. Slow laptop pe bhi O(n) algorithm O(n²) algorithm se bada input pe jeetega — bas thodi der baad.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: O(1) — Light Switch Analogy 💡</h3>
+    <div class="speak">"O(1) matlab constant time — ghar ka light switch. Ghar mein 1 kamra ho ya 20, switch dabane mein utna hi time lagta hai. Kamron ki ginti se switch ki speed pe farak nahi padta."</div>
+    <p>Python examples: <code>my_list[5]</code>, <code>my_dict["key"]</code>, <code>len(my_list)</code>, <code>append()</code> at the end — sab O(1). Input ka size kuch bhi ho, ek hi step.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: O(n) — Har Ghar Ka Darwaza 🚪</h3>
+    <div class="speak">"Socho tumhe ek society ke har ghar pe notice dena hai. 10 ghar = 10 knock. 1000 ghar = 1000 knock. Kaam seedha input ke size ke proportional badhta hai — yehi O(n) hai."</div>
+    <p>Ek <code>for</code> loop jo poori list pe chalta hai = O(n). Isi ko live code se count karwayenge — <code>ops</code> counter badhate hain aur n badalte hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: O(log n) — Phonebook Ka Half Karo 📖</h3>
+    <div class="speak">"Phonebook mein 'Zubair' dhundo. Kya tum pehla page khologe? Nahi! Beech mein khologe, dekhoge Z beech se aage hai, toh aadhi kitab phenk doge. Har step mein dhoondhne ki jagah <b>aadhi</b> ho jaati hai. 10 lakh pages mein bhi sirf ~20 folds — yehi O(log n) ki jaadu hai."</div>
+    <p>Yeh sabse powerful idea hai DSA ka: har step problem ko half karo. Binary search, balanced trees, sab isi pe khade hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: O(n²) — Handshake Problem 🤝</h3>
+    <div class="speak">"Classroom mein 40 students hain. Teacher bolti hai har student har doosre student se handshake kare. 40 × 40 = 1600 handshakes. Students double kar do — handshakes chaar guna! Nested loop ka yehi nasha hai."</div>
+    <p>Do nested <code>for</code> loops, dono n tak = O(n²). Interview mein sabse pehla sawaal: "kya isko O(n) ya O(n log n) mein kar sakte hain?"</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Growth Table — Ek Line Ka Sabse Bada Lesson 📈</h3>
+    <div class="speak">"Board pe yeh table likho aur chup raho. 10 second ruko. Student khud bolega — 'sir, n² bahut tezi se badh raha hai!' Khud discover karne se concept kabhi nahi bhoolta."</div>
+    <p>Input 10 → 100 → 1000 → 10000 karo. log n sirf 3.3 → 6.6 → 10 → 13.3 badhta hai (almost nothing!), lekin n² 100 se 10 crore pe pahunch jaata hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Big-O Rules — Constant Phenk Do 🧹</h3>
+    <div class="speak">"Big-O mein chhoti cheezein ignore hoti hain — jaise exam mein 1 number ke questions ka overall percentage pe zyada farak nahi padta. O(2n) likhna galat hai, O(n) likho. O(n + 500) bhi O(n) hai. Lekin O(n²) vs O(n) ka farak kabhi ignore mat karo — wahi asli ladai hai."</div>
+    <ul>
+      <li>Constants drop: <code>O(2n)</code> → <code>O(n)</code></li>
+      <li>Chhote terms drop: <code>O(n² + n)</code> → <code>O(n²)</code></li>
+      <li>Worst case assume karo (jaise traffic ka worst scenario sochna)</li>
+    </ul>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Complexity Ladder (fastest → slowest)</h3>
+    <ol>
+      <li><b>O(1)</b> — Constant: input se farak nahi padta</li>
+      <li><b>O(log n)</b> — Logarithmic: har step problem aadhi</li>
+      <li><b>O(n)</b> — Linear: har element ek baar</li>
+      <li><b>O(n log n)</b> — Linearithmic: achhe sorting algorithms</li>
+      <li><b>O(n²)</b> — Quadratic: nested loops</li>
+      <li><b>O(2ⁿ)</b> — Exponential: brute force subsets</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Common Python Operations ki Complexity</h3>
+    <table>
+      <tr><th>Operation</th><th>Complexity</th><th>Kyun</th></tr>
+      <tr><td><code>list[i]</code>, <code>list[i] = x</code></td><td>O(1)</td><td>Index se seedha jump</td></tr>
+      <tr><td><code>list.append(x)</code></td><td>O(1)</td><td>End mein chipka do</td></tr>
+      <tr><td><code>list.insert(0, x)</code></td><td>O(n)</td><td>Sab elements aage khisak gaye</td></tr>
+      <tr><td><code>x in list</code></td><td>O(n)</td><td>Poora list scan</td></tr>
+      <tr><td><code>x in set</code> / <code>x in dict</code></td><td>O(1) average</td><td>Hashing (Day 78 mein detail)</td></tr>
+      <tr><td><code>list.sort()</code></td><td>O(n log n)</td><td>Timsort</td></tr>
+      <tr><td><code>max(list)</code>, <code>sum(list)</code></td><td>O(n)</td><td>Har element dekhna padta hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Growth Table (n vs log n vs n vs n²)</h3>
+    <table>
+      <tr><th>n</th><th>log₂ n</th><th>n</th><th>n²</th></tr>
+      <tr><td>10</td><td>3.32</td><td>10</td><td>100</td></tr>
+      <tr><td>100</td><td>6.64</td><td>100</td><td>10,000</td></tr>
+      <tr><td>1,000</td><td>9.97</td><td>1,000</td><td>1,000,000</td></tr>
+      <tr><td>10,000</td><td>13.29</td><td>10,000</td><td>100,000,000</td></tr>
+    </table>
+    <div class="tip">🍬 <b>Board punch line:</b> "log n ki line board pe almost flat hai, n² ki line rocket hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>D. Space Complexity ka Definition</h3>
+    <p><b>Space Complexity:</b> Algorithm kitni extra memory use karta hai, input ke size ke hisaab se.</p>
+    <ul>
+      <li>In-place reverse (swap karte hue) → O(1) extra space</li>
+      <li>Nayi copy banakar reverse → O(n) extra space</li>
+      <li>Recursion bhi stack memory leta hai — depth n ho toh O(n) space</li>
+    </ul>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — har demo Big-O ko <b>prove</b> karta hai, sirf batata nahi:</p>
+
+  <div class="card"><h3>Demo 1 – O(n): Loop Counter se Proof</h3>
+    <pre class="src">def array_sum(arr):
+    total = 0
+    for x in arr:
+        total += x
+    return total
+
+print(array_sum([3, 1, 4, 1, 5, 9, 2, 6]))</pre>
+    <div class="out">31</div>
+    <p>8 elements → loop 8 baar chala. 80 elements hota toh 80 baar. Kaam input ke size ke seedha proportional — yehi O(n) hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – O(n²): Nested Loop ka Nasha</h3>
+    <pre class="src">def count_ops(n):
+    ops = 0
+    for i in range(n):
+        for j in range(n):
+            ops += 1
+    return ops
+
+for n in [10, 20, 40]:
+    print(n, "-&gt;", count_ops(n))</pre>
+    <div class="out">10 -&gt; 100<br>20 -&gt; 400<br>40 -&gt; 1600</div>
+    <p><b>Pattern dekho:</b> n double hua (10→20) toh ops <b>chaar</b> guna (100→400). Phir double (20→40) — phir chaar guna (400→1600). Yeh quadratic growth ki fingerprint hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Growth Table Code se</h3>
+    <pre class="src">import math
+
+print("n       log2(n)    n          n^2")
+for n in [10, 100, 1000, 10000]:
+    print(f"{n:&lt;8}{math.log2(n):&lt;11.2f}{n:&lt;11}{n*n}")</pre>
+    <div class="out">n       log2(n)    n          n^2<br>10      3.32       10         100<br>100     6.64       100        10000<br>1000    9.97       1000       1000000<br>10000   13.29      10000      100000000</div>
+    <p>n 10 se 10000 hua (1000 guna) — lekin log₂ n sirf 3.32 se 13.29 hua (4 guna). Yehi wajah hai ki 100 crore records mein binary search bhi turant jawab deta hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – O(log n): Binary Search Step Counting</h3>
+    <pre class="src">def binary_search_steps(arr, target):
+    lo, hi = 0, len(arr) - 1
+    steps = 0
+    while lo &lt;= hi:
+        mid = (lo + hi) // 2
+        steps += 1
+        if arr[mid] == target:
+            return steps, mid
+        elif arr[mid] &lt; target:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return steps, -1
+
+numbers = list(range(1, 1000001))
+print(binary_search_steps(numbers, 999999))
+print(binary_search_steps(numbers, 777777))</pre>
+    <div class="out">(19, 999998)<br>(17, 777776)</div>
+    <p>10 <b>lakh</b> elements mein target mila sirf <b>19 steps</b> mein! log₂(1,000,000) ≈ 19.9 — theory aur code ek dum match. Yeh demo students ko hamesha yaad rehta hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Real Timing: Linear vs Binary (WOW moment) 🤯</h3>
+    <pre class="src">import time
+
+big = list(range(1_000_000))
+target = 999_999
+
+start = time.perf_counter()
+pos = big.index(target)          # O(n) scan
+linear_ms = (time.perf_counter() - start) * 1000
+
+start = time.perf_counter()
+lo, hi = 0, len(big) - 1
+while lo &lt;= hi:                  # O(log n)
+    mid = (lo + hi) // 2
+    if big[mid] == target:
+        break
+    elif big[mid] &lt; target:
+        lo = mid + 1
+    else:
+        hi = mid - 1
+binary_ms = (time.perf_counter() - start) * 1000
+
+print(f"Linear search:   {linear_ms:.2f} ms")
+print(f"Binary search:   {binary_ms:.4f} ms")</pre>
+    <div class="out">Linear search:   4.46 ms<br>Binary search:   0.0050 ms</div>
+    <div class="warn">⚠️ Timing har machine pe alag hogi — yeh normal hai. Point exact numbers ka nahi hai; point yeh hai ki <b>kaunsa</b> fast hai, wo hamesha same rahega. Yehi Big-O ka promise hai.</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Space Complexity: In-place vs Copy</h3>
+    <pre class="src">def reverse_inplace(arr):        # O(1) extra space
+    left, right = 0, len(arr) - 1
+    while left &lt; right:
+        arr[left], arr[right] = arr[right], arr[left]
+        left += 1
+        right -= 1
+    return arr
+
+def reverse_copy(arr):           # O(n) extra space
+    result = []
+    for x in reversed(arr):
+        result.append(x)
+    return result
+
+data = [1, 2, 3, 4, 5]
+print(reverse_inplace(data))
+print(reverse_copy(data))</pre>
+    <div class="out">[5, 4, 3, 2, 1]<br>[5, 4, 3, 2, 1]</div>
+    <p>Output same, lekin pehla sirf 2 index variables use karta hai (O(1) space), dusra poori nayi list banata hai (O(n) space). Interview mein dono pooche jaate hain.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Big-O exact time batata hai?</td><td>Nahi — sirf <b>growth pattern</b> batata hai ki input badhne pe kaam kaise badhta hai</td></tr>
+      <tr><td>2</td><td><code>x in list</code> aur <code>x in set</code> mein kya farak?</td><td>List O(n) hai (scan), set O(1) average (hashing)</td></tr>
+      <tr><td>3</td><td>Do alag-alag loops ek function mein — complexity?</td><td>Add karke simplify: O(n) + O(n) = O(n) (dono sequential hain)</td></tr>
+      <tr><td>4</td><td>Nested loop par ek loop n tak chal raha hai, dusra m tak — complexity?</td><td>O(n × m) — agar dono alag inputs hain</td></tr>
+      <tr><td>5</td><td>Best case mein O(1) hai toh Big-O O(1) likhein?</td><td>Nahi — Big-O by convention <b>worst case</b> assume karta hai</td></tr>
+      <tr><td>6</td><td>Recursion ki space complexity kaise count karein?</td><td>Call stack ki maximum depth = space (depth n → O(n))</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Complexity (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:55%">Code</th><th>Answer</th></tr>
+      <tr><td><code>print(arr[0] + arr[-1])</code></td><td>O(1)</td></tr>
+      <tr><td><code>for x in arr: print(x)</code></td><td>O(n)</td></tr>
+      <tr><td><code>for i in arr: for j in arr: print(i, j)</code></td><td>O(n²)</td></tr>
+      <tr><td><code>arr.sort(); print(arr)</code></td><td>O(n log n)</td></tr>
+      <tr><td>Binary search on sorted list of n</td><td>O(log n)</td></tr>
+      <tr><td><code>while n &gt; 1: n = n // 2</code></td><td>O(log n) — har step aadha</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Complexity</h3>
+    <table>
+      <tr><th style="width:55%">Code</th><th>Answer + Kyun</th></tr>
+      <tr><td><code>for x in arr: if x in arr2: ...</code></td><td>O(n × m) — inner membership scan poora list2</td></tr>
+      <tr><td><code>for x in arr: if x in arr2_set: ...</code></td><td>O(n) — set lookup O(1) average</td></tr>
+      <tr><td>Ek loop n tak + andar ek constant 100 baar wala kaam</td><td>O(n) — constant drop hota hai</td></tr>
+      <tr><td><code>arr.pop(0)</code> loop ke andar n baar</td><td>O(n²) — har pop(0) sab elements shift karta hai</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 76 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is Big-O notation?</td><td>A way to describe how an algorithm's time (or space) grows as the input size grows — the upper bound of the growth rate.</td></tr>
+      <tr><td>2</td><td>Why do we drop constants in Big-O?</td><td>Big-O describes the growth pattern, not exact counts; O(2n) and O(n) grow the same way, so both are written as O(n).</td></tr>
+      <tr><td>3</td><td>What is O(log n)? Give one example.</td><td>Time grows logarithmically — each step halves the problem. Example: binary search on a sorted list.</td></tr>
+      <tr><td>4</td><td>Time vs Space complexity?</td><td>Time = how running time grows with input; Space = how extra memory grows with input.</td></tr>
+      <tr><td>5</td><td>Why is list.insert(0, x) O(n)?</td><td>Every existing element must shift one position to the right.</td></tr>
+      <tr><td>6</td><td>Why is "x in set" faster than "x in list"?</td><td>Sets use hashing — average lookup is O(1); lists must scan element by element, O(n).</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: Nested loop ka op count n=50 ke liye
+n = 50
+ops = 0
+for i in range(n):
+    for j in range(n):
+        ops += 1
+print(ops)          # 2500 = n^2
+
+# Q2: Binary search steps for 1 billion elements
+import math
+print(math.ceil(math.log2(1_000_000_000)))   # 30 steps
+
+# Q3: In-place min-max without extra list (O(1) space)
+def find_min_max(arr):
+    mn = mx = arr[0]
+    for x in arr:
+        if x &lt; mn:
+            mn = x
+        if x &gt; mx:
+            mx = x
+    return mn, mx
+
+print(find_min_max([4, 1, 9, 3, 7]))    # (1, 9)
+
+# Q4: Linear vs binary search ka op counter
+def linear_ops(arr, target):
+    ops = 0
+    for i, x in enumerate(arr):
+        ops += 1
+        if x == target:
+            return ops
+    return ops
+
+def binary_ops(arr, target):
+    lo, hi, ops = 0, len(arr) - 1, 0
+    while lo &lt;= hi:
+        mid = (lo + hi) // 2
+        ops += 1
+        if arr[mid] == target:
+            return ops
+        elif arr[mid] &lt; target:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return ops
+
+nums = list(range(1, 1001))
+print(linear_ops(nums, 1000))   # 1000
+print(binary_ops(nums, 1000))   # 10</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Apni words mein likho: O(1), O(log n), O(n), O(n²) — har ek ka ek real-life analogy (board wale se same nahi).</li>
+      <li>Ek function likho jo 2D matrix (n × n) ke saare elements sum kare aur uski time complexity comment mein likho.</li>
+      <li><code>list.pop(0)</code> vs <code>collections.deque().popleft()</code> — dono ko 100,000 elements pe loop mein chalao aur timing compare karo.</li>
+      <li>Binary search ka step counter likho 1,000,000 aur 2,000,000 elements ke liye — steps mein kitna farak aaya? (Hint: sirf 1)</li>
+      <li><b>Bonus:</b> Ek function likho jo bataye ki given code mein kitne nested loops hain (string pe simple regex se) aur predicted complexity print kare.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 2. Matrix sum — O(n^2) time, O(1) space
+def matrix_sum(grid):
+    total = 0
+    for row in grid:          # n rows
+        for val in row:       # n columns
+            total += val
+    return total
+
+print(matrix_sum([[1, 2], [3, 4]]))    # 10
+
+# 3. pop(0) vs deque popleft
+import time
+from collections import deque
+
+n = 100_000
+lst = list(range(n))
+dq = deque(range(n))
+
+start = time.perf_counter()
+while lst:
+    lst.pop(0)
+pop_ms = (time.perf_counter() - start) * 1000
+
+start = time.perf_counter()
+while dq:
+    dq.popleft()
+dq_ms = (time.perf_counter() - start) * 1000
+
+print(f"list.pop(0):  {pop_ms:.1f} ms")   # hundreds of ms
+print(f"deque:        {dq_ms:.1f} ms")   # few ms
+
+# 4. Binary search steps comparison
+def binary_steps(arr, target):
+    lo, hi, steps = 0, len(arr) - 1, 0
+    while lo &lt;= hi:
+        mid = (lo + hi) // 2
+        steps += 1
+        if arr[mid] == target:
+            break
+        elif arr[mid] &lt; target:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return steps
+
+m1 = list(range(1, 1_000_001))
+m2 = list(range(1, 2_000_001))
+print(binary_steps(m1, 999_999))   # 19 or 20
+print(binary_steps(m2, 1_999_999)) # 20 or 21 — sirf 1 ka farak!</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>O(1), O(n), O(n²) ko analogies ke saath samjhaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Nested loop op-counter demo run karwaya (100→400→1600 pattern)</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Binary search step-counting demo dikhaya (10 lakh mein 19 steps)</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Growth table board pe likhwaya aur student se discover karwaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Space complexity — in-place vs copy — code se dikhaya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student Test liya aur homework assign kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Timing demo mein numbers har machine pe alag aayenge — pehle hi bata do, warna students confused honge ki "sir ka output match nahi hua".</div>
+  <div class="tip"><b>2.</b> Op-counter approach timing se better hai teaching ke liye — deterministic hai, output hamesha same, aur growth ka pattern seedha dikhta hai.</div>
+  <div class="tip"><b>3.</b> Growth table ko student se likhwao, khud mat likho. Jo cheez haath se likhi jaati hai wo dimaag mein tikti hai.</div>
+  <div class="tip"><b>4.</b> Interview context zaroor batao: "pehla sawaal hamesha complexity ka hota hai" — motivation turant badh jaati hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day75.html"><span class="dir">← PREV</span>Day 75: Building Your Own API — FastAPI Introduction</a>
+    <a href="day81.html"><span class="dir">NEXT →</span>Day 81: Trees &amp; Binary Search Trees — Traversals</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 76 of 90 • DSA track shuru — kal Two Pointers 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d76-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

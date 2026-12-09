@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 28 — Multithreading &amp; Multiprocessing  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day28.html">Day 28</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 28 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 28</div>
+    <h1>Multithreading &amp; Multiprocessing ⚡</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Advanced</span>
+      <span class="chip">🎯 Threads + Lock + Pool + GIL</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Sequential program — ek hi rasta problem</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Thread kya hai + <code>start()</code> / <code>join()</code></td><td>Live coding</td></tr>
+    <tr><td>25–40 min</td><td>Race condition — live failure 🤯</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>Lock se fix</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td>Multiprocessing + <code>Pool</code> (square/cube)</td><td>Live coding</td></tr>
+    <tr><td>70–80 min</td><td>GIL + thread vs process (kab kya use kare)</td><td>Board + Discussion</td></tr>
+    <tr><td>80–85 min</td><td>Test + Homework</td><td>Student practice</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Ab tak ek hi cook tha 👨‍🍳</h3>
+    <div class="speak">"Ab tak aapke saare programs ek-ek line karke chalte the — ek hi cook, dishes pehle banao, phir sabzi kaato. Aaj do cook rakhna seekhenge. Kabhi kabhi kaam parallel mein hota hai toh time bachta hai — jaise chai ubalte waqt cups nikaal sakte ho."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Thread — same ghar, do log 🏠</h3>
+    <div class="speak">"Thread = ek hi ghar (process) ke andar do log apna- apna kaam karte hue. Ghar ki cheezein (memory, variables) <b>shared</b> hain — isliye thread halka-phulka hota hai, par isiliye hi dono ek hi cheez pe lad sakte hain (race condition!)."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: start() aur join() 🚦</h3>
+    <ul>
+      <li><code>t.start()</code> → kaam shuru</li>
+      <li><code>t.join()</code> → main program bole: "<b>tu khatam hone tak main wait karta hoon</b>"</li>
+    </ul>
+    <div class="speak">"join() mat bhoolo — jaise maa boli 'khana khatam hone tak table se nahi uthna'. Bina join ke main program aage nikal jaata hai aur thread ka output late aa sakta hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Race Condition — do log ek hi ATM pe 🏧</h3>
+    <div class="speak">"Socho account mein 100 rupaye hain aur do log ek saath withdraw karte hain — dono ne balance padha 100, dono ne 100 nikaale! Counter bhi aisa hi hota hai: do threads ek saath <code>counter += 1</code> karte hain toh koi update kho jaata hai. Isi ko <b>race condition</b> kehte hain — dono daud mein hain, koi ek ki baat kat jaati hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Lock — bathroom ka latch 🚪</h3>
+    <div class="speak">"Solution simple hai: andar se latch lagao. <code>with lock:</code> ke andar ek time pe sirf ek thread ghus sakta hai. Baaki bahar line mein wait karte hain. Jab ek nikalta hai, doosra andar."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Multiprocessing — alag kitchen, alag cook 🍳🍳</h3>
+    <div class="speak">"Process = alag ghar, alag kitchen, apna saman. Memory share nahi hoti, isliye heavy kaam ke liye best. <code>Pool</code> = workers ki team — kaam ke tukde baant do, results wapas jodo."</div>
+    <div class="warn">⚠️ Mac/Windows pe multiprocessing code <code>if __name__ == "__main__":</code> ke andar hi likhna — warna "spawn" ho kar infinite processes ban sakte hain.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: GIL — ek classroom, ek mic 🎤</h3>
+    <div class="speak">"GIL (Global Interpreter Lock) aisa mic hai jo ek classroom mein sirf EK hai — kitne bhi singers (threads) ho, ek waqt pe ek hi bol sakta hai. Isliye Python mein CPU-heavy kaam threads se tez NAHI hota. Solution? Har singer ko apna alag classroom do = multiprocessing. Aur jab kaam sirf wait karne ka ho (download, API call), tab threads hi kaafi hain — mic free karke doosra bol sakta hai."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Thread:</b> The smallest unit of execution within a process; threads of one process share memory.</li>
+      <li><b>Process:</b> A running program with its own separate memory space.</li>
+      <li><b>Race Condition:</b> When two or more threads access shared data at the same time and the result depends on timing.</li>
+      <li><b>Lock:</b> A tool that allows only one thread to enter a critical section at a time.</li>
+      <li><b>GIL:</b> Global Interpreter Lock — a lock in CPython that allows only one thread to execute Python bytecode at a time.</li>
+      <li><b>Pool:</b> A group of worker processes that share a queue of tasks.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Thread vs Process</h3>
+    <table>
+      <tr><th>Thread</th><th>Process</th></tr>
+      <tr><td>Ek hi ghar mein (shared memory)</td><td>Alag ghar (separate memory)</td></tr>
+      <tr><td>Halka, fast banne mein</td><td>Bhaari, banne mein slow</td></tr>
+      <tr><td>GIL se ek waqt pe ek hi Python line</td><td>Har process ka apna GIL → true parallel</td></tr>
+      <tr><td>I/O-bound kaam ke liye</td><td>CPU-bound kaam ke liye</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Kab kya use kare? (Exam favourite)</h3>
+    <table>
+      <tr><th>Task</th><th>Type</th><th>Use</th></tr>
+      <tr><td>10 files download karna</td><td>I/O-bound (wait zyada)</td><td><b>Threading</b></td></tr>
+      <tr><td>API calls / Database query</td><td>I/O-bound</td><td><b>Threading</b></td></tr>
+      <tr><td>1 crore image resize karna</td><td>CPU-bound (calculation zyada)</td><td><b>Multiprocessing</b></td></tr>
+      <tr><td>Bada maths / data crunching</td><td>CPU-bound</td><td><b>Multiprocessing</b></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Thread ke basic commands</h3>
+    <pre class="src">import threading
+
+t = threading.Thread(target=func, args=(x,))  # thread banao
+t.start()     # shuru karo
+t.join()      # main program yahin ruk jaaye
+lock = threading.Lock()   # shared data ka raksha kavach</pre>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Pehla Thread + join()</h3>
+    <pre class="src">import threading
+
+def homework():
+    print("📝 Homework ho gaya!")
+
+t = threading.Thread(target=homework)
+t.start()
+t.join()                     # khatam hone tak wait
+print("Main program bhi khatam!")</pre>
+    <div class="out">📝 Homework ho gaya!<br>Main program bhi khatam!</div>
+    <div class="speak">"ab join() hata ke chalao — kabhi kabhi 'Main program' pehle print ho jaata hai. Isi unpredictability ko hi control karne ke liye join hai."</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Do Threads, Arguments ke saath</h3>
+    <pre class="src">import threading
+
+def job(name):
+    for i in range(3):
+        print(name, "step", i)
+
+t1 = threading.Thread(target=job, args=("T1",))
+t2 = threading.Thread(target=job, args=("T2",))
+t1.start(); t2.start()
+t1.join();  t2.join()
+print("Sab jobs done!")</pre>
+    <div class="out">T1 step 0<br>T2 step 0<br>T1 step 1<br>T2 step 1<br>T1 step 2<br>T2 step 2<br>Sab jobs done!</div>
+    <div class="warn">⚠️ Indon threads ki lines ka order <b>har run mein badal sakta hai</b> — yahi parallel programming hai. "Sab jobs done!" hamesha last mein aata hai kyunki join() lagaya.</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Race Condition (jaan boojh ke fail karwao) 🤯</h3>
+    <pre class="src">import threading
+
+counter = 0
+
+def add_1000():
+    global counter
+    for _ in range(100000):
+        counter += 1     # read → +1 → write (3 steps!)
+
+t1 = threading.Thread(target=add_1000)
+t2 = threading.Thread(target=add_1000)
+t1.start(); t2.start()
+t1.join();  t2.join()
+
+print("Expected: 200000, Actual:", counter)</pre>
+    <div class="out">Expected: 200000, Actual: 143812</div>
+    <div class="warn">⚠️ Actual wala number <b>har run pe alag aayega</b> — aur hamesha 200000 se kam. Yahi bug hai! Ek hi line <code>counter += 1</code> andar se 3 steps ki hai (padho, badhao, likho) — beech mein doosra thread ghus jaata hai.</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Lock Se Fix ✅</h3>
+    <pre class="src">import threading
+
+counter = 0
+lock = threading.Lock()
+
+def add_1000():
+    global counter
+    for _ in range(100000):
+        with lock:        # ek waqt pe ek hi thread andar
+            counter += 1
+
+t1 = threading.Thread(target=add_1000)
+t2 = threading.Thread(target=add_1000)
+t1.start(); t2.start()
+t1.join();  t2.join()
+
+print("Final counter:", counter)</pre>
+    <div class="out">Final counter: 200000</div>
+    <div class="speak">"Ab har baar 200000 — bathroom ka latch kaam kar gaya. Slow hua thoda, par sahi jawab pakka."</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – multiprocessing.Pool: Squares</h3>
+    <pre class="src">import multiprocessing
+
+def square(n):
+    return n * n
+
+if __name__ == "__main__":
+    with multiprocessing.Pool(processes=4) as pool:
+        result = pool.map(square, [1, 2, 3, 4, 5])
+    print("Squares:", result)</pre>
+    <div class="out">Squares: [1, 4, 9, 16, 25]</div>
+    <div class="speak">"pool.map list ke har item ko square() ko de deta hai — workers team mein baant ke. map ka result wapas same order mein list milta hai."</div>
+  </div>
+
+  <div class="card"><h3>Program 1: Square + Cube dono Pool se</h3>
+    <pre class="src">import multiprocessing
+
+def square(n):
+    return n * n
+
+def cube(n):
+    return n ** 3
+
+if __name__ == "__main__":
+    nums = [1, 2, 3, 4, 5]
+    with multiprocessing.Pool(processes=4) as pool:
+        print("Squares:", pool.map(square, nums))
+        print("Cubes  :", pool.map(cube, nums))</pre>
+    <div class="out">Squares: [1, 4, 9, 16, 25]<br>Cubes  : [1, 8, 27, 64, 125]</div>
+  </div>
+
+  <div class="card"><h3>Program 2: Threading — Download Simulator</h3>
+    <pre class="src">import threading, time
+
+def download(name):
+    print(f"{name} download start...")
+    time.sleep(2)                    # network wait (I/O-bound)
+    print(f"{name} download done ✅")
+
+t1 = threading.Thread(target=download, args=("File1",))
+t2 = threading.Thread(target=download, args=("File2",))
+
+start = time.time()
+t1.start(); t2.start()
+t1.join();  t2.join()
+print("Total time:", round(time.time() - start, 2), "seconds")</pre>
+    <div class="out">File1 download start...<br>File2 download start...<br>File1 download done ✅<br>File2 download done ✅<br>Total time: 2.01 seconds</div>
+    <div class="tip">🍬 Sequential hota toh 4 seconds — parallel wait ne 2 second bachaaye. I/O-bound kaam mein yahi threading ki power hai.</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>join() ka kya kaam hai?</td><td>Main program thread ke khatam hone tak wait kare</td></tr>
+      <tr><td>2</td><td>Race condition kya hai?</td><td>Do threads ek saath shared data badlein toh result galat/timing pe depend</td></tr>
+      <tr><td>3</td><td>Lock kyu chahiye?</td><td>Critical section pe ek waqt pe ek hi thread ghus sake</td></tr>
+      <tr><td>4</td><td>GIL kya bolta hai?</td><td>Ek waqt pe sirf ek thread Python bytecode chala sakta hai</td></tr>
+      <tr><td>5</td><td>CPU-bound kaam ke liye kya?</td><td>Multiprocessing (threads se faayda nahi GIL ki wajah se)</td></tr>
+      <tr><td>6</td><td>Pool mein code <code>if __name__</code> ke andar kyu?</td><td>Mac/Windows spawn pe import loop na bane — safety guard</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:52%">Code</th><th>Answer</th></tr>
+      <tr><td>Thread start kiya, join nahi lagaya, print last line</td><td>Last line <b>pehle</b> bhi print ho sakti hai — order not guaranteed</td></tr>
+      <tr><td><code>t.start()</code> do baar call kiya</td><td><code>RuntimeError: threads can only be started once</code></td></tr>
+      <tr><td>Lock ke bina race demo — 2 threads × 100000</td><td>&lt; 200000, har baar alag</td></tr>
+      <tr><td>Lock ke saath same demo</td><td>Hamesha exactly 200000</td></tr>
+      <tr><td><code>pool.map(square, [1,2,3])</code></td><td><code>[1, 4, 9]</code> — input order mein hi result</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>t = threading.Thread(target=job())</code></td><td>Function abhi call ho gaya! Fix: <code>target=job</code> (bina brackets)</td></tr>
+      <tr><td>Thread banaya par <code>start()</code> nahi kiya</td><td>Function kabhi chalega hi nahi — <code>start()</code> zaroori</td></tr>
+      <tr><td>Multiprocessing code bina <code>__main__</code> guard ke</td><td>Mac/Windows pe RuntimeError (spawn loop). Fix: guard lagao</td></tr>
+      <tr><td>Counter function mein <code>global counter</code> nahi likha</td><td>Naya local counter ban jaata hai. Fix: <code>global counter</code> add karo</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 28 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a thread?</td><td>The smallest unit of execution within a process; threads share memory.</td></tr>
+      <tr><td>2</td><td>Thread vs Process?</td><td>Threads share memory and are lightweight; processes have separate memory and run truly in parallel.</td></tr>
+      <tr><td>3</td><td>What is a race condition?</td><td>When multiple threads access shared data simultaneously and the result depends on timing, causing wrong results.</td></tr>
+      <tr><td>4</td><td>How does Lock solve it?</td><td>Only one thread can enter the critical section (<code>with lock:</code>) at a time; others wait.</td></tr>
+      <tr><td>5</td><td>What is the GIL?</td><td>Global Interpreter Lock — CPython allows only one thread to execute Python bytecode at a time.</td></tr>
+      <tr><td>6</td><td>Why multiprocessing for CPU tasks?</td><td>Each process has its own interpreter and GIL, so CPU-heavy work runs truly in parallel.</td></tr>
+      <tr><td>7</td><td>What does Pool.map do?</td><td>Distributes items of a list across worker processes and returns results in order.</td></tr>
+      <tr><td>8</td><td>When should we use threading?</td><td>For I/O-bound tasks (downloads, API calls, file/network waiting).</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: Teen threads — tables of 2, 3, 4 (sample output)
+import threading
+
+def table(num):
+    for i in range(1, 4):
+        print(f"{num} x {i} = {num * i}")
+
+threads = []
+for n in (2, 3, 4):
+    t = threading.Thread(target=table, args=(n,))
+    threads.append(t)
+    t.start()
+for t in threads:
+    t.join()
+# Lines ka order run pe depend karta hai — sab tables print hongi
+
+# Q2: Pool se cubes of 1–10
+import multiprocessing
+
+def cube(n):
+    return n ** 3
+
+if __name__ == "__main__":
+    with multiprocessing.Pool() as pool:
+        print(pool.map(cube, range(1, 11)))
+# [1, 8, 27, 64, 125, 216, 343, 512, 729, 1000]
+
+# Q3: Ticket booking with Lock (5 tickets, 2 threads)
+import threading
+
+tickets = 5
+lock = threading.Lock()
+
+def book(name):
+    global tickets
+    for _ in range(3):
+        with lock:
+            if tickets &gt; 0:
+                tickets -= 1
+                print(f"{name} ne book ki, bachi: {tickets}")
+
+t1 = threading.Thread(target=book, args=("A",))
+t2 = threading.Thread(target=book, args=("B",))</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>3 threads banao jo alag-alag <b>countdown (3, 2, 1)</b> print karein; join se sab khatam hone ka wait karo.</li>
+      <li>Race condition demo khud likho (2 threads × 50000) aur <b>3 runs ke actual values</b> notebook mein likho.</li>
+      <li>Wahi demo <b>Lock ke saath</b> — verify karo har run 100000 aata hai.</li>
+      <li><code>Pool</code> se 1–10 ke <b>squares aur cubes</b> nikalo (dono lists).</li>
+      <li>Thread version: 3 files ka download simulator (sleep) — total time sequential vs parallel measure karo.</li>
+      <li><b>Bonus:</b> Notebook mein likho — aapka game app image load karta hai (I/O) aur score calculate karta hai (CPU). Kaunsa kaam kis tool se karoge? (2 lines)</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Countdown threads
+import threading
+
+def countdown(n):
+    for i in range(n, 0, -1):
+        print("Count:", i)
+
+ts = [threading.Thread(target=countdown, args=(3,))
+      for _ in range(3)]
+for t in ts: t.start()
+for t in ts: t.join()
+
+# 2 &amp; 3. Demo 3 aur Demo 4 jaisa hi — bas range(50000)
+# Actual values alag-alag aayengi (&lt; 100000); Lock ke saath pakka 100000.
+
+# 4. Pool squares + cubes
+import multiprocessing
+
+def square(n): return n * n
+def cube(n): return n ** 3
+
+if __name__ == "__main__":
+    nums = list(range(1, 11))
+    with multiprocessing.Pool() as pool:
+        print("Squares:", pool.map(square, nums))
+        print("Cubes  :", pool.map(cube, nums))
+# Squares: [1, 4, 9, 16, 25, 36, 49, 64, 81, 100]
+# Cubes  : [1, 8, 27, 64, 125, 216, 343, 512, 729, 1000]
+
+# 5. Download timing (Program 2 jaisa, 3 files, sequential loop se compare)
+
+# 6. Bonus: image load = threading, score calc = multiprocessing</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Sequential vs parallel concept</span></label>
+    <label><input type="checkbox" data-id="c2"><span>threading.Thread + start()</span></label>
+    <label><input type="checkbox" data-id="c3"><span>join() ka matlab</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Race condition live failure</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Lock se fix (200000 pakka)</span></label>
+    <label><input type="checkbox" data-id="c6"><span>multiprocessing + __main__ guard</span></label>
+    <label><input type="checkbox" data-id="c7"><span>Pool.map (square/cube)</span></label>
+    <label><input type="checkbox" data-id="c8"><span>GIL — mic analogy</span></label>
+    <label><input type="checkbox" data-id="c9"><span>I/O-bound vs CPU-bound table</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Download simulator timing</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Student Test</span></label>
+    <label><input type="checkbox" data-id="c12"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Race condition wala demo bina Lock ke pehle chalao — jab actual 200000 se kam aayega, class hil jaayegi. Yahi aaj ka WOW moment hai.</div>
+  <div class="tip"><b>2.</b> GIL ko hamesha mic analogy se samjhao — technical definition pehle doge toh sab so jayenge.</div>
+  <div class="tip"><b>3.</b> Thread output ka order har run pe alag hota hai — ye pehle hi bata do, warna students apne laptop pe "galti" samjhenge.</div>
+  <div class="tip"><b>4.</b> Multiprocessing demo mein __main__ guard miss hua toh error aayega — ye error dikhana bhi acha hai, guard ki importance samajh aati hai.</div>
+  <div class="tip"><b>5.</b> "Kab kya use kare" wala table exam mein aa sakta hai — ratta nahi, example ke saath yaad karwao.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day27.html"><span class="dir">← PREV</span>Day 27: Regular Expressions</a>
+    <a href="day29.html"><span class="dir">NEXT →</span>Day 29: Modern Python (Type Hints, Walrus, Dataclasses)</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 28 of 45 • Ab kaam parallel mein bhi hoga 🔥</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d28-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

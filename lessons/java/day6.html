@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 6 — Arrays — 1D, 2D aur Array Algorithms | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day6.html">Day 6</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 6 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 6</div>
+    <h1>Arrays — 1D, 2D aur Array Algorithms</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🌱 Phase 2 — Core Java</span>
+      <span class="chip">🎯 1D + 2D arrays, traversal, max/min, search</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Array kya hai aur kyu chahiye?</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Declaration, creation, default values</td><td>Board + Live coding</td></tr>
+    <tr><td>25–40 min</td><td>Index, <code>length</code>, loop se traversal</td><td>Live coding</td></tr>
+    <tr><td>40–50 min</td><td>for-each loop + <code>Arrays.toString()</code></td><td>Live coding</td></tr>
+    <tr><td>50–65 min</td><td>2D Arrays — rows aur columns</td><td>Board + Code</td></tr>
+    <tr><td>65–80 min</td><td>Algorithms: max/min, sum, linear search, reverse</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Test + Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Array kyu chahiye? 🤔</h3>
+    <div class="speak">"Socho class ke 60 students ke marks store karne hain. Kya tum 60 alag variables banaoge — <code>m1</code>, <code>m2</code> ... <code>m60</code>? Pagal ho jaoge! Isliye ek hi naam ke neeche poori list rakhne ka system hai — <b>Array</b>."</div>
+    <p>Board pe likho: 60 variables vs 1 array — <code>int[] marks = new int[60];</code>. Ek line, poora data.</p>
+    <p>👉 Definition bolo: <b>Array ek fixed-size container hai jisme same type ke multiple values ek hi naam se store hoti hain.</b></p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Egg Tray Analogy 🥚 — Array ka asli roop</h3>
+    <div class="speak">"Array ek <b>egg tray</b> jaisa hai. Tray ke har dabbe ka ek <b>number</b> hai — lekin dhyan do, numbering <b>0 se start</b> hoti hai, 1 se nahi! Pehla anda dabbe number 0 mein hai. Ye sabse zyada confuse karne wali baat hai, isliye abhi se pakka kar do."</div>
+    <p>Board pe draw karo:</p>
+    <pre class="src">index:    0     1     2     3     4
+        +-----+-----+-----+-----+-----+
+value:  | 85  | 92  | 78  | 90  | 88  |
+        +-----+-----+-----+-----+-----+
+        marks[0]  marks[1]  ...  marks[4]</pre>
+    <p><b>Key line:</b> 5 elements ka array → valid indexes <b>0 to 4</b>. Index 5 pe haath dala toh tray hi toot jayega — <code>ArrayIndexOutOfBoundsException</code>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Declaration aur Creation — Do kaam alag hain ✍️</h3>
+    <div class="speak">"Java mein array banana do step ka kaam hai — pehle <b>tray kharido</b> (kitne dabbe chahiye batao), phir <b>ande rakho</b> (values daalo). Python jaisi languages mein list turant ban jati hai, lekin Java pehle size maangta hai."</div>
+    <ul>
+      <li>Declare: <code>int[] marks;</code> — "ek int tray hoga" (abhi khaali reference)</li>
+      <li>Create: <code>marks = new int[5];</code> — memory mein 5 dabbe allot hue</li>
+      <li>Dono ek saath: <code>int[] marks = new int[5];</code></li>
+      <li>Values ke saath seedha: <code>int[] marks = {85, 92, 78, 90, 88};</code></li>
+    </ul>
+    <div class="warn">⚠️ <code>new int[5]</code> ke baad agar print karo toh 0 dikhega — Java ne <b>default value</b> 0 bhar di. Ye "khaali" nahi hai, ye zero hai!</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Default Values — Hotel Room Analogy 🏨</h3>
+    <div class="speak">"Jab hotel ka naya floor khulta hai, har kamre mein kuch na kuch pehle se hota hai — Java bhi naya array banate hi har dabbe ko <b>default value</b> se bhar deta hai. int ke liye 0, double ke liye 0.0, boolean ke liye false, String ke liye null."</div>
+    <p><b>Poochne wala question:</b> String array ke elements print karne pe kya aayega?<br>
+    <b style="color:var(--green)">Answer:</b> <code>null</code> — matlab "abhi koi object refer nahi ho raha". Ye 0 jaisa number nahi hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: length + Loop Traversal — Class Attendance Analogy 📋</h3>
+    <div class="speak">"Array pe loop chalana attendance lene jaisa hai — roll number 0 se shuru karo, ek ek karke har index pe jao, har element ka kaam karo. Aur <code>length</code> tumhe batata hai tray mein kitne dabbe hain."</div>
+    <p>Zaroori baat: <code>length</code> array ka <b>property</b> hai (parentheses nahi), String ka <code>length()</code> <b>method</b> hai (parentheses ke saath). Ye Java interview ka classic sawal hai.</p>
+    <pre class="src">int[] marks = {85, 92, 78};
+for (int i = 0; i &lt; marks.length; i++) {
+    System.out.println("Index " + i + " = " + marks[i]);
+}</pre>
+    <div class="warn">⚠️ <code>i &lt;= marks.length</code> likha toh last iteration pe index 5 maangega jabki last index 4 hai — crash. "<b>&lt;= nahi, sirf &lt;</b>" — board pe circle karo.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: for-each — "Har element ke liye" 🚶</h3>
+    <div class="speak">"for-each loop bolta hai: <b>tray ke har ande ke liye ye karo</b>. Index ki tension nahi — Java khud ek ek element utha ke dega. Jab sirf values chahiye, for-each use karo; jab index chahiye (jaise position print karni ho), classic for loop."</div>
+    <pre class="src">for (int m : marks) {
+    System.out.println(m);
+}</pre>
+    <p>Padhne ka tareeka: "<b>for each int m in marks</b>". Students ko bolne ka drill karwao — ye syntax ka confidence banata hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: 2D Array — Chess Board / Grid Analogy ♟️</h3>
+    <div class="speak">"1D array ek <b>line</b> hai — ek row ki seats. 2D array ek <b>grid</b> hai — jaise classroom ke benches rows aur columns mein. Kisi student ko dhundna hai? Pehle bolo <b>kaunsi row</b> mein hai, phir <b>kaunsi seat</b> pe — wahi <code>arr[row][col]</code> hai."</div>
+    <p>Board pe 3×4 grid draw karo aur <code>marks[1][2]</code> ka matlab poocho: "row 1 (doosri row), column 2 (teesri seat)".</p>
+    <div class="tip">🍬 Java mein 2D array asal mein <b>array of arrays</b> hai — <code>arr.length</code> rows batata hai, <code>arr[0].length</code> pehli row ke columns. Ye detail baad mein jagged arrays ke liye kaam aayegi.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 8: Array Algorithms — Aaj ka WOW moment 🤯</h3>
+    <div class="speak">"Ab hum array ko <b>computer ki nazar</b> se dekhenge. Maximum dhundna hai? Computer toffees ki tarah dekhega — pehla element uthaya, use <b>champion</b> bana liya. Phir har naye element se poocha: 'kya tum champion se bade ho?' Haan toh crown transfer. End mein jo paas hai, wahi max hai."</div>
+    <p>Ye "champion tournament" pattern hi <b>max algorithm</b> hai — same pattern min (ulta condition), sum (accumulator), aur search (comparison) mein chalega. Ek pattern, chaar problems.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Array:</b> A fixed-size, indexed collection of elements of the same data type, stored in contiguous memory.</li>
+      <li><b>Index:</b> The position number of an element in an array; Java indexes start at 0.</li>
+      <li><b>ArrayIndexOutOfBoundsException:</b> Runtime error jab index 0 se chhota ya length−1 se bada ho.</li>
+      <li><b>2D Array:</b> An array of arrays — data arranged in rows and columns, accessed as <code>arr[row][col]</code>.</li>
+      <li><b>Linear Search:</b> Ek ek element check karke target dhundhne ka algorithm.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Syntax Cheat Sheet</h3>
+    <pre class="src">// declare + create
+int[] a = new int[5];
+// declare + initialise
+int[] b = {10, 20, 30};
+// 2D
+int[][] grid = new int[3][4];
+int[][] t = {{1,2},{3,4},{5,6}};
+// access / update
+a[0] = 100;        // write
+int x = a[0];      // read
+// size
+a.length           // property — no ()</pre>
+  </div>
+
+  <div class="card">
+    <h3>C. Default Values Table</h3>
+    <table>
+      <tr><th>Type</th><th>Default Value</th></tr>
+      <tr><td><code>int</code>, <code>long</code></td><td><code>0</code> / <code>0L</code></td></tr>
+      <tr><td><code>double</code>, <code>float</code></td><td><code>0.0</code></td></tr>
+      <tr><td><code>boolean</code></td><td><code>false</code></td></tr>
+      <tr><td><code>char</code></td><td><code>'\u0000'</code></td></tr>
+      <tr><td><code>String</code> / objects</td><td><code>null</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Algorithm Patterns (naam yaad rakho)</h3>
+    <table>
+      <tr><th>Pattern</th><th>Idea</th><th>Starting value</th></tr>
+      <tr><td>Max</td><td>Champion rakho, bade se replace</td><td><code>a[0]</code></td></tr>
+      <tr><td>Min</td><td>Champion rakho, chhote se replace</td><td><code>a[0]</code></td></tr>
+      <tr><td>Sum</td><td>Accumulator mein jodte jao</td><td><code>0</code></td></tr>
+      <tr><td>Search</td><td>Mila → index return, nahi mila → −1</td><td><code>-1</code></td></tr>
+      <tr><td>Reverse</td><td>End se start karke print/copy</td><td><code>i = a.length-1</code></td></tr>
+    </table>
+    <div class="warn">⚠️ Max ke liye 0 se start karna galti hai — sab negative numbers hote toh answer 0 aa jata! Hamesha <code>a[0]</code> se start karo.</div>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Pehla Array + Default Values</h3>
+    <pre class="src">public class Demo1 {
+    public static void main(String[] args) {
+        int[] marks = new int[5];
+        System.out.println("Default values:");
+        for (int i = 0; i &lt; marks.length; i++) {
+            System.out.println("marks[" + i + "] = " + marks[i]);
+        }
+        marks[0] = 85;
+        marks[4] = 92;
+        System.out.println("After update: " + marks[0] + " ... " + marks[4]);
+    }
+}</pre>
+    <div class="out">Default values:<br>marks[0] = 0<br>marks[1] = 0<br>marks[2] = 0<br>marks[3] = 0<br>marks[4] = 0<br>After update: 85 ... 92</div>
+    <p>Point out karo: sirf 0 aur 4 index change hue, baaki abhi bhi 0 hain.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Out of Bounds Crash (jaan boojh ke karwao)</h3>
+    <pre class="src">public class Demo2 {
+    public static void main(String[] args) {
+        int[] a = {10, 20, 30};
+        System.out.println(a[2]);   // theek hai — last index
+        System.out.println(a[3]);   // crash!
+    }
+}</pre>
+    <div class="out">30<br>Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException:<br>Index 3 out of bounds for length 3<br>&nbsp;&nbsp;at Demo2.main(Demo2.java:5)</div>
+    <div class="speak">"Dekha? Java ne turant rok diya. Error darr nahi hai — ye Java ka seat-belt hai."</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Traversal: for vs for-each</h3>
+    <pre class="src">public class Demo3 {
+    public static void main(String[] args) {
+        int[] marks = {85, 92, 78, 90, 88};
+        // classic for — index chahiye
+        for (int i = 0; i &lt; marks.length; i++) {
+            System.out.println("Seat " + i + ": " + marks[i]);
+        }
+        // for-each — sirf values
+        int sum = 0;
+        for (int m : marks) {
+            sum += m;
+        }
+        System.out.println("Total = " + sum);
+        System.out.println("Average = " + (sum / (double) marks.length));
+    }
+}</pre>
+    <div class="out">Seat 0: 85<br>Seat 1: 92<br>Seat 2: 78<br>Seat 3: 90<br>Seat 4: 88<br>Total = 433<br>Average = 86.6</div>
+    <p><b>Highlight:</b> <code>(double)</code> cast nahi karte toh <code>433 / 5</code> integer division hota → <code>86</code>. Yaad dilao Day 2 ka casting.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Max, Min aur Linear Search</h3>
+    <pre class="src">public class Demo4 {
+    public static void main(String[] args) {
+        int[] a = {42, 17, 93, 56, 8, 74};
+        int max = a[0], min = a[0];
+        for (int i = 1; i &lt; a.length; i++) {
+            if (a[i] &gt; max) max = a[i];
+            if (a[i] &lt; min) min = a[i];
+        }
+        System.out.println("Max = " + max);
+        System.out.println("Min = " + min);
+
+        int target = 56;
+        int found = -1;
+        for (int i = 0; i &lt; a.length; i++) {
+            if (a[i] == target) { found = i; break; }
+        }
+        System.out.println(target + " found at index " + found);
+    }
+}</pre>
+    <div class="out">Max = 93<br>Min = 8<br>56 found at index 3</div>
+    <p><b>Champion analogy wapas yaad karo</b> — aur <code>break</code> ka matlab: "mil gaya, ab dhundhna band."</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – 2D Array: Classroom Grid</h3>
+    <pre class="src">public class Demo5 {
+    public static void main(String[] args) {
+        int[][] marks = {
+            {85, 92, 78},   // row 0: student 1 ke 3 subjects
+            {90, 88, 94},   // row 1: student 2
+            {70, 65, 80}    // row 2: student 3
+        };
+        System.out.println("Rows: " + marks.length);
+        System.out.println("Cols: " + marks[0].length);
+
+        for (int r = 0; r &lt; marks.length; r++) {
+            int total = 0;
+            for (int c = 0; c &lt; marks[r].length; c++) {
+                total += marks[r][c];
+            }
+            System.out.println("Student " + r + " total = " + total);
+        }
+    }
+}</pre>
+    <div class="out">Rows: 3<br>Cols: 3<br>Student 0 total = 255<br>Student 1 total = 272<br>Student 2 total = 215</div>
+    <p><b>Nested loop ka naam board pe likho:</b> bahar wala loop = <b>rows ki line</b>, andar wala = <b>us row ke columns</b>.</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Reverse Print + Arrays.toString()</h3>
+    <pre class="src">import java.util.Arrays;
+
+public class Demo6 {
+    public static void main(String[] args) {
+        int[] a = {10, 20, 30, 40, 50};
+
+        System.out.println(Arrays.toString(a));  // seedha print
+
+        System.out.print("Reverse: ");
+        for (int i = a.length - 1; i &gt;= 0; i--) {
+            System.out.print(a[i] + " ");
+        }
+        System.out.println();
+    }
+}</pre>
+    <div class="out">[10, 20, 30, 40, 50]<br>Reverse: 50 40 30 20 10</div>
+    <div class="tip">🍬 <code>System.out.println(a)</code> seedha likha toh kuch ajeeb code jaise <code>[I@1b6d3586</code> aayega — wo memory address hai. Array print karne ke liye hamesha <code>Arrays.toString()</code> ya loop.</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>5 elements ka array — pehla aur aakhri index kya hai?</td><td>Pehla <code>0</code>, aakhri <code>4</code> (length−1)</td></tr>
+      <tr><td>2</td><td><code>a.length</code> ya <code>a.length()</code>?</td><td><code>a.length</code> — property hai, brackets nahi</td></tr>
+      <tr><td>3</td><td><code>new int[5]</code> ke baad elements kya honge?</td><td>Default <code>0</code> (int ke liye)</td></tr>
+      <tr><td>4</td><td>Array ka size baad mein badha sakte hain?</td><td>Nahi — array <b>fixed-size</b> hai. Badhna ho toh naya array banake copy karo (Day 17 ArrayList ka wait karo)</td></tr>
+      <tr><td>5</td><td>for-each mein index kyu nahi milta?</td><td>for-each sirf values deta hai; index chahiye toh classic for loop</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>int[] a = {5, 8, 2};</code> → <code>a[1]</code></td><td><code>8</code></td></tr>
+      <tr><td><code>int[] a = new int[3];</code> → <code>a[2]</code></td><td><code>0</code></td></tr>
+      <tr><td><code>int[] a = {1,2,3};</code> → <code>a[3]</code></td><td>Exception — out of bounds</td></tr>
+      <tr><td><code>int[][] g = {{1,2},{3,4}};</code> → <code>g[1][0]</code></td><td><code>3</code></td></tr>
+      <tr><td><code>int[] a = {7,7,7};</code> → <code>a.length</code></td><td><code>3</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>int a[5] = new int[5];</code></td><td>Java mein size square brackets mein nahi likhte — <code>int[] a = new int[5];</code></td></tr>
+      <tr><td><code>int[] a = new int[5]; a[5] = 1;</code></td><td>Valid index 0–4 hai; index 5 out of bounds</td></tr>
+      <tr><td><code>for (int i = 0; i &lt;= a.length; i++)</code></td><td><code>&lt;=</code> se ek extra iteration — <code>&lt;</code> use karo</td></tr>
+      <tr><td><code>int[] a = new int[5]{1,2,3,4,5};</code></td><td>Dono ek saath allowed nahi — ya <code>new int[]{1,2,3,4,5}</code> ya <code>{1,2,3,4,5}</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 6 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is an array?</td><td>A fixed-size, indexed collection of elements of the same data type stored in contiguous memory.</td></tr>
+      <tr><td>2</td><td>Why do array indexes start at 0?</td><td>Index represents the offset from the first element's memory address; the first element is 0 steps away.</td></tr>
+      <tr><td>3</td><td>Difference between <code>length</code> and <code>length()</code>?</td><td><code>length</code> is an array property; <code>length()</code> is a String method.</td></tr>
+      <tr><td>4</td><td>What is ArrayIndexOutOfBoundsException?</td><td>A runtime exception thrown when an index is negative or ≥ array length.</td></tr>
+      <tr><td>5</td><td>How is a 2D array accessed?</td><td>Using two indexes: <code>arr[row][col]</code>, both starting at 0.</td></tr>
+      <tr><td>6</td><td>Default value of a boolean array element?</td><td><code>false</code>.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">// Q1: 10 numbers ka input lo, sum aur average print karo
+import java.util.Scanner;
+public class T1 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int[] a = new int[10];
+        int sum = 0;
+        for (int i = 0; i &lt; a.length; i++) {
+            a[i] = sc.nextInt();
+            sum += a[i];
+        }
+        System.out.println("Sum = " + sum);
+        System.out.println("Average = " + (sum / 10.0));
+    }
+}
+
+// Q2: Array mein kitne even numbers hain?
+int count = 0;
+for (int x : a) {
+    if (x % 2 == 0) count++;
+}
+System.out.println("Even count = " + count);
+
+// Q3: Ek element search karo (linear search)
+int target = 25, pos = -1;
+for (int i = 0; i &lt; a.length; i++) {
+    if (a[i] == target) { pos = i; break; }
+}
+if (pos == -1) System.out.println("Not found");
+else System.out.println("Found at index " + pos);
+
+// Q4: 2D array ka full print (nested loop)
+int[][] g = {{1,2,3},{4,5,6}};
+for (int r = 0; r &lt; g.length; r++) {
+    for (int c = 0; c &lt; g[r].length; c++) {
+        System.out.print(g[r][c] + " ");
+    }
+    System.out.println();
+}</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>10 integers ka array lo aur <b>sum aur average</b> print karo.</li>
+      <li>Array mein <b>kitne even aur kitne odd</b> numbers hain, count karo.</li>
+      <li>User se ek number lo aur <b>linear search</b> se dhundo — index print karo ya "Not found".</li>
+      <li>3×3 matrix lo aur uska <b>diagonal sum</b> nikalo (<code>g[0][0] + g[1][1] + g[2][2]</code>).</li>
+      <li>Array ko <b>reverse</b> karo — naye array mein ulta copy karke print karo.</li>
+      <li><b>Bonus:</b> Array ka <b>second largest</b> element nikalo (do variables rakho: <code>max</code> aur <code>secondMax</code> — ek hi pass mein karo).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solution Hint (Bonus — second largest)</h3>
+    <pre class="src">int[] a = {12, 45, 7, 89, 33};
+int max = Integer.MIN_VALUE, second = Integer.MIN_VALUE;
+for (int x : a) {
+    if (x &gt; max) {
+        second = max;   // purana champion ab runner-up
+        max = x;
+    } else if (x &gt; second &amp;&amp; x != max) {
+        second = x;
+    }
+}
+System.out.println("Max = " + max + ", Second = " + second);
+// Output: Max = 89, Second = 45</pre>
+    <p>Yaad dilao: <code>Integer.MIN_VALUE</code> ek special constant hai — "sabse chhota possible int".</p>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Array concept + egg tray analogy explain kiya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Declaration, creation aur default values ka demo chalaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Out of bounds crash jaan boojh ke dikhaya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>for vs for-each traversal karwaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>2D array + nested loop ka grid demo chalaya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Max/min, search aur reverse algorithms karwaye</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Index-0 wali baat ko haath se pakad ke samjhao — egg tray ke dabbe number board pe likho aur "0" pe marker se star banao. Ye ek baar pakka hua toh aadha Java DSA aasan ho jata hai.</div>
+  <div class="tip"><b>2.</b> Out of bounds error khud student se karwao — jab wo khud exception dekhega, tab <code>&lt;</code> vs <code>&lt;=</code> kabhi nahi bhulega.</div>
+  <div class="tip"><b>3.</b> Har algorithm ka naam (max, sum, search, reverse) board pe pattern ki tarah rakho — agle 20 din ye patterns baar baar aayenge.</div>
+  <div class="tip"><b>4.</b> 2D array pehle paper pe grid draw karwao, phir code — direct code se 2D confuse karta hai.</div>
+  <div class="tip"><b>5.</b> "Array fixed-size hai" wali line zaroor bolo aur Day 17 ka ArrayList ka hook chhodo — "kal ke din se arrays flexible banenge."</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day5.html"><span class="dir">← PREV</span>Day 5: Loops — for, while, do-while + Patterns</a>
+    <a href="day7.html"><span class="dir">NEXT →</span>Day 7: Strings aur String Methods</a>
+  </div>
+
+  <footer>🅹 PyHero • Day 6 of 30 • Phase 2 shuru — kal "String pool" bolna 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d6-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

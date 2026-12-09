@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 3 — Loops (for &amp; while)  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day3.html">Day 3</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 3 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 3</div>
+    <h1>Loops — Kaam Repeat Karna Seekho 🔁</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Beginner</span>
+      <span class="chip">🎯 for + range(), while, break/continue + 4 Programs</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap Day 2 + "Repeat karna kyu zaroori hai?"</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td><code>for</code> Loop + <code>range()</code></td><td>Board + Code</td></tr>
+    <tr><td>25–40 min</td><td><code>while</code> Loop</td><td>Live coding</td></tr>
+    <tr><td>40–50 min</td><td><code>break</code> / <code>continue</code> / <code>for-else</code></td><td>Live coding</td></tr>
+    <tr><td>50–55 min</td><td>⚠️ Infinite Loop Warning</td><td>Demo</td></tr>
+    <tr><td>55–80 min</td><td>4 Programs (Sum, Factorial, Table, Guessing Game)</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Loop kya hai? 🔄</h3>
+    <div class="speak">"Socho teacher ne saza di — 100 baar 'I will not bunk class' likho. Copy-paste karoge? Python mein hum copy-paste nahi karte — loop likhte hain. Loop ek machine hai: ek baar kaam sikha do, wo use 100 baar repeat kar dega."</div>
+    <p><b>Kya hai (definition):</b> Loop ek programming structure hai jo kisi block of code ko <b>baar-baar (repeat)</b> chalata hai jab tak condition True hai ya sequence khatam nahi hota.</p>
+    <p>👉 Golden rule yaad dilao: <b>for = jab count pata hai, while = jab sirf condition pata hai</b>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: for + range() — Ginti Karne Wala Robot 🤖</h3>
+    <div class="speak">"range(5) ek chhota robot hai jo 0 se ginti shuru karta hai aur <b>5 se pehle</b> ruk jata hai — 0, 1, 2, 3, 4. Dhyan do: 5 shamil hi nahi hota! Ye 'last tak, lekin last nahi' rule Python mein har jagah hai — Day 5 mein slicing mein phir milega."</div>
+    <p>Board pe likhwao: <code>for i in range(5):</code> — "i ek chhota dabba hai jisme robot ki ginti aati hai, har chakkar (iteration) mein nayi value."</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: while — "Jab Tak" Wala Loop ⏳</h3>
+    <div class="speak">"while ka matlab hai 'jab tak'. Jab tak pet nahi bhara, khaate raho. Jab tak condition True hai, loop chalta rahega. Isliye while loop mein ek kaam zaroori hai — har chakkar mein aisi ek line jo condition ke paas <b>le jaye</b> (jaise <code>count += 1</code>), warna loop kabhi nahi rukega."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: break / continue / else — Emergency Exit Aur Skip 🚪</h3>
+    <div class="speak">"<b>break</b> = EMERGENCY EXIT — loop wahin khatam, bahar nikal jao. <b>continue</b> = ye chakkar skip karo, agli ginti pe jao — loop chalta rehta hai. <b>for-else</b> = 'loop ne poora kaam bina rukay (bina break ke) kiya toh else wala code chalao' — jaise sab present hon toh hi aage badhna."</div>
+    <div class="tip">🍬 Prime number check best example hai for-else ka: koi bhi number ne list ko break nahi kiya → else chalega → "prime hai".</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Infinite Loop Warning ⚠️ (yeha zero tolerance hai)</h3>
+    <div class="speak">"Agar while ki condition kabhi False nahi hoti — toh program <b>kabhi nahi rukega</b>. Terminal freeze hoga. Panic mat karna: <b>Ctrl + C</b> dabao, loop tut jayega. Rule: har while loop mein ek line aisi honi chahiye jo condition ko badle."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Loop:</b> A structure that repeats a block of code multiple times.</li>
+      <li><b>Iteration:</b> One single round/pass of a loop.</li>
+      <li><b>range():</b> A function that generates a sequence of numbers (start se lekar stop-1 tak).</li>
+      <li><b>break:</b> Immediately exits the loop.</li>
+      <li><b>continue:</b> Skips the current iteration and jumps to the next one.</li>
+      <li><b>Infinite Loop:</b> A loop that never ends because its condition never becomes False.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. range() Table (yaad karne wali cheez)</h3>
+    <table>
+      <tr><th>Call</th><th>Start</th><th>Stop (excluded)</th><th>Step</th><th>Numbers Generated</th></tr>
+      <tr><td><code>range(5)</code></td><td>0</td><td>5</td><td>1</td><td><code>0 1 2 3 4</code></td></tr>
+      <tr><td><code>range(1, 6)</code></td><td>1</td><td>6</td><td>1</td><td><code>1 2 3 4 5</code></td></tr>
+      <tr><td><code>range(1, 10, 2)</code></td><td>1</td><td>10</td><td>2</td><td><code>1 3 5 7 9</code></td></tr>
+      <tr><td><code>range(5, 0, -1)</code></td><td>5</td><td>0</td><td>-1</td><td><code>5 4 3 2 1</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Syntax Board</h3>
+    <pre class="src">for i in range(5):
+    # count pata hai toh for
+    print(i)
+
+count = 1
+while count &lt;= 5:
+    # sirf condition pata hai toh while
+    print(count)
+    count += 1</pre>
+  </div>
+
+  <div class="card">
+    <h3>D. break / continue / else Table</h3>
+    <table>
+      <tr><th>Keyword</th><th>Kya Karta Hai</th><th>Analogy</th></tr>
+      <tr><td><code>break</code></td><td>Loop turant khatam</td><td>Emergency exit 🚪</td></tr>
+      <tr><td><code>continue</code></td><td>Ye chakkar skip, agli iteration</td><td>Photo skip, agli photo 📸</td></tr>
+      <tr><td><code>else</code></td><td>Loop bina break ke poora chale toh ye chalta hai</td><td>Sab present → aage badho ✅</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – for with range(5)</h3>
+    <pre class="src">for i in range(5):
+    print(i)</pre>
+    <div class="out">0<br>1<br>2<br>3<br>4</div>
+    <p>Poocho: "5 print kyu nahi hua?" — range ka stop excluded hota hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – range Variations (start, stop, step)</h3>
+    <pre class="src">for i in range(1, 6):
+    print(i)                # 1 se 5 tak
+for i in range(1, 10, 2):
+    print(i)                # odd numbers
+for i in range(5, 0, -1):
+    print(i)                # ulta ginti</pre>
+    <div class="out">1<br>2<br>3<br>4<br>5<br>1<br>3<br>5<br>7<br>9<br>5<br>4<br>3<br>2<br>1</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – for Loop on a String (Day 5 ka preview)</h3>
+    <pre class="src">for ch in "PY":
+    print(ch)</pre>
+    <div class="out">P<br>Y</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – while Loop (1 se 5 tak)</h3>
+    <pre class="src">count = 1
+while count &lt;= 5:
+    print(count)
+    count += 1</pre>
+    <div class="out">1<br>2<br>3<br>4<br>5</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – break</h3>
+    <pre class="src">for i in range(1, 10):
+    if i == 4:
+        break
+    print(i)</pre>
+    <div class="out">1<br>2<br>3</div>
+    <p>4 aate hi emergency exit — 4 bhi print nahi hua.</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – continue</h3>
+    <pre class="src">for i in range(1, 6):
+    if i == 3:
+        continue
+    print(i)</pre>
+    <div class="out">1<br>2<br>4<br>5</div>
+  </div>
+
+  <div class="card"><h3>Demo 7 – for-else (Prime Number Check)</h3>
+    <pre class="src">n = 7
+for i in range(2, n):
+    if n % i == 0:
+        print(n, "is not prime")
+        break
+else:
+    print(n, "is prime")</pre>
+    <div class="out">7 is prime</div>
+    <p>Ab <code>n = 9</code> karke chalao → <code>9 is not prime</code> (3 se break hua, else skip).</p>
+  </div>
+
+  <div class="card"><h3>Demo 8 – Infinite Loop (⚠️ pehle commented code dikhao)</h3>
+    <pre class="src"># ⚠️ INFINITE LOOP — isse bina Ctrl+C ke mat chalana!
+# i = 1
+# while i &lt;= 5:
+#     print(i)      # i kabhi badhta hi nahi → 1 hi print hota rahega
+
+# ✅ Fix: loop ke andar i += 1
+i = 1
+while i &lt;= 5:
+    print(i)
+    i += 1</pre>
+    <div class="out">1<br>2<br>3<br>4<br>5</div>
+  </div>
+
+  <div class="card"><h3>Program 1: Sum of 1 to N</h3>
+    <pre class="src">n = int(input("Enter N: "))
+total = 0
+for i in range(1, n + 1):
+    total += i
+print("Sum:", total)</pre>
+    <div class="out">Enter N: 10<br>Sum: 55</div>
+    <div class="tip">🍬 Board pe trace karwao: total = 0 → 1 → 3 → 6 → 10 → 15 → 21 → 28 → 36 → 45 → 55.</div>
+  </div>
+
+  <div class="card"><h3>Program 2: Factorial</h3>
+    <pre class="src">n = int(input("Enter a number: "))
+fact = 1
+for i in range(1, n + 1):
+    fact = fact * i
+print("Factorial:", fact)</pre>
+    <div class="out">Enter a number: 5<br>Factorial: 120</div>
+  </div>
+
+  <div class="card"><h3>Program 3: Multiplication Table</h3>
+    <pre class="src">n = int(input("Which table? "))
+for i in range(1, 11):
+    print(n, "x", i, "=", n * i)</pre>
+    <div class="out">Which table? 7<br>7 x 1 = 7<br>7 x 2 = 14<br>7 x 3 = 21<br>7 x 4 = 28<br>7 x 5 = 35<br>7 x 6 = 42<br>7 x 7 = 49<br>7 x 8 = 56<br>7 x 9 = 63<br>7 x 10 = 70</div>
+  </div>
+
+  <div class="card"><h3>Program 4: Number Guessing Game 🎮</h3>
+    <pre class="src">import random
+secret = random.randint(1, 50)
+tries = 0
+while True:
+    guess = int(input("Guess the number (1-50): "))
+    tries += 1
+    if guess &lt; secret:
+        print("Too low! Try again.")
+    elif guess &gt; secret:
+        print("Too high! Try again.")
+    else:
+        print("Correct! You got it in", tries, "tries.")
+        break</pre>
+    <div class="out">Guess the number (1-50): 25<br>Too low! Try again.<br>Guess the number (1-50): 40<br>Too high! Try again.<br>Guess the number (1-50): 33<br>Correct! You got it in 3 tries.</div>
+    <div class="warn">⚠️ Ye game <code>while True</code> + <code>break</code> ka best example hai — "kabhi mat ruk, jab sahi jawab aaye tab ruk jao".</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td><code>range(5)</code> kaunse numbers dega?</td><td>0 se 4 tak (5 shamil nahi)</td></tr>
+      <tr><td>2</td><td>for aur while kab use kare?</td><td>for — jab count pata hai; while — jab sirf condition pata hai</td></tr>
+      <tr><td>3</td><td>break aur continue mein difference?</td><td>break loop khatam karta hai, continue sirf current chakkar skip karta hai</td></tr>
+      <tr><td>4</td><td>for-else ka else kab chalta hai?</td><td>Jab loop bina break ke poora chal jaye</td></tr>
+      <tr><td>5</td><td>while loop kabhi ruk hi nahi raha — kya karoge?</td><td>Ctrl + C se interrupt karo; loop mein condition badalne wali line check karo</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:55%">Code</th><th>Answer</th></tr>
+      <tr><td><code>for i in range(3): print(i, end=" ")</code></td><td><code>0 1 2</code> (ek hi line mein)</td></tr>
+      <tr><td><code>for i in range(2, 5): print(i)</code></td><td><code>2</code>, <code>3</code>, <code>4</code> (teeno lines)</td></tr>
+      <tr><td><code>total = 0</code> → <code>for i in range(1, 4): total += i</code> → <code>print(total)</code></td><td><code>6</code> (1+2+3)</td></tr>
+      <tr><td><code>for i in range(1, 6):</code> → <code>if i == 2: continue</code> → <code>if i == 4: break</code> → <code>print(i)</code></td><td><code>1</code> aur <code>3</code> (2 skip, 4 pe break)</td></tr>
+      <tr><td><code>i = 5</code> → <code>while i &gt; 0: print(i)</code> — kitni baar chalega?</td><td>Infinite (i kabhi change nahi hota) ⚠️</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:42%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>for i in range(5)</code> → agli line <code>print(i)</code> bina space</td><td>IndentationError — loop ke andar ka code 4 space andar</td></tr>
+      <tr><td><code>While i &lt;= 5:</code></td><td>Capital W — keyword <code>while</code> chhota hona chahiye (NameError)</td></tr>
+      <tr><td><code>for i in range(1, 5):</code> — bina colon</td><td>Line ke end mein <code>:</code> missing (SyntaxError)</td></tr>
+      <tr><td><code>range(1, 5, 0)</code></td><td>Step 0 allowed nahi — ValueError; step 1 rakho</td></tr>
+      <tr><td><code>i = 1</code> → <code>while i &lt;= 5: print(i)</code> — bas itna hi</td><td>Infinite loop — loop ke andar <code>i += 1</code> add karo</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 3 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a loop?</td><td>A structure that repeats a block of code multiple times.</td></tr>
+      <tr><td>2</td><td>What is an iteration?</td><td>One single round/pass of a loop.</td></tr>
+      <tr><td>3</td><td>What does <code>range(1, 6)</code> generate?</td><td>Numbers 1, 2, 3, 4, 5 — start is included, stop is excluded.</td></tr>
+      <tr><td>4</td><td>When do we use while instead of for?</td><td>When the number of repetitions is unknown and we only know the condition to continue.</td></tr>
+      <tr><td>5</td><td>What does break do?</td><td>It immediately exits the loop.</td></tr>
+      <tr><td>6</td><td>What does continue do?</td><td>It skips the current iteration and moves to the next one.</td></tr>
+      <tr><td>7</td><td>What is an infinite loop?</td><td>A loop that never ends because its condition never becomes False.</td></tr>
+      <tr><td>8</td><td>When does loop's else part run?</td><td>Only when the loop finishes completely without hitting break.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: Even numbers 1 to 20
+for i in range(2, 21, 2):
+    print(i)
+
+# Q2: Countdown 10 to 1
+for i in range(10, 0, -1):
+    print(i)
+
+# Q3: Multiples of 5 (5 to 50)
+for i in range(5, 51, 5):
+    print(i)
+
+# Q4: Sum of even numbers 1 to N
+n = int(input("Enter N: "))
+total = 0
+for i in range(2, n + 1, 2):
+    total += i
+print("Sum of even numbers:", total)
+
+# Q5: Name ke characters line by line
+name = input("Enter your name: ")
+for ch in name:
+    print(ch)</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Write a program to print the <b>multiplication table in reverse</b> (from 10 × 1 down to 1 × 1 order).</li>
+      <li>Write a program to find the <b>sum of digits</b> of a number (e.g., 123 → 1+2+3 = 6) using <code>%</code> and <code>//</code>.</li>
+      <li>Write a program to <b>count</b> how many numbers between 1 and N are <b>divisible by 3</b>.</li>
+      <li>Make an <b>ATM PIN program</b> — user gets maximum 3 attempts to enter the correct PIN.</li>
+      <li><b>Bonus:</b> Write a program to <b>reverse a number</b> (123 → 321) using a while loop.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Table in reverse
+n = int(input("Which table? "))
+for i in range(10, 0, -1):
+    print(n, "x", i, "=", n * i)
+
+# 2. Sum of digits
+n = int(input("Enter a number: "))
+total = 0
+while n &gt; 0:
+    total = total + n % 10
+    n = n // 10
+print("Sum of digits:", total)
+
+# 3. Count numbers divisible by 3
+n = int(input("Enter N: "))
+count = 0
+for i in range(1, n + 1):
+    if i % 3 == 0:
+        count += 1
+print("Divisible by 3:", count)
+
+# 4. ATM PIN (3 attempts) — while-else ka use
+correct_pin = "1234"
+attempts = 0
+while attempts &lt; 3:
+    pin = input("Enter PIN: ")
+    if pin == correct_pin:
+        print("Access Granted")
+        break
+    print("Wrong PIN!")
+    attempts += 1
+else:
+    print("Card Blocked")
+
+# Bonus: Reverse a number
+n = int(input("Enter a number: "))
+rev = 0
+while n &gt; 0:
+    rev = rev * 10 + n % 10
+    n = n // 10
+print("Reverse:", rev)</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>for Loop + range()</span></label>
+    <label><input type="checkbox" data-id="c2"><span>range start/stop/step</span></label>
+    <label><input type="checkbox" data-id="c3"><span>while Loop</span></label>
+    <label><input type="checkbox" data-id="c4"><span>break</span></label>
+    <label><input type="checkbox" data-id="c5"><span>continue</span></label>
+    <label><input type="checkbox" data-id="c6"><span>for-else (Prime Example)</span></label>
+    <label><input type="checkbox" data-id="c7"><span>Infinite Loop Warning</span></label>
+    <label><input type="checkbox" data-id="c8"><span>Program: Sum 1 to N</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Program: Factorial</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Program: Multiplication Table</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Program: Guessing Game</span></label>
+    <label><input type="checkbox" data-id="c12"><span>Student Test</span></label>
+    <label><input type="checkbox" data-id="c13"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Loop ki ginti apne ungliyon se karwao — "chakkar 1: i = 0, print 0..." — trace karna hi loops ki asli padhai hai.</div>
+  <div class="tip"><b>2.</b> range(5) se 5 nahi aata — ye wala point baar-baar test karo, exam mein aata hai.</div>
+  <div class="tip"><b>3.</b> Infinite loop ek baar (dhyan se, short timeout ke saath) jaan boojh ke chalao aur Ctrl+C dikhao — darr wahi se khatam hota hai.</div>
+  <div class="tip"><b>4.</b> Sum/factorial mein "dabba shuru mein khaali" (total = 0, fact = 1) bolna — initialization skip karna beginners ki #1 galti hai.</div>
+  <div class="tip"><b>5.</b> Guessing game student se khud banwao — pehla "fun program" motivation 10x badhata hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day2.html"><span class="dir">← PREV</span>Day 2: Conditional Statements</a>
+    <a href="day4.html"><span class="dir">NEXT →</span>Day 4: Nested Loops &amp; Patterns</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 3 of 45 • Kal "Bro Python Day 4" bolna 🔥</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d3-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

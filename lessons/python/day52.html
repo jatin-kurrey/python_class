@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 52 — Properties, Getters/Setters aur Encapsulation the Python Way | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day52.html">Day 52</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 52 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 52 — PHASE 10: OOP MASTERY</div>
+    <h1>Properties, Getters/Setters aur Encapsulation the Python Way</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🧠 Intermediate</span>
+      <span class="chip">🎯 @property + validation + protected data</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap Day 51 + aaj ki problem introduce karo (invalid data)</td><td>Discussion</td></tr>
+    <tr><td>10–20 min</td><td>Encapsulation ka idea + Python ki naming convention (<code>_</code>, <code>__</code>)</td><td>Board</td></tr>
+    <tr><td>20–35 min</td><td><code>@property</code> getter — computed attributes</td><td>Live coding</td></tr>
+    <tr><td>35–55 min</td><td>Setter + validation — error raise karna</td><td>Live coding + error demo</td></tr>
+    <tr><td>55–70 min</td><td>Read-only properties + real use case (Temperature class)</td><td>Live coding</td></tr>
+    <tr><td>70–80 min</td><td>Practice: Student marks validation</td><td>Student practice</td></tr>
+    <tr><td>80–85 min</td><td>Student Test</td><td>Written test</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Problem se shuru karo — Bank ka Cash Counter 💰</h3>
+    <div class="speak">"Ek sawal poochho: bank mein koi seedha cash counter ke peeche ghus ke apne haath se paise utha sakta hai? Nahi! Ek <b>cashier</b> ke through sab hota hai — wo check karta hai signature, balance, rules. Python classes mein bhi yahi problem hoti hai: <code>obj.marks = 500</code> likh diya aur koi rok nahi raha. Aaj hum seekhenge ki data ke aage cashier kaise khada karte hain."</div>
+    <p>Pehle problem LIVE dikhao (Demo 1) — marks 500 set ho jayenge aur program chup rahega. Tab student khud bolega "ye toh galat hai" — wahi aaj ka hook hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Encapsulation — Dabba band karo, control tumhara 📦🔒</h3>
+    <div class="speak">"Encapsulation ka matlab: data aur us data pe chalne wale methods ko ek unit (class) mein bandh do, aur data ko bahar se <b>seedha chhoone se bacha lo</b>. Java/C++ mein iske liye <code>private</code> keyword hota hai. Python ka style alag hai — Python bharosa karta hai programmer pe, isliye wo rokne ke liye <b>conventions + properties</b> use karta hai."</div>
+    <ul>
+      <li><code>name</code> → public: sab jagah se chho sakte ho</li>
+      <li><code>_name</code> → protected (convention): "andar ki cheez hai, bahar se mat chhoo" — Python rokta nahi, <b>warn</b> karta hai</li>
+      <li><code>__name</code> → name mangling: Python naam badal deta hai (<code>_ClassName__name</code>) — galti se override hone se bachata hai</li>
+    </ul>
+    <div class="warn">⚠️ Python mein data kabhi truly private nahi hota — ye convention hai. Interview mein ye line impress karti hai: "Python mein privacy convention se aati hai, compiler se nahi."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: @property — Chalaki wala Trick 🎭</h3>
+    <div class="speak">"Ab sabse pyaari cheez. <code>@property</code> ek magic hai: ek method ko aisa bana deta hai ki use <b>attribute ki tarah</b> call karo — brackets ke bina! <code>s.get_marks()</code> nahi, seedha <code>s.marks</code>. Fayda? Aaj attribute tha, kal calculation karna pada — code change karne pe <b>baaki code tootta nahi</b>."</div>
+    <p>Analogy: <b>Buffet ka juice counter</b> — pehle bottled juice tha (attribute, seedha utha lo). Baad mein fresh squeeze karne lage (calculation), lekin counter pe <b>sevane ka tarika wahi raha</b> — customer ko kuch farak nahi pada. Wahi <code>@property</code> karta hai: interface same, andar ka kaam badal sakta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Setter — Cashier jo Galti Pakadta Hai 🚫</h3>
+    <div class="speak">"Getter ne padhna sikhaya, ab setter likhne ka control dega. <code>@marks.setter</code> ka matlab: jab bhi koi <code>s.marks = 500</code> likhega, mera validation code chalega. 500 galat hai toh hum <code>raise ValueError</code> karenge — Python program ko rokega. Yahi hai Python ka getter/setter — Java jaisa boring <code>getMarks()</code>/<code>setMarks()</code> nahi, clean attribute-style."</div>
+    <ul>
+      <li>Setter mein validation + <code>raise</code> — galat data kabhi andar ghus hi nahi sakta</li>
+      <li>Asli value <code>self._marks</code> (underscore wali) mein save karo — infinite recursion se bachne ke liye</li>
+    </ul>
+    <div class="warn">⚠️ Classic bug: setter ke andar <code>self.marks = value</code> likh diya → setter khud ko hi baar-baar call karega → <code>RecursionError</code>. Hamesha <code>self._marks = value</code> likho.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Read-only + Computed Properties 🧮</h3>
+    <p><b>Read-only:</b> Sirf <code>@property</code> likho, setter mat likho — ab value padh sakte ho, badla nahi. Birthday se <code>age</code> nikalna perfect example hai — age ko koi set nahi kar sakta, wo calculate hoti hai.</p>
+    <p><b>Computed:</b> <code>area</code>, <code>perimeter</code>, <code>fahrenheit</code> — ye variables nahi hain, lekin property ki wajah se attribute jaise dikhte hain. Jab bhi <code>r.w</code> badlega, <code>r.area</code> khud update ho jayegi — kyunki wo har baar fresh calculate hoti hai.</p>
+    <div class="tip">🍬 <b>Rule of thumb:</b> Value agar doosri values se nikal sakti hai, toh store mat karo — property banao. Store karoge toh kabhi sync se bahar ho jayegi.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Encapsulation:</b> Bundling data and the methods that operate on it into one unit, while restricting direct access to internal data.</li>
+      <li><b>Getter:</b> A method that returns the value of a private/protected attribute — in Python, made via <code>@property</code>.</li>
+      <li><b>Setter:</b> A method that validates and assigns a value to a protected attribute — in Python, made via <code>@x.setter</code>.</li>
+      <li><b>Name mangling:</b> Python converts <code>__attr</code> into <code>_ClassName__attr</code> to avoid accidental override in subclasses.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Naming Convention Table</h3>
+    <table>
+      <tr><th>Naam</th><th>Matlab</th><th>Python rokta hai?</th></tr>
+      <tr><td><code>self.marks</code></td><td>Public — sab ke liye</td><td>❌ Nahi</td></tr>
+      <tr><td><code>self._marks</code></td><td>Protected — andar ki cheez (convention)</td><td>❌ Nahi, par "mat chhoo" signal</td></tr>
+      <tr><td><code>self.__marks</code></td><td>Private-ish — name mangling hoti hai</td><td>Partial — naam badal jata hai</td></tr>
+    </table>
+    <p><code>obj.__marks</code> access karne pe: <code>AttributeError</code>. Lekin <code>obj._Student__marks</code> chal jayega — isliye ye "hiding" hai, "security" nahi.</p>
+  </div>
+
+  <div class="card">
+    <h3>C. Property ka Pura Structure (board pe diagram)</h3>
+    <pre class="src">@property
+def marks(self):            # GETTER  — s.marks
+    return self._marks
+
+@marks.setter
+def marks(self, value):     # SETTER  — s.marks = x
+    # validation yahan
+    self._marks = value</pre>
+    <p>Yaad rakho: teeno ka naam <b>same</b> hona chahiye (<code>marks</code>), aur asli storage <code>_marks</code> mein. Getter pehle, setter uske <code>@x.setter</code> se.</p>
+  </div>
+
+  <div class="card">
+    <h3>D. Java vs Python Getter/Setter</h3>
+    <table>
+      <tr><th>Java Style</th><th>Python Style</th></tr>
+      <tr><td><code>s.getMarks()</code></td><td><code>s.marks</code></td></tr>
+      <tr><td><code>s.setMarks(95)</code></td><td><code>s.marks = 95</code></td></tr>
+      <tr><td>Har attribute ke liye 2 methods likhne padte hain</td><td>Pehle plain attribute — zaroorat pade toh property bana lo, code nahi tootta</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Problem: bina protection ke invalid data ghus jata hai</h3>
+    <pre class="src">class Student:
+    def __init__(self, name, marks):
+        self.name = name
+        self.marks = marks
+
+s = Student("Aarav", 88)
+s.marks = 500          # ❌ galat data — par koi rok nahi raha
+s.marks = -20          # ❌ aur ye bhi chale gaya!
+
+print(s.marks)</pre>
+    <div class="out">-20</div>
+    <p><b>Explain:</b> Program crash nahi hua — par data garbage ho gaya. Aise bugs production mein sabse mehnge hote hain. Isi ko fix karna hai aaj.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – @property getter: attribute jaisa dikhne wala method</h3>
+    <pre class="src">class Student:
+    def __init__(self, name, marks):
+        self.name = name
+        self._marks = marks        # protected by convention
+
+    @property
+    def marks(self):
+        return self._marks
+
+s = Student("Aarav", 88)
+print(s.marks)          # method hai, par brackets nahi lage!
+print(s.marks * 2)</pre>
+    <div class="out">88<br>176</div>
+    <p><b>Explain:</b> <code>s.marks</code> lagta hai attribute, par actually <code>marks()</code> method chal raha hai. Yahi <code>@property</code> ka jaadu hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Read-only property: setter nahi toh set nahi</h3>
+    <pre class="src">class Student:
+    def __init__(self, name, marks):
+        self.name = name
+        self._marks = marks
+
+    @property
+    def marks(self):
+        return self._marks
+    # setter likha hi nahi
+
+s = Student("Aarav", 88)
+print(s.marks)
+s.marks = 95          # ❌ setter exist hi nahi karta</pre>
+    <div class="out">88<br><span style="color:var(--red)">AttributeError: property 'marks' of 'Student' object has no setter</span><br>(Python 3.11+; purane versions mein: "can't set attribute")</div>
+    <p><b>Explain:</b> Jo values calculate hoti hain ya bahar se change nahi honi chahiye (jaise <code>age</code> birth year se), unke liye read-only property perfect hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Setter + Validation: ab cashier data check karega</h3>
+    <pre class="src">class Student:
+    def __init__(self, name, marks):
+        self.name = name
+        self.marks = marks        # ye bhi setter call karega!
+
+    @property
+    def marks(self):
+        return self._marks
+
+    @marks.setter
+    def marks(self, value):
+        if not 0 &lt;= value &lt;= 100:
+            raise ValueError("Marks 0 se 100 ke beech hone chahiye")
+        self._marks = value
+
+s = Student("Aarav", 88)
+print(s.marks)
+s.marks = 95
+print(s.marks)
+s.marks = 500        # ❌ ab yahan program rukega</pre>
+    <div class="out">88<br>95<br><span style="color:var(--red)">ValueError: Marks 0 se 100 ke beech hone chahiye</span></div>
+    <p><b>Explain:</b> <code>__init__</code> mein bhi <code>self.marks = marks</code> setter se hi guzra — matlab constructor mein bhi validation active hai. Galat data class mein ghusa hi nahi sakta.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Computed Property: Rectangle ka area khud update hota hai</h3>
+    <pre class="src">class Rectangle:
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    @property
+    def area(self):
+        return self.width * self.height
+
+    @property
+    def perimeter(self):
+        return 2 * (self.width + self.height)
+
+r = Rectangle(4, 5)
+print(r.area)
+print(r.perimeter)
+r.width = 10              # width badli
+print(r.area)             # area khud update!</pre>
+    <div class="out">20<br>18<br>50</div>
+    <p><b>Explain:</b> <code>area</code> store nahi hota — har baar fresh calculate hota hai. Isliye width badalne pe area automatically sahi ho gaya. Agar humne <code>self.area = w*h</code> store kiya hota toh stale (purana) value dikhta.</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Real Use Case: Temperature (getter + setter + computed, teeno ek saath)</h3>
+    <pre class="src">class Temperature:
+    def __init__(self, celsius):
+        self.celsius = celsius          # setter chalega
+
+    @property
+    def celsius(self):
+        return self._celsius
+
+    @celsius.setter
+    def celsius(self, value):
+        if value &lt; -273.15:
+            raise ValueError("Absolute zero se neeche impossible!")
+        self._celsius = value
+
+    @property
+    def fahrenheit(self):               # computed, read-only
+        return self._celsius * 9 / 5 + 32
+
+t = Temperature(25)
+print(t.celsius, t.fahrenheit)
+t.celsius = 100
+print(t.fahrenheit)
+t.celsius = -300       # ❌ physics tod rahe ho!</pre>
+    <div class="out">25 77.0<br>212.0<br><span style="color:var(--red)">ValueError: Absolute zero se neeche impossible!</span></div>
+    <p><b>Explain:</b> Ye interview favourite pattern hai — ek attribute ke liye validation (celsius) aur ek computed derived value (fahrenheit). Note karo: <code>77.0</code> float aaya kyunki <code>9 / 5</code> float division hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <p><b>Q:</b> Sir, jab Python data private nahi karta, toh encapsulation ka koi matlab nahi?<br>
+    <b style="color:var(--green)">A:</b> Matlab bahut hai. Encapsulation ka asli goal chhupana nahi — <b>control</b> hai. Property se hum decide karte hain ki data kaise padha aur likha jayega. Python ka philosophy: "We're all consenting adults here" — conventions follow karo, properties se guard karo.</p>
+
+    <p><b>Q:</b> <code>_marks</code> aur <code>__marks</code> mein practically kya use karoon?<br>
+    <b style="color:var(--green)">A:</b> 95% cases mein single underscore <code>_marks</code> kaafi hai — ye community standard hai. Double underscore tab use karo jab subclass mein accidental name clash ka risk ho. Zyada <code>__</code> likhne se debugging mushkil ho jati hai.</p>
+
+    <p><b>Q:</b> Setter ke andar <code>self.marks = value</code> kyu nahi likhna?<br>
+    <b style="color:var(--green)">A:</b> Kyunki wo line phir se setter ko call karegi, jo phir khud ko call karega... infinite loop → <code>RecursionError</code>. Isliye setter ke andar hamesha alag naam (<code>self._marks</code>) use karo.</p>
+
+    <p><b>Q:</b> Kya property ke getter mein bhi validation/logic daal sakte hain?<br>
+    <b style="color:var(--green)">A:</b> Haan! Getter sirf <code>return self._x</code> hi nahi hota — calculation, formatting, caching kuch bhi ho sakta hai. Bas rule: getter ko fast aur side-effect-free rakho (getter mein print ya data change mat karo).</p>
+
+    <p><b>Q:</b> Property bana ne se class ki speed pe asar padta hai?<br>
+    <b style="color:var(--green)">A:</b> Ek chhota function call overhead add hota hai, par practical code mein negligible hai. Readability aur safety ke saamne ye cost worth it hai.</p>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test — Day 52 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Total: 10 marks</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:40%">Question</th><th style="width:10%">Marks</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>Encapsulation ek line mein define karo.</td><td>2</td><td>Data aur uske methods ko ek unit mein bandhna aur internal data ko direct access se restrict karna.</td></tr>
+      <tr><td>2</td><td><code>_x</code> aur <code>__x</code> mein kya difference hai?</td><td>2</td><td><code>_x</code> = protected convention (warning), <code>__x</code> = name mangling (<code>_ClassName__x</code> ban jata hai).</td></tr>
+      <tr><td>3</td><td><code>@property</code> decorated method ko kaise call karte hain?</td><td>2</td><td>Attribute ki tarah, brackets ke bina: <code>obj.marks</code></td></tr>
+      <tr><td>4</td><td>Setter ke andar <code>self.marks = value</code> likhne se kya hoga?</td><td>2</td><td>Infinite recursion — setter khud ko baar-baar call karega → <code>RecursionError</code>. <code>self._marks</code> likhna chahiye.</td></tr>
+      <tr><td>5</td><td>Read-only property kaise banate hain?</td><td>2</td><td>Sirf <code>@property</code> getter define karo, koi <code>@x.setter</code> nahi — set karne pe AttributeError aayega.</td></tr>
+    </table>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek <code>BankAccount</code> class banao jisme <code>balance</code> property ho — setter mein negative deposit reject ho (<code>ValueError</code>) aur balance kabhi 0 se neeche nahi ja sakta.</li>
+      <li>Ek <code>Person</code> class banao jisme <code>age</code> setter 0–150 ke beech value accept kare, warna error de.</li>
+      <li><code>Person</code> mein read-only property <code>is_senior</code> banao jo <code>True</code> return kare agar age &gt;= 60.</li>
+      <li>Ek <code>Product</code> class banao: <code>price</code> aur <code>discount_percent</code> (0–90 validated) attributes, aur read-only computed property <code>final_price</code> jo discounted price de.</li>
+      <li><b>Bonus (challenging):</b> <code>Email</code> class banao jisme <code>address</code> setter email mein <code>@</code> aur <code>.</code> check kare (basic validation), aur read-only properties <code>username</code> aur <code>domain</code> ho jo <code>@</code> ke left/right part return karein.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. BankAccount
+class BankAccount:
+    def __init__(self, balance):
+        self.balance = balance
+
+    @property
+    def balance(self):
+        return self._balance
+
+    @balance.setter
+    def balance(self, value):
+        if value &lt; 0:
+            raise ValueError("Balance negative nahi ho sakta")
+        self._balance = value
+
+acc = BankAccount(1000)
+acc.balance = 500
+print(acc.balance)      # 500
+# acc.balance = -50     # ValueError
+
+# 2 + 3. Person
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    @property
+    def age(self):
+        return self._age
+
+    @age.setter
+    def age(self, value):
+        if not 0 &lt;= value &lt;= 150:
+            raise ValueError("Age 0-150 ke beech do")
+        self._age = value
+
+    @property
+    def is_senior(self):
+        return self._age &gt;= 60
+
+p = Person("Ramesh", 65)
+print(p.is_senior)      # True
+
+# 4. Product
+class Product:
+    def __init__(self, price, discount_percent):
+        self.price = price
+        self.discount_percent = discount_percent
+
+    @property
+    def discount_percent(self):
+        return self._discount
+
+    @discount_percent.setter
+    def discount_percent(self, value):
+        if not 0 &lt;= value &lt;= 90:
+            raise ValueError("Discount 0-90% allowed")
+        self._discount = value
+
+    @property
+    def final_price(self):
+        return self.price * (100 - self._discount) / 100
+
+pr = Product(1000, 20)
+print(pr.final_price)   # 800.0
+
+# 5. Bonus: Email
+class Email:
+    def __init__(self, address):
+        self.address = address
+
+    @property
+    def address(self):
+        return self._address
+
+    @address.setter
+    def address(self, value):
+        if "@" not in value or "." not in value.split("@")[-1]:
+            raise ValueError("Valid email do")
+        self._address = value
+
+    @property
+    def username(self):
+        return self._address.split("@")[0]
+
+    @property
+    def domain(self):
+        return self._address.split("@")[1]
+
+e = Email("aarav@gmail.com")
+print(e.username)   # aarav
+print(e.domain)     # gmail.com</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Invalid data wali problem khud run karke dekhi (Demo 1)</span></label>
+    <label><input type="checkbox" data-id="c2"><span>_x aur __x ka difference board pe likh ke samjha</span></label>
+    <label><input type="checkbox" data-id="c3"><span>@property getter + setter with validation khud likha</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Read-only property bana ke set karne pe error dekha</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Computed property (area/fahrenheit) ka demo khud chalaya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student Test 8+ marks pe clear kiya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day51.html"><span class="dir">← PREV</span>Day 51: Class vs Instance Attributes, classmethod &amp; staticmethod</a>
+    <a href="day53.html"><span class="dir">NEXT →</span>Day 53: Dunder/Magic Methods — Operator Overloading</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 52 of 90 • Encapsulation the Python way — property hi sab kuch hai 🔥</footer>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d52-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

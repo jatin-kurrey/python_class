@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 6 — f-Strings &amp; Output Formatting  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day6.html">Day 6</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 6 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 6</div>
+    <h1>f-Strings &amp; Output Formatting — Sundar Output 🎀</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Beginner</span>
+      <span class="chip">🎯 f-strings, Precision, Alignment + Receipt/Table</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap Day 5 + "3 tarike print karne ke"</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>f-string basics + expression in <code>{}</code></td><td>Live coding</td></tr>
+    <tr><td>25–35 min</td><td>Precision (<code>:.2f</code>)</td><td>Live coding</td></tr>
+    <tr><td>35–50 min</td><td>Alignment (<code>&lt;</code>, <code>&gt;</code>, <code>^</code>) + <code>:</code>, <code>%</code></td><td>Live coding</td></tr>
+    <tr><td>50–60 min</td><td>Slicing Revision (Day 5)</td><td>Board + Code</td></tr>
+    <tr><td>60–85 min</td><td>Programs: Receipt Printing + Formatted Table</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: f-string kya hai? 🪄</h3>
+    <div class="speak">"Aaj tak hum <code>print('Hello', name)</code> likhte the — comma, space, quotes ka jhanjhat. f-string mein bas string ke aage <b>f</b> lagao aur <code>{ }</code> ke andar seedha variable likho. Python khud sab jod dega. f ka matlab hai 'formatted'."</div>
+    <p><b>Kya hai (definition):</b> An f-string is a string prefixed with <code>f</code> in which variables and expressions written inside curly braces <code>{}</code> are replaced by their values.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Curly Braces — Khidri Wali Khidki 🪟</h3>
+    <div class="speak">"<code>{ }</code> ko string ki deewar mein lagi khidki bolo — khidri khulti hai, variable andar se jhalak dikhata hai, aur uski <b>value</b> bahar aa jati hai. Khidri ke andar sirf variable nahi — pura calculation bhi kar sakte ho, jaise <code>{age + 1}</code>."</div>
+    <div class="warn">⚠️ Agar <b>f bhool gaye</b> toh <code>{name}</code> as it is print ho jayega — braces ke saath. Ye live dikhao, sabse common galti hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Precision — <code>:.2f</code> 🎯</h3>
+    <div class="speak">"<code>{pi:.2f}</code> bolta hai — decimal point ke baad <b>sirf 2 digits</b> dikhao, rounding Python khud karega. Ye bill aur marks printing mein roz kaam aata hai — <code>3.14159265</code> jagah <code>3.14</code> saaf dikhta hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Alignment — Copy Ka Margin 📏</h3>
+    <div class="speak">"<code>:&lt;10</code> matlab column ki chaurai (width) 10 aur text <b>left</b> — jaise copy mein left margin se likhte hain. <code>:&gt;10</code> matlab <b>right</b> (numbers ke liye), <code>:^10</code> matlab <b>center</b> (title ke liye). Table bina alignment ke toh kachra lagta hai!"</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Slicing Revision — Day 5 Wapas 🧠</h3>
+    <div class="speak">"Formatting ka dupatta odhne se pehle Day 5 ka slicing ek baar dohra lo — aaj ke table programs mein index aur slicing dono ka use hoga. Mantra wahi: <b>last tak, lekin last nahi</b>."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Print Karne Ke 3 Tarike (comparison)</h3>
+    <table>
+      <tr><th>Method</th><th>Example</th><th>Output</th><th>Verdict</th></tr>
+      <tr><td>Comma se</td><td><code>print("Age:", age)</code></td><td><code>Age: 20</code></td><td>Chalta hai, par jodne mein problem</td></tr>
+      <tr><td>+ se (concat)</td><td><code>print("Age: " + str(age))</code></td><td><code>Age: 20</code></td><td>str() likhna padta hai — bhaari</td></tr>
+      <tr><td><b>f-string</b></td><td><code>print(f"Age: {age}")</code></td><td><code>Age: 20</code></td><td>✅ Sabse clean — yahi use karo</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>B. Format Specifier Anatomy</h3>
+    <pre class="src">{value:align width . precision type}
+{marks:&gt;10.2f}    # right align, width 10, 2 decimal, float</pre>
+    <table>
+      <tr><th>Spec</th><th>Matlab</th><th>Example (input)</th><th>Output</th></tr>
+      <tr><td><code>:.2f</code></td><td>2 decimal (float)</td><td><code>f"{3.14159:.2f}"</code></td><td><code>3.14</code></td></tr>
+      <tr><td><code>:d</code></td><td>Integer</td><td><code>f"{7:03d}"</code></td><td><code>007</code></td></tr>
+      <tr><td><code>:&lt;10</code></td><td>Left align, width 10</td><td><code>f"{'hi':&lt;10}|"</code></td><td><code>hi&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|</code></td></tr>
+      <tr><td><code>:&gt;10</code></td><td>Right align, width 10</td><td><code>f"{'hi':&gt;10}"</code></td><td><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hi</code></td></tr>
+      <tr><td><code>:^10</code></td><td>Center, width 10</td><td><code>f"{'hi':^10}"</code></td><td><code>&nbsp;&nbsp;&nbsp;&nbsp;hi&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></td></tr>
+      <tr><td><code>:,</code></td><td>Thousand separator</td><td><code>f"{1000000:,}"</code></td><td><code>1,000,000</code></td></tr>
+      <tr><td><code>:.1%</code></td><td>Percent format</td><td><code>f"{0.856:.1%}"</code></td><td><code>85.6%</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Slicing Revision Table — s = "PROGRAMMING"</h3>
+    <table>
+      <tr><th>Expression</th><th>Result</th><th>Explanation</th></tr>
+      <tr><td><code>s[0:6]</code></td><td><code>PROGRA</code></td><td>Index 0–5 (6 excluded)</td></tr>
+      <tr><td><code>s[-4:]</code></td><td><code>MING</code></td><td>Piche ke 4 characters</td></tr>
+      <tr><td><code>s[::2]</code></td><td><code>PORMIG</code></td><td>Har dusra character</td></tr>
+      <tr><td><code>s[::-1]</code></td><td><code>GNIMMARGORP</code></td><td>Pura reverse</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – f-string Basics</h3>
+    <pre class="src">name = "Rahul"
+age = 20
+print(f"My name is {name} and I am {age} years old")
+print(f"Next year I will be {age + 1}")</pre>
+    <div class="out">My name is Rahul and I am 20 years old<br>Next year I will be 21</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Expression Inside Braces</h3>
+    <pre class="src">a, b = 10, 3
+print(f"{a} + {b} = {a + b}")
+print(f"{a} / {b} = {a / b:.2f}")</pre>
+    <div class="out">10 + 3 = 13<br>10 / 3 = 3.33</div>
+    <div class="tip">🍬 Day 1 yaad karo — <code>10 / 3</code> ne <code>3.333...</code> diya tha; aaj <code>:.2f</code> se <code>3.33</code> saaf.</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Precision</h3>
+    <pre class="src">pi = 3.14159265
+print(f"{pi:.2f}")
+print(f"{pi:.4f}")</pre>
+    <div class="out">3.14<br>3.1416</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Alignment</h3>
+    <pre class="src">print(f"{'Left':&lt;10}|")
+print(f"{'Right':&gt;10}|")
+print(f"{'Mid':^10}|")</pre>
+    <div class="out">Left&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Right|<br>&nbsp;&nbsp;&nbsp;Mid&nbsp;&nbsp;&nbsp;&nbsp;|</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Number Formatting Tricks</h3>
+    <pre class="src">n = 1000000
+print(f"{n:,}")
+print(f"{7:03d}")
+print(f"{0.856:.1%}")</pre>
+    <div class="out">1,000,000<br>007<br>85.6%</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Slicing Revision (Day 5)</h3>
+    <pre class="src">s = "PROGRAMMING"
+print(s[0:6])
+print(s[-4:])
+print(s[::2])
+print(s[::-1])</pre>
+    <div class="out">PROGRA<br>MING<br>PORMIG<br>GNIMMARGORP</div>
+  </div>
+
+  <div class="card"><h3>Program 1: Receipt Printing 🧾</h3>
+    <pre class="src">print("=" * 30)
+print(f"{'PYCOURSE STORE':^30}")
+print("=" * 30)
+print(f"{'Item':&lt;15}{'Price(Rs.)':&gt;12}")
+print("-" * 30)
+print(f"{'Notebook':&lt;15}{60:&gt;12}")
+print(f"{'Pen':&lt;15}{15:&gt;12}")
+print(f"{'Pencil Box':&lt;15}{120:&gt;12}")
+print("-" * 30)
+print(f"{'Total':&lt;15}{60 + 15 + 120:&gt;12}")</pre>
+    <div class="out">==============================<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PYCOURSE&nbsp;STORE<br>==============================<br>Item&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Price(Rs.)<br>------------------------------<br>Notebook&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;60<br>Pen&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;15<br>Pencil&nbsp;Box&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;120<br>------------------------------<br>Total&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;195</div>
+    <div class="tip">🍬 Ye shop bill jaisa dikhta hai — items left, prices right. Alignment ka asli maza yahi hai.</div>
+  </div>
+
+  <div class="card"><h3>Program 2: Formatted Table (Marks + Grade)</h3>
+    <pre class="src">name1, marks1 = "Amit", 87.5
+name2, marks2 = "Priya", 92.5
+name3, marks3 = "Rohan", 78.0
+print(f"{'Name':&lt;10}{'Marks':&gt;8}{'Grade':&gt;8}")
+print("-" * 26)
+print(f"{name1:&lt;10}{marks1:&gt;8.1f}{'A':&gt;8}")
+print(f"{name2:&lt;10}{marks2:&gt;8.1f}{'A':&gt;8}")
+print(f"{name3:&lt;10}{marks3:&gt;8.1f}{'C':&gt;8}")</pre>
+    <div class="out">Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Marks&nbsp;&nbsp;&nbsp;Grade<br>--------------------------<br>Amit&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;87.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A<br>Priya&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;92.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A<br>Rohan&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;78.0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;C</div>
+    <div class="warn">⚠️ Grades abhi manually likhe hain (focus formatting pe) — Day 2 ke if-else se ise khud calculate kar sakte ho.</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>f-string mein f ka matlab?</td><td>Formatted — string ke andar variables directly use ho sakte hain</td></tr>
+      <tr><td>2</td><td><code>{age + 1}</code> allowed hai?</td><td>Haan — braces ke andar koi bhi expression chal jata hai</td></tr>
+      <tr><td>3</td><td><code>:.2f</code> kya karta hai?</td><td>Decimal point ke baad 2 digits dikhata hai (rounding ke saath)</td></tr>
+      <tr><td>4</td><td><code>:&gt;10</code> aur <code>:^10</code> mein difference?</td><td>&gt; right align, ^ center — dono width 10 mein</td></tr>
+      <tr><td>5</td><td>Bade number mein comma lagane ke liye?</td><td><code>:{value:,}</code> — jaise <code>f"{1000000:,}"</code> → 1,000,000</td></tr>
+      <tr><td>6</td><td><code>s[::-1]</code> kya karta hai? (Day 5)</td><td>Pura string reverse</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:55%">Code</th><th>Answer</th></tr>
+      <tr><td><code>print(f"{5}")</code></td><td><code>5</code></td></tr>
+      <tr><td><code>print(f"{5 * 2}")</code></td><td><code>10</code></td></tr>
+      <tr><td><code>print(f"{{hello}}")</code></td><td><code>{hello}</code> (doubled braces = literal braces)</td></tr>
+      <tr><td><code>x = 3.14159</code> → <code>print(f"{x:.2f}")</code></td><td><code>3.14</code></td></tr>
+      <tr><td><code>print(f"{'hi':&gt;5}")</code></td><td><code>&nbsp;&nbsp;&nbsp;hi</code> (3 spaces + hi)</td></tr>
+      <tr><td><code>print(f"{10:&gt;5}{20:&gt;5}")</code></td><td><code>&nbsp;&nbsp;&nbsp;10&nbsp;&nbsp;&nbsp;20</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:42%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>name = "Amit"</code> → <code>print(f"Name: name")</code></td><td>Braces bhool gaye — <code>f"Name: {name}"</code> warna "name" text print hoga</td></tr>
+      <tr><td><code>age = 20</code> → <code>print("Age: {age}")</code></td><td>f prefix missing — braces literal print honge; <code>print(f"Age: {age}")</code></td></tr>
+      <tr><td><code>print(f"Total: {total")</code></td><td>Closing brace <code>}</code> missing — SyntaxError</td></tr>
+      <tr><td><code>d = {"name": "Amit"}</code> → <code>print(f"{d["name"]}")</code></td><td>Same quotes andar-bahar — fix: <code>f"{d['name']}"</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 6 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is an f-string?</td><td>A string prefixed with f in which variables/expressions inside {} are replaced by their values.</td></tr>
+      <tr><td>2</td><td>What does <code>:.2f</code> do?</td><td>Formats a number to exactly 2 decimal places (with rounding).</td></tr>
+      <tr><td>3</td><td>What does <code>:&gt;10</code> mean?</td><td>Right-align the value in a field of width 10.</td></tr>
+      <tr><td>4</td><td>What does <code>:^10</code> mean?</td><td>Center the value in a field of width 10.</td></tr>
+      <tr><td>5</td><td>What does <code>:.1%</code> do?</td><td>Converts the value to percentage with 1 decimal (0.856 → 85.6%).</td></tr>
+      <tr><td>6</td><td>f-string vs comma printing — kya better hai?</td><td>f-string is cleaner: no str() conversion, no extra spaces, expressions allowed inside.</td></tr>
+      <tr><td>7</td><td>1000000 ko 1,000,000 kaise dikhayein?</td><td>Using the comma specifier: <code>f"{1000000:,}"</code>.</td></tr>
+      <tr><td>8</td><td><code>s[::-1]</code> kya karta hai?</td><td>Returns the reversed string (Day 5 slicing revision).</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: Percentage with 2 decimals
+marks = float(input("Enter percentage: "))
+print(f"Percentage: {marks:.2f}%")
+
+# Q2: Squares table (aligned)
+print(f"{'Number':&lt;10}{'Square':&gt;10}")
+print("-" * 20)
+print(f"{1:&lt;10}{1:&gt;10}")
+print(f"{2:&lt;10}{4:&gt;10}")
+print(f"{3:&lt;10}{9:&gt;10}")
+print(f"{4:&lt;10}{16:&gt;10}")
+print(f"{5:&lt;10}{25:&gt;10}")
+
+# Q3: Celsius to Fahrenheit table
+print(f"{'Celsius':&gt;10}{'Fahrenheit':&gt;15}")
+for c in range(0, 41, 10):
+    print(f"{c:&gt;10}{c * 9 / 5 + 32:&gt;15.1f}")
+
+# Q4: Slicing practice — s = "MAHARASHTRA"
+s = "MAHARASHTRA"
+print(s[0:3])    # MAH
+print(s[-6:])    # ASHTRA
+print(s[::3])    # MASR
+print(s[::-1])   # ARTHSARAHAM
+
+# Q5: Banner (centered)
+name = "PYCOURSE"
+width = 20
+print("=" * width)
+print(f"{name:^{width}}")
+print("=" * width)</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Make a bill for 1 item with <b>18% GST</b> — price, GST aur total sab <code>:.2f</code> ke saath, aligned columns mein.</li>
+      <li>Print any multiplication table with <b>right-aligned columns</b> (hint: <code>{n * i:&gt;4}</code>).</li>
+      <li>Print a table of <b>area of circles</b> for radius 1 to 5 (pi = 22/7) with 2 decimals.</li>
+      <li>Given <code>s = "ENGINEERING"</code>, write the output of: <code>s[2:6]</code>, <code>s[-5:]</code>, <code>s[::2]</code>, <code>s[::-1]</code> <b>without running</b> — phir check karo.</li>
+      <li><b>Bonus:</b> Ek <b>centered banner</b> banao jisme apna naam aur uske upar-neeche <code>=</code> ki line ho.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. GST bill
+item = input("Item name: ")
+price = float(input("Price: "))
+gst = price * 0.18
+total = price + gst
+print(f"{'Item':&lt;12}{'Price':&gt;10}{'GST':&gt;10}{'Total':&gt;10}")
+print("-" * 42)
+print(f"{item:&lt;12}{price:&gt;10.2f}{gst:&gt;10.2f}{total:&gt;10.2f}")
+
+# 2. Right-aligned table
+n = int(input("Which table? "))
+for i in range(1, 11):
+    print(f"{n} x {i:&gt;2} = {n * i:&gt;4}")
+
+# 3. Circle areas (pi = 22/7)
+pi = 22 / 7
+print(f"{'Radius':&gt;8}{'Area':&gt;12}")
+print("-" * 20)
+for r in range(1, 6):
+    area = pi * r * r
+    print(f"{r:&gt;8}{area:&gt;12.2f}")
+
+# 4. ENGINEERING answers (pehle likho, phir run karo)
+s = "ENGINEERING"
+print(s[2:6])     # GINE
+print(s[-5:])     # ERING
+print(s[::2])     # EGNEIG
+print(s[::-1])    # GNIREENIGNE
+
+# Bonus: Name banner
+name = input("Enter your name: ")
+width = len(name) + 10
+print("=" * width)
+print(f"{name:^{width}}")
+print("=" * width)</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>f-string Basics</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Expression Inside Braces</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Precision (: .2f)</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Alignment (&lt; &gt; ^)</span></label>
+    <label><input type="checkbox" data-id="c5"><span>, (comma) aur % Specifiers</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Slicing Revision</span></label>
+    <label><input type="checkbox" data-id="c7"><span>Program: Receipt Printing</span></label>
+    <label><input type="checkbox" data-id="c8"><span>Program: Formatted Table</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Student Test</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> f bhoolne wali galti live dikhao — <code>print("Age: {age}")</code> ka asli output dekhne ke baad student kabhi nahi bhoolta.</div>
+  <div class="tip"><b>2.</b> Receipt program pehle kachra jaisa (comma wala) banwao, phir f-string se sundar — transformation hi lesson hai.</div>
+  <div class="tip"><b>3.</b> Alignment samjhane ke liye notebook pe graph bana ke dikhao — width ka matlab fixed dabba (box).</div>
+  <div class="tip"><b>4.</b> <code>:.2f</code> sirf dikhawa hai — asli value change nahi hoti. Ye point clear karo, warna maths wale confuse honge.</div>
+  <div class="tip"><b>5.</b> Q4 jaisa "pehle likho, phir check karo" wala slicing test har week lo — Day 5 ka concept pakka hota hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day5.html"><span class="dir">← PREV</span>Day 5: Strings</a>
+    <a href="day7.html"><span class="dir">NEXT →</span>Day 7: Lists</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 6 of 45 • Kal "Bro Python Day 7" bolna 🔥</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d6-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 10 — Constructors, this keyword aur Object Lifecycle | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day10.html">Day 10</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 10 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 10</div>
+    <h1>Constructors, this keyword aur Object Lifecycle</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 25 min</span>
+      <span class="chip">🌱 Phase 2 — Core Java</span>
+      <span class="chip">🎯 Default + parameterized constructor, this, object lifecycle</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap Day 9 + "object ko ready kyun karna hai?"</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Constructor kya hai — rules (naam, no return type)</td><td>Board + Demo</td></tr>
+    <tr><td>25–40 min</td><td>Default constructor — Java ka freebie</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>Parameterized constructor + overloading recap</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td><code>this</code> keyword — shadowing problem</td><td>Board + Demo</td></tr>
+    <tr><td>70–85 min</td><td>Object lifecycle + practice + test</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Kal ki problem — object paida hua, par khaali 🍼</h3>
+    <div class="speak">"Kal humne <code>new Student()</code> se object banaya, phir <b>ek-ek karke</b> fields set kiye — <code>s1.name = ...</code>, <code>s1.age = ...</code>. Agar bhool gaye set karna? Naam <code>null</code>, age <code>0</code> — aadha-adhoora object ghoom raha hai program mein. Aaj seekhenge object ko <b>paida hote hi ready</b> banana — jaise hospital mein naya born baby ko turant naam aur tag de dete hain, khaali nahi chhodte."</div>
+    <p>Board pe likho: <b>Constructor = object banate waqt chalne wala special method.</b></p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Constructor ke 3 Rules — ID Card Analogy 🪪</h3>
+    <div class="speak">"Constructor class ka <b>ID card banane wala</b> hai — jo bhi naam, jo bhi details, banate waqt hi likhe jate hain. Teen pakke rules yaad rakho: <b>1)</b> Constructor ka naam <b>class ke naam ke barabar</b> hota hai — capital letters samet. <b>2)</b> Uska koi <b>return type nahi</b> hota — void bhi nahi. <b>3)</b> Tum <code>new</code> likhte hi wo <b>apne aap call</b> hota hai — tumhe alag se call nahi karna."</div>
+    <pre class="src">class Student {
+    Student() {                      // naam = class naam, no return type
+        System.out.println("Object ban gaya!");
+    }
+}</pre>
+    <div class="warn">⚠️ <code>void Student()</code> likha toh wo constructor nahi raha — wo ek normal method hai jo kabhi call nahi hogi. Sabse chhota dikhne wala, sabse bada trap.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Default Constructor — Free Gift 🎁</h3>
+    <div class="speak">"Ab tak tumne constructor likha hi nahi, phir bhi <code>new Student()</code> chal kaise gaya? Kyunki Java ek <b>free gift</b> deta hai — <b>default constructor</b>. Tumne nahi likha toh Java khud ek khaali wala bana deta hai. Lekin jaise hi <b>tum khud ek constructor likhoge</b>, gift wapas chala jayega!"</div>
+    <p>Live demo karo: parameterized constructor likho, phir <code>new Student()</code> (bina arguments) chalao — <b>compile error</b>. Ye surprise class ka pehla aha-moment hai.</p>
+    <div class="tip">🍬 Rule ek line mein: "<b>Gift tab tak hai, jab tak tum kuch nahi likhte.</b>" Chahiye toh dono khud likho — aur wo overloading hai, kal ka concept!</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Parameterized Constructor — Form Se Admission 📝</h3>
+    <div class="speak">"School admission mein form bhar ke dete ho — naam, age pehle se likha aata hai. Parameterized constructor wahi form hai: <code>new Student("Aarav", 20)</code> — object <b>banate hi poori details</b> ke saath. Alag-alag forms = alag-alag constructors — yaad hai Day 8 ka overloading? Constructors bhi overload hote hain!"</div>
+    <pre class="src">Student() { }                              // khaali form
+Student(String n, int a) {                 // bhara form
+    name = n;
+    age = a;
+}</pre>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: this keyword — "Mera Wala" 🙋</h3>
+    <div class="speak">"Ab ek confusion aayegi. Constructor ka parameter bhi <code>name</code> hai aur field bhi <code>name</code> — Java kaise jane kaunsa kiska hai? Isliye hum bolte hain: <code>this.name</code> matlab '<b>IS object ka</b> naam'. <code>this</code> = 'main khud, jo object abhi ban raha hai'. Jaise form mein likhte hain 'Mera Naam: ___' — <code>this</code> wahi 'mera' hai."</div>
+    <pre class="src">Student(String name, int age) {
+    this.name = name;    // field = parameter
+    this.age = age;
+}</pre>
+    <div class="warn">⚠️ <code>name = name;</code> likha toh parameter hi parameter ko assign hua — field kabhi set nahi hui, aur Java bina shikayat chal jayega! Silent bug — isliye <code>this</code> ki aadat aaj se daalo.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Shadowing — Do Same Naam Wale Log 👥</h3>
+    <div class="speak">"Class mein ek room hai jisme <code>name</code> naam ka tag hai (field). Constructor ke andar ek chhota table hai jisme bhi <code>name</code> tag hai (parameter). Andar se <code>name</code> bolo toh <b>paas wala table wala</b> sunega — paas wala chhaya hua hai, isko <b>shadowing</b> kehte hain. Bahar wale ko bulana ho toh poori tarah bolo: <code>this.name</code>."</div>
+    <p>Board pe do nested boxes draw karo — bahar bada box (class/field), andar chhota (parameter). Chhote wale ko arrow se cover karo: "shadow".</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Object Lifecycle — Janm se Jeevan, phir Viday 🔄</h3>
+    <div class="speak">"Object ki zindagi teen stage ki hai. <b>1) Creation</b> — <code>new</code> bola, constructor chala, memory mili. <b>2) Use</b> — dot se fields padho, methods chalao. <b>3) Destruction</b> — jab koi reference us object ko yaad na rakhe, Java ka <b>Garbage Collector</b> aake use saaf kar deta hai. Tumhe <code>delete</code> jaisa kuch likhne ki zaroorat nahi — Java ka safai wala khud aata hai."</div>
+    <p>C++ wale friend se comparison karo: "C++ mein programmer khud memory delete karta hai aur aksar bhool jata hai — memory leak. Java mein GC hai, isliye ye tension nahi." (Detail Day 56-level nahi chahiye — bas idea.)</p>
+    <div class="tip">🍬 <code>null</code> assign karna — <code>s1 = null;</code> — matlab "main is object ko yaad nahi rakhunga". Sab references chhut gaye toh object GC ke liye eligible.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Constructor:</b> A special method that has the same name as the class, no return type, and runs automatically when an object is created with <code>new</code>.</li>
+      <li><b>Default Constructor:</b> The no-argument constructor the compiler provides only when the class has no constructor at all.</li>
+      <li><b>Parameterized Constructor:</b> A constructor that accepts arguments to initialize the object's fields at creation time.</li>
+      <li><b>this:</b> A reference to the current object — used to distinguish fields from parameters with the same name.</li>
+      <li><b>Shadowing:</b> Jab local variable/parameter ka naam field jaisa ho, toh andar se naam bolne pe paas wala (local) milta hai.</li>
+      <li><b>Garbage Collection:</b> JVM ka automatic process jo un objects ki memory free karta hai jinhe koi reference point nahi karta.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Constructor Rules Card</h3>
+    <ol>
+      <li>Naam = class ka naam, <b>exactly</b> (capital samet)</li>
+      <li>Koi return type nahi — <code>void</code> bhi nahi</li>
+      <li><code>new</code> ke saath <b>automatic</b> call hota hai</li>
+      <li>Overload ho sakta hai — alag parameter lists</li>
+      <li>Ek constructor likha toh default gift <b>khatam</b></li>
+    </ol>
+    <pre class="src">class Student {
+    String name;
+    int age;
+
+    Student() {                     // no-arg
+        name = "Unknown";
+        age = 0;
+    }
+
+    Student(String name, int age) { // parameterized
+        this.name = name;
+        this.age = age;
+    }
+}</pre>
+  </div>
+
+  <div class="card">
+    <h3>C. this ke 3 Uses (aaj wala + do aane wale)</h3>
+    <table>
+      <tr><th>Use</th><th>Example</th><th>Kab</th></tr>
+      <tr><td>Field vs parameter</td><td><code>this.name = name;</code></td><td>Shadowing ho rahi ho (aaj)</td></tr>
+      <tr><td>Constructor chaining</td><td><code>this(0, "Unknown");</code></td><td>Ek constructor doosre ko bulaye (Day 10 bonus)</td></tr>
+      <tr><td>Method chaining / pass current object</td><td><code>return this;</code></td><td>Advanced — baad mein</td></tr>
+    </table>
+    <div class="tip">🍬 Bonus demo ke liye: <code>this(...)</code> hamesha constructor ki <b>pehli line</b> honi chahiye.</div>
+  </div>
+
+  <div class="card">
+    <h3>D. Object Lifecycle Diagram</h3>
+    <pre class="src">  new Student("Aarav", 20)
+        |
+        v
+  [ CREATION ]  memory allocate + constructor chala
+        |
+        v
+  [ USE ]       s.name, s.introduce(), ...
+        |
+        v  (sab references gaye — null/out of scope)
+  [ ELIGIBLE FOR GC ]  Garbage Collector memory free karta hai</pre>
+    <div class="warn">⚠️ <code>finalize()</code> aur destructor Java mein reliable nahi hote — GC ka timing JVM decide karta hai, tum nahi. Bas itna bolo, detail mat kholo.</div>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Pehla Constructor: automatic call</h3>
+    <pre class="src">class Student {
+    String name;
+
+    Student() {
+        System.out.println("Constructor chala!");
+    }
+}
+
+public class Demo1 {
+    public static void main(String[] args) {
+        System.out.println("Object banane se pehle");
+        Student s = new Student();
+        System.out.println("Object ban gaya");
+    }
+}</pre>
+    <div class="out">Object banane se pehle<br>Constructor chala!<br>Object ban gaya</div>
+    <p>Output ka <b>order</b> hi proof hai — constructor call humne nahi kiya, <code>new</code> ne kiya.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Default Gift Chhin Gaya (compile error)</h3>
+    <pre class="src">class Student {
+    String name;
+
+    Student(String n) {
+        name = n;
+    }
+}
+
+public class Demo2 {
+    public static void main(String[] args) {
+        Student s = new Student();   // ❌ no-arg chahiye
+    }
+}</pre>
+    <div class="out">error: constructor Student in class Student cannot be applied to given types;<br>&nbsp;&nbsp;Student s = new Student();<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;^<br>&nbsp;&nbsp;required: String<br>&nbsp;&nbsp;found: no arguments</div>
+    <div class="speak">"Dekho — ek constructor likha toh Java ka free gift gayab. Dono chahiye toh dono khud likho."</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Overloaded Constructors</h3>
+    <pre class="src">class Student {
+    String name;
+    int age;
+
+    Student() {
+        name = "Unknown";
+        age = 0;
+    }
+
+    Student(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    void show() {
+        System.out.println(name + " - " + age);
+    }
+}
+
+public class Demo3 {
+    public static void main(String[] args) {
+        Student s1 = new Student();
+        Student s2 = new Student("Diya", 22);
+        s1.show();
+        s2.show();
+    }
+}</pre>
+    <div class="out">Unknown - 0<br>Diya - 22</div>
+    <p>Point karo: Java ne arguments dekh ke constructor chuna — Day 8 ka overloading, naya avatar.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Shadowing Bug (silent bug live dekhao)</h3>
+    <pre class="src">class Buggy {
+    String name;
+
+    Buggy(String name) {
+        name = name;          // ❌ parameter = parameter
+    }
+}
+
+class Fixed {
+    String name;
+
+    Fixed(String name) {
+        this.name = name;     // ✅ field = parameter
+    }
+}
+
+public class Demo4 {
+    public static void main(String[] args) {
+        Buggy b = new Buggy("Aarav");
+        System.out.println("Buggy  : " + b.name);
+        Fixed f = new Fixed("Aarav");
+        System.out.println("Fixed  : " + f.name);
+    }
+}</pre>
+    <div class="out">Buggy  : null<br>Fixed  : Aarav</div>
+    <p><b>Wow moment:</b> Buggy mein koi error nahi aaya — code chal gaya, par field <code>null</code> reh gaya. "Ye hai silent bug — dikh nahi raha, phir bhi kaam kharab. <code>this</code> iska ilaaj hai."</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Constructor Chaining with this(...)</h3>
+    <pre class="src">class Pizza {
+    String size;
+    int toppings;
+
+    Pizza() {
+        this("Medium", 1);          // doosre constructor ko bulaya
+        System.out.println("Default pizza ready");
+    }
+
+    Pizza(String size, int toppings) {
+        this.size = size;
+        this.toppings = toppings;
+        System.out.println(size + " pizza, " + toppings + " topping(s)");
+    }
+}
+
+public class Demo5 {
+    public static void main(String[] args) {
+        Pizza p = new Pizza();
+    }
+}</pre>
+    <div class="out">Medium pizza, 1 topping(s)<br>Default pizza ready</div>
+    <p>Output ka order dikhao: pehle target constructor chala, phir calling wala aage badha. <code>this(...)</code> hamesha pehli line — rule yaad dilao.</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Object Lifecycle: scope + null + GC idea</h3>
+    <pre class="src">public class Demo6 {
+    public static void main(String[] args) {
+        Student s1 = new Student("Aarav", 20);  // creation
+        s1.show();                              // use
+
+        Student s2 = s1;     // do references, EK object
+        s2 = null;           // ek reference chhuta
+        s1.show();           // object abhi zinda — s1 yaad hai
+
+        s1 = null;           // ab koi yaad nahi rakhta
+        System.out.println("Ab object GC ke liye eligible");
+        // GC kab chalega — JVM ka mood, guarantee nahi
+    }
+}</pre>
+    <div class="out">Aarav - 20<br>Aarav - 20<br>Ab object GC ke liye eligible</div>
+    <p>Board pe reference arrows banao: do arrows → ek arrow → zero arrows. Zero pe cross karo: "eligible".</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Constructor ke 3 rules kya hain?</td><td>Class jaisa naam, koi return type nahi, <code>new</code> pe automatic call</td></tr>
+      <tr><td>2</td><td>Default constructor kya hai?</td><td>Compiler ka diya hua no-arg constructor — sirf jab class mein koi constructor na ho</td></tr>
+      <tr><td>3</td><td><code>this</code> kya hai?</td><td>Current object ka reference — field aur parameter alag karne ke kaam aata hai</td></tr>
+      <tr><td>4</td><td><code>name = name;</code> kyu bug hai?</td><td>Dono baar parameter — field kabhi set nahi hui; silent bug, <code>this.name</code> chahiye</td></tr>
+      <tr><td>5</td><td>Java mein memory khud delete karni padti hai?</td><td>Nahi — Garbage Collector unreferenced objects saaf karta hai</td></tr>
+      <tr><td>6</td><td>Constructors overload ho sakte hain?</td><td>Haan — alag parameter lists se multiple constructors allowed</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>class A { A(){print("hi");} }</code> → <code>new A(); new A();</code></td><td><code>hi</code> do baar — har <code>new</code> pe constructor</td></tr>
+      <tr><td><code>void Student() { }</code></td><td>Constructor nahi — normal method, kabhi call nahi hoga</td></tr>
+      <tr><td>Class mein sirf <code>Student(int a)</code> hai → <code>new Student()</code></td><td>Compile error — default gift gaya</td></tr>
+      <tr><td><code>this.name = name;</code> mein dono side kya hain?</td><td>Left = field, right = parameter</td></tr>
+      <tr><td><code>Pizza p = new Pizza();</code> jahan no-arg <code>this("M",1)</code> karta hai</td><td>Pehle parameterized ka print, phir no-arg ka print</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>class student { student(){} }</code> → <code>new Student()</code></td><td>Naam match nahi — class <code>Student</code> capital se</td></tr>
+      <tr><td><code>Student() { return 5; }</code></td><td>Constructor value return nahi kar sakta</td></tr>
+      <tr><td><code>this.age = age;</code> ke neeche <code>this("x", 1);</code></td><td><code>this(...)</code> pehli line hona chahiye</td></tr>
+      <tr><td><code>Buggy b; b.show();</code></td><td>Object nahi bana — <code>new Buggy()</code>; warna NPE</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 10 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a constructor?</td><td>A special method with the same name as the class and no return type that runs automatically when the object is created with <code>new</code>.</td></tr>
+      <tr><td>2</td><td>When does the compiler provide a default constructor?</td><td>Only when the class defines no constructor of its own.</td></tr>
+      <tr><td>3</td><td>What is the purpose of <code>this</code>?</td><td>It refers to the current object, mainly to separate fields from parameters having the same name.</td></tr>
+      <tr><td>4</td><td>What is variable shadowing?</td><td>When a parameter or local variable has the same name as a field, the nearer one (local) is used inside that scope.</td></tr>
+      <tr><td>5</td><td>Name the stages of the object lifecycle.</td><td>Creation (new + constructor), Use (fields/methods), Destruction (unreferenced → garbage collection).</td></tr>
+      <tr><td>6</td><td>Can a constructor call another constructor?</td><td>Yes, using <code>this(...)</code> as the first statement — constructor chaining.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">// Q1: Book class — default + parameterized constructor
+class Book {
+    String title;
+    double price;
+
+    Book() {
+        this("Untitled", 0.0);      // chaining
+    }
+
+    Book(String title, double price) {
+        this.title = title;
+        this.price = price;
+    }
+
+    void show() {
+        System.out.println(title + " - Rs." + price);
+    }
+}
+// new Book().show()         → Untitled - Rs.0.0
+// new Book("Java", 450).show() → Java - Rs.450.0
+
+// Q2: Rectangle with validation-style constructor
+class Rectangle {
+    int length, width;
+
+    Rectangle(int length, int width) {
+        this.length = length;
+        this.width = width;
+    }
+
+    int area() {
+        return length * width;
+    }
+}
+
+// Q3: Employee — constructor se salary default 10000
+class Employee {
+    String name;
+    double salary;
+
+    Employee(String name) {
+        this.name = name;
+        this.salary = 10000;
+    }
+}</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li><code>Laptop</code> class mein <b>do constructors</b> likho — no-arg (brand "Generic", price 0) aur parameterized. Dono se object bana ke print karo.</li>
+      <li><code>BankAccount</code> class — constructor mein holder aur opening balance lo; method <code>deposit(double amt)</code> aur <code>withdraw(double amt)</code> likho.</li>
+      <li>Shadowing ka bug khud banao — field aur parameter same naam, bina <code>this</code> ke — aur output se prove karo ki field <code>null</code>/0 reh gayi. Phir fix karke submit karo.</li>
+      <li><code>Movie</code> class — constructor chaining use karo: no-arg constructor <code>this("Untitled", 0.0)</code> call kare.</li>
+      <li>Ek class likho jisme <b>teen</b> overloaded constructors ho (0, 1, 2 parameters) aur teeno se object banake alag-alag output dikhao.</li>
+      <li><b>Bonus:</b> <code>Temperature</code> class jisme <code>celsius</code> field ho aur ek constructor celsius le; dusra constructor <b>Fahrenheit</b> le aur use convert karke celsius field mein rakhe (<code>C = (F − 32) × 5/9</code>). Dono constructors se object banake test karo.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solution Hint (Bonus — Temperature)</h3>
+    <pre class="src">class Temperature {
+    double celsius;
+
+    Temperature(double celsius) {
+        this.celsius = celsius;
+    }
+
+    Temperature(boolean fromFahrenheit, double value) {
+        this.celsius = (value - 32) * 5 / 9;
+    }
+
+    void show() {
+        System.out.println("Celsius: " + celsius);
+    }
+}
+
+new Temperature(100).show();                       // Celsius: 100.0
+new Temperature(true, 212).show();                 // Celsius: 100.0</pre>
+    <p>Yaad dilao: doosre constructor mein parameter ka naam <code>celsius</code> mat rakhna warna shadowing — ya <code>this.celsius</code> ka istemal karo, jo humne aaj hi seekha.</p>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Constructor ke 3 rules board pe likhwaye</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Default-constructor-gift compile error dikhaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Overloaded constructors ka demo chalaya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Shadowing silent bug (null output) live karwaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>this(...) chaining ka demo complete kiya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Object lifecycle + garbage collection idea diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Demo 4 (shadowing) aaj ka sabse keemti demo hai — dono classes ek saath screen pe rakho aur output ka farak turant dikhao. Silent bug dekh ke students hamesha ke liye <code>this</code> likhne lagenge.</div>
+  <div class="tip"><b>2.</b> "void Student()" ka trap ek chhote quiz mein poocho — 30 second ka sawal, poore concept ki pakki exam.</div>
+  <div class="tip"><b>3.</b> GC ko "safai wala" analogy se padhao lekin ek line clear bolo: <b>kab</b> aayega, tum decide nahi karte. Zyada depth Day-level se aage mat kholo.</div>
+  <div class="tip"><b>4.</b> Constructor chaining sirf demo tak rakho — homework mein Movie wala task chaining ka practice hai, theory overload mat karo.</div>
+  <div class="tip"><b>5.</b> Day 11 ka hook: "aaj object apne ghar (class) ke members se baat kar paya. Kal poochenge — kya ek class doosri class se <b>virasat</b> le sakti hai? Wahi inheritance hai." Phase 3 ka shanket do.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day9.html"><span class="dir">← PREV</span>Day 9: OOP Introduction — Classes aur Objects</a>
+    <a href="day11.html"><span class="dir">NEXT →</span>Day 11: Inheritance — extends, super, Method Overriding</a>
+  </div>
+
+  <footer>🅹 PyHero • Day 10 of 30 • Phase 2 poora — kal "virasat" bolna 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d10-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

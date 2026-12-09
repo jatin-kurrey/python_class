@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 9 — Pointers — Memory Addresses, Pointer Arithmetic | PyHero C++</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=cpp">C++ Course</a>
+  <a class="link active" href="day9.html">Day 9</a>
+  <span class="spacer"></span>
+  <span class="pill">C++ • Day 9 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 9</div>
+    <h1>Pointers — Memory Addresses, Pointer Arithmetic</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🌱 Phase 2 — Core C++</span>
+      <span class="chip">🎯 &amp;, *, dereference, pointer + array, nullptr</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Memory kya hai — ghar aur ghar ka address</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td><code>&amp;</code> operator — address nikalna</td><td>Live coding</td></tr>
+    <tr><td>25–45 min</td><td>Pointer declare + <code>*</code> dereference + value change</td><td>Live coding</td></tr>
+    <tr><td>45–60 min</td><td>Pointer se function — swap via pointers</td><td>Board + Code</td></tr>
+    <tr><td>60–75 min</td><td>Pointer + Array — pointer arithmetic</td><td>Live coding</td></tr>
+    <tr><td>75–90 min</td><td><code>nullptr</code> aur safety rules</td><td>Board + Code</td></tr>
+    <tr><td>90–95 min</td><td>Test + Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Ghar aur Ghar ka Address 🏠</h3>
+    <div class="speak">"Socho tumhara ghar — 42, MG Road. Ghar ek cheez hai, aur uska <b>address</b> ek alag cheez. Main ghar mein nahi rehta, lekin address likh sakta hoon, kisi ko de sakta hoon, aur wo us address pe pahunch ke ghar tak aa sakta hai. Memory bhi aisi hi hai — har variable ek ghar hai, aur uska ek address hai. <b>Pointer wo cheez hai jo address store karti hai, ghar nahi.</b>"</div>
+    <p>👉 Definition bolo: <b>Pointer ek variable hai jo doosre variable ka memory address store karta hai.</b></p>
+    <p><b>Key line board pe:</b> Variable = ghar. <code>&amp;x</code> = ghar ka address. Pointer = address likha hua chitthi.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: <code>&amp;</code> — Address-of Operator 📍</h3>
+    <div class="speak">"<code>&amp;</code> ko <b>address-of</b> padho. <code>&amp;age</code> ka matlab — 'age naam ke ghar ka address batao'. Output hex number aayega — <code>0x16d86aca8</code> jaisa. Ye ghabrane wali baat nahi hai — computer apne crores of memory boxes ko hex numbers se number karta hai. Aur yaad rakho: <b>har run mein address badal sakta hai</b> — ghar wahi hai, naqsha har baar naya print hota hai."</div>
+    <div class="warn">⚠️ Students address ko yaad karne ya compare karne ki galti karte hain. Bolo — address ki <b>value</b> matter nahi karti, sirf ye ki wo kisi cheez ko point karta hai. Exam mein bhi address "machine-dependent" hi likha jaata hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Pointer Declaration aur <code>*</code> ke Do Naam 🌟</h3>
+    <div class="speak">"<code>*</code> ka do roop hai — ye confusion 90% students ki hoti hai. <b>Declaration mein</b> <code>int* p</code> — matlab 'p ek pointer hai jo int ko point karega'. <b>Use mein</b> <code>*p</code> — matlab 'is address pe jaao aur wahan rakhi value uthao'. Pehla roop chitthi banana hai, doosra roop chitthi padh ke ghar tak jaana hai. Isko <b>dereference</b> kehte hain."</div>
+    <pre class="src">int marks = 75;
+int* p = &amp;marks;   // 1. chitthi banao — p mein address gaya
+cout &lt;&lt; *p;        // 2. chitthi padho — 75 milega
+*p = 90;           // 3. ghar ke andar ghuske saman badlo!</pre>
+    <p><b>Wow moment:</b> teeni line ke baad <code>marks</code> khud 90 ho jaata hai — humne <code>marks = 90</code> likha hi nahi! Pointer ke through <b>door se</b> value badli. Yahi asli jaadu hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Courier Boy Analogy 📦 — Pointer se Function</h3>
+    <div class="speak">"Day 6 mein humne function ko value di thi — usne <b>photocopy</b> banayi, kaam kiya, asli document waise ka waisa raha. Ab socho tumhe asli document badalna hai. Kya karoge? Courier boy ko <b>ghar ka address</b> doge, wo jaake asli ghar mein ghus ke kaam karega. Pointer parameter wahi hai — function ko address do, wo original variable tak pahunch jaata hai."</div>
+    <p>Day 10 mein iska aur aasan tareeka (reference) aayega — lekin pointer wala tareeka C ki duniya se aaya hai aur interviews mein <b>swap using pointers</b> classic sawal hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Pointer + Array — Ek Hi Chitthi se Poora Mohalla 🏘️</h3>
+    <div class="speak">"Array ke lockers yaad hain? Sab lockers <b>ek ke peeche ek</b> line mein hain. Array ka naam khud pehle locker ka address hai — <code>arr</code> likha toh <code>&amp;arr[0]</code> milta hai. Ab pointer arithmetic: <code>p + 1</code> ka matlab 'ek ghar aage' — C++ khud calculate karta hai ki int ka ghar 4 bytes ka hai, toh address mein 4 badhta hai, tumhe nahi karna. <code>*(p + i)</code> = <code>arr[i]</code> — dono ek hi cheez ke do naam!"</div>
+    <pre class="src">int arr[5] = {10, 20, 30, 40, 50};
+int* p = arr;        // pehle locker ka address
+
+*p       == arr[0]   // 10
+*(p + 1) == arr[1]   // 20
+*(p + 2) == arr[2]   // 30</pre>
+    <div class="tip">🍬 <b>Board pe sach likhwao:</b> <code>arr[i]</code> likhne ke peeche C++ khud <code>*(arr + i)</code> hi chalata hai. Index notation ek <b>shortcut</b> hai — asli kaam pointer se hota hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: nullptr — Khaali Chitthi 📭</h3>
+    <div class="speak">"Ek pointer banao aur usme kuch na daalo — toh usme <b>garbage address</b> hoga, kisi random ghar ka! Us ghar mein ghusna (dereference karna) sabse khatarnak galti hai — program crash. Isliye rule: pointer banate waqt usse <code>nullptr</code> do — matlab 'khaali chitthi, kisi ghar pe point nahi kar raha'. Use karne se pehle hamesha check: <code>if (p != nullptr)</code>."</div>
+    <div class="warn">⚠️ <code>NULL</code> (purana) aur <code>nullptr</code> (modern C++11) — naya code mein hamesha <code>nullptr</code>. Aur dereference se pehle null check karna <b>non-negotiable rule</b> hai — yahi discipline Day 16 (dynamic memory) aur Day 17 (smart pointers) ka foundation hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Pointer ka Size — Sab Equal 📏</h3>
+    <div class="speak">"Ek sawal jo interviews mein aata hai: <code>int*</code> ka size kitna? <code>double*</code> ka? Jawab — <b>dono same</b>! Kyunki pointer to sirf ek address hai — 64-bit machine pe 8 bytes, chahe wo int ko point kare ya double. Ghar ka address chhota-bada nahi hota, chahe ghar 1BHK ho ya bangla. Type sirf ye batata hai ki us address pe <b>kitne bytes padhne</b> hain."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Memory Address:</b> The unique number that identifies a location in memory.</li>
+      <li><b>Pointer:</b> A variable that stores the memory address of another variable.</li>
+      <li><b>Dereference (<code>*p</code>):</b> Going to the stored address and accessing the value there.</li>
+      <li><b>nullptr:</b> A special pointer value meaning "points to nothing".</li>
+      <li><b>Pointer Arithmetic:</b> Moving a pointer by elements (not bytes) using <code>+</code> / <code>-</code>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. The Three Symbols — Ek Line Mein</h3>
+    <table>
+      <tr><th>Symbol</th><th>Naam</th><th>Matlab</th><th>Example</th></tr>
+      <tr><td><code>&amp;x</code></td><td>address-of</td><td>x ke ghar ka address</td><td><code>p = &amp;x;</code></td></tr>
+      <tr><td><code>int* p</code></td><td>pointer declaration</td><td>p ek chitthi hai jo int ghar ki hogi</td><td><code>int* p = &amp;x;</code></td></tr>
+      <tr><td><code>*p</code></td><td>dereference</td><td>address pe jaake value uthao / badlo</td><td><code>cout &lt;&lt; *p;</code></td></tr>
+    </table>
+    <pre class="src">int x = 10;
+int* p = &amp;x;
+
+// teen sawal, teen jawab:
+cout &lt;&lt; x    &lt;&lt; endl;  // 10            (ghar ka saman)
+cout &lt;&lt; p    &lt;&lt; endl;  // 0x7ff...      (address / chitthi)
+cout &lt;&lt; *p   &lt;&lt; endl;  // 10            (address pe jaake saman)</pre>
+  </div>
+
+  <div class="card">
+    <h3>C. Pointer + Array Equivalence Table</h3>
+    <table>
+      <tr><th>Index Style</th><th>Pointer Style</th><th>Value (arr = {10,20,30,40,50})</th></tr>
+      <tr><td><code>arr[0]</code></td><td><code>*p</code></td><td><code>10</code></td></tr>
+      <tr><td><code>arr[1]</code></td><td><code>*(p + 1)</code></td><td><code>20</code></td></tr>
+      <tr><td><code>arr[2]</code></td><td><code>*(p + 2)</code></td><td><code>30</code></td></tr>
+      <tr><td><code>arr[4]</code></td><td><code>*(p + 4)</code></td><td><code>50</code></td></tr>
+    </table>
+    <p><b>Arithmetic ka unit:</b> element, byte nahi. <code>p + 1</code> int array pe address mein 4 badhata hai, double array pe 8 — C++ khud type dekh ke calculate karta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>D. Swap via Pointers — Function Signature</h3>
+    <pre class="src">void swapNums(int* x, int* y) {  // addresses aaye hain
+    int temp = *x;   // x ke ghar ka saman temp mein
+    *x = *y;         // y ka saman x ke ghar mein
+    *y = temp;       // temp wala y ke ghar mein
+}
+
+// call karte waqt address BHEJO:
+swapNums(&amp;a, &amp;b);</pre>
+    <p>Yaad dilao: call mein <code>&amp;a, &amp;b</code> — ghar ke address bheje, photocopy nahi. Isi wajah se original values badalti hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>E. Safety Rules (non-negotiable)</h3>
+    <ol>
+      <li>Pointer banate waqt initialize karo — <code>int* p = nullptr;</code></li>
+      <li>Dereference se pehle check karo — <code>if (p != nullptr)</code></li>
+      <li>Variable khatam hone ke baad uska address use mat karo (dangling pointer — Day 16 mein detail)</li>
+      <li><code>nullptr</code> ko dereference karne ki koshish = crash — ye sabse common segfault hai</li>
+    </ol>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — addresses har machine pe alag honge, values same:</p>
+
+  <div class="card"><h3>Demo 1 – &amp; Operator: Ghar ka Address 📍</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int age = 20;
+    double price = 99.5;
+
+    cout &lt;&lt; "Value of age: " &lt;&lt; age &lt;&lt; endl;
+    cout &lt;&lt; "Address of age: " &lt;&lt; &amp;age &lt;&lt; endl;
+    cout &lt;&lt; "Address of price: " &lt;&lt; &amp;price &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Value of age: 20<br>Address of age: 0x16d86aca8<br>Address of price: 0x16d86aca0</div>
+    <p><b>Point out karo:</b> addresses har run pe badalte hain — ye normal hai. Aur price ka address age se 8 kam hai (double 8 bytes ka) — stack pe variables ek ke neeche ek rukte hain.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Pointer + Dereference: Door Se Value Badalna 🌟</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int marks = 75;
+    int* p = &amp;marks;     // p ke andar marks ka address hai
+
+    cout &lt;&lt; "marks = " &lt;&lt; marks &lt;&lt; endl;
+    cout &lt;&lt; "p = " &lt;&lt; p &lt;&lt; endl;
+    cout &lt;&lt; "*p = " &lt;&lt; *p &lt;&lt; endl;   // address pe jaake value uthao
+
+    *p = 90;             // pointer ke through value change ki
+    cout &lt;&lt; "ab marks = " &lt;&lt; marks &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">marks = 75<br>p = 0x16fd62ca8<br>*p = 75<br>ab marks = 90</div>
+    <p><b>Wow moment:</b> <code>marks = 90</code> kahin likha hi nahi — phir bhi marks badal gaya. Pointer ke through original ghar mein ghus ke kaam kiya.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Swap via Pointers (Courier Boy) 📦</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+void swapNums(int* x, int* y) {
+    int temp = *x;
+    *x = *y;
+    *y = temp;
+}
+
+int main() {
+    int a = 10, b = 20;
+    cout &lt;&lt; "Before: a=" &lt;&lt; a &lt;&lt; " b=" &lt;&lt; b &lt;&lt; endl;
+    swapNums(&amp;a, &amp;b);
+    cout &lt;&lt; "After:  a=" &lt;&lt; a &lt;&lt; " b=" &lt;&lt; b &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Before: a=10 b=20<br>After:  a=20 b=10</div>
+    <p><b>Compare karwao:</b> agar <code>void swapNums(int x, int y)</code> hota (bina pointer), toh After bhi <code>a=10 b=20</code> hi rehta — sirf photocopies swap hoti. Ye contrast khud dikhao, 2 minute lagta hai aur concept pakka ho jaata hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Pointer Arithmetic: Poora Mohalla 🏘️</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int arr[5] = {10, 20, 30, 40, 50};
+    int* p = arr;   // array ka naam = pehle element ka address
+
+    cout &lt;&lt; *p &lt;&lt; " ";        // arr[0]
+    cout &lt;&lt; *(p + 1) &lt;&lt; " ";  // arr[1]
+    cout &lt;&lt; *(p + 2) &lt;&lt; " ";  // arr[2]
+    cout &lt;&lt; *(p + 4) &lt;&lt; endl; // arr[4]
+
+    p = p + 3;                // pointer 3 ghar aage khisak gaya
+    cout &lt;&lt; "ab p pe hai: " &lt;&lt; *p &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">10 20 30 50<br>ab p pe hai: 40</div>
+    <p><b>Explain karo:</b> <code>p + 1</code> ne address mein sirf 1 nahi, <b>4</b> bytes aage jaaya (int ka size). C++ type dekh ke khud multiply karta hai — isliye <code>*(p + i)</code> hamesha <code>arr[i]</code> ke barabar hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – nullptr Safety 📭</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int* p = nullptr;   // abhi kisi ghar pe point nahi kar raha
+
+    if (p == nullptr) {
+        cout &lt;&lt; "Pointer khali hai - use karna safe nahi" &lt;&lt; endl;
+    }
+
+    int a = 7;
+    p = &amp;a;
+    if (p != nullptr) {
+        cout &lt;&lt; "Ab p valid hai, value: " &lt;&lt; *p &lt;&lt; endl;
+    }
+    return 0;
+}</pre>
+    <div class="out">Pointer khali hai - use karna safe nahi<br>Ab p valid hai, value: 7</div>
+    <p><b>Rule dohrao:</b> dereference se pehle null check — ye aadat Day 16 ke <code>new</code>/<code>delete</code> aur Day 17 ke smart pointers tak saath chalegi.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td><code>p</code> aur <code>*p</code> mein kya farak?</td><td><code>p</code> = address (chitthi); <code>*p</code> = us address pe rakhi value (ghar ka saman)</td></tr>
+      <tr><td>2</td><td>Address har run pe alag kyu aata hai?</td><td>Operating system har baar memory ka naya layout deta hai — address machine-dependent hai</td></tr>
+      <tr><td>3</td><td><code>int*</code> aur <code>double*</code> pointer ka size?</td><td>Same — dono sirf address hain (64-bit pe 8 bytes); type sirf dereference ka size batata hai</td></tr>
+      <tr><td>4</td><td><code>p + 1</code> address mein kitna badhta hai?</td><td>Ek <b>element</b> jitna — int array pe 4 bytes, double pe 8; C++ khud calculate karta hai</td></tr>
+      <tr><td>5</td><td>Array ka naam kya hai?</td><td>Pehle element ka address — <code>arr</code> ≈ <code>&amp;arr[0]</code></td></tr>
+      <tr><td>6</td><td>nullptr dereference karne pe kya hoga?</td><td>Program crash (segmentation fault) — isliye pehle null check karte hain</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>int a = 5; int* p = &amp;a; *p = *p + 2; cout &lt;&lt; a;</code></td><td><code>7</code> — pointer ke through a badla</td></tr>
+      <tr><td><code>int a[3] = {1,2,3}; cout &lt;&lt; *a;</code></td><td><code>1</code> — array naam = pehle element ka address</td></tr>
+      <tr><td><code>int a[3] = {1,2,3}; cout &lt;&lt; *(a + 2);</code></td><td><code>3</code></td></tr>
+      <tr><td><code>int* p = nullptr; cout &lt;&lt; *p;</code></td><td><b>Crash</b> — segmentation fault, null ko dereference nahi karte</td></tr>
+      <tr><td><code>int a = 3, b = 8; int* p = &amp;a; p = &amp;b; cout &lt;&lt; *p;</code></td><td><code>8</code> — pointer ab b ke ghar ki chitthi hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>int* p; *p = 10;</code></td><td>Pointer khaali (garbage address) — pehle <code>p = &amp;x;</code> ya <code>= nullptr</code> karo</td></tr>
+      <tr><td><code>int* p = &amp;x; cout &lt;&lt; p;</code> aur expect kiya 10</td><td><code>p</code> address deta hai — value ke liye <code>*p</code></td></tr>
+      <tr><td><code>swapNums(a, b);</code> jab signature <code>(int*, int*)</code> hai</td><td>Address bhejo — <code>swapNums(&amp;a, &amp;b)</code></td></tr>
+      <tr><td><code>int a[3]; int* p = &amp;a;</code></td><td><code>&amp;a</code> poore array ka address hai — <code>p = a;</code> ya <code>p = &amp;a[0];</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 9 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a pointer?</td><td>A variable that stores the memory address of another variable.</td></tr>
+      <tr><td>2</td><td>What does <code>&amp;</code> do?</td><td>It gives the memory address of a variable (address-of operator).</td></tr>
+      <tr><td>3</td><td>What is dereferencing?</td><td>Using <code>*p</code> to access the value stored at the address held by pointer p.</td></tr>
+      <tr><td>4</td><td>Why did swap work with pointers but not with plain int parameters?</td><td>Pointers pass addresses, so the function works on the original variables; plain parameters are copies.</td></tr>
+      <tr><td>5</td><td>What is <code>nullptr</code> and why use it?</td><td>A special value meaning "points to nothing"; it prevents dereferencing a garbage address.</td></tr>
+      <tr><td>6</td><td>How does pointer arithmetic count?</td><td>In elements, not bytes — the compiler multiplies by the element size automatically.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+// Q1: Pointer se variable ka triple karo
+void triple(int* n) {
+    *n = *n * 3;
+}
+
+// Q2: Pointer se do numbers mein se max, address wapas
+int* maxPtr(int* a, int* b) {
+    return (*a &gt; *b) ? a : b;
+}
+
+// Q3: Pointer loop se array ka sum
+int arraySum(int* p, int size) {
+    int sum = 0;
+    for (int i = 0; i &lt; size; i++) {
+        sum = sum + *(p + i);
+    }
+    return sum;
+}
+
+// Q4: Do pointers ke through values exchange (no temp trick se pehle)
+void makeZeroIfNegative(int* n) {
+    if (*n &lt; 0) *n = 0;
+}
+
+int main() {
+    int x = 5;
+    triple(&amp;x);
+    cout &lt;&lt; "Triple: " &lt;&lt; x &lt;&lt; endl;        // 15
+
+    int a = 12, b = 30;
+    int* m = maxPtr(&amp;a, &amp;b);
+    cout &lt;&lt; "Max: " &lt;&lt; *m &lt;&lt; endl;           // 30
+
+    int arr[5] = {2, 4, 6, 8, 10};
+    cout &lt;&lt; "Sum: " &lt;&lt; arraySum(arr, 5) &lt;&lt; endl;  // 30
+
+    int t = -9;
+    makeZeroIfNegative(&amp;t);
+    cout &lt;&lt; "Fixed: " &lt;&lt; t &lt;&lt; endl;          // 0
+    return 0;
+}</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek program likho jisme 3 variables banao, teeno ke addresses print karo aur observe karo wo ek ke peeche ek hain ya nahi.</li>
+      <li>Function <code>void addTax(double* price)</code> likho jo original price mein 18% GST add kare — original variable badle.</li>
+      <li>Pointer arithmetic se array ka <b>sabse bada element</b> dhoondho — indexing (<code>[]</code>) bilkul use na karo, sirf <code>*(p + i)</code>.</li>
+      <li><code>void minMax(int* arr, int n, int* mn, int* mx)</code> likho jo ek hi baar mein min aur max dono <b>pointer parameters</b> mein wapas bheje.</li>
+      <li>Pointer ko <code>nullptr</code> se initialize karo, check karo, phir ek variable pe point karke value print karo — poora safety flow.</li>
+      <li><b>Bonus:</b> Pointer se string ke characters reverse order mein print karo — <code>char s[] = "PyHero";</code> ke end tak <code>strlen</code> se jao, phir peeche ki taraf <code>p--</code> karte hue print karo.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+void addTax(double* price) {
+    *price = *price * 1.18;
+}
+
+void minMax(int* arr, int n, int* mn, int* mx) {
+    *mn = *arr;
+    *mx = *arr;
+    for (int i = 1; i &lt; n; i++) {
+        if (*(arr + i) &lt; *mn) *mn = *(arr + i);
+        if (*(arr + i) &gt; *mx) *mx = *(arr + i);
+    }
+}
+
+int main() {
+    // 2. GST
+    double price = 100.0;
+    addTax(&amp;price);
+    cout &lt;&lt; "With GST: " &lt;&lt; price &lt;&lt; endl;   // 118
+
+    // 3. Max via pointer arithmetic only
+    int arr[6] = {14, 87, 3, 92, 55, 41};
+    int* p = arr;
+    int mx = *p;
+    for (int i = 1; i &lt; 6; i++) {
+        if (*(p + i) &gt; mx) mx = *(p + i);
+    }
+    cout &lt;&lt; "Max: " &lt;&lt; mx &lt;&lt; endl;           // 92
+
+    // 4. min + max ek saath
+    int mn, mv;
+    minMax(arr, 6, &amp;mn, &amp;mv);
+    cout &lt;&lt; "Min: " &lt;&lt; mn &lt;&lt; ", Max: " &lt;&lt; mv &lt;&lt; endl; // 3, 92
+
+    // 5. Safety flow
+    int* q = nullptr;
+    if (q == nullptr) cout &lt;&lt; "q khali hai" &lt;&lt; endl;
+    int v = 42;
+    q = &amp;v;
+    if (q != nullptr) cout &lt;&lt; "q pe value: " &lt;&lt; *q &lt;&lt; endl; // 42
+
+    // 6. Bonus: string reverse via pointer walk
+    char s[] = "PyHero";
+    char* c = s + strlen(s) - 1;   // aakhri character pe
+    while (c &gt;= s) {
+        cout &lt;&lt; *c;
+        c--;                        // ek ghar peeche
+    }
+    cout &lt;&lt; endl;                   // oreHyP
+    return 0;
+}</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Ghar/address analogy se pointer introduce kiya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>&amp;, *, dereference ke teen demos chalaye</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Swap via pointers ka photocopy contrast dikhaya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Pointer arithmetic + array equivalence karwaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>nullptr safety rules pakke karwaye</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Address machine-dependent hai — ye point clear kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Pointers pehle din mein hi master nahi bante — bolo "aaj sirf chitthi aur ghar samajhna hai". Day 10 references aur Day 16-17 smart pointers pe wapas aayega, tab ye pakka hoga.</div>
+  <div class="tip"><b>2.</b> <code>*</code> ke do roop board pe alag-alag colour se likho — declaration wala aur dereference wala. Ye ek line ka farak poora chapter aasan kar deta hai.</div>
+  <div class="tip"><b>3.</b> Swap ka contrast (pointer vs plain) zaroor dikhao — "photocopy vs address" wala example interviews mein bhi poocha jaata hai.</div>
+  <div class="tip"><b>4.</b> Address print karwate waqt students ko numbers yaad karne se roko — sawal hamesha "kya point kar raha hai" ka hona chahiye, "kitna address" ka nahi.</div>
+  <div class="tip"><b>5.</b> Kal References aayenge — hook chhodo: "pointer se address bhejna padta hai aur * lagana padta hai. Kal ek tareeka aayega jisme C++ khud ye kaam kar deta hai."</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day8.html"><span class="dir">← PREV</span>Day 8: Strings — std::string Methods aur C-strings</a>
+    <a href="day10.html"><span class="dir">NEXT →</span>Day 10: References aur Pass by Value vs Reference</a>
+  </div>
+
+  <footer>🅲 PyHero • Day 9 of 30 • C++ ka asli boss level — kal "References" bolna 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-cpp-d9-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

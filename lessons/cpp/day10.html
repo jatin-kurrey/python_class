@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 10 — References aur Pass by Value vs Reference | PyHero C++</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=cpp">C++ Course</a>
+  <a class="link active" href="day10.html">Day 10</a>
+  <span class="spacer"></span>
+  <span class="pill">C++ • Day 10 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 10</div>
+    <h1>References aur Pass by Value vs Reference</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🌱 Phase 2 — Core C++ (Phase complete!)</span>
+      <span class="chip">🎯 &amp; alias, pass by value vs reference, const&amp;</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Nickname analogy — reference kya hai</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Reference declare + alias behaviour</td><td>Live coding</td></tr>
+    <tr><td>25–45 min</td><td>Pass by value vs pass by reference — contrast demo</td><td>Live coding</td></tr>
+    <tr><td>45–60 min</td><td>Swap via reference — Day 9 ke pointers se comparison</td><td>Board + Code</td></tr>
+    <tr><td>60–75 min</td><td><code>const&amp;</code> — read-only reference</td><td>Live coding</td></tr>
+    <tr><td>75–90 min</td><td>Kab value, kab reference — decision table</td><td>Board + Code</td></tr>
+    <tr><td>90–95 min</td><td>Test + Homework + Phase 2 recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Nickname Analogy 🏷️ — Reference ka asli matlab</h3>
+    <div class="speak">"Tumhara naam 'Rahul' hai, ghar wale tumhe 'Raju' bolte hain. Raju koi alag banda nahi hai — <b>Rahul hi ka doosra naam</b> hai. Raju ki pocket mein paise daale toh Rahul ke pocket mein paise gaye — kyunki banda ek hi hai! Reference yahi hai: kisi variable ka <b>official nickname</b>. Naya dabba nahi banta, purane dabbe ka doosra naam lagta hai."</div>
+    <pre class="src">int marks = 75;
+int&amp; alias = marks;   // alias = marks ka nickname
+
+alias = 90;           // nickname se badla...
+cout &lt;&lt; marks;        // ...marks khud 90 ho gaya!</pre>
+    <p>👉 Definition bolo: <b>Reference ek existing variable ka alias (doosra naam) hai — alag memory nahi, wahi memory.</b></p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Pointer vs Reference — Chitthi vs Nickname 🆚</h3>
+    <div class="speak">"Kal pointer seekha — <b>chitthi</b> pe address likha tha. Chitthi kho sakti hai, doosre ghar pe point kar sakti hai, khaali (<code>nullptr</code>) ho sakti hai. Reference <b>nickname</b> hai — janam se ek hi bande se juda hai, kabhi nahi badalta, kabhi khaali nahi hota. Isliye reference <b>safe</b> hai, lekin <b>flexible nahi</b>. Pointer = flexibility + khatra. Reference = safety + pakka commitment."</div>
+    <table>
+      <tr><th>Cheez</th><th>Pointer <code>int* p</code></th><th>Reference <code>int&amp; r</code></th></tr>
+      <tr><td>Khali ho sakta hai?</td><td>Haan — <code>nullptr</code></td><td>Nahi — banate waqt judna zaroori</td></tr>
+      <tr><td>Baad mein badal sakta hai?</td><td>Haan — <code>p = &amp;y;</code></td><td>Nahi — ek baar juda toh hamesha wahi</td></tr>
+      <tr><td>Use karte waqt extra symbol?</td><td>Haan — <code>*p</code> lagana padta hai</td><td>Nahi — <code>r</code> jaise normal variable</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Pass by Value — Photocopy Problem 📄</h3>
+    <div class="speak">"Ab aate hain aaj ke sabse important sawal pe: function ko variable kaise diya jaata hai. <b>Pass by value</b> = photocopy dena. Function ne copy pe likha, marks kiya — asli document tumhare paas waise ka waisa. Isliye kal wala <code>byValue</code> function kuch nahi badal paaya — uske paas to photocopy thi!"</div>
+    <pre class="src">void byValue(int x) {   // x = a ki PHOTOCOPY
+    x = x + 100;        // photocopy pe likha
+}
+int a = 50;
+byValue(a);
+cout &lt;&lt; a;   // abhi bhi 50 — asli document safe</pre>
+    <p><b>Board pe do column:</b> left mein "value — photocopy", right mein "reference — asli document". Har function call in dono mein se ek karta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Pass by Reference — Asli Document ✍️</h3>
+    <div class="speak">"<b>Pass by reference</b> = asli document dena. Function ne usi pe likha — tumhare paas wala document khud badal gaya. Parameter mein bas ek <code>&amp;</code> laga do — <code>void f(int&amp; x)</code> — aur function ko original variable ka access mil gaya. Andar se use karna bilkul normal variable jaisa — koi <code>*</code> nahi, koi address nahi. Yahi pointers se sundar cheez hai."</div>
+    <pre class="src">void byReference(int&amp; x) {  // x = b ka NICKNAME
+    x = x + 100;            // nickname se badla = asli badla
+}
+int b = 50;
+byReference(b);
+cout &lt;&lt; b;   // 150 — asli document badla</pre>
+    <div class="tip">🍬 <b>Ek line ka rule:</b> function ko original badalna hai → <code>&amp;</code> lagao. Sirf padhna hai → <code>&amp;</code> mat lagao (ya <code>const&amp;</code> lagao — Step 6).</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Swap via Reference — Pointer se Aasan Tareeka 🔄</h3>
+    <div class="speak">"Kal swap pointers se kiya — <code>swapNums(&amp;a, &amp;b)</code> likhna pada aur function mein har jagah <code>*</code> lagana pada. Reference se wahi kaam — bilkul clean: call mein seedha <code>swapNums(a, b)</code>, function mein normal variables. Kaam wahi, dikhne mein aasan. Interviews mein dono versions poochte hain — dono yaad rakho."</div>
+    <p><b>Side-by-side board pe likhwao:</b></p>
+    <pre class="src">// Pointer version (kal wala)
+void swapP(int* x, int* y) {
+    int t = *x; *x = *y; *y = t;
+}
+// call: swapP(&amp;a, &amp;b);
+
+// Reference version (aaj wala)
+void swapR(int&amp; x, int&amp; y) {
+    int t = x; x = y; y = t;
+}
+// call: swapR(a, b);</pre>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: <code>const&amp;</code> — Padhne do, Badalne mat do 🔒</h3>
+    <div class="speak">"Ek sawal: agar function ko badi cheez sirf <b>padhni</b> hai, badalni nahi — toh kya karoge? Value se doge toh photocopy banegi — time aur memory waste. Reference se doge toh function galti se badal bhi sakta hai. Dono problem ka ek ilaaj: <code>const string&amp;</code> — <b>photocopy bhi nahi, permission bhi nahi</b>. Function original ko seedha padhta hai, lekin uspe likhne ki koshish karte hi compiler rokh deta hai."</div>
+    <div class="warn">⚠️ Ye pattern C++ mein sabse zyada dekhne ko milta hai — <code>void show(const string&amp; s)</code>. Bade strings, vectors, objects ke liye hamesha <code>const&amp;</code> — ye aadat aaj hi bana do, Day 15 (templates) aur Day 18 (STL) mein har jagah yahi dikhega.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Kab Value, Kab Reference — Decision Chart 🧭</h3>
+    <div class="speak">"Aakhri step — decision banana. Teen sawal khud se poocho: <b>1)</b> Function ko original badalna hai? → non-const reference. <b>2)</b> Sirf padhna hai aur cheez badi hai (string, vector)? → <code>const&amp;</code>. <b>3)</b> Chhota int/double/char hai, badalna bhi nahi hai? → plain value. Ye chart aaj copy mein likhwao — har function likhte waqt 3 second lagao."</div>
+    <div class="warn">⚠️ Ek advanced trap abhi note kar lo: function <b>reference return</b> bhi kar sakta hai, lekin local variable ka reference return karna <b>dangling reference</b> banata hai — function khatam hote hi uska ghar udd jaata hai. Detail Day 16 mein; abhi rule yaad rakho: local ka reference return mat karo.</div>
+    <div class="tip">🍬 <b>Phase 2 ka wrap-up bolo:</b> Functions (Day 6), Arrays (7), Strings (8), Pointers (9), References (10) — ye paanch topics C++ ke <b>building blocks</b> hain. Kal se OOP shuru — ab objects banayenge jo inhi blocks se bante hain.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Reference:</b> An alias (alternate name) for an existing variable; both names refer to the same memory.</li>
+      <li><b>Pass by Value:</b> The function receives a copy of the argument; changes do not affect the original.</li>
+      <li><b>Pass by Reference:</b> The function receives an alias of the argument; changes affect the original.</li>
+      <li><b>const Reference (<code>const&amp;</code>):</b> A read-only alias — efficient access without permission to modify.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Reference Rules (5 pakke rules)</h3>
+    <ol>
+      <li>Reference banate <b>hi</b> initialize karna zaroori hai — <code>int&amp; r;</code> ❌, <code>int&amp; r = x;</code> ✅</li>
+      <li>Ek baar juda, toh <b>hamesha wahi</b> variable ka alias — dobara jud nahi sakta</li>
+      <li>Reference pe <code>nullptr</code> nahi hota — wo kabhi khaali nahi ho sakta</li>
+      <li>Use karte waqt koi special symbol nahi — <code>r</code> bilkul normal variable jaisa</li>
+      <li>Reference ka apna alag memory nahi hota (compiler level pe implementation hoti hai, par programmer ke liye alias hi hai)</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>C. Value vs Reference — Master Table</h3>
+    <table>
+      <tr><th></th><th>Pass by Value</th><th>Pass by Reference</th></tr>
+      <tr><td>Signature</td><td><code>void f(int x)</code></td><td><code>void f(int&amp; x)</code></td></tr>
+      <tr><td>Call</td><td><code>f(a);</code></td><td><code>f(a);</code> (same!)</td></tr>
+      <tr><td>Kya milta hai</td><td>Photocopy</td><td>Original ka alias</td></tr>
+      <tr><td>Original badalta hai?</td><td>Nahi</td><td>Haan</td></tr>
+      <tr><td>Cost</td><td>Copy banane ka time</td><td>Almost free</td></tr>
+      <tr><td>Kab use karein</td><td>Chhota data, badalna nahi</td><td>Badalna hai ya bada data hai</td></tr>
+    </table>
+    <p><b>Dhyan do:</b> call dono mein <b>bilkul same</b> dikhta hai — farak sirf signature ke <code>&amp;</code> mein hai. Isliye function ka signature padhte waqt <code>&amp;</code> dhundhna aadat banao.</p>
+  </div>
+
+  <div class="card">
+    <h3>D. Pointer vs Reference — Interview Table</h3>
+    <table>
+      <tr><th>Feature</th><th>Pointer</th><th>Reference</th></tr>
+      <tr><td>Declaration</td><td><code>int* p = &amp;x;</code></td><td><code>int&amp; r = x;</code></td></tr>
+      <tr><td>Re-assign</td><td>✅ <code>p = &amp;y;</code></td><td>❌ kabhi nahi</td></tr>
+      <tr><td>Null possible</td><td>✅ <code>nullptr</code></td><td>❌</td></tr>
+      <tr><td>Access</td><td><code>*p</code> (dereference)</td><td><code>r</code> (direct)</td></tr>
+      <tr><td>Arithmetic</td><td>✅ <code>p + 1</code></td><td>❌</td></tr>
+      <tr><td>Best for</td><td>Optional targets, arrays, memory work</td><td>Function parameters, safe aliasing</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>E. Decision Chart — Har Function Ke Waqt</h3>
+    <pre class="src">Function ko original BADALNA hai?
+  -> Haan  -> void f(int&amp; x)          // non-const reference
+  -> Nahi  -> Q2: cheez BADI hai (string/vector/object)?
+                -> Haan -> void f(const string&amp; s)  // const&amp;
+                -> Nahi -> void f(int x)            // plain value</pre>
+    <p>Ye chart copy mein likhwao — Day 15 templates aur Day 18-19 STL tak har function isi se decide hoga.</p>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — sab outputs real hain:</p>
+
+  <div class="card"><h3>Demo 1 – Reference Basics: Nickname 🏷️</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int marks = 75;
+    int&amp; alias = marks;    // alias = marks ka doosra naam
+
+    cout &lt;&lt; "marks: " &lt;&lt; marks &lt;&lt; endl;
+    cout &lt;&lt; "alias: " &lt;&lt; alias &lt;&lt; endl;
+
+    alias = 90;            // alias badla, marks bhi badal gaya
+    cout &lt;&lt; "alias=90 karne ke baad marks: " &lt;&lt; marks &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">marks: 75<br>alias: 75<br>alias=90 karne ke baad marks: 90</div>
+    <p><b>Poocho:</b> "Kya <code>alias</code> naya dabba hai?" — Nahi! Wahi dabba, doosra naam. Isliye <code>alias</code> badla toh <code>marks</code> badla.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Pass by Value vs Pass by Reference 📄</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+void byValue(int x) {
+    x = x + 100;      // sirf copy badli
+}
+
+void byReference(int&amp; x) {
+    x = x + 100;      // asli variable badla
+}
+
+int main() {
+    int a = 50, b = 50;
+
+    byValue(a);
+    cout &lt;&lt; "byValue ke baad a: " &lt;&lt; a &lt;&lt; endl;
+
+    byReference(b);
+    cout &lt;&lt; "byReference ke baad b: " &lt;&lt; b &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">byValue ke baad a: 50<br>byReference ke baad b: 150</div>
+    <p><b>Aaj ka core moment:</b> dono functions ka andar ka code <b>bilkul same</b> hai — farak sirf signature ke <code>&amp;</code> ka hai. Photocopy vs asli document.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Swap via Reference (Day 9 se comparison) 🔄</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+void swapNums(int&amp; x, int&amp; y) {
+    int temp = x;
+    x = y;
+    y = temp;
+}
+
+int main() {
+    int a = 10, b = 20;
+    cout &lt;&lt; "Before: a=" &lt;&lt; a &lt;&lt; " b=" &lt;&lt; b &lt;&lt; endl;
+    swapNums(a, b);
+    cout &lt;&lt; "After:  a=" &lt;&lt; a &lt;&lt; " b=" &lt;&lt; b &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Before: a=10 b=20<br>After:  a=20 b=10</div>
+    <p><b>Compare karwao kal se:</b> kal <code>swapNums(&amp;a, &amp;b)</code> likhna pada aur function mein <code>*x</code>, <code>*y</code>. Aaj seedha <code>swapNums(a, b)</code> — kaam wahi, code saaf.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – const Reference: Padho, Badlo Mat 🔒</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+void show(const string&amp; name) {   // read-only guarantee
+    cout &lt;&lt; "Welcome, " &lt;&lt; name &lt;&lt; "!" &lt;&lt; endl;
+    // name = "New";  // ye line error degi - const hai
+}
+
+int main() {
+    string student = "Priya";
+    show(student);
+    cout &lt;&lt; "Original: " &lt;&lt; student &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Welcome, Priya!<br>Original: Priya</div>
+    <p><b>Live karwao:</b> comment hatao <code>name = "New";</code> — compiler error dikhaao: <code>assignment of read-only reference</code>. Phir wapas comment karo. Error dekhna hi seekhna hai.</p>
+  </div>
+
+  <div class="card"><h3>Program 5: Mini Project — Score Updater (references se real kaam)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+void addBonus(int&amp; score, int bonus) {
+    score = score + bonus;
+}
+
+void doubleIt(int&amp; n) {
+    n = n * 2;
+}
+
+int main() {
+    int score = 40;
+    addBonus(score, 15);
+    cout &lt;&lt; "Bonus ke baad: " &lt;&lt; score &lt;&lt; endl;
+    doubleIt(score);
+    cout &lt;&lt; "Double ke baad: " &lt;&lt; score &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Bonus ke baad: 55<br>Double ke baad: 110</div>
+    <p><b>Design point:</b> dono functions <code>void</code> hain, return kuch nahi karte — phir bhi result aaya. Kyunki badla hua data <b>reference se wapas</b> aata hai. Return ki zaroorat hi nahi padi.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Reference aur pointer mein sabse bada farak?</td><td>Reference ek hi variable ka pakka alias hai (null/re-assign impossible); pointer address chitthi hai — badal sakta hai, khaali ho sakta hai</td></tr>
+      <tr><td>2</td><td><code>int&amp; r;</code> kyu error hai?</td><td>Reference banate hi judna zaroori hai — bina bande ke nickname nahi ban sakta</td></tr>
+      <tr><td>3</td><td>Pass by value mein original kyu nahi badalta?</td><td>Function ko copy (photocopy) milti hai — copy pe changes original tak nahi jaate</td></tr>
+      <tr><td>4</td><td><code>const&amp;</code> kyu use karte hain?</td><td>Badi cheez ko bina copy kiye padhne ke liye — efficient bhi, aur galti se modification bhi impossible</td></tr>
+      <tr><td>5</td><td>Call dono mein <code>f(a)</code> hi hai toh farak kaise pata chalega?</td><td>Function ki signature dekh ke — parameter mein <code>&amp;</code> hai toh reference, nahi toh value</td></tr>
+      <tr><td>6</td><td>Local variable ka reference return kyu nahi karte?</td><td>Function khatam hote hi local variable ka memory invalid ho jaata hai — dangling reference</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>int a = 5; int&amp; r = a; r = 12; cout &lt;&lt; a;</code></td><td><code>12</code></td></tr>
+      <tr><td><code>int a = 5, b = 9; int&amp; r = a; r = b; cout &lt;&lt; a;</code></td><td><code>9</code> — r ne re-assign nahi kiya, <b>a mein b ki value copy</b> hui (a aur b dono 9)</td></tr>
+      <tr><td><code>void f(int x) { x *= 2; }</code> → <code>f(n); cout &lt;&lt; n;</code> (n=7)</td><td><code>7</code> — copy badli, original nahi</td></tr>
+      <tr><td><code>void f(int&amp; x) { x *= 2; }</code> → <code>f(n); cout &lt;&lt; n;</code> (n=7)</td><td><code>14</code></td></tr>
+      <tr><td><code>int a = 3; int* p = &amp;a; int&amp; r = a; *p = 20; cout &lt;&lt; r;</code></td><td><code>20</code> — pointer aur reference same ghar ke do darwaze</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>int&amp; r;</code></td><td>Reference bina initialize ke nahi ban sakta — <code>int&amp; r = x;</code></td></tr>
+      <tr><td><code>void f(int* x) { x = 10; }</code> — intent tha value badalna</td><td>Pointer ke andar address badal raha hai — ya <code>*x = 10</code> karo, ya signature <code>int&amp;</code> karo</td></tr>
+      <tr><td><code>void show(const string&amp; s) { s = "x"; }</code></td><td>const reference pe assignment nahi hoti — read-only hai</td></tr>
+      <tr><td><code>int&amp; f() { int x = 5; return x; }</code></td><td>Local variable ka reference return — dangling reference. Value return karo ya static/global use karo</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 10 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a reference?</td><td>An alias for an existing variable — both names refer to the same memory.</td></tr>
+      <tr><td>2</td><td>Pass by value vs pass by reference?</td><td>Value passes a copy (original unchanged); reference passes an alias (original changes).</td></tr>
+      <tr><td>3</td><td>Can a reference be null or re-seated?</td><td>No — it must be initialized at creation and always refers to the same variable.</td></tr>
+      <tr><td>4</td><td>When should you use <code>const&amp;</code>?</td><td>When the function only needs to read a large object — efficient and modification-proof.</td></tr>
+      <tr><td>5</td><td>Why is reference-swap cleaner than pointer-swap?</td><td>No <code>&amp;</code> at the call site and no <code>*</code> inside the function — code reads like normal variables.</td></tr>
+      <tr><td>6</td><td>Why not return a reference to a local variable?</td><td>The local variable's memory becomes invalid when the function ends — dangling reference.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+// Q1: Reference se square karo (original badle)
+void squareIt(int&amp; n) {
+    n = n * n;
+}
+
+// Q2: Reference se do variables ka sum pehle mein, farak doosre mein
+void combine(int&amp; a, int&amp; b) {
+    int sum = a + b;
+    int diff = a - b;
+    a = sum;
+    b = diff;
+}
+
+// Q3: const reference se bada number check
+bool isBigger(const int&amp; x, const int&amp; y) {
+    return x &gt; y;
+}
+
+// Q4: Reference se string ko uppercase first letter
+void capitalize(string&amp; s) {
+    if (!s.empty() &amp;&amp; s[0] &gt;= 'a' &amp;&amp; s[0] &lt;= 'z') s[0] = s[0] - 32;
+}
+
+// Q5: Teen reference parameters — rotate a->b->c
+void rotate(int&amp; a, int&amp; b, int&amp; c) {
+    int t = a;
+    a = c;
+    c = b;
+    b = t;
+}
+
+int main() {
+    int n = 6;
+    squareIt(n);
+    cout &lt;&lt; "Square: " &lt;&lt; n &lt;&lt; endl;        // 36
+    int p = 10, q = 3;
+    combine(p, q);
+    cout &lt;&lt; p &lt;&lt; " " &lt;&lt; q &lt;&lt; endl;           // 13 7
+    cout &lt;&lt; isBigger(20, 8) &lt;&lt; endl;         // 1
+    string name = "rahul";
+    capitalize(name);
+    cout &lt;&lt; name &lt;&lt; endl;                    // Rahul
+    int a = 1, b = 2, c = 3;
+    rotate(a, b, c);
+    cout &lt;&lt; a &lt;&lt; b &lt;&lt; c &lt;&lt; endl;             // 312
+    return 0;
+}</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li><code>void applyDiscount(double&amp; price, double percent)</code> likho jo original price pe discount laga de.</li>
+      <li>Ek function likho jo <b> teen int references</b> le aur unmein se max ko teesre mein daal ke baaki dono ko 0 kar de (socho pehle — kaun kaunsa badlega?).</li>
+      <li>Array + reference combo: <code>void doubleAll(int* arr, int n)</code> — pointer arithmetic se har element ko double karo (original array badle).</li>
+      <li><code>const string&amp;</code> use karke function likho jo check kare string vowel se start hoti hai ya nahi.</li>
+      <li>Day 9 ka pointer-swap aur aaj ka reference-swap ek hi program mein likho — dono ko call karke same result dikhao.</li>
+      <li><b>Bonus:</b> <code>void minMax(const int* arr, int n, int&amp; mn, int&amp; mx)</code> — input pointer se padho (const), output references se wapas bhejo. Ye "modern C++ style" signature hai.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+// 1. Discount
+void applyDiscount(double&amp; price, double percent) {
+    price = price - price * percent / 100.0;
+}
+// 2. Max alag, baaki zero
+void isolateMax(int&amp; a, int&amp; b, int&amp; c) {
+    int mx = a;
+    if (b &gt; mx) mx = b;
+    if (c &gt; mx) mx = c;
+    a = (a == mx) ? a : 0;
+    b = (b == mx) ? b : 0;
+    c = (c == mx) ? c : 0;
+}
+// 3. Pointer se sab double
+void doubleAll(int* arr, int n) {
+    for (int i = 0; i &lt; n; i++) *(arr + i) = *(arr + i) * 2;
+}
+// 4. Vowel se start?
+bool startsWithVowel(const string&amp; s) {
+    if (s.empty()) return false;
+    char c = s[0];
+    return c=='a'||c=='e'||c=='i'||c=='o'||c=='u'||
+           c=='A'||c=='E'||c=='I'||c=='O'||c=='U';
+}
+// 5. Dono tareeke — pointer swap aur reference swap
+void swapP(int* x, int* y) {
+    int t = *x; *x = *y; *y = t;
+}
+void swapR(int&amp; x, int&amp; y) {
+    int t = x; x = y; y = t;
+}
+// 6. Bonus: modern style
+void minMax(const int* arr, int n, int&amp; mn, int&amp; mx) {
+    mn = *arr;
+    mx = *arr;
+    for (int i = 1; i &lt; n; i++) {
+        if (*(arr + i) &lt; mn) mn = *(arr + i);
+        if (*(arr + i) &gt; mx) mx = *(arr + i);
+    }
+}
+int main() {
+    double price = 800.0;
+    applyDiscount(price, 10);
+    cout &lt;&lt; "Discounted: " &lt;&lt; price &lt;&lt; endl;    // 720
+    int a = 4, b = 15, c = 9;
+    isolateMax(a, b, c);
+    cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b &lt;&lt; " " &lt;&lt; c &lt;&lt; endl;   // 0 15 0
+    int arr[4] = {1, 2, 3, 4};
+    doubleAll(arr, 4);
+    for (int i = 0; i &lt; 4; i++) cout &lt;&lt; arr[i] &lt;&lt; " ";
+    cout &lt;&lt; endl;                               // 2 4 6 8
+    string w = "apple";
+    cout &lt;&lt; startsWithVowel(w) &lt;&lt; endl;         // 1
+    int x = 1, y = 2;
+    swapP(&amp;x, &amp;y);
+    cout &lt;&lt; "Pointer swap: " &lt;&lt; x &lt;&lt; y &lt;&lt; endl;  // 21
+    swapR(x, y);
+    cout &lt;&lt; "Reference swap: " &lt;&lt; x &lt;&lt; y &lt;&lt; endl; // 12
+    int data[5] = {7, 2, 19, 4, 11};
+    int mn, mv;
+    minMax(data, 5, mn, mv);
+    cout &lt;&lt; "Min: " &lt;&lt; mn &lt;&lt; ", Max: " &lt;&lt; mv &lt;&lt; endl; // 2, 19
+    return 0;
+}</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Nickname analogy se reference introduce kiya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Pass by value vs reference ka contrast demo chalaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Reference-swap vs pointer-swap comparison karwaya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>const&amp; ka read-only error live dikhaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Decision chart (value / const&amp; / &amp;) copy mein likhwaya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Phase 2 ka recap karke OOP ka hook diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Rapid fire wala <code>r = b</code> wala sawal zaroor poochho — students sochte hain reference "re-seat" ho gaya. Asli baat: value copy hui. Ye pointer vs reference ka sabse deep farak hai.</div>
+  <div class="tip"><b>2.</b> byValue vs byReference demo mein code identical dikhao — sirf ek <code>&amp;</code> ka farak highlight karo. Students ko signature padhne ki aadat yahi se aati hai.</div>
+  <div class="tip"><b>3.</b> Decision chart ko har agle lesson mein repeat karo — jab bhi function banwao, poochho "value, const&amp;, ya &amp;?" 3 second ka sawal, lifetime ki aadat.</div>
+  <div class="tip"><b>4.</b> Local-reference-return wali warning abhi sirf batao, detail Day 16 mein — abhi students memory lifecycle ke liye ready nahi hain.</div>
+  <div class="tip"><b>5.</b> Phase 2 khatam hua — aaj recap zaroor karo: functions, arrays, strings, pointers, references. Kal OOP mein yahi sab classes ke andar use honge. "Ab tak tumne parts seekhe, kal se machine banayenge."</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day9.html"><span class="dir">← PREV</span>Day 9: Pointers — Memory Addresses, Pointer Arithmetic</a>
+    <a href="day11.html"><span class="dir">NEXT →</span>Day 11: Classes aur Objects — Access Specifiers</a>
+  </div>
+
+  <footer>🅲 PyHero • Day 10 of 30 • Phase 2 complete — kal "Classes aur Objects" bolna 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-cpp-d10-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

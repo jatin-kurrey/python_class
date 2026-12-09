@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 19 — Generics Introduction | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day19.html">Day 19</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 19 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 19</div>
+    <h1>Generics Introduction 🏷️</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍💻 Intermediate</span>
+      <span class="chip">🎯 Type-safe classes aur methods</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Problem: Object mein sab kuch, cast ka dard</td><td>Live crash demo</td></tr>
+    <tr><td>10–20 min</td><td>Generics ka idea — angle brackets ka matlab</td><td>Board + Discussion</td></tr>
+    <tr><td>20–40 min</td><td>Generic class — Box&lt;T&gt; banana aur use karna</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>Generic methods — &lt;T&gt; syntax aur call karna</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td>Bounded types — &lt;T extends Number&gt;</td><td>Board + Code</td></tr>
+    <tr><td>70–80 min</td><td>Generics in Collections — type safety recap</td><td>Discussion</td></tr>
+    <tr><td>80–85 min</td><td>Student Test</td><td>Written test</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Problem se shuru — Sab Cheezein Ek Hi Katora Mein 🥣</h3>
+    <div class="speak">"Pehle problem samjho, phir solution. Java 5 se pehle log collections mein <code>Object</code> daalte the — matlab koi bhi cheez andar ja sakti thi: String, Integer, kuch bhi. Jaise ek bada katora jisme chai bhi daal do, dal bhi, mithai bhi. Nikalte waqt yaad rakhna padta hai ki kya daala tha — bhool gaye to <b>ClassCastException</b> — bimari ki bimari wali goli kha li!"</div>
+    <p>Iske liye pehle crash demo chalao (Demo 1) — Integer ko String mein cast karte hi program phat jata hai. Ye dard mehsoss karwana zaroori hai, tabhi generics ki value samajh aayegi.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Generics ka Idea — Dawai ki Botal Analogy 💊</h3>
+    <div class="speak">"Medical store dekho — har botal pe label hota hai: ye syrup hai, ye tablets hain, ye injection hai. Koi bacha goli ko syrup samajh ke pi nahi sakta, kyunki label sab kuch batata hai. Generics wahi label hai: <code>Box&lt;String&gt;</code> ka matlab — is dabbe mein sirf String aayegi. Galat cheez daalne ki koshish ki to <b>compiler khud rok dega</b> — runtime crash se pehle hi."</div>
+    <p>Board pe likho: <b>compile-time safety</b> — error pakadne ka sahi waqt. Runtime pe crash hone se lakh guna behtar hai ki compile hote hi line dikhe.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: T ka matlab — Type ka Placeholder 🔤</h3>
+    <div class="speak">"<code>Box&lt;T&gt;</code> mein T koi fixed naam nahi hai — ye <b>type ka placeholder</b> hai, jaise maths mein x. Jab tum <code>Box&lt;String&gt;</code> likhte ho, Java andar-andar T ki jagah String fit kar deta hai. Ek hi class, anant types ke liye. T ki jagah kuch bhi likh sakte ho, par convention hai: <b>T</b> = Type, <b>E</b> = Element, <b>K</b> = Key, <b>V</b> = Value."</div>
+    <p>Yaad dilao: ye "template" jaisa hai — ek design, kai flavours. Bas Java mein ye compile pe hota hai (type erasure ka naam le sakte ho, detail optional hai).</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Generic Class — Box&lt;T&gt; 📦</h3>
+    <div class="speak">"Ab apna khud ka generic dabba banate hain. Class ke naam ke aage <code>&lt;T&gt;</code> lagao, aur class ke andar har jagah jahan type chahiye wahan T likh do. Set method T lega, get method T dega. Ab is Box ko String ke liye bhi use karo, Integer ke liye bhi — ek hi class, zero casting."</div>
+    <p>Demo 2 mein dikhao: <code>String name = nameBox.get();</code> — <b>koi (String) cast nahi!</b> Day 19 se pehle ye cast har jagah karna padta tha.</p>
+    <div class="tip">🍬 Angle brackets mein primitive type nahi aata: <code>Box&lt;int&gt;</code> galat, <code>Box&lt;Integer&gt;</code> sahi — wrapper classes ka rule yahan bhi lagta hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Generic Method — Ek Method, Sab Types 🔧</h3>
+    <div class="speak">"Class ke saath-saath methods bhi generic ho sakte hain. Return type se pehle <code>&lt;T&gt;</code> likhna hota hai — bas itna sa signal compiler ko. Ab ek hi <code>printArray</code> method Integer array bhi print karega, String array bhi, Student array bhi — pehle iske liye alag-alag overloaded methods likhne padte the."</div>
+    <p>Bounded version bhi dikhao: <code>&lt;T extends Comparable&lt;T&gt;&gt;</code> ka matlab — "T aisa type jo apne aap se compare ho sake". Isi se hum <code>max()</code> likh paate hain. Ye sentence board pe likhwao — interview mein poocha jata hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Bounded Types — Driving License Analogy 🚗</h3>
+    <div class="speak">"<code>&lt;T extends Number&gt;</code> ka matlab: 'T kuch bhi ho, par Number hona chahiye — car, bike chalega, par licence ke bina road pe nahi'. Integer Number hai, Double Number hai — dono chalega. String Number nahi hai — compiler mana kar dega. Bound lagane se humein guarantee milti hai ki T ke paas Number ke methods — jaise doubleValue() — zaroor honge."</div>
+    <p>Connect karo pichhle dino se: <code>ArrayList&lt;Integer&gt;</code>, <code>HashMap&lt;String, Integer&gt;</code> — ye sab generics hi the! Aaj unka andar ka raaz khul gaya. Collections ke bina generics aise hote jo Day 17-18 mein humne avoid kiya.</p>
+    <div class="warn">⚠️ Common galti: generic class ke andar <code>T[] arr = new T[10];</code> — ye allowed nahi hai. Array nahi, ArrayList&lt;T&gt; use karo. Bas mention kar do, deep detail zaroori nahi.</div>
+  </div>
+
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Generics:</b> A feature that enables classes and methods to operate on type parameters — compile-time type safety.</li>
+      <li><b>Type Parameter:</b> The placeholder type written in angle brackets, e.g., <code>T</code> in <code>Box&lt;T&gt;</code>.</li>
+      <li><b>Bounded Type:</b> A type parameter with a restriction, e.g., <code>&lt;T extends Number&gt;</code>.</li>
+      <li><b>Type Safety:</b> Compiler ki guarantee ki galat type ka data andar nahi ja sakta.</li>
+      <li><b>Autoboxing:</b> Automatic conversion of primitive to wrapper (int → Integer) — generics mein zaroori.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Generic Naming Conventions + Syntax</h3>
+    <table>
+      <tr><th>Letter</th><th>Matlab</th><th>Common use</th></tr>
+      <tr><td><code>T</code></td><td>Type</td><td>Generic classes/methods</td></tr>
+      <tr><td><code>E</code></td><td>Element</td><td>Collections (ArrayList&lt;E&gt;)</td></tr>
+      <tr><td><code>K</code></td><td>Key</td><td>Map ka pehla type</td></tr>
+      <tr><td><code>V</code></td><td>Value</td><td>Map ka dusra type</td></tr>
+      <tr><td><code>R</code></td><td>Return type</td><td>Generic methods</td></tr>
+    </table>
+    <pre class="src">class Box&lt;T&gt; { }                       // generic class
+class Pair&lt;K, V&gt; { }                   // do type parameters
+&lt;T&gt; void print(T item) { }             // generic method
+&lt;T extends Number&gt; double half(T n) { } // bounded type
+Box&lt;String&gt; b = new Box&lt;&gt;();           // diamond operator (Java 7+)</pre>
+  </div>
+
+  <div class="card">
+    <h3>C. Bina Generics vs Generics ke — Comparison</h3>
+    <table>
+      <tr><th>Point</th><th>Object-based (purana)</th><th>Generics (naya)</th></tr>
+      <tr><td>Kya store hoga</td><td>Kuch bhi — koi rok nahi</td><td>Sirf declared type</td></tr>
+      <tr><td>Read karte waqt</td><td>Manual cast chahiye</td><td>Direct — no cast</td></tr>
+      <tr><td>Galat type</td><td>Runtime pe ClassCastException</td><td>Compile-time error — pehle hi pakda</td></tr>
+      <tr><td>Code reusability</td><td>Kam — har type ka alag code</td><td>Ek code, sab types</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Generics in Collections (Recap)</h3>
+    <pre class="src">ArrayList&lt;String&gt; names = new ArrayList&lt;&gt;();          // List of text
+ArrayList&lt;Integer&gt; marks = new ArrayList&lt;&gt;();         // List of numbers
+HashMap&lt;String, Integer&gt; score = new HashMap&lt;&gt;();     // K=String, V=Integer
+HashSet&lt;Double&gt; prices = new HashSet&lt;&gt;();             // Set of decimals</pre>
+    <p>👉 Rule: angle brackets mein hamesha <b>reference type</b> — Integer, Double, String, Character. int, double, char kabhi nahi.</p>
+  </div>
+
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — har demo compile karke dikhao:</p>
+
+  <div class="card"><h3>Demo 1 – Bina Generics ka Dard (ClassCastException)</h3>
+    <pre class="src">public class OldWayDemo {
+    public static void main(String[] args) {
+        Object[] arr = new Object[3];
+        arr[0] = "Hello";
+        arr[1] = 42;
+        arr[2] = 3.14;
+        String s = (String) arr[0];   // cast karna padega
+        System.out.println(s);
+        String wrong = (String) arr[1];   // Integer ko String bana rahe ho!
+        System.out.println(wrong);
+    }
+}</pre>
+    <div class="out">Hello<br>Exception in thread "main" java.lang.ClassCastException: class java.lang.Integer cannot be cast to class java.lang.String<br>&nbsp;&nbsp;&nbsp;&nbsp;at OldWayDemo.main(OldWayDemo.java:9)</div>
+    <p><b>Samjhao:</b> compiler ne cast allow kar diya kyunki wo nahi jaanta Object ke andar kya hai. Galti runtime pe pakdi gayi — jab program chal raha tha. Generics isi dard ka ilaaj hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Generic Class: Box&lt;T&gt;</h3>
+    <pre class="src">class Box&lt;T&gt; {
+    private T item;
+    public void set(T item) { this.item = item; }
+    public T get() { return item; }
+}
+
+public class GenericBoxDemo {
+    public static void main(String[] args) {
+        Box&lt;String&gt; nameBox = new Box&lt;&gt;();
+        nameBox.set("Rahul");
+        Box&lt;Integer&gt; ageBox = new Box&lt;&gt;();
+        ageBox.set(21);
+        String name = nameBox.get();   // no cast needed!
+        int age = ageBox.get();        // autounboxing bhi free mein
+        System.out.println("Name: " + name);
+        System.out.println("Age: " + age);
+    }
+}</pre>
+    <div class="out">Name: Rahul<br>Age: 21</div>
+    <p><b>Ek hi class <code>Box</code>, do alag types.</b> Aur dekho — get() se seedha String aur int mil gaya, koi cast nahi. Compiler T ko String/Integer se replace kar chuka hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Generic Methods: printArray aur max</h3>
+    <pre class="src">public class GenericMethodDemo {
+    static &lt;T&gt; void printArray(T[] arr) {
+        for (T item : arr) {
+            System.out.print(item + " ");
+        }
+        System.out.println();
+    }
+
+    static &lt;T extends Comparable&lt;T&gt;&gt; T max(T a, T b) {
+        return (a.compareTo(b) &gt;= 0) ? a : b;
+    }
+
+    public static void main(String[] args) {
+        Integer[] nums = {10, 20, 30};
+        String[] names = {"Amit", "Zoya", "Rahul"};
+        printArray(nums);
+        printArray(names);
+        System.out.println("Max: " + max(25, 47));
+        System.out.println("Max: " + max("apple", "mango"));
+    }
+}</pre>
+    <div class="out">10 20 30 <br>Amit Zoya Rahul <br>Max: 47<br>Max: mango</div>
+    <p><b>Dhyan dilao:</b> <code>max("apple", "mango")</code> bhi chala — kyunki String bhi Comparable hai. Bounded type ne bataya ki T se compareTo() call kar sakte hain.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Bounded Type: &lt;T extends Number&gt;</h3>
+    <pre class="src">class Calculator&lt;T extends Number&gt; {
+    private T num;
+    public Calculator(T num) { this.num = num; }
+    public double doubleValue() { return num.doubleValue(); }
+}
+
+public class BoundedDemo {
+    public static void main(String[] args) {
+        Calculator&lt;Integer&gt; c1 = new Calculator&lt;&gt;(10);
+        Calculator&lt;Double&gt; c2 = new Calculator&lt;&gt;(5.5);
+        System.out.println(c1.doubleValue());
+        System.out.println(c2.doubleValue());
+        // Calculator&lt;String&gt; c3 = new Calculator&lt;&gt;("hi");  // ❌ compile error
+    }
+}</pre>
+    <div class="out">10.0<br>5.5</div>
+    <p><b>Samjhao:</b> bound ki wajah se <code>num.doubleValue()</code> call kar sakte hain — Number ki guarantee. String wali line comment se hat kar compile karte dikhao: error aayega — <i>type argument String is not within bounds</i>.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Collections + Generics: Type Safety ka Fayda (aaj ka WOW moment) 🤯</h3>
+    <pre class="src">import java.util.ArrayList;
+
+public class TypeSafeList {
+    public static void main(String[] args) {
+        ArrayList&lt;String&gt; names = new ArrayList&lt;&gt;();
+        names.add("Rahul");
+        // names.add(42);   // ❌ COMPILE ERROR: incompatible types
+        String first = names.get(0);   // no cast!
+        System.out.println("Pehla naam: " + first);
+        System.out.println("Upper: " + first.toUpperCase());
+    }
+}</pre>
+    <div class="out">Pehla naam: Rahul<br>Upper: RAHUL</div>
+    <div class="tip">🍬 Live karo: <code>names.add(42)</code> wali line uncomment karke compile karwao. Error message dikhao — "ye hi to generics ka kaam hai: galti runtime pe nahi, compile pe pakdi gayi." Day 17-18 ke saare angle brackets ab samajh aa gaye!</div>
+  </div>
+
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Generics ka main fayda kya hai?</td><td>Compile-time type safety — galat type compile pe hi pakda jata hai</td></tr>
+      <tr><td>2</td><td>T kya hai?</td><td>Type ka placeholder — class/method banne waqt replace hota hai</td></tr>
+      <tr><td>3</td><td><code>Box&lt;int&gt;</code> kyu galat hai?</td><td>Primitive types allowed nahi — <code>Box&lt;Integer&gt;</code> likhna padega</td></tr>
+      <tr><td>4</td><td>&lt;T extends Number&gt; ka matlab?</td><td>T Number ho ya uska koi bhi subclass — Integer, Double waghera</td></tr>
+      <tr><td>5</td><td>Generic method mein &lt;T&gt; kahan likhte hain?</td><td>Return type se pehle — <code>static &lt;T&gt; void print(...)</code></td></tr>
+      <tr><td>6</td><td>Diamond operator kya hai?</td><td><code>new Box&lt;&gt;()</code> — right side ka type compiler khud deduce karta hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:50%">Code</th><th>Answer</th></tr>
+      <tr><td><code>Box&lt;String&gt; b = new Box&lt;&gt;(); b.set("Hi"); b.get();</code></td><td><code>Hi</code> — bina cast</td></tr>
+      <tr><td><code>Box&lt;Integer&gt; b; b.set("Hi");</code></td><td>Compile error — String ko Integer box mein nahi</td></tr>
+      <tr><td><code>new ArrayList&lt;&gt;()</code> jab left side <code>ArrayList&lt;String&gt;</code> hai</td><td>Chal jayega — diamond se type infer hua</td></tr>
+      <tr><td><code>max(3, 7)</code> generic method se</td><td><code>7</code></td></tr>
+      <tr><td><code>Calculator&lt;String&gt;</code> jab bound Number ho</td><td>Compile error — bound ke bahar</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>class Box&lt;int&gt; { }</code></td><td>Primitive nahi chalta — <code>Box&lt;Integer&gt;</code></td></tr>
+      <tr><td><code>static void print(T item)</code></td><td>&lt;T&gt; missing — <code>static &lt;T&gt; void print(T item)</code></td></tr>
+      <tr><td><code>Box&lt;String&gt; b = new Box&lt;Integer&gt;();</code></td><td>Types match karo — dono side String</td></tr>
+      <tr><td>Generic class ke andar <code>new T[10]</code></td><td>Allowed nahi — <code>ArrayList&lt;T&gt;</code> use karo</td></tr>
+    </table>
+  </div>
+
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 19 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What are generics?</td><td>A Java feature that lets classes and methods work with type parameters, giving compile-time type safety and code reuse.</td></tr>
+      <tr><td>2</td><td>Why generics over Object?</td><td>Object needs manual casting and fails at runtime (ClassCastException); generics catch type errors at compile time with no casting.</td></tr>
+      <tr><td>3</td><td>What is a bounded type parameter?</td><td>A restriction on T using extends, e.g., &lt;T extends Number&gt; — only Number and its subclasses are allowed.</td></tr>
+      <tr><td>4</td><td>Can generics use primitives?</td><td>No — only reference types; use wrapper classes (Integer, Double).</td></tr>
+      <tr><td>5</td><td>What is the diamond operator?</td><td>&lt;&gt; in the constructor — compiler infers the type from the left side (Java 7+).</td></tr>
+      <tr><td>6</td><td>Give two places where we already used generics.</td><td>ArrayList&lt;String&gt; and HashMap&lt;String, Integer&gt; in Days 17-18.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Question — Solution</h3>
+    <pre class="src">class Pair&lt;K, V&gt; {
+    private K key;
+    private V value;
+    public Pair(K key, V value) {
+        this.key = key;
+        this.value = value;
+    }
+    public K getKey() { return key; }
+    public V getValue() { return value; }
+}
+
+public class PairDemo {
+    public static void main(String[] args) {
+        Pair&lt;String, Integer&gt; student = new Pair&lt;&gt;("Rahul", 85);
+        Pair&lt;Integer, String&gt; roll = new Pair&lt;&gt;(1, "Amit");
+        System.out.println(student.getKey() + " scored " + student.getValue());
+        System.out.println("Roll " + roll.getKey() + " is " + roll.getValue());
+    }
+}</pre>
+    <div class="out">Rahul scored 85<br>Roll 1 is Amit</div>
+  </div>
+
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek generic class <code>Container&lt;T&gt;</code> likho jisme ek item ho, set/get ho, aur ek <code>display()</code> method item print kare.</li>
+      <li>Generic method likho jo <b>do values swap karke print kare</b> — Integer pair aur String pair dono se test karo.</li>
+      <li><code>Pair&lt;K, V&gt;</code> class banao aur usse student name-marks aur roll-city dono ke liye use karo.</li>
+      <li>Bounded generic method likho <code>&lt;T extends Number&gt;</code> jo list ka <b>double sum</b> return kare.</li>
+      <li><b>Bonus (challenging):</b> Ek generic <code>Stack&lt;T&gt;</code> banao — push, pop aur isEmpty methods ke saath, andar ArrayList&lt;T&gt; use karke.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">// Bonus: Generic Stack
+import java.util.ArrayList;
+
+class Stack&lt;T&gt; {
+    private ArrayList&lt;T&gt; items = new ArrayList&lt;&gt;();
+
+    public void push(T item) {
+        items.add(item);
+    }
+
+    public T pop() {
+        if (items.isEmpty()) {
+            return null;
+        }
+        return items.remove(items.size() - 1);
+    }
+
+    public boolean isEmpty() {
+        return items.isEmpty();
+    }
+}
+
+public class StackDemo {
+    public static void main(String[] args) {
+        Stack&lt;String&gt; plates = new Stack&lt;&gt;();
+        plates.push("Plate-1");
+        plates.push("Plate-2");
+        System.out.println("Pop: " + plates.pop());
+        System.out.println("Pop: " + plates.pop());
+        System.out.println("Empty? " + plates.isEmpty());
+    }
+}</pre>
+    <div class="out">Pop: Plate-2<br>Pop: Plate-1<br>Empty? true</div>
+    <p>Yaad dilao: stack <b>LIFO</b> hai — jo baad mein gaya, wo pehle nikalta hai. Jaise plates ka dhair.</p>
+  </div>
+
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>ClassCastException wala purana dard live dikhaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Generic class Box&lt;T&gt; khud banwaya aur do types se test kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Generic method printArray dono type arrays pe chalaya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Bounded type &lt;T extends Number&gt; ka demo karwaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>names.add(42) wala compile error live dikhaya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>T, E, K, V naming convention board pe likhwaya</span></label>
+
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day18.html"><span class="dir">← PREV</span>Day 18: Collections — HashMap, HashSet</a>
+    <a href="day20.html"><span class="dir">NEXT →</span>Day 20: File I/O — Reading aur Writing Files</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d19-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

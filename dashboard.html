@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Apni Progress Dekho | PyHero</title>
+<meta name="description" content="PyHero Python course dashboard — apni daily progress, phase completion, streak aur next lesson dekho.">
+<meta name="theme-color" content="#3b5bdb">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="index.html">Home</a>
+  <a class="link active" href="dashboard.html">Dashboard</a>
+  <a class="link" href="quizzes.html">Quizzes</a>
+  <a class="link" href="certificate.html">Certificate</a>
+  <span class="spacer"></span>
+  <button class="theme-toggle" id="theme-toggle" title="Theme badlo" aria-label="Toggle theme">◐</button>
+  <button class="btn btn-sm btn-ghost" id="search-open" style="margin-left:4px">🔍 <kbd style="margin-left:2px">/</kbd></button>
+</nav>
+
+<div class="wrap wrap-wide">
+
+  <div class="flex" id="course-tabs" style="gap:8px;flex-wrap:wrap;margin-bottom:20px"></div>
+
+  <section class="hero-mini">
+    <div class="kicker">Your Learning Dashboard</div>
+    <h1>Apni Progress Dekho</h1>
+    <p class="lead" style="margin-bottom:8px">Har tick, har quiz score, har completed day — sab yahan live dikhta hai.</p>
+  </section>
+
+  <!-- OVERVIEW -->
+  <div class="card" style="display:flex;gap:28px;align-items:center;flex-wrap:wrap">
+    <svg class="progress-ring" width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#7c6cf6"/><stop offset="100%" stop-color="#22d3ee"/>
+        </linearGradient>
+      </defs>
+      <circle class="track" cx="60" cy="60" r="52"/>
+      <circle class="bar" id="ring-bar" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+    </svg>
+    <div style="flex:1;min-width:240px">
+      <h2 class="mt-0 mb-1" id="ring-label" style="margin-bottom:4px">0% Complete</h2>
+      <p class="sub" id="ring-sub">0 / 45 days complete · chalo shuru karte hain 🚀</p>
+      <div class="progress-bar mt-1"><div id="overall-bar" style="width:0%"></div></div>
+    </div>
+    <div style="text-align:right">
+      <button class="btn btn-ghost btn-sm" id="export-progress">Backup Export</button>
+      <button class="btn btn-ghost btn-sm" id="import-progress" style="margin-top:8px">Import</button>
+      <button class="btn btn-ghost btn-sm" id="reset-progress" style="margin-top:8px;color:var(--red)">Reset</button>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stat-grid mt-2">
+    <div class="stat"><b id="stat-days">0</b><span>Days Complete</span></div>
+    <div class="stat"><b id="stat-checks">0</b><span>Tasks Ticked</span></div>
+    <div class="stat"><b id="stat-quizzes">0</b><span>Quizzes Passed</span></div>
+    <div class="stat"><b id="stat-phase">0/8</b><span>Phases Done</span></div>
+  </div>
+
+  <!-- CONTINUE -->
+  <div class="card mt-2" id="continue-card" style="border-color:rgba(124,108,246,.5)">
+    <h3 id="continue-title">Aage badho</h3>
+    <p class="muted small" id="continue-desc">Tumhara agla lesson ready hai.</p>
+    <a class="btn btn-sm" id="continue-btn" href="lessons/python/day1.html">Continue →</a>
+  </div>
+
+  <!-- PHASES -->
+  <h2 class="sec">Phase-wise Progress</h2>
+  <div class="grid" id="phase-grid"><!-- JS --></div>
+
+  <!-- ALL DAYS -->
+  <h2 class="sec">Saare 45 Days</h2>
+  <div class="grid" id="all-days"><!-- JS --></div>
+
+</div>
+
+<footer class="site-footer">
+  <span>🐍 <b>PyHero</b> — Python Course Platform</span>
+  <span class="flex"><a href="index.html">Home</a><a href="quizzes.html">Quizzes</a><a href="certificate.html">Certificate</a></span>
+</footer>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-box">
+    <input type="text" id="search-input" placeholder="Lessons search karo… (e.g. loops, dictionary, oop)" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> kholo</span><span><kbd>Esc</kbd> band karo</span></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/search-index.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

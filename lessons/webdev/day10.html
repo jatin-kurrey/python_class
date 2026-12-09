@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 10 — CSS Grid + Responsive Design (Media Queries) + Project: Landing Page | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day10.html">Day 10</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 10 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 10</div>
+    <h1>CSS Grid + Responsive Design + Project: Landing Page 🏁</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30–45 min (project day)</span>
+      <span class="chip">🧑‍🎓 Intermediate</span>
+      <span class="chip">🎯 Grid + Media Queries + Phase 2 ka project</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Flexbox vs Grid — kab kaunsa</td><td>Discussion</td></tr>
+    <tr><td>10–30 min</td><td>Grid basics — columns, rows, fr unit, gap</td><td>Live coding</td></tr>
+    <tr><td>30–45 min</td><td>span aur repeat() — powerful grid tricks</td><td>Live coding</td></tr>
+    <tr><td>45–60 min</td><td>Responsive design + viewport + media queries</td><td>Board + Demo</td></tr>
+    <tr><td>60–95 min</td><td><b>Project:</b> Landing Page (flex navbar + grid cards + media query)</td><td>Student build</td></tr>
+    <tr><td>95–105 min</td><td>Project showcase + Test</td><td>Discussion</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Phase 2 recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Flexbox vs Grid — Line vs Chessboard ♟️</h3>
+    <div class="speak">"Kal humne Flexbox se ek <b>line</b> banayi. Aaj Grid seekhenge — jo <b>rows aur columns dono</b> control karta hai. Socho: Flexbox ek bench hai — log ek line mein. Grid poora <b>chessboard</b> hai — har piece ki apni row aur column fix. Navbar, button row — Flexbox. Poora page layout, gallery, dashboard — Grid."</div>
+    <p>Golden line likhwao: <b>"Flexbox = content-first (ek dimension), Grid = layout-first (do dimensions)."</b> Real projects mein dono saath use hote hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Grid basics — Dabbe banao 🧱</h3>
+    <div class="speak">"Grid banane ke 2 steps. Pehle container pe <code>display: grid</code> bolo — 'main chessboard hoon'. Phir <code>grid-template-columns</code> se bolo 'mere columns itne hain'. <code>200px 200px 200px</code> likha toh teen columns, har ek 200px. Bas — items khud cells mein baith jaate hain, order mein."</div>
+    <pre class="src">.board {
+  display: grid;
+  grid-template-columns: 200px 200px 200px;
+  gap: 10px;
+}</pre>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: fr unit — Cake ki barabari 🍰</h3>
+    <div class="speak">"fr matlab <b>fraction — free space ka hissa</b>. Socho ek cake 4 bachchon mein baanta: 2 ko ek-ek piece, 2 ko milke aadha. <code>2fr 1fr 1fr</code> ka matlab: pehla column <b>aadha cake</b> le lega, baaki do do-do chauthai. fr ki khoobsurti — screen jitni badi, pieces apne <b>anupaat mein badhte</b> jaate hain. Fixed px ki tarah toot-te nahi."</div>
+    <p><code>grid-template-columns: 2fr 1fr 1fr;</code> — pehla column baaki dono se <b>double</b> hamesha.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: span — Ek item, do cell 🪑</h3>
+    <div class="speak">"Kabhi kabhi ek student ko <b>do seat</b> chahiye — jaise fat murgi wale ko. Grid mein <code>grid-column: span 2</code> bolte hain — 'ye item 2 columns kha jayega'. Isse hero section, featured card jaise layouts 1 line mein ban jaate hain."</div>
+    <div class="tip">🍬 <code>repeat(3, 1fr)</code> likhne se <code>1fr 1fr 1fr</code> ka shortcut ban jaata hai — aur <code>repeat(auto-fit, minmax(250px, 1fr))</code> ek magic line hai jo columns <b>khud</b> adjust karti hai — ise "responsive without media query" kehte hain, bonus mein dikhao.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Responsive design — Tailor ka concept 🧵</h3>
+    <div class="speak">"Ek tailor ek hi design ki kurte <b>3 sizes</b> mein banata hai — S, M, L. Body naapi jaati hai, size wahi deta hai. Website bhi aisa hi karti hai: user ka <b>screen width naapti hai</b> aur us hisaab se layout deta hai. Ye check khud CSS karta hai — <b>media query</b> se. Mobile pe cards ek column, laptop pe teen columns — same HTML, alag arrangement."</div>
+    <p>Shuru mein ye line head mein chahiye — bina iske phone pe page zoom-out dikhata hai:</p>
+    <pre class="src">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</pre>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Media Query ka syntax 📱</h3>
+    <div class="speak">"Media query ek <b>shart hai</b> — 'agar screen itni chhoti hai, TOH ye CSS lagao'. Jaise: 'agar baarish ho rahi hai, TOH chhatri le jao'. Warna (default) normal CSS chalegi."</div>
+    <pre class="src">/* Default: badi screen */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* Agar screen 700px se chhoti ho */
+@media (max-width: 700px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}</pre>
+    <div class="warn">⚠️ Common breakpoint practice: ~640px (mobile), ~1024px (tablet/laptop). Numbers ratta mat maro — <b>concept</b> samjho: jahan layout tootne lage, wahan breakpoint rakho.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Grid Properties Cheat Sheet</h3>
+    <table>
+      <tr><th>Property</th><th>Example</th><th>Kya karti hai</th></tr>
+      <tr><td><code>display</code></td><td><code>grid</code></td><td>Grid layout on karta hai</td></tr>
+      <tr><td><code>grid-template-columns</code></td><td><code>repeat(3, 1fr)</code></td><td>Columns define karta hai</td></tr>
+      <tr><td><code>grid-template-rows</code></td><td><code>auto auto</code></td><td>Rows define karta hai</td></tr>
+      <tr><td><code>gap</code></td><td><code>16px</code></td><td>Cells ke beech doori (row+column dono)</td></tr>
+      <tr><td><code>grid-column</code></td><td><code>span 2</code></td><td>Item ko multiple columns deta hai</td></tr>
+    </table>
+    <p><b>fr ka matlab:</b> free space ka fraction. <code>1fr 1fr</code> = barabar aadha-aadha. <code>2fr 1fr</code> = 2/3 aur 1/3.</p>
+  </div>
+
+  <div class="card">
+    <h3>B. Responsive Design Notes</h3>
+    <ol>
+      <li><b>Responsive design:</b> Same website alag screen sizes pe alag layout dikhaye — taaki har device pe use karna aasan ho.</li>
+      <li><b>Viewport meta tag</b> head mein zaroori hai: <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code></li>
+      <li><b>Media query syntax:</b> <code>@media (max-width: 700px) { ... }</code> — 700px <b>ya usse chhoti</b> screen pe ye rules lagenge.</li>
+      <li><b>Mobile-first thinking:</b> Default CSS mobile ke liye likho, badi screens ke liye <code>min-width</code> queries se badhao.</li>
+      <li>Browser mein test karne ka tareeka: DevTools → device toolbar (Ctrl+Shift+M) → phone/tablet sizes choose karo.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>C. Project: Landing Page — Build Plan (students ko ye order follow karwao)</h3>
+    <ol>
+      <li><b>Setup:</b> folder <code>landing-page</code> → <code>index.html</code> + <code>style.css</code> → viewport meta tag zaroor</li>
+      <li><b>HTML pehle:</b> nav (brand + 2-3 links), header/hero (h1 + p + button), section (3 cards) — sirf structure, koi CSS nahi</li>
+      <li><b>Reset:</b> <code>* { box-sizing: border-box; margin: 0; }</code> — Day 7 ka rule</li>
+      <li><b>Navbar:</b> Flexbox — Day 9 ka <code>margin-right: auto</code> pattern</li>
+      <li><b>Hero:</b> column flex + perfect centering + padding se height</li>
+      <li><b>Cards:</b> Grid <code>repeat(3, 1fr)</code> + gap + border-radius</li>
+      <li><b>Responsive:</b> <code>@media (max-width: 700px)</code> — cards 1 column, navbar wrap</li>
+      <li><b>Polish:</b> Google Fonts, colors, hover effect button pe (<code>:hover</code> — aaj preview matlo, Day 15 mein aayega)</li>
+    </ol>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Demos 1–4 chhote hain — project (Demo 5) un sab ka combination hai.</p>
+
+  <div class="card"><h3>Demo 1 – Pehla grid: 3 columns</h3>
+    <pre class="src">.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.cell {
+  background-color: steelblue;
+  color: white;
+  padding: 24px;
+  text-align: center;
+}</pre>
+    <div class="out">6 cells diye toh <b>2 rows × 3 columns</b> ki chessboard jaisi structure dikhegi — har cell barabar width, beech mein 12px gap. Flexbox se farak dikhao: yahan <b>rows bhi arrange</b> hui hain, automatically.</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – fr unit ka anupaat</h3>
+    <pre class="src">.layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 10px;
+}</pre>
+    <div class="out">Total 4fr ka cake: pehla column <b>aadha</b> (2/4), doosre do do-chauthai (1/4 + 1/4). Screen ki width badhao-ghatao — <b>ratio 2:1:1 hamesha same</b> rahega. Ye fr aur px ka core difference hai — px fix rehta hai, fr scale karta hai.</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – span se featured card</h3>
+    <pre class="src">.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.featured {
+  grid-column: span 3;   /* poori row le lega */
+}
+.wide {
+  grid-column: span 2;   /* do columns kha lega */
+}</pre>
+    <div class="out">Pehla card <b>poori chaudi</b> (3 columns ka hero), uske neeche ek <b>double-width card</b> + ek normal card ek row mein, phir normal cards. Ek hi grid se magazine jaisa layout — bina kisi hack ke.</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Media query: mobile pe ek column</h3>
+    <pre class="src">.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 700px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .cards h2 {
+    font-size: 1.25rem;
+  }
+}</pre>
+    <div class="out">Desktop pe <b>3 columns</b>. DevTools ka device toolbar kholo, width 700px se neeche le jao — cards <b>ek column mein upar-neeche</b> ho jaate hain aur headings chhoti. Same HTML file, zero JavaScript — sirf CSS shart. Ye live resize students ko hamesha yaad rehta hai.</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – PROJECT: Landing Page (sab kuch ek saath) 🏁</h3>
+    <pre class="src">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;PyHero — Learn to Code&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;nav class="nav"&gt;
+    &lt;div class="brand"&gt;PyHero&lt;/div&gt;
+    &lt;a href="#"&gt;Courses&lt;/a&gt;
+    &lt;a href="#"&gt;Pricing&lt;/a&gt;
+  &lt;/nav&gt;
+
+  &lt;header class="hero"&gt;
+    &lt;h1&gt;Code seekho, job pao&lt;/h1&gt;
+    &lt;p&gt;Zero se developer tak — 30 din mein.&lt;/p&gt;
+    &lt;button&gt;Free mein shuru karo&lt;/button&gt;
+  &lt;/header&gt;
+
+  &lt;section class="features"&gt;
+    &lt;div class="card"&gt;&lt;h3&gt;HTML&lt;/h3&gt;&lt;p&gt;Structure&lt;/p&gt;&lt;/div&gt;
+    &lt;div class="card"&gt;&lt;h3&gt;CSS&lt;/h3&gt;&lt;p&gt;Styling&lt;/p&gt;&lt;/div&gt;
+    &lt;div class="card"&gt;&lt;h3&gt;JS&lt;/h3&gt;&lt;p&gt;Interactivity&lt;/p&gt;&lt;/div&gt;
+  &lt;/section&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+/* style.css */
+* { box-sizing: border-box; margin: 0; }
+body { font-family: sans-serif; }
+
+.nav {
+  display: flex;                    /* Day 9 */
+  align-items: center;
+  gap: 20px;
+  padding: 14px 24px;
+  background-color: #111;
+}
+.brand { color: white; font-weight: bold; margin-right: auto; }
+.nav a { color: #ccc; text-decoration: none; }
+
+.hero {
+  display: flex;                    /* Day 9: perfect centering */
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  padding: 80px 20px;
+  background-color: #eef4ff;
+}
+.hero button {
+  padding: 12px 28px;
+  border: none;
+  background-color: crimson;
+  color: white;
+  font-size: 1rem;
+}
+
+.features {
+  display: grid;                    /* Day 10 */
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 40px 24px;
+}
+.card {
+  padding: 24px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+}
+
+@media (max-width: 700px) {
+  .features { grid-template-columns: 1fr; }
+  .nav { flex-wrap: wrap; }
+}</pre>
+    <div class="out">Ek complete landing page: <b>dark navbar</b> (brand left, links right), <b>blue hero section</b> jisme heading, tagline aur crimson button center mein, aur neeche <b>3 feature cards</b> grid mein. Screen 700px se chhoti karo → cards ek column, navbar links wrap. Students 60–95 min mein yahi khud banate hain — Day 6 se 10 ka sab kuch isme use hua.</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Flexbox aur Grid mein basic farak?</td><td>Flexbox ek dimension (ek line/row ya column), Grid do dimensions (rows + columns dono)</td></tr>
+      <tr><td>2</td><td>1fr ka matlab kya hai?</td><td>Free space ka ek fraction — available jagah ka hissa, ratio mein scale hota hai</td></tr>
+      <tr><td>3</td><td>Media query kya karti hai?</td><td>Screen ki condition (jaise width) check karke alag CSS lagati hai — responsive design ka tool</td></tr>
+      <tr><td>4</td><td>Viewport meta tag kyu chahiye?</td><td>Phone pe page ko device ki asli width pe render karne ke liye — bina iske zoom-out dikhta hai</td></tr>
+      <tr><td>5</td><td><code>grid-column: span 2</code> kya karta hai?</td><td>Us item ko 2 columns ki jagah deta hai</td></tr>
+      <tr><td>6</td><td>Landing page ke cards section ke liye Flexbox better hai ya Grid? Kyu?</td><td>Grid — cards ko rows + columns dono mein arrange karna hai; 3-column gallery grid ka classic use case hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:50%">Code</th><th>Answer</th></tr>
+      <tr><td><code>grid-template-columns: 1fr 1fr;</code> + 5 items</td><td>2 columns, 5 items → <b>3 rows</b> (aakhri row mein 1 item akele)</td></tr>
+      <tr><td><code>repeat(4, 1fr)</code> = kya shortcut hai?</td><td><code>1fr 1fr 1fr 1fr</code></td></tr>
+      <tr><td><code>@media (max-width: 500px)</code> — kab chalega?</td><td>Jab screen width <b>500px ya usse kam</b> ho</td></tr>
+      <tr><td><code>2fr 1fr</code> mein pehle column ki share?</td><td><b>2/3</b> (do-tihai) free space ki</td></tr>
+      <tr><td><code>gap: 10px</code> wale grid mein 3 columns, 2 rows — kitne gaps?</td><td>Har row mein 2 column-gaps + rows ke beech 1 row-gap — gap property dono handle karti hai</td></tr>
+      <tr><td><code>.featured { grid-column: span 3; }</code> — grid mein sirf 2 columns hon toh?</td><td>Implicit nayi columns ban jaate hain — span hamesha available columns ke andar rakhna best practice hai</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 10 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Test Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:38%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>Grid on karke 2 barabar columns banane ka code likho.</td><td><code>display: grid; grid-template-columns: 1fr 1fr;</code></td></tr>
+      <tr><td>2</td><td>fr unit explain karo example ke saath.</td><td>fr = fraction of free space. <code>2fr 1fr</code> mein pehla column 2/3, dusra 1/3 leta hai; screen badle toh ratio same rehta hai.</td></tr>
+      <tr><td>3</td><td>Media query ka syntax likho — 600px se chhoti screen ke liye.</td><td><code>@media (max-width: 600px) { /* rules */ }</code></td></tr>
+      <tr><td>4</td><td>Responsive design kya hai?</td><td>Same website alag screen sizes pe apna layout adjust karti hai taaki har device pe theek dikhe aur use ho.</td></tr>
+      <tr><td>5</td><td>Landing page mein navbar ke liye Flexbox better hai ya Grid? Kyu?</td><td>Flexbox — navbar ek single row ka one-dimensional layout hai.</td></tr>
+    </table>
+    <p><b>Total: 10 marks</b> (Q1=2, Q2=3, Q3=2, Q4=2, Q5=1)</p>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Class wala <b>Landing Page project</b> complete karo aur apni style add karo — apne pasand ke colors aur fonts (Google Fonts se).</li>
+      <li>Project mein ek <b>4th section</b> jodo: "Testimonials" — grid mein 2 columns, mobile pe 1 column (media query se).</li>
+      <li>Hero section mein ek image add karo aur mobile pe uska size chhota karo media query se.</li>
+      <li>DevTools device toolbar mein apna page 3 sizes pe check karo (mobile, tablet, desktop) aur har size ka ek line note likho.</li>
+      <li><b>Bonus:</b> <code>repeat(auto-fit, minmax(250px, 1fr))</code> try karo — bina media query ke responsive cards. Note likho ki ye kaise kaam karta hai.</li>
+    </ol>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Grid se 3-column layout banaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>fr unit ka ratio live test kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>span se featured card banaya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Media query se mobile layout ka demo dekha</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Landing page project khud build kiya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Project 3 screen sizes pe test kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Project day hai — code zyada khud students likhenge, aap sirf unblock karo. Screen pe demo 5 ka final result pehle dikhao, phir wapas jaake step-by-step banwao — "destination pehle, raasta baad mein".</div>
+  <div class="tip"><b>2.</b> Media query live resize karke dikhana <b>compulsory</b> hai — screenshot se wo "wow" nahi aata jo window ghichne pe aata hai.</div>
+  <div class="tip"><b>3.</b> Phase 2 khatam ho raha hai — 5 minute recap karwao: selectors → box model → typography → flexbox → grid. Ye chain yaad hai toh CSS ka aadha khel jeeta.</div>
+  <div class="tip"><b>4.</b> Flexbox vs Grid ka decision aaj hi crystal clear karwao — har naya layout pe pehla sawaal hamesha hoga: "ye ek line hai ya poora board?"</div>
+  <div class="tip"><b>5.</b> Project mein "pixel-perfect" mat dhundo — agar student ka card thoda alag dikhe lekin structure sahi hai, appreciate karo. Aaj ka goal layout thinking hai, design perfection nahi.</div>
+  <div class="tip"><b>6.</b> Best 2-3 projects agli class pe showcase karo — Phase 3 (JavaScript) shuru hone se pehle students ko apni CSS ka pride feel hona chahiye.</div>
+  <div class="tip"><b>7.</b> Students ko bol do: landing page ko kal JavaScript course mein wapas kholenge — same project pe buttons click honge, quiz banega. Continuity motivation deti hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day9.html"><span class="dir">← PREV</span>Day 9: Flexbox Complete Guide</a>
+    <a href="day11.html"><span class="dir">NEXT →</span>Day 11: JavaScript Introduction — Variables, Types, Console</a>
+  </div>
+
+  <footer>🏁 PyHero Web Dev • Day 10 of 30 • Phase 2 complete! Kal se JavaScript — "console.log" ka pehla demo ready rakho 🚀</footer>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d10-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

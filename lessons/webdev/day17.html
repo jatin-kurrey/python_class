@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 17 — Array Methods : map, filter, reduce, find | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day17.html">Day 17</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 17 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 17</div>
+    <h1>Array Methods — map, filter, reduce, find</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20–35 min</span>
+      <span class="chip">🧑‍🎓 Intermediate (arrow functions yaad honi chahiye)</span>
+      <span class="chip">🎯 Loop ki jagah professional data processing</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: for-loop se array processing — problem kya hai?</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td><code>map()</code> — har item ka transformation</td><td>Live coding</td></tr>
+    <tr><td>25–40 min</td><td><code>filter()</code> — condition pass karne wale</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td><code>find()</code> aur <code>findIndex()</code></td><td>Board + Code</td></tr>
+    <tr><td>55–75 min</td><td><code>reduce()</code> — sabse powerful, sabse tricky</td><td>Board + Live coding</td></tr>
+    <tr><td>75–85 min</td><td>Method chaining + mini project: marks report</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Loop se kya problem hai? 🤔</h3>
+    <div class="speak">"Ab tak hum array pe kaam ke liye for-loop likhte aaye hain — pehle khali array banao, phir loop chalao, phir andar condition lagao, phir push karo... 6-7 lines. Lekin socho — agar har baar ye manual kaam karna pade toh? Aaj hum JavaScript ke 4 ready-made <b>factory machines</b> seekhenge. Array ko machine mein daalo, result nikaalo. Na khali array banana, na push likhna."</div>
+    <p><b>Poochne wala question:</b> Ye methods purane loops se fast hote hain kya?<br>
+    <b style="color:var(--green)">Answer:</b> Speed mein farak nahi padta — farak <b>readability</b> aur <b>intent</b> mein hai. <code>filter</code> padhte hi samajh aata hai ki "chhant rahe hain", for-loop padh ke manually samajhna padta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: map() — Assembly Line Analogy 🏭</h3>
+    <div class="speak">"Socho ek factory ki <b>assembly line</b>. Ek taraf se 5 kachche items jaate hain, har item pe ek hi machine ek kaam karti hai — jaise paint karna — aur dusri taraf se 5 <b>paint hue</b> items nikalte hain. <code>map()</code> bilkul yahi hai: array ke <b>har element</b> pe ek function chalata hai, aur <b>utne hi elements ka naya array</b> deta hai. Items ki ginti same rehti hai, value badal jaati hai."</div>
+    <p>Key point board pe likhwao: <b>map = 1 input element → 1 output element. Length same rehti hai.</b></p>
+    <div class="warn">⚠️ <code>map()</code> original array <b>nahi badalta</b> — naya array return karta hai. Students aksar <code>const doubled = nums.map(...)</code> ka return value capture karna bhool jaate hain aur sochte hain <code>nums</code> khud badal gaya.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: filter() — Chhalni Analogy 🥄</h3>
+    <div class="speak">"Chai banate waqt chhalni kya karti hai? Patti rakh leta hai, chai nichod ke neeche gir jaati hai. <code>filter()</code> wahi chhalni hai — har element ko ek <b>test</b> se guzarta hai. Test pass kiya (<code>true</code>)? Naye array mein aa gaya. Fail (<code>false</code>)? Bahar. Aur dhyan do — test hamesha <b>true/false return karta hai</b>, koi aur value nahi."</div>
+    <p>Key point: <b>filter ke baad length chhoti ya barabar ho sakti hai, kabhi zyada nahi.</b> Elements badalte nahi — sirf chunte hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: find() — Pehla Match 🎯</h3>
+    <div class="speak">"<code>filter</code> poori sooji mein se saare matching items nikaalta hai. <code>find()</code> bas <b>pehla matching item</b> dhoondh ke turant ruk jaata hai — jaise aap phone list mein scroll kar rahe ho aur pehla 'Rahul' milte hi ruk jaate ho, aage scroll nahi karte. Mila toh wo element, nahi mila toh <code>undefined</code>."</div>
+    <p>Ye demo mein dikhana zaroori hai — <code>filter</code> array deta hai, <code>find</code> single element deta hai. Ye difference interviews mein bhi poocha jaata hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: reduce() — Mixture Grinder Analogy 🌀</h3>
+    <div class="speak">"Ab sabse powerful machine — <code>reduce()</code>. Socho aapke paas ek thali hai jisme alag-alag cheezein padi hain — aata, paani, namak. <b>Mixture grinder</b> sabko ek hi cheez bana deta hai — dough. Yani <b>bahut saare items → ek single result</b>. Sum ho sakta hai, average, ek bada object, kuch bhi. Iske liye ek <b>accumulator</b> chahiye — ek dabba jo har step pe result carry karta chalta hai."</div>
+    <p>Board pe reduce ka step-by-step trace zaroor karo (Demo 6 mein hai) — bina trace ke reduce kisi ko samajh nahi aata. Har step pe poocho: "accumulator mein abhi kya hai?"</p>
+    <div class="tip">🍬 <b>Trick:</b> <code>reduce</code> ka doosra argument (initial value) likhna <b>hamesha</b> best practice hai — warna pehla element accumulator ban jaata hai aur empty array pe crash ho jaata hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Chaining — Car Wash Analogy 🚿</h3>
+    <div class="speak">"Ab in sabka asli magic — <b>chaining</b>. Car wash mein gaadi pehle paani se dhulti hai, phir foam lagta hai, phir wiper chalta hai — ek ke baad ek, output aage ki machine ka input. <code>products.filter(...).map(...)</code> — pehle chhanto, phir badlo. Padhne ka tarika: <b>left se right, ek-ek step ka output socho</b>."</div>
+    <p>Rule yaad rakho: chain tab tak chal sakti hai jab tak method array return kar raha ho. <code>find</code> ya <code>reduce</code> ke baad array nahi bachta, isliye wo aksar chain ki <b>aakhri</b> step hote hain.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>map():</b> Creates a new array by applying a function to every element; length stays the same.</li>
+      <li><b>filter():</b> Creates a new array with only the elements whose test function returned <code>true</code>.</li>
+      <li><b>find():</b> Returns the first element that passes the test, or <code>undefined</code> if none does.</li>
+      <li><b>reduce():</b> Boils the whole array down to a single value using an accumulator.</li>
+      <li><b>Chaining:</b> Calling methods one after another, where each output array becomes the next method's input.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. The Comparison Table (sabse important)</h3>
+    <table>
+      <tr><th>Method</th><th>Kya return karta hai</th><th>Input vs Output length</th><th>Callback return</th></tr>
+      <tr><td><code>map()</code></td><td>Naya array (transformed)</td><td>Same length</td><td>Transformed value</td></tr>
+      <tr><td><code>filter()</code></td><td>Naya array (subset)</td><td>Same ya kam</td><td>true / false</td></tr>
+      <tr><td><code>find()</code></td><td>Single element ya <code>undefined</code></td><td>1 value</td><td>true / false</td></tr>
+      <tr><td><code>reduce()</code></td><td>Koi bhi single value</td><td>1 value</td><td>Naya accumulator</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Callback Parameters</h3>
+    <pre class="src">arr.map((element, index, array) =&gt; ...)   // index bhi milta hai
+arr.filter((element) =&gt; element &gt; 10)      // test function
+arr.reduce((acc, element) =&gt; acc + element, 0)  // acc + initial value
+arr.find((element) =&gt; element.id === 3)    // pehla match</pre>
+    <p>👉 Pehla parameter hamesha <b>element</b> hota hai — ye order kabhi nahi badalta. <code>reduce</code> mein exception: pehla parameter <b>accumulator</b> hai.</p>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein browser console pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – map(): numbers ka transformation</h3>
+    <pre class="src">const prices = [100, 250, 40, 899];
+
+// har price pe 18% GST lagao
+const withGst = prices.map(p =&gt; p * 1.18);
+console.log(withGst);
+
+// index ka use: position ke saath label
+const labels = prices.map((p, i) =&gt; `Item ${i + 1}: ₹${p}`);
+console.log(labels);</pre>
+    <div class="out">(4) [118, 295, 47.2, 1060.82]<br>(4) ['Item 1: ₹100', 'Item 2: ₹250', 'Item 3: ₹40', 'Item 4: ₹899']</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – map(): objects ka array (real-world shape)</h3>
+    <pre class="src">const students = [
+  { name: "Aman", marks: 82 },
+  { name: "Riya", marks: 95 },
+  { name: "Kabir", marks: 58 }
+];
+
+const report = students.map(s =&gt; `${s.name}: ${s.marks &gt;= 60 ? "PASS" : "FAIL"}`);
+console.log(report);</pre>
+    <div class="out">(3) ['Aman: PASS', 'Riya: PASS', 'Kabir: FAIL']</div>
+    <p>👉 Ye pattern React/API data mein roz use hota hai — objects ki list se nayi shape ki list banana.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – filter(): chhalni chalao</h3>
+    <pre class="src">const numbers = [12, 5, 8, 130, 44, 3, 27];
+
+const big = numbers.filter(n =&gt; n &gt;= 20);
+const even = numbers.filter(n =&gt; n % 2 === 0);
+console.log(big);
+console.log(even);
+
+// objects pe filter — pass hue students
+const students = [
+  { name: "Aman", marks: 82 },
+  { name: "Riya", marks: 95 },
+  { name: "Kabir", marks: 58 }
+];
+const passed = students.filter(s =&gt; s.marks &gt;= 60);
+console.log(passed.map(s =&gt; s.name));</pre>
+    <div class="out">(3) [130, 44, 27]<br>(3) [12, 8, 44]<br>(2) ['Aman', 'Riya']</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – find() vs filter() — farak aankhon se</h3>
+    <pre class="src">const users = [
+  { id: 1, name: "Aman" },
+  { id: 2, name: "Riya" },
+  { id: 3, name: "Aman" }
+];
+
+const one = users.find(u =&gt; u.name === "Aman");
+const all = users.filter(u =&gt; u.name === "Aman");
+console.log(one);
+console.log(all);
+
+const missing = users.find(u =&gt; u.name === "Suresh");
+console.log(missing);</pre>
+    <div class="out">{id: 1, name: 'Aman'}<br>(2) [{id: 1, name: 'Aman'}, {id: 3, name: 'Aman'}]<br>undefined</div>
+    <p>👉 <code>find</code> pehla hi milte ruk gaya (id: 1), id: 3 ko ignore kar diya. <code>filter</code> dono laaya. Missing case mein <code>undefined</code> — isliye find ke baad check karna: <code>if (one) {...}</code></p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – reduce(): sum aur count</h3>
+    <pre class="src">const cart = [499, 1299, 299, 899];
+
+const total = cart.reduce((acc, price) =&gt; acc + price, 0);
+console.log(`Cart total: ₹${total}`);
+
+// reduce se count bhi — accumulator sirf ginti rakhta hai
+const expensive = cart.reduce((count, p) =&gt; p &gt; 500 ? count + 1 : count, 0);
+console.log(`₹500 se mehnge items: ${expensive}`);</pre>
+    <div class="out">Cart total: ₹2996<br>₹500 se mehnge items: 3</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – reduce() ka Step-by-Step Trace (board pe zaroor likho)</h3>
+    <pre class="src">const nums = [10, 20, 30];
+const sum = nums.reduce((acc, n) =&gt; acc + n, 0);
+console.log(sum);
+
+// trace: acc=0, n=10 → 10
+//       acc=10, n=20 → 30
+//       acc=30, n=30 → 60  ← final</pre>
+    <div class="out">60</div>
+    <p>👉 Har iteration pe accumulator update hota hai. Ye 3-line trace board pe likhwana <b>lazy</b> — reduce samajhne ki ek hi asli raasta hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 7 – Chaining: filter → map → reduce (ek line ka report)</h3>
+    <pre class="src">const orders = [
+  { id: 1, item: "Keyboard", price: 1500, delivered: true },
+  { id: 2, item: "Mouse", price: 700, delivered: false },
+  { id: 3, item: "Monitor", price: 8500, delivered: true },
+  { id: 4, item: "Cable", price: 250, delivered: true }
+];
+
+const deliveredRevenue = orders
+  .filter(o =&gt; o.delivered)          // step 1: sirf delivered
+  .map(o =&gt; o.price)                 // step 2: sirf price nikalo
+  .reduce((sum, p) =&gt; sum + p, 0);   // step 3: jod do
+
+console.log(`Delivered revenue: ₹${deliveredRevenue}`);</pre>
+    <div class="out">Delivered revenue: ₹10250</div>
+    <div class="tip">🍬 Chain padhne ka tarika bolo: "pehle delivered chhante, phir price nikaalte, phir jodte" — jaise recipe. Students ise bol ke samajhte hain.</div>
+  </div>
+
+  <div class="card"><h3>Demo 8 – map() vs forEach(): kab kya use karein</h3>
+    <pre class="src">const scores = [10, 20, 30];
+
+// map: naya array BANANA hai — return value ka matlab hai
+const doubled = scores.map(n =&gt; n * 2);
+console.log(doubled);
+
+// forEach: sirf side-effect karna hai — print, DOM update
+scores.forEach(n =&gt; console.log(`Score: ${n}`));
+console.log("forEach ka return:", scores.forEach(n =&gt; n));</pre>
+    <div class="out">(3) [20, 40, 60]<br>Score: 10<br>Score: 20<br>Score: 30<br>forEach ka return: undefined</div>
+    <p>👉 Rule: <b>result chahiye toh map, sirf kaam karna hai toh forEach.</b> Ye sawaal interviews mein bhi aata hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td><code>map()</code> original array badalta hai?</td><td>Nahi — naya array return karta hai, original untouched rehta hai</td></tr>
+      <tr><td>2</td><td>filter ke callback se kya return hona chahiye?</td><td><code>true</code> ya <code>false</code> — condition ka result</td></tr>
+      <tr><td>3</td><td>find() aur filter() mein main farak?</td><td>find pehla match (single value) deta hai, filter saare matches (array) deta hai</td></tr>
+      <tr><td>4</td><td>reduce ka accumulator kya hota hai?</td><td>Wo value jo har step ka result carry karta hai; initial value doosre argument se set hoti hai</td></tr>
+      <tr><td>5</td><td>Chain kab toot ti hai?</td><td>Jab koi method array nahi return karta — jaise find ya reduce ke baad</td></tr>
+      <tr><td>6</td><td><code>sort()</code> ko chain ke andar use karte waqt kya dhyan rakhna chahiye?</td><td><code>sort</code> original array ko badal deta hai — copy pe chalao ya chain ke shuru mein hi plan karo</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>[1,2,3].map(n =&gt; n * 3)</code></td><td><code>[3, 6, 9]</code></td></tr>
+      <tr><td><code>[1,2,3,4].filter(n =&gt; n % 2)</code></td><td><code>[1, 3]</code> (odd numbers — 1 truthy, 0 falsy)</td></tr>
+      <tr><td><code>[5].map(n =&gt; n * 2).length</code></td><td><code>1</code></td></tr>
+      <tr><td><code>[1,2,3].reduce((a,b) =&gt; a+b, 10)</code></td><td><code>16</code></td></tr>
+      <tr><td><code>[].reduce((a,b) =&gt; a+b)</code></td><td>Error — empty array, initial value missing</td></tr>
+      <tr><td><code>["a","b"].map(s =&gt; s.toUpperCase())</code></td><td><code>['A', 'B']</code></td></tr>
+      <tr><td><code>[1,2,3].filter(n =&gt; n &gt; 100).length</code></td><td><code>0</code> — khali array, error nahi</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>nums.filter(n =&gt; { n &gt; 5 })</code></td><td>Curly brackets + no return — hamesha <code>false</code>. Fix: <code>n =&gt; n &gt; 5</code></td></tr>
+      <tr><td><code>nums.map(n =&gt; n + 1); console.log(nums)</code></td><td>Return value capture nahi ki — <code>const bigger = nums.map(...)</code></td></tr>
+      <tr><td><code>nums.find(n =&gt; n &gt; 5).name</code></td><td>Match na mile toh <code>undefined.name</code> crash — pehle <code>if</code> se check karo</td></tr>
+      <tr><td><code>nums.map(n =&gt; { if (n &gt; 5) return n; })</code></td><td>Kuch elements ke liye <code>undefined</code> aayega — map mein transform, condition ke liye filter</td></tr>
+      <tr><td><code>nums.reduce((a, b) =&gt; a + b)</code> pe khali array</td><td>TypeError — initial value <code>0</code> hamesha do</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 17 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Quick Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:38%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td><code>[2, 4, 6].map(n =&gt; n / 2)</code> ka output?</td><td><code>[1, 2, 3]</code></td></tr>
+      <tr><td>2</td><td>Names array se 5 letter se lambe names nikaalne ka code?</td><td><code>names.filter(n =&gt; n.length &gt; 5)</code></td></tr>
+      <tr><td>3</td><td><code>find()</code> jab kuch na mile toh kya deta hai?</td><td><code>undefined</code></td></tr>
+      <tr><td>4</td><td><code>[1,2,3].reduce((a,b) =&gt; a*b, 1)</code> ka output?</td><td><code>6</code></td></tr>
+      <tr><td>5</td><td>Ek line mein: prices array ka total, filter aur map ke through?</td><td><code>prices.filter(p =&gt; p &gt; 0).map(p =&gt; p).reduce((a, b) =&gt; a + b, 0)</code> — ya seedha <code>reduce</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Question — Solution</h3>
+    <pre class="src">// Q: students se top 3 ka average nikaalo (chaining)
+const marks = [45, 92, 67, 88, 95, 73];
+
+const top3Avg = marks
+  .sort((a, b) =&gt; b - a)             // descending
+  .slice(0, 3)                       // top 3
+  .reduce((sum, m) =&gt; sum + m, 0) / 3;
+
+console.log(`Top 3 average: ${top3Avg}`);
+// Output: Top 3 average: 91.66666666666667</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Products ka array banao (kam se kam 5 objects: name, price, category). <code>map()</code> se sirf uppercase names ka array nikaalo.</li>
+      <li>Usi array se <code>filter()</code> se ₹1000 se saste products ka array nikaalo aur unka count print karo.</li>
+      <li><code>find()</code> se "Mouse" naam ka product dhoondho aur uska poora object print karo. Na mile toh "Not found" message.</li>
+      <li><code>reduce()</code> se sab products ka total price aur average dono nikaalo.</li>
+      <li><b>Bonus:</b> Ek chain likho jo "Electronics" category ke delivered orders ka total nikaale — <code>filter → filter → reduce</code>. Har step ka intermediate output console.log se print karke dikhao.</li>
+      <li><b>Bonus 2:</b> Apne Day 15 quiz app ke score counting loop ko <code>reduce()</code> se replace karke GitHub pe push karo — commit message: "refactor: loop to reduce".</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Bonus Solution (Teacher Reference)</h3>
+    <pre class="src">const orders = [
+  { item: "TV",      price: 45000, category: "Electronics", delivered: true },
+  { item: "Shirt",   price: 1200,  category: "Fashion",     delivered: true },
+  { item: "Phone",   price: 20000, category: "Electronics", delivered: false },
+  { item: "Charger", price: 900,   category: "Electronics", delivered: true }
+];
+
+const electronicsDelivered = orders.filter(o =&gt; o.category === "Electronics")
+                                   .filter(o =&gt; o.delivered);
+const total = electronicsDelivered.reduce((sum, o) =&gt; sum + o.price, 0);
+console.log(`Electronics delivered total: ₹${total}`);
+// Output: Electronics delivered total: ₹45900</pre>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>map() se numbers aur objects dono transform kiye</span></label>
+    <label><input type="checkbox" data-id="c2"><span>filter() se numbers aur students dono chhante</span></label>
+    <label><input type="checkbox" data-id="c3"><span>find() vs filter() ka farak live dikhaya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>reduce() ka step-by-step trace board pe likha</span></label>
+    <label><input type="checkbox" data-id="c5"><span>filter → map → reduce chain khud chalayi</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Comparison table students ki notebook mein likhwaya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Har method ke liye SAME array use karo — alag-alag data se students ko context switch karna padta hai. Ek "students" array, saare methods usi pe.</div>
+  <div class="tip"><b>2.</b> reduce() ke pehle filter/map pakka kara lo — reduce akele padhaya toh 80% class lost ho jaati hai. Accumulator ka trace board pe zaroor likho.</div>
+  <div class="tip"><b>3.</b> Chaining ko bol ke samjhao — "chhanto, badlo, jodo" — jaise recipe ke steps. Jo bol ke explain kar leta hai, wo code likh bhi paayega.</div>
+  <div class="tip"><b>4.</b> Students se ye poochna mat bhoolo: "map mein filter ka callback daal doon toh kya hoga?" — true/false values ka array banega. Ye samajhne se callback ka concept pakka hota hai.</div>
+  <div class="tip"><b>5.</b> map vs forEach wala demo poora class ko khud karwao — 2 minute lagte hain aur "return value ka matlab kya hai" ye core idea life-time ke liye clear ho jaata hai.</div>
+  <div class="tip"><b>6.</b> Test ke baad ye line zaroor bolo: "aaj ke baad for-loop sirf tab likhoge jab method na mile — 90% cases mein ek chain kaafi hai."</div>
+
+  <div class="pager">
+    <a href="day16.html"><span class="dir">← PREV</span>Day 16: ES6+ — Arrow Functions, Template Literals</a>
+    <a href="day18.html"><span class="dir">NEXT →</span>Day 18: Fetch API, JSON aur Network Requests</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d17-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

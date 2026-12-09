@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 15 — File Handling  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day15.html">Day 15</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 15 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 15</div>
+    <h1>File Handling — Files, CSV &amp; JSON 📂</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Beginner+</span>
+      <span class="chip">🎯 open + with + CSV + JSON</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>File handling kya hai? Kyu zaroori hai?</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td><code>open()</code> modes (r/w/a) + write/read</td><td>Live coding</td></tr>
+    <tr><td>25–35 min</td><td>read vs readline vs readlines</td><td>Board + Code</td></tr>
+    <tr><td>35–45 min</td><td><code>with</code> statement</td><td>Live coding</td></tr>
+    <tr><td>45–60 min</td><td>csv module (writer/reader/DictReader)</td><td>Live coding</td></tr>
+    <tr><td>60–75 min</td><td>json module (dump/dumps/load)</td><td>Live coding</td></tr>
+    <tr><td>75–85 min</td><td>Notes App + Contacts + Marks CSV</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: File handling kya hai? 📓</h3>
+    <div class="speak">"Ab tak humara saara data variables mein tha — program band karte hi <b>sab gayab</b>! Jaise paani Donal (ram) mein rakhna. File matlab <b>diary</b> — Python ke bahar, disk pe, hamesha ke liye save. Program band karo, kal wapas kholo — data wahin milega."</div>
+    <p><b>Ek line mein:</b> File handling = Python se files ko <b>kholna, padhna, likhna aur band karna</b>.</p>
+    <p>👉 Ek chhota demo karwao: variable wala data band hone pe gayab, file wala data bache hue. Ye contrast hi aaj ka hook hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: open() — Darwaza aur Chaabi 🔑</h3>
+    <div class="speak">"<code>open()</code> ek darwaza kholta hai. Chaabi mein <b>mode</b> batate hain — 'r' matlab sirf dekhna, 'w' matlab naya se likhna (purana sab saf!), 'a' matlab end mein jodna."</div>
+    <div class="warn">⚠️ <b>'w' mode ka DANGER demo zaroor karo:</b> purani file ko 'w' se kholo — poora purana content <b>mit jata hai</b>. Students ko ye shock ek baar dekhna hi padta hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: with statement — Chaukidar Wala Darwaza 🚪</h3>
+    <div class="speak">"<code>open</code> ke baad <code>close()</code> bhool gaye toh darwaza khula reh gaya — ghar chori ho sakta hai (data corrupt). <code>with</code> ek aisa chaukidar hai jo kaam khatam hote hi <b>khud darwaza band</b> kar deta hai. Ab se hamesha <code>with</code> hi likhenge."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: read vs readline vs readlines 📖</h3>
+    <div class="speak">"Kitab socho — <code>read()</code> poora ek saath padhna, <code>readline()</code> ek line padh ke rukna, <code>readlines()</code> saari lines ka <b>list</b> bana lena — jaise index card pe har line alag likhi ho."</div>
+    <div class="tip">🍬 Reading ka cursor (aankh) yaad rakhwao — ek baar jo padh liya, cursor aage badh jata hai. Dobara read karoge toh khali milega.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: CSV module — Excel Ki Dukaan 📊</h3>
+    <div class="speak">"CSV = Comma Separated Values — Excel ka simple bhai. Har row ek line, har column comma se alag. Jaise class ka attendance register: naam, roll, marks — sab rows mein. Python ka <code>csv</code> module ye rows likhna-padhna easy karta hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: JSON module — Sab Ki Samajh Aane Wali Bhasha 🌍</h3>
+    <div class="speak">"JSON = JavaScript Object Notation. Ye data ka <b>tiffin box</b> hai — Python, JavaScript, apps, websites — sab isse samajhte hain. Python ka dict JSON mein convert hota hai, aur JSON wapas dict. Aaj kal har API, har app isi se baat karti hai."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>File Handling:</b> The process of opening, reading, writing and closing files using a program.</li>
+      <li><b>open():</b> A function that opens a file and returns a file object.</li>
+      <li><b>CSV:</b> Comma Separated Values — a text format where each line is a row and commas separate columns.</li>
+      <li><b>JSON:</b> JavaScript Object Notation — a common text format for storing and exchanging data between programs.</li>
+      <li><b>with statement:</b> A block that automatically closes the file when the block ends.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. open() Modes Table</h3>
+    <table>
+      <tr><th>Mode</th><th>Matlab</th><th>File na ho toh</th><th>Purana content</th></tr>
+      <tr><td><code>"r"</code></td><td>Read (default)</td><td>❌ FileNotFoundError</td><td>Safe rehta hai</td></tr>
+      <tr><td><code>"w"</code></td><td>Write (overwrite)</td><td>✅ Nayi ban jati hai</td><td>❌ Mit jata hai!</td></tr>
+      <tr><td><code>"a"</code></td><td>Append (end mein jodo)</td><td>✅ Nayi ban jati hai</td><td>✅ Safe rehta hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. File Methods Table</h3>
+    <table>
+      <tr><th>Method</th><th>Work</th></tr>
+      <tr><td><code>f.read()</code></td><td>Poora content ek string mein</td></tr>
+      <tr><td><code>f.readline()</code></td><td>Ek line padhta hai (cursor aage badhta hai)</td></tr>
+      <tr><td><code>f.readlines()</code></td><td>Saari lines ki list deta hai</td></tr>
+      <tr><td><code>f.write("...")</code></td><td>File mein likhta hai (sirf w/a mode mein)</td></tr>
+      <tr><td><code>f.close()</code></td><td>File band karta hai</td></tr>
+    </table>
+    <pre class="src">open("file.txt", "r")             # kholo
+f.read() / f.readline() / f.readlines()
+f.write("text\n")                 # likho
+f.close()                         # band karo
+# BEST:
+with open("file.txt", "r") as f:  # khud close hota hai
+    ...</pre>
+  </div>
+
+  <div class="card">
+    <h3>D. JSON Functions Table</h3>
+    <table>
+      <tr><th>Function</th><th>Kya karta hai</th></tr>
+      <tr><td><code>json.dump(data, f)</code></td><td>Python data → file mein likhta hai</td></tr>
+      <tr><td><code>json.dumps(data)</code></td><td>Python data → JSON <b>string</b> (s = string)</td></tr>
+      <tr><td><code>json.load(f)</code></td><td>File se JSON padh ke Python data deta hai</td></tr>
+      <tr><td><code>json.loads(text)</code></td><td>JSON string → Python data (s = string)</td></tr>
+    </table>
+    <div class="tip">🍬 Trick: naam mein <b>'s'</b> hai toh <b>string</b> se kaam hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>E. CSV vs JSON (kab kya use karein)</h3>
+    <table>
+      <tr><th></th><th>CSV</th><th>JSON</th></tr>
+      <tr><td>Structure</td><td>Table (rows × columns)</td><td>Dict / list jaisa nested data</td></tr>
+      <tr><td>Kab use karein</td><td>Marks, salary, attendance</td><td>Contacts, settings, API data</td></tr>
+      <tr><td>Python module</td><td><code>csv</code></td><td><code>json</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Write karna ("w" mode) ✍️</h3>
+    <pre class="src">f = open("demo.txt", "w")
+f.write("Hello Python!\n")
+f.write("Ye meri pehli file hai.")
+f.close()
+print("File ban gayi!")</pre>
+    <div class="out">File ban gayi!</div>
+    <p>Console pe kuch nahi dikha — lekin folder mein <code>demo.txt</code> ban gayi. File kholo, andar ye hai:</p>
+    <div class="out">Hello Python!<br>Ye meri pehli file hai.</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Append karna ("a" mode) ➕</h3>
+    <pre class="src">f = open("demo.txt", "a")
+f.write("\nYe nayi line add hui.")
+f.close()</pre>
+    <p>Ab file mein 3 lines hain — purana content safe tha. "w" se kholte toh ye sab ja chuka tha!</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Read karna ("r" mode) 👀</h3>
+    <pre class="src">f = open("demo.txt", "r")
+print(f.read())
+f.close()</pre>
+    <div class="out">Hello Python!<br>Ye meri pehli file hai.<br>Ye nayi line add hui.</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – readline() vs readlines()</h3>
+    <pre class="src">f = open("demo.txt", "r")
+print("Line 1:", f.readline())
+print("Baaki sab:", f.readlines())
+f.close()</pre>
+    <div class="out">Line 1: Hello Python!<br><br>Baaki sab: ['Ye meri pehli file hai.\n', 'Ye nayi line add hui.']</div>
+    <div class="speak">"Dekho 'Line 1:' ke baad khali line — kyunki readline() newline <code>\n</code> bhi le aata hai, aur print() apna newline bhi deta hai. readlines() ki list mein bhi har line ke saath <code>\n</code> chhipa hai."</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – with statement (hamesha aise likho) ⭐</h3>
+    <pre class="src">with open("demo.txt", "r") as f:
+    print(f.read())
+# yahan aa tak file khud band ho gayi</pre>
+    <div class="out">Hello Python!<br>Ye meri pehli file hai.<br>Ye nayi line add hui.</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – CSV likhna aur padhna 📊</h3>
+    <pre class="src">import csv
+
+with open("marks.csv", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["Name", "Marks"])
+    w.writerow(["Rahul", 85])
+    w.writerow(["Priya", 92])
+print("CSV ban gayi!")</pre>
+    <div class="out">CSV ban gayi!</div>
+    <p>marks.csv ka andar ka content: <code>Name,Marks</code>, <code>Rahul,85</code>, <code>Priya,92</code> — comma se alag.</p>
+    <pre class="src">import csv
+
+with open("marks.csv", "r") as f:
+    r = csv.reader(f)
+    for row in r:
+        print(row)</pre>
+    <div class="out">['Name', 'Marks']<br>['Rahul', '85']<br>['Priya', '92']</div>
+    <div class="warn">⚠️ Dekho marks <b>'85'</b> string mein aaye — CSV sab kuch text samajhta hai. Number chahiye toh <code>int(row[1])</code> karo.</div>
+  </div>
+
+  <div class="card"><h3>Demo 7 – DictReader (naam se column) 🏷️</h3>
+    <pre class="src">import csv
+
+with open("marks.csv", "r") as f:
+    r = csv.DictReader(f)
+    for row in r:
+        print(row["Name"], "-&gt;", row["Marks"])</pre>
+    <div class="out">Rahul -&gt; 85<br>Priya -&gt; 92</div>
+    <p>DictReader pehli row ko header maan leta hai, phir har row ek <b>dictionary</b> ban jati hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 8 – JSON: dumps() aur dump() 🌍</h3>
+    <pre class="src">import json
+
+student = {"name": "Rahul", "age": 20, "marks": [85, 90]}
+
+text = json.dumps(student)     # Python dict → JSON string
+print(text)
+
+with open("student.json", "w") as f:
+    json.dump(student, f)      # Python dict → file mein</pre>
+    <div class="out">{"name": "Rahul", "age": 20, "marks": [85, 90]}</div>
+  </div>
+
+  <div class="card"><h3>Demo 9 – JSON: load() (wapas Python data) 🔁</h3>
+    <pre class="src">import json
+
+with open("student.json", "r") as f:
+    data = json.load(f)        # file → Python dict
+
+print(data["name"], data["age"])
+print(type(data))</pre>
+    <div class="out">Rahul 20<br>&lt;class 'dict'&gt;</div>
+  </div>
+
+  <div class="card"><h3>Program 1: NOTES APP 📝 (notes.txt mein hamesha ke liye save)</h3>
+    <pre class="src">while True:
+    print("1. Add Note  2. View Notes  3. Exit")
+    choice = input("Choice: ")
+
+    if choice == "1":
+        note = input("Apna note likho: ")
+        with open("notes.txt", "a") as f:
+            f.write(note + "\n")
+        print("Note save ho gaya ✅")
+    elif choice == "2":
+        print("----- YOUR NOTES -----")
+        try:
+            with open("notes.txt", "r") as f:
+                print(f.read())
+        except FileNotFoundError:
+            print("(Abhi koi note nahi hai)")
+    elif choice == "3":
+        print("Bye!")
+        break
+    else:
+        print("Galat choice!")</pre>
+    <div class="out">1. Add Note  2. View Notes  3. Exit<br>Choice: 1<br>Apna note likho: Python seekh raha hoon!<br>Note save ho gaya ✅<br>1. Add Note  2. View Notes  3. Exit<br>Choice: 2<br>----- YOUR NOTES -----<br>Python seekh raha hoon!<br><br>1. Add Note  2. View Notes  3. Exit<br>Choice: 3<br>Bye!</div>
+    <div class="tip">🍬 Pehle din ka Day 14 yaad karo — <code>FileNotFoundError</code> ab kaam aa gaya!</div>
+  </div>
+
+  <div class="card"><h3>Program 2: CONTACTS — JSON mein Save/Load 📇</h3>
+    <pre class="src">import json, os
+
+FILE = "contacts.json"
+
+# Load (pehli baar file nahi hogi → khali dict)
+if os.path.exists(FILE):
+    with open(FILE, "r") as f:
+        contacts = json.load(f)
+else:
+    contacts = {}
+
+# Add karo
+name = input("Name: ")
+phone = input("Phone: ")
+contacts[name] = phone
+
+# Save
+with open(FILE, "w") as f:
+    json.dump(contacts, f, indent=4)
+
+print("Saved! Total contacts:", len(contacts))</pre>
+    <div class="out">Name: Priya<br>Phone: 8888888888<br>Saved! Total contacts: 2</div>
+    <p>contacts.json ab aisa dikhta hai (indent=4 se sundar format):</p>
+    <div class="out">{<br>&nbsp;&nbsp;&nbsp;&nbsp;"Rahul": "9876543210",<br>&nbsp;&nbsp;&nbsp;&nbsp;"Priya": "8888888888"<br>}</div>
+  </div>
+
+  <div class="card"><h3>Program 3: CSV MARKS FILE (write + read + average) 📊</h3>
+    <pre class="src">import csv
+
+# Write
+with open("marks.csv", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["Name", "Maths", "Science"])
+    w.writerow(["Rahul", 85, 78])
+    w.writerow(["Priya", 92, 88])
+    w.writerow(["Aman", 70, 75])
+
+# Read + average
+with open("marks.csv", "r") as f:
+    r = csv.reader(f)
+    header = next(r)
+    print(header)
+    for row in r:
+        avg = (int(row[1]) + int(row[2])) / 2
+        print(row[0], "average:", avg)</pre>
+    <div class="out">['Name', 'Maths', 'Science']<br>Rahul average: 81.5<br>Priya average: 90.0<br>Aman average: 72.5</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td><code>open()</code> kya karta hai?</td><td>File kholta hai aur file object return karta hai</td></tr>
+      <tr><td>2</td><td>"w" aur "a" mein farak?</td><td>"w" purana content mita ke likhta hai, "a" end mein jodta hai</td></tr>
+      <tr><td>3</td><td><code>with</code> kyu use karte hain?</td><td>Block khatam hote hi file automatically close ho jati hai</td></tr>
+      <tr><td>4</td><td>read, readline, readlines ka farak?</td><td>Poora content / ek line / saari lines ki list</td></tr>
+      <tr><td>5</td><td>CSV kya hai?</td><td>Comma Separated Values — har line row, comma se columns alag</td></tr>
+      <tr><td>6</td><td><code>dump</code> aur <code>dumps</code> mein farak?</td><td><code>dump</code> file mein likhta hai, <code>dumps</code> string deta hai (s = string)</td></tr>
+      <tr><td>7</td><td><code>json.load()</code> kya return karta hai?</td><td>Python ka data — dict ya list</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>open("new.txt", "w")</code> — pehli baar</td><td>Nayi file ban jati hai — koi error nahi</td></tr>
+      <tr><td>Purani file ko <code>"w"</code> mode se kholo</td><td>Purana content <b>mit jata hai</b></td></tr>
+      <tr><td><code>f.read()</code> do baar lagana (close kiye bina)</td><td>Pehli baar content, doosri baar khali — cursor end pe hai</td></tr>
+      <tr><td><code>f.write("Hi")</code> kya return karta hai?</td><td><code>2</code> — kitne characters likhe</td></tr>
+      <tr><td>File mein <code>[1, 2, 3]</code> ka JSON hai, <code>json.load()</code> kya dega?</td><td>Python list <code>[1, 2, 3]</code></td></tr>
+      <tr><td><code>open("no.txt")</code> jab file exist nahi karti</td><td><code>FileNotFoundError</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>f = open("data.txt")</code> phir <code>f.write("Hi")</code></td><td><code>io.UnsupportedOperation: not writable</code> — mode <code>"w"</code> ya <code>"a"</code> do</td></tr>
+      <tr><td><code>f.close()</code> ke baad <code>f.read()</code></td><td><code>ValueError: I/O operation on closed file</code> — close se pehle padho</td></tr>
+      <tr><td><code>csv.writer(f)</code> Windows pe bina <code>newline=""</code></td><td>Har row ke baad extra khali line aati hai — <code>open(..., "w", newline="")</code> likho</td></tr>
+      <tr><td><code>json.load(f)</code> jab file mein sirf <code>Hello</code> likha hai</td><td><code>JSONDecodeError</code> — file mein valid JSON hona chahiye (dict/list)</td></tr>
+      <tr><td><code>f = open("data.txt", "r")</code> — close bhool gaye</td><td>Error nahi, lekin data corrupt ho sakta hai — <code>with</code> use karo</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 15 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is file handling?</td><td>The process of opening, reading, writing and closing files using a program, so data stays saved even after the program ends.</td></tr>
+      <tr><td>2</td><td>Difference between r, w and a modes?</td><td>r = read only (file must exist); w = write, overwrites old content; a = append at the end, keeps old content.</td></tr>
+      <tr><td>3</td><td>Why is the with-statement better?</td><td>It automatically closes the file when the block ends, even if an error occurs — no need to call close().</td></tr>
+      <tr><td>4</td><td>read() vs readline() vs readlines()?</td><td>read() gives the whole content as one string; readline() gives one line; readlines() gives a list of all lines.</td></tr>
+      <tr><td>5</td><td>What is CSV?</td><td>Comma Separated Values — a text format where each line is a row and commas separate the columns.</td></tr>
+      <tr><td>6</td><td>What is JSON?</td><td>JavaScript Object Notation — a text format for storing and exchanging data; Python dicts/lists convert to/from it.</td></tr>
+      <tr><td>7</td><td>json.dump vs json.dumps?</td><td>dump writes Python data into a file; dumps returns it as a JSON string ('s' = string).</td></tr>
+      <tr><td>8</td><td>csv.reader vs DictReader?</td><td>reader gives each row as a list; DictReader gives each row as a dictionary using the header row as keys.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: Ek line file mein likho aur wapas padho
+with open("msg.txt", "w") as f:
+    f.write("Python is fun!")
+with open("msg.txt", "r") as f:
+    print(f.read())
+
+# Q2: List ko file mein, ek line ek element
+fruits = ["apple", "banana", "mango"]
+with open("fruits.txt", "w") as f:
+    for fruit in fruits:
+        f.write(fruit + "\n")
+with open("fruits.txt", "r") as f:
+    print(f.readlines())
+
+# Q3: Number lines count karo
+with open("fruits.txt", "r") as f:
+    print("Lines:", len(f.readlines()))
+
+# Q4: JSON dict save + load
+import json
+student = {"name": "Priya", "age": 19}
+with open("s.json", "w") as f:
+    json.dump(student, f)
+with open("s.json", "r") as f:
+    print(json.load(f)["name"])</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li><b>Diary app</b> — har run pe user se ek line lo aur <code>diary.txt</code> mein append karo (purani entries safe rahein).</li>
+      <li><b>Count program</b> — kisi file mein total lines aur total words count karo.</li>
+      <li><b>CSV employees</b> — name + salary CSV mein likho, phir padh ke print karo.</li>
+      <li><b>JSON movies</b> — apni top 3 movies ki list <code>movies.json</code> mein save karo, phir load karke print karo.</li>
+      <li><b>File copy</b> — ek file ka poora content doosri file mein copy karo.</li>
+      <li><b>Bonus:</b> Notes app mein <b>search</b> feature jodo — user word dale, us word wali saari notes dikhen.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Diary app
+line = input("Aaj ka din kaisa raha? ")
+with open("diary.txt", "a") as f:
+    f.write(line + "\n")
+print("Diary mein save ho gaya ✅")
+
+# 2. Count lines & words
+with open("story.txt", "w") as f:
+    f.write("Python is fun\nFile handling is easy\nKeep coding\n")
+with open("story.txt", "r") as f:
+    lines = f.readlines()
+print("Total lines:", len(lines))
+print("Total words:", sum(len(l.split()) for l in lines))
+
+# 3. CSV employees
+import csv
+with open("employees.csv", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["Name", "Salary"])
+    w.writerow(["Rahul", 40000])
+    w.writerow(["Priya", 55000])
+with open("employees.csv", "r") as f:
+    for row in csv.reader(f):
+        print(row)
+
+# 4. JSON movies
+import json
+movies = ["3 Idiots", "Dangal", "PK"]
+with open("movies.json", "w") as f:
+    json.dump(movies, f, indent=4)
+with open("movies.json", "r") as f:
+    print(json.load(f))
+
+# 5. File copy
+with open("story.txt", "r") as f1:
+    content = f1.read()
+with open("copy.txt", "w") as f2:
+    f2.write(content)
+print("Copy ho gayi ✅")
+
+# 6. Bonus: notes search
+word = input("Kya dhundhna hai? ")
+with open("notes.txt", "r") as f:
+    for line in f:
+        if word in line:
+            print("Mila:", line.strip())</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>File Handling Ka Concept</span></label>
+    <label><input type="checkbox" data-id="c2"><span>open() Modes (r/w/a)</span></label>
+    <label><input type="checkbox" data-id="c3"><span>read / readline / readlines</span></label>
+    <label><input type="checkbox" data-id="c4"><span>with Statement</span></label>
+    <label><input type="checkbox" data-id="c5"><span>csv.writer + csv.reader</span></label>
+    <label><input type="checkbox" data-id="c6"><span>csv.DictReader</span></label>
+    <label><input type="checkbox" data-id="c7"><span>json.dump / dumps / load</span></label>
+    <label><input type="checkbox" data-id="c8"><span>Notes App Program</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Contacts JSON Program</span></label>
+    <label><input type="checkbox" data-id="c10"><span>CSV Marks Program</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Student Test</span></label>
+    <label><input type="checkbox" data-id="c12"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> "w" mode ka erase wala demo sabse pehle karwao — ek baar data udne de, phir kabhi nahi bhoologe.</div>
+  <div class="tip"><b>2.</b> File kholke folder mein dikhao — students ko ye dekhna zaroori hai ki data sach mein save hua hai.</div>
+  <div class="tip"><b>3.</b> CSV ke '85' string wala point pe ruko — ye interview aur exam dono ka favourite hai.</div>
+  <div class="tip"><b>4.</b> dump/dumps/load/loads ka "s = string" trick board pe likho — confusion khatam.</div>
+  <div class="tip"><b>5.</b> Notes app homework nahi, class mein hi banwao — ye pehla "real app" hai jo student khud chala sakta hai. Confidence double ho jayega.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day14.html"><span class="dir">← PREV</span>Day 14: Exception Handling</a>
+    <a href="day16.html"><span class="dir">NEXT →</span>Day 16: Modules &amp; Packages</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 15 of 45 • Data ab sirf RAM mein nahi, file mein bhi safe hai 💾</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d15-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

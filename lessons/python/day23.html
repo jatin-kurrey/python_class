@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 23 — Abstraction  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day23.html">Day 23</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 23 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 23</div>
+    <h1>Abstraction — Rules Ka Contract 📜</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 OOP Level 6</span>
+      <span class="chip">🎯 abc module • ABC • @abstractmethod</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: overriding + duck typing</td><td>Discussion</td></tr>
+    <tr><td>10–20 min</td><td>Abstraction kya hai? Signature/contract idea</td><td>Discussion + Analogy</td></tr>
+    <tr><td>20–35 min</td><td><code>abc</code> module, <code>ABC</code>, <code>@abstractmethod</code></td><td>Live coding</td></tr>
+    <tr><td>35–50 min</td><td>Abstract class instantiate nahi hoti (error demo)</td><td>Live coding</td></tr>
+    <tr><td>50–65 min</td><td>Adhoora child bhi fail (error demo)</td><td>Live coding</td></tr>
+    <tr><td>65–80 min</td><td>Common methods + polymorphism combo</td><td>Live coding</td></tr>
+    <tr><td>80–85 min</td><td>Test + Recap</td><td>Practice</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: "Payment karo" — lekin KISSE? 💳</h3>
+    <div class="speak">"Dost bologe 'payment kar de bhai' — lekin payment khud toh koi cheez nahi hai. Card se karte ho, UPI se karte ho, cash se. 'Payment' ek <b>idea</b> hai, ek <b> naam</b> hai — asli kaam hamesha koi <b>specific method</b> karta hai. Aise hi classes hoti hain jinki existence sirf <b>contract dene</b> ke liye hoti hai: 'jo bhi mera child banega, usme <code>pay()</code> method HONE hi chahiye.' Abstraction yahi contract system hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Exam paper analogy 📄</h3>
+    <div class="speak">"Teacher exam mein sheet deti hai jisme sirf questions likhe hain — 'Q1 ka answer do, Q2 ka answer do' — answers khaali. Har student ko in questions ke apne answers likhne hi padenge. Sheet khud 'answer' nahi hoti, wo sirf <b>batati hai kya-kya dena zaroori hai</b>. Abstract class wahi question paper hai — <code>@abstractmethod</code> wale methods bina answer ke adhoore hain, aur jo class isse inherit karegi use sabke answers bharne padenge, warna Python uska object banane hi nahi dega."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: abc module — toolkit import 🔧</h3>
+    <pre class="src">from abc import ABC, abstractmethod
+
+class PaymentMethod(ABC):
+    @abstractmethod
+    def pay(self, amount):
+        pass</pre>
+    <ul>
+      <li><code>ABC</code> = <b>Abstract Base Class</b> — isse inherit karo toh class "abstract" ban jaati hai</li>
+      <li><code>@abstractmethod</code> — is method ko har child ko <b>apne hisaab se likhna hi padega</b></li>
+      <li><code>pass</code> body ka matlab — contract ke liye naam kaafi hai, kaam child karega</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Do hard rules 🔒</h3>
+    <div class="speak">"Do rules yaad rakho: <b>Rule 1</b> — abstract class ka object nahi ban sakta (<code>PaymentMethod()</code> → TypeError). <b>Rule 2</b> — child agar koi abstract method implement karna bhool gaya, toh us child ka bhi object nahi banega. Python tumhe adhoora kaam submit nahi karne deta."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Abstraction ka fayda kya? 🤔</h3>
+    <ul>
+      <li><b>Contract pakka:</b> Team mein 10 log ho — sabko pata hai har payment method mein <code>pay()</code> hoga hi</li>
+      <li><b>Galti jaldi pakdi jaati hai:</b> bhoolna hua toh error turant — chupchaap bug aage nahi jaata</li>
+      <li><b>Polymorphism safe:</b> loop mein sab payment objects daal sakte ho, <code>pay()</code> har jagah milega hi</li>
+      <li><b>Kal easy:</b> naya payment (Crypto) aaye toh bas contract follow karo — baki code ko farak nahi padta</li>
+    </ul>
+    <div class="tip">🍬 Interface samjho: abstraction = "KYA karna hai" batana; child class = "KAISE karna hai" batana.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Abstraction:</b> Showing only what is necessary (the contract/interface) and hiding the implementation details; abstract classes define WHAT, child classes define HOW.</li>
+      <li><b>Abstract Class:</b> A class that cannot be instantiated (its object cannot be made); it exists to be inherited. In Python: a class inheriting from <code>ABC</code>.</li>
+      <li><b>Abstract Method:</b> A method declared with <code>@abstractmethod</code> having no body (pass); every child class must implement it.</li>
+      <li><b>ABC:</b> Abstract Base Class — module <code>abc</code> se aane wali base class jo class ko abstract banati hai.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Rules Table</h3>
+    <table>
+      <tr><th>Try</th><th>Result</th></tr>
+      <tr><td><code>PaymentMethod()</code> (khud abstract class ka object)</td><td>❌ <b>TypeError</b> — Can't instantiate abstract class</td></tr>
+      <tr><td>Child ne <b>saare</b> abstract methods likhe</td><td>✔️ Object ban sakta hai</td></tr>
+      <tr><td>Child ne koi <b>ek</b> abstract method chhod diya</td><td>❌ <b>TypeError</b> — child bhi abstract rahega</td></tr>
+      <tr><td>Abstract class mein normal method bhi ho sakta hai</td><td>✔️ Common kaam sab children ko free milta hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Syntax Box (board pe ek baar)</h3>
+    <pre class="src">from abc import ABC, abstractmethod
+
+class Parent(ABC):
+    @abstractmethod
+    def must_do(self):        # contract — bina body ke
+        pass
+
+    def common(self):         # normal method — sabko free
+        print("common kaam")
+
+class Child(Parent):
+    def must_do(self):        # contract pura kiya — zaroori!
+        print("apne tarike se")
+
+c = Child()      # ab object ban sakta hai
+c.must_do()
+c.common()</pre>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – PaymentMethod contract + Card/UPI 💳</h3>
+    <pre class="src">from abc import ABC, abstractmethod
+
+class PaymentMethod(ABC):
+    @abstractmethod
+    def pay(self, amount):
+        pass
+
+class Card(PaymentMethod):
+    def pay(self, amount):
+        print("Paid", amount, "using Card")
+
+class UPI(PaymentMethod):
+    def pay(self, amount):
+        print("Paid", amount, "using UPI")
+
+p1 = Card()
+p2 = UPI()
+p1.pay(500)
+p2.pay(250)</pre>
+    <div class="out">Paid 500 using Card<br>Paid 250 using UPI</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Abstract class ka object? Roko! 🚫</h3>
+    <pre class="src">from abc import ABC, abstractmethod
+
+class PaymentMethod(ABC):
+    @abstractmethod
+    def pay(self, amount):
+        pass
+
+p = PaymentMethod()   # ❌ try karo</pre>
+    <div class="out">❌ TypeError: Can't instantiate abstract class PaymentMethod without an implementation for abstract method 'pay'</div>
+    <div class="speak">"'Payment' toh idea tha — idea ka object nahi banta. Card hota hai, UPI hota hai."</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Adhoora child bhi fail 🚫</h3>
+    <pre class="src">from abc import ABC, abstractmethod
+
+class PaymentMethod(ABC):
+    @abstractmethod
+    def pay(self, amount):
+        pass
+
+class Crypto(PaymentMethod):
+    pass          # pay() likhna bhool gaya!
+
+c = Crypto()      # ❌</pre>
+    <div class="out">❌ TypeError: Can't instantiate abstract class Crypto without an implementation for abstract method 'pay'</div>
+    <div class="speak">"Contract sign karke bhool gaya — Python ne exam fail kar diya. Yehi abstraction ki taakat hai: galti chup nahi reh sakti."</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Common method + polymorphism loop 🤝</h3>
+    <pre class="src">from abc import ABC, abstractmethod
+
+class PaymentMethod(ABC):
+    @abstractmethod
+    def pay(self, amount):
+        pass
+
+    def receipt(self, amount):     # common — sabko free
+        print("Receipt:", amount, "paid successfully")
+
+class Card(PaymentMethod):
+    def pay(self, amount):
+        print("Card se", amount, "pay kiya")
+
+class UPI(PaymentMethod):
+    def pay(self, amount):
+        print("UPI se", amount, "pay kiya")
+
+cart = [Card(), UPI()]
+for p in cart:
+    p.pay(100)
+    p.receipt(100)</pre>
+    <div class="out">Card se 100 pay kiya<br>Receipt: 100 paid successfully<br>UPI se 100 pay kiya<br>Receipt: 100 paid successfully</div>
+    <p class="sub">👉 Loop ko farak nahi padta kaun si payment hai — contract guarantee karta hai pay() milega hi.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Shape contract (exam paper wala) 📄</h3>
+    <pre class="src">from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+
+    def area(self):
+        return self.side ** 2
+
+class Circle(Shape):
+    def __init__(self, radius):
+        self.radius = radius
+
+    def area(self):
+        return 3.14 * self.radius ** 2
+
+for s in Square(3), Circle(2):
+    print("Area:", s.area())</pre>
+    <div class="out">Area: 9<br>Area: 12.56</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Abstraction kya hai?</td><td>Sirf contract (kya karna hai) batana, details (kaise) child pe chhodna</td></tr>
+      <tr><td>2</td><td>abc ka poora naam?</td><td>Abstract Base Class module</td></tr>
+      <tr><td>3</td><td>Abstract class ka object ban sakta hai?</td><td>Nahi — TypeError aata hai</td></tr>
+      <tr><td>4</td><td>@abstractmethod wala method child mein na likha toh?</td><td>Child ka object bhi nahi banega — child bhi abstract maana jayega</td></tr>
+      <tr><td>5</td><td>Abstract class mein normal method rakh sakte hain?</td><td>Haan — common kaam sab children ko free milta hai</td></tr>
+      <tr><td>6</td><td>Abstraction vs Encapsulation ek line mein?</td><td>Encapsulation data chhupata hai, abstraction complexity/contract chhupata hai (kya vs kaise)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:48%">Code</th><th>Answer</th></tr>
+      <tr><td>Demo 5: <code>print(Square(4).area())</code></td><td><code>16</code></td></tr>
+      <tr><td>Demo 1: <code>p1.pay(100)</code> (p1 = Card())</td><td><code>Paid 100 using Card</code></td></tr>
+      <tr><td><code>print(isinstance(Card(), PaymentMethod))</code></td><td><code>True</code> — child, parent ka hi maana jata hai</td></tr>
+      <tr><td><code>print(issubclass(UPI, PaymentMethod))</code></td><td><code>True</code></td></tr>
+      <tr><td>Demo 4: loop mein sirf <code>p.receipt(50)</code> chalao</td><td><code>Receipt: 50 paid successfully</code> (do baar — dono objects ke liye)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:48%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>class PaymentMethod(ABC):</code> likha par <code>from abc import ABC</code> bhool gaye</td><td><b>NameError: ABC not defined</b> — import pehli line mein</td></tr>
+      <tr><td><code>def pay(self, amount):</code> likha, <code>@abstractmethod</code> decorator nahi lagaya</td><td>Wo abstract nahi mana jayega — contract ban hi nahi payega. Fix: decorator lagao</td></tr>
+      <tr><td><code>class Crypto(PaymentMethod): pass</code> → <code>Crypto()</code></td><td><b>TypeError</b> — abstract method implement karna zaroori tha</td></tr>
+      <tr><td><code>PaymentMethod().pay(100)</code></td><td><b>TypeError</b> — abstract class ka object hi nahi banta; Card()/UPI() use karo</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 23 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is abstraction?</td><td>Defining only the required contract (what to do) and hiding implementation details (how to do it) in child classes.</td></tr>
+      <tr><td>2</td><td>What is an abstract class?</td><td>A class (inheriting from ABC) that cannot be instantiated and is meant to be inherited by child classes.</td></tr>
+      <tr><td>3</td><td>What is an abstract method?</td><td>A method declared with @abstractmethod with no body; every child class must implement it.</td></tr>
+      <tr><td>4</td><td>Which module is used in Python for abstraction?</td><td>The <code>abc</code> module — from it we import <code>ABC</code> and <code>abstractmethod</code>.</td></tr>
+      <tr><td>5</td><td>What happens if a child doesn't implement an abstract method?</td><td>The child also becomes abstract — creating its object raises TypeError.</td></tr>
+      <tr><td>6</td><td>Why does abstraction matter?</td><td>It enforces a contract: every child will have the required methods, mistakes are caught early, and polymorphic code stays safe.</td></tr>
+      <tr><td>7</td><td>Abstraction vs Encapsulation?</td><td>Encapsulation hides data (security of data); abstraction hides implementation (contract of behaviour).</td></tr>
+      <tr><td>8</td><td>Can an abstract class have normal methods?</td><td>Yes — common methods are allowed and inherited by all children.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: Notification abstract — Email/SMS
+from abc import ABC, abstractmethod
+
+class Notification(ABC):
+    @abstractmethod
+    def send(self, msg):
+        pass
+
+class Email(Notification):
+    def send(self, msg):
+        print("Email bheja:", msg)
+
+class SMS(Notification):
+    def send(self, msg):
+        print("SMS bheja:", msg)
+
+n1 = Email()
+n2 = SMS()
+n1.send("Class aaj 6 baje")
+n2.send("Fee due hai")
+
+# Q2: Vehicle abstract with start()
+from abc import ABC, abstractmethod
+
+class Vehicle(ABC):
+    @abstractmethod
+    def start(self):
+        pass
+
+class Car(Vehicle):
+    def start(self):
+        print("Car: key turn, engine on!")
+
+class Bike(Vehicle):
+    def start(self):
+        print("Bike: kick diya, chal padi!")
+
+for v in Car(), Bike():
+    v.start()
+
+# Q3: Abstract + common method + counter (Day 19 recall!)
+from abc import ABC, abstractmethod
+
+class Payment(ABC):
+    total_payments = 0        # class attribute
+
+    @abstractmethod
+    def pay(self, amount):
+        pass
+
+    def __init__(self):
+        Payment.total_payments = Payment.total_payments + 1
+
+class UPI(Payment):
+    def pay(self, amount):
+        print("UPI se", amount, "ka payment")
+
+UPI().pay(500)
+UPI().pay(300)
+print("Total payments created:", Payment.total_payments)   # 2</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek <b>Media</b> abstract class banao — abstract method <code>play()</code>. Child: <b>Song</b>, <b>Video</b>, <b>Podcast</b> — teeno ka apna play(). Loop mein teeno chalao.</li>
+      <li>Ek <b>Shape</b> abstract class — abstract <code>area()</code> AUR abstract <code>perimeter()</code>. Child <b>Rectangle</b> dono implement kare. (Square(4) wale Rectangle ka output likho: area 16, perimeter 16.)</li>
+      <li>Abstract class mein ek normal method <code>welcome()</code> rakho jo "Welcome to PyHero" print kare — child se call karke dikhao.</li>
+      <li>Jaan boojh ke ek child banao jo abstract method implement na kare — exact TypeError line apni notebook mein likh ke aao.</li>
+      <li><b>Bonus:</b> <b>Payment</b> abstract class + class attribute <code>count</code> — har payment object bane toh count badhe. Card aur UPI se 2-2 objects banao, count print karwao.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Media
+from abc import ABC, abstractmethod
+
+class Media(ABC):
+    @abstractmethod
+    def play(self):
+        pass
+
+class Song(Media):
+    def play(self):
+        print("Song chal raha hai... la la la")
+
+class Video(Media):
+    def play(self):
+        print("Video chal raha hai... HD quality")
+
+class Podcast(Media):
+    def play(self):
+        print("Podcast chal raha hai... 1.5x speed")
+
+for m in Song(), Video(), Podcast():
+    m.play()
+
+# 2. Rectangle perimeter + area
+from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+
+    @abstractmethod
+    def perimeter(self):
+        pass
+
+class Rectangle(Shape):
+    def __init__(self, length, width):
+        self.length = length
+        self.width = width
+
+    def area(self):
+        return self.length * self.width
+
+    def perimeter(self):
+        return 2 * (self.length + self.width)
+
+r = Rectangle(4, 4)
+print(r.area())        # 16
+print(r.perimeter())   # 16
+
+# 3. welcome() common method — Demo 4 jaisa hi chalega
+# 4. Expected: TypeError: Can't instantiate abstract class Crypto
+#    without an implementation for abstract method 'pay'
+# 5. Bonus: Q3 (test wala) jaisa — count = 4 print hoga
+#    (2 Card + 2 UPI)</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Payment ka idea vs asli methods</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Exam paper analogy (contract)</span></label>
+    <label><input type="checkbox" data-id="c3"><span>abc module + ABC + @abstractmethod</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Abstract class instantiate error</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Adhoora child error</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Common method + polymorphism loop</span></label>
+    <label><input type="checkbox" data-id="c7"><span>Shape contract demo</span></label>
+    <label><input type="checkbox" data-id="c8"><span>Abstraction vs Encapsulation</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Predict the Output practice</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Student Test</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Pehle duck typing dikhao (kal ka), phir bolo: "is system mein galti chup rehti thi — contract hone se galti ab turant pakdi jaayegi." Abstraction ki zaroorat tabhi samajh aayegi.</div>
+  <div class="tip"><b>2.</b> Dono error demos (abstract object, adhoora child) zaroor karwao — rules sunne se nahi, error dekhne se yaad rehte hain.</div>
+  <div class="tip"><b>3.</b> "Kya vs Kaise" do column banao: abstraction = KYA, child = KAISE. Ye ek line exam mein bhi likhi ja sakti hai.</div>
+  <div class="tip"><b>4.</b> Kal Day 24 mini project hai — bolo: "aaj ka contract system kal ke bank project ki neev hoga — Account abstract hogi."</div>
+  <div class="tip"><b>5.</b> from abc import line ko galat tarah se type karna common hai — import pe zor do, ye interview mein bhi likhwate hain.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day22.html"><span class="dir">← PREV</span>Day 22: Polymorphism</a>
+    <a href="day24.html"><span class="dir">NEXT →</span>Day 24: OOP Mini Project — Bank Management System</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 23 of 45 • Contract pe sign ho gaya — kal bank khulega 📜🏦</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d23-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

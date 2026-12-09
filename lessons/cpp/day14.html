@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 14 — Polymorphism — virtual Functions, Abstract Classes | PyHero C++</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=cpp">C++ Course</a>
+  <a class="link active" href="day14.html">Day 14</a>
+  <span class="spacer"></span>
+  <span class="pill">C++ • Day 14 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 14</div>
+    <h1>Polymorphism — virtual Functions, Abstract Classes</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 25 min</span>
+      <span class="chip">🧑‍🎓 Intermediate+ (Phase 3 — OOP in C++)</span>
+      <span class="chip">🎯 Runtime polymorphism + apni pehli abstract class</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap Day 13 — inheritance, protected, constructor order</td><td>Rapid fire Q&amp;A</td></tr>
+    <tr><td>10–25 min</td><td>Polymorphism ka matlab — ek naam, anek roop</td><td>Board + Discussion</td></tr>
+    <tr><td>25–40 min</td><td>Problem: base pointer ne galat function chalaya</td><td>Live coding</td></tr>
+    <tr><td>40–60 min</td><td><code>virtual</code> + <code>override</code> — runtime binding</td><td>Live coding</td></tr>
+    <tr><td>60–80 min</td><td>Pure virtual + Abstract class — Shape family</td><td>Board + Code</td></tr>
+    <tr><td>80–90 min</td><td>Test + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Poly-morph ka matlab — "anek roop" 🎭</h3>
+    <div class="speak">"<b>Poly</b> = bahut saare, <b>morph</b> = roop. Polymorphism = ek hi cheez, bahut saare roop. Ghar mein ek hi command hota hai — 'paani lao' — lekin mummy fridge se bottle laati hai, papa matke se, bhai tap se. Command ek, kaam har insaan ka apna. Code mein: ek hi function call, har class apna version chalati hai."</div>
+    <p>C++ mein do tarah ka polymorphism hota hai: <b>compile-time</b> (function overloading — Day 6, ek hi naam ke kai functions) aur <b>runtime</b> (aaj ka topic — virtual functions). Aaj ka poora din runtime wale ko samajhne ka hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Pehle Problem Dikhao — Remote ka Dhokha 📺</h3>
+    <div class="speak">"Socho tumhare paas ek universal remote hai aur uspe ek hi button hai — 'speak'. Dog pe dabaya — bhau bhau aana chahiye. Cat pe dabaya — meow. Lekin C++ mein agar <code>Animal</code> type ka pointer Dog pe lagaya, toh bina <code>virtual</code> ke <b>Animal wala</b> function chalega! Remote dekh ke nahi, <b>remote ke type</b> dekh ke decide hota hai — ye hi problem hai."</div>
+    <p>Demo 1 mein ye dhokha live dikhao. Compile-time pe compiler ne <code>Animal::speak</code> chun liya, kyunki usse pointer ka type dikha, pointed object ka nahi. Isse <b>static binding</b> kehte hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: virtual — "Bachche ka Faisla Final" 🏁</h3>
+    <div class="speak">"Ek keyword badlo — parent ke function ke aage <code>virtual</code> likho. Ab rule badal gaya: function ka decision <b>runtime pe</b> hota hai, asli object dekh ke. Pointer Animal ka ho, lekin andar Dog baitha ho — toh Dog ka speak chalega. Isse <b>dynamic (runtime) binding</b> kehte hain."</div>
+    <p><b>override</b> keyword child mein likho — ye compiler ko bolta hai "main jaan-boojh ke parent wale ko badal raha hoon." Spelling galat hui toh compiler pakad lega — bina <code>override</code> ke wo nayi function ban jaata, bug chhup jaata.</p>
+    <div class="warn">⚠️ Parent class mein <b>virtual destructor</b> likhna aadat bana lo: <code>virtual ~Animal() {}</code>. Jab base pointer se derived object delete hoga (Day 16 mein aayega), bina virtual destructor ke sirf aadha destructor chalega — memory leak.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Abstract Class — Menu Card, Kitchen Nahi 🍽️</h3>
+    <div class="speak">"Restaurant ka menu card pe 'Thali' likha hai — lekin thali card pe nahi, kitchen mein banti hai. <b>Abstract class</b> wahi menu card hai: usme functions ka <b>naam aur contract</b> likha hai, kaam nahi. Jis function ki body hi nahi hoti, use <b>pure virtual function</b> kehte hain — likhte hain <code>= 0</code> se."</div>
+    <p><code>virtual double area() = 0;</code> — matlab "Shape ko area ka idea hai, lekin calculation har shape apni karegi." Abstract class ka <b>object nahi ban sakta</b> — menu se thali order nahi hoti, kitchen (Circle/Rectangle) se hoti hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Ek Pointer, Poori Family — Asli Power 💪</h3>
+    <div class="speak">"Ab sabse badi baat: ek <code>Shape*</code> array mein Circle, Rectangle, Triangle — sab rakh sakte ho, aur ek loop se sabka area nikaal sakte ho. Naya shape kal aayega? Loop ko farak nahi padta — bas ek naya child class likho. <b>Bina purana code chhue naya behaviour add karna</b> — isi ko industry mein extensible design bolte hain."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Polymorphism:</b> One interface, many forms — same function call behaves differently for different object types.</li>
+      <li><b>virtual function:</b> A base-class function marked <code>virtual</code> so the call is resolved at runtime based on the actual object.</li>
+      <li><b>Pure virtual function:</b> A virtual function with <code>= 0</code> and no body — the child must override it.</li>
+      <li><b>Abstract class:</b> A class with at least one pure virtual function; its objects cannot be created.</li>
+      <li><b>Runtime (dynamic) binding:</b> Deciding which function to call at run time using the actual object type.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Static vs Dynamic Binding (comparison table)</h3>
+    <table>
+      <tr><th>Point</th><th>Static binding (bina virtual)</th><th>Dynamic binding (virtual ke saath)</th></tr>
+      <tr><td>Kab decide hota hai</td><td>Compile time</td><td>Runtime</td></tr>
+      <tr><td>Kya dekh ke decide</td><td>Pointer/reference ka type</td><td>Asli object ka type</td></tr>
+      <tr><td>Speed</td><td>Thoda fast</td><td>Thoda overhead (vtable)</td></tr>
+      <tr><td>Kab chahiye</td><td>Fixed behaviour</td><td>Family of classes, alag behaviour</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Rules of virtual &amp; Abstract (checklist style)</h3>
+    <ol>
+      <li><code>virtual</code> <b>parent mein likhna zaroori</b> — child mein likhne se kuch nahi hota</li>
+      <li>Child mein <code>override</code> likho — typo pakadne ke liye</li>
+      <li><code>= 0</code> lagate hi class <b>abstract</b> — uska object banana error</li>
+      <li>Abstract class ke <b>pointers aur references</b> ban sakte hain — yahi polymorphism ka darwaza hai</li>
+      <li>Abstract class mein normal functions bhi ho sakte hain (common kaam) — sab kuch pure virtual nahi hota</li>
+      <li>Base class ka destructor <code>virtual</code> rakho</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>D. Shape Family Design (board diagram)</h3>
+    <pre class="src">              Shape (abstract)
+             /        \
+        Circle       Rectangle
+        area()        area()
+        "contract: har shape area() dega"
+
+Shape* s;         // ek pointer
+s = &amp;circle;      // Circle ka area
+s = &amp;rect;        // Rectangle ka area
+s-&gt;area();        // runtime pe decide hota hai</pre>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — Demo 1 problem hai, Demo 2 uska ilaaj:</p>
+
+  <div class="card"><h3>Demo 1 – Bina virtual: Remote ka Dhokha (problem)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+class Animal {
+public:
+    void speak() { cout &lt;&lt; "Koi awaaz nahi" &lt;&lt; endl; }
+};
+
+class Dog : public Animal {
+public:
+    void speak() { cout &lt;&lt; "Bhau bhau!" &lt;&lt; endl; }
+};
+
+class Cat : public Animal {
+public:
+    void speak() { cout &lt;&lt; "Meow!" &lt;&lt; endl; }
+};
+
+int main() {
+    Dog d;
+    Cat c;
+    d.speak();          // object se call — theek chala
+    c.speak();
+
+    Animal a = d;       // ⚠️ Dog ko Animal ke dabbe mein daala
+    a.speak();          // Animal wala chal gaya!
+    return 0;
+}</pre>
+    <div class="out">Bhau bhau!
+Meow!
+Koi awaaz nahi</div>
+    <p>👉 Teesri line dekho — Dog tha, phir bhi "Koi awaaz nahi"! Compiler ne pointer/variable ke <b>type</b> se decide kiya, asli object se nahi. Yahi problem hai jiska ilaaj <code>virtual</code> hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – virtual + override: Ab Sahi Awaaz 🎯</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+class Animal {
+public:
+    virtual void speak() { cout &lt;&lt; "Koi awaaz nahi" &lt;&lt; endl; }
+    virtual ~Animal() {}     // virtual destructor — habit bana lo
+};
+
+class Dog : public Animal {
+public:
+    void speak() override { cout &lt;&lt; "Bhau bhau!" &lt;&lt; endl; }
+};
+
+class Cat : public Animal {
+public:
+    void speak() override { cout &lt;&lt; "Meow!" &lt;&lt; endl; }
+};
+
+int main() {
+    Dog d;
+    Cat c;
+
+    Animal* group[2];        // ek array, mixed family
+    group[0] = &amp;d;
+    group[1] = &amp;c;
+
+    for (int i = 0; i &lt; 2; i++) {
+        group[i]-&gt;speak();   // runtime pe asli object dekha jaata hai
+    }
+    return 0;
+}</pre>
+    <div class="out">Bhau bhau!
+Meow!</div>
+    <p>👉 Pointer <code>Animal*</code> hai, phir bhi Dog aur Cat ki apni awaaz aayi. Bas ek <code>virtual</code> badla — aur poora behaviour badal gaya. Ye runtime polymorphism hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Abstract Class: Shape Family 🍽️</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+class Shape {                       // abstract class — menu card
+public:
+    virtual double area() = 0;      // pure virtual — body nahi
+
+    void describe() {               // common kaam — normal function
+        cout &lt;&lt; "Area = " &lt;&lt; area() &lt;&lt; endl;
+    }
+    virtual ~Shape() {}
+};
+
+class Circle : public Shape {
+private:
+    double r;
+public:
+    Circle(double radius) : r(radius) {}
+    double area() override { return 3.14159 * r * r; }
+};
+
+class Rectangle : public Shape {
+private:
+    double l, w;
+public:
+    Rectangle(double length, double width) : l(length), w(width) {}
+    double area() override { return l * w; }
+};
+
+int main() {
+    Circle c(2);
+    Rectangle rect(3, 4);
+
+    Shape* s;        // abstract ka pointer ban sakta hai
+    s = &amp;c;      s-&gt;describe();
+    s = &amp;rect;   s-&gt;describe();
+    return 0;
+}</pre>
+    <div class="out">Area = 12.5664
+Area = 12</div>
+    <p>👉 <code>describe()</code> abstract class mein likha tha, lekin uske andar <code>area()</code> child ka chala! Parent ka code child ka kaam use kar raha hai — isko <b>Template Method pattern</b> kehte hain, aage DSA/projects mein baar-baar milega.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Abstract Object Banana = Error (jaan boojh ke)</h3>
+    <pre class="src">Shape s;      // ❌ compile error</pre>
+    <p>Error aisa dikhega:</p>
+    <pre class="src">error: cannot declare variable 's' to be of abstract type 'Shape'
+note:   because the following virtual functions are pure:
+note:     'virtual double Shape::area()'</pre>
+    <div class="speak">"Ye error menu card ko table pe rakhne ki koshish hai. Menu se thali nahi milti. Lekin <code>Shape* s;</code> — pointer — ban sakta hai, kyunki pointer toh sirf <b>address ka holder</b> hai, asli thali kitchen (child class) se aayegi."</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Payment System: Polymorphism ka Real Use 💳</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Payment {                     // abstract
+public:
+    virtual void pay(double amount) = 0;
+    virtual ~Payment() {}
+};
+
+class UPI : public Payment {
+public:
+    void pay(double amount) override {
+        cout &lt;&lt; "UPI se Rs. " &lt;&lt; amount &lt;&lt; " bheje gaye" &lt;&lt; endl;
+    }
+};
+
+class Card : public Payment {
+public:
+    void pay(double amount) override {
+        cout &lt;&lt; "Card se Rs. " &lt;&lt; amount &lt;&lt; " charged" &lt;&lt; endl;
+    }
+};
+
+class Cash : public Payment {
+public:
+    void pay(double amount) override {
+        cout &lt;&lt; "Cash mein Rs. " &lt;&lt; amount &lt;&lt; " diye" &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Payment* methods[3];
+    UPI upi; Card card; Cash cash;
+    methods[0] = &amp;upi;
+    methods[1] = &amp;card;
+    methods[2] = &amp;cash;
+
+    for (int i = 0; i &lt; 3; i++) {
+        methods[i]-&gt;pay(500);    // ek call, teen roop
+    }
+    return 0;
+}</pre>
+    <div class="out">UPI se Rs. 500 bheje gaye
+Card se Rs. 500 charged
+Cash mein Rs. 500 diye</div>
+    <p>👉 Shopping app ka asli design yahi hai: naya payment method (Wallet, NetBanking) aana ho toh bas ek nayi child class — <b>billing loop ko ek line nahi chhoo na padega</b>. Yahi polymorphism ki asli taakat hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Polymorphism ka matlab apne shabdon mein?</td><td>Ek interface/naam, bahut saare roop — same call, alag behaviour</td></tr>
+      <tr><td>2</td><td>Bina virtual kya hota hai?</td><td>Static binding — pointer ke type se decide, asli object ignore</td></tr>
+      <tr><td>3</td><td><code>override</code> kyu likhte hain?</td><td>Compiler se pakadwana ki hum override kar rahe hain — typo error ban jaata hai</td></tr>
+      <tr><td>4</td><td>Pure virtual function kya hai?</td><td><code>= 0</code> wala virtual function — body nahi, child ko likhna padega</td></tr>
+      <tr><td>5</td><td>Abstract class ka object ban sakta hai?</td><td>Nahi — pointer/reference ban sakte hain</td></tr>
+      <tr><td>6</td><td>Virtual destructor kyu?</td><td>Base pointer se delete karne pe poora destructor chain chale — leak se bachav</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>Animal* p = &amp;d; p-&gt;speak();</code> (speak virtual)</td><td>Dog ki awaaz — runtime binding</td></tr>
+      <tr><td>Wahi code bina virtual</td><td>Animal ki awaaz — static binding</td></tr>
+      <tr><td><code>Shape s;</code> (Shape abstract)</td><td>Compile error</td></tr>
+      <tr><td><code>Shape* s;</code> (Shape abstract)</td><td>Allowed — pointer ban sakta hai</td></tr>
+      <tr><td>Child ne <code>area()</code> override nahi ki (pure virtual thi)</td><td>Child bhi abstract ban gaya — uska object bhi nahi banega</td></tr>
+      <tr><td><code>describe()</code> parent mein, andar <code>area()</code> call</td><td>Child ka area chalega — virtual ka magic</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>double area() override</code> jab parent mein virtual nahi</td><td>"marked override but does not override" — parent mein <code>virtual</code> lagao</td></tr>
+      <tr><td><code>void speak() ovrride</code> (spelling)</td><td><code>override</code> — spelling galat toh compiler error dega (yahi toh fayda hai)</td></tr>
+      <tr><td><code>Shape s(2);</code></td><td>Abstract class ka object nahi banta — child ka object + parent pointer</td></tr>
+      <tr><td>Pure virtual ko child mein override na karna aur object banana</td><td>Child bhi abstract hai — override karo</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 14 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is polymorphism?</td><td>Same function call showing different behaviour for different object types.</td></tr>
+      <tr><td>2</td><td>What does <code>virtual</code> do?</td><td>Enables runtime binding — the call is resolved by the actual object type, not the pointer type.</td></tr>
+      <tr><td>3</td><td>What is a pure virtual function?</td><td>A virtual function declared with <code>= 0</code>; it has no body and forces children to override.</td></tr>
+      <tr><td>4</td><td>What is an abstract class?</td><td>A class with at least one pure virtual function; cannot be instantiated.</td></tr>
+      <tr><td>5</td><td>Static vs dynamic binding?</td><td>Static: decided at compile time by pointer type. Dynamic: decided at runtime by object type.</td></tr>
+      <tr><td>6</td><td>Why <code>override</code> keyword?</td><td>It makes the compiler verify the function really overrides a virtual one — typos become errors.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Task — Solution (Teacher Reference)</h3>
+    <pre class="src">// Task: Employee abstract -> Manager aur Developer
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Employee {
+protected:
+    string name;
+public:
+    Employee(string n) : name(n) {}
+    virtual double salary() = 0;      // pure virtual
+    void payslip() {
+        cout &lt;&lt; name &lt;&lt; ": Rs. " &lt;&lt; salary() &lt;&lt; endl;
+    }
+    virtual ~Employee() {}
+};
+
+class Manager : public Employee {
+private:
+    double base;
+public:
+    Manager(string n, double b) : Employee(n), base(b) {}
+    double salary() override { return base + 10000; }   // fixed bonus
+};
+
+class Developer : public Employee {
+private:
+    double base;
+    int overtime;
+public:
+    Developer(string n, double b, int ot) : Employee(n), base(b), overtime(ot) {}
+    double salary() override { return base + overtime * 500; }
+};
+
+int main() {
+    Manager m("Asha", 50000);
+    Developer d("Ravi", 40000, 6);
+
+    Employee* staff[2];
+    staff[0] = &amp;m;
+    staff[1] = &amp;d;
+    for (int i = 0; i &lt; 2; i++) staff[i]-&gt;payslip();
+    return 0;
+}
+// Output:
+// Asha: Rs. 60000
+// Ravi: Rs. 43000</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Day 13 ke <b>Animal</b> program ko wapas kholo — <code>speak()</code> ko virtual banao aur base pointer loop se 3 animals (Dog, Cat, Cow) bulwao.</li>
+      <li><b>Shape family</b> complete karo — <code>Triangle</code> child add karo (base aur height se area: <code>0.5 * b * h</code>) aur loop mein sab ke area print karwao.</li>
+      <li><b>Notification</b> abstract class — <code>send(string msg) = 0</code>; children: <code>EmailNotification</code>, <code>SMSNotification</code>, <code>PushNotification</code> — teeno ka alag output format.</li>
+      <li>Jaan boojh ke abstract class ka object banane ki line likho aur <b>poora error message</b> notebook mein likho — kaunse pure virtual function ki wajah se roka gaya, ye bhi note karo.</li>
+      <li><b>Bonus:</b> <b>Media Player</b> — abstract <code>Media</code> with <code>play() = 0</code>; children: <code>Song</code>, <code>Podcast</code>, <code>Video</code>. Ek <code>Media*</code> playlist banao, loop se sab play karwao, aur ek item ko hata ke naya add karke dikhao ki loop <b>nahi badla</b>.</li>
+    </ol>
+    <div class="tip">🍬 Bonus ka asli lesson: naya child class add karne se <code>main()</code> ka loop nahi badla — yahi "open for extension, closed for modification" ka pehla taste hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">// 2. Triangle — Shape family ka naya member
+class Triangle : public Shape {
+private:
+    double base, height;
+public:
+    Triangle(double b, double h) : base(b), height(h) {}
+    double area() override { return 0.5 * base * height; }
+};
+// Shape* shapes[3] = {&amp;c, &amp;rect, &amp;t};
+// for loop: shapes[i]-&gt;describe();
+// Output mein naya line: Area = 6   (Triangle 4x3)
+
+// 3. Notification
+class Notification {
+public:
+    virtual void send(string msg) = 0;
+    virtual ~Notification() {}
+};
+
+class EmailNotification : public Notification {
+public:
+    void send(string msg) override {
+        cout &lt;&lt; "[EMAIL] " &lt;&lt; msg &lt;&lt; endl;
+    }
+};
+
+class SMSNotification : public Notification {
+public:
+    void send(string msg) override {
+        cout &lt;&lt; "[SMS] " &lt;&lt; msg &lt;&lt; endl;
+    }
+};
+// Notification* n = &amp;email; n-&gt;send("Exam kal hai");
+// Output: [EMAIL] Exam kal hai</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Bina virtual wala dhokha (Demo 1) khud dekha aur samjha</span></label>
+    <label><input type="checkbox" data-id="c2"><span>virtual + override se runtime binding ka demo likha</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Shape abstract class banayi — pure virtual <code>= 0</code> ke saath</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Abstract object banane ka error khud dekha</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Base pointer array loop se mixed objects chalaye</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Payment ya Employee jaisa apna polymorphism design likha</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Aaj ka order mat todo: pehle dhokha (bina virtual), phir ilaaj (virtual). Problem ke bina virtual ka importance feel nahi hoti — sirf syntax ratta ban jaata hai.</div>
+  <div class="tip"><b>2.</b> Menu card analogy board pe likh chhodo — "abstract class = menu, child = kitchen". Day 26-27 ke projects mein jab students khud design karenge, yahi line unhe guide karegi.</div>
+  <div class="tip"><b>3.</b> <code>override</code> ko optional mat batana — interview aur real code dono mein likha jaata hai. Ek galat spelling ka demo zaroor dikhao (ovrride) — error message dikhane ke liye.</div>
+  <div class="tip"><b>4.</b> Virtual destructor aaj sirf "aadat" ke roop mein do — poora deep explanation Day 16 (new/delete) pe hoga. Abhi ek line: "base pointer se delete karne se pehle ye zaroori hai."</div>
+  <div class="tip"><b>5.</b> Kal templates aayenge — polymorphism aur templates dono "generic code" banate hain, lekin tareeka alag. Ye comparison kal ke warm-up ke liye yaad rakho.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day13.html"><span class="dir">← PREV</span>Day 13: Inheritance aur protected</a>
+    <a href="day15.html"><span class="dir">NEXT →</span>Day 15: Templates — Function aur Class Templates</a>
+  </div>
+
+  <footer>🚀 PyHero • Day 14 of 30 • Kal ek hi code, har type ke liye — templates ka jaadu</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-cpp-d14-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

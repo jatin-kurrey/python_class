@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 66 — unittest — Test Cases, Assertions, Test Discovery | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day66.html">Day 66</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 66 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 66</div>
+    <h1>unittest — Test Cases, Assertions, Test Discovery</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🧪 Phase 13 — Testing &amp; Quality</span>
+      <span class="chip">🎯 Pehla automated test likhna + assertions master karna</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Testing kya hai? Manual checking vs automated tests</td><td>Discussion + story</td></tr>
+    <tr><td>10–25 min</td><td><code>unittest</code> module + pehla <code>TestCase</code> likhna</td><td>Live coding</td></tr>
+    <tr><td>25–40 min</td><td>Assertion methods — <code>assertEqual</code>, <code>assertTrue</code>, family</td><td>Board + Code</td></tr>
+    <tr><td>40–55 min</td><td>Failing test ka output padhna + <code>assertRaises</code></td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td><code>setUp()</code> / <code>tearDown()</code> — fresh state har test ke liye</td><td>Live coding</td></tr>
+    <tr><td>70–85 min</td><td>Test files organize karna + <code>unittest discover</code></td><td>Live demo</td></tr>
+    <tr><td>85–90 min</td><td>Student Test + Homework</td><td>Written + Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Testing kyu? — Kahani se shuru karo</h3>
+    <div class="speak">"Socho tumne ek shopping app banaya. Kal tumne <code>total()</code> function mein ek chhoti si line badli — aur aaj pata chala ki discount galat calculate ho raha hai. Kisi ne notice hi nahi kiya jab tak customer ne paisa extra pay kar diya. Ye problem har developer ki hai: <b>code badalte waqt purani cheezein toot jaati hain</b>. Iska ilaaj hai — <b>automated tests</b>: chhote-chhote programs jo khud check karte hain ki tumhara code wakai wohi karta hai jo usne karna chahiye."</div>
+    <p><b>Analogy — trapeze artist ka safety net 🎪:</b> Circus ka artist bina net ke bhi perform kar sakta hai, lekin ek baar gir gaya toh career khatam. Tests wahi safety net hain — girne pe turant pata chal jaata hai, audience (users) ko pata chalne se pehle.</p>
+    <p>👉 <b>Manual testing vs automated testing:</b> Har baar app khol ke haath se check karna = manual (dheema, bhoolne wala). Script likh ke check karwana = automated (fast, kabhi nahi bhoolta).</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: unittest — Python ka built-in examiner 📋</h3>
+    <div class="speak">"unittest Python ke andar hi built-in hai — kuch install nahi karna. Ye ek <b>strict school examiner</b> jaisa hai: uska fixed format hai. Tum ek class banaoge jo <code>unittest.TestCase</code> se inherit hogi, aur us class ke andar har test ek method hoga. Bas ek rule yaad rakho — <b>har test method ka naam <code>test_</code> se start hona chahiye</b>. Warna examiner usko test maanta hi nahi, silently skip kar deta hai."</div>
+    <p>Teen hisse yaad rakhwao:</p>
+    <ul>
+      <li><b>Arrange</b> — data/setup taiyaar karo</li>
+      <li><b>Act</b> — wo function call karo jo test karni hai</li>
+      <li><b>Assert</b> — check karo ki result wahi aaya jo chahiye tha</li>
+    </ul>
+    <div class="warn">⚠️ Sabse common beginner mistake: method ka naam <code>check_add()</code> ya <code>testadd()</code> rakhna — unittest ise test nahi samjhega, koi error bhi nahi dega, bas "Ran 0 tests" dikhega.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Assertions — examiner ke checking stamps ✅</h3>
+    <div class="speak">"Assertion ek <b>checking stamp</b> hai — jaise examiner answer sheet pe tick ya cross lagata hai. <code>assertEqual(actual, expected)</code> bolta hai: 'jo aaya wo yahi hona chahiye tha'. Agar match hua toh tick (test pass), nahi toh cross (test fail) — aur fail hone pe examiner saaf-saaf likh deta hai ki kya aaya tha aur kya expected tha."</div>
+    <p>Board pe pehle 4 basic methods likhwao, baaki table baad mein (Board Work section mein hai).</p>
+    <p>👉 <b>Poocho:</b> "Agar test mein koi assertion hi nahi hai toh kya hoga?" — Test <b>pass</b> ho jayega! Isliye "test pass hua" ka matlab ye nahi ki code sahi hai — matlab ye hai ki jo checks likhe the, wo sab nikal gaye.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Failing test padhna — sabse important skill 🔍</h3>
+    <div class="speak">"Jab test fail hota hai toh unittest ek report deta hai — ise <b>accident report</b> samjho. Sabse pehle ek <code>F</code> dikhega (F = failure, dot = pass). Phir FAILURE section mein exact line, exact values — 'AssertionError: 50 != 30' — matlab function ne 50 diya, tumne 30 expect kiya tha. Ab do options hain: ya code galat hai, ya tumhari expectation galat hai. Dono mein se ek fix karo, dobara run karo."</div>
+    <p>👉 Live demo mein jaan-boojh ke fail karwao (Demo 3) — students ko fail hote tests se darr nahi, dosti honi chahiye.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: setUp / tearDown — har match se pehle fresh pitch 🏏</h3>
+    <div class="speak">"Socho cricket match — har match se pehle pitch fresh taiyaar hoti hai, match ke baad theek ho jaati hai. Waise hi <code>setUp()</code> har test se <b>pehle</b> chalta hai aur <code>tearDown()</code> har test ke <b>baad</b>. Kyu zaroori hai? Kyunki agar ek test ne data badal diya toh agla test us gandagi pe apna result nahi banana chahiye. <b>Har test independent hona chahiye</b> — ek ka fail hona doosre ko affect na kare."</div>
+    <div class="tip">🍬 Yaad dilwao: unittest test methods ko alphabetically chalata hai, top-to-bottom nahi. Isliye "pehle wala test data set karega" jaisi soch kabhi mat rakhna — wo setup <code>setUp()</code> mein karo.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Test Discovery — ek command se sab tests 🧲</h3>
+    <div class="speak">"Jab project bada hoga toh tests alag folder mein honge — <code>tests/</code> ke andar dozens of files. Har file ko alag-alag chalana pagalpan hai. <code>python -m unittest discover</code> ek <b>magnet</b> jaisa hai — project mein jitni bhi <code>test_*.py</code> files hain, sab ko utha ke saare tests ek saath chala deta hai, aur ek combined report deta hai."</div>
+    <p>Rules: test files ka naam <code>test_</code> se start, test classes <code>Test</code> se start, methods <code>test_</code> se start — tabhi discovery unhe pakadta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Docstrings aur Skipping — chhote lekin kaam ke tools 🏷️</h3>
+    <div class="speak">"Do useful tricks. Pehli — har test method ke andar ek <b>docstring</b> likh do toh verbose report mein 'ok' ki jagah wahi description dikhti hai: <code>ok</code> ki jagah <code>ok - adds two positive numbers</code>. Report khud documentation ban jaati hai. Doosri — kabhi-kabhi koi test abhi ready nahi hota (network feature aadha-adhura) — usko delete mat karo, <code>@unittest.skip("reason")</code> decorator laga do. Report mein 's' dikhega aur 'skipped=1' count hoga — kaam pending hai, ye bhi ek honest status hai."</div>
+    <pre class="src">class TestPayment(unittest.TestCase):
+    @unittest.skip("UPI integration pending hai")
+    def test_upi_refund(self):
+        self.assertTrue(False)
+
+    def test_cash_payment(self):
+        """cash payment hamesha success hota hai"""
+        self.assertTrue(True)</pre>
+    <div class="out">test_cash_payment (demo6.TestPayment.test_cash_payment)<br>cash payment hamesha success hota hai ... ok<br>test_upi_refund (demo6.TestPayment.test_upi_refund) ... skipped 'UPI integration pending hai'<br><br>----------------------------------------------------------------------<br>Ran 2 tests in 0.000s<br><br>OK (skipped=1)</div>
+    <p>👉 Note karwao: skip ka <code>s</code> test ko fail nahi banata — wo honest "abhi nahi" hai.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Unit Test:</b> A small piece of code that checks whether one unit (function/class) of the program behaves as expected.</li>
+      <li><b>Test Case:</b> A single scenario being tested — input, action, aur expected output ka combination.</li>
+      <li><b>Assertion:</b> A statement that verifies an expected condition; agar false hui toh test fail hota hai.</li>
+      <li><b>setUp():</b> Method that runs before every test method to prepare a fresh state.</li>
+      <li><b>Test Discovery:</b> Automatically finding and running all test files in a project (<code>python -m unittest discover</code>).</li>
+    </ol>
+    <p>Run commands yaad rakhwao:</p>
+    <pre class="src">python -m unittest test_calc          # ek file ke tests
+python -m unittest -v test_calc       # verbose — har test ka naam dikhega
+python -m unittest discover -s tests  # poore folder ko scan karo</pre>
+  </div>
+
+  <div class="card">
+    <h3>B. Assertion Methods Table</h3>
+    <table>
+      <tr><th>Method</th><th>Check kya karta hai</th><th>Pass hone ki shart</th></tr>
+      <tr><td><code>assertEqual(a, b)</code></td><td>a == b</td><td>Values barabar hon</td></tr>
+      <tr><td><code>assertNotEqual(a, b)</code></td><td>a != b</td><td>Values alag hon</td></tr>
+      <tr><td><code>assertTrue(x)</code></td><td>bool(x) is True</td><td>Truthy ho</td></tr>
+      <tr><td><code>assertFalse(x)</code></td><td>bool(x) is False</td><td>Falsy ho</td></tr>
+      <tr><td><code>assertIn(a, b)</code></td><td>a in b</td><td>Member ho</td></tr>
+      <tr><td><code>assertIsNone(x)</code></td><td>x is None</td><td>None ho</td></tr>
+      <tr><td><code>assertAlmostEqual(a, b)</code></td><td>round(a-b, places) == 0</td><td>Floating point ke liye</td></tr>
+      <tr><td><code>assertRaises(Err, fn, *args)</code></td><td>fn(*args) ne Err raise ki</td><td>Exception aana zaroori</td></tr>
+    </table>
+    <div class="tip">🍬 <b>Golden rule:</b> Floats ke liye kabhi <code>assertEqual(0.1 + 0.2, 0.3)</code> mat likhna — ye fail hoga! Hamesha <code>assertAlmostEqual</code> use karo.</div>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — pehle <code>calc.py</code> aur <code>test_calc.py</code> same folder mein banao:</p>
+
+  <div class="card"><h3>Demo 1 – Pehla TestCase (verbose run)</h3>
+    <pre class="src"># calc.py
+def add(a, b):
+    return a + b
+
+def is_even(n):
+    return n % 2 == 0
+
+# test_calc.py
+import unittest
+from calc import add, is_even
+
+class TestAdd(unittest.TestCase):
+    def test_positive_numbers(self):
+        self.assertEqual(add(2, 3), 5)
+
+    def test_negative_numbers(self):
+        self.assertEqual(add(-2, -3), -5)
+
+    def test_with_zero(self):
+        self.assertEqual(add(0, 7), 7)
+
+class TestIsEven(unittest.TestCase):
+    def test_even_number(self):
+        self.assertTrue(is_even(10))
+
+    def test_odd_number(self):
+        self.assertFalse(is_even(7))
+
+if __name__ == "__main__":
+    unittest.main()</pre>
+    <p>Terminal mein: <code>python -m unittest -v test_calc</code></p>
+    <div class="out">test_negative_numbers (test_calc.TestAdd.test_negative_numbers) ... ok<br>test_positive_numbers (test_calc.TestAdd.test_positive_numbers) ... ok<br>test_with_zero (test_calc.TestAdd.test_with_zero) ... ok<br>test_even_number (test_calc.TestIsEven.test_even_number) ... ok<br>test_odd_number (test_calc.TestIsEven.test_odd_number) ... ok<br><br>----------------------------------------------------------------------<br>Ran 5 tests in 0.000s<br><br>OK</div>
+    <p>👉 Dikhao: 2 classes, 5 methods — sab automatically chal gaye. <code>-v</code> flag har test ka poora naam dikhata hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Assertion Methods ka Poora Parivaar</h3>
+    <pre class="src">import unittest
+
+class TestAssertions(unittest.TestCase):
+    def test_assertion_methods(self):
+        self.assertEqual(3 * 7, 21)
+        self.assertNotEqual(2 + 2, 5)
+        self.assertTrue("py" in "python")
+        self.assertFalse(10 &lt; 5)
+        self.assertIn(5, [1, 3, 5, 7])
+        self.assertNotIn("x", {"a": 1})
+        self.assertIsNone(None)
+        self.assertAlmostEqual(0.1 + 0.2, 0.3, places=6)
+        self.assertGreater(100, 99)
+        self.assertLessEqual(50, 50)
+
+    def test_exception_raised(self):
+        with self.assertRaises(ZeroDivisionError):
+            10 / 0
+
+if __name__ == "__main__":
+    unittest.main()</pre>
+    <div class="out">test_assertion_methods (demo2.TestAssertions.test_assertion_methods) ... ok<br>test_exception_raised (demo2.TestAssertions.test_exception_raised) ... ok<br><br>----------------------------------------------------------------------<br>Ran 2 tests in 0.000s<br><br>OK</div>
+    <p>👉 <code>assertRaises</code> ka <code>with</code> block note karwao — andar ki line exception throw karegi, aur yahi <b>expected</b> hai, isliye test pass hua.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Failing Test ka Report (jaan boojh ke karwao)</h3>
+    <pre class="src">import unittest
+
+def get_discount(age):
+    if age &lt; 0:
+        raise ValueError("age can not be negative")
+    return 50 if age &gt;= 60 else 0
+
+class TestGetDiscount(unittest.TestCase):
+    def test_senior_gets_discount(self):
+        self.assertEqual(get_discount(65), 50)
+
+    def test_discount_amount_is_30(self):
+        self.assertEqual(get_discount(65), 30)   # galat expectation
+
+if __name__ == "__main__":
+    unittest.main()</pre>
+    <div class="out">F.<br>======================================================================<br>FAIL: test_discount_amount_is_30 (demo3_fail.TestGetDiscount.test_discount_amount_is_30)<br>----------------------------------------------------------------------<br>Traceback (most recent call last):<br>&nbsp;&nbsp;File "demo3_fail.py", line 13, in test_discount_amount_is_30<br>&nbsp;&nbsp;&nbsp;&nbsp;self.assertEqual(get_discount(65), 30)   # galat expectation<br>AssertionError: 50 != 30<br><br>----------------------------------------------------------------------<br>Ran 2 tests in 0.000s<br><br>FAILED (failures=1)</div>
+    <p>👉 Output padhwao line by line: <code>F.</code> = pehla test fail, dusra pass. Neeche exact line number aur <code>50 != 30</code> — actual pehle, expected baad mein.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – setUp / tearDown ka Order</h3>
+    <pre class="src">import unittest
+
+class Cart:
+    def __init__(self):
+        self.items = []
+
+    def add(self, item, price):
+        self.items.append((item, price))
+
+    def total(self):
+        return sum(p for _, p in self.items)
+
+class TestCart(unittest.TestCase):
+    def setUp(self):
+        self.cart = Cart()          # har test se pehle fresh cart
+        print("  -&gt; setUp chala")
+
+    def tearDown(self):
+        print("  -&gt; tearDown chala")
+
+    def test_empty_cart_total_is_zero(self):
+        self.assertEqual(self.cart.total(), 0)
+
+    def test_adding_items_updates_total(self):
+        self.cart.add("pen", 20)
+        self.cart.add("book", 150)
+        self.assertEqual(self.cart.total(), 170)
+
+if __name__ == "__main__":
+    unittest.main()</pre>
+    <div class="out">test_adding_items_updates_total (demo4.TestCart.test_adding_items_updates_total) ... ok<br>test_empty_cart_total_is_zero (demo4.TestCart.test_empty_cart_total_is_zero) ... ok<br><br>----------------------------------------------------------------------<br>Ran 2 tests in 0.000s<br><br>OK<br>&nbsp;&nbsp;-&gt; setUp chala<br>&nbsp;&nbsp;-&gt; tearDown chala<br>&nbsp;&nbsp;-&gt; setUp chala<br>&nbsp;&nbsp;-&gt; tearDown chala</div>
+    <p>👉 Print output aakhri mein aaya (verbose lines pehle) — lekin order clear hai: har test ke aage-piche ek-ek set. <code>self.cart</code> dono tests ke liye <b>alag</b> object hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Test Discovery (real project structure)</h3>
+    <pre class="src">project/
+├── app/
+│   └── billing.py        # def final_amount(price, tax_percent): ...
+└── tests/
+    ├── __init__.py
+    ├── test_billing.py   # TestBilling: test_tax_added, test_zero_tax
+    └── test_strings.py   # TestStrings: test_upper</pre>
+    <p>Project root se chalao: <code>python -m unittest discover -s tests -v -t .</code></p>
+    <div class="out">test_tax_added (tests.test_billing.TestBilling.test_tax_added) ... ok<br>test_zero_tax (tests.test_billing.TestBilling.test_zero_tax) ... ok<br>test_upper (tests.test_strings.TestStrings.test_upper) ... ok<br><br>----------------------------------------------------------------------<br>Ran 3 tests in 0.000s<br><br>OK</div>
+    <p>👉 Do alag files, do alag classes — ek command ne sab utha liya. <code>-s</code> = start directory, <code>-t</code> = top-level directory (imports sahi chalne ke liye).</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <p><b>Q:</b> Test method ka naam <code>test_</code> se kyu start karna padta hai?<br>
+    <b style="color:var(--green)">A:</b> unittest <b>naming convention</b> se hi tests ko pehchanta hai — jo methods <code>test</code> prefix wali hain wahi run hoti hain. Isse normal helper methods (<code>def helper(self)</code>) galti se test nahi ban jaate. Prefix hatate hi wo method runner ki nazar se gayab — koi error nahi milega, isliye "Ran 0 tests" dekh ke hairan mat hona.</p>
+
+    <p><b>Q:</b> <code>assertEqual(a, b)</code> mein kaun sa pehle likhein — actual ya expected?<br>
+    <b style="color:var(--green)">A:</b> Convention: <b>actual pehle, expected baad mein</b> — <code>assertEqual(add(2, 3), 5)</code>. Fail hone pe report bhi isi order mein dikhati hai (<code>50 != 30</code> — pehla actual, dusra expected). Order galat hone se test ka result nahi badalta, lekin error message padhne mein confusion hota hai.</p>
+
+    <p><b>Q:</b> <code>setUp()</code> aur constructor <code>__init__</code> mein kya difference hai?<br>
+    <b style="color:var(--green)">A:</b> TestCase ka <code>__init__</code> framework khud manage karta hai — usme khelna forbidden hai. <code>setUp()</code> hi wo jagah hai jo <b>har test method se pehle</b> fresh chalti hai. Ek hi test class ke saare tests ke liye ek hi shared object chahiye toh bhi setUp mein hi banao — taaki tests independent rahein.</p>
+
+    <p><b>Q:</b> Kya ek test mein multiple assertions rakh sakte hain?<br>
+    <b style="color:var(--green)">A:</b> Haan, lekin samajh ke: pehla assertion fail hote hi test wahin ruk jayega — baaki checks nahi chalenge. Isliye rule: <b>ek test = ek behaviour</b>. Agar 5 alag-alag cheezein check karni hain toh 5 chhote tests behtar hain, kyunki report mein turant pata chalta hai kya toota.</p>
+
+    <p><b>Q:</b> Test pass hone se kya guarantee hoti hai?<br>
+    <b style="color:var(--green)">A:</b> Sirf itna ki <b>jo checks likhe the wo sab nikle</b>. Agar test mein assertion hi nahi likha, ya galat cheez check ki, toh test pass hoke bhi bekaar hai. Isliye tests ko bhi code ki tarah review karna padta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:48%">Code / Situation</th><th>Answer</th></tr>
+      <tr><td>Test class mein <code>def check_add(self):</code> likha</td><td><code>Ran 0 tests</code> — prefix <code>test_</code> nahi hai</td></tr>
+      <tr><td><code>self.assertEqual(2 + 2, "4")</code></td><td>Fail — <code>4 != '4'</code> (int vs str)</td></tr>
+      <tr><td><code>self.assertEqual(0.1 + 0.2, 0.3)</code></td><td>Fail — floating point; <code>assertAlmostEqual</code> use karo</td></tr>
+      <tr><td>Report mein <code>..F.</code></td><td>4 tests: 2 pass, teesra fail, chautha pass</td></tr>
+      <tr><td><code>with self.assertRaises(ValueError):</code> block mein koi exception nahi aayi</td><td>Test <b>fail</b> — exception expected thi</td></tr>
+      <tr><td>Do test methods, ek mein <code>self.cart.add(...)</code> kiya</td><td>Doosre test ko wo item <b>nahi</b> milega — setUp har baar fresh banata hai</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min — bina help ke)</h2>
+
+  <div class="card">
+    <h3>Theory + Practical — Total 10 marks</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:42%">Question</th><th>Model Answer</th><th style="width:10%">Marks</th></tr>
+      <tr><td>1</td><td>unittest mein test method ka naam kaisa hona chahiye?</td><td><code>test_</code> se start — jaise <code>test_add_positive()</code>; warna runner use run nahi karta.</td><td>2</td></tr>
+      <tr><td>2</td><td><code>assertRaises</code> kab use karte hain?</td><td>Jab check karna ho ki galat input pe function <b>exception raise</b> karta hai.</td><td>2</td></tr>
+      <tr><td>3</td><td><code>setUp()</code> kab chalta hai?</td><td>Har test method se <b>pehle</b> — fresh state dene ke liye.</td><td>2</td></tr>
+      <tr><td>4</td><td>Report mein <code>F.</code> ka matlab?</td><td>Pehla test fail, dusra pass.</td><td>2</td></tr>
+      <tr><td>5</td><td>Practical: <code>is_palindrome(s)</code> ke liye 2 test likho (positive + negative case).</td><td><code>self.assertTrue(is_palindrome("madam"))</code> aur <code>self.assertFalse(is_palindrome("hello"))</code> — TestCase class ke andar.</td><td>2</td></tr>
+    </table>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+
+  <div class="card">
+    <ol>
+      <li><code>string_utils.py</code> banao jisme <code>reverse(s)</code> aur <code>count_vowels(s)</code> hon — dono ke liye ek <code>TestCase</code> class mein kam se kam 3-3 tests likho.</li>
+      <li>Ek <code>BankAccount</code> class lo (deposit, withdraw) — test karo ki insufficient balance pe <code>ValueError</code> aata hai (<code>assertRaises</code> use karo).</li>
+      <li><code>Cart</code> class ke liye <code>setUp()</code> mein 2 items add karne wala test suite banao, aur ek test mein empty cart ka total bhi check karo.</li>
+      <li>Apne Day 61–65 ke kisi bhi function ke tests likho aur <code>python -m unittest discover</code> se chalao — screenshot output ka lo.</li>
+      <li><b>Bonus:</b> Ek test likho jo <b>float</b> result check kare — pehle <code>assertEqual(0.1 + 0.2, 0.3)</code> chala ke fail hona dikhao, phir <code>assertAlmostEqual</code> se fix karo. Dono outputs note karo.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solution Hint (Q2 — Teacher Reference)</h3>
+    <pre class="src"># bank.py
+class BankAccount:
+    def __init__(self, balance=0):
+        self.balance = balance
+
+    def deposit(self, amount):
+        if amount &lt;= 0:
+            raise ValueError("amount positive hona chahiye")
+        self.balance += amount
+
+    def withdraw(self, amount):
+        if amount &gt; self.balance:
+            raise ValueError("insufficient balance")
+        self.balance -= amount
+
+# test_bank.py
+import unittest
+from bank import BankAccount
+
+class TestBankAccount(unittest.TestCase):
+    def setUp(self):
+        self.acc = BankAccount(100)
+
+    def test_deposit_adds_money(self):
+        self.acc.deposit(50)
+        self.assertEqual(self.acc.balance, 150)
+
+    def test_withdraw_reduces_money(self):
+        self.acc.withdraw(30)
+        self.assertEqual(self.acc.balance, 70)
+
+    def test_overdraw_raises(self):
+        with self.assertRaises(ValueError):
+            self.acc.withdraw(500)</pre>
+    <p>👉 Yaad dilwao: teen tests, ek <code>setUp()</code> — har test ko fresh ₹100 wala account milta hai.</p>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Testing ka concept (manual vs automated) samjha</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Pehla TestCase class khud likha aur <code>-v</code> ke saath chalaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Assertion methods table copy ki aur ek failing test ka report padha</span></label>
+    <label><input type="checkbox" data-id="c4"><span><code>assertRaises</code> wala exception test likha</span></label>
+    <label><input type="checkbox" data-id="c5"><span>setUp/tearDown ka order print karke dekha</span></label>
+    <label><input type="checkbox" data-id="c6"><span><code>unittest discover</code> apne project pe chalaya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Failing test pehle dikhao, passing baad mein — students ko "F" aur red output se darr lagta hai. Bolo: "test fail hona achhi khabar hai — bug user se pehle pakda gaya."</div>
+  <div class="tip"><b>2.</b> <code>test_</code> prefix hatwa ke "Ran 0 tests" wala surprise khud karwao — ye 10 second ka demo sabse zyada yaad rehta hai.</div>
+  <div class="tip"><b>3.</b> Har test ka naam behaviour bataye: <code>test_withdraw_more_than_balance_raises</code> — naam padh ke hi pata chale kya test ho raha hai.</div>
+  <div class="tip"><b>4.</b> Students se poocho: "tumhare pichhle project mein agar tests hote toh kaunsa bug pakda jaata?" — real connect banega.</div>
+  <div class="tip"><b>5.</b> "Arrange-Act-Assert" ka comment har test mein pehle din likhwao — structure aankhon ke saamne rehta hai, aur Day 67 ke pytest tests mein bhi wahi soch kaam aayegi.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day65.html"><span class="dir">← PREV</span>Day 65: GIL, Concurrency Patterns aur kaunsa model kab use karein</a>
+    <a href="day67.html"><span class="dir">NEXT →</span>Day 67: pytest — Fixtures, Parametrize, Better Assertions</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 66 of 90 • Phase 13: Testing, Debugging &amp; Quality • Kal pytest se mukabla hoga 🔥</footer>
+</div>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d66-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

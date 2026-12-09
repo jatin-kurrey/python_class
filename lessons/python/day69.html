@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 69 — Debugging Like a Pro — pdb, breakpoints, reading tracebacks | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day69.html">Day 69</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 69 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 69</div>
+    <h1>Debugging Like a Pro — pdb, breakpoints, reading tracebacks</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🧪 Phase 13 — Testing &amp; Quality</span>
+      <span class="chip">🎯 Print-debugging se aage — debugger se bug pakadna</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Debugging mindset — print() ki limit kya hai?</td><td>Discussion</td></tr>
+    <tr><td>10–30 min</td><td>Traceback anatomy — neeche se upar padhna</td><td>Board + live error</td></tr>
+    <tr><td>30–50 min</td><td>pdb start karna + pehle commands (<code>n</code>, <code>p</code>, <code>l</code>, <code>c</code>)</td><td>Live coding</td></tr>
+    <tr><td>50–65 min</td><td>Breakpoints — line number aur condition ke saath</td><td>Live coding</td></tr>
+    <tr><td>65–75 min</td><td><code>breakpoint()</code> function + VS Code breakpoints</td><td>Live demo</td></tr>
+    <tr><td>75–85 min</td><td>Debugging drill — 2 buggy programs student khud fix karein</td><td>Student practice</td></tr>
+    <tr><td>85–90 min</td><td>Student Test + Homework</td><td>Written</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Print-debugging ki limit — kyu pro tools chahiye?</h3>
+    <div class="speak">"Ab tak jab bug aata tha, hum kya karte the? Har line pe <code>print(x)</code> daal ke chalate the. Chalta hai — lekin socho 500 lines ka program, aur tumhe pata nahi problem kahan hai. Har line pe print daaloge? Phir sab hataoge? Print-debugging ek <b>torchlight</b> hai — jahan daaloge wahan hi roshni. Debugger ek <b>CCTV system</b> hai — poora ghar live dekh sakte ho, kisi bhi kamre mein ruk sakte ho, kisi bhi cheez ko zoom kar sakte ho. Aaj CCTV lagana seekhenge."</div>
+    <p>Ek aur problem print ki: program crash hone ke baad print kuch nahi batata — kyunki crash se pehle tak jo chala, wo tumne capture nahi kiya. Debugger crash ke <b>waqt</b> ke paas ruk ke sab dikhata hai.</p>
+    <p>Class se poocho: "print-debugging mein sabse boring kaam kya hai?" — jawab aayega: prints daalna aur hatana. Debugger mein na daalna hai na hatana — bas rukna hai aur dekhna hai. Ye time ki baat hai jo seniors ko alag karti hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Traceback — sabse pehle ise padhna seekho 📜</h3>
+    <div class="speak">"Traceback ek <b>flight ka black box</b> hai — crash se theek pehle kya hua, poori kahani. Padhne ka rule ek hi hai: <b>neeche se upar padho</b>. Sabse aakhri line batati hai kya error aaya (<code>ZeroDivisionError: division by zero</code>) — yahi sabse important hai. Uske upar ki lines batati hain kahan kahan se aate hue ye error mila — file names, line numbers, aur wahi code line jo crash hui."</div>
+    <p>Board pe ek traceback ka skeleton banao aur teen hisse dikhao:</p>
+    <ul>
+      <li><b>Error type + message</b> (sabse neeche) — kya hua</li>
+      <li><b>Call stack</b> (beech ki lines) — kahan kahan se aaye, kaunsa function kisne call kiya</li>
+      <li><b>Caret <code>^</code> marks</b> — exact expression jahan problem hui</li>
+    </ul>
+    <p>Ek golden rule aur: traceback mein <b>file aur line number</b> hamesha tumhare apne code ki taraf point karte hain — jab tak sab frames library ke andar na ho. Apni file wali sabse aakhri frame pehle dekho, wahi tumhara code hai jahan fix karna hai.</p>
+    <div class="tip">🍬 Students ko bolo: error message ko Google karne se pehle poora padho. 90% baar message hi jawab hai — "division by zero" ka matlab kisi ne 0 se divide kiya, bas.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: pdb — time freeze karne wala remote 🎮</h3>
+    <div class="speak">"pdb Python ka built-in debugger hai — install nahi karna. Isse program ek <b>TV remote wali duniya</b> ban jaata hai: pause karo (<code>b</code> + <code>c</code> se breakpoint pe ruko), ek frame aage badho (<code>n</code>), variables ki value dekho (<code>p</code>), screen pe code dekho (<code>l</code>), aur phir chalao (<code>c</code>). TV pe pause karte waqt movie khatam nahi hoti — bas ruki hoti hai. Waise hi pdb mein program ruka hua hai, uski saari variables zinda hain, tum unse pooch sakte ho."</div>
+    <p>Start karne ke 2 tareeke:</p>
+    <pre class="src">python -m pdb myprogram.py    # shuru se hi debugger ke saath
+# ya code ke andar, jahan rukna hai:
+breakpoint()                  # Python 3.7+ ka official tareeka</pre>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Pehle 5 commands — roz ka toolkit ⌨️</h3>
+    <div class="speak">"Pura pdb 40+ commands ka hai, lekin 90% kaam paanch se ho jaata hai. Yaad rakhne ka formula banao: <b>n</b> = next (abhi wali line chalao, agle pe ruko), <b>p</b> = print (variable ki value dikhao), <b>l</b> = list (code ki location dikhao), <b>b</b> = break (yahan rukne ka point lagao), <b>c</b> = continue (agla breakpoint tak bhaago). Pehle din itna hi — fluency practice se aati hai."</div>
+    <p>Live dikhate waqt har command ka natija bolo: "dekho, <code>p total</code> ne 240 dikhaya — matlab loop sahi chala, problem aage hai." Debugging ek <b>elimination game</b> hai: har command ek suspicion khatam karti hai.</p>
+    <p>Ek pro tip yahin de do: <code>p</code> ki jagah <code>pp</code> bhi try karwao kisi bade dict/list pe — <code>pp</code> (pretty-print) data ko lines mein tod ke dikhata hai, nested structures padhne ke liye best hai. Aur numbers ki jagah expressions bhi chalte hain: <code>p total / len(marks)</code>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Conditional breakpoint — nishana pe goli 🎯</h3>
+    <div class="speak">"Socho loop 10,000 baar chal raha hai aur 9,999th iteration pe bug hai. Kya tum 9,999 baar <code>n</code> dabaaoge? Nahi! <code>b 4, s &lt; 0</code> likho — matlab 'line 4 pe ruko, lekin sirf jab <code>s</code> negative ho'. Breakpoint ke saath condition lagana hi pro debugging hai — jaise CCTV mein motion detection: har frame record nahi, sirf jahan kuch hua."</div>
+    <div class="warn">⚠️ Condition wale breakpoint mein variable ka naam us function ke scope ka hona chahiye — galat naam likha toh <code>NameError</code> aayega debugger mein, jo darane wala nahi hai, bas condition kabhi True nahi hogi.</div>
+    <p>Do aur advanced names bhi mention kar do (bina detail ke): <code>commands</code> — breakpoint pe pahunchte hi kai commands auto-run; <code>ignore</code> — breakpoint ko N baar skip karo. Bolo: "aaj inhe yaad mat karo, bas pata ho ki exist karte hain — jab loop 5000 baar chalna ho tab yaad aayengi."</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: breakpoint() — code ke andar ka pause button ⏸️</h3>
+    <div class="speak">"Kabhi-kabhi tum chaho program khud bata de 'yahan rukna hai'. <code>breakpoint()</code> likh do — jaise video editor timeline pe marker lagata hai. Program wahan pahunchte hi pdb khul jayega. Kaam khatam hone ke baad wo line hata dena — ya phir environment variable <code>PYTHONBREAKPOINT=0</code> set karke sab breakpoints ek saath off kar sakte ho, line-by-line delete karne ki zaroorat nahi."</div>
+    <p>VS Code wale students ko bolo: left margin pe click karke red dot lagao aur <b>Run and Debug (F5)</b> — wahi concepts, graphical chehra. Commands same matlab rakhte hain: Step Over = <code>n</code>, Step Into = <code>s</code>, Continue = <code>c</code>, aur variables panel = har line pe <code>p</code> chalana.</p>
+    <p>Ek aur production-grade tool ka naam le do: <code>pdb++</code> (pip se) aur <code>ipdb</code> — same commands, sundar output, tab-completion. Aaj jo concepts seekhe, wahi sab mein chalte hain — bas interface ka polish badalta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Debugging ka systematic process — sabse important step 🧠</h3>
+    <div class="speak">"Tools seekh liye, lekin asli skill process hai. Chaar step hamesha: (1) <b>Reproduce</b> — bug ko pakka repeat karwao, jo bug kabhi-kabhi aaye wo sabse mushkil hai; (2) <b>Locate</b> — traceback aur breakpoints se exact line dhoondo; (3) <b>Understand</b> — poocho 'maine expect kiya kya tha, hua kya' — dono likho; (4) <b>Fix + verify</b> — fix karo, aur Day 66-68 wale tests chalao taaki kuch aur na toota ho. Guess-and-change mat karo — random cheezein badalna debugging nahi, gambling hai."</div>
+    <p>Chautha step sabse zyada ignore hota hai — isliye uspe zor do: fix ke baad wahi input dobara do aur poora output dekho, sirf crash ka gayab hona kaafi nahi. Aur agar test suite hai toh uska pass hona bhi confirm karo — ek bug ka fix doosra bug la sakta hai.</p>
+    <div class="tip">🍬 Ek line board pe likh ke poore din wahi rakho: <b>"Bug repeat karo, phir hi fix karo."</b></div>
+  </div>
+
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+
+  <div class="card">
+    <h3>A. Traceback Anatomy (ek real example ke saath)</h3>
+    <pre class="src">Traceback (most recent call last):        ← ye heading yaad rakho
+  File "grades.py", line 11, in &lt;module&gt;  ← call stack ka pehla frame
+    print(name, "average:", average(marks))
+  File "grades.py", line 3, in average    ← doosra frame — andar gaya
+    return total / len(marks)
+ZeroDivisionError: division by zero       ← sabse neeche = ASLI culprit</pre>
+    <p>Padhne ka order: <b>neeche se upar</b>. Pehle error type, phir uske message, phir frames — aakhri frame wali file/line pehle dekho kyunki wahi crash ki jagah hai.</p>
+    <p>Common error types ki quick list board pe:</p>
+    <table>
+      <tr><th>Error</th><th>Kab aata hai</th></tr>
+      <tr><td><code>NameError</code></td><td>Naam defined nahi (spelling / scope)</td></tr>
+      <tr><td><code>TypeError</code></td><td>Galat type ka kaam (str + int, None pe call)</td></tr>
+      <tr><td><code>IndexError</code> / <code>KeyError</code></td><td>List/Dict ke bahar ya missing key</td></tr>
+      <tr><td><code>ValueError</code></td><td>Sahi type, galat value (<code>int("abc")</code>)</td></tr>
+      <tr><td><code>AttributeError</code></td><td>Object pe wo attribute/method nahi</td></tr>
+      <tr><td><code>ZeroDivisionError</code></td><td>Number ko zero se divide kiya</td></tr>
+    </table>
+    <p>Ek line sabse neeche likhwao: <b>"Error message English mein hai — padho, darr mat."</b> Har Python error ek chhoti English sentence hai jo problem batati hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>B. pdb Command Cheat Sheet</h3>
+    <table>
+      <tr><th>Command</th><th>Full naam</th><th>Kya karta hai</th></tr>
+      <tr><td><code>l</code> (list)</td><td>list</td><td>Current position ke aas-paas ka code dikhata hai</td></tr>
+      <tr><td><code>n</code> (next)</td><td>next</td><td>Current line chalao, agle pe ruko (function ke andar nahi jaata)</td></tr>
+      <tr><td><code>s</code> (step)</td><td>step</td><td>Function ke <b>andar</b> ghus ke step-by-step</td></tr>
+      <tr><td><code>c</code> (continue)</td><td>continue</td><td>Agla breakpoint ya program-end tak chalao</td></tr>
+      <tr><td><code>p x</code> / <code>pp x</code></td><td>print / pretty-print</td><td>Variable ki value; <code>pp</code> bade data ko sundar dikhata hai</td></tr>
+      <tr><td><code>b 8</code> / <code>b 8, x &gt; 5</code></td><td>break</td><td>Line 8 pe breakpoint; condition ke saath bhi</td></tr>
+      <tr><td><code>w</code> (where)</td><td>where</td><td>Poora call stack dikhata hai</td></tr>
+      <tr><td><code>q</code> (quit)</td><td>quit</td><td>Debugger se bahar</td></tr>
+    </table>
+    <div class="tip">🍬 <code>n</code> vs <code>s</code> ka difference sabse common confusion hai: <code>n</code> function ko <b>ek line</b> maan ke skip karta hai; <code>s</code> uske <b>andar</b> utarta hai. Lift vs seedhiyon wala difference samjha do.</div>
+    <p>Board pe ek chhota "session recipe" bhi likh do — jo students ghar pe follow kar sakein:</p>
+    <pre class="src"># har debug session ka pattern
+python -m pdb program.py
+(Pdb) l                 # kahan hoon?
+(Pdb) b 15              # shak wali line pe chowk
+(Pdb) c                 # wahan tak jao
+(Pdb) p x, y            # values dekho
+(Pdb) n                 # ek kadam aage
+(Pdb) p x               # value badli? yahi bug hai
+(Pdb) q                 # niklo</pre>
+  </div>
+
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Sab demos ek chhote project folder mein karo — <code>buggy.py</code>, <code>grade.py</code>, <code>find_bad.py</code>:</p>
+
+  <div class="card"><h3>Demo 1 – Traceback padhna (buggy.py)</h3>
+    <pre class="src"># buggy.py
+def average(marks):
+    total = sum(marks)
+    return total / len(marks)
+
+students = {
+    "Amit": [80, 90, 70],
+    "Riya": [85, 95],
+    "Sam": [],           # yahi problem hai — khaali list
+}
+for name, marks in students.items():
+    print(name, "average:", average(marks))</pre>
+    <div class="out">Amit average: 80.0<br>Riya average: 90.0<br>Traceback (most recent call last):<br>&nbsp;&nbsp;File "buggy.py", line 11, in &lt;module&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;print(name, "average:", average(marks))<br>&nbsp;&nbsp;File "buggy.py", line 3, in average<br>&nbsp;&nbsp;&nbsp;&nbsp;return total / len(marks)<br>ZeroDivisionError: division by zero</div>
+    <p>👉 Class ke saath neeche se upar padhwao: <code>ZeroDivisionError</code> → line 3 mein <code>total / len(marks)</code> → kaun bulaya? line 11. Toh <code>len(marks)</code> 0 hua — kaunsa student? Sam se pehle wala — "Sam" ke marks khaali hain. Traceback ne poora investigation 10 second mein kar diya.</p>
+    <p>Output mein do lines pehle bhi dikh rahi hain — "Amit average: 80.0" aur "Riya average: 90.0". Ye bhi evidence hai: function sahi chal raha tha, sirf ek input problem hai. Debugging mein har printed line ek clue hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – pdb ka pehla session (grade.py)</h3>
+    <pre class="src"># grade.py
+def bonus(marks):
+    total = 0
+    for m in marks:
+        total += m
+    avg = total / len(marks)
+    if avg &gt; 75:
+        return avg * 0.05
+    return 0
+
+print(bonus([90, 80, 70]))</pre>
+    <p>Terminal mein: <code>python -m pdb grade.py</code>, phir ye commands type karo:</p>
+    <div class="out">&gt; grade.py(1)&lt;module&gt;()<br>-&gt; def bonus(marks):<br>(Pdb) b 5<br>Breakpoint 1 at grade.py:5<br>(Pdb) c<br>&gt; grade.py(5)bonus()<br>-&gt; avg = total / len(marks)<br>(Pdb) p total, len(marks)<br>(240, 3)<br>(Pdb) n<br>&gt; grade.py(6)bonus()<br>-&gt; if avg &gt; 75:<br>(Pdb) p avg<br>80.0<br>(Pdb) c<br>4.0</div>
+    <p>👉 Har step narrate karo: <code>b 5</code> ne line 5 pe chowk laga diya; <code>c</code> se wahan pahunche; <code>p total, len(marks)</code> ne bataya <code>(240, 3)</code> — data sahi hai; <code>n</code> se ek line aage; <code>p avg</code> = 80.0. Program ne 4.0 print kiya aur khatam. Poora program <b>freeze karke</b> andar ki cheezein dekh li.</p>
+    <p>Output ka format bhi samjhao: <code>&gt; grade.py(5)bonus()</code> ka matlab — file grade.py, line 5, function bonus ke andar. Neeche wali <code>-&gt;</code> line wahi code hai jo <b>abhi chalna hai</b> (abhi nahi chala — ye nuance zaroori hai, students <code>n</code> dabane se pehle sochte hain ki line chal gayi).</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – <code>l</code> se location dekhna</h3>
+    <p>Wahi session mein <code>l</code> dabao (breakpoint pe ruke hue):</p>
+    <div class="out">(Pdb) l<br>&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;def bonus(marks):<br>&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;total = 0<br>&nbsp;&nbsp;3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for m in marks:<br>&nbsp;&nbsp;4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;total += m<br>&nbsp;&nbsp;5 B-&gt;&nbsp;&nbsp;&nbsp;avg = total / len(marks)<br>&nbsp;&nbsp;6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if avg &gt; 75:<br>&nbsp;&nbsp;7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return avg * 0.05<br>&nbsp;&nbsp;8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return 0<br>&nbsp;&nbsp;9<br>&nbsp;10&nbsp;&nbsp;&nbsp;print(bonus([90, 80, 70]))</div>
+    <p>👉 <code>B-&gt;</code> wali line hi current position hai — B ka matlab breakpoint wahin hai. Ab batao: agar <code>avg</code> galat aata toh kis line pe shak hota? Line 5 — aur wahi pe hum khade hain.</p>
+    <p>Yahin ek aur concept fit karo: breakpoint pe rukne ke baad debugger ke andar <b>expressions chala</b> sakte ho — <code>p total * 2</code>, <code>p sorted(marks)</code>, <code>p [m for m in marks if m &gt; 75]</code> — sab current variables pe turant chalte hain. Debugger sirf dekhne wala nahi, sochne wala bhi hai: "agar ye value hoti toh kya hota?" yahin test karo.</p>
+    <p>Note: <code>l</code> ke baad agar aur code dekhna ho toh <code>l 1, 10</code> (line 1 se 10 tak) ya <code>l .</code> (current line ke aas-paas wapas) use karo. Bade files mein <code>l</code> se neeche-scroll karta jaata hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Conditional breakpoint (find_bad.py)</h3>
+    <pre class="src"># find_bad.py
+def find_first_bad(scores):
+    for i, s in enumerate(scores):
+        if s &lt; 0:
+            return i
+    return -1
+
+print(find_first_bad([90, 80, -5, 70]))</pre>
+    <p><code>python -m pdb find_bad.py</code>, phir:</p>
+    <div class="out">(Pdb) b 4, s &lt; 0<br>Breakpoint 1 at find_bad.py:4<br>(Pdb) c<br>&gt; find_bad.py(4)find_first_bad()<br>-&gt; return i<br>(Pdb) p i, s<br>(2, -5)</div>
+    <p>👉 Loop ne 2 baar khud chalna chala (i=0, i=1 pe ruka nahi), aur jaise hi <code>s &lt; 0</code> hua — debugger wahin ruk gaya. <code>(2, -5)</code> — index 2 pe value -5. Socho ye loop 10,000 items ka hota toh kitna time bachta.</p>
+    <p>Ek aur trick dikhao: breakpoint list dekhne ke liye <code>b</code> (bina arguments) dabao — saare breakpoints numbers ke saath dikhenge, aur <code>cl 1</code> se pehla delete, <code>cl</code> se sab clear. Chowk lagana aur mitana dono aana chahiye.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – breakpoint() code ke andar (bp_demo.py)</h3>
+    <pre class="src"># bp_demo.py
+def apply_coupon(price, coupon):
+    if coupon == "SAVE10":
+        price = price * 0.9
+    breakpoint()   # yahan program khud freeze hoga
+    return price
+
+print(apply_coupon(1000, "SAVE10"))</pre>
+    <div class="out">&gt; bp_demo.py(4)apply_coupon()<br>-&gt; breakpoint()<br>(Pdb) p price, coupon<br>(900.0, 'SAVE10')<br>(Pdb) c<br>900.0</div>
+    <p>👉 Koi command line flag nahi — code khud bol raha hai "yahan aake rukna". <code>p price, coupon</code> se confirm: discount lag chuka (900.0) aur coupon string sahi aayi. Debug hone ke baad <code>breakpoint()</code> wali line hata dena.</p>
+    <p>Ek chhota warning bhi do: <code>breakpoint()</code> commit ho gaya aur code production mein chala gaya, toh server pe program ruk jayega input ka intezaar karta hua — isliye is line ko hataana ya <code>PYTHONBREAKPOINT=0</code> se disable karna, dono yaad rakho.</p>
+  </div>
+
+
+  <div class="card">
+    <h3>🧪 Debugging Drill — class mein 10 minute (Demo 5 ke baad)</h3>
+    <p>Do buggy programs screen pe do, students jodi mein debug karein. Sirf rule: <b>print() allowed nahi hai</b> — sirf traceback padhna aur pdb.</p>
+    <pre class="src"># drill1.py — kaunsi line giregi? pehle likhit predict karo
+prices = {"apple": 120, "banana": 40}
+cart = ["apple", "banana", "mango"]
+total = 0
+for item in cart:
+    total += prices[item]
+print("Total:", total)
+
+# drill2.py — yahan logic bug hai, crash nahi
+def average_score(scores):
+    return sum(scores) / len(scores) + 10   # +10 galat hai
+
+print(average_score([80, 90, 70]))</pre>
+    <div class="out">drill1 → KeyError: 'mango' (traceback se turant pakda ja sakta hai)<br>drill2 → 90.0 (crash nahi hota — pdb se <code>p sum(scores), len(scores)</code> karke<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;formula check karna padega: 240/3 = 80, par 90 aa raha hai)</div>
+    <p>👉 Do drill jaan-boojh ke alag type ke hain: pehla <b>crash</b> (traceback kaafi hai), doosra <b>silent wrong result</b> (debugger zaroori hai). Ye difference students ko samjhana zaroori hai — sabse khatarnak bugs wo hote hain jo crash nahi karte.</p>
+    <p>Drill ke baad ek chhota debrief karo: "drill1 mein traceback ne 10 second mein jawab diya, drill2 mein pdb se formula check karna pada. Kab traceback kaafi hota hai, kab debugger chahiye?" — Jawab likhwao: jab error aata hai traceback kaafi hai; jab result galat hai par error nahi aata, debugger chahiye.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <p><b>Q:</b> Traceback mein "most recent call last" ka matlab kya hai?<br>
+    <b style="color:var(--green)">A:</b> Frames ka order hai — jo call <b>sabse pehle</b> hua wo sabse <b>upar</b> likha hai, aur jo sabse aakhri mein hua (crash wahan hua) wo sabse <b>neeche</b>. Isliye padhna neeche se upar: pehle "kya hua", phir "kaise wahan pahunche".</p>
+
+    <p><b>Q:</b> pdb ke andar normal Python code likh sakte hain?<br>
+    <b style="color:var(--green)">A:</b> Haan! <code>p</code> ke bina bhi koi expression type karo — jaise <code>len(marks)</code>, <code>total * 2</code>, ya <code>[m for m in marks if m &gt; 80]</code> — wo current scope mein evaluate hoke result dikhata hai. Debugger sirf dekhne wala nahi, khelne wala bhi hai. (Ek caveat: variables ki <b>assignment</b> ke liye <code>!</code> lagao — <code>!total = 0</code>.)</p>
+
+    <p><b>Q:</b> <code>n</code> aur <code>s</code> mein farq phir se — ek line mein?<br>
+    <b style="color:var(--green)">A:</b> Current line agar function call hai: <code>n</code> usse <b>ek line</b> maan ke aage nikal jaata hai (result ke saath), <code>s</code> us function ke <b>pehli line pe ghus</b> jaata hai. Lift (n) vs seedhiyan (s).</p>
+
+    <p><b>Q:</b> VS Code ka debugger pdb se better hai — pdb seekhne ki kya zaroorat?<br>
+    <b style="color:var(--green)">A:</b> GUI debugger wahi concepts deta hai, aur roz ke kaam ke liye best hai. Lekin pdb har jagah hai — server pe, SSH session mein, kisi aur ke laptop pe, koi setup nahi. Interview mein bhi "debugger use karte ho?" ka jawab "pdb se shuru kiya, ab VS Code" — dono ka gyaan hona chahiye. Concepts ek hain, sirf buttons alag.</p>
+
+    <p><b>Q:</b> Bug kabhi-kabhi hi aata hai — debugger se kaise pakdun?<br>
+    <b style="color:var(--green)">A:</b> Teen hathiyaar: (1) <b>Conditional breakpoint</b> — condition wo rakho jis case mein bug aata hai; (2) <b>Logging</b> (kal wala topic) — hamesha chalta rehta hai, crash ke baad padha ja sakta hai; (3) <b>Post-mortem</b>: <code>python -m pdb buggy.py</code> se chalao — agar program crash ho jaaye toh pdb khud "Entering post mortem debugging" bol ke usi waqt ke variables ke saath ruk jaata hai. Crash ke baad bhi moke ki jagah pahunch sakte ho.</p>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:48%">Situation</th><th>Answer</th></tr>
+      <tr><td><code>int("12a")</code> chalaya</td><td><code>ValueError: invalid literal for int() with base 10: '12a'</code></td></tr>
+      <tr><td><code>[1, 2, 3][5]</code></td><td><code>IndexError: list index out of range</code></td></tr>
+      <tr><td><code>d = {"a": 1}</code> → <code>d["b"]</code></td><td><code>KeyError: 'b'</code></td></tr>
+      <tr><td>Traceback ke sabse neeche wali line</td><td>Error ka type + message — debugging yahin se shuru</td></tr>
+      <tr><td>pdb mein <code>q</code> dabaya program chalte hue</td><td>Debugger quit — program wahin khatam</td></tr>
+      <tr><td><code>pp</code> se bada dict dekha</td><td>Wahi data, par lines mein todkar — nested data padhna aasaan</td></tr>
+      <tr><td><code>b 2</code> diya par line 2 comment hai</td><td>pdb bolta hai <code>*** Blank or comment</code> — executable line ka number do</td></tr>
+    </table>
+  </div>
+
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min — bina help ke)</h2>
+
+  <div class="card">
+    <h3>Theory + Practical — Total 10 marks</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:42%">Question</th><th>Model Answer</th><th style="width:10%">Marks</th></tr>
+      <tr><td>1</td><td>Traceback kis order mein padha jaata hai aur kyu?</td><td>Neeche se upar — sabse neeche wali line batati hai kya error aaya aur kahan hua; upar ki lines call ka raasta batati hain.</td><td>2</td></tr>
+      <tr><td>2</td><td><code>n</code> aur <code>s</code> mein difference?</td><td><code>n</code> function call ko ek line maan ke skip karta hai; <code>s</code> function ke andar utarta hai.</td><td>2</td></tr>
+      <tr><td>3</td><td>Conditional breakpoint kaise lagate hain?</td><td><code>b &lt;line&gt;, &lt;condition&gt;</code> — jaise <code>b 4, s &lt; 0</code>; rukta hai sirf jab condition True ho.</td><td>2</td></tr>
+      <tr><td>4</td><td><code>breakpoint()</code> kya hai?</td><td>Code ke andar likha pause button — wahan pahunchte hi pdb khul jaata hai (Python 3.7+).</td><td>2</td></tr>
+      <tr><td>5</td><td>Practical: <code>TypeError: can only concatenate str to str</code> aaya — pehla kadam kya hoga?</td><td>Sabse neeche wali line padho (file + line number + expression), wahan jaake dono operands ke types check karo (<code>p type(a)</code>).</td><td>2</td></tr>
+    </table>
+    <p class="sub">Passing marks: 6/10. Q5 sabse important hai — jo student error message ko padhne ke bajaye turant code badalne lage, usko wapas bhejo traceback pe.</p>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek buggy script khud banao (list mein kisi missing key/index ka access) — pehle traceback neeche se upar padh ke <b>likhit</b> predict karo kya hoga, phir chala ke confirm karo.</li>
+      <li><code>python -m pdb</code> se kisi apne purane program ko debug karo — session ka record likho: kaunse commands diye, kya values dikhi, bug kahan mila.</li>
+      <li>Ek loop likho jo 20 items process kare aur item #13 pe galat calculation kare — <b>conditional breakpoint</b> se usko pakdo (index-based condition).</li>
+      <li><code>breakpoint()</code> ko kisi function ke andar lagao, <code>p</code> se 3 variables inspect karo, <code>c</code> se bahar aao — aur end mein wo line hata do.</li>
+      <li><b>Bonus:</b> Ek program likho jo recursion use karta hai (jaise factorial) — pdb ke <code>w</code> (where) command se call stack dekho jab recursion deep ho. Stack ki gahrai screenshot/notes mein likho.</li>
+    </ol>
+    <p class="sub">Submission: <code>homework_day69/</code> mein buggy scripts (fix hone se pehle aur baad ke versions) + ek <code>DEBUG-NOTES.md</code> jisme har bug ka "expect vs actual" likha ho.</p>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solution Hint (Q3 — Teacher Reference)</h3>
+    <pre class="src"># process.py — item #13 (index 12) pe bug
+def process(items):
+    results = []
+    for i, item in enumerate(items):
+        if i == 12:
+            item = item * -1      # bug: sign ulta kar deta hai
+        results.append(item * 2)
+    return results
+
+data = list(range(1, 21))
+print(process(data))
+
+# Debug plan:
+# python -m pdb process.py
+# (Pdb) b 5, i == 12        ← line 5 pe, sirf jab i == 12
+# (Pdb) c
+# (Pdb) p i, item           → (12, 13)
+# (Pdb) n
+# (Pdb) p item              → -13  ← bug pakda gaya</pre>
+    <p>👉 Yaad dilwao: condition mein wo variable use karo jo us scope mein exist karta hai. Fix ke baad Day 66-68 wala test chalana mat bhoolna.</p>
+    <p>Students se ek sawal aur: "is bug ko test se kaise pakadte?" — jawab: <code>assert process(data)[12] == 26</code> wala test. Debugging bug dhoondti hai, testing use hamesha ke liye bandh deti hai — dono ka combo hi quality hai.</p>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Ek traceback neeche se upar padh ke bug locate kiya</span></label>
+    <label><input type="checkbox" data-id="c2"><span><code>python -m pdb</code> se session shuru kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span><code>b</code>, <code>c</code>, <code>n</code>, <code>p</code>, <code>l</code> — paanchon commands khud try kiye</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Conditional breakpoint (<code>b 4, s &lt; 0</code> style) chalaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span><code>breakpoint()</code> laga ke variables inspect kiye</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Debugging ke 4-step process apne notes mein likha</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Pehle 10 minute sirf traceback padhwao — bina debugger ke. Jo student traceback padhna seekh gaya, wo aadha debugger already jaanta hai.</div>
+  <div class="tip"><b>2.</b> pdb live mein typing ki speed se slow lagta hai — bolo "ek baar dheere karo, zindagi bhar tez chaloge." Print-debugging ki aadat todna hi aaj ka asli goal hai.</div>
+  <div class="tip"><b>3.</b> Debugging drill mein students ko <b>jodi</b> bana ke do — ek bug likhe, doosra debug kare. Bug likhna bhi ek skill hai: kaisa bug banana chahiye ki traceback interesting aaye.</div>
+  <div class="tip"><b>4.</b> "Expect vs actual" ka likhit record har bug pe karwao — ye hi scientific method hai, aur interview mein "how do you debug?" ka ready jawab ban jaata hai.</div>
+  <div class="tip"><b>5.</b> Kal logging aayi hai — aaj hi link karo: pdb live inspection ke liye, logging baad mein padhne ke liye. Dono project mein saath rahenge: debugger development mein, logs production mein.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day68.html"><span class="dir">← PREV</span>Day 68: Mocking &amp; Patching — Testing External Dependencies</a>
+    <a href="day70.html"><span class="dir">NEXT →</span>Day 70: Logging, Code Style (PEP 8) aur Linters (flake8/black)</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 69 of 90 • Phase 13: Testing, Debugging &amp; Quality • Kal code ko professional banayenge 🎨</footer>
+</div>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d69-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

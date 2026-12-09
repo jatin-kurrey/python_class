@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 58 — Time Complexity &amp; Big-O for Python Developers | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day58.html">Day 58</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 58 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 58</div>
+    <h1>Time Complexity &amp; Big-O for Python Developers 📈</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🧑‍💻 Advanced</span>
+      <span class="chip">🎯 Big-O padhna, O(1) se O(n²) tak</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Code "sahi" vs code "fast" — kyu matter karta hai</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Big-O idea — growth rate, constants ignore</td><td>Board</td></tr>
+    <tr><td>25–40 min</td><td>O(1), O(n), O(log n) — search demo</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>O(n²) — nested loops ki sthayi bhalaai</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td>list <code>in</code> vs set <code>in</code>; O(2ⁿ) recursion</td><td>Live coding</td></tr>
+    <tr><td>70–85 min</td><td>Common Python operations ki Big-O practice</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Speed ka asli sawaal — growth 📈</h3>
+    <div class="speak">"Aaj main stopwatch se code measure nahi karwaunga — wo kal karenge. Aaj poochenge: <b>input double hua, toh kaam kitna double hua?</b> Yahi Big-O hai. Ek code 1000 items pe 1 second leta hai aur 2000 pe 2 second — healthy. Dusra 2000 pe 4 second — warning. Teesra 2000 pe 1 hour — problem. Input badhne pe time kaise badhta hai, iska naam hai <b>time complexity</b>."</div>
+    <p><b>Kyu zaroori:</b> laptop pe chhota data sab code pe fast lagta hai. Asli app mein 10 lakh users hote hain — wahi O(n²) code server ko gira deta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Big-O notation — approx tareeka 📏</h3>
+    <div class="speak">"Big-O bolta hai: worst case mein kaam kaise badhta hai. Constants aur chhote terms hata dete hain. 3n + 20 operations? Big-O sirf <b>O(n)</b> bolega — kyunki n bada hote hi 3 aur 20 chhote pad jaate hain. Jaise sheher se distance puchte ho toh '5 km' kehte ho, '5 km 340 meter' nahi."</div>
+    <p><b>Steps ki counting sikhaao:</b> loop n baar chale → n steps. Loop ke andar loop n baar → n × n steps. Har statement = 1 step (approx).</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: O(1) — lift button wala kaam 🔘</h3>
+    <div class="speak">"<code>len(list)</code> press karo, jawab turant. List mein 10 items hon ya 10 crore — Python list ke saath apni length ka count rakh-ta hai, isliye <code>len()</code> ko poora list scan nahi karna padta. Input kitna bhi bada, kaam same — isko <b>O(1)</b>, constant time, kehte hain."</div>
+    <p>Isi family mein: <code>list.append()</code>, <code>dict[key]</code>, <code>set me x hai kya</code>, <code>list[i]</code> — sab O(1) average.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: O(n) aur O(log n) — line vs tournament 🌳</h3>
+    <div class="speak">"O(n) = ek line mein har bande se milna. 1000 bande, 1000 handshake. <b>O(log n)</b> = har step mein aadha hissa khatam. Socho 1 se 1000 number guess karwa rahe ho aur main bolta hoon 'zyada/kam' — pehli guess se 500 gaye, dusri se 250... 10 guesses mein pakka. Ye hi <b>binary search</b> hai. 10 lakh items mein bhi sirf ~20 steps!"</div>
+    <p>👉 Rule: <b>har step mein problem aadhi</b> = O(log n). Sorted data chahiye hota hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: O(n²) — sab se sab milna 🤝</h3>
+    <div class="speak">"Class ke n students sab ke sab ek dusre se handshake karenge — n × n = n² handshakes. 100 students = 10,000. 1000 students = 10,00,000. Input 10× badha toh kaam <b>100×</b> badha. Nested loop dikhe toh pehle ye sawaal poocho: kya isse O(n) ya O(n log n) solution ban sakta hai?"</div>
+    <div class="warn">⚠️ O(n²) "galat" nahi hai — chhote inputs pe bilkul theek hai. Problem tab hai jab n lakhs mein ho.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: O(2ⁿ) — khalbali wala growth 🚀</h3>
+    <div class="speak">"Naive recursive Fibonacci (Day 46 yaad karo) har call se do naye calls paida karta hai — 1, 2, 4, 8, 16... n=50 pe karib <b>10 ki power 15</b> calls. Universe ki age mein bhi nahi khatam hoga. Memoization use karke humne wahi kaam O(n) calls mein kiya tha — yahi optimization ki asli shakti hai."</div>
+    <p>👉 Exponential = "do baar har call" pattern. Memoization/DP iska ilaaj hai (Day 84 mein phir aayega).</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Big-O Ladder (slow → fast, worst case)</h3>
+    <table>
+      <tr><th>Big-O</th><th>Naam</th><th>Example (n = 1000 pe approx steps)</th></tr>
+      <tr><td><b>O(1)</b></td><td>Constant</td><td><code>len(lst)</code>, <code>dict[k]</code> — 1</td></tr>
+      <tr><td><b>O(log n)</b></td><td>Logarithmic</td><td>Binary search — ~10</td></tr>
+      <tr><td><b>O(n)</b></td><td>Linear</td><td>Ek loop, <code>sum(lst)</code>, list <code>in</code> — 1000</td></tr>
+      <tr><td><b>O(n log n)</b></td><td>Linearithmic</td><td><code>sorted()</code>, merge sort — ~10,000</td></tr>
+      <tr><td><b>O(n²)</b></td><td>Quadratic</td><td>Nested loops, bubble sort — 10,00,000</td></tr>
+      <tr><td><b>O(2ⁿ)</b></td><td>Exponential</td><td>Naive fib — call count phat jata hai</td></tr>
+    </table>
+    <p>Diagram: n = 1, 10, 100, 1000 pe har row ki value — exponential row ko underline karo.</p>
+  </div>
+
+  <div class="card">
+    <h3>B. Python Operations Cheat Sheet (Board pe copy karwao)</h3>
+    <table>
+      <tr><th>Operation</th><th>Big-O</th><th>Note</th></tr>
+      <tr><td><code>lst[i]</code>, <code>lst.append(x)</code>, <code>lst.pop()</code></td><td>O(1)</td><td>Index/last-end fast</td></tr>
+      <tr><td><code>x in lst</code>, <code>lst.index(x)</code>, <code>lst.insert(0, x)</code>, <code>lst.pop(0)</code></td><td>O(n)</td><td>Scan ya shift lagta hai</td></tr>
+      <tr><td><code>d[k]</code>, <code>d[k] = v</code>, <code>x in d</code>, <code>x in s</code></td><td>O(1) avg</td><td>Hash-based containers</td></tr>
+      <tr><td><code>sorted(lst)</code>, <code>lst.sort()</code></td><td>O(n log n)</td><td>Timsort</td></tr>
+      <tr><td><code>lst1 + lst2</code>, <code>lst * k</code></td><td>O(n + m)</td><td>Nayi list banti hai</td></tr>
+      <tr><td><code>s1 &amp; s2</code>, <code>s1 | s2</code></td><td>O(len(s1)+len(s2))</td><td>Set operations linear in sizes</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Big-O Ke 3 Rules</h3>
+    <ol>
+      <li><b>Constants hatao:</b> 3n + 20 → O(n); 5n² → O(n²)</li>
+      <li><b>Sabse bada term rakho:</b> n² + n + 1 → O(n²)</li>
+      <li><b>Alag-alag sequential loops jodte hain, nested loops multiply hote hain:</b> do alag n-loops = O(n); loop ke andar loop = O(n²)</li>
+    </ol>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — outputs real hain:</p>
+
+  <div class="card"><h3>Demo 1 – O(1) vs O(n): <code>len()</code> vs manual counting</h3>
+    <pre class="src">import time
+
+numbers = list(range(100000))
+
+start = time.perf_counter()
+n1 = len(numbers)
+t1 = time.perf_counter() - start
+
+start = time.perf_counter()
+n2 = 0
+for _ in numbers:
+    n2 += 1
+t2 = time.perf_counter() - start
+
+print("len():", n1, "time:", round(t1, 6), "sec")
+print("loop :", n2, "time:", round(t2, 6), "sec")</pre>
+    <div class="out">len(): 100000 time: 0.0 sec<br>loop : 100000 time: 0.002022 sec</div>
+    <p>👉 <code>len()</code> ko 1 lakh elements mein se koi farak nahi padta (O(1)); loop ko har element mila (O(n)). Aur ye toh sirf 1 lakh the — crores pe gap aur badhega.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – O(n) vs O(log n): steps ki ginti</h3>
+    <pre class="src">def linear_search(arr, target):
+    steps = 0
+    for i in range(len(arr)):
+        steps += 1
+        if arr[i] == target:
+            return i, steps
+    return -1, steps
+
+def binary_search(arr, target):
+    lo, hi = 0, len(arr) - 1
+    steps = 0
+    while lo &lt;= hi:
+        steps += 1
+        mid = (lo + hi) // 2
+        if arr[mid] == target:
+            return mid, steps
+        elif arr[mid] &lt; target:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return -1, steps
+
+arr = list(range(1, 1001))     # 1 se 1000 tak sorted
+print(linear_search(arr, 1000))
+print(binary_search(arr, 1000))</pre>
+    <div class="out">(999, 1000)<br>(999, 10)</div>
+    <p>👉 Dono ne wahi answer (index 999) diya — par linear ne <b>1000 steps</b> liye, binary ne sirf <b>10</b>. 10 lakh items pe linear = 10,00,000 steps, binary = ~20 steps. Yahi O(log n) ki taakat hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – O(n²): nested loops ki growth</h3>
+    <pre class="src">def count_pairs(n):
+    pairs = 0
+    for i in range(n):
+        for j in range(n):
+            pairs += 1
+    return pairs
+
+for n in [10, 100, 1000]:
+    print(n, "-&gt;", count_pairs(n))</pre>
+    <div class="out">10 -&gt; 100<br>100 -&gt; 10000<br>1000 -&gt; 1000000</div>
+    <p>👉 n 10× badha → kaam 100× badha. n 100× badha → kaam 10,000×. Isi liye nested loops pe nazar rakhna zaroori hai. (Timing nahi, <b>steps</b> gine — kyunki timing kal day 60 mein aayegi.)</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – list <code>in</code> vs set <code>in</code></h3>
+    <pre class="src">big_list = list(range(100000))
+big_set = set(big_list)
+target = 99999
+
+steps = 0
+for item in big_list:
+    steps += 1
+    if item == target:
+        break
+print("list scan steps:", steps)
+print("set lookup:", target in big_set)</pre>
+    <div class="out">list scan steps: 100000<br>set lookup: True</div>
+    <p>👉 List ko target milne tak <b>poora scan</b> karna pada — worst case O(n). Set ne hash se <b>seedha jump</b> mara — O(1) average. Lesson: membership check zyada ho toh set banao, list mat thoko.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – O(2ⁿ) vs memoized: call counter</h3>
+    <pre class="src">calls = 0
+
+def fib(n):
+    global calls
+    calls += 1
+    if n &lt;= 1:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+print("fib(20) =", fib(20), "| calls:", calls)
+
+memo = {}
+def fib_memo(n):
+    global calls
+    calls += 1
+    if n in memo:
+        return memo[n]
+    if n &lt;= 1:
+        result = n
+    else:
+        result = fib_memo(n - 1) + fib_memo(n - 2)
+    memo[n] = result
+    return result
+
+calls = 0
+print("fib_memo(20) =", fib_memo(20), "| calls:", calls)</pre>
+    <div class="out">fib(20) = 6765 | calls: 21891<br>fib_memo(20) = 6765 | calls: 39</div>
+    <p>👉 Same answer <code>6765</code>, par 21,891 calls vs 39 calls (39 mein se kuch sirf cache hits hain). n = 30 pe naive wala <b>26.9 lakh calls</b> karta hai — exponential growth ka live proof.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Big-O kya measure karta hai?</td><td>Input badhne pe kaam (steps) kaise badhta hai — growth rate, exact time nahi</td></tr>
+      <tr><td>2</td><td>2n + 5 ki Big-O kya hai?</td><td>O(n) — constants aur chhote terms ignore</td></tr>
+      <tr><td>3</td><td>Binary search ke liye data kaisa hona chahiye?</td><td>Sorted — tabhi aadha hissa discard kar sakte hain</td></tr>
+      <tr><td>4</td><td><code>lst.append(x)</code> O(1) hai par <code>lst.insert(0, x)</code> O(n) — kyu?</td><td>Append end pe jodta hai; insert(0) sab elements ek jagah shift karta hai</td></tr>
+      <tr><td>5</td><td>Set/dict lookup O(1) kaise hota hai?</td><td>Hash function seedha memory location calculate karta hai — scan nahi karna padta</td></tr>
+      <tr><td>6</td><td>Naive fib O(2ⁿ) se O(n) kaise aaya?</td><td>Memoization — har subproblem ek hi baar solve hoke cache mein save</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Guess the Big-O (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:55%">Code</th><th>Answer</th></tr>
+      <tr><td><code>for x in lst: print(x)</code></td><td>O(n)</td></tr>
+      <tr><td><code>for i in lst: for j in lst: ...</code></td><td>O(n²)</td></tr>
+      <tr><td><code>print(lst[0])</code></td><td>O(1)</td></tr>
+      <tr><td><code>sorted(lst)</code></td><td>O(n log n)</td></tr>
+      <tr><td><code>while n &gt; 1: n = n // 2</code></td><td>O(log n)</td></tr>
+      <tr><td>Do alag loops ek function mein (n baar each)</td><td>O(n) — jodte hain, multiply nahi</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 58 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:38%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>Big-O notation kya batata hai?</td><td>Input size badhne par algorithm ke steps/time ka worst-case growth rate.</td></tr>
+      <tr><td>2</td><td>O(1), O(n), O(n²) ko badhte order mein likho.</td><td>O(1) &lt; O(n) &lt; O(n²)</td></tr>
+      <tr><td>3</td><td>Binary search ki complexity aur zaroori shart?</td><td>O(log n); data sorted hona chahiye.</td></tr>
+      <tr><td>4</td><td><code>x in my_list</code> vs <code>x in my_set</code>?</td><td>List O(n) scan, set O(1) average hash lookup.</td></tr>
+      <tr><td>5</td><td>Naive recursive fib ki complexity aur uska ilaaj?</td><td>O(2ⁿ); memoization se O(n) calls (har subproblem ek baar).</td></tr>
+    </table>
+    <p><b>Marks: 5 × 2 = 10</b></p>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Function likho jo list mein <b>dusra sabse bada</b> element dhoondhe — uski Big-O likho aur justify karo.</li>
+      <li>Binary search ko apne shabdon mein likho (bina dekhe) aur 1 se 10000 tak ki list pe steps count print karo.</li>
+      <li>Ek function likho jo check kare list mein <b>duplicate</b> hai ya nahi — pehle O(n²) nested-loop version, phir O(n) set version. Dono ka steps count compare karo.</li>
+      <li>Board wali operations cheat sheet ko apni notebook mein likho aur har row ka ek example code likho.</li>
+      <li>Naive <code>fib(30)</code> ka call count nikalo (global counter se) aur memoized version se compare karo.</li>
+      <li><b>Bonus:</b> <code>lst.remove(x)</code> ki Big-O sochho (implementation soch ke) aur reason likho — hint: element milne ke baad kya hota hai?</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Second largest - O(n), ek pass
+def second_largest(nums):
+    first = second = float("-inf")
+    for x in nums:
+        if x &gt; first:
+            second, first = first, x
+        elif x &gt; second:
+            second = x
+    return second
+print(second_largest([4, 9, 1, 7]))   # 7
+# Ek hi loop = O(n)
+
+# 2. Binary search with steps
+def binary_search(arr, target):
+    lo, hi = 0, len(arr) - 1
+    steps = 0
+    while lo &lt;= hi:
+        steps += 1
+        mid = (lo + hi) // 2
+        if arr[mid] == target:
+            return mid, steps
+        elif arr[mid] &lt; target:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return -1, steps
+arr = list(range(1, 10001))
+print(binary_search(arr, 7777))   # (7776, 11)
+
+# 3. Duplicates: O(n^2) vs O(n)
+def has_dup_slow(lst):
+    for i in range(len(lst)):
+        for j in range(i + 1, len(lst)):
+            if lst[i] == lst[j]:
+                return True
+    return False
+
+def has_dup_fast(lst):
+    seen = set()
+    for x in lst:
+        if x in seen:
+            return True
+        seen.add(x)
+    return False
+print(has_dup_slow([1, 2, 3, 2]))   # True
+print(has_dup_fast([1, 2, 3, 2]))   # True
+
+# 5. fib(30) call count
+calls = 0
+def fib(n):
+    global calls
+    calls += 1
+    if n &lt;= 1:
+        return n
+    return fib(n - 1) + fib(n - 2)
+print(fib(30), calls)   # 832040 2692537
+
+# 6. Bonus: lst.remove(x) = O(n)
+# Element dhoondhne ke liye scan O(n) + milne ke baad
+# aage ke sab elements ek jagah shift O(n).</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Big-O ladder (O(1) se O(2ⁿ)) notebook mein likha</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Linear vs binary search steps ka demo khud chalaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>O(n²) pair-counting growth khud verify ki</span></label>
+    <label><input type="checkbox" data-id="c4"><span>list <code>in</code> vs set <code>in</code> ka farak demo se dekha</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Python operations cheat sheet apni notebook mein copy ki</span></label>
+    <label><input type="checkbox" data-id="c6"><span>fib vs memoized-fib call counts compare kiye</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day57.html"><span class="dir">← PREV</span>Day 57: collections Module</a>
+    <a href="day59.html"><span class="dir">NEXT →</span>Day 59: Efficient Code — Comprehensions, strings, sets</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d58-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

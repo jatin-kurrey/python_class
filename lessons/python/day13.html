@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 13 — Recursion (Factorial, Fibonacci &amp; More)  | PyHero</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day13.html">Day 13</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 13 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 13</div>
+    <h1>Recursion — Function Jo Khud Ko Call Kare 🪆</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Day 9–12 completion zaroori</span>
+      <span class="chip">🎯 Base case + call stack + 4 classic programs</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recursion ka idea — Russian dolls 🪆</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Base case + recursive case (wajibi dono)</td><td>Board + Code</td></tr>
+    <tr><td>25–40 min</td><td>Call stack — factorial ka pura trace</td><td>Board + Trace</td></tr>
+    <tr><td>40–55 min</td><td>Programs: factorial, fibonacci</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td>Programs: sum of digits, reverse string</td><td>Live coding</td></tr>
+    <tr><td>70–85 min</td><td>RecursionError + Recursion vs Loop comparison</td><td>WOW demo + Table</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Recursion kya hai? — Russian Dolls Analogy 🪆</h3>
+    <div class="speak">"Socho matryoshka dolls — ek doll kholo, andar ek chhoti doll. Phir kholo, aur chhoti... jab tak sabse chhoti doll na aa jaye jo khulti hi nahi — wahi rukne ki jagah hai. Recursion mein function apne aap ko <b>chhota karke</b> call karta hai, jab tak problem itni chhoti na ho jaye ki jawab seedha mil jaye."</div>
+    <p><b>Ek aur analogy — gossip chain:</b> "Tum apne dost se puchte ho, dost apne senior se, senior teacher se... aakhri banda jawab deta hai, aur jawab <b>ulta chain se wapas</b> laut aata hai. Har koi bas apne aage wale se ek chhota sawal poochta hai."</p>
+    <p>👉 <b>Definition (board pe):</b> Recursion = jab koi function apne aap ko call kare. Aise function ko <b>recursive function</b> kehte hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Do wajibi cheezein — Base Case + Recursive Case 🔑</h3>
+    <div class="speak">"Recursion ek <b>seedhi (ladder)</b> hai. Base case = zameen (jahan utarna hai). Recursive case = agi seedhi (jo neeche le jaye). Base case bhool gaye toh seedhi kabhi khatam nahi hogi — function kabhi rukega hi nahi! Python bol uthega: <code>RecursionError</code>."</div>
+    <table>
+      <tr><th>His sa</th><th>Kya hai?</th><th>Factorial mein</th></tr>
+      <tr><td><b>Base case</b></td><td>Sabse chhoti problem ka <b>seedha jawab</b> — yahan rukna hai</td><td><code>if n == 1: return 1</code></td></tr>
+      <tr><td><b>Recursive case</b></td><td>Problem ko <b>chhota karke</b> khud ko call karna</td><td><code>return n * factorial(n - 1)</code></td></tr>
+    </table>
+    <div class="warn">⚠️ Har recursive call me problem <b>chhoti honi chahiye</b> — <code>n - 1</code>. Agar chhoti nahi hui toh base case kabhi milega hi nahi.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Call Stack — Plate Analogy 🍽️</h3>
+    <div class="speak">"Canteen mein plates ki stack — nayi plate hamesha <b>upar</b> rakhi jaati hai, aur nikalti bhi <b>upar se</b> hai. Python har function call ko aise hi stack pe rakhta hai. Recursion mein plates itni tezi se chadhti hain, phir base case ke baad <b>ulti taraf utarti</b> hain — jawab wapas laate hue."</div>
+    <p><b>Factorial(3) ka pura khel — pehle jaata hua (winding):</b></p>
+    <pre class="src">factorial(3) → 3 * factorial(2) ka intezaar
+factorial(2) → 2 * factorial(1) ka intezaar
+factorial(1) → 1 mil gaya (BASE CASE — yahan rukna)</pre>
+    <p><b>Phir wapas aata hua (unwinding):</b></p>
+    <pre class="src">factorial(1) = 1
+factorial(2) = 2 * 1 = 2
+factorial(3) = 3 * 2 = 6</pre>
+    <div class="speak">"Pehle saare sawal upar tak jaate hain, phir jawab neeche tak wapas aate hain. Ye do-hisa wala khel samajh gaye toh recursion clear hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Fibonacci — Rabbit Couple Analogy 🐇</h3>
+    <div class="speak">"Fibonacci series: har number = pichle do numbers ka jod — 0, 1, 1, 2, 3, 5, 8... Har recursive call <b>do chhote</b> sawal poochti hai — fibonacci(n-1) aur fibonacci(n-2) — dono ke jawab aake jude toh mera jawab. Isliye isme <b>do</b> base cases chahiye (n==0 aur n==1)."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Recursion:</b> A technique where a function calls itself to solve a smaller version of the same problem.</li>
+      <li><b>Base case:</b> The condition under which a recursive function stops calling itself.</li>
+      <li><b>Recursive case:</b> The part where the function calls itself with smaller input.</li>
+      <li><b>Call stack:</b> The memory structure that keeps track of active function calls (last in, first out).</li>
+      <li><b>RecursionError:</b> Python's error when recursion crosses the maximum depth (default ~1000) — usually a missing base case.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Recursion vs Loop — Comparison Table</h3>
+    <table>
+      <tr><th></th><th>Recursion</th><th>Loop (iteration)</th></tr>
+      <tr><td>Chalna kaise?</td><td>Function khud ko call karta hai</td><td><code>for</code>/<code>while</code> repeat karta hai</td></tr>
+      <tr><td>Rukna kaise?</td><td><b>Base case</b> se</td><td>Condition False hone se</td></tr>
+      <tr><td>Memory</td><td>Zyada (har call ka stack frame)</td><td>Kam</td></tr>
+      <tr><td>Speed</td><td>Aksar dheemi</td><td>Aksar tez</td></tr>
+      <tr><td>Risk</td><td>RecursionError (stack full)</td><td>Infinite loop (rukna bhool gaye)</td></tr>
+      <tr><td>Kab best?</td><td>Tree/branching wale problems — folders, games</td><td>Seedhi counting/repeat wale kaam</td></tr>
+      <tr><td>Factorial example</td><td>4 lines (elegant)</td><td>5 lines (thoda zyada code)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Recursion likhne ke 3 Steps (hamesha isi order mein)</h3>
+    <ol>
+      <li><b>Base case dhoondo:</b> "sabse chhota input kya hai, uska jawab kya hai?"</li>
+      <li><b>Chhota karo:</b> bade problem ko usi chhoti problem se likho — <code>n * factorial(n-1)</code>.</li>
+      <li><b>Return karo:</b> har case mein <code>return</code> — warna None aayega.</li>
+    </ol>
+    <div class="tip">🍬 Test formula: kya har call mein input chhota ho raha hai? Nahi toh base case kabhi nahi milega.</div>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Factorial (star of the day) ⭐</h3>
+    <pre class="src">def factorial(n):
+    if n == 0 or n == 1:      # base case
+        return 1
+    return n * factorial(n - 1)   # recursive case
+
+print(factorial(5))
+print(factorial(0))</pre>
+    <div class="out">120<br>1</div>
+    <p><b>Trace karo (5! = 5×4×3×2×1 = 120):</b> 5×(4×(3×(2×1))) — andar se bahar solve hota hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Counting Down (recursion ka ghum)</h3>
+    <pre class="src">def countdown(n):
+    if n == 0:              # base case
+        print("GO!")
+        return
+    print(n)
+    countdown(n - 1)        # har baar ek chhota number
+
+countdown(3)</pre>
+    <div class="out">3<br>2<br>1<br>GO!</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – RecursionError 😈 (base case bhool gaye)</h3>
+    <pre class="src">def countdown(n):
+    print(n)
+    countdown(n - 1)    # ❌ koi base case nahi
+
+countdown(3)</pre>
+    <div class="out">3<br>2<br>1<br>0<br>-1<br>-2<br>...<br>Traceback (most recent call last):<br>  ...<br>RecursionError: maximum recursion depth exceeded</div>
+    <div class="speak">"Dekha? Function rukna bhool gaya. Plates itni chadh gayi ki stack full! Python safety ke liye ~1000 calls pe ruk deta hai. Isliye likhne se PEHLE base case socho."</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Fibonacci (do base cases) 🐇</h3>
+    <pre class="src">def fibonacci(n):
+    if n == 0:          # pehla base case
+        return 0
+    if n == 1:          # dusra base case
+        return 1
+    return fibonacci(n - 1) + fibonacci(n - 2)
+
+print([fibonacci(i) for i in range(7)])   # Day 12 comprehension!</pre>
+    <div class="out">[0, 1, 1, 2, 3, 5, 8]</div>
+    <div class="tip">🍬 <code>fibonacci(4)</code> ka family tree board pe banao — ek call se do calls nikalte hain, phir unse do-do... isi tree ko dekh ke samjhao ki ye recursion "thoda mehnga" hai (Day 13 bonus: memoization se tez hota hai).</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Sum of Digits</h3>
+    <pre class="src">def sum_of_digits(n):
+    if n == 0:                      # base case: sab digit nikal gaye
+        return 0
+    return n % 10 + sum_of_digits(n // 10)
+
+print(sum_of_digits(1234))
+print(sum_of_digits(9875))</pre>
+    <div class="out">10<br>29</div>
+    <p><b>Trace karo:</b> 4 + sum(123) → 4 + 3 + sum(12) → 4 + 3 + 2 + sum(1) → 4+3+2+1+0 = 10. <code>n % 10</code> = last digit, <code>n // 10</code> = baaki number (Day 1 ka // yaad hai?).</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Reverse String</h3>
+    <pre class="src">def reverse_string(s):
+    if len(s) &lt;= 1:            # base case: 1 letter ya 0 letter
+        return s
+    return reverse_string(s[1:]) + s[0]
+
+print(reverse_string("python"))
+print(reverse_string("PyHero"))</pre>
+    <div class="out">nohtyp<br>esruoCyP</div>
+    <p><b>Trace karo:</b> reverse("python") = reverse("ython") + "p" = ... = "nohty" + "p". Pehla letter <b>piche</b> chipak raha hai — isi se ulta banta hai. Slicing Day 6 ki yaad hai? <code>s[1:]</code> = pehla chhod ke baaki.</p>
+  </div>
+
+  <div class="card"><h3>Demo 7 – Same kaam loop se (comparison)</h3>
+    <pre class="src"># Factorial — LOOP version
+def factorial_loop(n):
+    result = 1
+    for i in range(1, n + 1):
+        result = result * i
+    return result
+
+print(factorial_loop(5))    # 120
+
+# Reverse string — LOOP version
+def reverse_loop(s):
+    result = ""
+    for ch in s:
+        result = ch + result   # har letter aage chipakta hai
+    return result
+
+print(reverse_loop("python"))   # nohtyp
+
+# Shortcut: slicing (koi loop nahi!)
+print("python"[::-1])           # nohtyp</pre>
+    <div class="out">120<br>nohtyp<br>nohtyp</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Recursion kya hai?</td><td>Jab function apne aap ko chhote input ke saath call kare</td></tr>
+      <tr><td>2</td><td>Base case kya hai? Iske bina kya hota hai?</td><td>Rukne ki shart; bina uske RecursionError (stack full)</td></tr>
+      <tr><td>3</td><td>Call stack kaise kaam karta hai?</td><td>Last In First Out — nayi call sabse upar, return pe wapas nikalti hai</td></tr>
+      <tr><td>4</td><td>Fibonacci ko kitne base cases chahiye?</td><td>Do — n==0 aur n==1</td></tr>
+      <tr><td>5</td><td>Factorial mein factorial(0) kya dega? Kyu?</td><td>1 — maths ka rule (empty product)</td></tr>
+      <tr><td>6</td><td>Recursion kab better hai loop se?</td><td>Jab problem khud tree jaisi ho — nested folders, tree/graph problems</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:62%">Code</th><th>Answer</th></tr>
+      <tr><td><code>def f(n):</code> → <code>if n==0: return 0</code> → <code>return n + f(n-1)</code> → <code>print(f(4))</code></td><td><code>10</code> (4+3+2+1+0)</td></tr>
+      <tr><td><code>print(factorial(3))</code></td><td><code>6</code></td></tr>
+      <tr><td><code>print(sum_of_digits(505))</code></td><td><code>10</code></td></tr>
+      <tr><td><code>print(reverse_string("ok"))</code></td><td><code>ko</code></td></tr>
+      <tr><td><code>def f(n): return f(n)</code> → <code>f(1)</code></td><td>RecursionError — input chhota nahi ho raha, base case nahi</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>def fact(n): return n * fact(n-1)</code></td><td>Base case missing — <code>if n &lt;= 1: return 1</code> pehle add karo</td></tr>
+      <tr><td><code>def f(n):</code> → <code>if n==0: return 1</code> → <code>n * f(n-1)</code></td><td>Recursive case mein <code>return</code> missing — <code>return n * f(n-1)</code></td></tr>
+      <tr><td><code>def f(n): return f(n+1)</code></td><td>Input badh raha hai, chhota nahi ho raha — <code>n-1</code> chahiye tha</td></tr>
+      <tr><td><code>def fact(n):</code> → base case <code>n == 1</code> → <code>print(fact(0))</code></td><td>Infinite descent (0 → -1 → ...) — base case <code>n &lt;= 1</code> rakho</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 13 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is recursion?</td><td>A technique where a function calls itself with a smaller input to solve the same problem.</td></tr>
+      <tr><td>2</td><td>What are the two required parts of a recursive function?</td><td>Base case (stopping condition) and recursive case (self-call with smaller input).</td></tr>
+      <tr><td>3</td><td>What is the call stack?</td><td>Memory that tracks active function calls, following Last In First Out order.</td></tr>
+      <tr><td>4</td><td>Why does RecursionError happen?</td><td>When recursion never reaches a base case and crosses Python's maximum call depth (~1000).</td></tr>
+      <tr><td>5</td><td>Trace factorial(3) briefly.</td><td>f(3) waits on f(2), f(2) waits on f(1); f(1)=1 (base), then 2×1=2, then 3×2=6.</td></tr>
+      <tr><td>6</td><td>Recursion vs loop — kab kya?</td><td>Simple repeat → loop (fast, less memory); naturally branching/tree problems → recursion (cleaner code).</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: Sum 1 to n (recursive)
+def sum_upto(n):
+    if n == 0:
+        return 0
+    return n + sum_upto(n - 1)
+print(sum_upto(10))         # 55
+
+# Q2: Power (recursive): base**exp
+def power(base, exp):
+    if exp == 0:
+        return 1
+    return base * power(base, exp - 1)
+print(power(2, 5))          # 32
+
+# Q3: Countdown list banake return karo
+def countdown_list(n):
+    if n == 0:
+        return [0]
+    return [n] + countdown_list(n - 1)
+print(countdown_list(5))    # [5, 4, 3, 2, 1, 0]
+
+# Q4: First N natural numbers ka product (= factorial)
+def product_upto(n):
+    if n == 1:
+        return 1
+    return n * product_upto(n - 1)
+print(product_upto(4))      # 24</pre>
+    <div class="out">55<br>32<br>[5, 4, 3, 2, 1, 0]<br>24</div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li><code>countdown(n)</code> — n se 1 tak print (base case pe "Done!").</li>
+      <li><code>count_up(start, end)</code> — start se end tak print (ulta recursion).</li>
+      <li><code>sum_of_digits()</code> wala function use karke <code>98765</code> ka digit-sum <b>pehle predict</b> karo, phir run karke check karo.</li>
+      <li><code>reverse_number(n)</code> — 123 → 321 (hint: digits ulta jodo ya string recursion use karo).</li>
+      <li>Factorial ka <b>loop version</b> aur <b>recursion version</b> dono likho — output compare karo.</li>
+      <li><b>Bonus:</b> <code>is_palindrome(s)</code> recursive — "madam" → True (sirf pehla + aakhri letter compare karo, beech ka chhota ho gaya).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Countdown
+def countdown(n):
+    if n == 0:
+        print("Done!")
+        return
+    print(n)
+    countdown(n - 1)
+countdown(3)     # 3 2 1 Done!
+
+# 2. Count up
+def count_up(start, end):
+    if start &gt; end:
+        return
+    print(start)
+    count_up(start + 1, end)
+count_up(1, 4)   # 1 2 3 4
+
+# 3. Digit sum of 98765
+def sum_of_digits(n):
+    if n == 0:
+        return 0
+    return n % 10 + sum_of_digits(n // 10)
+print(sum_of_digits(98765))   # 35
+
+# 4. Reverse number (string recursion se)
+def reverse_number(n):
+    s = str(n)
+    if len(s) &lt;= 1:
+        return n
+    return int(reverse_string(s))
+def reverse_string(s):
+    if len(s) &lt;= 1:
+        return s
+    return reverse_string(s[1:]) + s[0]
+print(reverse_number(123))    # 321
+
+# 5. Factorial dono version
+def fact_rec(n):
+    if n &lt;= 1:
+        return 1
+    return n * fact_rec(n - 1)
+
+def fact_loop(n):
+    result = 1
+    for i in range(1, n + 1):
+        result = result * i
+    return result
+
+print(fact_rec(5), fact_loop(5))   # 120 120
+
+# Bonus: Palindrome recursive
+def is_palindrome(s):
+    if len(s) &lt;= 1:          # 0 ya 1 letter bacha = palindrome
+        return True
+    if s[0] != s[-1]:        # pehla aur aakhri alag = fail
+        return False
+    return is_palindrome(s[1:-1])
+
+print(is_palindrome("madam"))   # True
+print(is_palindrome("hello"))   # False</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Recursion idea (Russian dolls)</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Base case + recursive case</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Call stack + factorial trace</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Factorial program</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Fibonacci program (2 base cases)</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Sum of digits program</span></label>
+    <label><input type="checkbox" data-id="c7"><span>Reverse string program</span></label>
+    <label><input type="checkbox" data-id="c8"><span>RecursionError demo</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Recursion vs Loop comparison</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Student Test</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Factorial ka trace <b>board pe columns mein</b> likho — winding (neeche jaana) aur unwinding (wapas aana) do alag columns. Ye table copy karne ke baad hi 70% samajh aata hai.</div>
+  <div class="tip"><b>2.</b> RecursionError jaan boojh ke dikhao — ye is course ka <b>dusra WOW moment</b> hai (pehla tha 1020). Darao, phir fix karke dikhao.</div>
+  <div class="tip"><b>3.</b> "Har call mein input chhota ho raha hai?" — ye ek sawal har recursive code pe poochte raho. Interview mein bhi yahi pehla check hai.</div>
+  <div class="tip"><b>4.</b> Fibonacci ke family tree banao aur bolo: "same kaam baar baar ho raha hai — ye recursion ki weakness hai; aage memoization se fix hota hai."</div>
+  <div class="tip"><b>5.</b> Phase 2 khatam! agle class pe 2-min recap: def, return, *args, lambda, comprehension, recursion — rapid fire se shuru karo.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day12.html"><span class="dir">← PREV</span>Day 12: Comprehensions</a>
+    <a href="day14.html"><span class="dir">NEXT →</span>Day 14: Exception Handling (try/except)</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 13 of 45 • Phase 2 complete — kal se Errors &amp; Files! 🔥</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d13-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

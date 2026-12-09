@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 9 — OOP Introduction — Classes aur Objects | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day9.html">Day 9</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 9 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 9</div>
+    <h1>OOP Introduction — Classes aur Objects</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 25 min</span>
+      <span class="chip">🌱 Phase 2 — Core Java</span>
+      <span class="chip">🎯 class, object, fields, methods, state + behavior</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Procedural code ki problem → OOP ka idea</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Class vs Object — blueprint analogy</td><td>Board + Demo</td></tr>
+    <tr><td>25–40 min</td><td>Pehli class likhna: fields + methods</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td><code>new</code> keyword, object reference variables</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td>Multiple objects, alag state, dot operator</td><td>Live coding</td></tr>
+    <tr><td>70–85 min</td><td>Practice: Student class + test</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Ab tak ki problem kya thi? 🤔</h3>
+    <div class="speak">"Kal tak humne sab kuch alag-alag dabbon mein rakha — marks ek array mein, naam strings mein, calculation methods mein. Lekin socho: ek <b>student</b> ke saare details — naam, roll number, marks — sab <b>ek hi cheez</b> ke hisse hain. Alag-alag variables mein rakhoge toh 100 students pe data mix ho jayega. OOP bolta hai: <b>related data aur uske kaam, ek saath ek packet mein rakho</b>."</div>
+    <p>Board pe do columns: "Ab tak: data yahan, kaam wahan" vs "OOP: data + kaam ek jagah". Isi packing ko <b>encapsulation ka pehla kadam</b> kehte hain (poori kahani Day 14 mein).</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Class vs Object — Blueprint Analogy 🏠</h3>
+    <div class="speak">"<b>Class ek blueprint hai, object us blueprint se bana ghar hai.</b> Architect ek naksha banata hai — ek hi naksha se colony mein sau ghar ban sakte hain. Har ghar ka apna address, apna rang, apne log — lekin design sabka same. Class = naksha (kya-kya hoga), object = ghar (asli cheez jo memory mein bana)."</div>
+    <p>Zaroori point: blueprint khud rehne ke kaam nahi aata — <code>Student</code> class khud data nahi rakhti. Data tab rakha jata hai jab <code>new</code> se <b>object</b> banate ho.</p>
+    <div class="tip">🍬 Ek class se <b>kitne bhi objects</b> ban sakte hain — har object ki apni copy of data. Sau ghar, ek naksha.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Fields aur Methods — Object ke Do Hisse 🧩</h3>
+    <div class="speak">"Har object ke do cheezein hoti hain: wo <b>kya jaanta hai</b> aur wo <b>kya kar sakta hai</b>. Jo jaanta hai wo <b>fields</b> (variables) — naam, age, marks. Jo kar sakta hai wo <b>methods</b> (kaam) — introduce karna, marks calculate karna. Kal jo methods seekhi thi, wahi ab class ke andar ghar banegi."</div>
+    <pre class="src">class Student {
+    String name;    // field — "kya jaanta hai"
+    int age;
+
+    void introduce() {          // method — "kya kar sakta hai"
+        System.out.println("Hi, I am " + name);
+    }
+}</pre>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: new keyword — Object ka Janm 🐣</h3>
+    <div class="speak">"<code>new Student()</code> bolte hi Java memory mein ek <b>asli student</b> bana deta hai — blueprint ki copy. Aur us object ka address ek variable mein pakda jata hai. Us variable ke aage <b>dot</b> lagao, phir object ke andar ki koi bhi cheez maang lo — <code>s1.name</code>, <code>s1.introduce()</code>."</div>
+    <pre class="src">Student s1 = new Student();   // janm hua!
+s1.name = "Aarav";
+s1.introduce();</pre>
+    <div class="warn">⚠️ <code>Student s1;</code> sirf <b>reference</b> banata hai — object nahi. Us pe dot lagaya toh <code>NullPointerException</code>. Pehle <code>new</code>, phir use. Ye aaj ka sabse zaroori warn hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Har Object ki Apni State — Apartment Analogy 🏢</h3>
+    <div class="speak">"Ek building ka naksha ek, lekin har flat ke andar ka saman alag — kisi ke ghar TV hai, kisi ke paas nahi. Waise hi <code>s1</code> aur <code>s2</code> dono <code>Student</code> objects hain, lekin <code>s1.name</code> "Aarav" hai aur <code>s2.name</code> "Diya". <b>State har object ki apni hoti hai</b>, design sabka common."</div>
+    <p>Board pe do boxes draw karo: s1 box aur s2 box, dono ke andar alag values. Ye diagram aaj ki poori class ki jaan hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Aaj ka WOW moment 🤯 — Do Students, Ek Class</h3>
+    <p>Live mein ek hi class se do objects banao, dono ke data alag set karo, dono se kaam karwao:</p>
+    <div class="speak">"Dekha? Ek line of design — <code>class Student</code> — likhi thi, aur humne memory mein <b>do alag-alag insaan</b> paida kar diye. Data bhi alag, kaam bhi alag-alag chala. Ye hi OOP ki shakti hai: design ek baar, objects hazaar baar."</div>
+    <p>Phir class se poocho: "Agar 5000 students hote toh kitni lines likhni padti?" — jawab: bas 5000 baar <code>new Student()</code>. Data entry loop se, design ek baar.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Kal ka Bridge — Constructor ka Hook 🔗</h3>
+    <div class="speak">"Ek cheez tumhe ajeeb lagegi — object banane ke baad humne <b>ek-ek karke</b> fields set ki. Asli software mein object <b>paida hote hi ready</b> hota hai, jaise naya phone pehle se charge karke milta hai. Wo jaadu <b>constructor</b> karta hai — kal ka poora topic. Aaj sirf yaad rakho: <code>new</code> ke baad bracket ka matlab hai 'koi construction ka kaam hua'."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Class:</b> A blueprint or template that defines the fields (data) and methods (behavior) of a type.</li>
+      <li><b>Object:</b> A real instance of a class, created in memory using the <code>new</code> keyword.</li>
+      <li><b>Field / Instance Variable:</b> A variable declared inside a class; every object gets its own copy.</li>
+      <li><b>State:</b> The current values of an object's fields.</li>
+      <li><b>Behavior:</b> The methods of a class — what an object can do.</li>
+      <li><b>Reference Variable:</b> A variable that stores the address of an object, not the object itself.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Class vs Object — Comparison Table</h3>
+    <table>
+      <tr><th></th><th>Class</th><th>Object</th></tr>
+      <tr><td>Kya hai</td><td>Blueprint / template</td><td>Asli instance</td></tr>
+      <tr><td>Memory</td><td>Khud data nahi rakhta</td><td>Heap mein jaan leta hai</td></tr>
+      <tr><td>Kitne</td><td>Ek design</td><td>Kitne bhi ban sakte hain</td></tr>
+      <tr><td>Banata kaun</td><td>Programmer likhta hai</td><td><code>new</code> keyword banata hai</td></tr>
+      <tr><td>Example</td><td><code>class Car {...}</code></td><td><code>Car c1 = new Car();</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Anatomy Diagram (board pe draw karo)</h3>
+    <pre class="src">class Student                    class ke bahar, objects
+{                                   +-------------+
+    // FIELDS (state)            s1 |name: "Aarav"|
+    String name;                    |age : 20     |
+    int age;                        +-------------+
+                                 s2 |name: "Diya" |
+    // METHODS (behavior)           |age : 22     |
+    void introduce() { ... }        +-------------+
+}</pre>
+    <p>Arrow banao <code>s1</code> se object box tak — "reference variable arrow jaisa hai, object ka address pakadta hai."</p>
+  </div>
+
+  <div class="card">
+    <h3>D. Syntax Cheat Sheet</h3>
+    <pre class="src">// class define
+class ClassName {
+    type field1;
+    returnType method() { ... }
+}
+
+// object create + use
+ClassName obj = new ClassName();
+obj.field1 = value;
+obj.method();
+
+// default values of fields (jaise arrays!)
+int → 0, double → 0.0, boolean → false, String → null</pre>
+    <div class="warn">⚠️ Fields ki default values arrays jaisi hi hain — kal wala table yahan bhi valid. Lekin <b>local variables</b> (method ke andar wale) ko Java khud initialize nahi karta — use karne se pehle value deni zaroori hai.</div>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Pehli Class aur Pehla Object</h3>
+    <pre class="src">class Student {
+    String name;
+    int age;
+
+    void introduce() {
+        System.out.println("Hi, I am " + name + ", age " + age);
+    }
+}
+
+public class Demo1 {
+    public static void main(String[] args) {
+        Student s1 = new Student();
+        s1.name = "Aarav";
+        s1.age = 20;
+        s1.introduce();
+    }
+}</pre>
+    <div class="out">Hi, I am Aarav, age 20</div>
+    <p>Yahan tak aane mein pause karo — har line ka matlab poocho: "Ye line kya banati hai?"</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Default Values dikhao (field bina set kiye)</h3>
+    <pre class="src">public class Demo2 {
+    public static void main(String[] args) {
+        Student s = new Student();
+        System.out.println("name = " + s.name);
+        System.out.println("age  = " + s.age);
+    }
+}</pre>
+    <div class="out">name = null<br>age&nbsp;&nbsp;= 0</div>
+    <div class="speak">"Object paida hua, par naam-abhi nahi rakha — Java ne khaali jagah <code>null</code> aur number ki jagah <code>0</code> rakh diya. Isliye fields ko turant set karna acchi aadat hai."</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Do Objects, Alag State</h3>
+    <pre class="src">public class Demo3 {
+    public static void main(String[] args) {
+        Student s1 = new Student();
+        Student s2 = new Student();
+
+        s1.name = "Aarav"; s1.age = 20;
+        s2.name = "Diya";  s2.age = 22;
+
+        s1.introduce();
+        s2.introduce();
+
+        s2.age = 23;          // sirf s2 badla
+        System.out.println("s1 age abhi bhi: " + s1.age);
+    }
+}</pre>
+    <div class="out">Hi, I am Aarav, age 20<br>Hi, I am Diya, age 22<br>s1 age abhi bhi: 20</div>
+    <p><b>Highlight last line:</b> s2 badla toh s1 pe asar nahi — alag flat, alag saman. Ye independent-state proof hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Fields pe Methods kaam karte hain</h3>
+    <pre class="src">class Rectangle {
+    int length;
+    int width;
+
+    int area() {
+        return length * width;
+    }
+
+    int perimeter() {
+        return 2 * (length + width);
+    }
+}
+
+public class Demo4 {
+    public static void main(String[] args) {
+        Rectangle r = new Rectangle();
+        r.length = 5;
+        r.width = 3;
+        System.out.println("Area      : " + r.area());
+        System.out.println("Perimeter : " + r.perimeter());
+    }
+}</pre>
+    <div class="out">Area      : 15<br>Perimeter : 16</div>
+    <p>Bolo: "method ne <b>apne hi object</b> ke fields use kiye — <code>length</code> aur <code>width</code> kisi aur ke nahi, <code>r</code> ke hain."</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Object Array: 3 Students ka Batch</h3>
+    <pre class="src">public class Demo5 {
+    public static void main(String[] args) {
+        Student[] batch = new Student[3];   // 3 reference slots
+
+        batch[0] = new Student();
+        batch[0].name = "Aarav"; batch[0].age = 20;
+
+        batch[1] = new Student();
+        batch[1].name = "Diya";  batch[1].age = 22;
+
+        batch[2] = new Student();
+        batch[2].name = "Kabir"; batch[2].age = 21;
+
+        for (int i = 0; i &lt; batch.length; i++) {
+            batch[i].introduce();
+        }
+    }
+}</pre>
+    <div class="out">Hi, I am Aarav, age 20<br>Hi, I am Diya, age 22<br>Hi, I am Kabir, age 21</div>
+    <p>Do concepts ek saath: Day 6 ka array + aaj ka object. Array of references — har slot ek object ka address rakhta hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – NullPointerException (jaan boojh ke)</h3>
+    <pre class="src">public class Demo6 {
+    public static void main(String[] args) {
+        Student s = null;        // reference hai, object nahi
+        System.out.println("Reference ban gaya");
+        s.introduce();           // 💥 crash
+    }
+}</pre>
+    <div class="out">Reference ban gaya<br>Exception in thread "main" java.lang.NullPointerException:<br>Cannot invoke "Student.introduce()" because "&lt;local1&gt;" is null<br>&nbsp;&nbsp;at Demo6.main(Demo6.java:6)</div>
+    <div class="speak">"<code>null</code> matlab 'abhi koi ghar nahi bana'. Address ke paper pe dot lagana — kaagaz phat jayega!"</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Class aur object mein kya farak hai?</td><td>Class blueprint hai, object uska asli instance jo memory mein banta hai</td></tr>
+      <tr><td>2</td><td>Ek class se kitne objects ban sakte hain?</td><td>Unlimited — har <code>new</code> ek naya object</td></tr>
+      <tr><td>3</td><td><code>s1.name</code> mein dot kya karta hai?</td><td>Object ke andar ki field/method ko access karta hai</td></tr>
+      <tr><td>4</td><td>Field ki default value kya hoti hai?</td><td>int → 0, boolean → false, String → null (object bhi null)</td></tr>
+      <tr><td>5</td><td><code>Student s;</code> likh ke <code>s.name</code> kyu nahi chalta?</td><td>Object abhi <code>new</code> se nahi bana — reference null hai, NPE aayega</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>new Car();</code> (variable ke bina)</td><td>Object ban gaya, par address kho gaya — kabhi use nahi hoga</td></tr>
+      <tr><td><code>Car a = new Car(); Car b = a;</code> → <code>a.price=100; print(b.price)</code></td><td><code>100</code> — dono ek hi object ko point karte hain!</td></tr>
+      <tr><td><code>Student s = new Student();</code> → <code>s.age</code></td><td><code>0</code> (default)</td></tr>
+      <tr><td><code>Student s = null; s.introduce();</code></td><td>NullPointerException</td></tr>
+    </table>
+    <p>Dusra wala sawal gold hai — "copy" vs "same address" ka concept aaj hi beeje do, Day 10 aur 11 mein baar-baar kaam aayega.</p>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>Student s = new student();</code></td><td>Class name capital — <code>new Student()</code></td></tr>
+      <tr><td><code>Student s;</code> phir <code>s.age = 20;</code></td><td>Object nahi bana — <code>new Student()</code> pehle</td></tr>
+      <tr><td><code>s1 = new Student();</code> (class ke bahar, bina type ke)</td><td>Declaration chahiye — <code>Student s1 = new Student();</code></td></tr>
+      <tr><td><code>class student { ... }</code> phir <code>Student</code> use kiya</td><td>Naam match nahi — convention: class name <b>Capitalized</b></td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 9 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a class?</td><td>A blueprint that defines fields (data) and methods (behavior) for a type.</td></tr>
+      <tr><td>2</td><td>What is an object?</td><td>A real instance of a class created in memory using the <code>new</code> keyword, with its own state.</td></tr>
+      <tr><td>3</td><td>What is state and behavior?</td><td>State = current values of fields; behavior = methods the object can perform.</td></tr>
+      <tr><td>4</td><td>What does the new keyword do?</td><td>Allocates memory for a new object and returns its reference.</td></tr>
+      <tr><td>5</td><td>Why NullPointerException?</td><td>Reference variable is null (no object) and we tried to access its member with dot.</td></tr>
+      <tr><td>6</td><td>Do two objects share field values?</td><td>No — each object has its own copy of instance fields.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">// Q1: Car class — brand, price, method showDetails()
+class Car {
+    String brand;
+    double price;
+
+    void showDetails() {
+        System.out.println(brand + " costs " + price);
+    }
+}
+// use:
+Car c = new Car();
+c.brand = "Swift";
+c.price = 650000;
+c.showDetails();     // Swift costs 650000.0
+
+// Q2: Book class — title, pages, isLong() method
+class Book {
+    String title;
+    int pages;
+
+    boolean isLong() {
+        return pages &gt; 300;
+    }
+}
+Book b = new Book();
+b.title = "Wings of Fire";
+b.pages = 180;
+System.out.println(b.isLong());   // false
+
+// Q3: Do BankAccount objects — alag balance
+class BankAccount {
+    String holder;
+    double balance;
+
+    void deposit(double amt) {
+        balance += amt;
+        System.out.println(holder + " balance: " + balance);
+    }
+}
+BankAccount a1 = new BankAccount();
+a1.holder = "Ravi"; a1.balance = 1000;
+a1.deposit(500);     // Ravi balance: 1500.0</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li><code>Laptop</code> class banao — fields: <code>brand</code>, <code>ram</code>, <code>price</code>; method <code>specs()</code> jo sab print kare. Do objects bana ke test karo.</li>
+      <li><code>Circle</code> class — field <code>radius</code>; methods <code>area()</code> aur <code>circumference()</code> return karein.</li>
+      <li><code>Employee</code> class — <code>name</code>, <code>salary</code>; method <code>applyBonus(double percent)</code> jo salary badha ke nayi salary print kare.</li>
+      <li>3 <code>Movie</code> objects ka array banao (title, rating) aur loop se sab print karo — jo rating 4 se zyada hai uske aage "⭐ hit" likho.</li>
+      <li><code>Counter</code> class — field <code>count</code>; methods <code>increment()</code>, <code>decrement()</code>, <code>display()</code>. Do objects bana ke dono ke counts alag rakhne ka proof dikhao.</li>
+      <li><b>Bonus:</b> <code>Student</code> class mein 3 subjects ke marks ke fields add karo aur <code>percentage()</code> method likho jo average return kare — phir grade bhi print karwao (Day 8 ke methods yaad karo).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solution Hint (Employee bonus)</h3>
+    <pre class="src">class Employee {
+    String name;
+    double salary;
+
+    void applyBonus(double percent) {
+        double bonus = salary * percent / 100;
+        salary = salary + bonus;
+        System.out.println(name + " new salary: " + salary);
+    }
+}
+
+Employee e = new Employee();
+e.name = "Meera";
+e.salary = 50000;
+e.applyBonus(10);
+// Output: Meera new salary: 55000.0</pre>
+    <p>Note karo: method ne <b>object ki state hi badal di</b> — ye OOP ki asli taakat hai, data aur kaam ek packet mein hain.</p>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Procedural-code problem se OOP motivate kiya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Blueprint analogy + class vs object table likhwai</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Pehli class (fields + methods) live banayi</span></label>
+    <label><input type="checkbox" data-id="c4"><span>new keyword + dot operator ka demo chalaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Alag-state proof (do objects) dikhaya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>NullPointerException jaan boojh ke karwaya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Blueprint analogy pe zyada der ruko — board pe naksha banao, usse 2-3 "ghar" draw karo, har ghar mein alag rang likho. Diagram ke bina OOP sirf jargon hai.</div>
+  <div class="tip"><b>2.</b> "Do references, ek object" wala rapid-fire sawal zaroor poocho — ye copy-paste samajhne wali sabse badi galatfehmi hai, aaj hi todo.</div>
+  <div class="tip"><b>3.</b> Students se bolo ki har class ka naam <b>Capital</b> likhein aur file ka naam class se match kare — Java ki convention Day 1 se hi aadat ban jaye.</div>
+  <div class="tip"><b>4.</b> Demo 5 (object array) ko skip mat karo — Day 15 ke Employee Management project aur Day 17 ke ArrayList dono isi pe khade hain.</div>
+  <div class="tip"><b>5.</b> Class khatam karne se pehle constructor ka hook chhodo: "kal object paida hote hi ready hoga" — curiosity agle din ki attendance badhathi hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day8.html"><span class="dir">← PREV</span>Day 8: Methods, Parameters, Return Types aur Overloading</a>
+    <a href="day10.html"><span class="dir">NEXT →</span>Day 10: Constructors, this keyword aur Object Lifecycle</a>
+  </div>
+
+  <footer>🅹 PyHero • Day 9 of 30 • Kal "object paida hote hi ready" bolna 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d9-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

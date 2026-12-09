@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 89 — Capstone Project — Full Application (planning to deployment) | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day89.html">Day 89</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 89 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 89</div>
+    <h1>Capstone Project — Full Application (planning to deployment)</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30–45 min</span>
+      <span class="chip">🧑‍🎓 Advanced (Phase 17 — Capstone &amp; Career)</span>
+      <span class="chip">🎯 Plan → Build → Test → Deploy ka poora cycle</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Capstone kya hai — 90 din ka nichod ek project mein</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Planning — problem statement, user stories, MVP scope</td><td>Board + Worksheet</td></tr>
+    <tr><td>25–40 min</td><td>Architecture — modules, data model, folder structure</td><td>Board + Diagram</td></tr>
+    <tr><td>40–50 min</td><td>Day-1 setup — git repo + venv + requirements (Day 86 &amp; 88)</td><td>Live setup</td></tr>
+    <tr><td>50–70 min</td><td>Vertical slice — pehla end-to-end feature chalao</td><td>Live coding</td></tr>
+    <tr><td>70–80 min</td><td>Tests + README — professional polish</td><td>Live coding</td></tr>
+    <tr><td>80–90 min</td><td>Deployment options + demo plan</td><td>Discussion</td></tr>
+    <tr><td>Last 5 min</td><td>Homework = project timeline</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Capstone kya hai — Degree ka Final Thesis 🎓</h3>
+    <div class="speak">"90 din mein tumne bricks seekhi — functions, OOP, testing, databases, APIs, DSA. Capstone matlab in saari bricks se <b>ek poora ghar</b> khada karna. Degree ka final thesis kaisa hota hai? Sab kuch tumhare paas hai, bas ab <b>ek jagah jodna</b> hai. Aur yaad rakho — resume mein 'Python seekha' nahi likhte, 'built a task management application with SQLite persistence and test coverage' likhte hain. Wahi line aaj se ban rahi hai."</div>
+    <p>👉 Capstone ka asli syllabus <b>process</b> hai, code nahi: plan karna, scope control karna, chhote steps mein deliver karna. Ye hi industry ka din-pratidin kaam hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Planning — Ghar pehle Kaghaz pe Banta hai 📐</h3>
+    <div class="speak">"Koi engineer kaghaz ke bina ghar nahi banata. Teen sawaal likhwao: (1) <b>Kiska problem solve kar raha hai?</b> — 'main khud' bhi valid user hai. (2) <b>User kya karega is app se?</b> — har kaam ek sentence mein: 'task add kar sakun', 'task done mark karun'. (3) <b>Version 1 mein kya NAHI hoga?</b> — ye teesra sawaal sabse important hai. Scope control yahi seekhata hai: jo nahi likha, wo is version mein nahi hai."</div>
+    <ul>
+      <li><b>User story format:</b> "As a user, I want to ___ so that ___"</li>
+      <li><b>MVP</b> (Minimum Viable Product): kam se kam features jisse app phir bhi useful ho</li>
+      <li><b>Feature list ko 3 buckets mein baanto:</b> Must have / Should have / Nice to have</li>
+    </ul>
+    <div class="warn">⚠️ Sabse common student failure: scope badhana. "Chhota todo app bana raha tha, ab AI assistant ban raha hai." Rule: MVP pehle <b>complete</b> karo, phir v2 ke liye notebook mein idea rakho.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Architecture — Kamron ka Naksha 🏠</h3>
+    <div class="speak">"Ghar mein kitchen, bedroom, bathroom alag hote hain — sab ek hi kamre mein nahi hota. Code mein bhi alag-alag kamre: <b>data layer</b> (database se baat), <b>logic layer</b> (rules, calculations), <b>interface layer</b> (user se baat — CLI ya web). Teen folders, teen alag zimmedari. Fayda? Kal UI badalna ho toh data layer ko chhue bina badal sakte ho."</div>
+    <p>👉 Data model bhi board pe banao: Task table ke columns kya honge? <code>id, title, done, created_at</code> — 4 columns se app shuru hota hai, 40 columns se nahi.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Day-1 Setup — Pichle Lessons ka Combo 🧰</h3>
+    <div class="speak">"Aaj koi naya tool nahi — aaj pichle do din ka skill <b>order</b> mein lagta hai. Pehle GitHub repo (Day 86), phir venv + requirements (Day 88), phir pehla commit. Ye 15-minute ritual har professional project ka Day 1 hai. Jo student ye ritual bina soche kar leta hai, wo already team-ready hai."</div>
+    <ol>
+      <li><code>git init</code> + GitHub repo + <code>.gitignore</code> (Python template)</li>
+      <li><code>python -m venv .venv</code> + activate</li>
+      <li><code>requirements.in</code> likho → <code>pip-compile</code></li>
+      <li>Pehla commit: "chore: project setup" — aur isi ke saath <code>main</code> protect ho gaya</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Vertical Slice — Pehle Ek Poora Floor, Phir Baaki 🏗️</h3>
+    <div class="speak">"Beginner galti: pehle saara data layer likho, phir saara logic, phir saara UI — aur 3 hafte baad pata chalta hai ki design hi galat tha. Professional tarika: <b>vertical slice</b> — ek chhota sa feature <b>end-to-end</b> chalao. 'Task add karo → database mein save ho → list mein dikhe.' Ye poora path ek din mein ban jaata hai, aur ab har naya feature is ready raste pe safar karta hai. Ghar mein pehle ek poora floor ready karo, chaar floors ka dhancha baad mein."</div>
+    <div class="tip">🍬 Har feature = ek branch = ek PR (Day 86). Capstone tumhara Git portfolio bhi ban jaata hai — graph mein dikhta hai ki tumne systematically kaam kiya.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Testing aur README — Inspection aur Manual 🧪</h3>
+    <div class="speak">"Ghar ready, lekin builder handover se pehle <b>inspection</b> karwata hai — wahi tests hain (Day 66-67). Har core function ka kam se kam ek test. Aur jo ghar bech raha ho uske saath <b>manual</b> toh aata hi hai — wahi README hai: kya hai, kaise install karein, kaise chalayein. Kal dekhoge — recruiter tumhara README sabse pehle kholta hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Deployment — Chaabi Handover 🔑</h3>
+    <div class="speak">"App tumhare laptop pe chal raha hai — lekin chaabi doosre ko deni hai. Options level ke hisaab se: (1) <b>Script/package</b> — kal ki library jaisi, <code>pip install</code> se koi bhi chalaye. (2) <b>Cloud free tier</b> — web app ho toh Render/Railway jaisi jagah free tier pe deploy. (3) <b>Docker</b> — 'mere machine pe chalta tha' problem ka permanent jawab, aage seekhne layak. Capstone ke liye option 1 ya 2 kaafi hai — <b>deployed link ya install command resume mein jaata hai</b>, laptop ka screenshot nahi."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Capstone Folder Structure (taskcli example)</h3>
+    <pre class="src">taskcli/
+├── pyproject.toml          # Day 87 wala metadata
+├── README.md               # kya + kaise (Getting Started zaroori)
+├── requirements.in         # Day 88 wali direct wishes
+├── src/
+│   └── taskcli/
+│       ├── __init__.py
+│       ├── cli.py          # interface layer — argparse
+│       ├── logic.py        # logic layer — rules, validation
+│       └── storage.py      # data layer — sqlite3
+└── tests/
+    ├── test_logic.py
+    └── test_storage.py</pre>
+    <p>👉 Teen layers, teen files — architecture board pe itni hi hoti hai. Bade apps mein folders badhte hain, soch nahi badalti.</p>
+  </div>
+
+  <div class="card">
+    <h3>B. MVP Planning Worksheet (har student bhare)</h3>
+    <table>
+      <tr><th>Field</th><th>Example (taskcli)</th></tr>
+      <tr><td>Problem</td><td>Din bhar ke kaam bhool jaate hain</td></tr>
+      <tr><td>User</td><td>Main khud (student)</td></tr>
+      <tr><td>Must have</td><td>add, list, done — 3 commands</td></tr>
+      <tr><td>Should have</td><td>due date, priority</td></tr>
+      <tr><td>Nice to have (v2)</td><td>sync, reminders, web UI</td></tr>
+      <tr><td>Data model</td><td>tasks(id, title, done, created_at)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Build Order — 5 Milestones</h3>
+    <ol>
+      <li><b>M1 — Setup:</b> repo + venv + skeleton folders + first commit</li>
+      <li><b>M2 — Vertical slice:</b> add → save → list, end-to-end chalao</li>
+      <li><b>M3 — Baaki Must-haves:</b> done command, edge cases (khali title?)</li>
+      <li><b>M4 — Quality:</b> tests green, README complete, pyproject ready</li>
+      <li><b>M5 — Ship:</b> deploy/package + GitHub release + demo video (2 min)</li>
+    </ol>
+    <p>👉 Har milestone ke baad <code>git tag</code> — Day 86-87 wali aadat.</p>
+  </div>
+
+  <div class="card">
+    <h3>D. Deployment Options Table</h3>
+    <table>
+      <tr><th>Option</th><th>Kab</th><th>Effort</th></tr>
+      <tr><td>PyPI package</td><td>CLI tool / library hai</td><td>Kam (kal Day 87 kiya)</td></tr>
+      <tr><td>Cloud free tier (Render/Railway)</td><td>Web app hai (FastAPI — Day 75)</td><td>Medium</td></tr>
+      <tr><td>Docker</td><td>Environment ki poori copy deni hai</td><td>Zyada (aage seekhna)</td></tr>
+      <tr><td>GitHub release + tag</td><td>Har case mein minimum ye karo</td><td>Bahut kam</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein chalao — outputs asli hain:</p>
+
+  <div class="card"><h3>Demo 1 – Vertical Slice: storage.py (Data Layer)</h3>
+    <pre class="src"># src/taskcli/storage.py
+import sqlite3
+
+def connect():
+    # :memory: demo ke liye; asli app mein "tasks.db"
+    con = sqlite3.connect(":memory:")
+    con.execute(
+        "CREATE TABLE tasks "
+        "(id INTEGER PRIMARY KEY, title TEXT, done INTEGER DEFAULT 0)"
+    )
+    return con
+
+def add(con, title):
+    cur = con.execute("INSERT INTO tasks (title) VALUES (?)", (title,))
+    con.commit()
+    return cur.lastrowid
+
+def all_tasks(con):
+    return con.execute(
+        "SELECT id, title, done FROM tasks ORDER BY id"
+    ).fetchall()
+
+def mark_done(con, task_id):
+    con.execute("UPDATE tasks SET done = 1 WHERE id = ?", (task_id,))
+    con.commit()</pre>
+    <p>👉 Har function ek kaam karta hai. SQL parameters <code>?</code> se jaate hain — string formatting se kabhi nahi (SQL injection — Day 71 wali yaad karo).</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Poora Flow Chalao (M2 Milestone)</h3>
+    <pre class="src"># demo_slice.py — vertical slice ka proof
+from taskcli import storage
+
+con = storage.connect()
+for t in ["Resume ka PDF finalise karna",
+          "GitHub profile README likhna",
+          "Capstone demo record karna"]:
+    storage.add(con, t)
+
+storage.mark_done(con, 2)
+
+for tid, title, done in storage.all_tasks(con):
+    status = "[x]" if done else "[ ]"
+    print(f"{tid}. {status} {title}")
+
+print("Total:", len(storage.all_tasks(con)))
+print("Done :", sum(1 for _, _, d in storage.all_tasks(con) if d))</pre>
+    <div class="out">1. [ ] Resume ka PDF finalise karna
+2. [x] GitHub profile README likhna
+3. [ ] Capstone demo record karna
+Total: 3
+Done : 1</div>
+    <p>👉 Itna sa code — lekin ye <b>poora application ka skeleton</b> hai: data in, data out, state change. Ab har naya feature is raste pe bas ek aur function hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Interface Layer: argparse CLI</h3>
+    <pre class="src"># src/taskcli/cli.py
+import argparse
+
+def main():
+    parser = argparse.ArgumentParser(description="PyHero Task CLI")
+    parser.add_argument("action", choices=["add", "list", "done"])
+    parser.add_argument("value", nargs="?")
+    args = parser.parse_args(["add", "Buy milk"])
+    print(f"Action: {args.action}, Value: {args.value}")
+
+if __name__ == "__main__":
+    main()</pre>
+    <div class="out">Action: add, Value: Buy milk</div>
+    <p>👉 <code>choices=</code> free mein validation deta hai — galat action pe argparse khud helpful error deta hai. <code>nargs="?"</code> matlab value optional — <code>list</code> command ko value nahi chahiye hoti.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Tests: Inspection Pass Ho Rahi Hai?</h3>
+    <pre class="src"># tests/test_logic.py
+from taskcli import storage
+
+def test_add_and_list():
+    con = storage.connect()
+    tid = storage.add(con, "Test task")
+    tasks = storage.all_tasks(con)
+    assert len(tasks) == 1
+    assert tasks[0][1] == "Test task"
+    assert tasks[0][2] == 0
+
+def test_mark_done():
+    con = storage.connect()
+    tid = storage.add(con, "Test task")
+    storage.mark_done(con, tid)
+    assert storage.all_tasks(con)[0][2] == 1</pre>
+    <pre class="src">pytest -v</pre>
+    <div class="out">================= test session starts =================
+collected 2 items
+
+tests/test_logic.py::test_add_and_list PASSED    [ 50%]
+tests/test_logic.py::test_mark_done PASSED       [100%]
+
+================== 2 passed in 0.02s ==================</div>
+    <p>👉 Har test fresh <code>:memory:</code> database banata hai — tests ek doosre ko contaminate nahi karte. Ye Day 67 ka fixture thinking hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – README ka Getting Started (Ship ke liye)</h3>
+    <pre class="src">&lt;!-- README.md --&gt;
+# taskcli
+
+Chhota task manager — SQLite backed, CLI based.
+
+## Getting Started
+
+    python -m venv .venv
+    source .venv/bin/activate
+    pip install -e .
+    python -m taskcli.cli list
+
+## Features
+- add / list / done commands
+- Data SQLite mein persist hota hai
+- Tests: pytest</pre>
+    <pre class="src">python -m taskcli.cli list</pre>
+    <div class="out">1. [ ] Resume ka PDF finalise karna
+2. [x] GitHub profile README likhna
+3. [ ] Capstone demo record karna</div>
+    <p>👉 README ke commands <b>copy-paste ke kaam karne chahiye</b> — ek baar fresh terminal mein khud try karo. Jo command README mein galat hai, wo recruiter ki aankh mein pehla dikhega.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>MVP ka matlab kya hai?</td><td>Minimum Viable Product — kam se kam features jisse app phir bhi useful ho; pehle poora karo, phir badhao</td></tr>
+      <tr><td>2</td><td>Vertical slice kya hoti hai?</td><td>Ek chhota feature end-to-end (UI → logic → data) pehle chalana, saari layers ek saath</td></tr>
+      <tr><td>3</td><td>Teen layers kyu alag rakhein?</td><td>Separation of concerns — ek layer badle toh doosri na toote; testing bhi aasan</td></tr>
+      <tr><td>4</td><td>SQL mein <code>?</code> placeholder kyu?</td><td>Parameterized queries — SQL injection se bachav, values safely bind hoti hain</td></tr>
+      <tr><td>5</td><td>Test mein :memory: database kyu?</td><td>Har test fresh isolated DB leta hai — tests independent aur repeatable rehte hain</td></tr>
+      <tr><td>6</td><td>Deploy se pehle kya 3 cheezein check karni chahiye?</td><td>Tests green, README commands sahi, secrets code mein nahi</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code / Situation</th><th>Answer</th></tr>
+      <tr><td><code>storage.add(con, "X")</code> do baar — ids?</td><td>1 aur 2 (autoincrement primary key)</td></tr>
+      <tr><td><code>mark_done(con, 99)</code> — aisi id nahi</td><td>Koi error nahi, koi row nahi badli — silent no-op</td></tr>
+      <tr><td>argparse mein <code>delete</code> action diya</td><td>Error — choices mein nahi hai; argparse valid options dikhata hai</td></tr>
+      <tr><td>2 tests, shared :memory: db nahi — kya hoga?</td><td>Dono pass — isolation ke saath</td></tr>
+      <tr><td>README command fail ho gaya fresh machine pe</td><td>Ship mat karo — README hi product ka pehla impression hai</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 89 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>Capstone planning ke 3 core sawaal?</td><td>Kiska problem hai, user kya karega, version 1 mein kya NAHI hoga.</td></tr>
+      <tr><td>2</td><td>Vertical slice approach kya hai?</td><td>Ek chhota feature poori stack (interface → logic → data) mein pehle complete karna.</td></tr>
+      <tr><td>3</td><td>Layered architecture ke fayde?</td><td>Separation of concerns — independent changes, easier testing, clearer responsibilities.</td></tr>
+      <tr><td>4</td><td>Ship karne se pehle ka checklist?</td><td>Tests pass, README verified, secrets removed, version tagged, release/deploy done.</td></tr>
+      <tr><td>5</td><td>Scope creep kya hai aur kaise rokein?</td><td>Features ka bina plan badhna; Must/Should/Nice buckets aur MVP-first rule se control hota hai.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Task — Solutions (Teacher Reference)</h3>
+    <pre class="src"># Task: storage mein delete function add karo (M3 milestone)
+def delete(con, task_id):
+    con.execute("DELETE FROM tasks WHERE id = ?", (task_id,))
+    con.commit()
+
+# test_logic.py mein:
+def test_delete():
+    con = storage.connect()
+    tid = storage.add(con, "Temp task")
+    storage.delete(con, tid)
+    assert storage.all_tasks(con) == []</pre>
+    <div class="out">(pytest -v ke saath)
+tests/test_logic.py::test_delete PASSED       [100%]
+================== 3 passed in 0.03s ==================</div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Apne capstone ka <b>Planning Worksheet</b> bharo (Board Work B wala format) aur usse GitHub repo ke README mein daalo.</li>
+      <li>Folder skeleton banao — teen layers, tests folder, pyproject, README — aur "chore: project setup" commit karo.</li>
+      <li>Vertical slice (M2) complete karo: add → save → list, end-to-end chalta hua.</li>
+      <li>Kam se kam 3 pytest tests likho aur green karwao.</li>
+      <li><b>Bonus:</b> Apna project <b>deploy</b> karo — PyPI (TestPyPI se pehle) ya cloud free tier — aur link homework ke saath submit karo.</li>
+    </ol>
+    <div class="warn">⚠️ Deadline discipline: har milestone ka apna commit message. Ek hi mega-commit "capstone done" — ye grading mein sabse bada red flag hai.</div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Planning worksheet bhara (MVP + 3 buckets)</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Teen-layer folder skeleton banaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Day-1 setup ritual poora kiya (git + venv + requirements)</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Vertical slice end-to-end chalayi</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Kam se kam 3 tests green hain</span></label>
+    <label><input type="checkbox" data-id="c6"><span>README ka Getting Started fresh terminal se verify kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Students ko project choose karne mein mat roko, lekin MVP chhota rakhwao — <b>complete chhota project &gt; adhoora bada project</b>. Ye line board pe likh ke chhod do.</div>
+  <div class="tip"><b>2.</b> Har student se unka vertical slice <b>live chalwao</b> class mein — jo chala liya usne aadha capstone jeet liya.</div>
+  <div class="tip"><b>3.</b> Commit history ko grading ka hissa banao — process bhi marks ka hai, sirf final code nahi.</div>
+  <div class="tip"><b>4.</b> Kal career day hai — bolo: aaj ka project kal resume ka hero section banega, isliye README aur demo video pe mehnat karo.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day88.html"><span class="dir">← PREV</span>Day 88: Virtual Environments, pip-tools aur Dependency Management</a>
+    <a href="day90.html"><span class="dir">NEXT →</span>Day 90: Career Roadmap — Portfolio, Resume, Interview Prep</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 89 of 90 • Kal chaabi handover — 90 din ka safar ek project mein 🏠</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d89-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

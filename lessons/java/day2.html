@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 2 — Variables, Data Types aur Type Casting | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day2.html">Day 2</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 2 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 2</div>
+    <h1>Variables, Data Types aur Type Casting</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20–30 min</span>
+      <span class="chip">🧑‍🎓 Beginner</span>
+      <span class="chip">🎯 8 primitive types + widening/narrowing casting</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap Day 1 + Java mein variables kaise bante hain</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Variable declaration + initialization syntax</td><td>Live coding</td></tr>
+    <tr><td>25–45 min</td><td>8 primitive data types — sizes aur ranges</td><td>Board table</td></tr>
+    <tr><td>45–60 min</td><td>String aur char — text handling basics</td><td>Live coding</td></tr>
+    <tr><td>60–75 min</td><td>Type casting — widening vs narrowing</td><td>Board + Code</td></tr>
+    <tr><td>75–85 min</td><td>var keyword + naming rules + practical programs</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+  <div class="card">
+    <h3>Step 1: Variable kya hai — Locker Analogy 🔐</h3>
+    <div class="speak">"Socho bank mein <b>lockers</b> hain. Har locker ka ek number hai, ek <b>size</b> hai (chhota, bada), aur andar ek cheez rakhi ja sakti hai. Java ka variable bilkul aisa hi hai — ek naam (locker number), ek type (locker ka size jo pehle se tay hai), aur ek value (andar rakhi cheez). Aur ek bada difference: Java mein locker ka size pehle hi bata na padta hai — baad mein badal nahi sakte."</div>
+    <p><b>Syntax board pe likho:</b> <code>type name = value;</code> — jaise <code>int age = 20;</code></p>
+    <p>👉 Python se aaye students ko clear karo: wahan <code>age = 20</code> kaafi tha, yahan <b>type likhna zaroori</b> hai. Isko kehte hain <b>statically typed</b> language.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Declaration vs Initialization — Form Bharne ka Process 📝</h3>
+    <div class="speak">"Declaration matlab bank mein locker book karna — naam aur size batana. Initialization matlab us locker mein cheez daalna. Dono ek saath bhi ho sakte hain, alag-alag bhi."</div>
+    <pre class="src">int marks;          // declaration — locker book hua, abhi khaali
+marks = 85;         // initialization — value daali
+int total = 100;    // dono ek saath</pre>
+    <div class="warn">⚠️ Local variable ko <b>bina initialize kiye use</b> karne pe Java compile hi nahi karta: "variable might not have been initialized". Python mein bina value ke variable print karne pe runtime error aata tha — Java mein pehle hi compiler pakad leta hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: 8 Primitive Types — Container Sizes ka Dukaan 📦</h3>
+    <div class="speak">"Socho ek <b>container dukaan</b> hai — chhota dabba, medium dabba, bada dabba. Chhoti cheez ke liye bada dabba lena paisa aur jagah ki barbaadi hai, aur badi cheez ko chhote dabbe mein force karoge toh tootegi. Java ke 8 primitive types wahi dukaan ke dabbe hain — har ek ka fixed size hai."</div>
+    <p><b>Story se yaad karwao:</b> <code>byte → short → int → long</code> (poorn numbers ke dabbe, chhote se bade) aur <code>float → double</code> (decimal numbers ke dabbe). Plus <code>char</code> (ek letter) aur <code>boolean</code> (haan/na).</p>
+    <p>👉 Poocho: "School bag mein ek pencil rakhne ke liye suitcase kaun lega?" — isliye <code>int</code> hi kaafi hota hai zyada tar jagah, <code>long</code> tab jab numbers bahut bade hon (India ki population jaisa).</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: long aur float ka L — Chhoti si baat, badi galti 🔤</h3>
+    <div class="speak">"Java mein do cheezein students hamesha bhoolte hain. Bade number ke end mein <b>L</b> lagana — <code>long pop = 1400000000L;</code> — warna compiler kehta hai 'ye toh int se bada hai!'. Aur decimal ke end mein <b>f</b> — <code>float pi = 3.14f;</code> — kyunki Java decimal ko by default <code>double</code> samajhta hai."</div>
+    <div class="tip">💡 Yaad rakhne ka trick: <b>L</b> = Long ka L, <b>f</b> = float ka f. Jo type, wahi suffix ka letter.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: char aur String — Ek Letter vs Puri Line ✉️</h3>
+    <div class="speak">"<code>char</code> ek <b>postcard</b> hai — usme sirf ek hi letter ja sakta hai, aur wo single quotes mein likha jata hai: <code>'A'</code>. <code>String</code> ek <b>envelope</b> hai — usme poori chitthi ja sakti hai, aur wo double quotes mein: <code>"Hello"</code>. Postcard aur envelope galti se interchange karo toh compiler turant rok dega."</div>
+    <ul>
+      <li><code>char grade = 'A';</code> ✔️ &nbsp; <code>char grade = "A";</code> ❌ (double quotes String banate hain)</li>
+      <li><code>String name = "Rahul";</code> — String capital S se shuru hota hai, kyunki ye ek <b>class</b> hai (primitive nahi)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Type Casting — Paani ka Glass aur Bucket 🥛</h3>
+    <div class="speak">"Socho ek chhota glass aur ek badi bucket hai. Glass se bucket mein paani daalo — koi problem nahi, paani poora fit ho jayega. Isko kehte hain <b>widening</b> — chhote se bade mein jaana, automatic, safe. Ab ulta karo — bucket ka paani glass mein daalo. Paani <b>overflow</b> hoga, kuch gir jayega! Isko kehte hain <b>narrowing</b> — bade se chhote mein, aur yahan tumhe Java se <b>explicitly</b> kehna padta hai: 'haan bhai, mujhe pata hai kuch kat jayega, main le raha hoon.' Ye kehne ka tarika hai casting operator <code>(type)</code>."</div>
+    <pre class="src">int small = 100;
+long big = small;        // widening — automatic, safe
+long bigNum = 130;
+int truncated = (int) bigNum;   // narrowing — explicit (int) likhna padega</pre>
+    <p>👉 Overflow ka live demo zaroor karo — <code>byte</code> mein 130 daalwao aur output <b>-126</b> dikhao. Ye WOW moment hai: "paani gir gaya, aur ultha number aa gaya!"</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Automatic Type Promotion in Expressions 🧮</h3>
+    <div class="speak">"Ek aur twist: jab expression mein chhote-bade types milte hain, Java sabko sabse bade type mein <b>promote</b> kar deta hai. <code>int + double</code> ka result <code>double</code> hoga. Aur <code>byte + byte</code> bhi <code>int</code> deta hai — surprise! Kyunki JVM andar sab calculations kam se kam <code>int</code> size mein karta hai."</div>
+    <pre class="src">byte a = 10, b = 20;
+// byte c = a + b;      // ❌ error — result int hai
+int c = a + b;          // ✔️ correct</pre>
+    <div class="warn">⚠️ Ye interview ka favourite question hai: "byte + byte ka result kya hoga?" — Answer: <code>int</code>.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 8: var keyword — Naya Helper (Java 10+) 🆕</h3>
+    <div class="speak">"Java 10 ke baad ek shortcut aaya: <code>var</code>. Iska matlab hai 'Java bhai, type tu khud samajh le value dekh ke.' <code>var city = "Pune";</code> likho toh Java khud <code>String</code> samajh leta hai. Lekin dhyan raho — type phir bhi fix ho jata hai declaration pe hi, baad mein badal nahi sakte. Ye Python jaisa <b>nahi</b> hai — sirf likhne ki aaram hai."</div>
+    <div class="tip">💡 Class mein <code>var</code> sikhao lekin students ko pehle 10 din <b>explicit types</b> likhwao — types ka concept tabhi pakka hoga.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Variable:</b> A named memory location whose value can change during program execution.</li>
+      <li><b>Data Type:</b> Defines the size and kind of value a variable can hold.</li>
+      <li><b>Primitive Types:</b> The 8 built-in basic types — byte, short, int, long, float, double, char, boolean.</li>
+      <li><b>Type Casting:</b> Converting a value of one data type into another.</li>
+      <li><b>Widening (Implicit) Casting:</b> Small type → big type, done automatically by Java.</li>
+      <li><b>Narrowing (Explicit) Casting:</b> Big type → small type, must be written manually with <code>(type)</code>; data loss possible.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. 8 Primitive Data Types Table</h3>
+    <table>
+      <tr><th>Type</th><th>Size</th><th>Range / Use</th><th>Example</th></tr>
+      <tr><td><code>byte</code></td><td>1 byte</td><td>−128 to 127</td><td><code>byte b = 100;</code></td></tr>
+      <tr><td><code>short</code></td><td>2 bytes</td><td>−32,768 to 32,767</td><td><code>short s = 20000;</code></td></tr>
+      <tr><td><code>int</code></td><td>4 bytes</td><td>≈ −2.1 billion to 2.1 billion</td><td><code>int age = 20;</code></td></tr>
+      <tr><td><code>long</code></td><td>8 bytes</td><td>Very large whole numbers</td><td><code>long pop = 1400000000L;</code></td></tr>
+      <tr><td><code>float</code></td><td>4 bytes</td><td>Decimal (≈6–7 digits precision)</td><td><code>float pi = 3.14f;</code></td></tr>
+      <tr><td><code>double</code></td><td>8 bytes</td><td>Decimal (≈15 digits precision)</td><td><code>double d = 3.14159265;</code></td></tr>
+      <tr><td><code>char</code></td><td>2 bytes</td><td>Single character (Unicode)</td><td><code>char g = 'A';</code></td></tr>
+      <tr><td><code>boolean</code></td><td>1 bit*</td><td>true / false</td><td><code>boolean pass = true;</code></td></tr>
+    </table>
+    <p>*JVM internally size decide karta hai — board pe sirf "true/false ke liye" likhwa do.</p>
+  </div>
+
+  <div class="card">
+    <h3>C. Widening Chain (automatic direction)</h3>
+    <pre class="src">byte --&gt; short --&gt; int --&gt; long --&gt; float --&gt; double
+                          ^
+                          |
+                        char</pre>
+    <p>👉 Is direction mein Java khud convert karta hai. Ulta direction = narrowing = <code>(type)</code> likhna zaroori.</p>
+  </div>
+
+  <div class="card">
+    <h3>D. Variable Naming Rules</h3>
+    <ol>
+      <li>Letter, <code>$</code> ya <code>_</code> se start ho sakte hain — <b>number se nahi</b></li>
+      <li>Spaces aur special characters (<code>-</code>, <code>#</code>) allowed nahi</li>
+      <li>Java <b>keywords</b> naam nahi ban sakte: <code>int</code>, <code>class</code>, <code>if</code>...</li>
+      <li>Case-sensitive: <code>age</code> aur <code>Age</code> do alag variables hain</li>
+      <li>Convention: <b>camelCase</b> use karo — <code>studentAge</code>, <code>totalMarks</code></li>
+    </ol>
+    <p>✅ Valid: <code>marks</code>, <code>_total</code>, <code>$price</code>, <code>rollNo2</code> &nbsp; ❌ Invalid: <code>2roll</code>, <code>total marks</code>, <code>my-marks</code>, <code>class</code></p>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+  <div class="card"><h3>Demo 1 – Declaration + Initialization</h3>
+    <pre class="src">public class VarDemo {
+    public static void main(String[] args) {
+        int age;            // declaration
+        age = 20;           // initialization
+        double marks = 85.5; // dono ek saath
+        System.out.println(age);
+        System.out.println(marks);
+    }
+}</pre>
+    <div class="out">20<br>85.5</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Saare 8 Primitive Types ek saath</h3>
+    <pre class="src">public class AllTypes {
+    public static void main(String[] args) {
+        byte b = 100;
+        short s = 20000;
+        int i = 100000;
+        long l = 1400000000L;
+        float f = 3.14f;
+        double d = 3.141592653589;
+        char c = 'A';
+        boolean pass = true;
+        System.out.println(b);
+        System.out.println(s);
+        System.out.println(i);
+        System.out.println(l);
+        System.out.println(f);
+        System.out.println(d);
+        System.out.println(c);
+        System.out.println(pass);
+    }
+}</pre>
+    <div class="out">100<br>20000<br>100000<br>1400000000<br>3.14<br>3.141592653589<br>A<br>true</div>
+    <p>👉 <code>long</code> pe <code>L</code> aur <code>float</code> pe <code>f</code> ka importance yahin dikhao — in dono ko hata ke compile karwao, error dekhao.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Widening (automatic)</h3>
+    <pre class="src">public class Widening {
+    public static void main(String[] args) {
+        int small = 100;
+        long big = small;        // int -&gt; long : automatic
+        double d = big;          // long -&gt; double : automatic
+        System.out.println(big);
+        System.out.println(d);
+    }
+}</pre>
+    <div class="out">100<br>100.0</div>
+    <p>👉 Glass se bucket mein paani — koi loss nahi, <code>100</code> <code>100.0</code> ban gaya.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Narrowing (manual) + Data Loss</h3>
+    <pre class="src">public class Narrowing {
+    public static void main(String[] args) {
+        double pi = 3.99;
+        int cut = (int) pi;      // decimal part GAYAB — rounding nahi hota
+        System.out.println(cut);
+
+        long bigVal = 130;
+        byte squeezed = (byte) bigVal;  // 130 byte ki range se bahar!
+        System.out.println(squeezed);
+    }
+}</pre>
+    <div class="out">3<br>-126</div>
+    <p>😱 <b>WOW moment:</b> 130 kahan se −126 ban gaya? <code>byte</code> sirf −128 se 127 tak jaata hai — 130 overflow hua aur circle complete karke −126 pe pahuncha. Paani glass se overflow ho gaya!</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – char aur String ka farq</h3>
+    <pre class="src">public class CharString {
+    public static void main(String[] args) {
+        char grade = 'A';            // single quotes
+        String name = "Rahul";       // double quotes
+        System.out.println(grade);
+        System.out.println(name);
+        // char grade2 = "A";        // ❌ error: incompatible types
+    }
+}</pre>
+    <div class="out">A<br>Rahul</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – byte + byte = int (promotion)</h3>
+    <pre class="src">public class Promotion {
+    public static void main(String[] args) {
+        byte a = 10;
+        byte b = 20;
+        // byte c = a + b;   // ❌ error: int expected
+        int c = a + b;       // ✔️
+        System.out.println(c);
+    }
+}</pre>
+    <div class="out">30</div>
+    <p>👉 Interview favourite: do <code>byte</code> ka jod <code>int</code> hi hota hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 7 – String + number concatenation preview</h3>
+    <pre class="src">public class Concat {
+    public static void main(String[] args) {
+        int age = 20;
+        System.out.println("Age: " + age);   // String ke saath + = jodna (text)
+        System.out.println("Age: " + age + 1); // ⚠️ left to right chalta hai!
+        System.out.println("Age: " + (age + 1)); // brackets = pehle maths
+    }
+}</pre>
+    <div class="out">Age: 20<br>Age: 201<br>Age: 21</div>
+    <p>👉 Teesri line ka surprise zaroor dikhao: <code>"Age: " + age + 1</code> pehle string bana deta hai, phir 1 bhi chipak jata hai. Brackets se maths pehle hota hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Java statically typed hai — matlab kya?</td><td>Variable ka type declaration pe hi batana padta hai aur wo fix rehta hai</td></tr>
+      <tr><td>2</td><td>Widening aur narrowing mein kya farq?</td><td>Widening chhote→bade, automatic; narrowing bade→chhote, manual <code>(type)</code>, data loss possible</td></tr>
+      <tr><td>3</td><td><code>float f = 3.14;</code> kyu error hai?</td><td>3.14 by default double hai; float banane ke liye <code>3.14f</code> likhna padega</td></tr>
+      <tr><td>4</td><td><code>char</code> single quotes mein kyu, String double mein?</td><td>Single quotes = ek character, double quotes = String (character sequence)</td></tr>
+      <tr><td>5</td><td>byte + byte ka result type?</td><td><code>int</code> — JVM calculations int size mein karta hai</td></tr>
+      <tr><td>6</td><td><code>int x = (int) 9.87;</code> mein x kya hoga?</td><td><code>9</code> — decimal part truncate hota hai, rounding nahi hota</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>byte b = 127; b = (byte) 128;</code></td><td><code>-128</code> — overflow, range ka round complete</td></tr>
+      <tr><td><code>double d = 5; System.out.println(d);</code></td><td><code>5.0</code> — widening automatic</td></tr>
+      <tr><td><code>int x = 'A'; System.out.println(x);</code></td><td><code>65</code> — char ka ASCII/Unicode value</td></tr>
+      <tr><td><code>System.out.println(10 / 3);</code></td><td><code>3</code> — int division, decimal gayab (Day 3 mein detail)</td></tr>
+      <tr><td><code>boolean b = 1;</code></td><td>Error — Java mein 0/1 boolean nahi hote, sirf <code>true</code>/<code>false</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>int 2roll = 10;</code></td><td>Variable number se start nahi ho sakta</td></tr>
+      <tr><td><code>long x = 10000000000;</code></td><td>Literal int range se bada — <code>10000000000L</code> likho</td></tr>
+      <tr><td><code>char c = "A";</code></td><td>Double quotes String banate hain — <code>'A'</code> use karo</td></tr>
+      <tr><td><code>byte b = 200;</code></td><td>byte ki range (−128..127) se bahar — <code>short</code>/<code>int</code> use karo</td></tr>
+      <tr><td><code>int total; System.out.println(total);</code></td><td>Variable not initialized — pehle value do</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a variable in Java?</td><td>A named memory location of a fixed type whose value can change during program execution.</td></tr>
+      <tr><td>2</td><td>Name the 8 primitive data types.</td><td>byte, short, int, long, float, double, char, boolean.</td></tr>
+      <tr><td>3</td><td>What is type casting? Types?</td><td>Converting one data type to another — widening (automatic, safe) and narrowing (manual, possible data loss).</td></tr>
+      <tr><td>4</td><td>int ki range kya hai?</td><td>Approximately −2,147,483,648 to 2,147,483,647 (4 bytes).</td></tr>
+      <tr><td>5</td><td>char 2 bytes ka kyu hai?</td><td>Kyunki char Unicode values store karta hai — duniya ki sabhi bhashaon ke characters, sirf ASCII nahi.</td></tr>
+      <tr><td>6</td><td>String primitive hai?</td><td>Nahi — String ek class hai, isliye capital S. Primitive sirf wo 8 hain jo lowercase mein likhe jaate hain.</td></tr>
+      <tr><td>7</td><td>Widening example do.</td><td><code>int x = 10; long y = x;</code> — chhote type se bade mein automatic conversion.</td></tr>
+      <tr><td>8</td><td>Narrowing mein kya risk hai?</td><td>Data loss / overflow — badi value chhote type mein fit nahi hoti, result galat ho sakta hai.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">// Q1: Apni details different types mein store karke print karo
+public class MyDetails {
+    public static void main(String[] args) {
+        String name = "Rahul";
+        int age = 20;
+        double percentage = 87.5;
+        char grade = 'A';
+        boolean isStudent = true;
+        System.out.println(name);
+        System.out.println(age);
+        System.out.println(percentage);
+        System.out.println(grade);
+        System.out.println(isStudent);
+    }
+}
+
+// Q2: int -&gt; double widening
+public class Widen {
+    public static void main(String[] args) {
+        int marks = 90;
+        double precise = marks;
+        System.out.println(precise);   // 90.0
+    }
+}
+
+// Q3: double -&gt; int narrowing
+public class Narrow {
+    public static void main(String[] args) {
+        double price = 99.99;
+        int rupees = (int) price;
+        System.out.println(rupees);    // 99
+    }
+}
+
+// Q4: byte overflow demo
+public class Overflow {
+    public static void main(String[] args) {
+        byte b = (byte) 200;
+        System.out.println(b);         // -56
+    }
+}</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>Ek program likho jisme <b>saare 8 primitive types</b> declare karke print karo — har type ka ek variable.</li>
+      <li>Apna naam, age, percentage aur grade store karke ek <b>chhota profile card</b> print karo (har line ek detail).</li>
+      <li>Widening ka demo: <code>int</code> → <code>long</code> → <code>double</code> ek hi value ko convert karke teeno print karo.</li>
+      <li>Narrowing ka demo: <code>double 45.87</code> ko <code>int</code> mein cast karke output verify karo (45 aayega — yaad rakhna, rounding nahi hota).</li>
+      <li>Notebook mein widening chain diagram banao: <code>byte → short → int → long → float → double</code>.</li>
+      <li><b>Bonus:</b> <code>char</code> variable mein <code>'A'</code> store karke usko <code>int</code> mein cast karo aur print karo — jo number aayega wo kya hai? Kal class mein batao.</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Saare 8 primitive types ka table copy kiya aur ek example variable likha</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Declaration vs initialization ka demo khud likha</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Widening casting ka program chalaya aur output verify kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Narrowing casting + data loss (byte overflow) demo khud kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>long ka L aur float ka f ka error jaan boojh ke banaya aur fix kiya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Variable naming rules ke 2 valid aur 2 invalid naam likhe</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> 8 types ek saath ratta mat marwao — pehle <code>int</code>, <code>double</code>, <code>char</code>, <code>boolean</code> pakka karwao (90% kaam inhi ke hain), baaki 4 ko "dukaan ke extra dabbe" batao.</div>
+  <div class="tip"><b>2.</b> Byte overflow demo (130 → −126) class ka hero moment hai — ye kabhi nahi bhoolte. Zaroor karwao, screenshot lewao.</div>
+  <div class="tip"><b>3.</b> Python background ke students ko ek baar clearly bolo: Java mein type likhna "extra kaam" nahi, "insurance" hai — galtiyan compile time pe pakdi jaati hain.</div>
+  <div class="tip"><b>4.</b> <code>"Age: " + age + 1</code> wala demo Day 3 ke operators ka perfect setup hai — isko aaj hi dikha do, kal connect karenge.</div>
+  <div class="tip"><b>5.</b> Casting ke dono naam Hindi mein bhi bolwao: "bada karna" (widening) aur "chhota karna" (narrowing) — English terms ke saath pair ban jayega.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day1.html"><span class="dir">← PREV</span>Day 1: Java Introduction, JVM/JDK/JRE aur Setup</a>
+    <a href="day3.html"><span class="dir">NEXT →</span>Day 3: Operators aur User Input (Scanner)</a>
+  </div>
+
+  <footer>☕ PyHero • Day 2 of 30 • Kal "Java Day 3" bolna 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d2-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

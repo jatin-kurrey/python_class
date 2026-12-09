@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 29 — Modern Python: Type Hints, Walrus &amp; Dataclasses  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day29.html">Day 29</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 29 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 29</div>
+    <h1>Modern Python — Type Hints, Walrus &amp; Dataclasses ✨</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Intermediate–Advanced</span>
+      <span class="chip">🎯 Type hints + := + f-string debug + dataclass</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Type hints kya hai aur kyu?</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Function signatures + typing module (List, Dict, Optional, Union)</td><td>Live coding</td></tr>
+    <tr><td>25–35 min</td><td>Hints force nahi hote — live proof</td><td>Live coding</td></tr>
+    <tr><td>35–45 min</td><td>Walrus operator <code>:=</code></td><td>Board + Code</td></tr>
+    <tr><td>45–55 min</td><td>f-string debugging <code>=</code></td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td>Dataclasses intro</td><td>Live coding</td></tr>
+    <tr><td>70–85 min</td><td>Purana code refactor + Test</td><td>Practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Type Hints — dabbe pe sticker 🏷️</h3>
+    <div class="speak">"Type hint matlab variable/function ke naam ke saath <b>label</b> chipkana: 'isme int aayega, isse str niklega'. Jaise shifting ke waqt dabbon pe sticker — ye kamre ka, ye kitchen ka. Python khud hints pe <b>zaabit nahi lagata</b>, par IDE, teammates aur future-tum sabko rasta dikh jaata hai."</div>
+    <p><b>Format yaad rakho:</b> <code>def add(a: int, b: int) -&gt; int:</code> — input ke aage type, function ke aage arrow ke saath return type.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Hints sirf hints hain 🤏</h3>
+    <p>Ye live demo zaroor karao — <code>add("Hi ", "?")</code> chal jaata hai despite <code>int</code> hints! Python dynamically typed hai; hints errors pakadne ke liye <b>tools</b> (IDE, mypy) ke hain.</p>
+    <div class="speak">"Hint = mummy ka instruction 'doodh le aana'. Biryani le aaya toh ghar toh chalta rahega — par plan kharab ho gaya. Type hints wahi discipline deta hai jo Python khud force nahi karta."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: typing module — bade dabbe ke labels 📦📦</h3>
+    <ul>
+      <li><code>List[int]</code> → integers ki list</li>
+      <li><code>Dict[str, int]</code> → keys str, values int</li>
+      <li><code>Optional[int]</code> → int <b>ya</b> None</li>
+      <li><code>Union[int, str]</code> → int <b>ya</b> str (koi bhi ek)</li>
+    </ul>
+    <div class="warn">⚠️ Common confusion todo: <code>Optional[int]</code> ka matlab "argument optional hai" NAHI hai! Matlab hai "int ho sakta hai ya None ho sakta hai". Default value dena alag cheez hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Walrus Operator <code>:=</code> — ek teer se do shikaar 🏹</h3>
+    <div class="speak">"Pehle hum value nikaalte the ek line mein, check doosri line mein. Walrus <code>:=</code> dono ek saath karta hai — <b>assign bhi, compare bhi</b>. Naam 'walrus' isliye kyunki := dikhte mein walrus (samudri janwar) ki aankh aur daadhi jaisa hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: f-string Debugging — <code>=</code> ka jaadu 🐞</h3>
+    <div class="speak">"Debug karte waqt hum print('x =', x) likhte the — variable ka naam bhi type karo, value bhi. Ab bas <code>print(f'{x=}')</code> — naam AUR value dono khud aa jaate hain. Coding 3.8 se pehle ka Python ho toh ye chalega nahi!"</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Dataclass — boilerplate ka the end 🏗️</h3>
+    <div class="speak">"Normal class mein __init__ likhte the, self.name = name... wahi wahi. @dataclass ye sab <b>khud</b> likh deta hai — __init__, __repr__, __eq__ free mein. Aap sirf fields batao. Board pe ek dataclass Student, ek normal class Student — dono side by side likho, farak khud dikh jaayega."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Type Hint:</b> An annotation that indicates the expected type of a variable, parameter or return value.</li>
+      <li><b>Optional[T]:</b> A type hint meaning the value can be of type T or None.</li>
+      <li><b>Union:</b> A type hint meaning the value can be any one of the listed types.</li>
+      <li><b>Walrus Operator (:=):</b> An assignment expression — assigns a value and returns it in the same expression (Python 3.8+).</li>
+      <li><b>Dataclass:</b> A class (decorated with <code>@dataclass</code>) that auto-generates <code>__init__</code>, <code>__repr__</code> and <code>__eq__</code> from its fields.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Type Hints Cheatsheet</h3>
+    <table>
+      <tr><th>Hint</th><th>Matlab</th><th>Example value</th></tr>
+      <tr><td><code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code></td><td>Basic types</td><td><code>10</code>, <code>9.5</code>, <code>"hi"</code>, <code>True</code></td></tr>
+      <tr><td><code>List[int]</code></td><td>Integers ki list</td><td><code>[1, 2, 3]</code></td></tr>
+      <tr><td><code>Dict[str, int]</code></td><td>str keys, int values</td><td><code>{"math": 90}</code></td></tr>
+      <tr><td><code>Optional[str]</code></td><td>str ya None</td><td><code>"hi"</code> ya <code>None</code></td></tr>
+      <tr><td><code>Union[int, str]</code></td><td>int ya str</td><td><code>5</code> ya <code>"5"</code></td></tr>
+      <tr><td><code>-&gt; int</code></td><td>Return type</td><td>function ke aage</td></tr>
+    </table>
+    <div class="tip">🍬 <code>from typing import List, Dict, Optional, Union</code> — ye import line sabse pehle likhwao. (Naye Python 3.9+ mein <code>list[int]</code> bhi chalta hai, par abhi typing wala standard padho.)</div>
+  </div>
+
+  <div class="card">
+    <h3>C. Walrus — pehle vs ab</h3>
+    <pre class="src"># Pehle (2 steps)
+n = len(data)
+if n &gt; 3:
+    print(n)
+
+# Ab (walrus — 1 step)
+if (n := len(data)) &gt; 3:
+    print(n)</pre>
+  </div>
+
+  <div class="card">
+    <h3>D. Dataclass vs Normal Class</h3>
+    <table>
+      <tr><th>Normal Class</th><th>@dataclass</th></tr>
+      <tr><td><code>__init__</code> khud likho</td><td>Khud banta hai</td></tr>
+      <tr><td><code>__repr__</code> nahi hota (ajeeb print)</td><td>Sundar print free</td></tr>
+      <tr><td><code>==</code> → memory compare (False)</td><td><code>==</code> → values compare (True)</td></tr>
+      <tr><td>Boilerplate zyada</td><td>Sirf fields likho</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Pehle Type Hints + "hints force nahi hote" proof</h3>
+    <pre class="src">def add(a: int, b: int) -&gt; int:
+    return a + b
+
+print(add(3, 5))        # hints follow kiye
+print(add("Hi ", "?"))  # hints tod diye — phir bhi chala!</pre>
+    <div class="out">8<br>Hi ?</div>
+    <div class="speak">"Python ne roka nahi — hints uski nazar mein sirf 'notes' hain. Par IDE ne pehle hi yellow line maar di hogi. Bade projects mein ye notes zindagi bachaate hain."</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – List aur Dict hints</h3>
+    <pre class="src">from typing import List, Dict
+
+def average(marks: List[int]) -&gt; float:
+    return sum(marks) / len(marks)
+
+def show(name: str, marks: Dict[str, int]) -&gt; None:
+    print(name, marks)
+
+print(average([80, 90, 70]))
+show("Rahul", {"math": 90, "sci": 85})</pre>
+    <div class="out">80.0<br>Rahul {'math': 90, 'sci': 85}</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Optional aur Union</h3>
+    <pre class="src">from typing import Dict, Optional, Union
+
+def find_score(data: Dict[str, int], key: str) -&gt; Optional[int]:
+    return data.get(key)
+
+def double(x: Union[int, str]) -&gt; Union[int, str]:
+    if isinstance(x, int):
+        return x * 2
+    return x + x
+
+print(find_score({"a": 1}, "a"))
+print(find_score({"a": 1}, "b"))
+print(double(5))
+print(double("Ha"))</pre>
+    <div class="out">1<br>None<br>10<br>HaHa</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Optional + Default parameter</h3>
+    <pre class="src">from typing import Optional
+
+def greet(name: Optional[str] = None) -&gt; str:
+    if name is None:
+        return "Hello, Guest!"
+    return f"Hello, {name}!"
+
+print(greet())
+print(greet("Rahul"))</pre>
+    <div class="out">Hello, Guest!<br>Hello, Rahul!</div>
+    <div class="tip">🍬 Dhyan do: <code>Optional[str] = None</code> — pehla hissa type batata hai, doosra default value. Dono alag concepts hain.</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Walrus in if aur while</h3>
+    <pre class="src">data = [3, 7, 11, 15]
+if (n := len(data)) &gt; 3:
+    print(f"List badi hai: {n} elements")
+
+values = [5, 9, 2, 8]
+while (v := values.pop()) &gt; 3:
+    print("Popped:", v)
+print("Loop khatam, last value:", v)</pre>
+    <div class="out">List badi hai: 4 elements<br>Popped: 8<br>Loop khatam, last value: 2</div>
+    <div class="speak">"while wali line padho: pop karo, v mein rakho, AUR check karo — teen kaam ek expression mein. Last value 2 isliye mili kyunki 2 &gt; 3 fail hua."</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – f-string Debugging <code>=</code></h3>
+    <pre class="src">x = 42
+y = "Python"
+
+print(f"{x=}")
+print(f"{y=}")
+print(f"{x * 2=}")
+print(f"{x = }")</pre>
+    <div class="out">x=42<br>y='Python'<br>x * 2=84<br>x = 42</div>
+    <p><b>Samjhao:</b> naam + value dono auto print. Spaces bhi aate hain jaise likhe ho (<code>x = </code> wala last line).</p>
+  </div>
+
+  <div class="card"><h3>Demo 7 – Dataclass: Student 🤯</h3>
+    <pre class="src">from dataclasses import dataclass
+
+@dataclass
+class Student:
+    name: str
+    age: int
+    marks: float = 0.0
+
+s1 = Student("Rahul", 20, 85.5)
+s2 = Student("Rahul", 20, 85.5)
+print(s1)
+print(s1 == s2)</pre>
+    <div class="out">Student(name='Rahul', age=20, marks=85.5)<br>True</div>
+    <div class="speak">"Dekho kya free mein mila: sundar print (__repr__) aur comparison (__eq__). Normal class mein s1 == s2 → False aata — kyunki dono alag dabbe. Dataclass values compare karta hai."</div>
+  </div>
+
+  <div class="card"><h3>Demo 8 – Dataclass with Method</h3>
+    <pre class="src">from dataclasses import dataclass
+
+@dataclass
+class Book:
+    title: str
+    price: float = 0.0
+
+    def info(self) -&gt; str:
+        return f"{self.title} - Rs{self.price}"
+
+b = Book("Python Guru", 299.0)
+print(b)
+print(b.info())</pre>
+    <div class="out">Book(title='Python Guru', price=299.0)<br>Python Guru - Rs299.0</div>
+  </div>
+
+  <div class="card"><h3>Program 1: Purana Code Refactor (pehle ye, phir upar wala)</h3>
+    <pre class="src"># ❌ PEHLE — kya pata kya aata hai, kya jaata hai
+def calc_total(prices):
+    total = 0.0
+    for p in prices:
+        total += p
+    return total
+
+# ✅ AB — type hints ke saath, padhne mein aasan
+from typing import List
+
+def calc_total(prices: List[float]) -&gt; float:
+    total: float = 0.0
+    for p in prices:
+        total += p
+    return total
+
+print(calc_total([10.5, 20.25, 5.25]))</pre>
+    <div class="out">36.0</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Type hint lagane se Python value check karta hai?</td><td>Nahi — hints sirf annotations hain, tools ke liye hain</td></tr>
+      <tr><td>2</td><td>Optional[int] ka matlab?</td><td>int YA None — "argument optional" nahi!</td></tr>
+      <tr><td>3</td><td>Walrus operator kya karta hai?</td><td>Assign aur return ek hi expression mein (Python 3.8+)</td></tr>
+      <tr><td>4</td><td><code>f"{x=}"</code> kya print karta hai?</td><td>Variable ka naam + value, dono</td></tr>
+      <tr><td>5</td><td>Dataclass kya-kya free deta hai?</td><td><code>__init__</code>, <code>__repr__</code>, <code>__eq__</code></td></tr>
+      <tr><td>6</td><td>Union[int, str] matlab?</td><td>Value int bhi ho sakti hai, str bhi</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:52%">Code</th><th>Answer</th></tr>
+      <tr><td><code>x = 7</code> → <code>print(f"{x=}")</code></td><td><code>x=7</code></td></tr>
+      <tr><td><code>nums = [1, 2]</code> → <code>print(f"{len(nums)=}")</code></td><td><code>len(nums)=2</code></td></tr>
+      <tr><td><code>data = [1, 2, 3]</code> → <code>if (n := len(data)) &gt; 5: ...</code> phir <code>print(n)</code></td><td><code>3</code> (n assign hua hi, sirf condition fail hui)</td></tr>
+      <tr><td><code>s1 = Student("A", 1)</code>, <code>s2 = Student("A", 1)</code> → <code>print(s1 == s2)</code> (dataclass)</td><td><code>True</code></td></tr>
+      <tr><td><code>print(double("Go"))</code> (Demo 3 wala double)</td><td><code>GoGo</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>def f(x: int) -&gt; str: return x</code> phir <code>f("a" * 3) + 1</code></td><td>str + int TypeError — hint todna aazaadi hai par bugs aise hi aate hain. Fix: types ka respect karo</td></tr>
+      <tr><td><code>List[int]</code> use kiya par typing import nahi kiya</td><td><code>NameError</code>. Fix: <code>from typing import List</code></td></tr>
+      <tr><td>Dataclass field bina type annotation ke: <code>name = "x"</code></td><td><code>TypeError</code> — dataclass fields ko annotation chahiye: <code>name: str</code></td></tr>
+      <tr><td><code>print(f"{x=}")</code> Python 3.7 pe</td><td>Literal braces print honge / kaam nahi — f-string <code>=</code> debug 3.8+ se hai</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 29 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What are type hints?</td><td>Annotations indicating expected types of variables, parameters and return values.</td></tr>
+      <tr><td>2</td><td>Does Python enforce type hints?</td><td>No — they are for readability and tooling (IDEs, type checkers like mypy).</td></tr>
+      <tr><td>3</td><td>What is Optional[int]?</td><td>A hint meaning the value can be an int or None.</td></tr>
+      <tr><td>4</td><td>What is the walrus operator?</td><td><code>:=</code> — an assignment expression that assigns and returns a value in one step (Python 3.8+).</td></tr>
+      <tr><td>5</td><td>What does <code>f"{x=}"</code> do?</td><td>Prints the variable name and its value together, e.g. <code>x=42</code>.</td></tr>
+      <tr><td>6</td><td>What is a dataclass?</td><td>A class decorated with <code>@dataclass</code> that auto-generates <code>__init__</code>, <code>__repr__</code> and <code>__eq__</code> from declared fields.</td></tr>
+      <tr><td>7</td><td>List[int] vs list?</td><td><code>List[int]</code> (from typing) says the list contains integers; plain <code>list</code> says nothing about contents.</td></tr>
+      <tr><td>8</td><td>Why refactor with type hints?</td><td>Better IDE autocomplete, fewer type bugs, self-documenting code.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">from typing import List, Dict, Optional
+from dataclasses import dataclass
+
+# Q1: Typed function — bade mein se chhote
+def find_max(numbers: List[int]) -&gt; int:
+    return max(numbers)
+print(find_max([4, 9, 2]))          # 9
+
+# Q2: Typed dict function
+def total_marks(marks: Dict[str, int]) -&gt; int:
+    return sum(marks.values())
+print(total_marks({"m": 80, "s": 90}))   # 170
+
+# Q3: Optional return
+def first_char(text: str) -&gt; Optional[str]:
+    if text:
+        return text[0]
+    return None
+print(first_char("Hello"))          # H
+print(first_char(""))               # None
+
+# Q4: Walrus — jab tak list khaali na ho
+items = [10, 20, 30]
+while (item := items.pop()) != 20:
+    print("Skipped:", item)
+print("Found:", item)
+# Skipped: 30 / Found: 20
+
+# Q5: Product dataclass
+@dataclass
+class Product:
+    name: str
+    price: float = 0.0
+
+    def discounted(self, percent: float) -&gt; float:
+        return self.price - self.price * percent / 100
+
+p = Product("Pen", 20.0)
+print(p.discounted(10))             # 18.0</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Function <b>is_even(n: int) -&gt; bool</b> — full type hints ke saath.</li>
+      <li><b>Dict[str, List[int]]</b> accept karne wala function — student ke subjects ki marks list ka average print kare.</li>
+      <li><b>Optional[str]</b> wala function likho jo list se pehla "Rahul" dhoonde, na mile toh None.</li>
+      <li>Walrus se: list mein se pop karte jao jab tak value 10 se badi hai (while loop).</li>
+      <li><b>Product</b> dataclass — name, price, quantity; ek method <code>total() -&gt; float</code>; do same Products compare karke True dikhao.</li>
+      <li><b>Bonus:</b> Day 25 ke fibonacci generator ko type hints ke saath rewrite karo.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">from typing import Dict, List, Optional, Iterator
+from dataclasses import dataclass
+
+# 1.
+def is_even(n: int) -&gt; bool:
+    return n % 2 == 0
+
+# 2.
+def averages(data: Dict[str, List[int]]) -&gt; None:
+    for name, marks in data.items():
+        print(name, sum(marks) / len(marks))
+averages({"Rahul": [80, 90], "Priya": [70, 100]})
+# Rahul 85.0 / Priya 85.0
+
+# 3.
+def find_rahul(names: List[str]) -&gt; Optional[str]:
+    for n in names:
+        if n == "Rahul":
+            return n
+    return None
+
+# 4. (pop() last se nikalta hai — list ulta rakhi hai)
+vals = [3, 8, 12, 15]
+while (v := vals.pop()) &gt; 10:
+    print("Popped:", v)
+print("Loop khatam, last value:", v)
+# Popped: 15 / Popped: 12 / Loop khatam, last value: 8
+
+# 5.
+@dataclass
+class Product:
+    name: str
+    price: float = 0.0
+    quantity: int = 0
+
+    def total(self) -&gt; float:
+        return self.price * self.quantity
+
+p1 = Product("Pen", 10.0, 5)
+p2 = Product("Pen", 10.0, 5)
+print(p1.total(), p1 == p2)   # 50.0 True
+
+# 6.
+def fibonacci(limit: int) -&gt; Iterator[int]:
+    a, b = 0, 1
+    while a &lt;= limit:
+        yield a
+        a, b = b, a + b</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Type hints kya aur kyu (sticker analogy)</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Function signatures (int, str, -&gt; return)</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Hints force nahi hote — live proof</span></label>
+    <label><input type="checkbox" data-id="c4"><span>List / Dict hints</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Optional (int ya None — confusion todo)</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Union</span></label>
+    <label><input type="checkbox" data-id="c7"><span>Walrus operator (:=) if + while</span></label>
+    <label><input type="checkbox" data-id="c8"><span>f-string debugging (=)</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Dataclass (repr + eq free)</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Dataclass with method</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Old code refactor with hints</span></label>
+    <label><input type="checkbox" data-id="c12"><span>Student Test</span></label>
+    <label><input type="checkbox" data-id="c13"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Optional wala confusion aaj hi todo — "Optional ka matlab argument optional nahi hota" board pe likhwa do, 90% students yahan galat hote hain.</div>
+  <div class="tip"><b>2.</b> add("Hi ", "?") wala proof zaroor karao — students ko lagta hai hints se error aayega. Reality dikhao.</div>
+  <div class="tip"><b>3.</b> Dataclass samjhane ke liye pehle normal class ka boilerplate likhwao (5 min), phir @dataclass se replace karo — farak eyes se dikhega.</div>
+  <div class="tip"><b>4.</b> Walrus ko shuru mein sirf if/while mein hi use karwao — comprehension mein paren lagana advanced baat hai.</div>
+  <div class="tip"><b>5.</b> f"{x=}" wala shortcut students sabse zyada pyaar karenge — debugging mein roz kaam aayega.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day28.html"><span class="dir">← PREV</span>Day 28: Multithreading &amp; Multiprocessing</a>
+    <a href="day30.html"><span class="dir">NEXT →</span>Day 30: Best Practices &amp; Clean Code</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 29 of 45 • Aaj se aapka Python modern hai ✨🔥</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d29-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

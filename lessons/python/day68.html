@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 68 — Mocking &amp; Patching — Testing External Dependencies | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day68.html">Day 68</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 68 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 68</div>
+    <h1>Mocking &amp; Patching — Testing External Dependencies</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🧪 Phase 13 — Testing &amp; Quality</span>
+      <span class="chip">🎯 Network/DB/API ko bina touch kiye tests chalana</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Problem: tests jo network/DB/API pe depend karte hain</td><td>Discussion + story</td></tr>
+    <tr><td>10–25 min</td><td><code>MagicMock</code> — fake object banana, <code>return_value</code></td><td>Live coding</td></tr>
+    <tr><td>25–45 min</td><td><code>patch()</code> — decorator aur context manager dono tarike</td><td>Live coding</td></tr>
+    <tr><td>45–60 min</td><td><code>side_effect</code> — exceptions aur sequence of returns</td><td>Live coding</td></tr>
+    <tr><td>60–75 min</td><td>Call verification — <code>assert_called_once_with</code>, <code>call_count</code></td><td>Live coding</td></tr>
+    <tr><td>75–85 min</td><td><code>patch.object</code> + kya mock kare, kya na kare</td><td>Discussion</td></tr>
+    <tr><td>85–90 min</td><td>Student Test + Homework</td><td>Written</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Problem pehle samjho — test kyu fail hota hai bina galti ke?</h3>
+    <div class="speak">"Socho tumne ek function likha jo weather API se temperature laata hai. Tumne uska test likha — aur test kabhi pass, kabhi fail. Kyu? Kyunki test ka result <b>tumhare code pe nahi, internet pe</b> depend karta hai. Server slow ho gaya, wifi chala gaya, API ne paise maang liye — tumhara test fail. Aisa test <b>flaky test</b> kehlata hai. Rule yaad rakho: <b>unit test mein sirf tumhara unit test hona chahiye, duniya nahi.</b>"</div>
+    <p><b>Analogy — stunt double 🎬:</b> Film mein jab khatarnak stunt hota hai, hero ki jagah stunt double aata hai — dikhne mein same, kaam wahi karta hai, lekin asli hero ko koi khatra nahi. Mock bhi wahi hai: asli API/DB ki jagah ek fake stand-in jo same tarah behave kare, par na network lage, na paisa lage, na data ude.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: MagicMock — sab kuch jaanne wala fake 🎭</h3>
+    <div class="speak">"<code>MagicMock()</code> ek <b>jaadugar ka fake object</b> hai — jo bhi usse maangoge, wo de dega. <code>mock.kuch_bhi_method()</code> call karo — chalega. Uska result badalna hai? <code>mock.method.return_value = ...</code> likh do. Aur sabse kamaal ki baat — wo <b>yaad rakhta hai</b> ki usse kaunsa method kitni baar, kaunse arguments ke saath call hua. Isliye hum check kar sakte hain ki tumhara code ne fake ko sahi baat bheji bhi ya nahi."</div>
+    <p>👉 Board pe likho: mock ke 3 kaam — (1) call hoga bina crash hue, (2) jo hum bolen wahi return karega, (3) apne calls ki yaad rakhega.</p>
+    <p>Ek live chhota experiment aur karwao: <code>m = MagicMock()</code> banao aur <code>m.totally_made_up_method()</code> call karo — kuch nahi hota, ek aur MagicMock return hota hai. Yahi mock ka "sab kuch jaanne wala" behaviour hai. Achha bhi hai (tests kabhi attribute error se nahi girti) aur khatarnak bhi (galat spelling wala method bhi chal jayega) — isliye verification likhna zaroori hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: patch — asli cheez ko stunt double se badalna 🔁</h3>
+    <div class="speak">"MagicMock khud banana ek kaam hai, lekin asli sawaal hai — <b>code ke andar jaane wale call ko fake se kaise badlein?</b> Iska jawab hai <code>patch()</code>. <code>@patch("weather.fetch_from_server")</code> likhne ka matlab: 'test ke dauraan jahan-jahan <code>weather</code> module ke andar <code>fetch_from_server</code> dikh raha hai, uski jagah mock laga do. Test khatam hote hi asli wapas.' Patch ke baad test function ko ek extra parameter milta hai — wahi mock."</div>
+    <div class="warn">⚠️ Sabse common mistake: patch <b>jahan define</b> hua hai wahan lagao, jahan use hota hai nahi. <code>from weather import fetch_from_server</code> agar test file mein kiya, toh <code>patch("weather.fetch_from_server")</code> nahi, us import ki jagah patch karna padega. Beginners yahan 90% phanste hain — "where to patch" ka sawal interview mein bhi aata hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: side_effect — jab fake ko acting aani ho 🎭</h3>
+    <div class="speak">"<code>return_value</code> ek hi jawab har baar deta hai. Lekin asli duniya mein pehli call fail, doosri succeed hoti hai. Wahan <code>side_effect</code> kaam aata hai — do cheezein kar sakta hai: (1) exception throw karwana, (2) values ki list dena — har call pe agla element return hoga. Retry logic test karne ke liye ye perfect hai: pehli call pe <code>ConnectionError</code>, doosri pe data."</div>
+    <pre class="src">mock_fetch.side_effect = ConnectionError("server 503")     # har call pe exception
+mock_fetch.side_effect = [ConnectionError("x"), {"temp": 28}]  # pehle fail, phir data
+mock_fetch.side_effect = lambda city: {"temp": 30}          # function bhi chal sakta hai</pre>
+    <p>👉 Teesri line ek hidden bonus hai — <code>side_effect</code> mein function de do toh wo arguments ke saath call hota hai aur uska return value mock ka jawab ban jaata hai. Dynamic fake banane ke liye ye best hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Verification — sirf return nahi, call bhi check karo 🕵️</h3>
+    <div class="speak">"Mock ka bonus talent: wo witness hai. <code>assert_called_once_with("Delhi")</code> bolta hai — 'mock exactly ek baar, exactly "Delhi" argument ke saath call hua hona chahiye'. Agar tumhara code 3 baar call kar deta hai ya galat argument bhejta hai, test fail. Ye sirf output check karne se aage ki baat hai — <b>behaviour</b> check ho raha hai."</div>
+    <div class="tip">🍬 Balance sikhaao: har cheez verify mat karo — <code>assert_called_once_with</code> har test mein daalne se tests brittle ho jaate hain. Sirf wahi calls verify karo jo function ka contract hain.</div>
+    <p>Ek example se samjhao: OTP function ka contract hai ki SMS "is number pe, is message ke saath" gaya — ye verify karna sahi hai. Lekin ye verify karna ki mock ka <code>send</code> method internally kya kiya — bekaar hai, wo mock ki implementation hai, tumhari nahi.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Kya mock karein, kya nahi — asli hoshiyari 🧭</h3>
+    <div class="speak">"Mocking ek chaku hai — galat use pe test ki value zero. Mock karo: network calls, database, file system (jab integration test nahi likh rahe), time, random numbers, aur third-party services jo paisa/limit khaati hain (SMS, payment). Mock <b>mat</b> karo: khud ka likha simple logic — usko mock karoge toh test toh pass hoga hi, kyunki tumne asli code ki jagah apni hi kalpana test ki. Golden line yaad rakhwao: <b>'Mock the things you don't own, test the things you do.'</b>"</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Test Double:</b> Ek fake object jo real dependency ki jagah test mein use hota hai (mock uski ek popular family hai).</li>
+      <li><b>MagicMock:</b> A fake object that records calls and returns configurable values for any attribute/method access.</li>
+      <li><b>Patching:</b> Temporarily replacing a real object/function/attribute with a mock — sirf test ke dauraan, phir automatic restore.</li>
+      <li><b>return_value:</b> Mock ke call ka fixed jawab.</li>
+      <li><b>side_effect:</b> Mock ke call ka behaviour — exception raise karna ya values ki sequence return karna.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Mock API Cheat Sheet</h3>
+    <table>
+      <tr><th>Attribute/Method</th><th>Kya karta hai</th></tr>
+      <tr><td><code>mock.method.return_value = x</code></td><td>Har call pe <code>x</code> return hoga</td></tr>
+      <tr><td><code>mock.method.side_effect = Exception("...")</code></td><td>Call pe exception throw hoga</td></tr>
+      <tr><td><code>mock.method.side_effect = [a, b]</code></td><td>Pehli call → <code>a</code>, doosri → <code>b</code></td></tr>
+      <tr><td><code>mock.method.assert_called_once_with(*args)</code></td><td>Exactly ek baar, ye arguments ke saath call hua?</td></tr>
+      <tr><td><code>mock.method.call_count</code></td><td>Kitni baar call hua</td></tr>
+      <tr><td><code>mock.method.call_args</code></td><td>Aakhri call ke arguments (<code>call(...)</code> form mein)</td></tr>
+      <tr><td><code>mock.method.called</code></td><td>Call hua ya nahi (bool)</td></tr>
+    </table>
+    <pre class="src"># patch ke 2 roop — dono yaad rakho
+@patch("module.function")              # decorator style
+def test_x(self, mock_fn): ...
+
+with patch("module.function") as mock_fn:   # context manager style
+    ...</pre>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Saath mein <code>weather.py</code> file rakho — yahi fake "external dependency" hai:</p>
+
+  <div class="card"><h3>Demo 0 – weather.py (har demo isko use karega)</h3>
+    <pre class="src"># weather.py — ye module ek external API ko call karta hai (socho: requests.get)
+API_KEY = "secret-key-123"
+
+def fetch_from_server(city):
+    # real duniya mein yahan network call hoti hai
+    raise ConnectionError("network down!")   # test ke waqt ye hamesha fail karega
+
+def get_temperature(city):
+    data = fetch_from_server(city)
+    return data["temp"]</pre>
+    <p>Bina mock ke <code>get_temperature("Delhi")</code> chalao:</p>
+    <div class="out">Traceback (most recent call last):<br>&nbsp;&nbsp;File "demo2_norun.py", line 2, in &lt;module&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;print(get_temperature("Delhi"))<br>&nbsp;&nbsp;File "weather.py", line 9, in get_temperature<br>&nbsp;&nbsp;&nbsp;&nbsp;data = fetch_from_server(city)<br>&nbsp;&nbsp;File "weather.py", line 6, in fetch_from_server<br>&nbsp;&nbsp;&nbsp;&nbsp;raise ConnectionError("network down!")<br>ConnectionError: network down!</div>
+    <p>👉 Ye dikhana zaroori hai — ab students ko samajh aayega ki mock kyu chahiye.</p>
+  </div>
+
+  <div class="card"><h3>Demo 1 – MagicMock ki basic acting</h3>
+    <pre class="src">from unittest.mock import MagicMock
+
+# socho: ye ek bahut mehnga API call hai
+payment_gateway = MagicMock()
+payment_gateway.charge.return_value = {"status": "success", "id": "TXN901"}
+
+result = payment_gateway.charge("USER1", 499)
+print(result)
+print("charge called?", payment_gateway.charge.called)
+print("call args:", payment_gateway.charge.call_args)</pre>
+    <div class="out">{'status': 'success', 'id': 'TXN901'}<br>charge called? True<br>call args: call('USER1', 499)</div>
+    <p>👉 Teen print teen talents dikhate hain: custom return, call ki yaad, arguments ki yaad. Koi payment asli mein nahi hua — phir bhi code ka poora flow chala.</p>
+    <p>Note karwao: <code>call_args</code> ka output <code>call('USER1', 499)</code> format mein aata hai — ye ek special tuple hai. Isko <code>mock.charge.call_args.args</code> se plain tuple bana sakte ho, aur <code>.kwargs</code> se keyword arguments milte hain.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – patch decorator: network ke bina test</h3>
+    <pre class="src"># test_demo2.py
+import unittest
+from unittest.mock import patch
+from weather import get_temperature
+
+class TestWeather(unittest.TestCase):
+    @patch("weather.fetch_from_server")
+    def test_temperature_returned(self, mock_fetch):
+        mock_fetch.return_value = {"temp": 31}
+        self.assertEqual(get_temperature("Delhi"), 31)
+        mock_fetch.assert_called_once_with("Delhi")
+
+if __name__ == "__main__":
+    unittest.main()</pre>
+    <div class="out">.<br>----------------------------------------------------------------------<br>Ran 1 test in 0.000s<br><br>OK</div>
+    <p>👉 Do cheezein ek saath check hui: (1) <code>get_temperature</code> ne mock ke data se sahi 31 nikala, (2) usne <code>fetch_from_server</code> ko exactly ek baar, "Delhi" ke saath call kiya. Internet off karke bhi ye test pass hoga — yahi mocking ka matlab hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – side_effect: pehle fail, phir success</h3>
+    <pre class="src"># test_demo3.py
+import pytest
+from unittest.mock import patch
+from weather import get_temperature
+
+def test_server_down_raises():
+    with patch("weather.fetch_from_server") as mock_fetch:
+        mock_fetch.side_effect = ConnectionError("server 503")
+        with pytest.raises(ConnectionError):
+            get_temperature("Mumbai")
+
+def test_side_effect_list_first_fails_then_succeeds():
+    with patch("weather.fetch_from_server") as mock_fetch:
+        mock_fetch.side_effect = [ConnectionError("try 1 fail"), {"temp": 28}]
+        results = []
+        for _ in range(2):
+            try:
+                results.append(get_temperature("Pune"))
+            except ConnectionError as e:
+                results.append(str(e))
+        assert results == ["try 1 fail", 28]</pre>
+    <div class="out">test_demo3.py::test_server_down_raises PASSED                            [ 50%]<br>test_demo3.py::test_side_effect_list_first_fails_then_succeeds PASSED   [100%]<br><br>============================== 2 passed in 0.01s ===============================</div>
+    <p>👉 Pehle test mein mock <b>hamesha</b> exception deta hai; doosre mein list se pehli call fail, doosri success — retry logic ka poora rehearsal bina server ke.</p>
+    <p>Dhyan do: list wale <code>side_effect</code> mein do calls ke baad list khatam ho jaati hai — teesri call pe <code>StopIteration</code> aayega. Isliye jitni calls test karni hai, utne elements hi do.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Call verification: OTP wala example</h3>
+    <pre class="src"># test_demo4.py
+import unittest
+from unittest.mock import MagicMock
+
+def send_otp(sms_service, phone):
+    sms_service.send(phone, "Your OTP is 4321")
+
+class TestNotifications(unittest.TestCase):
+    def test_otp_is_sent_to_correct_user(self):
+        sms = MagicMock()
+        send_otp(sms, "9876543210")
+        sms.send.assert_called_once_with("9876543210", "Your OTP is 4321")
+        self.assertEqual(sms.send.call_count, 1)
+
+if __name__ == "__main__":
+    unittest.main()</pre>
+    <div class="out">.<br>----------------------------------------------------------------------<br>Ran 1 test in 0.000s<br><br>OK</div>
+    <p>👉 Live mein ek cheez aur dikhao: <code>send_otp(sms, "1111")</code> likh kar run karo — <code>assert_called_once_with</code> fail hoga aur expected vs actual arguments dikhega. SMS company ko ek bhi message nahi gaya, phir bhi humne verify kar liya ki message sahi numbers pe jaata.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – patch.object: constant badalna</h3>
+    <pre class="src"># store.py
+DISCOUNT = 0.10
+
+def final_price(mrp):
+    return mrp * (1 - DISCOUNT)
+
+# test_demo5.py
+import unittest
+from unittest.mock import patch
+import store
+
+class TestFinalPrice(unittest.TestCase):
+    def test_default_discount(self):
+        self.assertEqual(store.final_price(500), 450.0)
+
+    def test_big_sale_discount(self):
+        with patch.object(store, "DISCOUNT", 0.25):
+            self.assertEqual(store.final_price(500), 375.0)
+        # patch ke bahar wapas original value
+        self.assertEqual(store.DISCOUNT, 0.10)
+
+if __name__ == "__main__":
+    unittest.main()</pre>
+    <div class="out">..<br>----------------------------------------------------------------------<br>Ran 2 tests in 0.000s<br><br>OK</div>
+    <p>👉 <code>patch.object(store, "DISCOUNT", 0.25)</code> — module ke constant ko temporarily badla, test ke bahar automatically wapas 0.10. Config-based behaviour test karne ka sabse saaf tareeka.</p>
+    <p>Ek aur design point: <code>test_default_discount</code> aur <code>test_big_sale_discount</code> alag-alag kyu hain? Kyunki ek test ek behaviour check karta hai — default rule alag hai, sale rule alag. Report mein bhi dono ka status alag dikhega.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <p><b>Q:</b> Mock aur fake object mein kya difference hai — khud ek simple class bana loon?<br>
+    <b style="color:var(--green)">A:</b> Chhote case mein haan, simple fake class kaafi hai. Lekin mock ka superpower hai <b>call recording</b> — kitni baar, kaunse arguments. Wo khud likhna tedious hai. Rule: return value chahiye toh fake class bhi chalegi; <b>verify karna hai ki call hui aur kaise hui</b> — wahan <code>MagicMock</code> jeet-ta hai.</p>
+
+    <p><b>Q:</b> Patch karne ke baad original function kabhi permanently badal toh nahi jaata?<br>
+    <b style="color:var(--green)">A:</b> Nahi. <code>patch</code> context manager / decorator hai — test (ya with-block) khatam hote hi wo original object wapas restore kar deta hai. Isliye test ke bahar ka code asli function hi dekhega.</p>
+
+    <p><b>Q:</b> <code>@patch</code> decorator mein mock parameter kis order mein aata hai?<br>
+    <b style="color:var(--green)">A:</b> Jo decorator <b>function ke sabse qareeb</b> ho (<code>def</code> ke theek upar wali line), uska mock <b>pehla</b> extra parameter banta hai — phir upar ki taraf. Yaad rakhne ka tareeka: "def ke paas wala pehle." Aur ek nuance: <code>@patch(target, new_value)</code> mein value dete hi koi mock parameter inject <b>nahi</b> hota — wo seedha value replace karta hai.</p>
+
+    <p><b>Q:</b> Kya hum requests library ko directly patch kar sakte hain — <code>patch("requests.get")</code>?<br>
+    <b style="color:var(--green)">A:</b> Technically haan, lekin behtar practice hai apne module ke through patch karna. Agar <code>weather.py</code> mein <code>import requests</code> hai toh <code>patch("weather.requests.get")</code> — kyunki <code>weather</code> ke namespace mein hi <code>requests</code> dikh raha hai. Global <code>patch("requests.get")</code> bhi chalta hai jab sab wahi module use karein, par "where to patch" ka asool yaad rakho.</p>
+
+    <p><b>Q:</b> Mocked tests pass ho gaye — kya mera integration bhi theek hai?<br>
+    <b style="color:var(--green)">A:</b> Nahi! Mock sirf unit level ki guarantee deta hai. Asli API ka response format alag ho sakta hai, DB ka schema badal sakta hai. Isliye projects mein <b>dono layers</b> hoti hain: fast mocked unit tests (roz chalte hain) + kam Integration tests jo asli services ko (dhire-dhire, scheduled) chalte hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:48%">Code / Situation</th><th>Answer</th></tr>
+      <tr><td><code>m = MagicMock()</code> → <code>m.anything()</code></td><td>Chal jaata hai — ek MagicMock return hota hai, koi error nahi</td></tr>
+      <tr><td><code>m.greet.return_value = "hi"</code> → <code>print(m.greet())</code></td><td><code>hi</code></td></tr>
+      <tr><td><code>m.greet.side_effect = ValueError("bad")</code> → <code>m.greet()</code></td><td><code>ValueError: bad</code> raise hoga</td></tr>
+      <tr><td><code>side_effect = [1, 2]</code>, teen baar call kiya</td><td>1, 2, phir <code>StopIteration</code> — list khatam</td></tr>
+      <tr><td><code>patch("weather.fetch_from_server")</code> lagaya, par test file mein <code>from weather import fetch_from_server</code> karke wahi naam use kiya</td><td>Asli function chala — patch ne <code>weather</code> module ka naam badla tha, tumhara import alag binding hai</td></tr>
+      <tr><td><code>mock.send.assert_called_once_with("x")</code> par do baar call hua</td><td>Fail — <code>Expected 'send' to be called once. Called 2 times.</code></td></tr>
+      <tr><td><code>@patch("mod.FEE", 50)</code> (value ke saath) lagayi</td><td>Koi mock parameter inject nahi hoga — seedha 50 set hoga, restore bhi automatic</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min — bina help ke)</h2>
+
+  <div class="card">
+    <h3>Theory + Practical — Total 10 marks</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:42%">Question</th><th>Model Answer</th><th style="width:10%">Marks</th></tr>
+      <tr><td>1</td><td>Mock kyu use karte hain — 2 reasons do.</td><td>(1) External dependencies (network/DB/API) test ko flaky/slow banati hain; (2) calls verify karna hota hai ki code ne dependency ko sahi use kiya.</td><td>2</td></tr>
+      <tr><td>2</td><td><code>return_value</code> vs <code>side_effect</code>?</td><td><code>return_value</code> har call pe same value; <code>side_effect</code> exception raise karta hai ya list ke elements ek-ek karke return karta hai.</td><td>2</td></tr>
+      <tr><td>3</td><td><code>mock_fetch.assert_called_once_with("Delhi")</code> kya check karta hai?</td><td>Mock exactly ek baar, exactly <code>"Delhi"</code> argument ke saath call hua tha.</td><td>2</td></tr>
+      <tr><td>4</td><td>Ek function do APIs call karta hai — dono ko patch karna hai. Kaise?</td><td>Do <code>@patch</code> decorators stack karo — mock parameters neeche se upar order mein aate hain.</td><td>2</td></tr>
+      <tr><td>5</td><td>Practical: <code>send_email(service, to)</code> ka test likho jo verify kare service ne ek baar <code>to</code> ke saath <code>deliver</code> call kiya.</td><td><code>service = MagicMock(); send_email(service, "a@b.com"); service.deliver.assert_called_once_with("a@b.com")</code></td><td>2</td></tr>
+    </table>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek <code>currency.py</code> banao jisme <code>get_usd_rate()</code> kisi "external service" (khud likha function jo random rate de) ko call kare — uska test <code>patch</code> se likho jisme rate fixed 83.0 ho.</li>
+      <li><code>retry_call(fn, times=3)</code> function likho jo fail hone pe dobara try kare — mock ke <code>side_effect</code> list se test karo: 2 fail, 3rd success.</li>
+      <li>OTP example ko expand karo: <code>send_otp</code> mein phone validation add karo (10 digit nahi toh <code>ValueError</code>) — aur dono paths ke tests likho (valid + invalid, invalid mein mock ko call <b>na</b> hua ye bhi verify karo <code>called is False</code> se).</li>
+      <li><code>patch.object</code> se apne kisi module ke constant (tax rate, discount) ko temporarily badal ke test likho.</li>
+      <li><b>Bonus:</b> Do functions wale module mein dono ko ek saath patch karo (stacked decorators) aur dono mocks ke <code>call_count</code> verify karo. Decorator ka order aur parameter ka order note karke likho.</li>
+    </ol>
+    <p class="sub">Submission: <code>homework_day68/</code> folder mein saari test files + ek <code>NOTES.txt</code> jisme teen cheezein likhi hon: (1) mock kab use kiya, (2) patch ka target kya tha aur kyu wahi, (3) verification kaunsi method se ki.</p>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solution Hint (Q2 — Teacher Reference)</h3>
+    <pre class="src"># retry.py
+def retry_call(fn, times=3):
+    last_error = None
+    for _ in range(times):
+        try:
+            return fn()
+        except ConnectionError as e:
+            last_error = e
+    raise last_error
+
+# test_retry.py
+import pytest
+from unittest.mock import MagicMock
+from retry import retry_call
+
+def test_succeeds_on_third_try():
+    flaky = MagicMock(side_effect=[ConnectionError("a"), ConnectionError("b"), "OK"])
+    assert retry_call(flaky) == "OK"
+    assert flaky.call_count == 3
+
+def test_all_attempts_fail():
+    flaky = MagicMock(side_effect=ConnectionError("server down"))
+    with pytest.raises(ConnectionError):
+        retry_call(flaky)
+    assert flaky.call_count == 3</pre>
+    <p>👉 Yaad dilwao: <code>MagicMock()</code> ko khud call karna bhi ek call hai — isliye <code>flaky.call_count</code> directly kaam karta hai.</p>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Flaky test ki problem samjhi aur bina mock ke fail hona dekha</span></label>
+    <label><input type="checkbox" data-id="c2"><span><code>MagicMock</code> ka <code>return_value</code> aur <code>call_args</code> khud try kiye</span></label>
+    <label><input type="checkbox" data-id="c3"><span><code>@patch</code> decorator se network function ko fake kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span><code>side_effect</code> se exception aur sequence dono test kiye</span></label>
+    <label><input type="checkbox" data-id="c5"><span><code>assert_called_once_with</code> aur <code>call_count</code> se verification likhi</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Kya mock karna chahiye / kya nahi — apne shabdon mein likha</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Demo 0 (bina mock ka crash) skip mat karo — problem na dikhe toh solution bekaar lagta hai. Wifi ka naam le ke bolo: "ye test tumhare ghar ke router pe depend karta tha."</div>
+  <div class="tip"><b>2.</b> "Where to patch" wali galti live karwao — galat target pe patch karke dekhwao ki test phir bhi asli function call karta hai. Ye 5 minute ka confusion aaj de dena, interview mein bach jayega.</div>
+  <div class="tip"><b>3.</b> Students ko yaad dilao: mock hata ke ek real integration test bhi likhna seekhna hai — dono skills ka combo hi complete testing hai.</div>
+  <div class="tip"><b>4.</b> Over-mocking ka ek live example dikhao: apna <code>add()</code> mock karke test likhwao aur poocho — "ye test kya pakad raha hai?" Jawab: kuch nahi. Tab golden line bolo.</div>
+  <div class="tip"><b>5.</b> Stacked decorators ka order confusion ek chhote demo mein hi clear kar do — do plain patches, dono mocks print karwao, naam mock ke andar dikhte hain (<code>name='API_KEY'</code>). 2 minute mein hamesha ke liye clear.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day67.html"><span class="dir">← PREV</span>Day 67: pytest — Fixtures, Parametrize, Better Assertions</a>
+    <a href="day69.html"><span class="dir">NEXT →</span>Day 69: Debugging Like a Pro — pdb, breakpoints, reading tracebacks</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 68 of 90 • Phase 13: Testing, Debugging &amp; Quality • Kal bugs ko pakadne wale tools haath mein 🕵️</footer>
+</div>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d68-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

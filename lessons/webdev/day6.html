@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 6 — CSS Introduction — Selectors, Colors, Specificity | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day6.html">Day 6</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 6 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 6</div>
+    <h1>CSS Introduction — Selectors, Colors, Specificity 🎨</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Beginner (HTML ke baad)</span>
+      <span class="chip">🎯 Selectors + Colors + Specificity clear karna</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>CSS kya hai? HTML vs CSS relationship</td><td>Discussion</td></tr>
+    <tr><td>10–20 min</td><td>CSS ko HTML se jodna — 3 tarike (inline, internal, external)</td><td>Board + Live setup</td></tr>
+    <tr><td>20–35 min</td><td>Selectors — element, class, id, group, universal</td><td>Live coding</td></tr>
+    <tr><td>35–50 min</td><td>Colors — names, hex, rgb(), hsl()</td><td>Live coding</td></tr>
+    <tr><td>50–70 min</td><td>Specificity aur Cascade — kaunsi rule jeetti hai?</td><td>Board + Demo</td></tr>
+    <tr><td>70–85 min</td><td>Practical styling + Test</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: CSS kya hai? 🏠</h3>
+    <div class="speak">"Socho ek ghar ban raha hai. HTML hai us ghar ki <b>deewarein, kamre, darwaze</b> — structure. CSS hai us ghar ka <b>paint, curtains, lighting</b> — look. Ghar bina paint ke bhi reh sakta hai, lekin sundar nahi lagta. Website bina CSS ke bhi chalti hai — lekin kaun dekhna chahega?"</div>
+    <p><b>CSS = Cascading Style Sheets.</b> Ye ek styling language hai jo batati hai ki HTML elements <b>kaise dikhenge</b> — color, size, spacing, layout, sab kuch.</p>
+    <p>👉 Ek line yaad karwao: <b>HTML = structure, CSS = style, JavaScript = behaviour.</b></p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: CSS syntax — Recipe jaisa 📝</h3>
+    <div class="speak">"CSS rule ek recipe jaisa hai. Kis cheez ko banani hai — wo <b>selector</b>. Kaise banani hai — wo <b>declaration</b>. Har declaration mein property aur value hoti hai, colon se alag, semicolon pe khatam."</div>
+    <pre class="src">selector {
+  property: value;
+}
+
+h1 {
+  color: crimson;
+}</pre>
+    <p>Board pe ye 3-part structure zaroor likhwao: <b>selector → property → value</b>. Students ko yaad rehta hai ki <code>;</code> har declaration ke baad lagana hai — ye sabse common mistake hai.</p>
+    <div class="warn">⚠️ <code>:</code> aur <code>;</code> ka confusion sabse zyada hota hai. Bol do: "colon = kya karna hai, semicolon = agla instruction shuru."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: CSS jodne ke 3 tarike 🔗</h3>
+    <ul>
+      <li><b>Inline:</b> tag ke andar hi <code>style="..."</code> — chhoti cheez ke liye, zyada use mat karo</li>
+      <li><b>Internal:</b> <code>&lt;style&gt;</code> tag <code>&lt;head&gt;</code> mein — ek page ke liye</li>
+      <li><b>External:</b> alag <code>style.css</code> file + <code>&lt;link&gt;</code> tag — <b>ye best practice hai</b></li>
+    </ul>
+    <div class="speak">"External CSS kyu best hai? Kyunki ek file badlo, poori website badal jaati hai. Jaise school ka dress code ek jagah likha hota hai — sab students wahi follow karte hain. Har student ke ghar alag-alag rule likhna pagalpan hoga, wahi inline styling hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Selectors — Target pakadna 🎯</h3>
+    <div class="speak">"Selector matlab — <b>kis element ko style karna hai</b>. Jaise class teacher kehti hai 'sab khade ho jao' — poore class ke liye. 'Rahul, khade ho' — sirf ek student ke liye. 'Monitor ki row, khade ho' — ek group ke liye. CSS selectors bhi yahi kaam karte hain."</div>
+    <ul>
+      <li><code>p { }</code> → <b>element selector</b> — sab <code>&lt;p&gt;</code> tags</li>
+      <li><code>.highlight { }</code> → <b>class selector</b> — jinke paas <code>class="highlight"</code> hai (dot zaroori!)</li>
+      <li><code>#main-title { }</code> → <b>id selector</b> — jiska <code>id="main-title"</code> hai (hash zaroori!)</li>
+      <li><code>h1, h2, p { }</code> → <b>group selector</b> — ek hi style kai elements pe</li>
+      <li><code>* { }</code> → <b>universal selector</b> — sab kuch</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: class vs id — Roll number vs School bag 🎒</h3>
+    <div class="speak">"<b>class ek school bag ka pattern hai</b> — same bag kai bachcho ke paas ho sakta hai. <b>id roll number hai</b> — poore school mein sirf ek hi bachche ka. Isliye class ek page mein kai baar use hoti hai, id sirf ek baar."</div>
+    <p>Practical rule do: <b>90% kaam class se karo</b>, id sirf tab jab element sach mein unique ho (jaise page ka main heading ya ek specific section).</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Specificity — Kaun jeetega? ⚖️</h3>
+    <div class="speak">"Ab sabse interesting sawaal — agar ek hi element pe do rules lage hon toh kaunsa chalega? Socho <b>sarkari orders</b>: class teacher bolti hai 'khelne jao', principal bolte hain 'class mein raho' — principal ki baat maani jayegi, kyunki unki <b>power zyada</b> hai. CSS mein bhi rules ki power alag-alag hoti hai."</div>
+    <p>Power ka order (kam se zyada):</p>
+    <ol>
+      <li>Universal selector <code>*</code> — sabse kamzor</li>
+      <li>Element selector <code>p</code></li>
+      <li>Class selector <code>.box</code></li>
+      <li>Id selector <code>#box</code></li>
+      <li>Inline style <code>style="..."</code> — sabse zyada powerful</li>
+    </ol>
+    <p>Agar power bhi same ho, toh jo rule <b>baad mein likha</b> hai wo jeetega — isi ko <b>cascade</b> kehte hain.</p>
+    <div class="tip">🍬 Memory trick: <b>I-E-C-U</b> → Inline &gt; Id &gt; Class &gt; Element. Yaad rakho "Important Elephants Can't Underestimate".</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: DevTools — Inspector ka chashma 🔎</h3>
+    <div class="speak">"Aaj se tumhara sabse bada dost browser ka <b>Inspect</b> hai. Kisi bhi element pe right click → Inspect. Right side mein uske saare CSS rules dikhenge — kaunsi rule lagi, kaunsi cross ho gayi (specificity haar gayi), sab transparent. Ye ek X-ray machine hai website ki."</div>
+    <ul>
+      <li><b>Elements tab:</b> HTML structure + selected element ke styles</li>
+      <li><b>Crossed-out rules:</b> jo rules likhe toh gaye lekin specificity mein haar gaye</li>
+      <li><b>Live editing:</b> color badlo, width badlo — turant dikhega (save nahi hota, experiment ke liye hai)</li>
+    </ul>
+    <p>Har student ko abhi ek element inspect karwa do — ye skill aage har day pe kaam aayegi.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>CSS:</b> Cascading Style Sheets — ek styling language jo decide karti hai ki HTML elements screen pe kaise dikhein.</li>
+      <li><b>Selector:</b> CSS rule ka wo hissa jo batata hai kaunse HTML element pe style apply hoga.</li>
+      <li><b>Declaration:</b> Ek property-value pair, jaise <code>color: red;</code></li>
+      <li><b>Specificity:</b> Jab ek element pe multiple rules hon, toh kaunsa rule apply hoga — iski priority ka system.</li>
+      <li><b>Cascade:</b> Same specificity ke rules mein jo baad mein likha/declare hua, wahi apply hota hai.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Selectors Cheat Sheet + Specificity Order</h3>
+    <table>
+      <tr><th>Selector</th><th>Syntax</th><th>Meaning</th><th>Power</th></tr>
+      <tr><td>Universal</td><td><code>* { }</code></td><td>Sab elements</td><td>Sabse kam</td></tr>
+      <tr><td>Element</td><td><code>p { }</code></td><td>Sab <code>&lt;p&gt;</code> tags</td><td>Kam</td></tr>
+      <tr><td>Class</td><td><code>.box { }</code></td><td><code>class="box"</code> wale (multiple allowed)</td><td>Zyada</td></tr>
+      <tr><td>Id</td><td><code>#top { }</code></td><td><code>id="top"</code> wala (sirf ek allowed)</td><td>Aur zyada</td></tr>
+      <tr><td>Inline</td><td><code>style="..."</code></td><td>Tag ke andar likha style</td><td>Sabse zyada</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Color Formats Table</h3>
+    <table>
+      <tr><th>Format</th><th>Example</th><th>Note</th></tr>
+      <tr><td>Name</td><td><code>red</code>, <code>teal</code></td><td>~140 predefined names, yaad rakhna mushkil</td></tr>
+      <tr><td>Hex</td><td><code>#ff0000</code>, <code>#f00</code></td><td>6 digits: pehle 2 red, phir green, phir blue</td></tr>
+      <tr><td>rgb()</td><td><code>rgb(255, 0, 0)</code></td><td>Har color 0–255</td></tr>
+      <tr><td>hsl()</td><td><code>hsl(0, 100%, 50%)</code></td><td>Hue, Saturation, Lightness — adjust karna aasan</td></tr>
+    </table>
+    <p><b>Hex trick:</b> <code>#000000</code> = black (sab zero = kuch nahi), <code>#ffffff</code> = white (sab full). <code>rgb(0,0,0)</code> black, <code>rgb(255,255,255)</code> white.</p>
+  </div>
+
+  <div class="card">
+    <h3>D. Aaj ki 5 Common Mistakes (board pe likhwao)</h3>
+    <ol>
+      <li>Class selector se <b>dot</b> bhool jaana — <code>note { }</code> ❌, <code>.note { }</code> ✅</li>
+      <li>Declaration ke baad <b>semicolon</b> miss karna — <code>color: red</code> ❌, <code>color: red;</code> ✅</li>
+      <li>Ek hi <b>id do baar</b> use karna — HTML chal jayega lekin CSS/JS mein confusion hoga</li>
+      <li>External CSS ka <b>link tag galat path</b> pe dena — <code>href="style.css"</code> tabhi chalega jab file same folder mein ho</li>
+      <li>Sochna ki CSS likhne se <b>HTML structure</b> badal jaata hai — CSS sirf look badalta hai, structure nahi</li>
+    </ol>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo. Har demo ke liye ek <code>index.html</code> + <code>style.css</code> bana lo.</p>
+
+  <div class="card"><h3>Demo 1 – Pehla CSS: External file jodna</h3>
+    <pre class="src">&lt;!-- index.html --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Welcome to PyHero&lt;/h1&gt;
+  &lt;p&gt;Mera pehla styled paragraph.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+/* style.css */
+h1 {
+  color: crimson;
+}
+p {
+  color: gray;
+}</pre>
+    <div class="out">Heading "Welcome to PyHero" bade size mein <b>crimson (dark red)</b> color mein dikhegi. Paragraph normal size mein <b>gray</b> color mein. Baaki sab default jaisa.</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Class aur Id selectors</h3>
+    <pre class="src">&lt;p class="note"&gt;Ye ek note hai.&lt;/p&gt;
+&lt;p class="note"&gt;Ye dusra note hai.&lt;/p&gt;
+&lt;p id="special"&gt;Ye special paragraph hai.&lt;/p&gt;
+
+.note {
+  background-color: lightyellow;
+}
+#special {
+  color: white;
+  background-color: darkgreen;
+}</pre>
+    <div class="out">Dono "note" paragraphs pe <b>light yellow background</b>. "special" paragraph pe <b>white text, dark green background</b> — sirf wahi ek element, kyunki id unique hai.</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Group aur Universal selector</h3>
+    <pre class="src">h1, h2, h3 {
+  font-family: Arial, sans-serif;
+  color: navy;
+}
+
+* {
+  margin: 0;
+}</pre>
+    <div class="out">Teeno headings (h1, h2, h3) ab <b>navy blue</b> aur Arial font mein dikhengi. <code>* { margin: 0; }</code> se har element ka default outer spacing hat jaata hai — pages ab browser ke default gap ke bina chipke hue dikhte hain.</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Ek color, chaar tarike</h3>
+    <pre class="src">.c1 { color: tomato; }
+.c2 { color: #ff6347; }
+.c3 { color: rgb(255, 99, 71); }
+.c4 { color: hsl(9, 100%, 64%); }</pre>
+    <div class="out">Charo classes wale text <b>bilkul same shade of tomato red</b> dikhenge — chaaron formats alag hain, result same hai. Students ko bol do: "ye proof hai ki formats sirf likhne ka tareeka hain, color wahi hai."</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Specificity battle (wow moment) 🤯</h3>
+    <pre class="src">&lt;p id="msg" class="warn"&gt;Kaunsa color?&lt;/p&gt;
+
+p        { color: black; }   /* power kam */
+.warn    { color: orange; }  /* power zyada */
+#msg     { color: blue; }    /* power sabse zyada (inline ke alawa) */</pre>
+    <div class="out">Text <b>blue</b> dikhega. Teen rules same element pe lage, lekin id selector ki power sabse zyada hai. Ab inline add karke dikhao: <code>style="color: red;"</code> — ab text <b>red</b> ho jayega. Ye live switch students ko hamesha yaad rehta hai.</div>
+    <div class="speak">"Dekha? Teen orders aaye — element ne kaha black, class ne kaha orange, id ne kaha blue. Id jeet gaya. Phir principal (inline style) aa gaye — sabki baat band, red final."</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>CSS ka full form aur kaam kya hai?</td><td>Cascading Style Sheets — HTML elements ki styling (look) ke liye</td></tr>
+      <tr><td>2</td><td>class aur id mein main difference?</td><td>Class ek page mein kai baar use ho sakti hai, id sirf ek baar</td></tr>
+      <tr><td>3</td><td>Class selector se pehle kya lagta hai? Id se pehle?</td><td>Class ke liye <code>.</code> (dot), id ke liye <code>#</code> (hash)</td></tr>
+      <tr><td>4</td><td>External CSS kyu prefer karte hain?</td><td>Ek file se poori website control hoti hai — code reusable aur saaf rehta hai</td></tr>
+      <tr><td>5</td><td>Specificity order kya hai?</td><td>Inline &gt; Id &gt; Class &gt; Element &gt; Universal</td></tr>
+      <tr><td>6</td><td>Do rules ki power same ho toh?</td><td>Cascade — jo baad mein likha hai wo apply hota hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>p { color: red; } p { color: green; }</code></td><td>Paragraph <b>green</b> — same power, baad wala jeeta</td></tr>
+      <tr><td><code>.a { color: red; } p { color: blue; }</code> pe <code>&lt;p class="a"&gt;</code></td><td><b>Red</b> — class &gt; element</td></tr>
+      <tr><td><code>#x { color: red; } .a { color: blue; }</code> pe <code>&lt;p id="x" class="a"&gt;</code></td><td><b>Red</b> — id &gt; class</td></tr>
+      <tr><td><code>&lt;p style="color: green;"&gt;</code> + <code>#x { color: red; }</code></td><td><b>Green</b> — inline sabse powerful</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>p { color red; }</code></td><td>Property aur value ke beech <b>colon</b> missing — <code>color: red;</code></td></tr>
+      <tr><td><code>.note { color: red }</code></td><td>Chalega, lekin aadat buri — aakhri declaration ke baad bhi <b>semicolon</b> likho</td></tr>
+      <tr><td><code>#main { color: red; }</code> par HTML mein <code>class="main"</code></td><td>Selector match nahi hoga — HTML mein <code>id="main"</code> chahiye ya CSS mein <code>.main</code></td></tr>
+      <tr><td><code>font-family: Comic Sans MS;</code></td><td>Multi-word font <b>quotes</b> mein — <code>"Comic Sans MS"</code></td></tr>
+      <tr><td>style.css likha, lekin browser mein koi change nahi</td><td><code>&lt;link&gt;</code> tag missing ya path galat — head mein <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> check karo, phir hard refresh (Ctrl+Shift+R)</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 6 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Test Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:38%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is CSS?</td><td>Cascading Style Sheets — a styling language that controls how HTML elements look (colors, sizes, spacing, layout).</td></tr>
+      <tr><td>2</td><td>CSS ko HTML se jodne ke 3 tarike likho.</td><td>Inline (<code>style</code> attribute), Internal (<code>&lt;style&gt;</code> tag in head), External (<code>&lt;link rel="stylesheet"&gt;</code> with a .css file).</td></tr>
+      <tr><td>3</td><td>class selector aur id selector ka syntax likho.</td><td>Class: <code>.name { }</code>, Id: <code>#name { }</code></td></tr>
+      <tr><td>4</td><td>Specificity ka order batao.</td><td>Inline &gt; Id &gt; Class &gt; Element &gt; Universal selector.</td></tr>
+      <tr><td>5</td><td><code>#ff0000</code> kaunsa color hai?</td><td>Red — red component full (ff = 255), green aur blue zero.</td></tr>
+    </table>
+    <p><b>Total: 10 marks</b> (Q1=1, Q2=3, Q3=2, Q4=3, Q5=1)</p>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek <code>index.html</code> + <code>style.css</code> banao jismein heading, do paragraphs aur ek list ho. External CSS se style karo.</li>
+      <li>Teen paragraphs ko ek hi <b>class</b> se same background do, aur ek paragraph ko <b>id</b> se alag color do.</li>
+      <li>Ek hi color ko <b>naam, hex, rgb()</b> — teeno tarike se likho aur prove karo ki output same hai.</li>
+      <li>Ek page banao jisme element, class aur id — teeno rules ek hi <code>&lt;h1&gt;</code> pe lage hon. Comment mein likho kaunsa color final aaya aur kyu.</li>
+      <li><b>Bonus:</b> <code>hsl()</code> format explore karo — hue value 0 se 360 tak badalte hue ek rainbow wale 6 headings banao (har heading alag hue).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">/* 1-2. Basic page: class + id styling */
+h1 {
+  color: navy;
+  font-family: Arial, sans-serif;
+}
+p.info {                 /* class — kai paragraphs pe lagegi */
+  background-color: lightyellow;
+  padding: 8px;
+}
+#footer-note {           /* id — sirf ek element */
+  color: white;
+  background-color: #222;
+}
+
+/* 3. Ek color, teen tarike (same result) */
+.a { color: teal; }
+.b { color: #008080; }
+.c { color: rgb(0, 128, 128); }
+
+/* 4. Specificity battle — final color BLUE aayega */
+h1        { color: black; }   /* element  */
+.title    { color: green; }   /* class    */
+#main-h1  { color: blue; }    /* id — WINNER */
+
+/* Bonus: rainbow headings (hsl hue 0 se 360) */
+.r1 { color: hsl(0,   80%, 50%); }  /* red    */
+.r2 { color: hsl(60,  80%, 50%); }  /* yellow */
+.r3 { color: hsl(120, 80%, 50%); }  /* green  */
+.r4 { color: hsl(180, 80%, 50%); }  /* cyan   */
+.r5 { color: hsl(240, 80%, 50%); }  /* blue   */
+.r6 { color: hsl(300, 80%, 50%); }  /* purple */</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>CSS ko external file se HTML se joda</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Element, class, id — teeno selectors ka demo khud likha</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Ek color ko hex aur rgb() dono se likha</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Specificity battle ka demo khud run kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Group selector aur universal selector try kiye</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student test 10 mein se 7+ score kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Specificity ko zaroor live "battle" ki tarah dikhao — rules ko ek ke upar ek likho aur students se pehle poocho "kaun jeetega", phir refresh karke answer dikhao.</div>
+  <div class="tip"><b>2.</b> Inline styling ko turant mat bura kehna — pehle dikhao ki wo kaam karti hai, phir samjhao ki badi websites mein wo kyu maintain nahi hoti.</div>
+  <div class="tip"><b>3.</b> Students ko browser mein <b>right click → Inspect</b> sikhana shuru kar do — Elements panel mein styles dikhana aaj hi karwa lo, aage har day kaam aayega.</div>
+  <div class="tip"><b>4.</b> Hex colors ki "ghanti" #000 aur #fff se shuru karo — black/white pakka samajh aata hai, phir beech ke colors explore karwao.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day5.html"><span class="dir">← PREV</span>Day 5: Semantic HTML, SEO Basics + Project</a>
+    <a href="day7.html"><span class="dir">NEXT →</span>Day 7: Box Model, Display aur Positioning</a>
+  </div>
+
+  <footer>🎨 PyHero Web Dev • Day 6 of 30 • Kal "Box Model" ka parcel wala demo ready rakhna 📦</footer>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d6-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

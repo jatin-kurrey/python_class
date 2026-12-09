@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 36 — Data Analysis Mini Project  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day36.html">Day 36</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 36 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 36</div>
+    <h1>Data Analysis Mini Project — Sales Report 🏆</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🧠 Level: Day 31–35 sab chahiye</span>
+      <span class="chip">🎯 Load → Clean → Analyze → Chart → Insights</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#dataset">📁 Dataset</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#steps">💻 Project Steps (Full Code)</a>
+    <a href="#insights">💡 Insights</a>
+    <a href="#extensions">🚀 Extensions</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Project brief + Day 31–35 quick recap</td><td>Discussion</td></tr>
+    <tr><td>10–20 min</td><td>Sample <code>sales.csv</code> banao + Step 1: Load &amp; Inspect</td><td>Live coding</td></tr>
+    <tr><td>20–35 min</td><td>Step 2: Clean (missing, duplicates, dtypes, new columns)</td><td>Live coding</td></tr>
+    <tr><td>35–60 min</td><td>Step 3–5: Teen sawaal — top products, monthly revenue, city-wise</td><td>Live coding</td></tr>
+    <tr><td>60–80 min</td><td>Step 6: Charts (bar + line + bar)</td><td>Live coding</td></tr>
+    <tr><td>80–90 min</td><td>Step 7: Insights likhna + savefig</td><td>Discussion</td></tr>
+    <tr><td>90–110 min</td><td>Student apne pe se poora project dohraye</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Extension ideas + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <div class="warn">⚠️ Requirements: <code>pip install numpy pandas matplotlib seaborn</code>. <code>sales.csv</code> aur <code>project.py</code> ek hi folder mein. Ye 4 din ka combined use hai — kahin atko toh Day 33–35 wapas dekho.</div>
+
+  <!-- 2. DATASET -->
+  <h2 class="sec" id="dataset">2️⃣ Sample Dataset — sales.csv</h2>
+  <p class="sub">Notepad mein ye file banao (12 orders, 4 mahine, 3 cities, 3 products):</p>
+
+  <div class="card">
+    <pre class="src">date,product,city,quantity,price
+2025-01-05,Laptop,Delhi,1,55000
+2025-01-12,Phone,Delhi,2,20000
+2025-01-20,Laptop,Mumbai,1,55000
+2025-02-03,Phone,Pune,3,20000
+2025-02-14,Tablet,Delhi,2,15000
+2025-02-21,Laptop,Delhi,2,55000
+2025-03-02,Tablet,Mumbai,4,15000
+2025-03-15,Phone,Delhi,1,20000
+2025-03-28,Laptop,Pune,1,55000
+2025-04-06,Tablet,Delhi,3,15000
+2025-04-18,Phone,Mumbai,2,20000
+2025-04-25,Laptop,Delhi,1,55000</pre>
+    <p>📌 Har row = ek order. <b>revenue</b> column hum khud banayenge = <code>quantity × price</code>. Date column string mein aata hai — use <code>datetime</code> banayenge, taaki month nikaal sakein.</p>
+  </div>
+
+  <!-- 3. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">3️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Project ka Roadmap — Analyst ka Flight Plan ✈️</h3>
+    <div class="speak">"Aaj tum pehli baar <b>end-to-end data analyst</b> bano ge. 7 steps yaad rakho — Load, Clean, Sawaal, Sawaal, Sawaal, Chart, Insight. Data analyst ka 90% kaam inhi 7 kadam mein hota hai. Bade project mein bas har step lamba ho jata hai — pattern yahi rehta hai."</div>
+    <table>
+      <tr><th>Step</th><th>Kya karenge</th><th>Kaunsa tool</th></tr>
+      <tr><td>1. Load</td><td>CSV → DataFrame</td><td><code>read_csv</code>, <code>head</code>, <code>info</code></td></tr>
+      <tr><td>2. Clean</td><td>Missing/duplicates, dtypes, naye columns</td><td><code>isnull</code>, <code>dropna</code>, <code>to_datetime</code></td></tr>
+      <tr><td>3–5. Analyze</td><td>Teen business sawaal</td><td><code>groupby</code>, <code>sort_values</code></td></tr>
+      <tr><td>6. Visualize</td><td>3 charts</td><td>Matplotlib</td></tr>
+      <tr><td>7. Insights</td><td>Story likhna</td><td>Plain Hinglish 😄</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Sawaal Pehle, Code Baad Mein ❓</h3>
+    <div class="speak">"Sabse badi galti — pehle code likhna. Analyst pehle <b>sawaal</b> banata hai: 'Sabse zyada paisa kis product se aaya?', 'Kaunsa mahina best tha?', 'Kaunsi city aage hai?' — phir code sirf jawab dene ka zariya hai. Aaj teen sawaal solve karenge, tum homework mein naye sawaal banaoge."</div>
+  </div>
+
+  <!-- 4. PROJECT STEPS -->
+  <h2 class="sec" id="steps">4️⃣ Project Steps — Full Code + Expected Output</h2>
+  <p class="sub">Ek hi file <code>project.py</code> mein step-by-step banao — har step ke baad run karke output check karo:</p>
+
+  <div class="card"><h3>Step 1: Load &amp; Inspect</h3>
+    <pre class="src">import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("sales.csv")
+
+print("=== SHAPE ===")
+print(df.shape)
+print("\n=== HEAD ===")
+print(df.head())
+print("\n=== INFO ===")
+df.info()</pre>
+    <pre class="out">=== SHAPE ===
+(12, 5)
+
+=== HEAD ===
+        date product    city  quantity  price
+0  2025-01-05  Laptop   Delhi         1  55000
+1  2025-01-12   Phone   Delhi         2  20000
+2  2025-01-20  Laptop  Mumbai         1  55000
+3  2025-02-03   Phone    Pune         3  20000
+4  2025-02-14  Tablet   Delhi         2  15000
+
+=== INFO ===
+&lt;class 'pandas.core.frame.DataFrame'&gt;
+RangeIndex: 12 entries, 0 to 11
+Data columns (total 5 columns):
+ #   Column    Non-Null Count  Dtype 
+---  ------    --------------  ----- 
+ 0   date      12 non-null     object
+ 1   product   12 non-null     object
+ 2   city      12 non-null     object
+ 3   quantity  12 non-null     int64 
+ 4   price     12 non-null     int64 
+dtypes: int64(2), object(3)</pre>
+    <p>📌 Dhyaan do — <code>date</code> ka dtype <b>object</b> hai (string). Ise Step 2 mein fix karenge.</p>
+  </div>
+
+  <div class="card"><h3>Step 2: Clean — Data ki Safai</h3>
+    <pre class="src"># 2a. Missing values check
+print("Missing:\n", df.isnull().sum())
+
+# 2b. Duplicates check
+print("Duplicates:", df.duplicated().sum())
+
+# 2c. Date ko datetime banao
+df["date"] = pd.to_datetime(df["date"])
+
+# 2d. Naye columns
+df["revenue"] = df["quantity"] * df["price"]
+df["month"] = df["date"].dt.strftime("%Y-%m")
+
+print(df[["date", "revenue", "month"]].head())</pre>
+    <pre class="out">Missing:
+ date        0
+product     0
+city        0
+quantity    0
+price       0
+dtype: int64
+Duplicates: 0
+        date  revenue  month
+0 2025-01-05    55000  2025-01
+1 2025-01-12    40000  2025-01
+2 2025-01-20    55000  2025-01
+3 2025-02-03    60000  2025-02
+4 2025-02-14    30000  2025-02</pre>
+    <div class="speak">"Sample data mein missing nahi mila — par check <b>hamesha</b> karo, asli data mein zaroor milega. Date ab datetime hai. Aur dekho — 'YYYY-MM' string sort karne pe calendar order hi aata hai, isliye month aise banaya."</div>
+  </div>
+
+  <div class="card"><h3>Step 3: Q1 — Top Products (Revenue ke hisaab se)</h3>
+    <pre class="src">top_products = df.groupby("product")["revenue"].sum().sort_values(ascending=False)
+print(top_products)
+print("\nTop product share:", round(top_products.iloc[0] / df["revenue"].sum() * 100, 1), "%")</pre>
+    <pre class="out">product
+Laptop    330000
+Phone     160000
+Tablet    135000
+Name: revenue, dtype: int64
+
+Top product share: 58.4 %</pre>
+  </div>
+
+  <div class="card"><h3>Step 4: Q2 — Monthly Revenue (Trend)</h3>
+    <pre class="src">monthly = df.groupby("month")["revenue"].sum()
+print(monthly)
+print("\nBest month :", monthly.idxmax(), "=", monthly.max())
+print("Worst month:", monthly.idxmin(), "=", monthly.min())</pre>
+    <pre class="out">month
+2025-01    150000
+2025-02    200000
+2025-03    135000
+2025-04    140000
+Name: revenue, dtype: int64
+
+Best month : 2025-02 = 200000
+Worst month: 2025-03 = 135000</pre>
+  </div>
+
+  <div class="card"><h3>Step 5: Q3 — City-wise Sales</h3>
+    <pre class="src">city_sales = df.groupby("city")["revenue"].sum().sort_values(ascending=False)
+print(city_sales)
+
+orders = df["city"].value_counts()
+print("\nOrders per city:")
+print(orders)</pre>
+    <pre class="out">city
+Delhi     355000
+Mumbai    155000
+Pune      115000
+Name: revenue, dtype: int64
+
+Orders per city:
+Delhi     7
+Mumbai    3
+Pune      2
+Name: city, dtype: int64</pre>
+    <p>📌 Delhi 7 orders se 355000 laayi — average order Delhi mein ≈ 50714. Pune mein sirf 2 orders — wahan growth ka mauka hai!</p>
+  </div>
+
+  <div class="card"><h3>Step 6: Charts — Report ka Chehra 📊</h3>
+    <pre class="src"># Chart 1: Top products (bar)
+plt.figure(figsize=(10, 6))
+
+plt.subplot(2, 1, 1)
+plt.bar(top_products.index, top_products.values, color="steelblue")
+plt.title("Revenue by Product")
+plt.ylabel("Revenue (Rs)")
+
+# Chart 2: Monthly trend (line)
+plt.subplot(2, 1, 2)
+plt.plot(monthly.index, monthly.values, marker="o", color="green", label="Revenue")
+plt.title("Monthly Revenue Trend")
+plt.xlabel("Month")
+plt.ylabel("Revenue (Rs)")
+plt.legend()
+plt.grid(True)
+
+plt.tight_layout()
+plt.savefig("report1.png")     # report ke liye file bhi save!
+plt.show()
+
+# Chart 3: City-wise (bar) — alag window
+plt.bar(city_sales.index, city_sales.values, color="coral")
+plt.title("Revenue by City")
+plt.ylabel("Revenue (Rs)")
+plt.savefig("report2.png")
+plt.show()</pre>
+    <div class="out">📊 Chart window 1 (report1.png bhi banegi): Upar 3 bars — Laptop sabse uncha. Neeche line: Feb peak (200k), Mar dip (135k).
+📊 Chart window 2 (report2.png): Delhi ki bar sabse unchi — 355000.</div>
+  </div>
+
+  <!-- 5. INSIGHTS -->
+  <h2 class="sec" id="insights">5️⃣ Step 7: Insights — Data ki Kahani</h2>
+
+  <div class="card">
+    <pre class="src">print("========== FINAL REPORT ==========")
+print("Total revenue :", df["revenue"].sum())
+print("Total orders  :", len(df))
+print("Avg order     :", round(df["revenue"].mean(), 2))
+print("Best product  :", top_products.idxmax())
+print("Best month    :", monthly.idxmax())
+print("Best city     :", city_sales.idxmax())</pre>
+    <pre class="out">========== FINAL REPORT ==========
+Total revenue : 565000
+Total orders  : 12
+Avg order     : 47083.33
+Best product  : Laptop
+Best month    : 2025-02
+Best city     : Delhi</pre>
+  </div>
+
+  <div class="card">
+    <h3>✍️ Written Insights (student ko aise hi likhwao)</h3>
+    <ol>
+      <li><b>Laptop hero hai:</b> 58.4% revenue sirf Laptop se aaya — stock aur marketing pe focus yahin badhao.</li>
+      <li><b>February peak, March dip:</b> Feb mein 200000 (ek bada Laptop order bhi tha). March mein 135000 — Tablet zyada bika par Paisa kam aaya. March mein discount strategy socho.</li>
+      <li><b>Delhi = 63% revenue</b> (355000/565000), par Pune mein sirf 2 orders — Pune expansion ka mauka hai.</li>
+      <li><b>Tablet volume vs value:</b> Tablet ke 9 units bikt hain par revenue sabse kam — high-volume-low-value category.</li>
+    </ol>
+    <div class="tip">🍬 Analyst ki test: "So what?" — har point ke baad ye poocho. "Laptop best hai" → "So what?" → "Toh Laptop ka stock badhao aur bundle offers do." Tab insight bana.</div>
+  </div>
+
+  <!-- 6. EXTENSIONS -->
+  <h2 class="sec" id="extensions">6️⃣ Extension Ideas — Jo Tez Hai Wo Aage Badhe 🚀</h2>
+
+  <div class="card">
+    <ol>
+      <li><b>Naya sawaal:</b> Har product ka <b>quantity-wise</b> sale (revenue nahi) — kaunsa product <b>sabse zyada baar</b> bika?</li>
+      <li><b>Seaborn boxplot:</b> <code>sns.boxplot(x="product", y="revenue", data=df)</code> — kis product mein outlier orders hain?</li>
+      <li><b>Heatmap:</b> <code>df[["quantity", "price", "revenue"]].corr()</code> — quantity aur revenue ka rishta kitna strong hai?</li>
+      <li><b>Apply:</b> <code>df["category"] = df["revenue"].apply(lambda r: "BIG" if r > 50000 else "SMALL")</code> — phir <code>value_counts()</code>.</li>
+      <li><b>Apna data:</b> Apni kirana dukaan, apne marks, ya cricbuzz se CSV banao — wahi 7 steps chalao.</li>
+      <li><b>Combine CSVs:</b> Do mahino ki files <code>concat</code> karke full-quarter report banao.</li>
+    </ol>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Poora project <b>bina dekhe</b> dohrana — apne sawaal ke saath (jaise: "Phone kis city mein best bikta hai?").</li>
+      <li>sales.csv mein 4 rows aur add karo (May mahine) — phir monthly trend chart dobara banao. Kya May ne March ka dip cover kiya?</li>
+      <li><code>quantity</code> ke hisaab se (revenue nahi) top product nikalo — kya jawab wahi hai? Dono results ka farak 2 lines mein likho.</li>
+      <li>Har city ka <b>average order value</b> nikalo (groupby + mean) — sabse mehenga order kis city ka?</li>
+      <li>Report dono PNG save karo aur kisi ko WhatsApp karke pucho — "chart se kya samajh aaya?" (Data storytelling practice 😄)</li>
+      <li><b>Bonus:</b> seaborn heatmap add karo aur likho kaunse do columns ka rishta sabse strong hai.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = pd.read_csv("sales.csv")
+df["date"] = pd.to_datetime(df["date"])
+df["revenue"] = df["quantity"] * df["price"]
+df["month"] = df["date"].dt.strftime("%Y-%m")
+
+# 3. Quantity-wise top product
+by_qty = df.groupby("product")["quantity"].sum().sort_values(ascending=False)
+print(by_qty)
+# Tablet (9), Phone (8), Laptop (5) — revenue mein Laptop #1 tha,
+# quantity mein Tablet! Volume aur value alag kahani kehte hain.
+
+# 4. Average order value per city
+aov = df.groupby("city")["revenue"].mean().sort_values(ascending=False)
+print(aov.round(2))
+# Delhi mein Laptop-heavy orders — sabse high average
+
+# 6. Bonus heatmap
+sns.heatmap(df[["quantity", "price", "revenue"]].corr(), annot=True)
+plt.show()
+# revenue-price ka correlation sabse strong (kyunki revenue = qty x price)</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>sales.csv banwaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Step 1: Load + Inspect (shape, head, info)</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Step 2: Clean (missing, duplicates, datetime)</span></label>
+    <label><input type="checkbox" data-id="c4"><span>revenue + month columns banaye</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Q1: Top products (groupby + sort)</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Q2: Monthly revenue + best/worst month</span></label>
+    <label><input type="checkbox" data-id="c7"><span>Q3: City-wise sales + orders</span></label>
+    <label><input type="checkbox" data-id="c8"><span>Charts: bar + line + bar (savefig)</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Final report print</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Written insights (so-what test)</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Extension ideas di</span></label>
+    <label><input type="checkbox" data-id="c12"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Har step ke baad ruk ke student se <b>output padhwao</b> — "isme kya dikh raha hai?" — ye habit hi analysis hai, code nahi.</div>
+  <div class="tip"><b>2.</b> Project ko poora ek saath na dikhao — step by step reveal karo, har step pe students guess karein agla kadam kya hoga.</div>
+  <div class="tip"><b>3.</b> Jo student pehli baar apna insight bole, uska naam lo — "Rahul ne data analyst wali baat boli!" Confidence ka game hai ye din.</div>
+  <div class="tip"><b>4.</b> Errors aayenge (file not found, column name typos) — inhe dikhao aur fix karwao. Project mein error handling seekhna bhi syllabus hai.</div>
+  <div class="tip"><b>5.</b> Ye project hi resume mein daalne layak hai — students ko bolo screenshot lein aur GitHub pe daalein. Portfolio ki shuruaat!</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day35.html"><span class="dir">← PREV</span>Day 35: Visualization — Matplotlib &amp; Seaborn</a>
+    <a href="day37.html"><span class="dir">NEXT →</span>Day 37 — Next Lesson</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 36 of 45 • Pehla poora project done — ab tum analyst ho 🔥</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d36-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

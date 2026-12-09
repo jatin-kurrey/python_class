@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 86 — Git &amp; GitHub Pro — Branching, PRs, Collaboration | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day86.html">Day 86</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 86 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 86</div>
+    <h1>Git &amp; GitHub Pro — Branching, PRs, Collaboration</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20–35 min</span>
+      <span class="chip">🧑‍🎓 Advanced (Phase 17 — Capstone &amp; Career)</span>
+      <span class="chip">🎯 Branch + Merge + PR workflow haath se karna</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: commit vs push vs pull (Day basics) + aaj ka goal</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Branching — kya hai, kyu zaroori hai, <code>git branch/switch</code></td><td>Board + Live demo</td></tr>
+    <tr><td>25–40 min</td><td>Merge — fast-forward vs 3-way merge, <code>--graph</code> se dekhna</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>Merge Conflict — conflict markers padhna aur resolve karna</td><td>Live coding (jaan boojh ke conflict)</td></tr>
+    <tr><td>55–70 min</td><td>GitHub PR flow — push, Pull Request, review, merge, delete branch</td><td>Walkthrough + screen share</td></tr>
+    <tr><td>70–80 min</td><td>Team collaboration rules — small PRs, meaningful messages, <code>.gitignore</code></td><td>Discussion</td></tr>
+    <tr><td>80–90 min</td><td>Student practice: khud ka branch → PR simulate karo</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Branch kya hai — Novel ke Parallel Endings 📖</h3>
+    <div class="speak">"Socho tum ek novel likh rahe ho. Main story <b>main branch</b> hai — hamesha readable, hamesha safe. Ab tum soch rahe ho ki climax change karke ek twist laana hai. Kya tum original manuscript pe seedha likhoge? Nahi na — pehle ek <b>photocopy</b> loge, us pe experiment karoge, pasand aaya toh wapas main story mein jod doge. Git ka branch bilkul yahi hai: <b>main story ko chhue bina, ek parallel ending likhne ki permission.</b>"</div>
+    <p>👉 Yaad rakho: <b>branch sirf ek movable naam hai jo kisi commit ko point karta hai.</b> Magic nahi, sirf ek pointer. Isliye branch banana free hai — 1 second ka kaam.</p>
+    <p>👉 Rule: <code>main</code> branch hamesha <b>working</b> code rakhega. Har naya kaam = nayi branch. Ye hi ek professional habit hai jo teams sabse zyada maangti hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Branch Commands — Station aur Trains 🚉</h3>
+    <div class="speak">"Git repo ek railway station hai. <code>main</code> ek track hai. <code>git switch -c feature/greet</code> bolna hai ki 'ek nayi track banao aur train wahan mud jaye'. <code>git switch main</code> matlab wapas purani track pe aa jao. Har track pe alag-alag kaam chal sakta hai, aur koi track doosre ko disturb nahi karta."</div>
+    <ul>
+      <li><code>git branch</code> — saari tracks ki list (kaun si pe <code>*</code> hai wo bhi dikhata hai)</li>
+      <li><code>git switch -c feature/greet</code> — nayi branch banao <b>aur</b> us pe switch karo (modern command)</li>
+      <li><code>git checkout -b feature/greet</code> — same kaam, purana command (videos/tutorials mein yahi dikhega)</li>
+      <li><code>git branch -d feature/greet</code> — kaam ho gaya toh track hatao (merge hone ke baad hi)</li>
+    </ul>
+    <div class="tip">🍬 Naming convention batao: <code>feature/</code>, <code>fix/</code>, <code>docs/</code> prefix. <code>feature/greet</code> padhne se hi pata chal jaata hai ki branch kya kar rahi hai — interview mein ye chhoti cheez impress karti hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Merge — Do Kahaniyon Ko Jodna 🔗</h3>
+    <div class="speak">"Merge matlab: side story ka content main story mein le aao. Ab do cases hain. Pehla — jab main story mein tab tak kuch nahi badla, toh Git bas aage badh jaata hai, ise <b>fast-forward</b> kehte hain — jaise seedha rasta, koi naya page nahi. Doosra — jab dono stories aage badh chuki hain, toh Git ek <b>naya 'merge commit'</b> banata hai jo dono parents ko jodta hai. Board pe do lines khincho jo ek point pe milti hain — wahi merge ka shape hai."</div>
+    <p>👉 <code>git log --oneline --graph --all</code> student ko zaroor dikhao — text mein hi history ka <b>family tree</b> dikh jaata hai. Ye command unka favourite ban jayegi.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Conflict — Do Log Ek Hi Paragraph Likh Rahe Hain ✍️</h3>
+    <div class="speak">"Conflict tab hota hai jab do branches ne <b>ek hi line</b> ko alag-alag badla ho. Git kaise jaane kaunsa version sahi hai? Wo tumhari soch nahi padh sakta — isliye wo dono versions file mein chipka deta hai aur bolta hai: 'tum decide karo.' Conflict <b>error nahi hai</b> — ye Git ka saaf-saaf kehna hai ki mujhe human decision chahiye."</div>
+    <p>Conflict markers padhna sikhao:</p>
+    <pre class="src">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+line-B        # tumhari current branch ka version
+=======
+line-A        # jis branch ko merge kar rahe ho uska version
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; exp/a</pre>
+    <p>👉 Fix = markers hatao + final text rakho + <code>git add</code> + <code>git commit</code>. Bas — conflict khatam.</p>
+    <div class="warn">⚠️ <code>git merge --abort</code> batao: agar conflict ke beech mein lage ki "galti se merge shuru kar diya", toh ye command sab wapas pehle jaisa kar deti hai. Panic button hai — use batana zaroori hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Pull Request — Editor ko Manuscript Bhejna 📮</h3>
+    <div class="speak">"GitHub pe hum seedha <code>main</code> pe push nahi karte — pehle <b>Pull Request (PR)</b> banate hain. PR matlab: 'maine ye kaam kiya hai, please review karke main mein <b>merge</b> karo.' Jaise writer publisher ko manuscript bhejta hai — publisher padhta hai, comments deta hai, phir approve karta hai. Code duniya mein isi se quality banti hai."</div>
+    <ol>
+      <li>Branch pe kaam + commit karo</li>
+      <li><code>git push -u origin feature/greet</code> — branch GitHub pe bhejo</li>
+      <li>GitHub pe "Compare &amp; pull request" button → PR likho (kya badla, kyu badla)</li>
+      <li>Teammate review karega — comments, "Request changes" ya "Approve"</li>
+      <li>Approve hone pe "Merge pull request" → branch delete kar do</li>
+    </ol>
+    <div class="tip">🍬 PR chhota rakho — ek PR = ek kaam. 500-line PR ko koi review nahi karna chahta; 50-line PR same din merge ho jaata hai. Ye line students ko zindagi bhar yaad rahegi.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: .gitignore — Ghar ke Andar ka Saman Chhupana 🚪</h3>
+    <div class="speak">"Repo tumhara public kamra hai — jo dikhna chahiye wahi dikhao. <code>__pycache__</code>, <code>.venv</code>, <code>dist</code> ye sab <b>machine-generated saman</b> hai — kisi doosre ko chahiye hi nahi. <code>.gitignore</code> file us darwaze ki list hai: 'ye cheezein andar mat aao.'"</div>
+    <div class="warn">⚠️ Sabse important warning: <code>.gitignore</code> <b>security tool nahi hai</b>. API keys, passwords kabhi bhi commit mat karo — agar ek baar commit ho gayi toh history mein hamesha ke liye reh jaati hai. Secrets ke liye environment variables use karo (Day 74 mein kiya tha).</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Remote Sync — Do Duniyaon Ko Barabar Rakhna 🌍</h3>
+    <div class="speak">"Tumhari laptop ki history aur GitHub ki history do alag copies hain. Inhe barabar rakhne ke teen kaam hain: <code>push</code> matlab 'mere naye commits GitHub le jao', <code>pull</code> matlab 'GitHub ke naye commits mere paas lao aur merge karo', aur <code>fetch</code> matlab 'sirf dekho kya naya hai, abhi merge mat karo'. Courier analogy yaad rakho — push bhejna hai, pull mangwana hai, fetch sirf tracking check karna."</div>
+    <ul>
+      <li><code>git push -u origin feature/greet</code> — pehli baar push; <code>-u</code> yaad dila deta hai ki ye branch kis remote se judi hai, agli baar sirf <code>git push</code></li>
+      <li>Push se pehle hamesha <code>git pull</code> — team mein "rejected (fetch first)" error isi se bachta hai</li>
+      <li><code>git remote -v</code> — kaunsa GitHub repo juda hai, ye dikhata hai</li>
+    </ul>
+    <div class="tip">🍬 Ek golden rule board pe likh do: <b>"Pull → Kaam → Commit → Push"</b> — is cycle ko din mein 4-5 baar repeat karo. Jo student ye cycle follow karta hai, uska Git life conflict-free rehta hai.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Git Branch Diagram (board pe khincho)</h3>
+    <pre class="src">main:    A --- B ------------ F   (F = merge commit)
+                  \           /
+feature/greet:     C --- D ---</pre>
+    <p>👉 B ke baad main ruka, feature pe C, D bane, phir F pe dono mili. Ye shape hi "3-way merge" hai. Fast-forward mein sirf seedhi line hoti — koi fork nahi.</p>
+  </div>
+
+  <div class="card">
+    <h3>B. Command Cheat Sheet (yaad karwao)</h3>
+    <table>
+      <tr><th>Command</th><th>Kya karta hai</th></tr>
+      <tr><td><code>git switch -c feature/x</code></td><td>Nayi branch banao aur us pe jao</td></tr>
+      <tr><td><code>git switch main</code></td><td>Wapas main branch pe jao</td></tr>
+      <tr><td><code>git merge feature/x</code></td><td>feature/x ka kaam current branch mein lao</td></tr>
+      <tr><td><code>git log --oneline --graph --all</code></td><td>History ka tree dekho</td></tr>
+      <tr><td><code>git push -u origin branch</code></td><td>Branch ko GitHub pe pehli baar bhejo</td></tr>
+      <tr><td><code>git pull origin main</code></td><td>GitHub ke naye changes lao</td></tr>
+      <tr><td><code>git merge --abort</code></td><td>Conflict ke beech merge cancel karo</td></tr>
+      <tr><td><code>git branch -d branch</code></td><td>Merged branch delete karo</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. PR Lifecycle (5 steps, exam-ready)</h3>
+    <ol>
+      <li><b>Branch</b> — main se nayi feature branch banao</li>
+      <li><b>Commit + Push</b> — chhote, meaningful commits; branch push karo</li>
+      <li><b>Open PR</b> — title + description: kya badla, kyu badla, kaise test kiya</li>
+      <li><b>Review</b> — comments resolve karo, naye commits push karo (PR auto-update ho jaata hai)</li>
+      <li><b>Merge + Delete</b> — approve ke baad merge, phir branch delete, <code>git pull</code> karke local main update</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>D. Team Etiquette — 5 Rules jo interview mein poochhi jaati hain</h3>
+    <ol>
+      <li><b>Small PRs:</b> ek PR = ek kaam; 50 lines review hoti hain, 500 lines ignore</li>
+      <li><b>Meaningful commits:</b> "fix bug" nahi — "fix: empty input pe crash in greet()"</li>
+      <li><b>Kabhi force-push mat karo</b> shared branch pe — teammate ka kaam ud sakta hai</li>
+      <li><b>Apna PR khud merge mat karo</b> (jab tak team rule na ho) — review ka point hi doosri aankh hai</li>
+      <li><b>Merge ke baad delete + pull</b> — purani branches repo ko garbage bana deti hain</li>
+    </ol>
+    <p>👉 <b>Merge vs Rebase (one-liner):</b> merge history ko jaisi hai waisi rakhta hai (naya merge commit), rebase commits ko utha ke naye base pe "phir se likh" deta hai — history seedhi dikhti hai, lekin shared branch pe rebase karna dangerous hai. Abhi ke liye: <b>merge default rakho, rebase baad mein seekhna.</b></p>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein terminal pe chalao — outputs asli hain:</p>
+
+  <div class="card"><h3>Demo 1 – Repo + Pehla Commit</h3>
+    <pre class="src">git init
+git status</pre>
+    <div class="out">On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add &lt;file&gt;..." to include in what will be committed)
+	README.md
+
+nothing added to commit but untracked files present (use "git add" to track)</div>
+    <p>👉 "Untracked" = Git us file ko jaanta hi nahi. <code>git add .</code> + <code>git commit -m "first commit: README add kiya"</code> ke baad <code>git log --oneline</code> dikhao:</p>
+    <pre class="src">git log --oneline</pre>
+    <div class="out">ad2ccee first commit: README add kiya</div>
+    <p>👉 Pehla 7-character code hash hai — commit ka naam. <b>Commit message imperative mein likho</b>: "add", "fix", "refactor" — past tense nahi.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Branch Banao, Kaam Karo, Wapas Aao</h3>
+    <pre class="src">git switch -c feature/greet
+# greet.py banao:
+#   def greet(name):
+#       return f"Hello, {name}!"
+#   print(greet("PyHero"))
+git add .
+git commit -m "feature: greet function add kiya"
+git switch main
+git log --oneline --graph --all</pre>
+    <div class="out">* 95df7de (feature/greet) feature: greet function add kiya
+* ad2ccee (HEAD -&gt; main) first commit: README add kiya</div>
+    <p>👉 <code>(HEAD -&gt; main)</code> = abhi tum main pe ho. Feature branch aage nikal gayi hai, main safe jagah khada hai. <code>python greet.py</code> main pe chalao — file hi nahi hogi. Isi se branch ka "parallel universe" feel aata hai.</p>
+    <div class="tip">🍬 Ek aur wow moment: <code>git branch</code> chalao aur dekho <code>*</code> kis pe hai. Phir <code>git switch feature/greet</code> karke <code>ls</code> karo — <code>greet.py</code> wapas aa gaya. File delete nahi hui thi, wo sirf doosri track pe khadi thi. Ye demo students ka favourite hota hai.</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Merge + Graph</h3>
+    <pre class="src">git merge feature/greet
+git log --oneline --graph --all</pre>
+    <div class="out">Merge made by the 'ort' strategy.
+ greet.py | 3 +++
+ 1 file changed, 3 insertions(+)
+ create mode 100644 greet.py</div>
+    <p>Aur graph (jab main pe bhi ek commit ho chuka ho):</p>
+    <div class="out">*   4d91845 Merge branch 'feature/greet'
+|\  
+| * 95df7de feature: greet function add kiya
+* | 0d4372f main: readme update
+|/  
+* ad2ccee first commit: README add kiya</div>
+    <p>👉 Board pe wahi fork-join shape yahan text mein dikh raha hai. <code>|/</code> wahi point hai jahan do kahaniyan alag hui thin.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Conflict Jaan Boojh ke Karwao 🤯</h3>
+    <p>Do branches ne <code>shared.txt</code> ki same line alag-alag badli. Ab merge karo:</p>
+    <pre class="src">git merge exp/a</pre>
+    <div class="out">Auto-merging shared.txt
+CONFLICT (add/add): Merge conflict in shared.txt
+Automatic merge failed; fix conflicts and then commit the result.</div>
+    <pre class="src">git status --short
+cat shared.txt</pre>
+    <div class="out">AA shared.txt
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+line-B
+=======
+line-A
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; exp/a</div>
+    <p>👉 File edit karo, markers hatao, final content rakho (maan lo dono lines chahiye), phir:</p>
+    <pre class="src">git add shared.txt
+git commit -m "merge: conflict resolve kiya — dono lines rakhi"</pre>
+    <div class="warn">⚠️ Student ko pehli baar conflict mein darr lagta hai. Bolo: "AA ka matlab sirf 'dono ne add kiya' — machine ne decide nahi kiya, tum karo."</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – .gitignore ka Real Effect</h3>
+    <pre class="src"># .gitignore
+# __pycache__/
+# *.pyc
+# .venv/
+# dist/</pre>
+    <p><code>__pycache__/</code> aur <code>notes.pyc</code> banane ke baad <code>git status --short</code>:</p>
+    <div class="out">?? secret.key</div>
+    <p>👉 Dekho — <code>__pycache__</code> aur <code>.pyc</code> list se <b>gayab</b> ho gaye (ignore ho gaye), lekin <code>secret.key</code> dikh raha hai kyunki wo list mein nahi tha. Do seekh ek saath: (1) gitignore kaam karta hai, (2) jo list mein nahi wo ignore <b>nahi</b> hota — aur secrets ko gitignore bhi kaafi nahi, unhe commit karna hi mana hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – GitHub pe Pehli Baar Push</h3>
+    <pre class="src">git remote add origin https://github.com/student/pyhero-utils.git
+git push -u origin feature/greet</pre>
+    <div class="out">Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Writing objects: 100% (3/3), 321 bytes | 321.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+To https://github.com/student/pyhero-utils.git
+ * [new branch]      feature/greet -&gt; feature/greet
+branch 'feature/greet' set up to track 'origin/feature/greet'.</div>
+    <p>👉 <code>* [new branch]</code> — GitHub pe ab ye branch exist karti hai. <code>set up to track</code> line <code>-u</code> flag ka kaam hai. Ab GitHub pe "Compare &amp; pull request" ka green button dikhega — wahan se PR flow shuru.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Branch actually kya hota hai?</td><td>Ek movable pointer jo kisi commit ko point karta hai — banane mein free aur instant</td></tr>
+      <tr><td>2</td><td>Fast-forward aur 3-way merge mein difference?</td><td>Fast-forward: target branch pe koi naya commit nahi tha, sirf aage badhna. 3-way: dono branches aage badhi thin, naya merge commit banta hai</td></tr>
+      <tr><td>3</td><td>Conflict kab aata hai?</td><td>Jab do branches same file ki same lines ko alag-alag badle</td></tr>
+      <tr><td>4</td><td>PR kyu banate hain, seedha push kyu nahi?</td><td>Review, discussion, CI checks — main branch ki quality protect hoti hai</td></tr>
+      <tr><td>5</td><td><code>.gitignore</code> commit ho gayi key ko wapas hata deta hai?</td><td>Nahi — jo already tracked hai wo tracked hi rehta hai; gitignore sirf naye/untracked files pe lagu hota hai</td></tr>
+      <tr><td>6</td><td><code>git switch</code> vs <code>git checkout</code>?</td><td>Dono branch badalte hain; switch naya aur clear-purpose command hai, checkout purana multi-purpose hai</td></tr>
+      <tr><td>7</td><td>Adhura kaam hai aur turant branch badalni hai — kya karoge?</td><td><code>git stash</code> — changes ko temporarily side mein rakho, wapas aake <code>git stash pop</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Command / Situation</th><th>Answer</th></tr>
+      <tr><td>Nayi branch banao aur us pe jao (modern)</td><td><code>git switch -c feature/x</code></td></tr>
+      <tr><td>Merge ke beech panic — sab cancel</td><td><code>git merge --abort</code></td></tr>
+      <tr><td><code>git branch</code> ka output mein <code>*</code> ka matlab</td><td>Wo current branch hai jis pe tum ho</td></tr>
+      <tr><td>Conflict ke baad file edit kar di, ab?</td><td><code>git add file</code> phir <code>git commit</code> — merge complete</td></tr>
+      <tr><td>PR merge hone ke baad branch ka kya karein?</td><td>Delete karo (local: <code>-d</code>, GitHub pe bhi button hai)</td></tr>
+      <tr><td><code>git stash</code> ke baad wapas wahi changes chahiye</td><td><code>git stash pop</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 86 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>Branch kya hai?</td><td>A movable pointer to a commit that lets you develop features independently of main.</td></tr>
+      <tr><td>2</td><td>Merge conflict kya hai aur kyu aata hai?</td><td>Jab do branches ne same lines alag-alag badli — Git khud decide nahi kar sakta, human decision chahiye.</td></tr>
+      <tr><td>3</td><td>Pull Request kya hai?</td><td>A request to merge your branch into main after code review and approval.</td></tr>
+      <tr><td>4</td><td>Conflict resolve karne ke steps?</td><td>Markers wali file edit karo → final content rakho → <code>git add</code> → <code>git commit</code>.</td></tr>
+      <tr><td>5</td><td>.gitignore ka purpose?</td><td>Machine-generated/temporary files (pycache, venv, dist) ko version control se bahar rakhna.</td></tr>
+      <tr><td>6</td><td>push aur pull mein difference?</td><td>push local commits ko remote bhejta hai; pull remote ke commits ko local laata hai aur merge karta hai.</td></tr>
+      <tr><td>7</td><td>Shared branch pe force-push kyu mana hai?</td><td>Remote history rewrite ho jaati hai — teammates ke local repos toot jaate hain, unka kaam ud sakta hai.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Task — Solutions (Teacher Reference)</h3>
+    <pre class="src"># Task: "colors" naam ki feature mein hex list add karo aur PR flow simulate karo
+git switch -c feature/colors
+echo 'COLORS = ["#ff5733", "#33ff57"]' &gt; colors.py
+git add colors.py
+git commit -m "feature: add color palette"
+git switch main
+git merge feature/colors      # fast-forward hoga (main pe kuch nahi badla)
+git branch -d feature/colors
+git log --oneline --graph --all</pre>
+    <div class="out">* 8c1f2aa (HEAD -&gt; main) feature: add color palette
+* 4d91845 Merge branch 'feature/greet'
+...</div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Apne capstone repo mein <code>feature/</code> branch banao, ek chhota feature add karo, merge karo — poora flow <code>--graph</code> ke saath screenshot-ready rakho.</li>
+      <li>Jaan boojh ke ek conflict create karo (do branches, same line) aur use resolve karke commit karo.</li>
+      <li>Ek Python-perfect <code>.gitignore</code> likho (kam se kam 8 entries) aur apne repo mein add karo.</li>
+      <li>GitHub pe apne kisi repo ka ek PR open karo — proper title + description ke saath.</li>
+      <li><b>Bonus:</b> Ek teammate/dost ke saath same repo pe collaborate karo — ek dusre ke PR review karo aur kam se kam ek meaningful comment do.</li>
+    </ol>
+    <div class="warn">⚠️ Homework submit karne se pehle khud check karo: <code>git log --oneline</code> mein messages readable hain? <code>git status</code> clean hai? Ye do checks hi aaj ka asli pass/fail hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Homework Grading Rubric (Teacher Reference)</h3>
+    <table>
+      <tr><th>Item</th><th>Full marks jab</th></tr>
+      <tr><td>Branch flow</td><td>Branch bani, commit hua, merge hua, graph screenshot mein fork-join dikhta hai</td></tr>
+      <tr><td>Conflict resolve</td><td>Markers gaye, dono versions ka sensible final result hai, commit message clear hai</td></tr>
+      <tr><td>.gitignore</td><td>8+ entries, har entry ka ek-line reason likha hai</td></tr>
+      <tr><td>PR</td><td>Title imperative hai, description mein "kya + kyu + kaise test kiya" teeno hain</td></tr>
+    </table>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Feature branch bana ke merge kiya (--graph se history dekhi)</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Merge conflict khud resolve kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>PR ka 5-step lifecycle notebook mein likha</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Python .gitignore apne repo mein add ki</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Ek real PR GitHub pe open kiya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Command cheat sheet complete likha</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Conflict demo <b>har batch mein live</b> karwao — pehli baar conflict dekh ke student freeze ho jaata hai. Do baar dekhne ke baad wo routine ban jaata hai.</div>
+  <div class="tip"><b>2.</b> Commit messages pe sakhti karo. "asdf" wale messages capstone review mein minus karo — professional habit yahin banti hai.</div>
+  <div class="tip"><b>3.</b> Student se poocho: "tumhari branch abhi kis commit pe hai?" — <code>HEAD</code> ka concept clear hoga.</div>
+  <div class="tip"><b>4.</b> Kal packaging hai — bolo ki aaj ka branch/PR flow kal PyPI workflow mein phir milega.</div>
+  <div class="tip"><b>5.</b> Student ko ek hafte ka challenge do: har coding session shuru karne se pehle <code>git pull</code>, khatam karne se pehle push. Habit ban jaaye toh capstone week smooth chalega.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day85.html"><span class="dir">← PREV</span>Day 85: Greedy Algorithms + Practice Contest</a>
+    <a href="day87.html"><span class="dir">NEXT →</span>Day 87: Packaging — Apni Python Library aur PyPI</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 86 of 90 • Kal apni library PyPI pe utaaroge 🚀</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d86-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

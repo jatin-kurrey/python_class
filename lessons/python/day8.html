@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 8 — Tuples, Sets &amp; Dictionaries  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day8.html">Day 8</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 8 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 8</div>
+    <h1>Tuples, Sets &amp; Dictionaries — Data Ke Teen Naye Dabbe 📦</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Beginner</span>
+      <span class="chip">🎯 Unpacking, Set Operations, Dict Methods + 2 Programs</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap Day 7 + "List ke bahar bhi collections hain"</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Tuple + Packing / Unpacking</td><td>Board + Code</td></tr>
+    <tr><td>25–40 min</td><td>Set + Set Operations (<code>|</code> <code>&amp;</code> <code>-</code> <code>^</code>)</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>Dictionary + get / keys / values / items</td><td>Live coding</td></tr>
+    <tr><td>55–85 min</td><td>2 Programs (Word Frequency, Phonebook)</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Tuple kya hai? 🧱</h3>
+    <div class="speak">"Tuple list jaisa hi dabba hai — bas <b>seal band</b> hai. Ek baar ban gaya toh badla nahi ja sakta (immutable). Jaise bank ke sealed coin packet — khol nahi sakte, badal nahi sakte. Square brackets ki jagah round brackets <code>()</code>."</div>
+    <p><b>Kya hai (definition):</b> A tuple is an ordered, immutable collection written inside round brackets <code>()</code>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Packing / Unpacking — Thaila Aur Ulta Thaila 🛍️</h3>
+    <div class="speak">"Packing = kai cheezein ek thailay mein bhar dena — <code>student = ("Amit", 20, "Delhi")</code>. Unpacking = thaila ulta karke har cheez apni jagah rakh dena — <code>name, age, city = student</code>. Isi unpacking se Python ka famous swap hota hai — <code>a, b = b, a</code> (Day 1 homework wala!)."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Set kya hai? 🍱</h3>
+    <div class="speak">"Set ek tiffin box hai jisme <b>duplicate item rakhne se mana hai</b> — do baar roti dalo, bhi ek hi dikhegi. Aur ek baat — items ka <b>order yaad nahi rehta</b>. Ye cheez duplicates hatane ke liye perfect hai."</div>
+    <p><b>Kya hai (definition):</b> A set is an unordered collection of unique items written inside curly brackets <code>{}</code>.</p>
+    <div class="warn">⚠️ Khali <code>{ }</code> likha toh <b>dict</b> banta hai, set nahi! Khali set ke liye <code>set()</code> likhna padta hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Set Operations — Do Dost Ka Diagram 🤝</h3>
+    <div class="speak">"Do circles socho jaise maths mein Venn diagram. <code>|</code> (union) = dono ke saare dost mila do. <code>&amp;</code> (intersection) = sirf <b>common</b> dost. <code>-</code> (difference) = pehle wale ke jo <b>sirf uske</b> dost. <code>^</code> = dono ke wo dost jo common <b>nahi</b> hain."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Dictionary kya hai? 📱</h3>
+    <div class="speak">"Dictionary tumhare phone ke contacts hain — naam (key) dalo, number (value) milta hai. Har entry <code>key: value</code> jodi mein hoti hai, aur keys <b>unique</b> hain — ek hi naam do baar nahi ho sakta."</div>
+    <p><b>Kya hai (definition):</b> A dictionary is a collection of key-value pairs written inside curly brackets, where each key is unique.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: get() — Safe Khidri 🪟</h3>
+    <div class="speak">"<code>d["key"]</code> pe key nahi mili toh program crash (KeyError). <code>d.get("key")</code> pe nahi mili toh seedha <b>None</b> milta hai — aur chaho toh apna default bhi de sakte ho: <code>d.get("key", 0)</code>."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Tuple:</b> An ordered, immutable collection inside round brackets.</li>
+      <li><b>Packing:</b> Putting multiple values into one variable (tuple).</li>
+      <li><b>Unpacking:</b> Assigning tuple values to multiple variables in one line.</li>
+      <li><b>Set:</b> An unordered collection of unique items inside curly brackets.</li>
+      <li><b>Dictionary:</b> A collection of key-value pairs; keys are unique, values can repeat.</li>
+      <li><b>KeyError:</b> The error you get when you access a missing key in a dictionary.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. 4 Collections Comparison Table</h3>
+    <table>
+      <tr><th>Feature</th><th>List <code>[]</code></th><th>Tuple <code>()</code></th><th>Set <code>{}</code></th><th>Dict <code>{k: v}</code></th></tr>
+      <tr><td>Ordered?</td><td>Haan</td><td>Haan</td><td>Nahi</td><td>Haan (insertion order)</td></tr>
+      <tr><td>Changeable?</td><td>Haan</td><td>Nahi ❌</td><td>Haan (add/remove)</td><td>Haan</td></tr>
+      <tr><td>Duplicates?</td><td>Allowed</td><td>Allowed</td><td>Allowed nahi ❌</td><td>Keys nahi, values haan</td></tr>
+      <tr><td>Access</td><td><code>lst[0]</code></td><td><code>t[0]</code></td><td>loop se</td><td><code>d["key"]</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Set Operations Table</h3>
+    <table>
+      <tr><th>Operator</th><th>Naam</th><th>Matlab</th><th><code>a = {1,2,3,4}</code>, <code>b = {3,4,5,6}</code></th></tr>
+      <tr><td><code>a | b</code></td><td>Union</td><td>Saare elements (dono ke)</td><td><code>{1, 2, 3, 4, 5, 6}</code></td></tr>
+      <tr><td><code>a &amp; b</code></td><td>Intersection</td><td>Sirf common</td><td><code>{3, 4}</code></td></tr>
+      <tr><td><code>a - b</code></td><td>Difference</td><td>Sirf a wale (b mein na ho)</td><td><code>{1, 2}</code></td></tr>
+      <tr><td><code>a ^ b</code></td><td>Symmetric Difference</td><td>Common hata ke sab</td><td><code>{1, 2, 5, 6}</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Dictionary Methods Table</h3>
+    <table>
+      <tr><th>Method</th><th>Kya Deta Hai</th><th>Example (student dict)</th></tr>
+      <tr><td><code>d["key"]</code></td><td>Value (missing key → KeyError ❌)</td><td><code>student["name"]</code> → Amit</td></tr>
+      <tr><td><code>get(k)</code></td><td>Value ya None (safe ✅)</td><td><code>student.get("marks")</code> → None</td></tr>
+      <tr><td><code>get(k, default)</code></td><td>Value ya default</td><td><code>student.get("marks", 0)</code> → 0</td></tr>
+      <tr><td><code>keys()</code></td><td>Saari keys</td><td><code>dict_keys(['name', 'age', 'city'])</code></td></tr>
+      <tr><td><code>values()</code></td><td>Saari values</td><td><code>dict_values(['Amit', 20, 'Delhi'])</code></td></tr>
+      <tr><td><code>items()</code></td><td>Saari (key, value) jodiyan</td><td><code>dict_items([...])</code></td></tr>
+      <tr><td><code>in</code></td><td>Key hai kya?</td><td><code>"age" in student</code> → True</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Tuple Basics + Immutable</h3>
+    <pre class="src">point = (10, 20)
+print(point[0])     # 10
+print(point[-1])    # 20
+point[0] = 99       # TypeError!</pre>
+    <div class="out">10<br>20</div>
+    <p>Error dikhao: <code>'tuple' object does not support item assignment</code> — Day 5 wali immutability yahan bhi.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Single Element Tuple (trap ⚠️)</h3>
+    <pre class="src">t = (5,)
+print(type(t))
+t2 = (5)
+print(type(t2))</pre>
+    <div class="out">&lt;class 'tuple'&gt;<br>&lt;class 'int'&gt;</div>
+    <div class="warn">⚠️ Comma hi tuple banata hai — bracket nahi! Ek element ke liye <code>(5,)</code> likhna zaroori hai.</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Packing / Unpacking + Swap</h3>
+    <pre class="src">student = ("Amit", 20, "Delhi")   # packing
+name, age, city = student          # unpacking
+print(name, age, city)
+a, b = 1, 2
+a, b = b, a
+print(a, b)</pre>
+    <div class="out">Amit 20 Delhi<br>2 1</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Set: Duplicates Gayab 🪄</h3>
+    <pre class="src">nums = {1, 2, 2, 3, 3, 3}
+print(nums)
+nums.add(4)
+print(nums)</pre>
+    <div class="out">{1, 2, 3}<br>{1, 2, 3, 4}</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Set Operations (Venn Diagram)</h3>
+    <pre class="src">a = {1, 2, 3, 4}
+b = {3, 4, 5, 6}
+print(a | b)
+print(a &amp; b)
+print(a - b)
+print(a ^ b)</pre>
+    <div class="out">{1, 2, 3, 4, 5, 6}<br>{3, 4}<br>{1, 2}<br>{1, 2, 5, 6}</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Dictionary Basics (add + update)</h3>
+    <pre class="src">student = {"name": "Amit", "age": 20}
+print(student["name"])
+student["age"] = 21            # update
+student["city"] = "Delhi"      # add
+print(student)</pre>
+    <div class="out">Amit<br>{'name': 'Amit', 'age': 21, 'city': 'Delhi'}</div>
+  </div>
+
+  <div class="card"><h3>Demo 7 – Dict Methods (get / keys / values / items)</h3>
+    <pre class="src">student = {"name": "Amit", "age": 20, "city": "Delhi"}
+print(student.get("marks"))
+print(student.get("marks", 0))
+print(student.keys())
+print(student.values())
+print(student.items())
+print("age" in student)</pre>
+    <div class="out">None<br>0<br>dict_keys(['name', 'age', 'city'])<br>dict_values(['Amit', 20, 'Delhi'])<br>dict_items([('name', 'Amit'), ('age', 20), ('city', 'Delhi')])<br>True</div>
+  </div>
+
+  <div class="card"><h3>Program 1: Word Frequency Counter 🔢</h3>
+    <pre class="src">sentence = "the cat and the dog and the bird"
+words = sentence.split()
+freq = {}
+for w in words:
+    if w in freq:
+        freq[w] = freq[w] + 1
+    else:
+        freq[w] = 1
+for word, count in freq.items():
+    print(word, ":", count)</pre>
+    <div class="out">the : 3<br>cat : 1<br>and : 2<br>dog : 1<br>bird : 1</div>
+    <div class="tip">🍬 Pro version (jo interviews mein chalta hai): <code>freq[w] = freq.get(w, 0) + 1</code> — if-else ki zaroorat hi nahi.</div>
+  </div>
+
+  <div class="card"><h3>Program 2: Phonebook App 📱</h3>
+    <pre class="src">phonebook = {}
+while True:
+    print("1. Add Contact  2. Search  3. View All  4. Exit")
+    choice = input("Choose: ")
+    if choice == "1":
+        name = input("Name: ")
+        number = input("Number: ")
+        phonebook[name] = number
+        print("Contact saved!")
+    elif choice == "2":
+        name = input("Name to search: ")
+        if name in phonebook:
+            print(name, "→", phonebook[name])
+        else:
+            print("Contact not found!")
+    elif choice == "3":
+        for name, number in phonebook.items():
+            print(name, ":", number)
+    elif choice == "4":
+        print("Goodbye!")
+        break
+    else:
+        print("Invalid choice!")</pre>
+    <div class="out">1. Add Contact&nbsp;&nbsp;2. Search&nbsp;&nbsp;3. View All&nbsp;&nbsp;4. Exit<br>Choose: 1<br>Name: Amit<br>Number: 98765<br>Contact saved!</div>
+    <div class="tip">🍬 Day 7 wale to-do list ka bhai — list ki jagah dict. Menu wala pattern ab dono baar practice ho gaya.</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Tuple aur List mein main difference?</td><td>Tuple immutable hai (badal nahi sakte), list mutable</td></tr>
+      <tr><td>2</td><td><code>t = (5)</code> kya hai?</td><td>Int hai, tuple nahi — ek element ke liye <code>(5,)</code> chahiye</td></tr>
+      <tr><td>3</td><td>Set mein duplicates kyu nahi rehte?</td><td>Set unique items ki collection hai — duplicate khud hat jate hain</td></tr>
+      <tr><td>4</td><td>Union aur Intersection mein difference?</td><td>Union = dono ke saare elements; intersection = sirf common</td></tr>
+      <tr><td>5</td><td><code>d["key"]</code> vs <code>d.get("key")</code>?</td><td>Missing key pe d[...] KeyError deta hai, get() None (ya default) deta hai</td></tr>
+      <tr><td>6</td><td>Khali <code>{ }</code> kya banata hai?</td><td>Dictionary — khali set ke liye <code>set()</code> likhte hain</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:55%">Code</th><th>Answer</th></tr>
+      <tr><td><code>t = (1, 2)</code> → <code>t[0] = 5</code></td><td>TypeError (tuple immutable)</td></tr>
+      <tr><td><code>print(len({1, 2, 2, 3}))</code></td><td><code>3</code> (duplicate gayab)</td></tr>
+      <tr><td><code>d = {"a": 1}</code> → <code>print(d["b"])</code></td><td>KeyError</td></tr>
+      <tr><td><code>d = {"a": 1, "b": 2}</code> → <code>print("a" in d)</code></td><td><code>True</code></td></tr>
+      <tr><td><code>a, b = 10, 20</code> → <code>a, b = b, a + 5</code> → <code>print(a, b)</code></td><td><code>20 15</code> (right side pehle evaluate hoti hai)</td></tr>
+      <tr><td><code>print({1, 2} == {2, 1})</code></td><td><code>True</code> (set mein order matter nahi karta)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:42%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>t = (5)</code></td><td>Ye tuple nahi, int hai — fix: <code>t = (5,)</code></td></tr>
+      <tr><td><code>s = {}</code> — set banane ki koshish</td><td>Ye dict banta hai — fix: <code>s = set()</code></td></tr>
+      <tr><td><code>student["marks"]</code> jab marks key exist nahi karti</td><td>KeyError — fix: <code>student.get("marks")</code></td></tr>
+      <tr><td><code>s = {1, 2}</code> → <code>print(s[0])</code></td><td>Set pe indexing nahi hoti — loop use karo ya <code>list(s)</code> banao</td></tr>
+      <tr><td><code>phonebook = {}</code> → <code>phonebook.add("Amit")</code></td><td>Dict mein add() nahi — fix: <code>phonebook["Amit"] = "98765"</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 8 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a tuple?</td><td>An ordered, immutable collection written inside round brackets.</td></tr>
+      <tr><td>2</td><td>List vs Tuple?</td><td>Lists are mutable and written with []; tuples are immutable and written with ().</td></tr>
+      <tr><td>3</td><td>What is packing and unpacking?</td><td>Packing: putting multiple values into one tuple variable. Unpacking: assigning those values to multiple variables in one line.</td></tr>
+      <tr><td>4</td><td>What is a set?</td><td>An unordered collection of unique items inside curly brackets.</td></tr>
+      <tr><td>5</td><td>Explain union, intersection, difference.</td><td>Union (|): all elements of both; Intersection (&amp;): only common elements; Difference (-): elements of first set not in the second.</td></tr>
+      <tr><td>6</td><td>What is a dictionary?</td><td>A collection of key-value pairs where keys are unique and values can repeat.</td></tr>
+      <tr><td>7</td><td>get() vs [ ] — access?</td><td>get() returns None (or a default) for a missing key; square brackets raise KeyError.</td></tr>
+      <tr><td>8</td><td>keys(), values(), items() kya deti hain?</td><td>keys(): all keys; values(): all values; items(): all (key, value) pairs.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: Tuple first and last
+nums = (10, 20, 30, 40, 50)
+print("First:", nums[0])
+print("Last:", nums[-1])
+
+# Q2: Set operations (integer sets)
+a = {1, 2, 3, 4, 5}
+b = {4, 5, 6, 7}
+print("Common:", a &amp; b)          # {4, 5}
+print("All:", a | b)             # {1, 2, 3, 4, 5, 6, 7}
+print("Only in a:", a - b)       # {1, 2, 3}
+
+# Q3: Dict loop (3 students marks)
+marks = {"Amit": 85, "Priya": 92, "Rohan": 78}
+for name, m in marks.items():
+    print(name, "→", m)
+
+# Q4: Vowel count using set membership
+text = input("Enter a sentence: ").lower()
+count = 0
+for ch in text:
+    if ch in {"a", "e", "i", "o", "u"}:
+        count += 1
+print("Vowels:", count)
+
+# Q5: Swap using unpacking
+a, b = 5, 9
+a, b = b, a
+print("a =", a, "b =", b)</pre>
+    <div class="out">Q3 output: Amit → 85 / Priya → 92 / Rohan → 78</div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Make a dictionary of <b>5 country → capital</b> pairs and let the user search a capital by country name.</li>
+      <li>Two friends ke friends ki lists (lists se sets banao) — nikalo <b>common friends</b>.</li>
+      <li>Ek point <code>(x, y)</code> tuple input lo, unpack karo aur print karo: <code>Point is (x, y)</code>.</li>
+      <li>User se sentence lo aur uska <b>word frequency counter</b> banao (get() trick se).</li>
+      <li><b>Bonus:</b> Inventory dict (item → quantity) banado jisme add, update aur remove teeno options hon.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Country → capital search
+capitals = {"India": "Delhi", "Nepal": "Kathmandu",
+            "Japan": "Tokyo", "France": "Paris",
+            "Bhutan": "Thimphu"}
+country = input("Enter country: ")
+print(capitals.get(country, "Not found!"))
+
+# 2. Common friends (set intersection)
+a_friends = ["Amit", "Priya", "Rohan"]
+b_friends = ["Priya", "Sneha", "Amit"]
+common = set(a_friends) &amp; set(b_friends)
+print("Common friends:", common)
+
+# 3. Point unpacking
+point = (4, 7)
+x, y = point
+print(f"Point is ({x}, {y})")
+
+# 4. Word frequency with get() trick
+sentence = input("Enter a sentence: ")
+freq = {}
+for w in sentence.split():
+    freq[w] = freq.get(w, 0) + 1
+for word, count in freq.items():
+    print(word, ":", count)
+
+# Bonus: Inventory app
+inventory = {"pen": 10, "book": 5}
+while True:
+    print("1. Add/Update  2. Remove  3. View  4. Exit")
+    choice = input("Choose: ")
+    if choice == "1":
+        item = input("Item name: ")
+        qty = int(input("Quantity: "))
+        inventory[item] = qty
+    elif choice == "2":
+        item = input("Item to remove: ")
+        if item in inventory:
+            del inventory[item]
+        else:
+            print("Not found!")
+    elif choice == "3":
+        for item, qty in inventory.items():
+            print(item, ":", qty)
+    elif choice == "4":
+        break</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Tuple + Immutability</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Single Element Tuple Trap</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Packing / Unpacking + Swap</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Set + Duplicates</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Set Operations (| &amp; - ^)</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Dict Basics (add/update)</span></label>
+    <label><input type="checkbox" data-id="c7"><span>Dict Methods (get/keys/values/items)</span></label>
+    <label><input type="checkbox" data-id="c8"><span>Program: Word Frequency Counter</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Program: Phonebook</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Student Test</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Day 7 ke "copy vs reference" se connect karo: tuple immutability hi ek bada protection hai — isliye code mein constant data tuples mein rakhte hain.</div>
+  <div class="tip"><b>2.</b> (5,) wala comma trap live dikhao — type() print karwao dono cases mein.</div>
+  <div class="tip"><b>3.</b> Set operations ke liye board pe Venn diagram banao — do circles overlap — operator uske side mein likho.</div>
+  <div class="tip"><b>4.</b> KeyError ek baar live dikhao phir get() ka solution — error → fix ka flow students ko ab yaad hona chahiye.</div>
+  <div class="tip"><b>5.</b> Word frequency counter Day 3 loop + Day 5 split + Day 8 dict ka combined hai — teeno tags bolte hue samjhao, revision apne aap ho jata hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day7.html"><span class="dir">← PREV</span>Day 7: Lists</a>
+    <a href="day9.html"><span class="dir">NEXT →</span>Day 9: Functions</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 8 of 45 • Data Structures ka pehla hissa complete — Day 9 jald! 🔥</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d8-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

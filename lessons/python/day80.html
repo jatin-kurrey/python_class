@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 80 — Linked Lists — Singly, Doubly, Common Interview Problems | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day80.html">Day 80</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 80 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 80</div>
+    <h1>Linked Lists — Singly, Doubly, Common Interview Problems</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧠 Advanced (DSA Phase 1)</span>
+      <span class="chip">🎯 Node/pointer soch + reverse, cycle, merge, middle</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: stacks/queues + list ki limitation kyu hai</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Node + Singly Linked List — build from scratch</td><td>Board + Code</td></tr>
+    <tr><td>25–40 min</td><td>Traversal, search, append — pointer ki bhasha</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>Classic 1 &amp; 2: Reverse + Middle (slow/fast)</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td>Classic 3 &amp; 4: Cycle detection + Merge sorted</td><td>Board + Code</td></tr>
+    <tr><td>70–85 min</td><td>Doubly Linked List + Test</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: List perfect hai, toh Linked List kyu? 🤔</h3>
+    <div class="speak">"Python list ek ek hi badi building hai jisme sab rooms ek line mein hain. Beech mein naya room banana? Poori building hil jaati hai — sab elements shift! Linked list mein har element apna alag dabba hai aur agle dabbe ka <b>address yaad rakhta hai</b>. Beech mein naya dabba? Sirf do address badalne hain, koi shifting nahi."</div>
+    <p>Trade-off yaad rakho: list ko random access O(1) milta hai, linked list ko beech mein insert/delete O(1) milta hai (jab pointer wahan pahunch chuka ho).</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Node — Treasure Hunt ka Parcha 🗺️</h3>
+    <div class="speak">"Linked list ko treasure hunt jaisa samjho. Har parche (node) pe do cheezein likhi hain — ek <b>khazana</b> (data) aur ek <b>agle parche ka pata</b> (next). Tum pehla parcha pakdo (head), usme likha agla pata follow karte jao. Aakhri parche pe likha hota hai 'khatam' — Python mein <code>None</code>."</div>
+    <p>Head khona = poori list khona. Isliye head sabse keemti cheez hai — hamesha sambhal ke.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Traversal — Ek Hi Rule 🔁</h3>
+    <div class="speak">"Linked list ka poora khel ek hi loop hai: <code>cur = head</code> se shuru karo, jab tak <code>cur</code> None na ho, <code>cur = cur.next</code>. Bas. Print, search, count, sum — sab isi ek loop ke alag-alag naam hain. Students ko yeh ek line board pe 3 baar likhwao."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Reverse — Pointer Ulta Karna 🔄</h3>
+    <div class="speak">"Reverse mein har node ka next pointer peeche ki taraf modna hai. Problem: pointer modte hi aage ka rasta kho jaate ho! Solution: reverse karne se <b>pehle</b> agle node ko bacha lo (<code>nxt = cur.next</code>), phir pointer palto, phir aage badho. Teen variable — <code>prev</code>, <code>cur</code>, <code>nxt</code> — yeh trio interview mein roz kaam aata hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Middle — Slow/Fast Runners 🏃🏃‍♀️</h3>
+    <div class="speak">"Track pe do runner — ek normal speed (slow), ek double speed (fast). Jab fast finish line pe pahunchega, slow exactly beech mein hoga! Kyunki fast 2 kadam chalta hai jab slow 1 — fast poori list ke end tak jaata hai, slow aadhi. Ek pass, bina length count kiye — middle mil gaya."</div>
+    <p>Yehi slow/fast pair cycle detection mein bhi kaam karega — ek hi trick, do problems.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Cycle — Floyd ke Rabbits &amp; Tortoise 🐢🐇</h3>
+    <div class="speak">"Ab agar track seedha nahi, ghumav (loop) hai? Fast runner ghoom ghoom ke slow ko pakad lega zaroor — jaise race track pe tez runner dheeme ko baar-baar lap maar ke milta hai. Slow ek kadam, fast do kadam — agar kabhi dono ek hi node pe mile, cycle hai. Agar fast None pe pahunch gaya, track seedha tha."</div>
+    <p>Yeh Floyd's Cycle Detection hai — interview mein "tumhe extra memory nahi de sakte" ke saath poocha jaata hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Merge Sorted — Do Lines Ko Jodna 🔗</h3>
+    <div class="speak">"Do sorted lines khadi hain. Naya banane ke liye har step pe dono ke aage dekho — chhota kaun? Usko uthao. Ek line khatam? Baaki poori line chipka do. Yeh merge sort ka dil hai — Day 83 mein wapas milega."</div>
+    <div class="tip">🍬 <b>Dummy node trick:</b> naye list ki shuruaat mein ek fake node lagao — phir "first node special hai" wala case code karna hi nahi padta. Interview mein yeh trick batana impress karta hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 8: Doubly — Train ke Dono Taraf ke Darwaze 🚃</h3>
+    <div class="speak">"Singly list mein ek hi rasta hai — aage. Agar peeche jana ho? Shuru se phir se! Doubly linked list mein har node <b>do</b> address rakhta hai — next aur prev. Train ke bogie jaise dono taraf se judde hain. Cost kya hai? Har node thoda bada (extra pointer) aur har operation mein 2 pointers sambhalne padte hain."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Node ka Diagram (Board pe banao)</h3>
+    <pre class="src">head                    None
+ ↓                        ↑
+[10|●]──▶[20|●]──▶[30|●]──▶ None
+ data,next data,next  data,next</pre>
+    <p>Har node = data + next (agle node ka reference). Last node ka next = None. Head = pehle node ka naam.</p>
+  </div>
+
+  <div class="card">
+    <h3>B. Array (list) vs Linked List</h3>
+    <table>
+      <tr><th>Operation</th><th>Python list</th><th>Linked List</th></tr>
+      <tr><td>Access by index</td><td>O(1) ✔</td><td>O(n) — walk karna padta hai</td></tr>
+      <tr><td>Insert/delete at front</td><td>O(n) — sab shift</td><td>O(1) ✔ — sirf pointers badlo</td></tr>
+      <tr><td>Insert at end</td><td>O(1) append ✔</td><td>O(n) tail na ho toh</td></tr>
+      <tr><td>Search by value</td><td>O(n)</td><td>O(n)</td></tr>
+      <tr><td>Memory</td><td>Contiguous, compact</td><td>Har node extra pointer</td></tr>
+    </table>
+    <div class="warn">⚠️ Interview trap: "Linked list hamesha better hai insert/delete ke liye" — galat! O(1) delete tabhi hai jab us node ka pointer pehle se haath mein ho; dhundhne mein toh O(n) lagega hi.</div>
+  </div>
+
+  <div class="card">
+    <h3>C. Aaj ke 4 Classic Problems — Ek Line Mein</h3>
+    <ol>
+      <li><b>Reverse:</b> prev-cur-nxt trio se pointers palto — O(n), O(1) space</li>
+      <li><b>Middle:</b> slow/fast — fast 2x chalta hai — O(n), ek pass</li>
+      <li><b>Cycle:</b> Floyd — slow/fast milte hain toh loop — O(n), O(1) space</li>
+      <li><b>Merge sorted:</b> dummy node + dono heads compare — O(n+m)</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>D. Doubly Linked List ka Node</h3>
+    <p>Har doubly node mein <b>teen</b> cheezein: <code>data</code>, <code>prev</code>, <code>next</code>. Forward traversal <code>next</code> se, backward <code>prev</code> se — dono possible. Cost: har node thoda bada, har operation mein 2 pointers sambhalne padte hain.</p>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — pehle Node, phir har classic problem:</p>
+
+  <div class="card"><h3>Demo 1 – Node + Singly Linked List from Scratch</h3>
+    <pre class="src">class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+class LinkedList:
+    def __init__(self):
+        self.head = None
+    def append(self, data):
+        node = Node(data)
+        if not self.head:
+            self.head = node
+            return
+        cur = self.head
+        while cur.next:
+            cur = cur.next
+        cur.next = node
+    def display(self):
+        cur = self.head
+        parts = []
+        while cur:
+            parts.append(str(cur.data))
+            cur = cur.next
+        print(" -&gt; ".join(parts) + " -&gt; None")
+
+ll = LinkedList()
+for v in [10, 20, 30, 40, 50]:
+    ll.append(v)
+ll.display()</pre>
+    <div class="out">10 -&gt; 20 -&gt; 30 -&gt; 40 -&gt; 50 -&gt; None</div>
+    <p>Board wale diagram ko ab zinda dekho — har node ka data aur next ka safar. <code>display()</code> mein wahi ek traversal loop jo script Step 3 mein likhwaya tha.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Classic 1: Reverse a Linked List</h3>
+    <pre class="src">def reverse_list(ll):
+    prev = None
+    cur = ll.head
+    while cur:
+        nxt = cur.next       # aage ka rasta bachao
+        cur.next = prev      # pointer palto
+        prev = cur           # prev aage badho
+        cur = nxt            # cur aage badho
+    ll.head = prev
+
+reverse_list(ll)
+ll.display()</pre>
+    <div class="out">50 -&gt; 40 -&gt; 30 -&gt; 20 -&gt; 10 -&gt; None</div>
+    <p>Har iteration mein ek arrow ulti ho gayi. 5 iterations, 3 variables, koi nayi list nahi — O(n) time, O(1) space. Yeh interview ka sabse pehla linked list sawaal hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Classic 2: Middle Element (Slow/Fast)</h3>
+    <pre class="src">ll2 = LinkedList()
+for v in [10, 20, 30, 40, 50]:
+    ll2.append(v)
+
+def find_middle(ll):
+    slow = fast = ll.head
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+    return slow.data
+
+print(find_middle(ll2))</pre>
+    <div class="out">30</div>
+    <p>Trace karwao: slow 10→20→30, fast 10→30→50. Fast ke paas aage koi node nahi — ruk gaye. Slow = 30 = middle. Do pointers, ek pass, length count kiye bina.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Classic 3: Cycle Detection (Floyd) 🐢🐇</h3>
+    <pre class="src">ll3 = LinkedList()
+for v in [1, 2, 3, 4, 5]:
+    ll3.append(v)
+
+def has_cycle(ll):
+    slow = fast = ll.head
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+        if slow is fast:
+            return True
+    return False
+
+print(has_cycle(ll3))
+
+# ab cycle banao: last node → value 2 wale node pe
+cur = ll3.head
+while cur.next:
+    cur = cur.next
+cur.next = ll3.head.next
+
+print(has_cycle(ll3))</pre>
+    <div class="out">False<br>True</div>
+    <p>Pehle seedhi list — fast None pe pahunch gaya, False. Phir 5 wala node 2 pe wapas point karta hai — loop ban gaya. Slow aur fast andar milte hain → True. Extra memory zero, isliye yeh Floyd ka magic hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Classic 4: Merge Two Sorted Lists</h3>
+    <pre class="src">def merge_sorted(l1, l2):
+    dummy = Node(0)          # fake shuruaat
+    tail = dummy
+    a, b = l1.head, l2.head
+    while a and b:
+        if a.data &lt;= b.data:
+            tail.next = a
+            a = a.next
+        else:
+            tail.next = b
+            b = b.next
+        tail = tail.next
+    tail.next = a if a else b   # bacha hua hissa chipka do
+    result = LinkedList()
+    result.head = dummy.next
+    return result
+
+la = LinkedList()
+for v in [1, 3, 5]:
+    la.append(v)
+lb = LinkedList()
+for v in [2, 4, 6]:
+    lb.append(v)
+merge_sorted(la, lb).display()</pre>
+    <div class="out">1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; 6 -&gt; None</div>
+    <p>Har step pe dono heads ka comparison — chhota jeeta. Dummy node ki wajah se "pehla node special" wala if kahin nahi. Nayi nodes zero bane — sirf pointers jude, O(1) extra space.</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Doubly Linked List: Dono Direction</h3>
+    <pre class="src">class DNode:
+    def __init__(self, data):
+        self.data = data
+        self.prev = None
+        self.next = None
+
+head = DNode("Mon")
+n2 = DNode("Tue")
+n3 = DNode("Wed")
+head.next = n2
+n2.prev = head
+n2.next = n3
+n3.prev = n2
+
+def show(node, attr):
+    parts = []
+    while node:
+        parts.append(node.data)
+        node = getattr(node, attr)
+    print(" &lt;-&gt; ".join(parts))
+
+show(head, "next")     # forward
+show(n3, "prev")       # backward</pre>
+    <div class="out">Mon &lt;-&gt; Tue &lt;-&gt; Wed<br>Wed &lt;-&gt; Tue &lt;-&gt; Mon</div>
+    <p>Wahi traversal loop, bas <code>.next</code> ki jagah <code>.prev</code> — aur list ulta chal padi. Music playlist ka next/previous button isi structure pe chalta hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Node kya hota hai?</td><td>Data + agle node ka reference (next) — linked list ki ek unit</td></tr>
+      <tr><td>2</td><td>Head khon gaye toh kya hoga?</td><td>Poori list pahunch se bahar — garbage collector memory le lega</td></tr>
+      <tr><td>3</td><td>Linked list mein arr[3] jaisa access kyu nahi?</td><td>Memory contiguous nahi hai — index se jump impossible, walk karna padta hai O(n)</td></tr>
+      <tr><td>4</td><td>Reverse mein nxt variable kyu bachaya?</td><td>cur.next palte hi aage ka rasta kat jaata — pehle save, phir palto</td></tr>
+      <tr><td>5</td><td>Slow/fast se middle kyu milta hai?</td><td>Fast 2x speed — jab fast end pe hai, slow exactly aadha (beech) pe hota hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:55%">Code</th><th>Answer</th></tr>
+      <tr><td>1→2→3→4→5 pe <code>find_middle</code></td><td><code>3</code></td></tr>
+      <tr><td>1→2→3→4 (even count) pe <code>find_middle</code></td><td><code>3</code> — doosra middle (convention)</td></tr>
+      <tr><td>1→2→3 pe reverse → display</td><td><code>3 -&gt; 2 -&gt; 1 -&gt; None</code></td></tr>
+      <tr><td>Single node list pe <code>has_cycle</code></td><td><code>False</code> — fast turant None pe</td></tr>
+      <tr><td>Merge [1] aur [2, 3]</td><td><code>1 -&gt; 2 -&gt; 3 -&gt; None</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Trace the Pointers (Reverse ka dry run)</h3>
+    <table>
+      <tr><th style="width:30%">Iteration</th><th>prev</th><th>cur</th><th>nxt</th><th>List ka hal</th></tr>
+      <tr><td>Start</td><td>None</td><td>10</td><td>20</td><td>10→20→30</td></tr>
+      <tr><td>1</td><td>10</td><td>20</td><td>30</td><td>10→None | 20→30</td></tr>
+      <tr><td>2</td><td>20</td><td>30</td><td>None</td><td>20→10→None | 30</td></tr>
+      <tr><td>3</td><td>30</td><td>None</td><td>—</td><td>30→20→10→None ✔</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 80 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a linked list?</td><td>A chain of nodes where each node stores data and a reference to the next node; access is sequential from the head.</td></tr>
+      <tr><td>2</td><td>Array vs linked list — main tradeoff?</td><td>Array: O(1) index access, O(n) front-insert. Linked list: O(n) access, O(1) front-insert/delete when the pointer is known.</td></tr>
+      <tr><td>3</td><td>How does slow/fast find the middle?</td><td>Fast moves 2 nodes per step; when fast reaches the end, slow has covered half — it stands at the middle.</td></tr>
+      <tr><td>4</td><td>How does Floyd's cycle detection work?</td><td>Slow moves 1 step, fast moves 2; if they ever meet, a cycle exists. If fast reaches None, the list is straight.</td></tr>
+      <tr><td>5</td><td>What is the dummy node trick?</td><td>A fake head node at the start of the result list removes all special "first node" cases from the code.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: Length aur search — dono traversal loop ke avatar
+def length(ll):
+    count, cur = 0, ll.head
+    while cur:
+        count += 1
+        cur = cur.next
+    return count
+
+def search(ll, target):
+    cur = ll.head
+    while cur:
+        if cur.data == target: return True
+        cur = cur.next
+    return False
+
+ll = LinkedList()
+for v in [4, 9, 2, 7]:
+    ll.append(v)
+print(length(ll), search(ll, 7), search(ll, 5))   # 4 True False
+
+# Q2: Delete node by value (head ka case alag!)
+def delete_value(ll, target):
+    if ll.head and ll.head.data == target:
+        ll.head = ll.head.next
+        return
+    cur = ll.head
+    while cur.next:
+        if cur.next.data == target:
+            cur.next = cur.next.next
+            return
+        cur = cur.next
+
+delete_value(ll, 9)
+ll.display()      # 4 -&gt; 2 -&gt; 7 -&gt; None
+
+# Q3: Nth node from end — fast ko n steps aage bhagao
+def nth_from_end(ll, n):
+    fast = ll.head
+    for _ in range(n):
+        if not fast:
+            return None
+        fast = fast.next
+    slow = ll.head
+    while fast:
+        slow = slow.next
+        fast = fast.next
+    return slow.data
+
+ll2 = LinkedList()
+for v in [10, 20, 30, 40, 50]:
+    ll2.append(v)
+print(nth_from_end(ll2, 2))   # 40
+print(nth_from_end(ll2, 6))   # None</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li><code>insert_at(position, data)</code> likho — position 0 head pe, beech mein pointer walk karke. Position invalid ho toh kuch na karo.</li>
+      <li>Cycle <b>start kahan hai</b> wo node dhundo — Floyd ke baad ek pointer head pe bhejo, dono ek kadam chalao, jahan milen wahi start hai. ([3,2,0,-4] + cycle at 2 → answer 2)</li>
+      <li>Add Two Numbers — do lists digits ko ulta rakhe hain: (3→4→2) + (4→6→5) = 243 + 564 = 807 → output 7→0→8. Carry ka khel hai!</li>
+      <li><b>Bonus:</b> Poori <code>DoublyLinkedList</code> class banao — insert_front, insert_end, delete, display (forward). Head aur tail dono track karo.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Insert at position (compact)
+def insert_at(ll, position, data):
+    node = Node(data)
+    if position == 0:
+        node.next = ll.head; ll.head = node; return
+    cur = ll.head
+    for _ in range(position - 1):
+        if not cur: return
+        cur = cur.next
+    if not cur: return
+    node.next = cur.next
+    cur.next = node
+
+llh = LinkedList()
+for v in [10, 30, 40]:
+    llh.append(v)
+insert_at(llh, 1, 20)
+llh.display()     # 10 -&gt; 20 -&gt; 30 -&gt; 40 -&gt; None
+
+# 2. Cycle start node (Floyd ka doosra half)
+def cycle_start(ll):
+    slow = fast = ll.head
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+        if slow is fast:
+            break
+    else:
+        return None          # koi cycle nahi
+    slow = ll.head
+    while slow is not fast:  # dono ek-ek kadam
+        slow = slow.next
+        fast = fast.next
+    return slow.data
+
+lc = LinkedList()
+for v in [3, 2, 0, -4]:
+    lc.append(v)
+cur = lc.head
+node2 = lc.head.next
+while cur.next:
+    cur = cur.next
+cur.next = node2
+print(cycle_start(lc))    # 2
+
+# 3. Add two numbers (LeetCode 2)
+def add_two_numbers(l1, l2):
+    p1, p2 = l1.head, l2.head
+    dummy = Node(0)
+    tail = dummy
+    carry = 0
+    while p1 or p2 or carry:
+        total = carry
+        if p1:
+            total += p1.data
+            p1 = p1.next
+        if p2:
+            total += p2.data
+            p2 = p2.next
+        carry, digit = divmod(total, 10)
+        tail.next = Node(digit)
+        tail = tail.next
+    result = LinkedList()
+    result.head = dummy.next
+    return result
+
+a = LinkedList()
+for v in [3, 4, 2]:      # 243
+    a.append(v)
+b = LinkedList()
+for v in [4, 6, 5]:      # 564
+    b.append(v)
+add_two_numbers(a, b).display()   # 7 -&gt; 0 -&gt; 8 -&gt; None
+
+# 4. Bonus: DoublyLinkedList — hint structure:
+# class DoublyLinkedList: head + tail track karo
+# insert_front: node.next = head; head.prev = node; head = node
+# insert_end:   node.prev = tail; tail.next = node; tail = node
+# delete: prev/next dono ko patch karo, head/tail bhi update
+# display: wahi traversal loop, bas forward direction</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Node + LinkedList class banwayi aur diagram se match karwaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Traversal loop (cur = cur.next) board pe 3 baar likhwaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Reverse ka prev-cur-nxt dry-run table banwaya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Slow/fast middle aur Floyd cycle detection karwaye</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Merge sorted (dummy node trick) aur doubly list dikhaye</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student Test liya aur homework assign kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Pointer problems mein <b>drawing hi sab kuch hai</b> — student ko code likhne se pehle boxes aur arrows banane ki aadat daalo. Bina diagram linked list kabhi clear nahi hoti.</div>
+  <div class="tip"><b>2.</b> Reverse ka dry-run table har iteration ki row ke saath banwao — yeh table hi interview mein whiteboard pe banega.</div>
+  <div class="tip"><b>3.</b> Cycle detection pe rabbits-tortoise ki kahani pehle sunao, code baad mein — story yaad rehti hai, code usse jud jaata hai.</div>
+  <div class="tip"><b>4.</b> Aaj DSA Part 1 poora hua (76–80). Students ko batao: yeh 5 patterns — complexity, two pointers, hashing, stack/queue, pointers — kal se trees aur graphs ke base hain. Revision zaroori hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day79.html"><span class="dir">← PREV</span>Day 79: Stacks &amp; Queues — Implementation + Classic Problems</a>
+    <a href="day81.html"><span class="dir">NEXT →</span>Day 81: Trees &amp; Binary Search Trees — Traversals</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 80 of 90 • DSA Part 1 poora hua — kal Trees! 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d80-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

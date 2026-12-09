@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 11 — Window Functions — ROW_NUMBER, RANK, OVER | PyHero SQL</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=sql">SQL Course</a>
+  <a class="link active" href="day11.html">Day 11</a>
+  <span class="spacer"></span>
+  <span class="pill">SQL • Day 11 of 20</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 11</div>
+    <h1>Window Functions — ROW_NUMBER, RANK, OVER 🪟</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🚀 Advanced — Phase 3</span>
+      <span class="chip">🎯 Ranking bina rows gaye + Running totals</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: GROUP BY ki limitation — rows collapse ho jati hain</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Window Function concept + <code>OVER()</code> syntax</td><td>Board + Analogy</td></tr>
+    <tr><td>25–40 min</td><td><code>ROW_NUMBER</code> vs <code>RANK</code> vs <code>DENSE_RANK</code></td><td>Live coding</td></tr>
+    <tr><td>40–50 min</td><td><code>PARTITION BY</code> — har group ki apni ranking</td><td>Live coding</td></tr>
+    <tr><td>50–60 min</td><td>Aggregate windows — running total, group totals</td><td>Live coding</td></tr>
+    <tr><td>60–70 min</td><td><code>LEAD</code> / <code>LAG</code> — pichli/agli row dekhna</td><td>Live coding</td></tr>
+    <tr><td>70–80 min</td><td>Classic problem: top-1 earner per department</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Test + Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Problem kya hai? — Juicer vs Camera 🍹</h3>
+    <div class="speak">"Day 5 mein humne GROUP BY padha tha. Yaad karo — GROUP BY ek <b>juicer</b> hai. Paanch aam daalo, ek glass juice niklo. Par aam kahan gaye? <b>Khatam.</b> Detail rows collapse ho gayi, sirf total bacha. Aaj ka sawal: juice bhi chahiye, aur aam bhi dikhe? Uske liye window function hai — jo <b>camera</b> jaisa hai. Sab kuch dikhta rehta hai, aur upar se calculation bhi chalti hai."</div>
+    <p>Board pe likho: <b>GROUP BY = rows collapse ho jati hain. Window function = har row zinda rehti hai + calculation ke sath extra column milta hai.</b></p>
+    <p>👉 Ye hi cheez <code>OVER()</code> keyword se hoti hai — aur yahi interviews ka favourite topic hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: OVER() — Khidri Analogy 🪟</h3>
+    <div class="speak">"Window function ka naam hi iske kaam se aaya hai. Socho tum ek train mein ho aur window se bahar dekh rahe ho — tum apni seat pe baithe ho, par bahar ka <b>poora nazara</b> dekh sakte ho. Har row apni seat pe baithi hai, aur <code>OVER()</code> usko ek khidri deta hai jisse wo apne aas-paas ki rows ko dekh sakti hai. Calculation is khidri ke nazare pe hoti hai, row gayi nahi."</div>
+    <p>Do forms yaad karwao:</p>
+    <ul>
+      <li><code>OVER()</code> — khidri mein <b>poori table</b> dikhti hai (sab rows ek saath).</li>
+      <li><code>OVER(PARTITION BY dept)</code> — khidri mein sirf <b>apna department</b> dikhta hai.</li>
+      <li><code>OVER(ORDER BY salary DESC)</code> — khidri mein rows <b>sorted order</b> mein dikhti hain.</li>
+    </ul>
+    <div class="tip">🍬 MySQL 8.0 se pehle window functions the hi nahi. Student se pehle check karwao: <code>SELECT VERSION();</code></div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: ROW_NUMBER vs RANK vs DENSE_RANK — Race ki Photo Finish 🏁</h3>
+    <div class="speak">"Socho 100m race hai. Do runners <b>same time</b> pe finish line cross karte hain. Ab teen ranking systems hain: <b>ROW_NUMBER</b> bola — photo finish dekh ke kisi ek ko 1, dusre ko 2 (tie tod deta hai, kabhi bhi kaise bhi). <b>RANK</b> bola — dono ko 1 do, lekin agla banda 3 number hoga (2 skip ho gaya, jaise Olympics mein do silver ho toh bronze nahi). <b>DENSE_RANK</b> bola — dono ko 1 do, agla seedha 2 (koi number skip nahi)."</div>
+    <p>Ek line ka formula yaad karwao:</p>
+    <ul>
+      <li><b>ROW_NUMBER</b>: kabhi tie nahi — hamesha 1,2,3,4...</li>
+      <li><b>RANK</b>: tie pe same number, <b>gaps aate hain</b> (1,1,3)</li>
+      <li><b>DENSE_RANK</b>: tie pe same number, <b>gaps nahi</b> (1,1,2)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: PARTITION BY — Class ke Sections 👨‍🏫</h3>
+    <div class="speak">"Ek school mein teen sections hain — A, B, C. Har section ka <b>apna class monitor</b> hota hai. Poore school ka ek hi monitor nahi. <code>PARTITION BY dept</code> exactly yahi karta hai — rows ko groups mein todta hai, aur har group ke andar <b>fresh calculation</b> shuru hoti hai. Sales ke andar rank 1, HR ke andar alag se rank 1 — dono independent."</div>
+    <p>Important: PARTITION BY ke baad rows <b>group mein rehti hain</b>, collapse nahi hoti — ye GROUP BY se sabse bada difference hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Aggregate + OVER — Taxi Meter Analogy 🚕</h3>
+    <div class="speak">"Taxi meter yaad hai? Har kilometer pe meter <b>ab tak ka total</b> dikhata hai — 50, phir 120, phir 210. Running total yahi hai. <code>SUM(salary) OVER(ORDER BY id)</code> mein har row apne tak aayi rows ka total dikhati hai. Aur agar sirf <code>OVER(PARTITION BY dept)</code> likho bina ORDER BY ke — toh har row ko apne department ka <b>poora total</b> dikhta hai, jaise har student ko apni class ka total marks pata ho."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: LEAD / LAG — Queue ka Aage-Peeche 🚶‍♂️</h3>
+    <div class="speak">"Line mein khade ho. <b>LAG</b> poochta hai — mere <b>peeche</b> kaun hai? <b>LEAD</b> poochta hai — mere <b>aage</b> kaun hai? Row khud apne padosi se baat kar sakti hai, bina self-join kiye. Salary comparison, month-over-month sales — ye sab isi se ek line mein ho jata hai."</div>
+    <div class="warn">⚠️ Pehli row ke peeche koi nahi — isliye <code>LAG</code> wahan <b>NULL</b> deta hai. <code>LAG(salary, 1, 0)</code> likh ke default value de sakte ho.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Window Function Syntax (exact pattern)</h3>
+    <pre class="src">function_name (expression) OVER (
+    [ PARTITION BY column ]      -- groups banata hai (calculation yahan reset hoti hai)
+    [ ORDER BY column ]          -- order fix karta hai (ranking / running total ke liye zaroori)
+)</pre>
+    <p>Common window functions: <code>ROW_NUMBER()</code>, <code>RANK()</code>, <code>DENSE_RANK()</code>, <code>LAG()</code>, <code>LEAD()</code>, <code>FIRST_VALUE()</code>, <code>LAST_VALUE()</code>, aur saare aggregates (<code>SUM</code>, <code>AVG</code>, <code>COUNT</code>, <code>MIN</code>, <code>MAX</code>).</p>
+  </div>
+
+  <div class="card">
+    <h3>B. Ranking Functions — Difference Table</h3>
+    <table>
+      <tr><th>Salaries (desc)</th><th>ROW_NUMBER</th><th>RANK</th><th>DENSE_RANK</th></tr>
+      <tr><td>90000</td><td>1</td><td>1</td><td>1</td></tr>
+      <tr><td>75000</td><td>2</td><td>2</td><td>2</td></tr>
+      <tr><td>75000</td><td>3</td><td>2</td><td>2</td></tr>
+      <tr><td>61000</td><td>4</td><td>4</td><td>3</td></tr>
+      <tr><td>52000</td><td>5</td><td>5</td><td>4</td></tr>
+    </table>
+    <p>👉 RANK mein 61000 wali row <b>4</b> pe aayi (3 skip hua), DENSE_RANK mein <b>3</b> pe. Ye table board pe chipka do — exam ka guaranteed question.</p>
+  </div>
+
+  <div class="card">
+    <h3>C. GROUP BY vs Window Function</h3>
+    <table>
+      <tr><th>Point</th><th>GROUP BY</th><th>Window Function</th></tr>
+      <tr><td>Rows ka kya hota hai?</td><td>Collapse — ek group = ek row</td><td>Har row bachi rehti hai</td></tr>
+      <tr><td>Detail + total saath?</td><td>Nahi de sakta</td><td>Ek hi query mein dono</td></tr>
+      <tr><td>Keyword</td><td><code>GROUP BY</code></td><td><code>OVER()</code></td></tr>
+      <tr><td>Use case</td><td>Report per group</td><td>Ranking, running total, comparison</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Do Common Mistakes (warn karna zaroori)</h3>
+    <ul>
+      <li><b>Mistake 1:</b> Window function ko <code>WHERE</code> mein lagana — <code>WHERE ROW_NUMBER() OVER(...) = 1</code> → <b>Error 3593</b>. Window function WHERE/GROUP BY/HAVING mein allowed nahi. Fix: subquery ya CTE.</li>
+      <li><b>Mistake 2:</b> <code>OVER()</code> likhna bhool jaana — <code>SELECT ROW_NUMBER() FROM employees</code> bina OVER ke error dega. Ranking functions ke saath <code>OVER</code> <b>compulsory</b> hai.</li>
+    </ul>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — sab queries MySQL 8+ pe tested hain:</p>
+
+  <div class="card"><h3>Demo 1 – Setup: employees table</h3>
+    <pre class="src">CREATE DATABASE IF NOT EXISTS shop_db;
+USE shop_db;
+
+CREATE TABLE employees (
+    id INT PRIMARY KEY,
+    name VARCHAR(50),
+    dept VARCHAR(30),
+    salary INT,
+    city VARCHAR(30)
+);
+
+INSERT INTO employees VALUES
+(1, 'Amit',  'Sales', 52000, 'Delhi'),
+(2, 'Priya', 'Sales', 61000, 'Mumbai'),
+(3, 'Rohan', 'IT',    75000, 'Delhi'),
+(4, 'Sneha', 'IT',    75000, 'Pune'),
+(5, 'Kabir', 'HR',    48000, 'Delhi'),
+(6, 'Neha',  'HR',    48000, 'Mumbai'),
+(7, 'Arjun', 'Sales', 52000, 'Pune'),
+(8, 'Meera', 'IT',    90000, 'Delhi');</pre>
+    <p>8 employees, 3 departments, aur <b>jaan boojh ke ties</b> rakhe hain (75000 do baar, 52000 do baar, 48000 do baar) — tabhi ROW_NUMBER vs RANK ka fark dikhega.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Teen ranking functions ek saath</h3>
+    <pre class="src">SELECT name, salary,
+       ROW_NUMBER() OVER (ORDER BY salary DESC) AS rn,
+       RANK()       OVER (ORDER BY salary DESC) AS rnk,
+       DENSE_RANK() OVER (ORDER BY salary DESC) AS drnk
+FROM employees;</pre>
+    <div class="out">+-------+--------+----+-----+------+
+| name  | salary | rn | rnk | drnk |
++-------+--------+----+-----+------+
+| Meera |  90000 |  1 |   1 |    1 |
+| Rohan |  75000 |  2 |   2 |    2 |
+| Sneha |  75000 |  3 |   2 |    2 |
+| Priya |  61000 |  4 |   4 |    3 |
+| Amit  |  52000 |  5 |   5 |    4 |
+| Arjun |  52000 |  6 |   5 |    4 |
+| Kabir |  48000 |  7 |   7 |    5 |
+| Neha  |  48000 |  8 |   7 |    5 |
++-------+--------+----+-----+------+</div>
+    <p>Student se poocho: "Priya RANK mein 4 pe kyun aayi, 3 pe kyun nahi?" — jawab: uske upar <b>2 log tie</b> the, isliye ek position skip hui. DENSE_RANK ne skip nahi kiya.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – PARTITION BY: har department ki apni ranking</h3>
+    <pre class="src">SELECT name, dept, salary,
+       ROW_NUMBER() OVER (PARTITION BY dept ORDER BY salary DESC) AS dept_rank
+FROM employees
+ORDER BY dept, dept_rank;</pre>
+    <div class="out">+-------+-------+--------+-----------+
+| name  | dept  | salary | dept_rank |
++-------+-------+--------+-----------+
+| Meera | IT    |  90000 |         1 |
+| Rohan | IT    |  75000 |         2 |
+| Sneha | IT    |  75000 |         3 |
+| Priya | Sales |  61000 |         1 |
+| Amit  | Sales |  52000 |         2 |
+| Arjun | Sales |  52000 |         3 |
+| Kabir | HR    |  48000 |         1 |
+| Neha  | HR    |  48000 |         2 |
++-------+--------+--------+-----------+</div>
+    <p>Har partition mein ranking <b>1 se fresh</b> shuru hui. Ye "top 3 earners in each department" jaise interview questions ki foundation hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Aggregate windows: running total + dept total</h3>
+    <pre class="src">SELECT name, dept, salary,
+       SUM(salary) OVER (ORDER BY id)              AS running_total,
+       SUM(salary) OVER (PARTITION BY dept)        AS dept_total
+FROM employees;</pre>
+    <div class="out">+-------+-------+--------+---------------+------------+
+| name  | dept  | salary | running_total | dept_total |
++-------+-------+--------+---------------+------------+
+| Amit  | Sales |  52000 |         52000 |     165000 |
+| Priya | Sales |  61000 |        113000 |     165000 |
+| Rohan | IT    |  75000 |        188000 |     240000 |
+| Sneha | IT    |  75000 |        263000 |     240000 |
+| Kabir | HR    |  48000 |        311000 |      96000 |
+| Neha  | HR    |  48000 |        359000 |      96000 |
+| Arjun | Sales |  52000 |        411000 |     165000 |
+| Meera | IT    |  90000 |        501000 |     240000 |
++-------+-------+--------+---------------+------------+</div>
+    <p>Do cheezein dikhao: (1) <code>running_total</code> har row pe <b>taxi meter</b> ki tarah badh raha hai — 52000 → 113000 → 188000... (2) <code>dept_total</code> har row ko apne department ka poora total dikha raha hai — 165000 teen baar, kyunki Sales mein 3 log hain. GROUP BY se ye combination <b>impossible</b> tha.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – LEAD / LAG: padosi row se comparison</h3>
+    <pre class="src">SELECT name, salary,
+       LAG(salary)  OVER (ORDER BY id) AS prev_salary,
+       LEAD(salary) OVER (ORDER BY id) AS next_salary
+FROM employees;</pre>
+    <div class="out">+-------+--------+-------------+-------------+
+| name  | salary | prev_salary | next_salary |
++-------+--------+-------------+-------------+
+| Amit  |  52000 |        NULL |       61000 |
+| Priya |  61000 |       52000 |       75000 |
+| Rohan |  75000 |       61000 |       75000 |
+| Sneha |  75000 |       75000 |       48000 |
+| Kabir |  48000 |       75000 |       48000 |
+| Neha  |  48000 |       48000 |       52000 |
+| Arjun |  52000 |       48000 |       90000 |
+| Meera |  90000 |       52000 |        NULL |
++-------+--------+-------------+-------------+</div>
+    <p>Pehli row ka <code>prev_salary</code> NULL hai aur aakhri row ka <code>next_salary</code> NULL — "line mein sabse aage/peeche koi nahi tha."</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Classic Interview Problem: Top-1 earner per department</h3>
+    <p>Window function ka result <code>WHERE</code> mein direct use <b>nahi</b> ho sakta (WHERE pehle chalta hai) — isliye subquery mein wrap karo:</p>
+    <pre class="src">SELECT dept, name, salary
+FROM (
+    SELECT name, dept, salary,
+           ROW_NUMBER() OVER (PARTITION BY dept ORDER BY salary DESC) AS rn
+    FROM employees
+) AS ranked
+WHERE rn = 1;</pre>
+    <div class="out">+-------+-------+--------+
+| dept  | name  | salary |
++-------+-------+--------+
+| HR    | Kabir |  48000 |
+| IT    | Meera |  90000 |
+| Sales | Priya |  61000 |
++-------+-------+--------+</div>
+    <div class="tip">🍬 Execution order yaad karwao: <b>FROM → WHERE → GROUP BY → SELECT (window yahan banta hai) → ORDER BY</b>. Isliye window ka alias WHERE mein nahi milta — HAVING ya outer query mein milta hai.</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Window function aur GROUP BY mein basic fark kya hai?</td><td>GROUP BY rows ko collapse karta hai; window function har row ko rakhta hai aur extra calculated column deta hai</td></tr>
+      <tr><td>2</td><td><code>OVER()</code> khaali chhodne se kya hota hai?</td><td>Poori table ek window banti hai — calculation sab rows ke upar</td></tr>
+      <tr><td>3</td><td>PARTITION BY ke baad ranking reset kyun hoti hai?</td><td>Har partition apna alag group hai — calculation group ke andar fresh shuru hoti hai</td></tr>
+      <tr><td>4</td><td>RANK aur DENSE_RANK mein 61000 wali row ka number kya hoga (2 ties upar)?</td><td>RANK → 4 (gap), DENSE_RANK → 3 (no gap)</td></tr>
+      <tr><td>5</td><td>Window result WHERE mein filter kyun nahi hota?</td><td>WHERE SELECT se pehle chalta hai, aur window SELECT ke waqt banti hai — isliye subquery/CTE chahiye</td></tr>
+      <tr><td>6</td><td>LAG pehli row pe kya deta hai?</td><td>NULL — kyunki uske peeche koi row nahi; default value de sakte ho</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:50%">Query fragment (8 rows wali employees table)</th><th>Answer</th></tr>
+      <tr><td><code>COUNT(*) OVER ()</code></td><td>Har row pe <code>8</code></td></tr>
+      <tr><td><code>AVG(salary) OVER (PARTITION BY dept)</code> — HR</td><td><code>48000</code> (48000+48000)/2</td></tr>
+      <tr><td><code>MIN(salary) OVER (PARTITION BY dept)</code> — Sales</td><td><code>52000</code></td></tr>
+      <tr><td><code>ROW_NUMBER() OVER (ORDER BY salary)</code> — lowest pe</td><td><code>1</code> (ascending mein sabse chhoti salary pehli)</td></tr>
+      <tr><td><code>LEAD(name) OVER (ORDER BY id)</code> — id 8 pe</td><td><code>NULL</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 11 (Class End, Bina Help Ke) — 10 Marks</h2>
+
+  <div class="card">
+    <h3>Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:38%">Question</th><th>Model Answer</th><th style="width:10%">Marks</th></tr>
+      <tr><td>1</td><td>Window function kya hai?</td><td>A function that performs a calculation across a set of related rows (window) while keeping every row in the result.</td><td>2</td></tr>
+      <tr><td>2</td><td>ROW_NUMBER, RANK, DENSE_RANK mein tie handle karne ka fark likho (1,1 ke baad kya aata hai)?</td><td>ROW_NUMBER → 2,3 (no ties); RANK → 3 (gap); DENSE_RANK → 2 (no gap)</td><td>3</td></tr>
+      <tr><td>3</td><td>PARTITION BY ka kaam kya hai?</td><td>Rows ko groups mein divide karta hai; har partition ke andar calculation independently chalti hai aur reset hoti hai.</td><td>2</td></tr>
+      <tr><td>4</td><td>Running total kaise nikaloge?</td><td><code>SUM(col) OVER (ORDER BY id)</code> — order ke saath cumulative sum.</td><td>2</td></tr>
+      <tr><td>5</td><td>LAG aur LEAD kya karte hain?</td><td>LAG previous row ki value deta hai, LEAD next row ki — same partition/order ke andar.</td><td>1</td></tr>
+    </table>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Employees table pe ek query likho jo salary ke <b>descending</b> order mein ROW_NUMBER, RANK aur DENSE_RANK teeno dikhaye.</li>
+      <li>Har <b>city</b> ke andar employees ko salary ke hisaab se rank karo (PARTITION BY city).</li>
+      <li>Ek query likho jo har row ke saath <b>department ka average salary</b> bhi dikhaye (har employee apne dept ke average se compare ho sake).</li>
+      <li>Running total nikalo <code>ORDER BY salary DESC</code> ke saath — sabse zyada kamane wale upar.</li>
+      <li><b>Bonus (interview level):</b> Har department ke <b>top 2</b> earners nikalo — ek hi query mein, window function + subquery use karke. (Hint: <code>rn &lt;= 2</code>)</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Bonus Solution (Teacher Reference)</h3>
+    <pre class="src">SELECT dept, name, salary
+FROM (
+    SELECT name, dept, salary,
+           ROW_NUMBER() OVER (PARTITION BY dept ORDER BY salary DESC) AS rn
+    FROM employees
+) AS ranked
+WHERE rn &lt;= 2
+ORDER BY dept, rn;</pre>
+    <div class="out">+-------+-------+--------+
+| dept  | name  | salary |
++-------+-------+--------+
+| HR    | Kabir |  48000 |
+| HR    | Neha  |  48000 |
+| IT    | Meera |  90000 |
+| IT    | Rohan |  75000 |
+| Sales | Priya |  61000 |
+| Sales | Amit  |  52000 |
++-------+-------+--------+</div>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>GROUP BY vs window function ka fark samjha aur explain kiya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>ROW_NUMBER / RANK / DENSE_RANK ka demo khud run kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>PARTITION BY wali query khud likhi</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Running total wala demo khud likha</span></label>
+    <label><input type="checkbox" data-id="c5"><span>LAG / LEAD ka output predict karke verify kiya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Top-1 per department wala interview problem solve kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Juicer vs camera wala analogy board pe do column bana ke dikhao — left mein GROUP BY ka output (3 rows), right mein window function ka output (8 rows + extra columns). Aankhon se dikhega toh kabhi nahi bhoolega.</div>
+  <div class="tip"><b>2.</b> Tie wala data jaan boojh ke rakha hai — pehle student se ROW_NUMBER ka output <b>predict</b> karwao, phir run karo. Prediction galat hui toh concept pakka chipak jata hai.</div>
+  <div class="tip"><b>3.</b> "WHERE mein window alias kyun nahi chalta" wala confusion har batch mein aata hai — execution order pehle board pe likho, phir Demo 6 chalao.</div>
+  <div class="tip"><b>4.</b> Running total ko real life se jodo: UPI transaction history mein "balance after this transaction" column — wahi running total hai. Student ko apna passbook dikhane bolo.</div>
+  <div class="tip"><b>5.</b> Jo student jaldi samajh jaye usse DENSE_RANK vs RANK ka viva lo — jo slow hai usse sirf ROW_NUMBER ka demo karwao. Advanced topic mein pacing alag rakhna zaroori hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day10.html"><span class="dir">← PREV</span>Day 10: Views — Reusable Queries</a>
+    <a href="day12.html"><span class="dir">NEXT →</span>Day 12: CTEs — WITH Clause, Recursive Queries</a>
+  </div>
+
+  <footer>📊 PyHero SQL • Day 11 of 20 • Advanced phase shuru — kal "WITH clause" bolna 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-sql-d11-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

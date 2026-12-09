@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 75 — Building Your Own API — FastAPI Introduction | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day75.html">Day 75</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 75 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 75</div>
+    <h1>Building Your Own API — FastAPI Introduction 🚀</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍💻 Intermediate</span>
+      <span class="chip">🎯 Apni pehli REST API khud banao</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Kal customer, aaj owner — API side reverse</td><td>Discussion</td></tr>
+    <tr><td>10–20 min</td><td>Setup + pehla endpoint + uvicorn run</td><td>Live coding</td></tr>
+    <tr><td>20–35 min</td><td>Path parameters — <code>/students/{id}</code></td><td>Live coding</td></tr>
+    <tr><td>35–50 min</td><td>Query parameters — filtering</td><td>Live coding</td></tr>
+    <tr><td>50–70 min</td><td>POST + Pydantic models + auto validation</td><td>Board + Code</td></tr>
+    <tr><td>70–85 min</td><td>Mini CRUD API + Swagger docs tour</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Test + Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Kal tak tum waiter ke customer the, aaj khud banaoge 🔄</h3>
+    <div class="speak">"Kal humne API se data <b>manga</b> — hum customer the. Aaj roles paltenge: hum <b>waiter banenge</b>. Duniya ke programs hamari API ko request bhejenge aur hum JSON jawab denge. Ye hi backend developer ka kaam hai — aur FastAPI isme Python ka sabse tez modern framework hai."</div>
+    <p><b>Same table kal se:</b> GET/POST/PUT/DELETE, status codes, JSON — sab wahi concepts, bas direction ulti. Isliye ye lesson kal ki revision bhi hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: FastAPI kya hai aur kyu? ⚡</h3>
+    <div class="speak">"FastAPI ek framework hai jo API banane ka boring kaam khud karta hai — routing, JSON conversion, input validation, aur bonus mein <b>free documentation</b>. Tum sirf apna business logic likho: 'ye URL aaye toh ye function chalao'."</div>
+    <ul>
+      <li><b>Fast:</b> naam isi liye hai — performance top-class hai (async support built-in, Day 63 yaad hai?)</li>
+      <li><b>Fast to write:</b> kam code, zyada kaam</li>
+      <li><b>Auto validation:</b> galat data aaye toh khud 422 error bhej deta hai</li>
+      <li><b>Free docs:</b> <code>/docs</code> pe khud hi interactive UI bana deta hai!</li>
+    </ul>
+    <div class="tip">💡 Setup: <code>pip install fastapi uvicorn</code> — uvicorn wo server hai jo aapki API ko chalata hai (Day 61-65 wale "server" concepts yahan kaam aate hain).</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Pehla Endpoint — Decorator ka Jaadu 🪄</h3>
+    <div class="speak">"Day 49-50 mein decorators seekhe the — <code>@app.get("/")</code> wahi decorator hai! Ye FastAPI ko bolta hai: 'jab koi <code>/</code> pe GET request bheje, toh neeche wala function chalao aur uska return JSON ban ke wapas jayega.' Python dict return karo — FastAPI use JSON bana dega. Kal humne <code>r.json()</code> se JSON ko dict banaya tha, aaj ulta chal raha hai."</div>
+    <pre class="src">@app.get("/")          # URL "/" pe GET aaye toh...
+def home():
+    return {"message": "Welcome to PyHero API"}   # ...ye JSON bhejo</pre>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Path Parameters — URL mein Variable 🛣️</h3>
+    <div class="speak">"URL ke andar variable daal sakte ho: <code>/students/{student_id}</code>. Jaise courier pe address likha hota hai — har parcel ka apna address, lekin sorting process ek hi. Function jo parameter maangega, URL se wahi value milegi. Aur magic ye: type <code>int</code> likh do toh FastAPI khud convert aur validate karega — string aayi toh 422 error khud bhej dega!"</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Pydantic — Data ka Security Guard 💪</h3>
+    <div class="speak">"POST mein client data bhejega — lekin kya guarantee ki naam string hai aur marks number? <b>Pydantic model</b> ek <b>security guard</b> hai darwaze pe khada. Model mein rules likho — name: str, marks: int — guard galat data ko andar nahi jaane dega, seedha 422 Unprocessable Entity bhej dega. Tumhara function kabhi ganda data nahi dekhega. Ye feature hi FastAPI ka sabse bada superpower hai."</div>
+    <pre class="src">class Student(BaseModel):
+    name: str
+    marks: int</pre>
+    <div class="warn">⚠️ Pydantic v2 mein conversion ke liye <code>model_dump()</code> use karo (purana <code>.dict()</code> deprecated hai).</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: uvicorn + /docs — Aaj ka WOW Moment 🤯</h3>
+    <div class="speak">"Do cheezein sabko hairan karti hain. Ek: <code>uvicorn main:app --reload</code> — matlab 'main file ke andar wala app chalao, aur code badle toh khud restart karo'. Do: browser kholo <code>http://127.0.0.1:8000/docs</code> — FastAPI ne <b>khud hi</b> tumhari API ki interactive documentation bana di, jahan se buttons dabake test kar sakte ho. Ye docs tumhare code se hi generate hote hain — ek line extra likhne ki zaroorat nahi."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>FastAPI:</b> A modern, fast Python web framework for building APIs with automatic validation and documentation.</li>
+      <li><b>Endpoint:</b> A URL path + HTTP method combination that triggers a specific function.</li>
+      <li><b>Path Parameter:</b> A variable part of the URL path, e.g. <code>/students/{id}</code>.</li>
+      <li><b>Query Parameter:</b> Key-value pairs after <code>?</code> in the URL, used for filtering, e.g. <code>?min_marks=80</code>.</li>
+      <li><b>Pydantic Model:</b> A class that defines and validates the structure of request data.</li>
+      <li><b>uvicorn:</b> An ASGI server that runs FastAPI applications.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Request → FastAPI → Response (board diagram)</h3>
+    <pre class="src">Client (browser/requests)                FastAPI app
+┌──────────────────┐   GET /students/2   ┌──────────────────┐
+│                  │ ──────────────────► │ @app.get("/      │
+│  waiting for     │                     │  students/{id}") │
+│  JSON response   │ ◄────────────────── │ def get_student()│
+│                  │   200 + JSON body   │ returns dict     │
+└──────────────────┘                     └──────────────────┘
+
+POST body: {"name": "Meera", "marks": 88}
+        │
+        ▼
+   Pydantic guard: name is str? marks is int? ──no──► 422 error
+        │yes
+        ▼
+   function chala, 201 + created record wapas</pre>
+  </div>
+
+  <div class="card">
+    <h3>C. FastAPI Cheat Sheet</h3>
+    <pre class="src">from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI()
+
+@app.get("/items")            # GET — read
+def list_items(): ...
+
+@app.get("/items/{item_id}")  # path parameter
+def get_item(item_id: int): ...
+
+@app.get("/items")            # query parameter (default value!)
+def filter(min_price: int = 0): ...
+
+@app.post("/items", status_code=201)   # POST — create
+def create(item: ItemModel): ...
+
+@app.delete("/items/{item_id}")        # DELETE
+def remove(item_id: int): ...
+
+# Run: uvicorn main:app --reload
+# Docs: http://127.0.0.1:8000/docs</pre>
+    <div class="tip">💡 Function parameter ka naam = URL placeholder ka naam. <code>{student_id}</code> ke liye parameter <code>student_id</code> hona chahiye.</div>
+  </div>
+
+  <div class="card">
+    <h3>D. Status Codes in FastAPI Context</h3>
+    <table>
+      <tr><th>Code</th><th>Kab</th><th>FastAPI behaviour</th></tr>
+      <tr><td><code>200</code></td><td>GET/PUT default success</td><td>return value JSON ban jata hai</td></tr>
+      <tr><td><code>201</code></td><td>POST se kuch bana</td><td><code>status_code=201</code> decorator mein likho</td></tr>
+      <tr><td><code>404</code></td><td>resource nahi mila</td><td>khud return karo: <code>{"error": "not found"}</code></td></tr>
+      <tr><td><code>422</code></td><td>data galat format mein</td><td>Pydantic/FastAPI <b>khud</b> bhejta hai — free validation!</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Har demo ko <code>main.py</code> mein likho aur <code>uvicorn main:app --reload</code> se chalao:</p>
+
+  <div class="card"><h3>Demo 1 – Pehli API: Hello Endpoint</h3>
+    <pre class="src">from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+def home():
+    return {"message": "Welcome to PyHero API"}</pre>
+    <p><b>Chalao:</b> <code>uvicorn main:app --reload</code>, phir browser mein <code>http://127.0.0.1:8000/</code></p>
+    <div class="out">{"message":"Welcome to PyHero API"}</div>
+    <p>Python dict likha, browser ko JSON mila — conversion FastAPI ne khud kiya. Ab <code>http://127.0.0.1:8000/docs</code> kholo — free interactive docs!</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Path Parameter: Student by ID</h3>
+    <pre class="src">from fastapi import FastAPI
+
+app = FastAPI()
+
+students = {
+    1: {"name": "Aarav", "marks": 85},
+    2: {"name": "Diya", "marks": 92},
+}
+
+@app.get("/students/{student_id}")
+def get_student(student_id: int):
+    if student_id not in students:
+        return {"error": "Student not found"}
+    return {"id": student_id, **students[student_id]}</pre>
+    <p><b>Browser:</b> <code>/students/2</code> aur <code>/students/99</code> dono kholo:</p>
+    <div class="out">/students/2  →  {"id":2,"name":"Diya","marks":92}<br>/students/99 →  {"error":"Student not found"}</div>
+    <div class="warn">⚠️ <code>/students/abc</code> kholo — <code>student_id: int</code> ki wajah se FastAPI khud 422 error dega: "Input should be a valid integer". Tumne ek line validation nahi likhi!</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Query Parameters: Filtering</h3>
+    <pre class="src">from fastapi import FastAPI
+
+app = FastAPI()
+
+students = [
+    {"id": 1, "name": "Aarav", "marks": 85},
+    {"id": 2, "name": "Diya", "marks": 92},
+    {"id": 3, "name": "Kabir", "marks": 78},
+]
+
+@app.get("/students")
+def list_students(min_marks: int = 0):
+    return [s for s in students if s["marks"] &gt;= min_marks]</pre>
+    <p><b>Browser:</b> <code>/students?min_marks=80</code> aur bina param ke:</p>
+    <div class="out">/students?min_marks=80 →<br>[{"id":1,"name":"Aarav","marks":85},{"id":2,"name":"Diya","marks":92}]<br>/students → teeno students (default min_marks=0)</div>
+    <p><b>Rule yaad rakho:</b> function parameter jo URL ke path mein <b>nahi</b> hai, wo query parameter ban jata hai. Default value di toh optional ho gaya.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – POST + Pydantic Validation 💪</h3>
+    <pre class="src">from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Student(BaseModel):
+    name: str
+    marks: int
+
+students = [
+    {"id": 1, "name": "Aarav", "marks": 85},
+    {"id": 2, "name": "Diya", "marks": 92},
+    {"id": 3, "name": "Kabir", "marks": 78},
+]
+
+@app.post("/students", status_code=201)
+def add_student(student: Student):
+    new_id = max(s["id"] for s in students) + 1
+    entry = {"id": new_id, **student.model_dump()}
+    students.append(entry)
+    return entry</pre>
+    <p><b>Docs UI se ya requests se bhejo:</b> <code>{"name": "Meera", "marks": 88}</code></p>
+    <div class="out">Status: 201<br>{"id":4,"name":"Meera","marks":88}</div>
+    <p><b>Ab ganda data bhejo:</b> <code>{"name": "Bad", "marks": "ninety"}</code></p>
+    <div class="out">Status: 422<br>{"detail":[{"msg":"Input should be a valid integer, unable to parse string as an integer", ...}]}</div>
+    <div class="speak">"Dekha? Security guard ne entry se hi rok liya. Tumhara function kabhi chala hi nahi. Kal Day 74 pe hum 401/422 codes customer side se dekh rahe the — aaj hum wahi error <b>generate</b> kar rahe hain!"</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Mini CRUD API: Library of Books 🏆</h3>
+    <pre class="src">from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Book(BaseModel):
+    title: str
+    author: str
+
+books = [
+    {"id": 1, "title": "Python Basics", "author": "PyHero"},
+    {"id": 2, "title": "Clean Code", "author": "Robert Martin"},
+]
+
+@app.get("/books")
+def get_books():
+    return books
+
+@app.post("/books", status_code=201)
+def create_book(book: Book):
+    new_id = max(b["id"] for b in books) + 1
+    entry = {"id": new_id, **book.model_dump()}
+    books.append(entry)
+    return entry
+
+@app.delete("/books/{book_id}")
+def delete_book(book_id: int):
+    global books
+    before = len(books)
+    books = [b for b in books if b["id"] != book_id]
+    if len(books) == before:
+        return {"error": "Book not found"}
+    return {"deleted": book_id}</pre>
+    <p><b>Sequence (docs UI ya requests se):</b></p>
+    <div class="out">GET /books      → [{id:1, "Python Basics"...}, {id:2, "Clean Code"...}]<br>POST /books     → 201 {"id":3,"title":"Atomic Habits","author":"James Clear"}<br>DELETE /books/2 → {"deleted":2}<br>DELETE /books/99 → {"error":"Book not found"}<br>GET /books      → [{id:1...}, {id:3, "Atomic Habits"...}]</div>
+    <div class="speak">"Ruk jao aur socho — Day 71 ka CRUD database pe tha, aaj CRUD HTTP pe hai. Create = POST, Read = GET, Delete = DELETE. Concepts change nahi hote, sirf kapde badalte hain."</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Flask vs FastAPI — kya fark?</td><td>FastAPI mein auto-validation (Pydantic), async support aur auto docs built-in hain; Flask mein sab manually karna padta hai</td></tr>
+      <tr><td>2</td><td>uvicorn kyu chahiye? FastAPI akela kyu nahi chalta?</td><td>FastAPI sirf framework hai — HTTP requests sunne ke liye server (uvicorn) chahiye</td></tr>
+      <tr><td>3</td><td>422 error kaise automatically aata hai?</td><td>Pydantic model / type hints validate karte hain; galat data pe FastAPI khud 422 bhejta hai</td></tr>
+      <tr><td>4</td><td>Path param vs query param kab kya?</td><td>Pehchaan ke liye path (<code>/students/2</code>), filtering/options ke liye query (<code>?min_marks=80</code>)</td></tr>
+      <tr><td>5</td><td>--reload flag kya karta hai?</td><td>Code save karte hi server khud restart — development ke liye; production mein nahi use karte</td></tr>
+      <tr><td>6</td><td>/docs pe docs kaise ban gaye bina likhe?</td><td>FastAPI tumhare type hints aur Pydantic models se OpenAPI schema generate karta hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code / Action</th><th>Answer</th></tr>
+      <tr><td><code>@app.get("/")</code> wala function dict return kare</td><td>Browser ko JSON body, status <code>200</code></td></tr>
+      <tr><td><code>/students/abc</code> jab param <code>student_id: int</code></td><td><code>422</code> validation error</td></tr>
+      <tr><td><code>@app.post(...)</code> bina <code>status_code=201</code> ke</td><td>Default <code>200</code> milega — 201 ke liye decorator mein likhna padta hai</td></tr>
+      <tr><td>Function param <code>min_marks: int = 0</code></td><td>Query parameter, URL mein na do toh default 0</td></tr>
+      <tr><td>Pydantic model mein extra field client bheje</td><td>By default <b>ignore</b> hota hai — sirf declared fields aate hain</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code / Situation</th><th>Error / Fix</th></tr>
+      <tr><td><code>uvicorn app:main --reload</code></td><td>Ulta likha — format hai <code>uvicorn main:app</code> (file:variable)</td></tr>
+      <tr><td>URL <code>{student_id}</code> lekin param naam <code>id</code></td><td>Naam match hone chahiye — param ko <code>student_id</code> karo</td></tr>
+      <tr><td><code>pip install fastapi</code> kiya, uvicorn bhool gaye</td><td><code>uvicorn: command not found</code> — <code>pip install uvicorn</code> bhi karo</td></tr>
+      <tr><td>Pydantic model class mein BaseModel inherit nahi kiya</td><td><code>class Student(BaseModel):</code> — inheritance zaroori hai warna validation nahi hogi</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 75 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is FastAPI?</td><td>A modern, high-performance Python framework for building APIs with automatic validation and documentation.</td></tr>
+      <tr><td>2</td><td>What does @app.get("/") do?</td><td>It registers the function below it as the handler for GET requests to the "/" path; its return value is sent as JSON.</td></tr>
+      <tr><td>3</td><td>Path parameter vs query parameter?</td><td>Path parameter is part of the URL path (/students/2); query parameter comes after ? (?min_marks=80) and is usually optional.</td></tr>
+      <tr><td>4</td><td>What is a Pydantic model?</td><td>A class inheriting BaseModel that defines request data structure and validates it automatically (422 on bad data).</td></tr>
+      <tr><td>5</td><td>What is uvicorn's role?</td><td>It is the ASGI server that actually runs the FastAPI application and serves HTTP requests.</td></tr>
+      <tr><td>6</td><td>Where are the auto-generated docs?</td><td>At /docs (Swagger UI) — generated from the code's type hints and models.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: /ping endpoint jo {"pong": True} de
+@app.get("/ping")
+def ping():
+    return {"pong": True}
+
+# Q2: /tasks/{task_id} — task dict se dhoondo, na mile toh error
+tasks = {1: "Homework", 2: "Revision"}
+
+@app.get("/tasks/{task_id}")
+def get_task(task_id: int):
+    if task_id not in tasks:
+        return {"error": "Task not found"}
+    return {"id": task_id, "task": tasks[task_id]}
+
+# Q3: Task model se POST /tasks (status 201)
+class Task(BaseModel):
+    title: str
+
+@app.post("/tasks", status_code=201)
+def add_task(task: Task):
+    new_id = max(tasks) + 1
+    tasks[new_id] = task.title
+    return {"id": new_id, "task": task.title}
+
+# Q4: Query param se tasks filter karo
+@app.get("/tasks")
+def list_tasks(done: bool = False):
+    return {"done": done, "count": len(tasks)}</pre>
+    <div class="out">GET /ping        → {"pong":true}<br>GET /tasks/2     → {"id":2,"task":"Revision"}<br>GET /tasks/9     → {"error":"Task not found"}<br>POST /tasks      → 201 {"id":3,"task":"..."}</div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek <b>movies API</b> banao — GET <code>/movies</code> (saari movies ki list) aur GET <code>/movies/{movie_id}</code> (ek movie, na mile toh error).</li>
+      <li>Query parameter <code>?genre=action</code> se movies filter karo — default "all" behaviour bhi rakho.</li>
+      <li>Pydantic <code>Movie</code> model (title, year, rating) bana kar POST <code>/movies</code> likho — status 201, aur galat rating type pe 422 ka screenshot lo.</li>
+      <li>Apni API ke <code>/docs</code> page ka use karke teeno endpoints test karke dikhao (docs UI ka screenshot homework mein attach karo).</li>
+      <li><b>Bonus (challenging):</b> Movies ko Day 71 wali SQLite table mein store karo — POST pe database INSERT, GET pe SELECT. Ab tumhare paas API + database dono ka combo hai!</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Hints (Teacher Reference)</h3>
+    <pre class="src"># Q2 ka pattern:
+@app.get("/movies")
+def list_movies(genre: str = "all"):
+    if genre == "all":
+        return movies
+    return [m for m in movies if m["genre"] == genre]
+
+# Bonus ka skeleton (Day 71 + Day 75 combo):
+import sqlite3
+
+@app.get("/movies")
+def list_movies():
+    conn = sqlite3.connect("movies.db")
+    cur = conn.cursor()
+    cur.execute("SELECT id, title, year FROM movies")
+    rows = [dict(zip(["id", "title", "year"], r)) for r in cur.fetchall()]
+    conn.close()
+    return rows</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>fastapi + uvicorn install karke pehla endpoint chalaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Path parameter wala endpoint banaya aur 422 error dekha</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Query parameter se filtering implement ki</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Pydantic model se POST + validation test kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>/docs pe apni API ki auto documentation dekhi</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Mini CRUD API (GET/POST/DELETE) complete ki</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> /docs pe sabko khud click karne do — "yeh sab mere code se bana?" wala moment hi FastAPI ka pyar paida karta hai.</div>
+  <div class="tip"><b>2.</b> Decorator connection Day 49 se zaroor karo — "@app.get bhi ek decorator hai, bas ab framework wala" — purana concept reinforce hota hai.</div>
+  <div class="tip"><b>3.</b> 422 error ko dushman mat banao — "ye tumhare function ko bachata hai" bolo. Validation errors ko test karwana hi samajhna hai.</div>
+  <div class="tip"><b>4.</b> uvicorn ka file:variable format board pe likh ke rakho — "main:app" ulta likhne wali galti har batch mein hoti hai.</div>
+  <div class="tip"><b>5.</b> Phase 14 complete hua! Kal se DSA Part 1 — bolo: "ab tak tumne data banaya, bheja, mangwaya — ab algorithms seekh ke us data pe tez sochna seekhoge."</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day74.html"><span class="dir">← PREV</span>Day 74: REST APIs — Consuming, Auth, Pagination</a>
+    <a href="day76.html"><span class="dir">NEXT →</span>Day 76: Big-O Notation Deep Dive</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 75 of 90 • Kal "Bro Python Day 76" bolna 🔥</footer>
+</div>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d75-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

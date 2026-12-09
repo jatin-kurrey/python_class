@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 34 — Pandas Advanced  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day34.html">Day 34</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 34 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 34</div>
+    <h1>Pandas Advanced — Cleaning, groupby &amp; Merge 🧹</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20–30 min</span>
+      <span class="chip">🧠 Level: Day 33 zaroori</span>
+      <span class="chip">🎯 NaN handling + groupby + merge + apply</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#program">🏆 Sales Analysis Program</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Day 33 revision (DataFrame, loc/iloc)</td><td>Rapid fire</td></tr>
+    <tr><td>10–25 min</td><td>Missing data: <code>isnull</code>, <code>fillna</code>, <code>dropna</code></td><td>Live coding</td></tr>
+    <tr><td>25–40 min</td><td>Filtering with conditions + <code>sort_values</code></td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td><code>groupby</code> with <code>agg</code></td><td>Board + Code</td></tr>
+    <tr><td>55–70 min</td><td><code>merge</code> &amp; <code>concat</code></td><td>Live coding</td></tr>
+    <tr><td>70–80 min</td><td><code>value_counts</code> + <code>apply</code></td><td>Live coding</td></tr>
+    <tr><td>80–110 min</td><td>🏆 Sales Data Analysis (step-by-step)</td><td>Student project</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <div class="warn">⚠️ Dono CSV files (<code>marks.csv</code>, <code>sales.csv</code>) aur <code>.py</code> file same folder mein rakho. Libraries nahi hain toh: <code>pip install numpy pandas matplotlib seaborn</code></div>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Missing Data — Register ka Khali Dabba 🕳️</h3>
+    <div class="speak">"Attendance register mein kabhi kisi ka marks nahi likha hota — khali cell. Data mein bhi yahi hota hai, usko <b>NaN</b> (Not a Number) kehte hain. Asli duniya ka data 100% clean kabhi nahi hota. Data analyst ka 60% time hi <b>cleaning</b> mein jata hai. Do raste hain — khali dabba <b>bhar do (fillna)</b>, ya wali row <b>hata do (dropna)</b>."</div>
+    <p><b>Bharne ki strategy:</b> Numbers → mean/median se, Text → <code>"Unknown"</code> se. Kabhi bina soche zero se nahi!</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Filtering — Club ka Bouncer 🕴️</h3>
+    <div class="speak">"<code>df[condition]</code> ek bouncer hai — jo row condition pass karegi, wahi andar. Ek se zyada conditions? <code>&amp;</code> (aur), <code>|</code> (ya) — har condition ko <b>brackets mein</b> lapetna zaroori hai. Wahi rule jo Day 32 mein NumPy mein seekha tha!"</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: sort_values — Merit List 📜</h3>
+    <div class="speak">"Result aane ke baad school merit list banati hai — sabse zyada marks pehle. <code>sort_values("marks", ascending=False)</code> wahi karta hai. <code>head(3)</code> ke saath jodo — top 3 ready!"</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: groupby — Class Monitor System 🧑‍🤝‍🧑</h3>
+    <div class="speak">"School mein house system hota hai — sab bachche apne house mein bat jaate hain, phir har house ka apna score banta hai. <code>groupby</code> wahi karta hai: pehle <b>split</b> (groups banao), phir <b>apply</b> (har group pe calculation), phir <b>combine</b> (ek table). Ye 3 steps board pe likhwao — groupby ka poora gyan yahi hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: merge vs concat — Jodne ke Do Tarike 🧩</h3>
+    <div class="speak">"<b>merge</b> = do registers ko <b>roll number se match</b> karke jodna (side se chipakna). <b>concat</b> = ek register ke neeche dusra <b>chipka dena</b> (aage se jodna). Match karke jodna hai → merge. Seedha jodna hai → concat."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: value_counts &amp; apply 🔧</h3>
+    <div class="speak">"<code>value_counts</code> poochta hai — 'har cheez kitni baar aayi?' <code>apply</code> bole — 'mera apna function har value pe chalao' — jaise har price pe discount lagana. Ye pandas ka Swiss knife hai."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>NaN:</b> "Not a Number" — missing value ka marker in pandas.</li>
+      <li><b>fillna:</b> Replacing missing values with a given value (mean, mode, or custom).</li>
+      <li><b>dropna:</b> Removing rows (or columns) that contain missing values.</li>
+      <li><b>groupby:</b> Splitting rows into groups by a key, applying a function per group, and combining results.</li>
+      <li><b>merge:</b> Joining two DataFrames by matching column values (like SQL JOIN).</li>
+      <li><b>concat:</b> Stacking DataFrames vertically or horizontally without matching keys.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Missing Data Toolkit</h3>
+    <table>
+      <tr><th>Command</th><th>Kya karta hai</th></tr>
+      <tr><td><code>df.isnull().sum()</code></td><td>Har column mein kitni missing values</td></tr>
+      <tr><td><code>df.fillna(value)</code></td><td>NaN ko value se bharo</td></tr>
+      <tr><td><code>df.fillna(df["col"].mean())</code></td><td>Column ke mean se bharo (sabse common)</td></tr>
+      <tr><td><code>df.dropna()</code></td><td>NaN wali poori rows hatao</td></tr>
+    </table>
+    <div class="warn">⚠️ Ek NaN aaate hi poora <b>int column float ban jata hai</b> (85 → 85.0). Ye pandas ka behaviour hai — error nahi!</div>
+  </div>
+
+  <div class="card">
+    <h3>C. merge ka <code>how=</code> Parameter</h3>
+    <table>
+      <tr><th>how</th><th>Matlab</th><th>Result</th></tr>
+      <tr><td><code>"inner"</code> (default)</td><td>Sirf matching rows</td><td>Dono mein maujood</td></tr>
+      <tr><td><code>"left"</code></td><td>Left ke sab + right ka match</td><td>Non-match → NaN</td></tr>
+      <tr><td><code>"right"</code></td><td>Right ke sab + left ka match</td><td>Non-match → NaN</td></tr>
+      <tr><td><code>"outer"</code></td><td>Sab kuch</td><td>Non-match → NaN</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. groupby Patterns (ratt lo, kaam aayenge)</h3>
+    <pre class="src">df.groupby("city")["revenue"].sum()                    # ek value per group
+df.groupby("city")["revenue"].mean()
+df.groupby("product")["revenue"].agg(["sum", "mean", "count"])
+df.groupby("city")["revenue"].sum().sort_values(ascending=False)</pre>
+    <div class="tip">🍬 <b>Syntax mantra:</b> <code>groupby(kis_se)</code> → <code>[kis_column_pe]</code> → <code>kya_karna_hai</code>. Teeno pieces alag-alag bolo aur ungli se dikhao.</div>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Pehle ye file Notepad mein banao → <code>marks.csv</code>:</p>
+
+  <div class="card"><h3>Demo 0 – File with Missing Values</h3>
+    <pre class="src">name,marks,fee
+Amit,85,12000
+Priya,,12000
+Rahul,78,10000
+Sneha,88,12000
+Vikram,,15000</pre>
+    <pre class="src">import pandas as pd
+
+df = pd.read_csv("marks.csv")
+print(df)
+print(df.isnull().sum())</pre>
+    <pre class="out">     name  marks   fee
+0    Amit   85.0  12000
+1   Priya    NaN  12000
+2   Rahul   78.0  10000
+3   Sneha   88.0  12000
+4  Vikram    NaN  15000
+name     0
+marks    2
+fee      0
+dtype: int64</pre>
+    <div class="speak">"Do cheezein dekho — 1) marks mein <code>NaN</code> dikh raha hai, 2) poora column <b>float ban gaya</b> (85.0) — kyunki NaN float hota hai. Aur <code>isnull().sum()</code> ne bataya — marks mein 2 missing."</div>
+  </div>
+
+  <div class="card"><h3>Demo 1 – fillna (Mean Se Bharo)</h3>
+    <pre class="src">df["marks"] = df["marks"].fillna(df["marks"].mean())
+print(df)</pre>
+    <pre class="out">     name       marks   fee
+0    Amit         85.0  12000
+1   Priya  83.666667  12000
+2   Rahul         78.0  10000
+3   Sneha         88.0  12000
+4  Vikram  83.666667  15000</pre>
+    <p>📌 Mean = (85 + 78 + 88)/3 = 83.67. Mean se bharne ka fayda — column ka average <b>kharab nahi hota</b>.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – dropna (Rows Hatao)</h3>
+    <pre class="src">df = pd.read_csv("marks.csv")
+df = df.dropna()
+print(df)</pre>
+    <pre class="out">     name  marks   fee
+0    Amit   85.0  12000
+2   Rahul   78.0  10000
+3   Sneha   88.0  12000</pre>
+    <p>⚠️ Priya aur Vikram ki poori rows gayin — unke paas toh fee thi! Isliye dropna soch ke use karo. Ek column important hai toh <code>df.dropna(subset=["marks"])</code>.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Ab Sales Data! (sales.csv banao)</h3>
+    <pre class="src">sale_id,product,city,quantity,price
+1,Laptop,Delhi,1,55000
+2,Phone,Delhi,2,20000
+3,Laptop,Mumbai,1,55000
+4,Tablet,Delhi,3,15000
+5,Phone,Pune,2,20000
+6,Laptop,Delhi,2,55000
+7,Tablet,,4,15000
+8,Phone,Mumbai,1,20000
+9,Laptop,Pune,1,55000
+10,Tablet,Delhi,2,15000
+11,Phone,Mumbai,3,20000
+12,Laptop,Delhi,1,55000</pre>
+    <pre class="src">df = pd.read_csv("sales.csv")
+df = df.dropna()                          # row 7 (missing city) gayi
+df["revenue"] = df["quantity"] * df["price"]
+
+laptops = df[df["product"] == "Laptop"]
+print(laptops[["sale_id", "city", "quantity", "revenue"]])</pre>
+    <pre class="out">   sale_id   city  quantity  revenue
+0        1  Delhi         1    55000
+2        3 Mumbai         1    55000
+5        6  Delhi         2   110000
+8        9   Pune         1    55000
+11      12  Delhi         1    55000</pre>
+    <p>Ab combo conditions aur sorting:</p>
+    <pre class="src">delhi_laptop = df[(df["city"] == "Delhi") &amp; (df["product"] == "Laptop")]
+print("Delhi laptops revenue:", delhi_laptop["revenue"].sum())
+
+print(df.sort_values("revenue", ascending=False)
+        .head(3)[["product", "city", "revenue"]])</pre>
+    <pre class="out">Delhi laptops revenue: 220000
+   product   city  revenue
+5  Laptop  Delhi   110000
+10  Phone Mumbai    60000
+0  Laptop  Delhi    55000</pre>
+  </div>
+
+  <div class="card"><h3>Demo 4 – groupby + agg (Star of the Day ⭐)</h3>
+    <pre class="src">print(df.groupby("product")["revenue"].agg(["sum", "mean", "count"]))
+print(df.groupby("city")["revenue"].sum().sort_values(ascending=False))</pre>
+    <pre class="out">            sum     mean  count
+product
+Laptop   330000  66000.0      5
+Phone    160000  40000.0      4
+Tablet    75000  37500.0      2
+city
+Delhi    335000
+Mumbai   135000
+Pune      95000
+Name: revenue, dtype: int64</pre>
+    <div class="speak">"Laptop ka sum sabse bada — matlab paisa Laptop se aa raha hai. Count dekho — 5 sales. Mean 66000 matlab har laptop sale average 66k ki. <b>Ek hi line mein poora business report!</b>"</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – merge &amp; concat</h3>
+    <pre class="src">prices = pd.DataFrame({
+    "product": ["Laptop", "Phone", "Tablet"],
+    "warranty": [2, 1, 1]
+})
+df2 = df.merge(prices, on="product")       # match karke jodo
+print(df2[["product", "revenue", "warranty"]].head(3))
+
+jan = pd.DataFrame({"month": ["Jan", "Feb"], "sales": [100, 200]})
+feb = pd.DataFrame({"month": ["Mar", "Apr"], "sales": [150, 250]})
+print(pd.concat([jan, feb], ignore_index=True))   # neeche chipkao</pre>
+    <pre class="out">  product  revenue  warranty
+0  Laptop    55000         2
+1   Phone    40000         1
+2  Laptop    55000         2
+  month  sales
+0   Jan    100
+1   Feb    200
+2   Mar    150
+3   Apr    250</pre>
+    <p>📌 <code>ignore_index=True</code> = naya index 0,1,2,3 bana do (purane duplicate indices se bachao).</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – value_counts + apply</h3>
+    <pre class="src">print(df["city"].value_counts())          # kitni baar kya aaya
+print(df["price"].apply(lambda p: p * 0.9).head(3))   # 10% discount</pre>
+    <pre class="out">Delhi     6
+Mumbai    3
+Pune      2
+Name: city, dtype: int64
+0    49500.0
+1    18000.0
+2    49500.0
+Name: price, dtype: float64</pre>
+  </div>
+
+  <!-- PROGRAM -->
+  <h2 class="sec" id="program">🏆 Mini Program — Sales Data Analysis (Step-by-Step)</h2>
+  <p class="sub">Poora project ek hi flow mein — ye wahi pattern hai jo Day 36 ke bade project mein aayega:</p>
+
+  <div class="card"><h3>Full Program with Output</h3>
+    <pre class="src">import pandas as pd
+
+# STEP 1: LOAD
+df = pd.read_csv("sales.csv")
+print("=== STEP 1: DATA LOADED ===")
+print("shape:", df.shape)
+
+# STEP 2: CLEAN
+print("Missing values:", df.isnull().sum().sum())
+df = df.dropna()
+df["revenue"] = df["quantity"] * df["price"]
+print("Clean shape  :", df.shape)
+
+# STEP 3: Q1 — Top products?
+top = df.groupby("product")["revenue"].sum().sort_values(ascending=False)
+print("\n=== TOP PRODUCTS (Revenue) ===")
+print(top)
+
+# STEP 4: Q2 — City-wise sales?
+city = df.groupby("city")["revenue"].sum().sort_values(ascending=False)
+print("\n=== CITY-WISE SALES ===")
+print(city)
+
+# STEP 5: Extra stats
+print("\n=== EXTRAS ===")
+print(df["city"].value_counts())
+print("Average order value:", round(df["revenue"].mean(), 2))
+
+# STEP 6: INSIGHTS
+total = df["revenue"].sum()
+print("\n=== INSIGHTS ===")
+print("Total revenue:", total)
+print("Best product :", top.index[0], "=", top.iloc[0], "revenue")
+print("Best city    :", city.index[0], "=", city.iloc[0], "revenue")</pre>
+    <pre class="out">=== STEP 1: DATA LOADED ===
+shape: (12, 5)
+Missing values: 1
+Clean shape  : (11, 6)
+
+=== TOP PRODUCTS (Revenue) ===
+product
+Laptop    330000
+Phone     160000
+Tablet     75000
+Name: revenue, dtype: int64
+
+=== CITY-WISE SALES ===
+city
+Delhi    335000
+Mumbai   135000
+Pune      95000
+Name: revenue, dtype: int64
+
+=== EXTRAS ===
+Delhi     6
+Mumbai    3
+Pune      2
+Name: city, dtype: int64
+Average order value: 51363.64
+
+=== INSIGHTS ===
+Total revenue: 565000
+Best product : Laptop = 330000 revenue
+Best city    : Delhi = 335000 revenue</pre>
+    <div class="speak">"Code se zyada important hai <b>insights</b> — Laptop 58% revenue la raha hai, Delhi 59%. Agar main data analyst hota toh boss ko yahi 3 lines bolta. Data se <b>story</b> nikalna hi analysis hai."</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Concept check</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>NaN kya hai?</td><td>Missing value ka marker — Not a Number</td></tr>
+      <tr><td>2</td><td>fillna vs dropna kab?</td><td>Data kam hai / row important → fillna; missing values bahut aur row kaam ki nahi → dropna</td></tr>
+      <tr><td>3</td><td>groupby ke 3 steps?</td><td>Split (groups) → Apply (calculation) → Combine (result)</td></tr>
+      <tr><td>4</td><td>merge vs concat?</td><td>merge = key match karke; concat = seedha neeche/side jodna</td></tr>
+      <tr><td>5</td><td><code>value_counts</code> kya deta hai?</td><td>Har unique value kitni baar aayi (sorted, bade se chhote)</td></tr>
+      <tr><td>6</td><td><code>ascending=False</code> ka matlab?</td><td>Ulte order mein — bada pehle</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:55%">Code</th><th>Answer</th></tr>
+      <tr><td><code>df["marks"].isnull().sum()</code> (2 NaN)</td><td><code>2</code></td></tr>
+      <tr><td><code>df.dropna()</code> (5 rows, 2 mein NaN)</td><td>3 rows bachi</td></tr>
+      <tr><td><code>df["city"].value_counts().head(1)</code></td><td>Delhi — 6</td></tr>
+      <tr><td><code>df.sort_values("revenue").iloc[0]</code></td><td>Sabse chhoti revenue wali row</td></tr>
+      <tr><td><code>df["price"].apply(lambda p: p + 100).iloc[0]</code> (price 55000)</td><td><code>55100</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:52%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>df[df["city"] == "Delhi" &amp; df["product"] == "Laptop"]</code></td><td>Brackets! → <code>df[(df["city"] == "Delhi") &amp; (df["product"] == "Laptop")]</code></td></tr>
+      <tr><td><code>df.groupby("city").sum()</code> par string columns</td><td>Sirf numeric column uthao: <code>df.groupby("city")["revenue"].sum()</code></td></tr>
+      <tr><td><code>df["revenue"] = df["quantity"] * "price"</code></td><td>Quotes! column nahi string ban gaya → <code>df["price"]</code></td></tr>
+      <tr><td><code>df.merge(prices)</code> par column name mismatch</td><td><code>on="product"</code> — dono DataFrame mein same column name chahiye</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. HOMEWORK -->
+  <h2 class="sec" id="homework">6️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li><code>marks.csv</code> mein ek aur column <code>attendance</code> banao jisme 1 value missing ho → mean se bharo.</li>
+      <li>sales.csv se: <b>Phone ki saari Delhi sales</b> nikalo (filter), unka total revenue print karo.</li>
+      <li>Har product ki <b>average order value</b> nikalo (groupby + mean), sort karke print karo.</li>
+      <li>sales.csv mein <code>discounted = price.apply(lambda p: p * 0.95)</code> column add karo.</li>
+      <li>Ek naya CSV banao <code>delivery.csv</code> (product, delivery_days) → sales.csv ke saath <code>merge</code> karo.</li>
+      <li><b>Bonus:</b> <code>groupby("city")["revenue"].agg(["sum", "count"])</code> se per-sale average revenue per city nikalo (sum/count).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">import pandas as pd
+
+# 2. Phone in Delhi
+df = pd.read_csv("sales.csv").dropna()
+df["revenue"] = df["quantity"] * df["price"]
+phone_delhi = df[(df["product"] == "Phone") &amp; (df["city"] == "Delhi")]
+print("Phone Delhi revenue:", phone_delhi["revenue"].sum())   # 60000
+
+# 3. Average order value per product
+print(df.groupby("product")["revenue"].mean().sort_values(ascending=False))
+
+# 4. Discount column
+df["discounted"] = df["price"].apply(lambda p: p * 0.95)
+print(df.head())
+
+# 5. Merge with delivery
+delivery = pd.DataFrame({"product": ["Laptop", "Phone", "Tablet"],
+                         "delivery_days": [3, 2, 4]})
+print(df.merge(delivery, on="product").head())
+
+# 6. Per-sale average
+g = df.groupby("city")["revenue"].agg(["sum", "count"])
+print((g["sum"] / g["count"]).round(2))</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>isnull / fillna / dropna</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Mean se missing value bharna</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Filtering (single + combo conditions)</span></label>
+    <label><input type="checkbox" data-id="c4"><span>sort_values + head</span></label>
+    <label><input type="checkbox" data-id="c5"><span>groupby + sum/mean/count</span></label>
+    <label><input type="checkbox" data-id="c6"><span>groupby + agg (multi stats)</span></label>
+    <label><input type="checkbox" data-id="c7"><span>merge (on=) + concat</span></label>
+    <label><input type="checkbox" data-id="c8"><span>value_counts</span></label>
+    <label><input type="checkbox" data-id="c9"><span>apply with lambda</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Sales Analysis Program (6 steps)</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Insights likhwana</span></label>
+    <label><input type="checkbox" data-id="c12"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> groupby pehle se hi sabse important hai — isko 3 baar alag data pe karwao. Aaj samajh gaya toh Day 36 ka project khud banayega.</div>
+  <div class="tip"><b>2.</b> "Brackets wali galti" (&amp; ke saath) har batch mein hoti hai — jaan boojh ke karke error dikhao, phir fix karwao.</div>
+  <div class="tip"><b>3.</b> dropna ke baad row count print karwao — "kitni data gayi?" ka feel zaroori hai. Data hataana bhi ek decision hai.</div>
+  <div class="tip"><b>4.</b> Program ke end mein hamesha insights bulwao — "so what?" poocho. Sirf numbers chhapna analysis nahi hai.</div>
+  <div class="tip"><b>5.</b> Kal visualization hai — bolo: "aaj table mein ye numbers dekhe, kal inhe <b>chart</b> mein dekhenge — boss wale graphics!"</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day33.html"><span class="dir">← PREV</span>Day 33: Pandas Basics (Series, DataFrame, CSV)</a>
+    <a href="day35.html"><span class="dir">NEXT →</span>Day 35: Visualization — Matplotlib &amp; Seaborn</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 34 of 45 • Kal charts banayenge — data dikhega 🔥</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d34-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

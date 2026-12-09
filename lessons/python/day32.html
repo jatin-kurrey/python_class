@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 32 — NumPy Advanced  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day32.html">Day 32</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 32 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 32</div>
+    <h1>NumPy Advanced — Broadcasting, Masking &amp; Random 🎲</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20–30 min</span>
+      <span class="chip">🧠 Level: Day 31 zaroori</span>
+      <span class="chip">🎯 axis, boolean masking, np.random, where</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Day 31 revision (shape, slicing, vector ops)</td><td>Rapid fire</td></tr>
+    <tr><td>10–25 min</td><td>Broadcasting Rules</td><td>Board + Code</td></tr>
+    <tr><td>25–40 min</td><td><code>reshape</code>, <code>transpose</code>, <code>ravel</code></td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>Aggregations with <code>axis</code></td><td>Board + Code</td></tr>
+    <tr><td>55–70 min</td><td>Boolean Masking &amp; Filtering + <code>where</code></td><td>Live coding</td></tr>
+    <tr><td>70–80 min</td><td><code>np.random</code>, <code>argmax</code>, <code>unique</code></td><td>Live coding</td></tr>
+    <tr><td>80–105 min</td><td>Programs: Marks Analysis, Dice Simulation</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <div class="tip">💡 Aaj ke liye bas NumPy chahiye — agar Day 31 mein install nahi hui toh: <code>pip install numpy pandas matplotlib seaborn</code></div>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Broadcasting kya hai? 📢</h3>
+    <div class="speak">"Teacher ek baar bolti hai — 'Sab log khade ho jao' — aur 40 students ek saath khade ho jate hain. Teacher ne 40 baar nahi bola. Waise hi NumPy mein chhota array (ya scalar) khud ko bade array ke har element pe <b>phaila (broadcast)</b> deta hai. Ek scalar ko 1000-element array pe jodna ho toh NumPy usse 1000 baar copy karta hua dikhata hai — automatically."</div>
+    <p><b>3 Rules (right se left padho):</b></p>
+    <ol>
+      <li>Dono shapes ko <b>right side se</b> compare karo</li>
+      <li>Har dimension mein ya toh <b>numbers equal</b> hone chahiye, ya kisi ek ka <b>1</b> hona chahiye</li>
+      <li>1 wala dimension ko doosre ke size tak <b>stretch</b> kar dete hain. Koi bhi rule fail → <b>ValueError</b></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: reshape, transpose, ravel — Laddu Tray Analogy 🍬</h3>
+    <div class="speak">"<b>reshape</b> = 6 ladoo ko 2×3 ki tray mein lagana. Ladoo same rehte hain, sirf arrangement badalti hai — isliye total elements (rows × cols) match hona zaroori hai. <b>transpose</b> = tray ko ulta ghuma dena (rows ↔ columns). <b>ravel</b> = sab ladoo phir ek line mein — 2D se wapas 1D."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Aggregations + axis — Kidhar Jaa Rahe Ho? 🧭</h3>
+    <div class="speak">"<code>axis=0</code> matlab <b>neeche ki taraf</b> ghutno ke bal jao — har <b>column</b> ka ek result. <code>axis=1</code> matlab <b>side ki taraf</b> chalo — har <b>row</b> ka ek result. Bina axis ke — sab kuch mila ke ek hi number."</div>
+    <div class="warn">⚠️ Students sabse zyada axis pe atakte hain. Trick: "<b>axis = 0 → column ka result</b>" board pe bada likho aur 3 baar example karo.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Boolean Masking — Club ka Bouncer 🕴️</h3>
+    <div class="speak">"<code>a &gt; 20</code> likhte hi NumPy True/False ki ek list banata hai — isse <b>mask</b> kehte hain. Jab ye mask array ke andar daalte hain — <code>a[a &gt; 20]</code> — ek bouncer ban jata hai jo sirf <b>True wale elements ko andar</b> aane deta hai. Baaki sab bahar!"</div>
+    <p><b>Multiple conditions:</b> Python ke <code>and</code>/<code>or</code> array pe nahi chalte — <code>&amp;</code> aur <code>|</code> use karo, aur har condition ko <b>brackets mein</b> lapeto: <code>a[(a &gt; 20) &amp; (a &lt; 60)]</code>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: np.random — Computer ka Pasa 🎲</h3>
+    <div class="speak">"Computer mein asli random kuch nahi hota — wo <b>fake random</b> (pseudo-random) hai. <code>seed</code> lagane se 'random number machine' ki shuruaat fix ho jati hai, toh har run mein <b>same numbers</b> aate hain — debugging ke liye perfect."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: argmax, where, unique — Chhote Chhote Jaadugar ✨</h3>
+    <ul>
+      <li><code>argmax</code> → "sabse bada element <b>kahan</b> hai?" (value nahi, <b>index</b> deta hai)</li>
+      <li><code>np.where(condition, x, y)</code> → "agar-sach toh x, warna y" — poore array pe ek saath</li>
+      <li><code>unique</code> → "sirf alag-alag values batao" (sorted) — duplicates ka safaya</li>
+    </ul>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Broadcasting:</b> NumPy's automatic expansion of smaller arrays to match larger arrays' shapes during operations.</li>
+      <li><b>reshape:</b> Changing the shape of an array without changing its data (total elements stay same).</li>
+      <li><b>transpose:</b> Swapping rows and columns of an array (<code>.T</code>).</li>
+      <li><b>Aggregation:</b> Reducing many values to one summary value (sum, mean, min, max, std).</li>
+      <li><b>Boolean masking:</b> Filtering array elements using a True/False condition array.</li>
+      <li><b>Seed:</b> A fixed starting point for random number generation, so results repeat on every run.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Broadcasting Combinations Table</h3>
+    <table>
+      <tr><th>Shape A</th><th>Shape B</th><th>Chalega?</th><th>Kyu?</th></tr>
+      <tr><td><code>(3, 3)</code></td><td><code>()</code> scalar</td><td>✅</td><td>Scalar sab pe phailta hai</td></tr>
+      <tr><td><code>(3, 3)</code></td><td><code>(3,)</code></td><td>✅</td><td>Row vector har row pe add hota hai</td></tr>
+      <tr><td><code>(3, 3)</code></td><td><code>(3, 1)</code></td><td>✅</td><td>Column vector har column pe</td></tr>
+      <tr><td><code>(3, 3)</code></td><td><code>(4,)</code></td><td>❌ ValueError</td><td>3 vs 4 — na equal, na koi 1</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Aggregation Functions Table</h3>
+    <table>
+      <tr><th>Function</th><th>Kya deta hai</th><th>axis=0</th><th>axis=1</th></tr>
+      <tr><td><code>a.sum()</code></td><td>Total</td><td>Har column ka sum</td><td>Har row ka sum</td></tr>
+      <tr><td><code>a.mean()</code></td><td>Average</td><td>Har column ka mean</td><td>Har row ka mean</td></tr>
+      <tr><td><code>a.min() / a.max()</code></td><td>Chhota / bada</td><td>Per column</td><td>Per row</td></tr>
+      <tr><td><code>a.std()</code></td><td>Standard deviation (values kitni phaili hui hain)</td><td>Per column</td><td>Per row</td></tr>
+      <tr><td><code>a.argmax()</code></td><td>Sabse bade element ka <b>index</b></td><td>Per column</td><td>Per row</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Masking Operators + Random Toolkit</h3>
+    <table>
+      <tr><th>Symbol</th><th>Matlab</th><th>Example</th></tr>
+      <tr><td><code>&amp;</code></td><td>AND (dono sach)</td><td><code>a[(a &gt; 20) &amp; (a &lt; 60)]</code></td></tr>
+      <tr><td><code>|</code></td><td>OR (koi ek sach)</td><td><code>a[(a &lt; 10) | (a &gt; 80)]</code></td></tr>
+      <tr><td><code>~</code></td><td>NOT (ulta)</td><td><code>a[~(a &gt; 20)]</code></td></tr>
+      <tr><td><code>np.where(c, x, y)</code></td><td>if-else vectorized</td><td><code>np.where(a &gt;= 80, "PASS", "FAIL")</code></td></tr>
+    </table>
+    <pre class="src">np.random.seed(42)                    # random ko lock karo
+np.random.rand(3)                     # 3 floats (0 se 1)
+np.random.randint(1, 7, size=10)      # 10 dice throws (7 exclude)
+np.random.randint(50, 100, size=5)    # marks jaise numbers</pre>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Broadcasting in Action</h3>
+    <pre class="src">import numpy as np
+
+m = np.array([[1, 2, 3],
+              [4, 5, 6]])
+print(m + 10)                        # scalar → sab pe
+print(m + np.array([100, 200, 300])) # row → har row pe
+print(m + np.array([[10], [20]]))    # column → har column pe</pre>
+    <pre class="out">[[11 12 13]
+ [14 15 16]]
+[[101 202 303]
+ [104 205 306]]
+[[11 12 13]
+ [24 25 26]]</pre>
+  </div>
+
+  <div class="card"><h3>Demo 2 – reshape, transpose, ravel</h3>
+    <pre class="src">a = np.arange(1, 7)
+print(a)
+
+m = a.reshape(2, 3)      # 6 = 2 x 3, warna error
+print(m)
+
+print("Transpose:")
+print(m.T)
+
+print("Ravel:", m.T.ravel())   # wapas 1D</pre>
+    <pre class="out">[1 2 3 4 5 6]
+[[1 2 3]
+ [4 5 6]]
+Transpose:
+[[1 4]
+ [2 5]
+ [3 6]]
+Ravel: [1 2 3 4 5 6]</pre>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Aggregations with axis</h3>
+    <pre class="src">m = np.array([[1, 2, 3],
+              [4, 5, 6]])
+print("Sum all     :", m.sum())
+print("Sum columns :", m.sum(axis=0))   # neeche ki taraf
+print("Sum rows    :", m.sum(axis=1))   # side ki taraf
+print("Mean        :", m.mean())
+print("Max col-wise:", m.max(axis=0))
+print("Std (2 dp)  :", round(m.std(), 2))</pre>
+    <pre class="out">Sum all     : 21
+Sum columns : [5 7 9]
+Sum rows    : [ 6 15]
+Mean        : 3.5
+Max col-wise: [4 5 6]
+Std (2 dp)  : 1.71</pre>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Boolean Masking (Bouncer)</h3>
+    <pre class="src">a = np.array([12, 45, 7, 88, 23, 56])
+print(a > 20)                 # pehle mask dekho
+print(a[a > 20])              # ab filter karo
+print(a[(a > 20) & (a < 60)]) # dono conditions
+
+m = np.array([[1, 8, 3],
+              [9, 2, 7]])
+print(m[m > 5])               # 2D → flat list milti hai</pre>
+    <pre class="out">[False  True False  True  True  True]
+[45 88 23 56]
+[45 23 56]
+[8 9 7]</pre>
+  </div>
+
+  <div class="card"><h3>Demo 5 – np.random</h3>
+    <pre class="src">np.random.seed(42)            # lock lagao
+print(np.random.rand(3))      # 0–1 ke beech 3 floats
+
+dice = np.random.randint(1, 7, size=10)
+print(dice)                   # pasa (dice) 10 baar
+
+marks = np.random.randint(50, 101, size=5)
+print(marks)                  # random marks 50–100</pre>
+    <div class="out">[0.37454012 0.95071431 0.73199394]<br>[3 6 5 3 3 6 2 4 3 2]<br>[ 95 103  82  57  88]</div>
+    <p>📌 Pehli line (seed 42) har machine pe <b>same</b> aayegi. Baaki randint wali values har run mein badal sakti hain — ye normal hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – argmax, where, unique</h3>
+    <pre class="src">scores = np.array([45, 82, 67, 92, 58])
+print("Topper index :", scores.argmax())
+print("Topper score :", scores[scores.argmax()])
+
+result = np.where(scores >= 80, "PASS", "TRY AGAIN")
+print(result)
+print("Pass indices :", np.where(scores >= 80)[0])
+
+rolls = np.array([5, 3, 5, 6, 3, 5, 2, 6])
+values, counts = np.unique(rolls, return_counts=True)
+print(values)
+print(counts)</pre>
+    <pre class="out">Topper index : 3
+Topper score : 92
+['TRY AGAIN' 'PASS' 'TRY AGAIN' 'PASS' 'TRY AGAIN']
+Pass indices : [1 3]
+[2 3 5 6]
+[1 2 3 2]</pre>
+  </div>
+
+  <div class="card"><h3>Program 1: Student Marks Analysis (2D Array)</h3>
+    <pre class="src">import numpy as np
+
+# 5 students, 3 subjects (Maths, Science, English)
+marks = np.array([
+    [78, 85, 74],
+    [92, 88, 95],
+    [65, 70, 60],
+    [85, 90, 82],
+    [55, 62, 58]
+])
+
+print("Subject-wise average  :", marks.mean(axis=0).round(1))
+print("Student-wise total    :", marks.sum(axis=1))
+print("Topper is at index    :", marks.sum(axis=1).argmax())
+print("Students with a fail (<60):", np.where((marks < 60).any(axis=1))[0])</pre>
+    <pre class="out">Subject-wise average  : [75.  79.  73.8]
+Student-wise total    : [237 275 195 257 175]
+Topper is at index    : 1
+Students with a fail (<60): [4]</pre>
+    <div class="speak">"Line-by-line samjhao: axis=0 = har <b>subject</b> ki average, axis=1 = har <b>student</b> ka total. Topper index 1 matlab <b>dusri row</b> wala student (92, 88, 95). Last line: jis student ke kisi bhi subject mein 60 se kam — wo fail, uska index 4."</div>
+  </div>
+
+  <div class="card"><h3>Program 2: Dice Simulation (1000 Throws)</h3>
+    <pre class="src">import numpy as np
+
+rolls = np.random.randint(1, 7, size=1000)   # 1000 baar pasa phenka
+
+values, counts = np.unique(rolls, return_counts=True)
+print("Face :", values)
+print("Count:", counts)
+
+for v, c in zip(values, counts):
+    print("Face", v, "→", c, "times,", round(c / 1000 * 100, 1), "%")</pre>
+    <div class="out">Face : [1 2 3 4 5 6]
+Count: [163 171 158 174 166 168]
+Face 1 → 163 times, 16.3 %
+Face 2 → 171 times, 17.1 %
+Face 3 → 158 times, 15.8 %
+Face 4 → 174 times, 17.4 %
+Face 5 → 166 times, 16.6 %
+Face 6 → 168 times, 16.8 %</div>
+    <p>📌 Har run mein numbers alag aayenge (seed na laga ho toh). Point ye hai — sab faces ke paas <b>≈16.7%</b> (100/6) rehte hain. Jitne zyada throws, utna 1/6 ke kareeb. Ye hi to <b>probability</b> hai!</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Broadcasting ka rule 1 kya hai?</td><td>Shapes ko right se compare karo — dimension ya equal, ya kisi ek ka 1</td></tr>
+      <tr><td>2</td><td><code>sum(axis=0)</code> kya deta hai?</td><td>Har <b>column</b> ka sum (neeche ki taraf)</td></tr>
+      <tr><td>3</td><td><code>argmax()</code> value deta hai ya index?</td><td>Index — value ke liye <code>a[a.argmax()]</code> karo</td></tr>
+      <tr><td>4</td><td>Array pe <code>and</code> kyu nahi chalta?</td><td>Ambiguous error — arrays ke liye <code>&amp;</code> use karo, brackets ke saath</td></tr>
+      <tr><td>5</td><td><code>reshape(2, 3)</code> kab fail hota hai?</td><td>Jab original array ke elements ki total count 2×3=6 ke barabar na ho</td></tr>
+      <tr><td>6</td><td><code>seed</code> kyu lagate hain?</td><td>Taaki random numbers har run mein same aaye — debugging/reproducibility</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:55%">Code</th><th>Answer</th></tr>
+      <tr><td><code>np.array([1,2,3]) + 5</code></td><td><code>[6 7 8]</code></td></tr>
+      <tr><td><code>np.arange(6).reshape(2,3).sum(axis=0)</code></td><td><code>[3 5 7]</code></td></tr>
+      <tr><td><code>np.array([1,2,3,4])[[True,False,True,False]]</code></td><td><code>[1 3]</code></td></tr>
+      <tr><td><code>np.array([5, 9, 2]).argmax()</code></td><td><code>1</code></td></tr>
+      <tr><td><code>np.array([[1,2],[3,4]]).T</code></td><td><code>[[1 3] [2 4]]</code></td></tr>
+      <tr><td><code>np.unique([3,3,1,1,2])</code></td><td><code>[1 2 3]</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:52%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>a[(a > 3) and (a < 9)]</code></td><td>Array pe <code>and</code> nahi → <code>a[(a &gt; 3) &amp; (a &lt; 9)]</code></td></tr>
+      <tr><td><code>np.arange(5).reshape(2, 2)</code></td><td>5 elements 2×2=4 mein nahi fit → ValueError</td></tr>
+      <tr><td><code>np.array([1,2,3]) + np.array([1,2])</code></td><td>Broadcasting fail → ValueError</td></tr>
+      <tr><td><code>np.random.randint(1, 6)</code> se 6 expect karna</td><td><code>high</code> exclude hota hai → 1–5 hi aayega, 6 ke liye <code>randint(1, 7)</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 32 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is broadcasting?</td><td>Automatic expansion of smaller arrays to match larger arrays' shapes during element-wise operations.</td></tr>
+      <tr><td>2</td><td>What does reshape do?</td><td>Changes the array's shape without changing its data; total elements must stay the same.</td></tr>
+      <tr><td>3</td><td>axis=0 vs axis=1?</td><td>axis=0 → one result per column (downwards); axis=1 → one result per row (sideways).</td></tr>
+      <tr><td>4</td><td>What is boolean masking?</td><td>Filtering elements using a True/False condition array — only True positions are kept.</td></tr>
+      <tr><td>5</td><td>argmax vs max?</td><td>max returns the largest value; argmax returns the index of the largest value.</td></tr>
+      <tr><td>6</td><td>Why use a seed?</td><td>It makes random numbers repeatable on every run, which helps in debugging and testing.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: 3x3 matrix (1-9) ka transpose aur ravel
+m = np.arange(1, 10).reshape(3, 3)
+print(m.T)
+print(m.T.ravel())
+
+# Q2: Random marks (10 students, 40-90), average + kitne pass (>=40)
+marks = np.random.randint(40, 91, size=10)
+print(marks.mean(), (marks >= 40).sum())
+
+# Q3: 2D array + column vector [10, 20, 30]
+m = np.ones((3, 3), dtype=int)
+print(m + np.array([[10], [20], [30]]))
+
+# Q4: list se duplicates hatana
+a = np.array([5, 3, 5, 1, 3, 3])
+print(np.unique(a))</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>1 se 9 tak array → 3×3 matrix → transpose → ravel. Teeno outputs likh ke samjhao.</li>
+      <li>30 students ke random marks (50–100) banao: average, kitne 75+ (percentage mein), aur sabse zyada marks wale ka <b>index</b>.</li>
+      <li>Do pase (dice) 1000 baar phenko — sum nikalo — kitni baar <b>sum ≥ 10</b> aaya, percentage batao. (Expected ≈ 16.7%? Soch ke likho.)</li>
+      <li>3×3 array banao aur <code>[[10], [20], [30]]</code> column vector <b>broadcast</b> karke jodo.</li>
+      <li>Array se duplicates <code>unique</code> se hatao aur har value ka count bhi print karo.</li>
+      <li><b>Bonus:</b> Array ko <b>normalize</b> karo: <code>(a - a.min()) / (a.max() - a.min())</code> — output hamesha 0 aur 1 ke beech kyu aata hai? Do lines mein likho.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">import numpy as np
+
+# 1. transpose + ravel
+m = np.arange(1, 10).reshape(3, 3)
+print(m.T)
+print(m.ravel())
+
+# 2. Random marks analysis
+marks = np.random.randint(50, 101, size=30)
+print("Average :", round(marks.mean(), 2))
+print("75+ %   :", round((marks >= 75).mean() * 100, 1))
+print("Topper index:", marks.argmax())
+
+# 3. Two dice
+d1 = np.random.randint(1, 7, 1000)
+d2 = np.random.randint(1, 7, 1000)
+total = d1 + d2
+print("Sum>=10 :", round((total >= 10).mean() * 100, 1), "%")
+
+# 4. Broadcasting
+m = np.arange(1, 10).reshape(3, 3)
+print(m + np.array([[10], [20], [30]]))
+
+# 5. unique with counts
+a = np.array([4, 2, 4, 7, 2, 9])
+v, c = np.unique(a, return_counts=True)
+print(v, c)
+
+# 6. Normalize
+a = np.array([10, 20, 30, 40, 50])
+norm = (a - a.min()) / (a.max() - a.min())
+print(norm)   # [0.   0.25 0.5  0.75 1.  ]</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Broadcasting Rules (3 rules)</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Broadcast Demos (scalar, row, column)</span></label>
+    <label><input type="checkbox" data-id="c3"><span>reshape + transpose + ravel</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Aggregations: sum, mean, min, max, std</span></label>
+    <label><input type="checkbox" data-id="c5"><span>axis=0 vs axis=1</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Boolean Masking + &amp; | ~</span></label>
+    <label><input type="checkbox" data-id="c7"><span>np.random: seed, rand, randint</span></label>
+    <label><input type="checkbox" data-id="c8"><span>argmax + np.where</span></label>
+    <label><input type="checkbox" data-id="c9"><span>unique with counts</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Marks Analysis Program</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Dice Simulation Program</span></label>
+    <label><input type="checkbox" data-id="c12"><span>Student Test + Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> axis samjhane ke liye table pe 3 coins ki row banake unka sum "neeche ki taraf" karo, phir rows ka — physical demo sabse best hai.</div>
+  <div class="tip"><b>2.</b> Masking mein pehle mask print karwao (<code>a &gt; 20</code>), uske baad filter — dono steps alag-alag dikhana zaroori hai, warna magic lagta hai.</div>
+  <div class="tip"><b>3.</b> Dice simulation ke baad wala "16.7% wala observation" dhyan se karwao — ye probability aur data science ke beech ka bridge hai.</div>
+  <div class="tip"><b>4.</b> <code>and</code> wala ambiguous error khud karke dikhao — ye aage pandas mein bhi aayega (day 34), tab students pehle se taiyar honge.</div>
+  <div class="tip"><b>5.</b> Kal pandas hai — aaj last 5 min bolo: "NumPy ne numbers sikhaye, pandas unhe <b>table</b> (rows + named columns) mein dega."</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day31.html"><span class="dir">← PREV</span>Day 31: NumPy Basics (Arrays, Slicing, Vector Ops)</a>
+    <a href="day33.html"><span class="dir">NEXT →</span>Day 33: Pandas Basics (Series, DataFrame, CSV)</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 32 of 45 • Kal Pandas — Excel wali feeling aane wali hai 🔥</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d32-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

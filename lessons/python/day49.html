@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 49 — Decorators — Function Wrappers, @syntax, functools.wraps | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day49.html">Day 49</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 49 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 49</div>
+    <h1>Decorators — Function Wrappers, @syntax, functools.wraps</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🧠 Advanced Track — Phase 9</span>
+      <span class="chip">🎯 Wrapper pattern + @syntax + functools.wraps</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–8 min</td><td>Day 48 recap — closures se decorators tak ka pul</td><td>Discussion</td></tr>
+    <tr><td>8–22 min</td><td>Function as argument — manual wrapper banana</td><td>Live coding</td></tr>
+    <tr><td>22–35 min</td><td>Decorator function + @syntax ka magic</td><td>Live coding</td></tr>
+    <tr><td>35–50 min</td><td>@ ka asli matlab — <code>hello = make_bold(hello)</code></td><td>Board + Demo</td></tr>
+    <tr><td>50–62 min</td><td>Args/kwargs pass karna — <code>*args, **kwargs</code></td><td>Live coding</td></tr>
+    <tr><td>62–75 min</td><td><code>functools.wraps</code> — naam bachana</td><td>Live coding</td></tr>
+    <tr><td>Last 5 min</td><td>Test + Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Decorator — Phone Case Analogy 📱</h3>
+    <div class="speak">"Tumhara phone apna kaam waise hi karta hai — calls, photos, sab. Par uspe case chadhaya toh kya hua? Phone ka <b>kaam same raha</b>, lekin usko <b>extra protection</b> mil gayi, extra look mil gaya. Decorator bilkul phone case hai — wo tumhare function ka andar ka kaam <b>chhoo bhi nahi</b>, bas uske <b>charon taraf</b> extra behavior laga deta hai. Aur best baat? Ek hi case kai phones pe lagta hai — ek decorator kai functions pe!"</div>
+    <p>Board pe likho: <b>Decorator = ek function jo doosre function ko leta hai, uske charon taraf naya wrapper bana ke, us wrapper ko wapas deta hai.</b></p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Pehle Manual Wrapper — Bina @ ke 🎁</h3>
+    <div class="speak">"Chalo magic se pehle haath se kaam dekhte hain. Hum ek function banayenge jo doosre function ko <b>khareed ke</b> apne andar wrap kar dega — jaise gift shop wala tumhari cheez le ke sundar paper mein lapet deta hai. Cheez wahi hai, par bahar se ab alag dikh rahi hai."</div>
+    <p>Teen lines ka logic: (1) bahar wala function function leta hai, (2) andar ek <code>wrapper</code> banata hai jo usko call karta hai aur result ke saath extra kaam karta hai, (3) wrapper ko return kar deta hai.</p>
+    <div class="tip">💡 Ye poora pattern Day 48 ka <b>closure</b> hai — <code>wrapper</code> apne backpack mein <code>func</code> le ke ghoomta hai. Agar closure weak hai toh pehle wahi pakka karo.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: @syntax — Shortcut ka Sirf Namak 🧂</h3>
+    <div class="speak">"Ab Python ki meherbani — <code>@make_bold</code> likhne se kya hota hai? Kuch bhi khaas nahi! Python bas ye ek line chupa ke likh deta hai: <code>hello = make_bold(hello)</code>. Bas. <b>@ koi naya concept nahi hai</b> — wo wahi assignment hai, sirf sundar likhawat mein. Isko aaj class mein teen baar bolna — '@ ka matlab hai: function ko le, decorator se wrap karo, wahi naam se wapas rakho.'"</div>
+    <div class="warn">⚠️ Ye sabse important line hai: <code>@dec</code> ke baad asli function ka naam ab <b>wrapper ko</b> mil gaya. Isi se agla problem paida hota hai — <code>__name__</code> wala — jo hum <code>functools.wraps</code> se theek karenge.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: *args, **kwargs — Universal Adapter 🔌</h3>
+    <div class="speak">"Ab problem ye hai ki hamara wrapper sirf un functions ke liye chalega jinke koi argument nahi. Koi function 2 numbers leta hai, koi 5, koi keyword arguments... Har case ke liye alag wrapper? Nahi! <code>*args, **kwargs</code> ek <b>universal adapter</b> hai — jaise travel plug jo har desh ke socket mein fit ho jata hai. Wrapper bolta hai: 'jitne bhi arguments aao, main sab pakad lunga aur asli function ko waise hi thama dunga.'"</div>
+    <ul>
+      <li><code>*args</code> → positional arguments ki tuple</li>
+      <li><code>**kwargs</code> → keyword arguments ki dict</li>
+      <li>Call karte waqt phir se <code>func(*args, **kwargs)</code> — unpack karke wapas bhejo</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: functools.wraps — ID Card Bachao 🪪</h3>
+    <div class="speak">"Ek problem notice ki? <code>@make_bold</code> ke baad <code>hello.__name__</code> kya print hoga? <b>'wrapper'</b>! Hamare asli function ki ID chori ho gayi. Jaise kisi ka jacket pehen ke koi bhaag gaya ho — log jacket ke naam se pehchanenge. <code>@functools.wraps(func)</code> wrapper ke andar asli function ka naam, docstring, sab ID wapas chipka deta hai. Chhota sa fix, badi professional aadat."</div>
+    <div class="tip">💡 Interview mein poocha jata hai: "functools.wraps kyu lagate hain?" — Answer: taaki decorated function ki metadata (<code>__name__</code>, <code>__doc__</code>) preserve rahe, warna debugging aur documentation mein confusion hota hai.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Decorator:</b> A function that takes another function as input, returns a new (wrapped) function that adds extra behavior, without changing the original function's code.</li>
+      <li><b>Wrapper:</b> The inner function inside a decorator that runs the original function and adds extra steps before/after it.</li>
+      <li><b>@syntax:</b> Shortcut for <code>func = decorator(func)</code> — places the decorator directly above a function definition.</li>
+      <li><b>functools.wraps:</b> A helper that copies the original function's metadata (<code>__name__</code>, <code>__doc__</code>) onto the wrapper.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Decorator ka Universal Skeleton (ratlo, har jagah kaam aayega)</h3>
+    <pre class="src">import functools
+
+def my_decorator(func):
+    @functools.wraps(func)              # ID card preserve
+    def wrapper(*args, **kwargs):       # universal adapter
+        # ... pehle ka extra kaam ...
+        result = func(*args, **kwargs)  # asli function ko chalao
+        # ... baad ka extra kaam ...
+        return result                   # result wapas do
+    return wrapper</pre>
+    <p>4 lines ka pattern — <b>accept, wrap, return</b> — aur beech mein apna extra kaam.</p>
+  </div>
+
+  <div class="card">
+    <h3>C. @syntax ka Translation</h3>
+    <pre class="src">@make_bold
+def hello():
+    return "Hello World"
+
+# Upar wala code EXACTLY ye hai:
+def hello():
+    return "Hello World"
+hello = make_bold(hello)</pre>
+    <p>Board pe dono versions ekke column mein likho aur beech mein "=" arrow banao.</p>
+  </div>
+
+  <div class="card">
+    <h3>D. Execution Order Diagram</h3>
+    <pre class="src">call hello()
+   → wrapper shuru (pehle ka kaam)
+      → asli hello() chala
+   → wrapper khatam (baad ka kaam)
+→ result wapas</pre>
+    <p>Onion model: wrapper bahar ki layer, asli function andar ka core. Andar se bahar tak sab layers guzar ti hai.</p>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — file: <code>day49.py</code></p>
+
+  <div class="card"><h3>Demo 1 – Manual Wrapper (bina @ ke) 🎁</h3>
+    <pre class="src">def greet():
+    return "Hello, World!"
+
+def shout(func):
+    def wrapper():
+        result = func()          # asli function chalaya
+        return result.upper()    # result pe extra kaam
+    return wrapper
+
+loud_greet = shout(greet)        # haath se wrap kiya
+print(loud_greet())</pre>
+    <div class="out">HELLO, WORLD!</div>
+    <p>Abhi <code>greet()</code> ka naam salamat hai, <code>loud_greet</code> naya naam hai. Agla demo isko @ se sundar banayega.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – @syntax ka Pehla Magic ✨</h3>
+    <pre class="src">def make_bold(func):
+    def wrapper():
+        return "&lt;b&gt;" + func() + "&lt;/b&gt;"
+    return wrapper
+
+@make_bold                      # hello = make_bold(hello)
+def hello():
+    return "Hello World"
+
+print(hello())
+print("Ab hello ka naam:", hello.__name__)</pre>
+    <div class="out">&lt;b&gt;Hello World&lt;/b&gt;<br>Ab hello ka naam: wrapper</div>
+    <div class="warn">⚠️ Doosri line dekho — naam <b>wrapper</b> ho gaya! Ye bug hai, feature nahi. Isko agla demo theek karega. Pehle confusion paida karo, phir hal do.</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – functools.wraps se ID Wapas 🪪</h3>
+    <pre class="src">import functools
+
+def make_bold2(func):
+    @functools.wraps(func)      # ye line sab badal degi
+    def wrapper():
+        return "&lt;b&gt;" + func() + "&lt;/b&gt;"
+    return wrapper
+
+@make_bold2
+def hello2():
+    """Ye hello bolta hai"""
+    return "Hello World"
+
+print(hello2())
+print("Naam:", hello2.__name__)
+print("Doc:", hello2.__doc__)</pre>
+    <div class="out">&lt;b&gt;Hello World&lt;/b&gt;<br>Naam: hello2<br>Doc: Ye hello bolta hai</div>
+    <p>Sirf ek decorator line add hui — aur asli function ki poori identity wapas aa gayi.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – *args, **kwargs se Universal Adapter 🔌</h3>
+    <pre class="src">import functools
+
+def log_calls(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        print(f"Call hua: {func.__name__}{args}")
+        result = func(*args, **kwargs)      # unpack karke aage
+        print(f"Return hua: {result}")
+        return result
+    return wrapper
+
+@log_calls
+def add(a, b):
+    return a + b
+
+print(add(3, 5))</pre>
+    <div class="out">Call hua: add(3, 5)<br>Return hua: 8<br>8</div>
+    <p>Ab ye decorator <b>kisi bhi</b> function pe lagega — 2 args ho ya 5, keyword ho ya positional.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Ek Decorator, Kai Functions ♻️</h3>
+    <pre class="src">import functools
+
+def announce(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        print("=== " + func.__name__.upper() + " START ===")
+        result = func(*args, **kwargs)
+        print("=== " + func.__name__.upper() + " END ===")
+        return result
+    return wrapper
+
+@announce
+def order_chai():
+    return "Chai ready"
+
+@announce
+def deliver(name, item):
+    return f"{item} delivered to {name}"
+
+print(order_chai())
+print(deliver("Rahul", "Pizza"))</pre>
+    <div class="out">=== ORDER_CHAI START ===<br>=== ORDER_CHAI END ===<br>Chai ready<br>=== DELIVER START ===<br>=== DELIVER END ===<br>Pizza delivered to Rahul</div>
+    <p>Ek hi decorator, do alag functions — arguments bhi alag. Yahi reusability decorators ki asli selling point hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Decorator Ke Bina vs Ke Saath (Code Compare) 📊</h3>
+    <pre class="src"># Bina decorator — har function mein same 2 lines repeat
+def send_email():
+    print("[LOG] send_email shuru")
+    print("Email bheja gaya")
+    print("[LOG] send_email khatam")
+
+def send_sms():
+    print("[LOG] send_sms shuru")
+    print("SMS bheja gaya")
+    print("[LOG] send_sms khatam")
+
+# Decorator ke saath — logic ek jagah, functions saaf
+# @announce
+# def send_email():
+#     print("Email bheja gaya")
+#
+# @announce
+# def send_sms():
+#     print("SMS bheja gaya")
+
+print("Bina decorator: har function mein 2 extra lines")
+print("Decorator ke saath: logic ek hi jagah, DRY principle!")</pre>
+    <div class="out">Bina decorator: har function mein 2 extra lines<br>Decorator ke saath: logic ek hi jagah, DRY principle!</div>
+    <p>Board pe dono versions ka code likhwao aur poocho — "kal login system mein 50 functions hain, aur logging change karni hai. Kaunsa version easy?"</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Decorator kya leta hai aur kya deta hai?</td><td>Function leta hai, wrapped function wapas deta hai</td></tr>
+      <tr><td>2</td><td><code>@make_bold</code> ka asli matlab?</td><td><code>hello = make_bold(hello)</code> — bas ek shortcut</td></tr>
+      <tr><td>3</td><td>Wrapper mein <code>*args, **kwargs</code> kyu?</td><td>Taaki decorator har shape ke arguments wale function pe chale</td></tr>
+      <tr><td>4</td><td><code>functools.wraps</code> kyu lagate hain?</td><td>Original function ki metadata (<code>__name__</code>, <code>__doc__</code>) preserve karne ke liye</td></tr>
+      <tr><td>5</td><td>Kya decorator original function ka code badalta hai?</td><td>Nahi — original function jaisa hai waisa hi hai; sirf uske charon taraf wrapper chadhta hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td>Demo 2 wala <code>hello.__name__</code> (bina wraps)</td><td><code>wrapper</code></td></tr>
+      <tr><td>Demo 3 wala <code>hello2.__name__</code> (wraps ke saath)</td><td><code>hello2</code></td></tr>
+      <tr><td><code>make_bold(hello)()</code> — do brackets</td><td>pehla wrap karta hai, doosra call — <code>&lt;b&gt;Hello World&lt;/b&gt;</code></td></tr>
+      <tr><td>Demo 4 mein <code>add(10, 20)</code></td><td>2 log lines + <code>30</code></td></tr>
+      <tr><td>Decorator laga function ko dobara call karo</td><td>Har call pe wrapper phir chalega (log phir print hoga)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Bug</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Bug / Fix</th></tr>
+      <tr><td><code>def deco(func): def wrapper(): ...</code> — <code>return wrapper</code> bhool gaye</td><td><code>hello</code> ab <code>None</code> ban jayega — decorator ko wrapper <b>return</b> karna zaroori hai</td></tr>
+      <tr><td>Wrapper mein <code>func(args)</code> likha, <code>*args</code> nahi</td><td>Ek hi argument ke liye chalega, baaki functions pe <code>TypeError</code> — <code>func(*args, **kwargs)</code> karo</td></tr>
+      <tr><td>Wrapper result <b>return</b> nahi karta</td><td>Caller ko <code>None</code> milega — <code>return result</code> zaroori hai</td></tr>
+      <tr><td><code>@functools.wraps</code> likha par <code>import functools</code> nahi</td><td><code>NameError</code> — import sabse upar karo</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 49 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory + Output — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>Decorator ki 1-line definition</td><td>A function that wraps another function to add extra behavior without changing its code.</td></tr>
+      <tr><td>2</td><td><code>@deco</code> ka expansion likho</td><td><code>func = deco(func)</code></td></tr>
+      <tr><td>3</td><td>Decorator skeleton ke 4 hisse?</td><td>Function accept karo → wrapper banao (wraps + *args/**kwargs) → asli function call karo → wrapper return karo</td></tr>
+      <tr><td>4</td><td>Bina <code>functools.wraps</code> kya problem?</td><td><code>__name__</code> "wrapper" ho jata hai — debugging aur docs mein asli naam kho jata hai</td></tr>
+      <tr><td>5</td><td>Wrapper se result kyu return karna zaroori hai?</td><td>Warna caller ko <code>None</code> milta hai — asli function ka jawab kho jata hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Question — Solution</h3>
+    <p><b>Q:</b> Ek decorator likho jo har function ke result ko <b>stars ke beech</b> print kare.</p>
+    <pre class="src">import functools
+
+def starred(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        result = func(*args, **kwargs)
+        print("*" * 30)
+        print(result)
+        print("*" * 30)
+        return result
+    return wrapper
+
+@starred
+def welcome(name):
+    return f"Welcome, {name}!"
+
+welcome("Priya")</pre>
+    <div class="out">******************************<br>Welcome, Priya!<br>******************************</div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li><code>uppercase_result</code> decorator likho jo kisi bhi string-returning function ka result <b>UPPERCASE</b> kar de.</li>
+      <li><code>count_calls</code> decorator likho jo har function kitni baar call hua ye ginti rakhe aur har call pe print kare — hint: closure variable + <code>nonlocal</code>.</li>
+      <li><code>no_negative</code> decorator likho jo agar function ka result negative aaye toh <code>0</code> return kare (bank amount ke liye useful!).</li>
+      <li>Do functions pe apna decorator test karo — ek bina argument wala, ek 2-argument wala — dono pe same decorator chale. <code>*args, **kwargs</code> ka proof.</li>
+      <li><b>Bonus (challenging):</b> <code>cache_result</code> decorator likho — pehli call pe function chalao aur result yaad rakho, doosri call pe bina function chalaye seedha purana result do (hint: dictionary + closure). Ye memoization ka baby version hai!</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">import functools
+
+# 1. uppercase_result
+def uppercase_result(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        return func(*args, **kwargs).upper()
+    return wrapper
+
+@uppercase_result
+def greet(name):
+    return f"namaste, {name}"
+print(greet("Aman"))            # NAMASTE, AMAN
+
+# 2. count_calls
+def count_calls(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        wrapper.calls += 1
+        print(f"{func.__name__} ab tak {wrapper.calls} baar call hua")
+        return func(*args, **kwargs)
+    wrapper.calls = 0
+    return wrapper
+
+@count_calls
+def ping():
+    return "pong"
+print(ping())   # ping ab tak 1 baar call hua / pong
+print(ping())   # ping ab tak 2 baar call hua / pong
+
+# 3. no_negative
+def no_negative(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        result = func(*args, **kwargs)
+        return max(result, 0)
+    return wrapper
+
+@no_negative
+def after_expense(balance, cost):
+    return balance - cost
+print(after_expense(300, 500))   # 0
+
+# 4. Universal test — dono pe same decorator (Demo 5 wala announce use karo)
+
+# 5. Bonus: cache_result
+def cache_result(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        key = args
+        if key not in wrapper.memory:
+            print("Calculate kar raha hoon...")
+            wrapper.memory[key] = func(*args, **kwargs)
+        else:
+            print("Cache se laaya!")
+        return wrapper.memory[key]
+    wrapper.memory = {}
+    return wrapper
+
+@cache_result
+def slow_square(n):
+    return n * n
+print(slow_square(9))    # Calculate kar raha hoon... / 81
+print(slow_square(9))    # Cache se laaya! / 81</pre>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Phone case analogy se decorator introduce kiya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Manual wrapper (bina @) pehle karwaya, phir @ dikhaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>@ = func = decorator(func) translation board pe likhi</span></label>
+    <label><input type="checkbox" data-id="c4"><span>*args/**kwargs universal adapter demo chalaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>__name__ problem + functools.wraps fix dikhaya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student test + homework de diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Order mat badlo: pehle <b>manual wrapper</b>, phir @, phir wraps. Jo students ko @ pehle dikha do, wo @ ko magic maan ke rah jate hain — aur magic debug nahi hota.</div>
+  <div class="tip"><b>2.</b> Demo 2 mein naam "wrapper" hona <b>jaan boojh ke</b> dikhao — pehle problem dikhao, phir solution. Ye sequence students ko kabhi nahi bhoolta.</div>
+  <div class="tip"><b>3.</b> Universal skeleton (Board B) ko sabse aakhri mein sabse likhwao — "ye 8 lines ratlo, aage 40 din ye hi pattern chalega" — Day 50 poora isi pe hai.</div>
+  <div class="tip"><b>4.</b> <code>hello.__name__</code> wala point framework developers ka daily bread hai — batao ki Flask, FastAPI sab decorators se bhare hain, aaj jo seekha wo production skill hai.</div>
+  <div class="tip"><b>5.</b> Bonus homework (cache_result) ko kal ke lesson ka teaser banao — "kal hum isme timing bhi jodenge aur arguments bhi decorator ko denge."</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day48.html"><span class="dir">← PREV</span>Day 48: Closures, First-Class Functions &amp; scope (LEGB)</a>
+    <a href="day50.html"><span class="dir">NEXT →</span>Day 50: Decorators with Arguments + Real-World Patterns</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 49 of 90 • Kal real-world patterns bolna 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d49-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

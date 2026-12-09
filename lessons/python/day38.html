@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 38 — Web Scraping with BeautifulSoup  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day38.html">Day 38</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 38 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 38</div>
+    <h1>Web Scraping with BeautifulSoup 🕷️</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🧑‍💻 Level: Day 37 (requests) ke baad</span>
+      <span class="chip">🎯 Quote Scraper + CSV Export</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#program">🚀 Main Program</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Scraping kya hai? API vs Scraping</td><td>Discussion</td></tr>
+    <tr><td>10–20 min</td><td><code>pip install beautifulsoup4</code> + HTML recap</td><td>Live setup</td></tr>
+    <tr><td>20–35 min</td><td><code>find</code> / <code>find_all</code> + text/attributes</td><td>Live coding</td></tr>
+    <tr><td>35–50 min</td><td>CSS selectors (<code>select</code>)</td><td>Board + Code</td></tr>
+    <tr><td>50–60 min</td><td>Scraping ethics: robots.txt, rate limiting</td><td>Discussion</td></tr>
+    <tr><td>60–80 min</td><td>Program: Quote Scraper → CSV</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Web Scraping kya hai? 🕷️</h3>
+    <div class="speak">"Socho ek website ek bada notebook hai jo sabke saath share kiya gaya hai. <b>Scraping matlab us notebook se apne kaam ka data khud copy karna — par code se, haath se nahi.</b> Jaise humne Day 37 pe API se data mangwaya tha, scraping mein website ka poora HTML le aate hain aur usme se data chhaante hain."</div>
+    <p><b>API vs Scraping:</b> API = waiter ne menu diya (structured). Scraping = khud kitchen mein jaake dekho (HTML mein se nikalna padega). Pehle API check karo, na mile toh scrape.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: HTML recap — Tag, Class, ID 🏷️</h3>
+    <div class="speak">"HTML ek family tree jaisa hai. Tag = family ka naam (div, p, a). Class = pehchaan ('sabhi students jo uniform pehente hain'). ID = unique naam (ek hi hota hai). BeautifulSoup isi tree mein dhoondta hai."</div>
+    <pre class="src">&lt;div class="quote"&gt;
+  &lt;span class="text"&gt;Life is short.&lt;/span&gt;
+  &lt;small class="author"&gt;Someone&lt;/small&gt;
+&lt;/div&gt;</pre>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: find vs find_all — Ek Dhoondo vs Sab Dhoondo 🔍</h3>
+    <div class="speak">"<code>find</code> = 'pehla milne wala do' (ek object). <code>find_all</code> = 'sabhi de do' (list). Jaise teacher bole 'class monitor laao' vs 'sabhi monitors laao'."</div>
+    <p>Element mila toh uska <b>text</b> chahiye → <code>.text</code>; uska <b>attribute</b> chahiye (jaise link) → <code>.get("href")</code>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: select() — CSS Selectors 🎯</h3>
+    <div class="speak">"CSS selectors website ke address jaise hain: 'span.text' matlab wo span jiski class text hai. <code>select</code> sab laata hai (list), <code>select_one</code> pehla laata hai. Bade websites pe selectors zyada powerful hote hain."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Ethics — Tameez se Scraping karo 🤝</h3>
+    <div class="speak">"Chori nahi karna hai! Jaise kisi ke ghar aate waqt permission aur sheeshe pe knock karte hain, waise website pe bhi rules hote hain."</div>
+    <ul>
+      <li><b>robots.txt</b> padho — <code>website.com/robots.txt</code> batata hai kya allowed hai</li>
+      <li><b>Rate limiting</b> — har request ke beech <code>time.sleep(1)</code> do, server ko maar mat do</li>
+      <li>Personal/secret data kabhi scrape na karo; website ke <b>Terms of Service</b> padho</li>
+      <li>API available hai toh API hi use karo</li>
+    </ul>
+    <div class="warn">⚠️ Students ko saaf bolna: bina sleep ke 1000 requests maar-na website ko nuksan pahuncha sakta hai — ye legal problem bhi ban sakta hai.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Web Scraping:</b> Extracting data from websites using a program.</li>
+      <li><b>BeautifulSoup:</b> A Python library that parses HTML and lets us search inside it.</li>
+      <li><b>HTML Tag:</b> Building block of a web page, like &lt;p&gt;, &lt;a&gt;, &lt;div&gt;.</li>
+      <li><b>Attribute:</b> Extra info on a tag, like href in &lt;a href="..."&gt;.</li>
+      <li><b>robots.txt:</b> A file on a website that tells crawlers which pages are allowed.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. find/select Cheatsheet</h3>
+    <table>
+      <tr><th>Code</th><th>Kya deta hai</th></tr>
+      <tr><td><code>soup.find("p")</code></td><td>Pehla p tag (ya None)</td></tr>
+      <tr><td><code>soup.find_all("a")</code></td><td>Sab a tags ki list</td></tr>
+      <tr><td><code>soup.find("p", class_="info")</code></td><td>Pehla p jiski class info hai</td></tr>
+      <tr><td><code>tag.text</code></td><td>Tag ke andar ka text</td></tr>
+      <tr><td><code>tag.get("href")</code></td><td>Attribute ki value</td></tr>
+      <tr><td><code>soup.select("div.quote")</code></td><td>CSS selector se sab elements</td></tr>
+      <tr><td><code>soup.select_one("span.text")</code></td><td>CSS selector se pehla element</td></tr>
+    </table>
+    <div class="tip">🍬 <code>class_</code> mein underscore isliye kyunki <code>class</code> Python ka keyword hai!</div>
+  </div>
+
+  <div class="card">
+    <h3>C. CSS Selectors Table</h3>
+    <table>
+      <tr><th>Selector</th><th>Matlab</th><th>Example</th></tr>
+      <tr><td><code>"p"</code></td><td>Sab p tags</td><td><code>select("p")</code></td></tr>
+      <tr><td><code>".text"</code></td><td>class="text" wale sab</td><td><code>select(".text")</code></td></tr>
+      <tr><td><code>"#main"</code></td><td>id="main" wala ek</td><td><code>select("#main")</code></td></tr>
+      <tr><td><code>"div.quote"</code></td><td>div with class quote</td><td><code>select("div.quote")</code></td></tr>
+      <tr><td><code>"div a"</code></td><td>div ke andar ke a</td><td><code>select("div a")</code></td></tr>
+      <tr><td><code>"a.tag"</code></td><td>a with class tag</td><td><code>select("a.tag")</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Pehle terminal mein: <code>pip install beautifulsoup4</code> (requests Day 37 se already hai)</p>
+
+  <div class="card"><h3>Demo 1 – Pehla BeautifulSoup (bina internet ke)</h3>
+    <pre class="src">from bs4 import BeautifulSoup
+
+html = """
+&lt;div class="student"&gt;
+  &lt;h1&gt;Rahul&lt;/h1&gt;
+  &lt;p class="marks"&gt;85&lt;/p&gt;
+  &lt;a href="https://example.com"&gt;Profile&lt;/a&gt;
+&lt;/div&gt;
+"""
+soup = BeautifulSoup(html, "html.parser")
+print(soup.h1.text)
+print(soup.find("p", class_="marks").text)
+print(soup.find("a").get("href"))</pre>
+    <div class="out">Rahul<br>85<br>https://example.com</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Live page: quotes.toscrape.com</h3>
+    <pre class="src">import requests
+from bs4 import BeautifulSoup
+
+r = requests.get("http://quotes.toscrape.com", timeout=10)
+soup = BeautifulSoup(r.text, "html.parser")
+
+quotes = soup.find_all("div", class_="quote")
+print("Page pe total quotes:", len(quotes))
+
+first = quotes[0]
+print(first.select_one("span.text").text)
+print("By", first.select_one("small.author").text)</pre>
+    <div class="out">Page pe total quotes: 10<br>“The world as we have created it is a process of our thinking…”<br>By Albert Einstein</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – find_all se sab links</h3>
+    <pre class="src">links = soup.find_all("a")
+for a in links[:5]:
+    print(a.text.strip(), "→", a.get("href"))</pre>
+    <div class="out">Albert Einstein → /author/Albert-Einstein<br>Marilyn Monroe → /author/Marilyn-Monroe<br>...<br>Next → /page/2/</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – select() with CSS selectors</h3>
+    <pre class="src"># poore page ke saath se quote texts:
+texts = soup.select("div.quote span.text")
+authors = soup.select("div.quote small.author")
+tags = soup.select("a.tag")
+
+print(len(texts), len(authors), len(tags))
+print(texts[1].text)      # dusri quote</pre>
+    <div class="out">10 10 26<br>“It is our choices, Harry, that show what we truly are…”</div>
+    <div class="tip">🍬 Har tag ka <code>.text</code> nikalne ke liye list comprehension: <code>[t.text for t in texts]</code></div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Pagination + sleep (ethics live)</h3>
+    <pre class="src">import time, requests
+
+page = "/"
+while page:
+    r = requests.get("http://quotes.toscrape.com" + page, timeout=10)
+    n = len(BeautifulSoup(r.text, "html.parser").select("div.quote"))
+    print(page, "→", n, "quotes")
+    nxt = BeautifulSoup(r.text, "html.parser").select_one("li.next a")
+    page = nxt.get("href") if nxt else None
+    time.sleep(1)   # ⏳ server ko saans lene do</pre>
+    <div class="out">/ → 10 quotes<br>/page/2/ → 10 quotes<br>...<br>/page/10/ → 4 quotes</div>
+  </div>
+
+  <!-- 5. MAIN PROGRAM -->
+  <h2 class="sec" id="program">5️⃣ Main Program: Quote Scraper → CSV 🚀</h2>
+
+  <div class="card">
+    <h3>Saare pages se quotes nikaalo aur CSV mein save karo</h3>
+    <pre class="src">import requests, csv, time
+from bs4 import BeautifulSoup
+
+base = "http://quotes.toscrape.com"
+page = "/"
+rows = []
+
+while page:
+    r = requests.get(base + page, timeout=10)
+    r.raise_for_status()
+    soup = BeautifulSoup(r.text, "html.parser")
+
+    for q in soup.select("div.quote"):
+        text = q.select_one("span.text").text
+        author = q.select_one("small.author").text
+        tags = [t.text for t in q.select("a.tag")]
+        rows.append([text, author, ", ".join(tags)])
+        print(author, "|", text[:40] + "...")
+
+    nxt = soup.select_one("li.next a")
+    page = nxt.get("href") if nxt else None
+    time.sleep(1)   # rate limiting — tameez!
+
+with open("quotes.csv", "w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow(["Quote", "Author", "Tags"])
+    w.writerows(rows)
+
+print(len(rows), "quotes quotes.csv mein save ho gayi ✅")</pre>
+    <div class="out">Albert Einstein | “The world as we have created it is a pro...<br>Marilyn Monroe | “Imperfection is beauty, madness is genius...<br>...<br>100 quotes quotes.csv mein save ho gayi ✅</div>
+    <div class="warn">⚠️ <code>newline=""</code> aur <code>encoding="utf-8"</code> important hain — warna Windows pe CSV mein khaali lines aati hain aur smart quotes ( “ ” ) toot jaate hain.</div>
+  </div>
+
+  <!-- 6. QUESTIONS -->
+  <h2 class="sec" id="questions">6️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Concept Check (jawab ke saath)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Scraping aur API mein kya fark?</td><td>API structured data deta hai; scraping mein HTML parse karke data nikaalte hain</td></tr>
+      <tr><td>2</td><td><code>find</code> aur <code>find_all</code> ka output?</td><td>find = ek element ya None; find_all = list (khaali bhi ho sakti hai)</td></tr>
+      <tr><td>3</td><td><code>class_</code> mein underscore kyu?</td><td><code>class</code> Python ka reserved keyword hai</td></tr>
+      <tr><td>4</td><td><code>.text</code> aur <code>.get("href")</code> kab use karte hain?</td><td>.text = tag ke andar ka content; .get("href") = attribute ki value</td></tr>
+      <tr><td>5</td><td>robots.txt kya hai?</td><td>Website ka rule-file jo batata hai crawler kya kar sakte hain</td></tr>
+      <tr><td>6</td><td>time.sleep(1) loop mein kyu?</td><td>Rate limiting — ek second mein bahut requests bhejne se server pe load na pade</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:50%">Code</th><th>Answer</th></tr>
+      <tr><td><code>print(len(soup.find_all("p")))</code> jab page pe koi p nahi</td><td><code>0</code> (error nahi — khaali list)</td></tr>
+      <tr><td><code>print(soup.find("p"))</code> jab koi p nahi</td><td><code>None</code></td></tr>
+      <tr><td><code>soup.select("div.quote")</code> ka type?</td><td><code>list</code></td></tr>
+      <tr><td><code>q.select_one("span.text")</code> aur tag missing hai → <code>.text</code></td><td><code>AttributeError</code> (None.text) — pehle None check karo</td></tr>
+      <tr><td><code>open("quotes.csv", "w")</code> dobara chalaya</td><td>Purani file <b>overwrite</b> ho jayegi</td></tr>
+    </table>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>quotes.toscrape.com se <b>sabhi unique authors</b> nikaalo (set use karo) aur count print karo.</li>
+      <li>Har author ke <b>top tag</b> ke saath CSV banao (author, tags).</li>
+      <li>Scraper mein <b>user se page number</b> input lo aur sirf us page scrape karo (e.g. /page/3/).</li>
+      <li>Error handling jodo: koi page 404 de toh "page nahi mila" print ho, crash nahi ho.</li>
+      <li><b>Bonus:</b> <code>http://books.toscrape.com</code> se pehle 20 books ka title + price nikaalo, CSV mein save karo.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference)</h3>
+    <pre class="src"># 1. Unique authors
+import requests
+from bs4 import BeautifulSoup
+r = requests.get("http://quotes.toscrape.com", timeout=10)
+soup = BeautifulSoup(r.text, "html.parser")
+authors = {a.text for a in soup.select("small.author")}
+print(len(authors), "unique authors")
+for a in sorted(authors):
+    print("-", a)
+
+# 2. Author + tags CSV
+import csv
+rows = []
+for q in soup.select("div.quote"):
+    rows.append([q.select_one("small.author").text,
+                 ", ".join(t.text for t in q.select("a.tag"))])
+with open("authors.csv", "w", newline="", encoding="utf-8") as f:
+    csv.writer(f).writerows(rows)
+
+# 3. Page number input
+n = int(input("Page number: "))
+r = requests.get(f"http://quotes.toscrape.com/page/{n}/", timeout=10)
+
+# 4. Error handling
+r = requests.get("http://quotes.toscrape.com/page/99/", timeout=10)
+if r.status_code == 404:
+    print("Page nahi mila!")
+else:
+    print(len(BeautifulSoup(r.text, "html.parser").select("div.quote")))
+
+# 5. Bonus: books title + price
+r = requests.get("http://books.toscrape.com", timeout=10)
+soup = BeautifulSoup(r.text, "html.parser")
+rows = []
+for b in soup.select("article.product_pod")[:20]:
+    title = b.select_one("h3 a").get("title")
+    price = b.select_one("p.price_color").text
+    rows.append([title, price])
+print(rows[:3])</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Scraping vs API</span></label>
+    <label><input type="checkbox" data-id="c2"><span>pip install beautifulsoup4</span></label>
+    <label><input type="checkbox" data-id="c3"><span>HTML: tag / class / id</span></label>
+    <label><input type="checkbox" data-id="c4"><span>find() / find_all()</span></label>
+    <label><input type="checkbox" data-id="c5"><span>.text aur .get("href")</span></label>
+    <label><input type="checkbox" data-id="c6"><span>select() CSS selectors</span></label>
+    <label><input type="checkbox" data-id="c7"><span>Pagination loop</span></label>
+    <label><input type="checkbox" data-id="c8"><span>Ethics: robots.txt + time.sleep</span></label>
+    <label><input type="checkbox" data-id="c9"><span>CSV module recap</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Program: Quote Scraper → CSV</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Concept Check Questions</span></label>
+    <label><input type="checkbox" data-id="c12"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Browser mein page pe <b>Right click → Inspect</b> karwao — HTML structure khud dekhne se select() turant samajh aata hai.</div>
+  <div class="tip"><b>2.</b> Pehle bina-internet wala Demo 1 karwao — student ko parsing ka concept aata hai, phir network jodte hain.</div>
+  <div class="tip"><b>3.</b> quotes.toscrape.com isliye hai kyunki wo scraping practice ke liye hi bana hai — students ko batao asli websites pe pehle robots.txt dekhna zaroori hai.</div>
+  <div class="tip"><b>4.</b> None.text wala error jaan boojh ke karwao — scraping ka aadha debugging yahi hai: "element mila ya nahi, pehle check".</div>
+  <div class="tip"><b>5.</b> CSV file Excel mein khol ke dikhao — "tumne program se spreadsheet bana diya" wali feeling motivation deti hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day37.html"><span class="dir">← PREV</span>Day 37: Requests + REST APIs</a>
+    <a href="day39.html"><span class="dir">NEXT →</span>Day 39: Flask — Web Development</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 38 of 45 • Scrape karo, par tameez se 🤝</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d38-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

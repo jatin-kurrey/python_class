@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 19 — Instance vs Class Attributes &amp; Method Types  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day19.html">Day 19</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 19 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 19</div>
+    <h1>Instance vs Class Attributes &amp; Method Types 🔀</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 OOP Level 2</span>
+      <span class="chip">🎯 class attr • @classmethod • @staticmethod</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: object, self, __init__</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Instance attribute vs Class attribute</td><td>Board + Code</td></tr>
+    <tr><td>25–35 min</td><td>Shadowing ka trap (object count demo)</td><td>Live coding</td></tr>
+    <tr><td>35–55 min</td><td><code>@classmethod</code> (cls)</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td><code>@staticmethod</code></td><td>Live coding</td></tr>
+    <tr><td>70–85 min</td><td>Kab kya use kare + Test</td><td>Table + Practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Do tarah ke attributes 📦</h3>
+    <div class="speak">"Kal humne dekha — har object apna data khud rakhta hai: Rahul ke marks, Priya ke marks alag. Ise <b>instance attribute</b> bolte hain. Lekin kuch cheezein <b>sabki common</b> hoti hain — school ka naam, GST rate, brand ka tagline. Wo ek baar class pe rakh do, sabko free mein mil jaata hai. Ise <b>class attribute</b> bolte hain."</div>
+    <p><b>Society building ka example:</b> Har flat ka apna number aur maalik (instance attribute) — lekin lift aur terrace sabke liye common hai (class attribute). Lift kharidoge toh ek hi lift kharidni padegi, har flat mein nahi.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Class attribute kahan rakhte hain? ✍️</h3>
+    <pre class="src">class Student:
+    school = "ABC School"        # class attribute — class ke andar, method ke BAHAR
+
+    def __init__(self, name):
+        self.name = name         # instance attribute — self ke saath</pre>
+    <ul>
+      <li><b>Instance attribute:</b> <code>self.name = ...</code> — har object ka apna</li>
+      <li><b>Class attribute:</b> class ke andar seedha likha — sab objects ke liye ek hi copy</li>
+      <li>Access dono se hota hai: <code>Student.school</code> bhi, <code>s1.school</code> bhi</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Counting objects — class attribute ka asli kamaal 🔢</h3>
+    <div class="speak">"Ab socho — mujhe ginna hai ki kitne students bane. Ye count <b>kisi ek object ka nahi</b>, sabka common hai. Isliye ise class attribute mein rakhte hain. Har baar naya object banega, <code>__init__</code> chalega, aur count badha denge: <code>Student.count += 1</code>. Ye ek hissaab ki kitab hai jo class khud rakhti hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Shadowing ka trap 🪤</h3>
+    <div class="speak">"Ek zaroori khatra — agar tumne likha <code>s1.school = 'XYZ'</code>, toh class attribute <b>change nahi hua</b>. Python ne s1 ke apne sirf ek <b>naya</b> instance attribute bana diya jiska naam school hai. Baaki sab ABC School mein hi rahenge. Ise shadowing bolte hain — s1 ka apna dabba class wale dabbe ke aage chhaya (shadow) bana leta hai."</div>
+    <div class="warn">⚠️ Class attribute ko hamesha <b>ClassName.attribute</b> se change karo (<code>Student.school = ...</code>), object se nahi.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: @classmethod — class ke naam se kaam 🏫</h3>
+    <div class="speak">"Teen types ke methods hain. Pehla wala kal padha — <b>instance method</b>, jisme self aata hai aur wo object ka kaam karta hai. Dusra hai <b>class method</b>: iske upar <code>@classmethod</code> likhte hain aur iska pehla parameter <b>cls</b> hota hai — yani class khud. Ye object ko nahi, poori class ko change karta hai — jaise school ka naam badalna sabke liye hoga."</div>
+    <pre class="src">@classmethod
+def change_school(cls, new_school):
+    cls.school = new_school</pre>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: @staticmethod — bina naam ka helper 🧰</h3>
+    <div class="speak">"Teesra type — <b>static method</b>. Isko na self chahiye, na cls. Ye class ke andar bas isliye rakhte hain ki wo us class ke kaam se juda hua hai — jaise toolkit class ke bag mein rakha pliers. Wo bag ka hissa hai, lekin bag ke andar ke kisi cheez ko touch nahi karta."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Instance Attribute:</b> A variable defined with <code>self</code> inside a method; every object has its own copy.</li>
+      <li><b>Class Attribute:</b> A variable defined directly inside the class (outside all methods); shared by all objects of that class.</li>
+      <li><b>Instance Method:</b> A method whose first parameter is <code>self</code>; works on the data of a particular object.</li>
+      <li><b>Class Method:</b> A method decorated with <code>@classmethod</code> whose first parameter is <code>cls</code>; works on class-level data.</li>
+      <li><b>Static Method:</b> A method decorated with <code>@staticmethod</code> that takes neither <code>self</code> nor <code>cls</code>; a utility kept inside the class.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. 3 Method Types — Comparison Table</h3>
+    <table>
+      <tr><th>Feature</th><th>Instance Method</th><th>Class Method</th><th>Static Method</th></tr>
+      <tr><td>Decorator</td><td>koi nahi</td><td><code>@classmethod</code></td><td><code>@staticmethod</code></td></tr>
+      <tr><td>Pehla parameter</td><td><code>self</code> (object)</td><td><code>cls</code> (class)</td><td>kuch nahi</td></tr>
+      <tr><td>Object data access</td><td>✔️ haan</td><td>❌ (direct nahi)</td><td>❌</td></tr>
+      <tr><td>Class attribute access</td><td>✔️ (self se bhi chalta hai)</td><td>✔️ <code>cls.attr</code></td><td>❌ (sirf apne arguments)</td></tr>
+      <tr><td>Use</td><td>object ka kaam</td><td>class-level change</td><td>utility/helper</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Lookup Order (board pe arrow ke saath likho)</h3>
+    <p><code>s1.school</code> dekhne pe Python kya karta hai?</p>
+    <p><b>Object ke apne attributes → Class ke attributes → (phir parent classes — aayega Day 21)</b></p>
+    <p>👉 Isi liye <code>s1.school = "XYZ"</code> ne class wala nahi badla — object wala mil gaya toh wahi use hua.</p>
+  </div>
+
+  <div class="card">
+    <h3>D. Syntax Box</h3>
+    <pre class="src">class Demo:
+    count = 0                       # class attribute
+
+    def __init__(self, name):
+        self.name = name            # instance attribute
+
+    def normal(self):               # instance method
+        print(self.name)
+
+    @classmethod
+    def class_kaam(cls):            # class method
+        print(cls.count)
+
+    @staticmethod
+    def utility(a, b):              # static method
+        return a + b
+
+d = Demo("Rahul")
+d.normal()          # object se instance method
+Demo.class_kaam()   # class se class method
+print(Demo.utility(2, 3))   # static — class se call best</pre>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Instance vs Class attribute</h3>
+    <pre class="src">class Student:
+    school = "ABC Public School"   # class attribute
+
+    def __init__(self, name):
+        self.name = name           # instance attribute
+
+s1 = Student("Rahul")
+s2 = Student("Priya")
+print(s1.name, "-", s1.school)
+print(s2.name, "-", s2.school)</pre>
+    <div class="out">Rahul - ABC Public School<br>Priya - ABC Public School</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Counting objects 🔢 (class attribute ka kamaal)</h3>
+    <pre class="src">class Student:
+    count = 0
+
+    def __init__(self, name):
+        self.name = name
+        Student.count = Student.count + 1
+
+print("Students:", Student.count)
+s1 = Student("Rahul")
+s2 = Student("Priya")
+s3 = Student("Amit")
+print("Students:", Student.count)</pre>
+    <div class="out">Students: 0<br>Students: 3</div>
+    <div class="speak">"Har naye student ke saath __init__ chala, aur class ki kitab mein count badhta gaya. Ye ginna instance method se possible hi nahi tha — kaun ginta? Class hi gin rahi hai."</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Shadowing trap 🪤 (jaan boojh ke karwao)</h3>
+    <pre class="src">class Student:
+    school = "ABC School"
+
+s1 = Student()
+s2 = Student()
+s1.school = "XYZ School"     # s1 ka APNA attribute ban gaya
+print(s1.school)
+print(s2.school)
+print(Student.school)</pre>
+    <div class="out">XYZ School<br>ABC School<br>ABC School</div>
+    <div class="warn">⚠️ s1 ka school badla — lekin class ka nahi! s1 ke aage uska apna dabba aa gaya (shadowing).</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – @classmethod se class attribute change</h3>
+    <pre class="src">class Student:
+    school = "ABC School"
+
+    def __init__(self, name):
+        self.name = name
+
+    @classmethod
+    def change_school(cls, new_school):
+        cls.school = new_school
+
+s1 = Student("Rahul")
+s2 = Student("Priya")
+Student.change_school("Delhi Public School")
+print(Student.school)
+print(s1.school)
+print(s2.school)</pre>
+    <div class="out">Delhi Public School<br>Delhi Public School<br>Delhi Public School</div>
+    <p class="sub">👉 cls.school = poori class ka school badla — sabko dikha.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – @staticmethod utility</h3>
+    <pre class="src">class Math:
+    @staticmethod
+    def add(a, b):
+        return a + b
+
+print(Math.add(10, 5))
+print(Math.add(2.5, 2.5))</pre>
+    <div class="out">15<br>5.0</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Teeno methods ek saath</h3>
+    <pre class="src">class Employee:
+    company = "TCS"
+
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+
+    def show(self):
+        print(self.name, "-", self.salary, "-", Employee.company)
+
+    @classmethod
+    def change_company(cls, new_name):
+        cls.company = new_name
+
+    @staticmethod
+    def is_high_salary(salary):
+        return salary > 50000
+
+e = Employee("Amit", 60000)
+e.show()
+Employee.change_company("Infosys")
+e.show()
+print(Employee.is_high_salary(60000))
+print(Employee.is_high_salary(30000))</pre>
+    <div class="out">Amit - 60000 - TCS<br>Amit - 60000 - Infosys<br>True<br>False</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Instance attribute kahan define hota hai?</td><td>Method ke andar <code>self.attr = ...</code> se</td></tr>
+      <tr><td>2</td><td>Class attribute kahan define hota hai?</td><td>Class ke andar, sab methods ke bahar, seedha</td></tr>
+      <tr><td>3</td><td><code>s1.school = "X"</code> class attribute badalta hai?</td><td>Nahi — s1 ka apna naya instance attribute ban jaata hai (shadowing)</td></tr>
+      <tr><td>4</td><td>Class method ka pehla parameter kya hota hai?</td><td><code>cls</code> — yani class khud</td></tr>
+      <tr><td>5</td><td>Static method ko self/cls kyun nahi chahiye?</td><td>Wo object ya class ka data use hi nahi karta — pure utility hai</td></tr>
+      <tr><td>6</td><td>Kitne students bane — ye count kahan rakhein?</td><td>Class attribute mein (common data hai)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:48%">Code</th><th>Answer</th></tr>
+      <tr><td><code>class A:</code> <code>x = 10</code> → <code>a1 = A(); a2 = A(); a1.x = 99</code> → <code>print(a1.x, a2.x, A.x)</code></td><td><code>99 10 10</code> (shadowing)</td></tr>
+      <tr><td>Counting demo: 3 objects banao → <code>print(Student.count)</code></td><td><code>3</code></td></tr>
+      <tr><td>Counting demo: <code>print(s1.count)</code> (s1 ne banaya)</td><td><code>3</code> — object ko class attribute mil jaata hai</td></tr>
+      <tr><td><code>print(Demo.utility(2, 3))</code> (static, return a+b)</td><td><code>5</code></td></tr>
+      <tr><td><code>class A: count = 0</code> → 2 objects → <code>A.count = 5</code> manually → <code>print(A.count)</code></td><td><code>5</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:48%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>def total(self):</code> ki jagah <code>def total():</code> likha, phir <code>s.total()</code> call kiya</td><td><b>TypeError: takes 0 positional arguments but 1 was given</b> — self likhna bhool gaye</td></tr>
+      <tr><td><code>@staticmethod</code> wale method mein <code>self</code> rakha: <code>def add(self, a, b)</code>, call <code>Math.add(10, 5)</code></td><td><b>TypeError: missing argument 'b'</b> — static method mein self mat rakho</td></tr>
+      <tr><td><code>def change_school(cls, new):</code> likha par <code>@classmethod</code> decorator nahi lagaya, call: <code>Student.change_school("DPS")</code></td><td>Ye class method nahi banega — cls normal parameter ban jayega. Fix: decorator lagao</td></tr>
+      <tr><td>Class attribute change: <code>s1.count = 100</code> se count reset karna chaha</td><td>Count reset nahi hua — s1 ka apna attribute ban gaya. Fix: <code>Student.count = 100</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 19 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is an instance attribute?</td><td>A variable defined with self inside a method; each object has its own separate copy.</td></tr>
+      <tr><td>2</td><td>What is a class attribute?</td><td>A variable defined directly in the class body, shared by all objects of the class.</td></tr>
+      <tr><td>3</td><td>What is a class method?</td><td>A method decorated with @classmethod whose first parameter is cls (the class itself); it works on class-level data.</td></tr>
+      <tr><td>4</td><td>What is a static method?</td><td>A method decorated with @staticmethod that takes neither self nor cls; it is a utility function kept inside the class.</td></tr>
+      <tr><td>5</td><td>When will you use a class attribute?</td><td>When the data is common for all objects — like school name, GST rate, or an object counter.</td></tr>
+      <tr><td>6</td><td>What is shadowing?</td><td>When we assign <code>obj.attr = value</code> for a name that also exists as a class attribute, the object gets its own attribute which hides (shadows) the class attribute for that object only.</td></tr>
+      <tr><td>7</td><td>How does Python find <code>s1.school</code>?</td><td>First in the object's own attributes, then in the class attributes.</td></tr>
+      <tr><td>8</td><td>Correct way to change a class attribute?</td><td><code>ClassName.attr = value</code> (ya @classmethod se <code>cls.attr = value</code>).</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: Library — kitni books ban gayi, ginna hai
+class Book:
+    total_books = 0
+
+    def __init__(self, title):
+        self.title = title
+        Book.total_books = Book.total_books + 1
+
+b1 = Book("Python")
+b2 = Book("Java")
+b3 = Book("C++")
+print("Total books:", Book.total_books)   # Total books: 3
+
+# Q2: Bank — sab accounts ka common bank name, @classmethod se change
+class BankAccount:
+    bank_name = "SBI"
+
+    def __init__(self, owner):
+        self.owner = owner
+
+    @classmethod
+    def change_bank(cls, name):
+        cls.bank_name = name
+
+a = BankAccount("Rahul")
+BankAccount.change_bank("HDFC")
+print(a.owner, "-", a.bank_name)    # Rahul - HDFC
+
+# Q3: Temperature converter as static method
+class Temperature:
+    @staticmethod
+    def c_to_f(c):
+        return c * 9/5 + 32
+
+print(Temperature.c_to_f(37))    # 98.6
+print(Temperature.c_to_f(0))     # 32.0
+
+# Q4: Validation — instance + static mix
+class Student:
+    def __init__(self, name, marks):
+        if Student.is_valid(marks):
+            self.name = name
+            self.marks = marks
+        else:
+            print("Invalid marks for", name)
+
+    @staticmethod
+    def is_valid(marks):
+        return 0 &lt;= marks &lt;= 100
+
+s1 = Student("Rahul", 85)      # theek hai
+s2 = Student("Amit", 150)      # Invalid marks for Amit
+print(s1.name, s1.marks)       # Rahul 85</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek <b>Car</b> class banao jisme class attribute <code>wheels = 4</code> ho. Do objects banao aur dono ka wheels print karo.</li>
+      <li>Ek <b>Employee</b> class banao jisme class attribute <code>company</code> ho aur ek @classmethod <code>change_company()</code> ho — company badal ke sabko dikhao.</li>
+      <li>Ek <b>Account</b> class banao jo class attribute <code>accounts_created</code> se ginta hai ki kitne accounts bane.</li>
+      <li>Ek <b>MathHelper</b> class banao jisme teen static methods hon: <code>add(a,b)</code>, <code>is_even(n)</code>, <code>square(n)</code>.</li>
+      <li><b>Bonus:</b> Shadowing prove karo — class attribute <code>city = "Delhi"</code> rakho, ek object ka city "Mumbai" karo, aur teeno prints dikhao (object, dusra object, class). Output likh ke aao.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Car with class attribute
+class Car:
+    wheels = 4
+
+    def __init__(self, brand):
+        self.brand = brand
+
+c1 = Car("Toyota")
+c2 = Car("Tesla")
+print(c1.brand, "-", c1.wheels)   # Toyota - 4
+print(c2.brand, "-", c2.wheels)   # Tesla - 4
+
+# 2. change_company
+class Employee:
+    company = "TCS"
+
+    def __init__(self, name):
+        self.name = name
+
+    @classmethod
+    def change_company(cls, new_company):
+        cls.company = new_company
+
+e = Employee("Amit")
+Employee.change_company("Wipro")
+print(e.name, "-", Employee.company)   # Amit - Wipro
+
+# 3. Account counter
+class Account:
+    accounts_created = 0
+
+    def __init__(self, owner):
+        self.owner = owner
+        Account.accounts_created = Account.accounts_created + 1
+
+Account("Rahul")
+Account("Priya")
+print("Accounts:", Account.accounts_created)   # Accounts: 2
+
+# 4. MathHelper
+class MathHelper:
+    @staticmethod
+    def add(a, b):
+        return a + b
+
+    @staticmethod
+    def is_even(n):
+        return n % 2 == 0
+
+    @staticmethod
+    def square(n):
+        return n * n
+
+print(MathHelper.add(5, 7))       # 12
+print(MathHelper.is_even(10))     # True
+print(MathHelper.square(6))       # 36
+
+# 5. Bonus — expected output:
+# class City: city = "Delhi"
+# c1 = City(); c2 = City()
+# c1.city = "Mumbai"
+# print(c1.city)   # Mumbai
+# print(c2.city)   # Delhi
+# print(City.city) # Delhi</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Instance attribute recap</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Class attribute concept + syntax</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Counting objects demo</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Shadowing trap demo</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Lookup order (object → class)</span></label>
+    <label><input type="checkbox" data-id="c6"><span>@classmethod with cls</span></label>
+    <label><input type="checkbox" data-id="c7"><span>@staticmethod utility</span></label>
+    <label><input type="checkbox" data-id="c8"><span>3 method types comparison table</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Predict the Output practice</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Student Test</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Shadowing wala demo khud student se karwao — pehle poocho "s1.school = XYZ se sabka school badlega?" — 90% haan bolenge, phir output se shock lagega.</div>
+  <div class="tip"><b>2.</b> Counting objects wala example bina notes likhwayo — interview mein bhi yehi pattern aata hai.</div>
+  <div class="tip"><b>3.</b> self aur cls ka farq haath se feel karwayo: self = "main", cls = "hum sab".</div>
+  <div class="tip"><b>4.</b> Static method ko "class ke andar ka normal function" bolo — complexity se bachao, decorator pehle samajh aayega baad mein.</div>
+  <div class="tip"><b>5.</b> Kal ka Day 20 encapsulation hai — aaj hi bol do: "kal seekhenge data ko chori se kaise bachate hain."</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day18.html"><span class="dir">← PREV</span>Day 18: Classes &amp; Objects</a>
+    <a href="day20.html"><span class="dir">NEXT →</span>Day 20: Encapsulation</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 19 of 45 • Class attribute sabka, instance attribute sirf apna 🔐</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d19-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

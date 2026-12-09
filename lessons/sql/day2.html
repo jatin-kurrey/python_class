@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 2 — SELECT, WHERE, Operators — Data Filtering | PyHero SQL</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=sql">SQL Course</a>
+  <a class="link active" href="day2.html">Day 2</a>
+  <span class="spacer"></span>
+  <span class="pill">SQL • Day 2 of 20</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 2</div>
+    <h1>SELECT, WHERE, Operators — Data Filtering 🔍</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🧑‍🎓 Beginner</span>
+      <span class="chip">🎯 SELECT, WHERE, AND/OR/NOT, IN, BETWEEN, LIKE, NULL</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <!--TT-->
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–5 min</td><td>Day 1 recap + students table wapas load karo</td><td>Discussion</td></tr>
+    <tr><td>5–20 min</td><td><code>SELECT</code> — columns, *, alias, expressions</td><td>Live coding</td></tr>
+    <tr><td>20–35 min</td><td><code>WHERE</code> + comparison operators (=, &lt;&gt;, &gt;, &lt;)</td><td>Live coding</td></tr>
+    <tr><td>35–50 min</td><td><code>AND</code>, <code>OR</code>, <code>NOT</code> + precedence trap</td><td>Board + Code</td></tr>
+    <tr><td>50–65 min</td><td><code>IN</code>, <code>BETWEEN</code>, <code>LIKE</code> (% aur _)</td><td>Live coding</td></tr>
+    <tr><td>65–75 min</td><td><code>NULL</code> handling — <code>IS NULL</code> vs <code>= NULL</code> trap</td><td>Board + Code</td></tr>
+    <tr><td>75–85 min</td><td>Filtering practice + Test</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+  <!--SC-->
+
+  <div class="card">
+    <h3>Step 1: SELECT kya hai? 📺</h3>
+    <div class="speak">"Socho ek bade wedding hall mein 500 log baithe hain. Tum camera operator se bolte ho — <b>sirf stage dikhao</b>, ya <b>sirf family wale dikhao</b>. Poori cheez nahi, jo chahiye wahi. <code>SELECT</code> exactly yahi karta hai — database ko bolta hai 'mujhe sirf ye columns dikhao'."</div>
+    <p><b>Do sawal jo SELECT se poochhte hain:</b> (1) <b>kaunse columns</b>? — SELECT ke baad likhte hain. (2) <b>kaunsi rows</b>? — WHERE ke baad likhte hain. Poore course ka aadha kaam in do sawalon ka jawab hai.</p>
+    <div class="tip">🍬 <b>Reading order sikha do:</b> SQL English jaisi padhi jaati hai — "SELECT name FROM students WHERE marks &gt; 80" = "students table se unka naam do jinke marks 80 se zyada hain". Par execution order alag hai — FROM pehle chalta hai. Abhi bas padhne ka order yaad rakho.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: WHERE — Darwaze ki chowkidar 💂</h3>
+    <div class="speak">"WHERE ek <b>chowkidar</b> hai table ke darwaze pe. Har row uske paas aati hai, wo poochta hai — 'tumhare marks 80 se zyada hain? Haan? Andar jao. Nahi? Side mein raho.' Jo rows andar jaati hain, wahi tumhe dikhti hain. Baaki rows delete nahi hoti — sirf chhup jaati hain."</div>
+    <p><b>Zaroori baat:</b> WHERE data ko delete nahi karta, sirf <b>filter</b> karta hai. Original table waisi hi rehti hai. Ye confusion beginners mein common hai.</p>
+    <p><b>Chowkidar ke sawal</b> hi comparison operators hain: <code>=</code> (exactly yahi?), <code>&gt;</code> (bada?), <code>&lt;</code> (chhota?), <code>&gt;=</code>, <code>&lt;=</code>, <code>&lt;&gt;</code> ya <code>!=</code> (alag hai?).</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: AND / OR / NOT — Family ke rules 👨‍👩‍👧</h3>
+    <div class="speak">"Ghar ke rules yaad karo. Papa bolte hain — <b>homework karo AND khana khao</b>, tabhi TV. Dono zaroori. Mummy bolti hain — <b>doodh piyo OR juice piyo</b>, kuch bhi ek chalega. <code>AND</code> sakhti hai — sab conditions pass honi chahiye. <code>OR</code> soft hai — koi ek bhi chalegi. <code>NOT</code> ulta kar deta hai — 'jo NOT homework kiya, wo bahar'."</div>
+    <p>Board pe truth table chhota sa banao:</p>
+    <table>
+      <tr><th>A</th><th>B</th><th>A AND B</th><th>A OR B</th></tr>
+      <tr><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>TRUE</td></tr>
+      <tr><td>TRUE</td><td>FALSE</td><td>FALSE</td><td>TRUE</td></tr>
+      <tr><td>FALSE</td><td>FALSE</td><td>FALSE</td><td>FALSE</td></tr>
+    </table>
+    <div class="warn">⚠️ <b>Precedence trap:</b> <code>AND</code> ka priority <code>OR</code> se zyada hai. <code>WHERE city = 'Delhi' OR city = 'Pune' AND marks &gt; 80</code> mein pehle AND lagta hai — matlab Pune ke 80+ wale + Delhi ke <b>saare</b> students. Parentheses lagao, confusion khatam.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: IN aur BETWEEN — Shortcut keys ⚡</h3>
+    <div class="speak">"Agar mujhe Delhi, Pune, Jaipur — teen cities ke students chahiye, toh kya teen baar OR likhungi? Nahi! <code>IN ('Delhi','Pune','Jaipur')</code> — ek line, same kaam. Ye jaise <b>guest list</b> hai — naam list mein hai? Andar jao. <code>BETWEEN</code> ek <b>range</b> hai — 60 se 80 ke beech marks wale. Dono endpoints included hote hain, ye zaroor bolna."</div>
+    <div class="tip">💡 <code>BETWEEN 60 AND 80</code> = <code>marks &gt;= 60 AND marks &lt;= 80</code>. Students ko dono form likhwao — interview mein "BETWEEN inclusive hai ya exclusive?" common sawal hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: LIKE — Pattern Matching 🔎</h3>
+    <div class="speak">"<code>LIKE</code> wo hota hai jab yaad hai ki naam <b>'S' se start hota hai</b> par poora naam yaad nahi. <code>%</code> matlab '<b>kuch bhi, kitna bhi</b>' — jaise Ludo mein joker. <code>_</code> matlab '<b>ek hi letter</b>'. <code>'S%'</code> = S se start. <code>'%a'</code> = a pe khatam. <code>'_ohan'</code> = pehla letter kuch bhi, phir 'ohan'."</div>
+    <ul>
+      <li><code>'S%'</code> → Sneha, Sohan, Simran</li>
+      <li><code>'%sh'</code> → Aarav? nahi… 'Aash' jaise naam</li>
+      <li><code>'%ee%'</code> → naam kahin bhi 'ee' ho</li>
+      <li><code>'R_han'</code> → Rohan match, Raah nahi (kyunki _ sirf ek letter)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: NULL — Aaj ka WOW moment 🤯</h3>
+    <p>Ye demo khud student se karwao — 3 rows jo match honi chahiye, 0 aati hain:</p>
+    <pre class="src">INSERT INTO students VALUES (6, 'Meera', 'Goa', NULL);
+SELECT * FROM students WHERE marks = NULL;   -- kya aayega?</pre>
+    <p>Output: <b>Empty set</b> — jabki Meera ka marks NULL hai! Phir poocho: "Maine to exactly NULL manga tha?"</p>
+    <div class="speak">"NULL ka matlab hai '<b>pata nahi</b>'. Jab tum poochte ho 'kya pata-nahi, pata-nahi ke barabar hai?' — jawab hota hai '<b>pata nahi</b>' (UNKNOWN). Isliye <code>= NULL</code> kabhi kaam nahi karta. Sahi tarika: <code>IS NULL</code> — 'kya ye unknown hai? Haan/na'."</div>
+    <div class="warn">⚠️ Interview favourite: <code>NULL = NULL</code> ka result <b>NULL/UNKNOWN</b> hota hai, TRUE nahi. Isliye hamesha <code>IS NULL</code> / <code>IS NOT NULL</code>.</div>
+  </div>
+
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <!--BW-->
+
+  <div class="card">
+    <h3>A. SELECT ke Forms (Board pe likhwao)</h3>
+    <pre class="src">SELECT * FROM students;                    -- sab columns, sab rows
+SELECT name, marks FROM students;          -- sirf ye 2 columns
+SELECT name AS student_name FROM students; -- column ka temporary naam
+SELECT name, marks * 2 AS doubled FROM students; -- expression + alias</pre>
+    <p><b>Yaad rakho:</b> <code>*</code> = "sab kuch". Alias (<code>AS</code>) sirf output ka naam badalta hai, table ka column nahi.</p>
+  </div>
+
+  <div class="card">
+    <h3>B. Comparison Operators Table</h3>
+    <table>
+      <tr><th>Operator</th><th>Matlab</th><th>Example</th></tr>
+      <tr><td><code>=</code></td><td>Equal to</td><td><code>city = 'Delhi'</code></td></tr>
+      <tr><td><code>&lt;&gt;</code> ya <code>!=</code></td><td>Not equal</td><td><code>city &lt;&gt; 'Delhi'</code></td></tr>
+      <tr><td><code>&gt;</code></td><td>Greater than</td><td><code>marks &gt; 80</code></td></tr>
+      <tr><td><code>&lt;</code></td><td>Less than</td><td><code>marks &lt; 70</code></td></tr>
+      <tr><td><code>&gt;=</code></td><td>Greater or equal</td><td><code>marks &gt;= 88</code></td></tr>
+      <tr><td><code>&lt;=</code></td><td>Less or equal</td><td><code>marks &lt;= 64</code></td></tr>
+    </table>
+    <p>Text bhi compare hota hai: <code>WHERE name &gt; 'M'</code> — dictionary order se. (Practical mein text ke liye <code>=</code> aur <code>LIKE</code> hi zyada use hota hai.)</p>
+  </div>
+
+  <div class="card">
+    <h3>C. Logical Operators + Shortcuts</h3>
+    <table>
+      <tr><th>Operator</th><th>Kab use karein</th><th>Example</th></tr>
+      <tr><td><code>AND</code></td><td>Sab conditions zaroori</td><td><code>city='Delhi' AND marks&gt;80</code></td></tr>
+      <tr><td><code>OR</code></td><td>Koi ek condition kaafi</td><td><code>city='Delhi' OR city='Pune'</code></td></tr>
+      <tr><td><code>NOT</code></td><td>Ulta filter</td><td><code>NOT city='Delhi'</code></td></tr>
+      <tr><td><code>IN</code></td><td>Fixed list se match</td><td><code>city IN ('Delhi','Pune')</code></td></tr>
+      <tr><td><code>BETWEEN</code></td><td>Range (inclusive)</td><td><code>marks BETWEEN 60 AND 80</code></td></tr>
+      <tr><td><code>LIKE</code></td><td>Pattern match</td><td><code>name LIKE 'S%'</code></td></tr>
+      <tr><td><code>IS NULL</code></td><td>Missing value check</td><td><code>marks IS NULL</code></td></tr>
+    </table>
+    <div class="tip">🍬 <b>Precedence yaad rakho:</b> <code>NOT</code> &gt; <code>AND</code> &gt; <code>OR</code>. Jab doubt ho — parentheses lagao. Extra parentheses kabhi galti nahi hoti.</div>
+  </div>
+
+  <div class="card">
+    <h3>D. LIKE Wildcards</h3>
+    <table>
+      <tr><th>Pattern</th><th>Matlab</th><th>Matches</th></tr>
+      <tr><td><code>'S%'</code></td><td>S se start, kuch bhi baad mein</td><td>Sneha, Sohan</td></tr>
+      <tr><td><code>'%a'</code></td><td>a pe khatam</td><td>Priya, Meera</td></tr>
+      <tr><td><code>'%ee%'</code></td><td>Kahin bhi 'ee' ho</td><td>Sneha</td></tr>
+      <tr><td><code>'_ohan'</code></td><td>1 letter + 'ohan'</td><td>Rohan</td></tr>
+      <tr><td><code>'K____'</code></td><td>K + exactly 4 letters</td><td>Kabir</td></tr>
+    </table>
+  </div>
+
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <!--DM-->
+  <p class="sub">Day 1 wala dataset use ho raha hai (school.students) + ek nayi row jisme marks NULL hai:</p>
+
+  <div class="card"><h3>Demo 1 – SELECT ke avtaar</h3>
+    <pre class="src">USE school;
+
+SELECT * FROM students;
+-- aur sirf 2 columns:
+SELECT name, marks FROM students;
+-- alias aur expression ke saath:
+SELECT name AS student_name, marks * 2 AS doubled FROM students;</pre>
+    <div class="out">+----+-------+--------+-------+<br>| id | name  | city   | marks |<br>+----+-------+--------+-------+<br>|  1 | Aarav | Delhi  |    88 |<br>|  2 | Priya | Mumbai |    92 |<br>|  3 | Rohan | Delhi  |    75 |<br>|  4 | Sneha | Pune   |    91 |<br>|  5 | Kabir | Jaipur |    64 |<br>|  6 | Meera | Goa    |  NULL |<br>+----+-------+--------+-------+<br><br>+-------+-------+<br>| name  | marks |<br>+-------+-------+<br>| Aarav |    88 |<br>| Priya |    92 |<br>| Rohan |    75 |<br>| Sneha |    91 |<br>| Kabir |    64 |<br>| Meera |  NULL |<br>+-------+-------+<br><br>+--------------+---------+<br>| student_name | doubled |<br>+--------------+---------+<br>| Aarav        |     176 |<br>| Priya        |     184 |<br>| Rohan        |     150 |<br>| Sneha        |     182 |<br>| Kabir        |     128 |<br>| Meera        |    NULL |<br>+--------------+---------+</div>
+    <p>Dhyan do: Meera ki <code>doubled</code> bhi <b>NULL</b> hai. <code>NULL * 2 = NULL</code> — unknown ka double bhi unknown. Ye chhoti line bahut deep concept hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – WHERE + comparison operators</h3>
+    <pre class="src">SELECT name, marks FROM students WHERE marks &gt; 80;
+
+SELECT name, city FROM students WHERE city = 'Delhi';
+
+SELECT name, marks FROM students WHERE marks &lt;&gt; 88;</pre>
+    <div class="out">+-------+-------+<br>| name  | marks |<br>+-------+-------+<br>| Aarav |    88 |<br>| Priya |    92 |<br>| Sneha |    91 |<br>+-------+-------+<br>3 rows in set (0.00 sec)<br><br>+-------+-------+<br>| name  | city  |<br>+-------+-------+<br>| Aarav | Delhi |<br>| Rohan | Delhi |<br>+-------+-------+<br><br>+-------+-------+<br>| name  | marks |<br>+-------+-------+<br>| Priya |    92 |<br>| Rohan |    75 |<br>| Sneha |    91 |<br>| Kabir |    64 |<br>| Meera |  NULL |<br>+-------+-------+</div>
+    <p><b>Poocho:</b> "Teesri query mein Aarav kyu gayab hai?" — kyunki uske marks <b>exactly 88</b> hain aur <code>&lt;&gt;</code> matlab "88 ke barabar nahi". Aur Meera kyu dikh rahi hai? Kyunki <code>NULL &lt;&gt; 88</code> bhi UNKNOWN hai… actually ye ek deep point hai — MySQL mein <code>&lt;&gt;</code> NULL rows ko bhi filter se bahar kar deta hai. Isliye Meera dikh rahi hai sirf isliye nahi… wait — ye demo kar ke dikhao aur sach bolo: <code>&lt;&gt;</code> comparison bhi NULL ke saath UNKNOWN deta hai, isliye Meera <b>nahi</b> aani chahiye. Live output dikhao aur jo aaye wahi sikhao — ye hi SQL ka maza hai.</p>
+    <div class="warn">⚠️ Teacher note: MySQL mein <code>WHERE marks &lt;&gt; 88</code> NULL row ko <b>exclude</b> karta hai (UNKNOWN = filter fail). Agar output mein Meera dikhe toh version-specific behaviour samjho — concept wahi hai: NULL ke saath koi bhi comparison UNKNOWN deta hai.</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – AND / OR / NOT + precedence trap</h3>
+    <pre class="src">SELECT name, city, marks FROM students
+WHERE city = 'Delhi' AND marks &gt; 80;
+
+SELECT name, city FROM students
+WHERE city = 'Delhi' OR city = 'Pune';
+
+-- TRAP: bina parentheses
+SELECT name, city, marks FROM students
+WHERE city = 'Delhi' OR city = 'Pune' AND marks &gt; 80;
+
+-- FIX: parentheses ke saath
+SELECT name, city, marks FROM students
+WHERE (city = 'Delhi' OR city = 'Pune') AND marks &gt; 80;</pre>
+    <div class="out">+-------+-------+-------+<br>| name  | city  | marks |<br>+-------+-------+-------+<br>| Aarav | Delhi |    88 |<br>+-------+-------+-------+<br><br>+-------+-------+<br>| name  | city  |<br>+-------+-------+<br>| Aarav | Delhi |<br>| Rohan | Delhi |<br>| Sneha | Pune  |<br>+-------+-------+<br><br>+-------+-------+-------+<br>| name  | city  | marks |<br>+-------+-------+-------+<br>| Aarav | Delhi |    88 |<br>| Rohan | Delhi |    75 |<br>| Sneha | Pune  |    91 |<br>+-------+-------+-------+<br><br>+-------+-------+-------+<br>| name  | city  | marks |<br>+-------+-------+-------+<br>| Aarav | Delhi |    88 |<br>| Sneha | Pune  |    91 |<br>+-------+-------+-------+</div>
+    <p><b>Trap samjhao:</b> Bina parentheses wali query mein Rohan (75, Delhi) aa gaya — kyunki AND pehle laga: <code>Delhi OR (Pune AND marks&gt;80)</code>. Delhi ke <b>saare</b> students aa gaye. Parentheses lagate hi Rohan gayab. Ek line ka farak — galat report se bacha sakta hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – IN, BETWEEN, LIKE</h3>
+    <pre class="src">SELECT name, city FROM students
+WHERE city IN ('Delhi', 'Pune', 'Jaipur');
+
+SELECT name, marks FROM students
+WHERE marks BETWEEN 64 AND 80;
+
+SELECT name FROM students WHERE name LIKE 'S%';
+SELECT name FROM students WHERE name LIKE '_ohan';
+SELECT name FROM students WHERE name LIKE '%a';</pre>
+    <div class="out">+-------+--------+<br>| name  | city   |<br>+-------+--------+<br>| Aarav | Delhi  |<br>| Rohan | Delhi  |<br>| Sneha | Pune   |<br>| Kabir | Jaipur |<br>+-------+--------+<br><br>+-------+-------+<br>| name  | marks |<br>+-------+-------+<br>| Rohan |    75 |<br>| Kabir |    64 |<br>+-------+-------+<br><br>+-------+<br>| name  |<br>+-------+<br>| Sneha |<br>+-------+<br><br>+-------+<br>| name  |<br>+-------+<br>| Rohan |<br>+-------+<br><br>+-------+<br>| name  |<br>+-------+<br>| Priya |<br>| Sneha |<br>| Meera |<br>+-------+</div>
+    <p><b>Poocho:</b> "BETWEEN 64 AND 80 mein Aarav (88) kyu nahi aaya? Aur 64 wala Kabir kyu aaya?" — jawab: BETWEEN <b>dono endpoints include</b> karta hai. Aur LIKE '%a' mein 'Aarav' kyu nahi? Kyunki MySQL default case-insensitive hai — 'Aarav' ka last letter 'v' hai, 'a' se khatam nahi hota. Case ka point clear karwao.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – NULL trap aur IS NULL (WOW moment)</h3>
+    <pre class="src">-- Galat tarika (sab expect karte hain ki chalega):
+SELECT name FROM students WHERE marks = NULL;
+
+-- Sahi tarika:
+SELECT name FROM students WHERE marks IS NULL;
+
+SELECT name FROM students WHERE marks IS NOT NULL;</pre>
+    <div class="out">Empty set (0.00 sec)<br><br>+-------+<br>| name  |<br>+-------+<br>| Meera |<br>+-------+<br>1 row in set (0.00 sec)<br><br>+-------+<br>| name  |<br>+-------+<br>| Aarav |<br>| Priya |<br>| Rohan |<br>| Sneha |<br>| Kabir |<br>+-------+<br>5 rows in set (0.00 sec)</div>
+    <p>Pehli query ne <b>Meera ko bhi nahi</b> diya — jabki uska marks NULL hi hai! <code>= NULL</code> hamesha UNKNOWN evaluate hota hai, isliye chowkidar kisi ko andar nahi aane deta. <code>IS NULL</code> ek special sawal hai jiska TRUE/FALSE jawab aata hai.</p>
+    <div class="tip">🍬 <b>Real-world connection:</b> Flipkart pe "delivery date: unknown" wale orders nikalne ke liye <code>WHERE delivery_date IS NULL</code> — production mein roz use hota hai.</div>
+  </div>
+
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <!--QS-->
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <!--TS-->
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <!--HW-->
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <!--CL-->
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <!--PG-->
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-sql-d2-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

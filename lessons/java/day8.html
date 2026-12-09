@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 8 — Methods, Parameters, Return Types aur Overloading | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day8.html">Day 8</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 8 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 8</div>
+    <h1>Methods, Parameters, Return Types aur Overloading</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 25 min</span>
+      <span class="chip">🌱 Phase 2 — Core Java</span>
+      <span class="chip">🎯 Method define/call, parameters, return, overloading</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Method kya hai, kyu chahiye — DRY idea</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Method anatomy: name, parameters, return type</td><td>Board + Live coding</td></tr>
+    <tr><td>25–40 min</td><td>void vs return value; call karna</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>Multiple parameters + argument order</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td>Method Overloading — same naam, alag kaam</td><td>Board + Demo</td></tr>
+    <tr><td>70–85 min</td><td>Practice: calculator methods + test</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Method kyu? — Recipe Card Analogy 🍲</h3>
+    <div class="speak">"Socho tumhari maa har baar chai banane ka tareeka muh se naya nahi batati — ek baar recipe likh di, ab bas 'chai bana do' bolna kaafi hai. <b>Method wahi recipe card hai</b>: kaam ki poori detail ek baar likho, phir sirf naam bula ke kaam karwa lo. Code mein iska matlab — same logic baar baar copy nahi, ek baar likho aur call karte raho."</div>
+    <p>Board pe DRY likho: <b>D</b>on't <b>R</b>epeat <b>Y</b>ourself. Copy-paste wala code bug ka ghar hai — method se bug ek jagah fix hota hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Method Anatomy — Machine Analogy ⚙️</h3>
+    <div class="speak">"Method ek <b>juicer machine</b> hai. Aage se <b>input daalte ho</b> (phal = parameters), machine apna kaam karti hai, aur upar se <b>output nikalta hai</b> (juice = return value). Machine ka naam hai <code>makeJuice</code> — bas."</div>
+    <pre class="src">returnType  name(parameterList) {
+    // kaam
+    return value;
+}
+
+   int      add(int a, int b) {
+    return a + b;
+}</pre>
+    <p>Teen hisse board pe alag-alag circle karo: <b>return type</b> (kya wapas milega), <b>name</b> (kaise bulayenge), <b>parameters</b> (kya input chahiye).</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: void vs return — Do Tarah ki Machines 📠</h3>
+    <div class="speak">"Kuch machines ka output sirf <b>action</b> hai — jaise printer: kaam kar deta hai, kuch wapas nahi deta. Java mein aise method ko <code>void</code> bolte hain. Kuch machines <b>cheez wapas</b> deti hain — calculator 4 dete ho toh 20 wapas karta hai. Wahi <code>return</code> wala method hai."</div>
+    <ul>
+      <li><code>void</code> → sirf kaam (print, update), kuch wapas nahi</li>
+      <li><code>int</code>/<code>double</code>/<code>String</code>/<code>boolean</code> → value wapas milti hai, use <code>return</code> se</li>
+    </ul>
+    <div class="warn">⚠️ <code>return</code> likhte hi method wahin khatam — uske baad ki line kabhi nahi chalti. "Return = method ka exit gate."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Parameter vs Argument — Form vs Form Bharne Wala 📝</h3>
+    <div class="speak">"Bank ke form mein khaali boxes hote hain — <b>Name</b>, <b>Age</b>. Wahi <b>parameters</b> hain. Jab tum form bhar ke jama karte ho — 'Jatin, 21' — wahi <b>arguments</b> hain. Method definition mein parameters, method call mein arguments. Naam milta-julta hai, matlab alag."</div>
+    <pre class="src">// parameters: definition ke boxes
+static void greet(String name, int age) { ... }
+// arguments: call ke filled values
+greet("Jatin", 21);</pre>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Order of Arguments — Chai Recipe ka Order 🍵</h3>
+    <div class="speak">"Chai mein pehle paani, phir patti, phir doodh — order galat kiya toh chai kharab. Arguments ka order bhi parameters ke order se <b>exact match</b> hona chahiye. <code>divide(10, 2)</code> → 5, lekin <code>divide(2, 10)</code> → 0. Java order check karta hai, matlab nahi!"</div>
+    <p>Live demo mein arguments ulta karke run karo — funny output aayega, aur lesson pakka ho jayega.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Method Overloading — Ek Naam, Kaam Context se 🎛️</h3>
+    <div class="speak">"Real life mein 'khana' ek hi word hai — lekin <b>khana khaana</b> aur <b>khana banana</b> alag kaam hain. Context se matlab badal jata hai. Java mein bhi ek hi naam ke <b>multiple methods</b> rakh sakte ho, agar unke <b>parameters alag</b> hain — number ya type mein. Isko <b>overloading</b> bolte hain."</div>
+    <pre class="src">static int    add(int a, int b)        { return a + b; }
+static double add(double a, double b)   { return a + b; }
+static int    add(int a, int b, int c)  { return a + b + c; }</pre>
+    <p>Java dekh ke khud decide karta hai kaunsa method chalana hai — <code>add(2, 3)</code> pehla, <code>add(2.5, 3.5)</code> dusra, <code>add(1, 2, 3)</code> teesra.</p>
+    <div class="warn">⚠️ Overloading sirf <b>return type badal ke</b> nahi hota — parameters alag hone chahiye. <code>int add(int a)</code> aur <code>double add(int a)</code> saath nahi chal sakte — compile error.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Aaj ka WOW moment 🤯 — Apna Calculator</h3>
+    <p>Class se bolo: "Aaj tak humne <code>main</code> mein sab kuch likha. Ab hum <b>khud ke commands</b> banayenge." Poora calculator 4 methods mein todo, phir main sirf calls kare:</p>
+    <div class="speak">"Dekho — <code>main</code> ab manager ban gaya. Wo khud calculation nahi karta, bas <b>kaam baant ta hai</b>. Bade software mein yahi hota hai: hazaaron chhote-chhote methods, ek manager <code>main</code>. Ye line yaad rakho — Day 9 pe yahi idea classes ke roop mein wapas aayega."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Method:</b> A block of code that performs a specific task and can be called by its name whenever needed.</li>
+      <li><b>Parameter:</b> A variable in the method definition that receives a value when the method is called.</li>
+      <li><b>Argument:</b> The actual value passed to a method at the time of calling.</li>
+      <li><b>Return Type:</b> The data type of the value a method gives back; <code>void</code> means nothing is returned.</li>
+      <li><b>Method Overloading:</b> Multiple methods with the same name but different parameter lists (number, type, or order).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Method Syntax Card</h3>
+    <pre class="src">static returnType methodName(type param1, type param2) {
+    // body
+    return value;   // agar returnType void nahi hai
+}
+
+// call
+methodName(arg1, arg2);
+type result = methodName(arg1, arg2);  // value pakadna</pre>
+    <p>Abhi hum <code>static</code> likh rahe hain kyunki hum <code>main</code> se seedha call kar rahe hain — "abhi ke liye rule maano, Day 9 mein <code>static</code> ka matlab clear hoga."</p>
+  </div>
+
+  <div class="card">
+    <h3>C. void vs Return — Comparison Table</h3>
+    <table>
+      <tr><th></th><th><code>void</code> method</th><th>Returning method</th></tr>
+      <tr><td>Kya deta hai</td><td>Sirf action (print etc.)</td><td>Value wapas</td></tr>
+      <tr><td><code>return</code> statement</td><td>Optional (<code>return;</code> se early exit)</td><td>Zaroori — matching type ka value</td></tr>
+      <tr><td>Call kaise</td><td><code>show(x);</code> akela</td><td><code>int r = add(a, b);</code> ya expression mein</td></tr>
+      <tr><td>Example</td><td><code>printTable(5)</code></td><td><code>square(5)</code> → 25</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Overloading Rules</h3>
+    <ol>
+      <li>Naam <b>same</b>, parameter list <b>alag</b> — ye allowed hai ✅</li>
+      <li>Parameters alag hona: number, type, ya order se</li>
+      <li>Sirf return type alag karna — <b>allowed nahi</b> ❌</li>
+      <li>Java call ke arguments dekh ke best-match method chunta hai</li>
+    </ol>
+    <div class="tip">🍬 Yaad rakhne ka funda: "<b>Naam wahi, fingerprint alag</b>" — fingerprint = parameter list.</div>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Pehla Method: void + call</h3>
+    <pre class="src">public class Demo1 {
+
+    static void greetStudent(String name) {
+        System.out.println("Hello " + name + "! Welcome to PyHero.");
+    }
+
+    public static void main(String[] args) {
+        greetStudent("Aarav");
+        greetStudent("Diya");
+        greetStudent("Kabir");
+    }
+}</pre>
+    <div class="out">Hello Aarav! Welcome to PyHero.<br>Hello Diya! Welcome to PyHero.<br>Hello Kabir! Welcome to PyHero.</div>
+    <p>Point out karo: ek line likhi, teen baar chala — copy-paste se do alag lines thi.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Return Type: Calculator Methods</h3>
+    <pre class="src">public class Demo2 {
+
+    static int add(int a, int b)      { return a + b; }
+    static int subtract(int a, int b) { return a - b; }
+    static int multiply(int a, int b) { return a * b; }
+    static double divide(int a, int b){ return (double) a / b; }
+
+    public static void main(String[] args) {
+        int x = 10, y = 3;
+        System.out.println("Sum: " + add(x, y));
+        System.out.println("Diff: " + subtract(x, y));
+        System.out.println("Product: " + multiply(x, y));
+        System.out.println("Quotient: " + divide(x, y));
+    }
+}</pre>
+    <div class="out">Sum: 13<br>Diff: 7<br>Product: 30<br>Quotient: 3.3333333333333335</div>
+    <p><b>Highlight:</b> <code>divide</code> mein <code>(double)</code> cast — Day 2 ka casting yahan practical mein aaya.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Argument Order ka Khel (jaan boojh ke)</h3>
+    <pre class="src">public class Demo3 {
+
+    static void showInfo(String name, int age) {
+        System.out.println(name + " is " + age + " years old");
+    }
+
+    public static void main(String[] args) {
+        showInfo("Ravi", 20);
+        showInfo(20, "Ravi");   // ❌ order galat
+    }
+}</pre>
+    <div class="out">Ravi is 20 years old<br>error: incompatible types: int cannot be converted to String<br>&nbsp;&nbsp;&nbsp;&nbsp;showInfo(20, "Ravi");</div>
+    <div class="speak">"Java ne turant rok diya — order ka dhyan rakho. Ye compile-time protection hai, bade projects mein yahi bachata hai."</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Method Overloading</h3>
+    <pre class="src">public class Demo4 {
+
+    static int add(int a, int b)           { return a + b; }
+    static double add(double a, double b)  { return a + b; }
+    static int add(int a, int b, int c)    { return a + b + c; }
+
+    public static void main(String[] args) {
+        System.out.println(add(2, 3));        // int, int
+        System.out.println(add(2.5, 3.1));    // double, double
+        System.out.println(add(1, 2, 3));     // teen int
+        System.out.println(add(2, 3.5));      // mixed — int promote hoga
+    }
+}</pre>
+    <div class="out">5<br>5.6<br>6<br>5.5</div>
+    <p><b>Line 4 discuss karo:</b> <code>add(2, 3.5)</code> mein Java <code>int</code> ko <code>double</code> mein promote karke double wala method chun leta hai — exact match nahi mila toh nearest match.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Return Value ko Aage Use Karna</h3>
+    <pre class="src">public class Demo5 {
+
+    static double calculateAverage(int m1, int m2, int m3) {
+        return (m1 + m2 + m3) / 3.0;
+    }
+
+    static String grade(double avg) {
+        if (avg &gt;= 75) return "A";
+        if (avg &gt;= 60) return "B";
+        if (avg &gt;= 40) return "C";
+        return "F";
+    }
+
+    public static void main(String[] args) {
+        double avg = calculateAverage(80, 65, 91);
+        System.out.println("Average: " + avg);
+        System.out.println("Grade: " + grade(avg));
+    }
+}</pre>
+    <div class="out">Average: 78.66666666666667<br>Grade: A</div>
+    <p><b>Chain dikhao:</b> ek method ka output doosre method ka input — <code>grade(avg)</code>. Chhote bricks se badi building.</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Table Printer (void, loop ke saath)</h3>
+    <pre class="src">public class Demo6 {
+
+    static void printTable(int n) {
+        for (int i = 1; i &lt;= 10; i++) {
+            System.out.println(n + " x " + i + " = " + (n * i));
+        }
+    }
+
+    public static void main(String[] args) {
+        printTable(7);
+        System.out.println("-----");
+        printTable(9);
+    }
+}</pre>
+    <div class="out">7 x 1 = 7<br>7 x 2 = 14<br>...<br>7 x 10 = 70<br>-----<br>9 x 1 = 9<br>...<br>9 x 10 = 90</div>
+    <p>Output mein "..." actual lines hain — students ko poora 20-line output khud likhwao, prediction practice.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Parameter aur argument mein kya farak hai?</td><td>Parameter definition ka variable hai; argument call ka actual value</td></tr>
+      <tr><td>2</td><td><code>void</code> ka matlab?</td><td>Method kuch wapas nahi deta — sirf kaam karta hai</td></tr>
+      <tr><td>3</td><td><code>return</code> ke baad ki line kya hoti hai?</td><td>Kabhi execute nahi hoti — return method ka exit gate hai</td></tr>
+      <tr><td>4</td><td>Overloading valid kab hai?</td><td>Jab naam same ho lekin parameter list (number/type/order) alag ho</td></tr>
+      <tr><td>5</td><td>Sirf return type badal ke overload ho sakta hai?</td><td>Nahi — compile error: method already defined</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>static int f(){return 5;}</code> → <code>System.out.println(f());</code></td><td><code>5</code></td></tr>
+      <tr><td><code>static void f(){System.out.print("hi");}</code> → <code>int x = f();</code></td><td>Compile error — void se value nahi milti</td></tr>
+      <tr><td><code>add(4, 6)</code> jahan <code>add(int, int)</code> return <code>a+b</code></td><td><code>10</code></td></tr>
+      <tr><td><code>square(3) + square(4)</code></td><td><code>25</code></td></tr>
+      <tr><td><code>greet("Ravi", 21)</code> vs <code>greet(21, "Ravi")</code></td><td>Pehla chalta hai, dusra compile error</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>static int get(){ System.out.println("x"); }</code></td><td>int return type hai par return nahi hai — <code>return ...</code> add karo</td></tr>
+      <tr><td><code>double calc(int a){return a*2;}</code> + <code>int calc(int a){return a*2;}</code></td><td>Sirf return type alag — overloading invalid, duplicate method</td></tr>
+      <tr><td><code>add(a, b)</code> jab <code>a</code>, <code>b</code> main mein declare nahi</td><td>Call ke arguments main ke scope mein hone chahiye</td></tr>
+      <tr><td><code>static void show(){ return 5; }</code></td><td>void kuch return nahi kar sakta — type <code>int</code> karo ya <code>return;</code> karo</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 8 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a method?</td><td>A named block of code that performs a specific task and can be reused by calling it.</td></tr>
+      <tr><td>2</td><td>Why do we use methods?</td><td>Code reusability, no repetition (DRY), easier debugging, and breaking big problems into small pieces.</td></tr>
+      <tr><td>3</td><td>What is the difference between parameter and argument?</td><td>Parameter is the variable in the method definition; argument is the actual value passed during the call.</td></tr>
+      <tr><td>4</td><td>What does void mean?</td><td>The method does not return any value.</td></tr>
+      <tr><td>5</td><td>Define method overloading.</td><td>Same method name with different parameter lists; Java picks the matching one at compile time.</td></tr>
+      <tr><td>6</td><td>Can we overload only by changing return type?</td><td>No — parameter list must differ; only return type change is a compile error.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">// Q1: max of two numbers (returning method)
+static int max(int a, int b) {
+    return (a &gt; b) ? a : b;
+}
+
+// Q2: even check (boolean return)
+static boolean isEven(int n) {
+    return n % 2 == 0;
+}
+
+// Q3: circle area (double return)
+static double circleArea(double r) {
+    return 3.14159 * r * r;
+}
+
+// Q4: overloaded print — int aur String dono ke liye
+static void show(int x)    { System.out.println("Number: " + x); }
+static void show(String s) { System.out.println("Text: " + s); }
+
+// Q5: n ka factorial (loop wala — recursion agle din)
+static long factorial(int n) {
+    long fact = 1;
+    for (int i = 1; i &lt;= n; i++) fact *= i;
+    return fact;
+}</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Method likho <code>isPrime(int n)</code> — boolean return kare, number prime hai ya nahi.</li>
+      <li>Method likho <code>reverseNumber(int n)</code> — 123 → 321 (loop + <code>% 10</code> trick).</li>
+      <li>Overloaded <code>area()</code> likho: circle ke liye 1 double parameter, rectangle ke liye 2, triangle ke liye 3 (base, height, aur 0.5 factor).</li>
+      <li>Method <code>countDigits(int n)</code> — kitne digits hain, return kare.</li>
+      <li>Do methods banao: <code>celsiusToFahrenheit(double c)</code> aur uska ulta — dono test karo.</li>
+      <li><b>Bonus:</b> <code>printPattern(int rows)</code> void method — har row pe utne hi <code>*</code> (pyramid pattern), aur <code>main</code> se sirf ek call mein poora pattern print ho.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solution Hint (reverseNumber ka trick)</h3>
+    <pre class="src">static int reverseNumber(int n) {
+    int rev = 0;
+    while (n &gt; 0) {
+        int digit = n % 10;   // last digit nikala
+        rev = rev * 10 + digit;  // rev ke peeche joda
+        n = n / 10;           // last digit hatai
+    }
+    return rev;
+}
+// reverseNumber(123) → 321</pre>
+    <p>Ye <code>%</code> aur <code>/</code> ki jodi Day 1 wali toffee analogy ka asli use hai — "last digit nikalo, phir poore poore baaki bache."</p>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>DRY + recipe card analogy se method motivate kiya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Method anatomy (return type, name, parameters) board pe likhi</span></label>
+    <label><input type="checkbox" data-id="c3"><span>void vs returning method dono ke demos chalaye</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Argument order wala compile error dikhaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Overloading demo + invalid overload error karwaya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Calculator methods se main-as-manager idea diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Pehle copy-paste wala dard dikhao (same code 3 jagah), phir method se fix karo — problem pehle, solution baad mein. Tab method ki value samajh aati hai.</div>
+  <div class="tip"><b>2.</b> Return value ko "package" ki tarah treat karwao — method ne diya, tumne variable mein pakda. <code>int r = add(2,3);</code> ki line ko roz bolo.</div>
+  <div class="tip"><b>3.</b> Overloading ka invalid case zaroor compile karwao — error message "already defined" dekhna zaroori hai, sirf sunna kaafi nahi.</div>
+  <div class="tip"><b>4.</b> Method banate waqt student se pehle poocho: "iska return type kya hoga?" — ye sawal hi aadhe design decisions solve kar deta hai.</div>
+  <div class="tip"><b>5.</b> Day 9 ka hook mat bhoolo: "aaj humne methods banaye — kal poochenge ki ye methods kiske andar rehte hain? Wahi ghar hai — class."</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day7.html"><span class="dir">← PREV</span>Day 7: Strings aur String Methods</a>
+    <a href="day9.html"><span class="dir">NEXT →</span>Day 9: OOP Introduction — Classes aur Objects</a>
+  </div>
+
+  <footer>🅹 PyHero • Day 8 of 30 • Kal "class = blueprint" bolna 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d8-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

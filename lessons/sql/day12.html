@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 12 — CTEs — WITH Clause, Recursive Queries | PyHero SQL</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=sql">SQL Course</a>
+  <a class="link active" href="day12.html">Day 12</a>
+  <span class="spacer"></span>
+  <span class="pill">SQL • Day 12 of 20</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 12</div>
+    <h1>CTEs — WITH Clause, Recursive Queries 🧩</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🚀 Advanced — Phase 3</span>
+      <span class="chip">🎯 Named temp results + Hierarchy traversal</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: Day 11 window functions + subquery ki pareshani</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>CTE kya hai — <code>WITH</code> syntax aur naam dena</td><td>Board + Live coding</td></tr>
+    <tr><td>25–35 min</td><td>Multiple CTEs ek query mein (comma se)</td><td>Live coding</td></tr>
+    <tr><td>35–45 min</td><td>CTE vs Subquery vs View — kab kya use kare</td><td>Discussion + Board</td></tr>
+    <tr><td>45–60 min</td><td>Recursive CTE — anchor + recursive member</td><td>Board diagram + Live</td></tr>
+    <tr><td>60–72 min</td><td>Employee hierarchy — manager → team tree</td><td>Live coding</td></tr>
+    <tr><td>72–80 min</td><td>Window function + CTE combo (Day 11 revision)</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Test + Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Problem — Subquery ka Nested Jungle 🌴</h3>
+    <div class="speak">"Kal tak hum bade queries likh rahe the. Jab subquery ke andar subquery, uske andar aur subquery — code aisa dikhta hai jaise <b>matryoshka doll</b>: bracket ke andar bracket, andar bracket. 20 lines baad khud hi confuse — 'ye bracket kis SELECT ka tha?' CTE ka idea simple hai: calculation ko <b>naam do</b>, alag paragraph mein likho, aur main query mein sirf naam use karo. Jaise recipe mein 'masala' ek baar banao, baar-baar bolna 'masala daalo' — poora recipe har baar mat likho."</div>
+    <p>Board pe likho: <b>CTE (Common Table Expression) = ek temporary, named result set jo sirf usi ek query ke liye zinda rehta hai.</b></p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: WITH Syntax — Chai ke Tapri Order 📝</h3>
+    <div class="speak">"Tapri pe order do: 'Ek kadak chai, aur usme kam cheeni.' Chai ban gayi, naam mil gaya 'order #1'. Ab doosra order: 'Wahi order #1 wali chai, usme biskut do.' Doosra order pehle wale ke <b>naam se</b> refer kar raha hai, poora order repeat nahi kiya. <code>WITH high_paid AS (SELECT ...)</code> yahi hai — pehle ek result set banao, usko naam do <code>high_paid</code>, phir main query mein <code>FROM high_paid</code> likho jaise wo ek table ho."</div>
+    <p>3 rules yaad karwao:</p>
+    <ul>
+      <li><code>WITH</code> hamesha query ke <b>sabse shuru</b> mein aata hai (SELECT se pehle).</li>
+      <li>CTE ka naam query ke andar <b>table jaisa behave</b> karta hai.</li>
+      <li>CTE query khatam hote hi <b>gayab</b> — permanent kuch save nahi hota (View se fark yahi hai).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Multiple CTEs — Ek hi WITH, kai naam 📚</h3>
+    <div class="speak">"Ek hi <code>WITH</code> ke baad comma laga ke kai CTE bana sakte ho — aur doosra CTE <b>pehle wale ko use kar sakta hai</b>. Jaise maths solve karte waqt step 1 ka answer step 2 mein use karte ho. Pehle <code>dept_avg</code> nikaalo, phir <code>comparison</code> usko use karke banao. Ek hi readable story, steps ke saath."</div>
+    <div class="warn">⚠️ Sirf <b>ek baar</b> <code>WITH</code> likho — doosri CTE ke liye dobara WITH nahi, sirf <b>comma</b>. Ye sabse common typo hai: <code>WITH a AS (...), WITH b AS (...)</code> ❌</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Recursive CTE — Seedha Seedha Seedhiyan 🪜</h3>
+    <div class="speak">"Ab aaj ka sabse interesting concept. Socho tum seedhiyon pe ho aur rule hai: 'ek seedhi chadho, phir khud ko bolo chadho.' Har baar tum ek naya step likhte ho — jaise kisi ne tumhe bola 'chalte raho jab tak upar ki chhat na aa jaye.' Recursive CTE mein query <b>khud ko call karti hai</b> — jaise recursion programming mein. Do hisse hote hain: <b>anchor member</b> (pehli seedhi — jahan se shuru hota hai) aur <b>recursive member</b> (har agli seedhi — jo pichle result ko le aage badhta hai). Jab recursive member khaali result dene lage, MySQL ruk jata hai."</div>
+    <p>Yaad rakho: recursive CTE ke liye <code>WITH</code> ke saath <b>RECURSIVE</b> keyword likhna zaroori hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Hierarchy — Family Tree Analogy 🌳</h3>
+    <div class="speak">"Company ka org chart socho — CEO ke neeche managers, unke neeche team leads, unke neeche employees. Ye data ek table mein hota hai: har row mein apna <code>manager_id</code>. 'Kisi bhi employee ke upar ka poora chain nikalo' — ye normal JOIN se mushkil hai, kyunki kitne levels hain, pata nahi. Recursive CTE level-by-level chadhta hai: pehle CEO (level 1), phir unke direct report (level 2), phir unke report (level 3)... jab tak family tree khatam na ho jaye."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: CTE vs Subquery vs View — Teen Bhai 🧍🧍🧍</h3>
+    <p>Student se pehle poocho: "Ye teeno mein result set hi toh hai — fark kya?" Phir table dikhao:</p>
+    <ul>
+      <li><b>Subquery:</b> inline hai, ek hi jagah use ho sakta hai, nested hone pe unreadable.</li>
+      <li><b>CTE:</b> naam hai, ek query ke andar <b>kai baar</b> use ho sakta hai, readable, recursive bhi ban sakta hai.</li>
+      <li><b>View:</b> database mein <b>permanently save</b> hota hai (Day 10) — agli query mein bhi milega. CTE query khatam → gayab.</li>
+    </ul>
+    <div class="tip">🍬 Ek line mein: <b>View = permanent, CTE = temporary, Subquery = naamless.</b></div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. CTE Syntax (exact pattern)</h3>
+    <pre class="src">WITH cte_name AS (
+    SELECT ...          -- koi bhi valid query
+)
+SELECT ... FROM cte_name;
+
+-- Multiple CTEs (comma se, WITH ek hi baar):
+WITH cte1 AS (
+    SELECT ...
+),
+cte2 AS (
+    SELECT ... FROM cte1   -- cte2, cte1 ko use kar sakta hai
+)
+SELECT ... FROM cte2;</pre>
+  </div>
+
+  <div class="card">
+    <h3>B. Recursive CTE — Structure (3 hisse)</h3>
+    <pre class="src">WITH RECURSIVE cte_name AS (
+    anchor_member      -- base case: shuruaat kahan se (ek baar chalta hai)
+    UNION ALL
+    recursive_member   -- cte_name ko khud reference karta hai (baar-baar chalta hai)
+)
+SELECT * FROM cte_name;</pre>
+    <ol>
+      <li><b>Anchor member:</b> starting rows deta hai — jaise <code>SELECT 1</code>.</li>
+      <li><b>UNION ALL:</b> anchor + recursive results ko jodta hai.</li>
+      <li><b>Recursive member:</b> pichle result se agli rows nikalta hai — jab khaali output aaye, loop ruk jata hai.</li>
+    </ol>
+    <div class="warn">⚠️ Recursive member mein <b>stopping condition</b> (WHERE) likhna bhool gaye toh infinite loop — MySQL <code>cte_max_recursion_depth</code> (default 1000) cross hone pe error 3636 dega. Safety valve hai, bug nahi.</div>
+  </div>
+
+  <div class="card">
+    <h3>C. CTE vs Subquery vs View — Comparison Table</h3>
+    <table>
+      <tr><th>Point</th><th>Subquery</th><th>CTE</th><th>View</th></tr>
+      <tr><td>Naam milta hai?</td><td>Nahi</td><td>Haan (query ke andar)</td><td>Haan (database mein)</td></tr>
+      <tr><td>Zindagi</td><td>Ek jagah, ek baar</td><td>Ek query tak</td><td>Permanent</td></tr>
+      <tr><td>Reuse same query mein</td><td>Nahi</td><td>Haan, multiple baar</td><td>Haan, har query mein</td></tr>
+      <tr><td>Readability (deep nesting)</td><td>Kharab</td><td>Best</td><td>Best</td></tr>
+      <tr><td>Recursive possible?</td><td>Nahi</td><td>Haan (<code>WITH RECURSIVE</code>)</td><td>Nahi (directly)</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — sab queries MySQL 8+ pe tested hain:</p>
+
+  <div class="card"><h3>Demo 1 – Setup: staff table (hierarchy ke liye)</h3>
+    <pre class="src">CREATE DATABASE IF NOT EXISTS shop_db;
+USE shop_db;
+
+CREATE TABLE staff (
+    id INT PRIMARY KEY,
+    name VARCHAR(50),
+    manager_id INT        -- NULL = sabse upar (CEO)
+);
+
+INSERT INTO staff VALUES
+(1, 'Kiran', NULL),   -- CEO
+(2, 'Amit',  1),      -- Kiran ke neeche
+(3, 'Priya', 1),      -- Kiran ke neeche
+(4, 'Rohan', 2),      -- Amit ke neeche
+(5, 'Sneha', 2),      -- Amit ke neeche
+(6, 'Kabir', 3);      -- Priya ke neeche</pre>
+    <p>Board pe isko <b>tree</b> bana ke dikhao: Kiran upar, neeche Amit-Priya, unke neeche Rohan-Sneha-Kabir. Yahi tree queries se banayenge.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Pehla CTE: high_paid</h3>
+    <pre class="src">-- Day 11 wali employees table reuse kar rahe hain
+WITH high_paid AS (
+    SELECT name, dept, salary
+    FROM employees
+    WHERE salary &gt; 55000
+)
+SELECT * FROM high_paid
+ORDER BY salary DESC;</pre>
+    <div class="out">+-------+-------+--------+
+| name  | dept  | salary |
++-------+-------+--------+
+| Meera | IT    |  90000 |
+| Rohan | IT    |  75000 |
+| Sneha | IT    |  75000 |
+| Priya | Sales |  61000 |
++-------+-------+--------+</div>
+    <p>Dhikhao: <code>FROM high_paid</code> bilkul table jaisa behave kar raha hai — par koi table exist nahi karti, ye sirf is query ka temporary naam hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Multiple CTEs: step-by-step analysis</h3>
+    <pre class="src">WITH dept_avg AS (
+    SELECT dept, AVG(salary) AS avg_sal
+    FROM employees
+    GROUP BY dept
+),
+above_avg AS (
+    SELECT e.name, e.dept, e.salary, d.avg_sal
+    FROM employees e
+    JOIN dept_avg d ON e.dept = d.dept
+    WHERE e.salary &gt; d.avg_sal
+)
+SELECT name, dept, salary, avg_sal,
+       salary - avg_sal AS above_by
+FROM above_avg
+ORDER BY above_by DESC;</pre>
+    <div class="out">+-------+-------+--------+---------+----------+
+| name  | dept  | salary | avg_sal | above_by |
++-------+-------+--------+---------+----------+
+| Meera | IT    |  90000 | 80000.0 | 10000.0  |
+| Priya | Sales |  61000 | 55000.0 |  6000.0  |
++-------+-------+--------+---------+----------+</div>
+    <p>Explain karo step-by-step: <code>dept_avg</code> ne har dept ka average nikala (IT = 80000, Sales = 55000, HR = 48000). <code>above_avg</code> ne unhe filter kiya jo apne dept ke average se upar hain. Sirf Meera aur Priya bache — Amit 52000 &lt; 55000, Sneha 75000 = 80000 se neeche.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Pehla Recursive CTE: numbers 1 se 5</h3>
+    <pre class="src">WITH RECURSIVE numbers AS (
+    SELECT 1 AS n                    -- anchor: shuru 1 se
+    UNION ALL
+    SELECT n + 1 FROM numbers WHERE n &lt; 5   -- recursive: har baar +1
+)
+SELECT * FROM numbers;</pre>
+    <div class="out">+---+
+| n |
++---+
+| 1 |
+| 2 |
+| 3 |
+| 4 |
+| 5 |
++---+</div>
+    <p>Ye sabse chhota recursive CTE hai — pehle isi se dar hatwao. <code>WHERE n &lt; 5</code> hi <b>brake</b> hai; hatao aur error 3636 dikhao (safety valve ka live demo!).</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Org Hierarchy: sabse upar se poora tree</h3>
+    <pre class="src">WITH RECURSIVE org AS (
+    SELECT id, name, manager_id, 1 AS level
+    FROM staff
+    WHERE manager_id IS NULL          -- anchor: CEO
+    UNION ALL
+    SELECT s.id, s.name, s.manager_id, o.level + 1
+    FROM staff s
+    JOIN org o ON s.manager_id = o.id  -- recursive: pichle level ke neeche wale
+)
+SELECT level, name, manager_id
+FROM org
+ORDER BY level, id;</pre>
+    <div class="out">+-------+-------+------------+
+| level | name  | manager_id |
++-------+-------+------------+
+|     1 | Kiran |       NULL |
+|     2 | Amit  |          1 |
+|     2 | Priya |          1 |
+|     3 | Rohan |          2 |
+|     3 | Sneha |          2 |
+|     3 | Kabir |          3 |
++-------+-------+------------+</div>
+    <p>Level 1 pe CEO, level 2 pe unke direct reports, level 3 pe aage wale — poora org chart ek query se. Ye interview mein "employee hierarchy" question ka standard answer hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Combo: CTE + Window Function (Day 11 revision)</h3>
+    <pre class="src">WITH ranked AS (
+    SELECT name, dept, salary,
+           ROW_NUMBER() OVER (PARTITION BY dept ORDER BY salary DESC) AS rn
+    FROM employees
+)
+SELECT dept, name, salary
+FROM ranked
+WHERE rn = 1
+ORDER BY salary DESC;</pre>
+    <div class="out">+-------+-------+--------+
+| dept  | name  | salary |
++-------+-------+--------+
+| IT    | Meera |  90000 |
+| Sales | Priya |  61000 |
+| HR    | Kabir |  48000 |
++-------+-------+--------+</div>
+    <p>Yaad karo — kal ye subquery se kiya tha. Aaj CTE se kiya. Dono sahi hain, par CTE version <b>padhne</b> mein aasan hai. Industry mein CTE hi prefer hota hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>CTE kya hai ek line mein?</td><td>Ek temporary named result set jo sirf usi ek query ke andar use hota hai</td></tr>
+      <tr><td>2</td><td>CTE aur View mein main fark?</td><td>CTE query khatam hote hi gayab; View database mein permanently save rehta hai</td></tr>
+      <tr><td>3</td><td>Recursive CTE ke do hisse kaunse hain?</td><td>Anchor member (starting rows) aur recursive member (jo CTE ko khud reference karta hai)</td></tr>
+      <tr><td>4</td><td>Recursive CTE kab rukta hai?</td><td>Jab recursive member khaali (zero rows) result dene lage</td></tr>
+      <tr><td>5</td><td>Do CTE banane ka correct syntax kya hai?</td><td><code>WITH a AS (...), b AS (...)</code> — WITH ek hi baar, comma se judte hain</td></tr>
+      <tr><td>6</td><td>Manager kaun hai ye JOIN se nikal sakte hain — phir hierarchy ke liye recursion kyun?</td><td>JOIN sirf ek level tak nikalta hai; poora tree (unknown depth) ke liye recursion chahiye</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:55%">Query fragment</th><th>Answer</th></tr>
+      <tr><td>Recursive CTE: anchor <code>SELECT 2</code>, recursive <code>SELECT n*2 WHERE n &lt; 16</code></td><td><code>2, 4, 8, 16</code></td></tr>
+      <tr><td>Anchor <code>SELECT 1</code>, recursive <code>SELECT n+1</code> — koi WHERE nahi</td><td>Error 3636 (recursion limit cross — infinite loop)</td></tr>
+      <tr><td><code>WITH x AS (SELECT 5 AS v) SELECT v * v FROM x;</code></td><td><code>25</code></td></tr>
+      <tr><td>Staff table mein Kiran ka <code>manager_id</code> kya hai?</td><td><code>NULL</code> (wo sabse upar hai)</td></tr>
+      <tr><td>Do CTEs mein doosra CTE pehla use kar sakta hai?</td><td>Haan — jo CTE pehle declare hua hai, wo baad wale ke liye available hai</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 12 (Class End, Bina Help Ke) — 10 Marks</h2>
+
+  <div class="card">
+    <h3>Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:38%">Question</th><th>Model Answer</th><th style="width:10%">Marks</th></tr>
+      <tr><td>1</td><td>CTE ka full form aur definition likho.</td><td>Common Table Expression — a temporary named result set defined with WITH, usable within a single query.</td><td>2</td></tr>
+      <tr><td>2</td><td>CTE vs View — ek fark likho.</td><td>CTE is temporary (exists only during one query); a View is stored permanently in the database.</td><td>2</td></tr>
+      <tr><td>3</td><td>Recursive CTE ke anchor aur recursive member mein kya fark hai?</td><td>Anchor runs once and gives the starting rows; recursive member runs repeatedly, referencing the CTE itself, until it returns no rows.</td><td>3</td></tr>
+      <tr><td>4</td><td>Employee hierarchy nikalne ke liye anchor query mein kya condition lagti hai?</td><td><code>WHERE manager_id IS NULL</code> — sabse upar wala (CEO/root) row.</td><td>2</td></tr>
+      <tr><td>5</td><td>Infinite recursion se bachne ka MySQL ka built-in mechanism?</td><td><code>cte_max_recursion_depth</code> (default 1000) — cross hone pe error 3636.</td><td>1</td></tr>
+    </table>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Employees table se ek CTE banao <code>it_dept</code> naam se jo sirf IT employees dikhaye, phir usme se salary 75000 se zyada walo ko filter karo.</li>
+      <li>Do CTEs use karke nikalo: har department ka total salary budget, aur un departments ka list jinka budget 100000 se zyada hai.</li>
+      <li>Recursive CTE se 1 se 20 tak <b>even numbers</b> nikalo (hint: anchor <code>SELECT 2</code>, recursive <code>n + 2</code>).</li>
+      <li>Staff table pe recursive CTE likho jo har employee ka <b>level</b> aur unke <b>manager ka naam</b> dikhaye (JOIN se manager name lao).</li>
+      <li><b>Bonus (interview level):</b> Recursive CTE mein ek <code>path</code> column add karo jo 'Kiran &gt; Amit &gt; Rohan' jaisa full reporting chain dikhaye. (Hint: <code>CONCAT(o.path, ' &gt; ', s.name)</code>)</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Bonus Solution (Teacher Reference)</h3>
+    <pre class="src">WITH RECURSIVE org AS (
+    SELECT id, name, manager_id, 1 AS level,
+           CAST(name AS CHAR(200)) AS path
+    FROM staff
+    WHERE manager_id IS NULL
+    UNION ALL
+    SELECT s.id, s.name, s.manager_id, o.level + 1,
+           CONCAT(o.path, ' &gt; ', s.name)
+    FROM staff s
+    JOIN org o ON s.manager_id = o.id
+)
+SELECT level, name, path FROM org ORDER BY level, id;</pre>
+    <div class="out">+-------+-------+----------------------+
+| level | name  | path                 |
++-------+-------+----------------------+
+|     1 | Kiran | Kiran                |
+|     2 | Amit  | Kiran &gt; Amit         |
+|     2 | Priya | Kiran &gt; Priya        |
+|     3 | Rohan | Kiran &gt; Amit &gt; Rohan |
+|     3 | Sneha | Kiran &gt; Amit &gt; Sneha |
+|     3 | Kabir | Kiran &gt; Priya &gt; Kabir|
++-------+-------+----------------------+</div>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>WITH clause se apna pehla CTE khud likha</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Do CTEs comma se jod ke ek query banayi</span></label>
+    <label><input type="checkbox" data-id="c3"><span>CTE vs Subquery vs View ka fark explain kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Numbers 1–5 wala recursive CTE khud run kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Org hierarchy wala recursive CTE samjha aur likha</span></label>
+    <label><input type="checkbox" data-id="c6"><span>CTE + window function combo se top-1 per dept nikala</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Recursive CTE pehle chhote demo (1 se 5 numbers) se sikhao — seedha org tree pe mat jao. Chhota example run hote hi student ka dar khatam ho jata hai.</div>
+  <div class="tip"><b>2.</b> WHERE hata ke infinite loop ka error jaan boojh ke dikhao, phir turant condition wapas lagao. "Error dekh ke darr nahi, samajhna hai" — ye message poore course ka hai.</div>
+  <div class="tip"><b>3.</b> Staff table ko board pe boxes-and-arrows tree bana ke draw karwao student se hi — jo khud tree banata hai, uska recursive query jaldi samajh aata hai.</div>
+  <div class="tip"><b>4.</b> Demo 6 zaroor karwao — kal ka subquery solution aur aaj ka CTE solution side-by-side. Student ko khud poochno "kaunsa zyada readable hai?" — khud CTE choose karega.</div>
+  <div class="tip"><b>5.</b> Jo student recursive soch nahi pa raha, usse seedhiyan chadhne ka example bolne do — "har step pe bas ek kaam: pichli seedhi se ek upar." Abstraction aise aati hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day11.html"><span class="dir">← PREV</span>Day 11: Window Functions — ROW_NUMBER, RANK, OVER</a>
+    <a href="day13.html"><span class="dir">NEXT →</span>Day 13: Indexes aur Query Performance (EXPLAIN)</a>
+  </div>
+
+  <footer>🧩 PyHero SQL • Day 12 of 20 • Kal database ki speed ki baat hogi — "index" bolna 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-sql-d12-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

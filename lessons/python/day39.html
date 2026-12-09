@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 39 — Flask: Web Development  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day39.html">Day 39</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 39 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 39</div>
+    <h1>Flask — Apni Pehli Website 🧑‍🍳</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🧑‍💻 Level: Day 37–38 (HTTP samajh gaye)</span>
+      <span class="chip">🎯 Form Website + JSON API</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#program">🚀 Main Program</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Web framework kya hai? Server-browser baat kaise karte hain</td><td>Discussion</td></tr>
+    <tr><td>10–20 min</td><td><code>pip install flask</code> + minimal app chalana</td><td>Live setup</td></tr>
+    <tr><td>20–35 min</td><td>Routes + dynamic routes (<code>&lt;int:id&gt;</code>)</td><td>Live coding</td></tr>
+    <tr><td>35–55 min</td><td>render_template + Jinja ({{ }}, {% for %})</td><td>Board + Code</td></tr>
+    <tr><td>55–75 min</td><td>Form GET/POST handling</td><td>Live coding</td></tr>
+    <tr><td>75–85 min</td><td>jsonify API endpoint</td><td>Live coding</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Flask kya hai? 🧑‍🍳</h3>
+    <div class="speak">"Ab tak tum Python ke <b>customer</b> the — dusre websites ki API se data mangwate the. Aaj tum <b>dhaba khologe</b>! Flask ek framework hai jisse tum apna khud ka server chala sakte ho — browser mein URL likho, tumhara Python code chal kar page bana ke dega."</div>
+    <p><b>Mini vs Django:</b> Flask = chhota, simple, kuch lines mein website. Django = bade restaurant jaisa, sab built-in. Seekhne ke liye Flask best hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Route — Ghar ka Path 🔀</h3>
+    <div class="speak">"Route matlab: <b>kaunse URL pe kaunsa function chalega</b>. Jaise ghar mein 'kitchen left mein, bedroom upar' — waise <code>/</code> pe home() chalega, <code>/about</code> pe about() chalega. <code>@app.route</code> ek decorator hai jo function ko URL se jodta hai."</div>
+    <p><b>Return value</b> = browser ko dikhne wala content. String return ki toh wahi text dikh jayega.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Dynamic Route — URL mein Data 🎫</h3>
+    <div class="speak">"Socho 100 students ke liye 100 pages banana — pagal ho jaoge! Isliye <code>/user/&lt;int:id&gt;</code> jaisa pattern banate hain: URL ka ek hissa <b>variable</b> ban jata hai aur seedha function ke argument mein aa jata hai. <code>int</code> matlab sirf number chalega, text nahi."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: templates folder + Jinja 📄</h3>
+    <div class="speak">"HTML ko Python string mein likhna ganda hota hai. Isliye Flask ek <b>templates folder</b> maangta hai — wahi se <code>render_template()</code> file uthata hai. Jinja ke double curly braces <code>{{ }}</code> wahan Python ka data chipak jaata hai — jaise form mein blank chhodna aur baad mein naam bhar dena."</div>
+    <div class="warn">⚠️ Folder ka naam <b>exactly "templates"</b> hona chahiye (spelling!), aur HTML file uske andar honi chahiye — warna <code>TemplateNotFound</code> error aayega.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: GET vs POST — Dhaba Analogy 🍛</h3>
+    <div class="speak">"<b>GET</b> = menu card padhna (sirf dekhna, URL mein sab dikhta hai). <b>POST</b> = order dena (data kitchen ke andar secretly jata hai, URL mein nahi dikhta). Form bhejne ke liye hamesha POST use karo — password URL mein dikh jayega toh sharam aa jayegi! 😄"</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Flask:</b> A lightweight Python web framework used to build websites and APIs.</li>
+      <li><b>Route:</b> The URL path mapped to a Python function using @app.route().</li>
+      <li><b>Dynamic Route:</b> A route with a variable part, like &lt;int:id&gt;.</li>
+      <li><b>Jinja:</b> Template engine — HTML file ke andar {{ variable }} se Python data dikhata hai.</li>
+      <li><b>jsonify:</b> Python data ko JSON response mein convert karta hai (API ke liye).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Folder Structure</h3>
+    <pre class="src">my_site/
+├── app.py                  # Flask code
+└── templates/
+    ├── app.html            # home page ka HTML
+    └── welcome.html        # form result ka HTML</pre>
+  </div>
+
+  <div class="card">
+    <h3>C. Jinja + Flask Cheatsheet</h3>
+    <table>
+      <tr><th>Code</th><th>Kya karta hai</th></tr>
+      <tr><td><code>@app.route("/")</code></td><td>URL ko function se jodta hai</td></tr>
+      <tr><td><code>@app.route("/user/&lt;int:id&gt;")</code></td><td>Dynamic route — URL ka number argument ban jata hai</td></tr>
+      <tr><td><code>render_template("app.html", name=x)</code></td><td>HTML file + data bhejta hai</td></tr>
+      <tr><td><code>{{ name }}</code></td><td>Jinja me variable print</td></tr>
+      <tr><td><code>{% for s in students %}</code></td><td>Jinja me loop</td></tr>
+      <tr><td><code>request.form.get("name")</code></td><td>POST form ka data</td></tr>
+      <tr><td><code>request.args.get("q")</code></td><td>URL ke ?q= wala data (GET)</td></tr>
+      <tr><td><code>jsonify(...)</code></td><td>JSON API response</td></tr>
+    </table>
+    <div class="tip">🍬 <code>methods=["GET", "POST"]</code> na likho toh route sirf GET hi accept karta hai — form submit pe 405 error milega.</div>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Pehle terminal mein: <code>pip install flask</code> &nbsp;•&nbsp; chalane ke liye: <code>python app.py</code></p>
+
+  <div class="card"><h3>Demo 1 – Minimal Flask App 🤯</h3>
+    <pre class="src"># app.py
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return "Hello, PyHero! Ye mera pehla server hai 🚀"
+
+if __name__ == "__main__":
+    app.run(debug=True)</pre>
+    <p>Run karo → browser mein kholo <code>http://127.0.0.1:5000</code></p>
+    <div class="out">* Running on http://127.0.0.1:5000<br>* Debug mode: on<br><br>Browser: Hello, PyHero! Ye mera pehla server hai 🚀</div>
+    <div class="tip">🍬 <code>debug=True</code> = code save karte hi server khud restart — isliye ise production mein kabhi mat use karna.</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Do routes + Dynamic Route</h3>
+    <pre class="src">@app.route("/about")
+def about():
+    return "Ye PyHero ka about page hai"
+
+@app.route("/user/&lt;int:id&gt;")
+def user_page(id):
+    return f"Student roll number: {id}"
+
+@app.route("/name/&lt;name&gt;")
+def name_page(name):
+    return f"Namaste, {name}!"</pre>
+    <p>Browser test: <code>/user/42</code> → "Student roll number: 42", <code>/name/Rahul</code> → "Namaste, Rahul!"</p>
+    <div class="out">/user/42    → Student roll number: 42<br>/name/Priya → Namaste, Priya!<br>/user/abc   → 404 (int nahi hai)</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – render_template + Jinja</h3>
+    <pre class="src"># app.py (index.html template ke saath)
+from flask import Flask, render_template
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    students = ["Rahul", "Priya", "Aman"]
+    return render_template("index.html", title="PyHero",
+                           students=students)</pre>
+    <pre class="src">&lt;!-- templates/index.html --&gt;
+&lt;h2&gt;{{ title }} — Student List&lt;/h2&gt;
+&lt;ul&gt;
+{% for s in students %}
+  &lt;li&gt;{{ s }}&lt;/li&gt;
+{% endfor %}
+&lt;/ul&gt;</pre>
+    <div class="out">PyHero — Student List<br>• Rahul<br>• Priya<br>• Aman</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Form GET/POST</h3>
+    <pre class="src">@app.route("/form", methods=["GET", "POST"])
+def form():
+    name = ""
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()
+    return render_template("form.html", name=name)</pre>
+    <pre class="src">&lt;!-- templates/form.html --&gt;
+&lt;form method="POST"&gt;
+  &lt;input type="text" name="name" placeholder="Apna naam likho"&gt;
+  &lt;button type="submit"&gt;Bhejo&lt;/button&gt;
+&lt;/form&gt;
+
+{% if name %}
+  &lt;p&gt;Namaste, {{ name }}! 🙏&lt;/p&gt;
+{% endif %}</pre>
+    <p><b>Poochna:</b> "Form mein <code>method="POST"</code> hatado toh kya hoga?" → Naam URL mein <code>?name=Rahul</code> ban jayega aur 405 error bhi aa sakta hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – jsonify API endpoint</h3>
+    <pre class="src">from flask import jsonify
+
+@app.route("/api/students")
+def api_students():
+    return jsonify(count=3, students=["Rahul", "Priya", "Aman"])</pre>
+    <p>Browser: <code>/api/students</code> →</p>
+    <div class="out">{"count": 3, "students": ["Rahul", "Priya", "Aman"]}</div>
+    <div class="tip">🍬 Ye wahi JSON hai jo Day 37 pe <code>requests.get()</code> se mangwa rahe the — ab tum khud banoge! 😎</div>
+  </div>
+
+  <!-- 5. MAIN PROGRAM -->
+  <h2 class="sec" id="program">5️⃣ Main Program: Mini Website (Form + JSON API) 🚀</h2>
+
+  <div class="card">
+    <h3>app.py — poori website ek file mein</h3>
+    <pre class="src"># app.py
+from flask import Flask, render_template, request, jsonify
+
+app = Flask(__name__)
+students = ["Rahul", "Priya", "Aman"]
+
+@app.route("/")
+def home():
+    return render_template("app.html", students=students)
+
+@app.route("/welcome", methods=["GET", "POST"])
+def welcome():
+    name = ""
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()
+    return render_template("welcome.html", name=name)
+
+@app.route("/api/students")
+def api_students():
+    return jsonify(count=len(students), students=students)
+
+@app.route("/api/student/&lt;int:idx&gt;")
+def api_student(idx):
+    if 0 &lt;= idx &lt; len(students):
+        return jsonify(roll=idx, name=students[idx])
+    return jsonify(error="Student nahi mila"), 404
+
+if __name__ == "__main__":
+    app.run(debug=True)</pre>
+  </div>
+
+  <div class="card">
+    <h3>templates/app.html + templates/welcome.html</h3>
+    <pre class="src">&lt;!-- templates/app.html --&gt;
+&lt;h1&gt;🎓 PyHero Mini Site&lt;/h1&gt;
+&lt;h2&gt;Students ({{ students|length }})&lt;/h2&gt;
+&lt;ul&gt;
+{% for s in students %}
+  &lt;li&gt;{{ s }}&lt;/li&gt;
+{% endfor %}
+&lt;/ul&gt;
+&lt;a href="/welcome"&gt;Form try karo →&lt;/a&gt;
+&lt;p&gt;API: &lt;a href="/api/students"&gt;/api/students&lt;/a&gt;&lt;/p&gt;</pre>
+    <pre class="src">&lt;!-- templates/welcome.html --&gt;
+&lt;h2&gt;Welcome Page&lt;/h2&gt;
+&lt;form method="POST" action="/welcome"&gt;
+  &lt;input type="text" name="name" placeholder="Naam"&gt;
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;
+{% if name %}
+  &lt;p&gt;Namaste, {{ name }}! Tumhara swagat hai 🙏&lt;/p&gt;
+{% endif %}</pre>
+    <div class="out">Run: python app.py<br>* Running on http://127.0.0.1:5000<br><br>Browser /welcome + naam "Priya" submit →<br>Namaste, Priya! Tumhara swagat hai 🙏<br><br>Browser /api/student/1 →<br>{"name": "Priya", "roll": 1}</div>
+  </div>
+
+  <!-- 6. QUESTIONS -->
+  <h2 class="sec" id="questions">6️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Concept Check (jawab ke saath)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Route kya hai?</td><td>URL aur Python function ka connection (@app.route se)</td></tr>
+      <tr><td>2</td><td><code>&lt;int:id&gt;</code> kya karta hai?</td><td>URL ka number hissa function ke id argument mein aata hai; text aaye toh 404</td></tr>
+      <tr><td>3</td><td>templates folder kyu chahiye?</td><td>render_template wahi se HTML uthata hai — na ho toh TemplateNotFound error</td></tr>
+      <tr><td>4</td><td>{{ }} aur {% %} mein fark?</td><td>{{ }} value print karta hai; {% %} logic chalata hai (if/for)</td></tr>
+      <tr><td>5</td><td>GET vs POST kab?</td><td>GET = data URL se dekhna; POST = form data chhupakar bhejna</td></tr>
+      <tr><td>6</td><td>jsonify kyu, return "..." nahi?</td><td>jsonify Python data ko proper JSON response banata hai — API ke liye</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:50%">Code</th><th>Answer</th></tr>
+      <tr><td><code>@app.route("/")</code> nahi likha, sirf <code>/about</code> hai</td><td><code>/</code> kholo toh <b>404 Not Found</b></td></tr>
+      <tr><td>Template file <code>templates/app.html</code> ki jagah bahar rakhi</td><td><code>TemplateNotFound</code> error</td></tr>
+      <tr><td>Form ka method POST, route mein <code>methods</code> nahi diye</td><td><b>405 Method Not Allowed</b></td></tr>
+      <tr><td><code>request.form.get("name")</code> jab user ne khaali chhoda</td><td><code>""</code> (khaali string) — error nahi</td></tr>
+      <tr><td>Return karo <code>jsonify(a=1)</code> aur browser mein kholo</td><td><code>{"a": 1}</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Route <code>/contact</code> banao jo ek contact page dikhaye (HTML string kaafi hai).</li>
+      <li>Dynamic route <code>/square/&lt;int:n&gt;</code> — browser mein number daalo, uska square dikhe.</li>
+      <li>Welcome page upgrade: naam ke saath <b>marks</b> ka input bhi lo aur dono Jinja se dikhao.</li>
+      <li>API endpoint <code>/api/sum/&lt;int:a&gt;/&lt;int:b&gt;</code> banao jo JSON mein total de.</li>
+      <li><b>Bonus:</b> Home page pe Jinja loop se students ko <b>roll number ke saath</b> dikhao (<code>loop.index</code> use karo).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference)</h3>
+    <pre class="src"># 1. Contact page
+@app.route("/contact")
+def contact():
+    return render_template("contact.html")
+
+# 2. Square route
+@app.route("/square/&lt;int:n&gt;")
+def square(n):
+    return render_template("square.html", n=n, sq=n ** 2)
+
+# 3. Form with marks (welcome.html mein input bhi jodo)
+@app.route("/welcome", methods=["GET", "POST"])
+def welcome():
+    name, marks = "", ""
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()
+        marks = request.form.get("marks", "").strip()
+    return render_template("welcome.html", name=name, marks=marks)
+
+# 4. Sum API
+@app.route("/api/sum/&lt;int:a&gt;/&lt;int:b&gt;")
+def api_sum(a, b):
+    return jsonify(a=a, b=b, total=a + b)
+
+# 5. Bonus: loop.index se roll number
+# {% for s in students %}
+#   &lt;li&gt;Roll {{ loop.index }}: {{ s }}&lt;/li&gt;
+# {% endfor %}</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Flask + web framework concept</span></label>
+    <label><input type="checkbox" data-id="c2"><span>pip install flask</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Minimal app + app.run(debug=True)</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Routes</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Dynamic routes &lt;int:id&gt;</span></label>
+    <label><input type="checkbox" data-id="c6"><span>templates folder + render_template</span></label>
+    <label><input type="checkbox" data-id="c7"><span>Jinja: {{ }} aur {% for %}</span></label>
+    <label><input type="checkbox" data-id="c8"><span>Form GET/POST</span></label>
+    <label><input type="checkbox" data-id="c9"><span>jsonify API endpoint</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Program: Mini Website + API</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Concept Check Questions</span></label>
+    <label><input type="checkbox" data-id="c12"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Pehla server chalte hi sabse pehle sabko apne browser mein khud URL type karwao — "ye TUMHARA server hai" wali feeling hi aaj ka asli takeaway hai.</div>
+  <div class="tip"><b>2.</b> Teeno common errors karwa ke dikhao: 404 (galat URL), TemplateNotFound (folder), 405 (method) — error padhna seekhna production skill hai.</div>
+  <div class="tip"><b>3.</b> Day 37 ka connection zror bolna: browser = requests.get() wala client, tumhara Flask = server. Dono milke HTTP khel rahe hain.</div>
+  <div class="tip"><b>4.</b> <code>print(request.form)</code> route ke andar daal ke dikhao — terminal mein aaya data dekh ke form samajh aata hai.</div>
+  <div class="tip"><b>5.</b> debug=True sirf practice ke liye — yaad dilao ki asli website pe ise off karna hota hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day38.html"><span class="dir">← PREV</span>Day 38: Web Scraping</a>
+    <a href="day40.html"><span class="dir">NEXT →</span>Day 40: Databases with sqlite3</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 39 of 45 • Aaj tumne website banayi — kal duniya 😎</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d39-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

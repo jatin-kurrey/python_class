@@ -1,0 +1,18 @@
+{
+  "name": "PyHero — Python Course (Zero se Hero)",
+  "short_name": "PyHero",
+  "description": "5 coding courses — Python, Web Dev, Java, C++, SQL. Hinglish medium, bilkul free.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fb",
+  "theme_color": "#3b5bdb",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

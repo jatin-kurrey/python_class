@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 4 — Conditionals — if, else, switch | PyHero C++</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=cpp">C++ Course</a>
+  <a class="link active" href="day4.html">Day 4</a>
+  <span class="spacer"></span>
+  <span class="pill">C++ • Day 4 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 4</div>
+    <h1>Conditionals — if, else, switch</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🧑‍🎓 Beginner</span>
+      <span class="chip">🎯 Program ko decisions lena sikhana</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Decision kya hota hai — real life examples</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td><code>if</code> + <code>else</code> — pehla decision</td><td>Live coding</td></tr>
+    <tr><td>25–40 min</td><td><code>else if</code> ladder — grading system</td><td>Board + Code</td></tr>
+    <tr><td>40–50 min</td><td>Logical operators ke saath conditions</td><td>Live coding</td></tr>
+    <tr><td>50–65 min</td><td>Nested if — andar wala check</td><td>Live demo</td></tr>
+    <tr><td>65–78 min</td><td><code>switch</code> + <code>break</code> ka matlab</td><td>Board + Code</td></tr>
+    <tr><td>78–85 min</td><td>Ternary operator + Practice</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+  
+  <div class="card">
+    <h3>Step 1: Program Ko Decision Lena Sikhaao</h3>
+    <div class="speak">"Ab tak humare program ek seedhi sadak pe chalte the — line 1, line 2, line 3, bas. Aaj se program ko <b>chai peeche wale jaise decision</b> lena sikhayenge: 'baarish ho rahi hai? Toh andar baitho, warna bahar.' Programming mein isi ko <b>conditional</b> kehte hain."</div>
+    <p><b>Real life se 3 examples poocho:</b> Signal red hai toh ruko. Marks 33 se kam toh fail. Account mein balance hai toh paisa nikalo. Har jagah <b>condition → action</b> ka pattern hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: if-else — Railway Crossing Gate</h3>
+    <div class="speak">"Socho ek <b>railway crossing</b>. Ek guard khada hai condition check kar raha: '<b>train aa rahi hai?</b>' Haan → gate band. Na → gate khula. Bas yahi <code>if-else</code> hai — do raaste, ek condition decide karti hai kaunsa rasta lena hai. Dono nahi lenge, ek hi lega."</div>
+    <p><b>Syntax board pe likho:</b></p>
+    <pre class="src">if (condition) {
+    // condition true → ye chalega
+} else {
+    // condition false → ye chalega
+}</pre>
+    <p>👉 Condition hamesha <b>round brackets</b> mein, code hamesha <b>curly brackets</b> mein. Ye C++ ka uniform hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: else if Ladder — Airport Security Line</h3>
+    <div class="speak">"Airport pe security check hai: pehle poochte hain 'business class?' — nahi. Phir 'first class?' — nahi. Phir 'economy?' — haan, is line mein jao. Ye <b>upar se neeche checking</b> hoti jaati hai, jahan pehli baar haan mili, wahi rasta mil gaya — <b>neeche ke checks skip</b>."</div>
+    <ul>
+      <li>Order matter karta hai — sabse strict/special condition pehle</li>
+      <li>Ek baar ek block chala, toh baaki ladder ka koi block nahi chalega</li>
+      <li><code>else</code> sabse neeche "na toh ye, na wo" wala default rasta hai</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Compound Conditions — Do Warden Ek Gate Pe</h3>
+    <div class="speak">"Socho club ke gate pe <b>do warden</b> hain. Pehla check karta hai 'ID hai?', dusra '18+ hai?'. <b>Dono ne haan bola tabhi entry</b> — ye <code>&amp;&amp;</code> (AND) hai. Agar rule ye ho 'ID <b>ya</b> membership card dikhao' — koi ek bhi chalega — ye <code>||</code> (OR) hai."</div>
+    <div class="tip">💡 Day 3 ka 1/0 machine yahan kaam aayega: <code>if</code> ke andar jo expression hai, wo 1 (true) ya 0 (false) hi deta hai — bas ab us jawab pe code ka rasta decide hota hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: switch — Hotel Ki Thali Counter</h3>
+    <div class="speak">"Socho hotel ka <b>thali counter</b>: 'Plate number 3 do'. Counter wala seedha plate 3 pe jaata hai — 1, 2 ko check nahi karta. <code>switch</code> bhi aisa hi hai — value ka <b>exact match</b> dhundta hai aur seedha us case pe jump karta hai. Isliye switch if-else se thoda tez aur zyada readable hota hai jab options fixed hon."</div>
+    <div class="warn">⚠️ <code>break</code> bhool gaye toh match milne ke <b>baad ke saare cases bhi chal jaate hain</b> — jaise counter wala plate 3 utha ke 4, 5 bhi uthata jaye. Isko <b>fall-through</b> kehte hain — demo mein jaan boojh ke dikhao!</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: switch ki Limitations</h3>
+    <ul>
+      <li>Range check nahi kar sakta — <code>case marks &gt;= 90:</code> <b>galat</b> hai; switch sirf exact value match karta hai</li>
+      <li>Int aur char pe chalta hai (C++11 tak string pe nahi)</li>
+      <li>Range wale kaam ke liye if-else ladder hi sahi hai</li>
+    </ul>
+    <div class="speak">"Rule simple hai: <b>fixed menu ho toh switch, range ya mixed conditions ho toh if-else</b>. Jaise thali counter ke liye switch, 'khana thanda hai ya nahi' ke liye if."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Ternary — Ek Line Ka if-else</h3>
+    <div class="speak">"<code>condition ? value1 : value2</code> — matlab '<b>sawal poocho, haan pe value1 lo, na pe value2</b>'. Jaise counter pe poochte hain 'chai?' — haan bolo toh chai milta hai, na bolo toh coffee. Ek line mein poora if-else — chhote decisions ke liye perfect."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 8: = vs == — Sabse Khatarnaak Galti</h3>
+    <div class="warn">⚠️ <code>if (marks = 33)</code> likha toh comparison nahi hua — <b>assignment</b> ho gaya! marks 33 set ho jayega aur condition 33 (true) maani jayegi — har baar if chalega. Compiler warning dega, lekin error nahi. Ye bug dhoondhna mushkil hai, isliye abhi se aadat pakka karo: <b>comparison mein hamesha do barabar</b>.</div>
+  </div>
+
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+  
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Conditional Statement:</b> A statement that executes different code blocks based on whether a condition is true or false.</li>
+      <li><b>if:</b> Executes a block only when its condition is true.</li>
+      <li><b>else:</b> Executes when the matching if condition is false.</li>
+      <li><b>else if:</b> Checks a new condition when all previous conditions were false.</li>
+      <li><b>switch:</b> Selects one block of code to run by matching a value against fixed cases.</li>
+      <li><b>break:</b> Exits the switch block; without it, execution falls through to the next case.</li>
+      <li><b>Ternary Operator (?:):</b> A one-line conditional that returns one of two values.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Decision Flow (Board pe flow diagram likho)</h3>
+    <p><code>if (condition)</code> → true → <b>if block chalega</b> → else skip<br>
+    <code>if (condition)</code> → false → <b>else block chalega</b> (agar hai, warna kuch nahi)</p>
+    <p>Ladder: condition1? → nahi → condition2? → nahi → ... → else (default)</p>
+  </div>
+
+  <div class="card">
+    <h3>C. if-else vs switch (Kab Kya?)</h3>
+    <table>
+      <tr><th></th><th>if / else if</th><th>switch</th></tr>
+      <tr><td><b>Check type</b></td><td>Koi bhi condition (range, logical)</td><td>Exact value match</td></tr>
+      <tr><td><b>Best for</b></td><td>marks &gt;= 90 jaise ranges</td><td>Menu, day number, fixed options</td></tr>
+      <tr><td><b>break chahiye?</b></td><td>Nahi</td><td>Haan — warna fall-through</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Logical Operators Reminder (Day 3 se)</h3>
+    <table>
+      <tr><th>Operator</th><th>Matlab</th><th>true kab?</th></tr>
+      <tr><td><code>&amp;&amp;</code></td><td>AND</td><td>Dono conditions true</td></tr>
+      <tr><td><code>||</code></td><td>OR</td><td>Kam se kam ek true</td></tr>
+      <tr><td><code>!</code></td><td>NOT</td><td>Condition false ho toh result true</td></tr>
+    </table>
+  </div>
+
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+  
+  <div class="card"><h3>Demo 1 – Pass ya Fail (pehla if-else)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int marks;
+    cout &lt;&lt; "Enter marks: ";
+    cin &gt;&gt; marks;
+
+    if (marks &gt;= 33) {
+        cout &lt;&lt; "Pass" &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "Fail" &lt;&lt; endl;
+    }
+    return 0;
+}</pre>
+    <div class="out">Enter marks: 75<br>Pass</div>
+    <p>👉 Live mein 20 aur 75 dono input karke dikhao — dono raaste chalte hue.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Grading System (else if ladder)</h3>
+    <pre class="src">int marks;
+cout &lt;&lt; "Enter marks: ";
+cin &gt;&gt; marks;
+
+if (marks &gt;= 90) {
+    cout &lt;&lt; "Grade A" &lt;&lt; endl;
+} else if (marks &gt;= 80) {
+    cout &lt;&lt; "Grade B" &lt;&lt; endl;
+} else if (marks &gt;= 70) {
+    cout &lt;&lt; "Grade C" &lt;&lt; endl;
+} else if (marks &gt;= 33) {
+    cout &lt;&lt; "Grade D" &lt;&lt; endl;
+} else {
+    cout &lt;&lt; "Fail" &lt;&lt; endl;
+}</pre>
+    <div class="out">Enter marks: 82<br>Grade B</div>
+    <div class="speak">"82 aaya — pehla check 90? nahi. Dusra 80? haan — <b>Grade B</b> aur ladder khatam. 70 wala check hua hi nahi, kyunki haan mil gayi thi."</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Even ya Odd (% operator wapas)</h3>
+    <pre class="src">int num;
+cout &lt;&lt; "Enter a number: ";
+cin &gt;&gt; num;
+
+if (num % 2 == 0) {
+    cout &lt;&lt; "Even" &lt;&lt; endl;
+} else {
+    cout &lt;&lt; "Odd" &lt;&lt; endl;
+}</pre>
+    <div class="out">Enter a number: 7<br>Odd</div>
+    <p><b>Point out:</b> <code>num % 2 == 0</code> — do barabar! Yahi wo jagah hai jahan <code>=</code> likhne wali galti sabse khatarnak hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Compound Condition (Club Entry)</h3>
+    <pre class="src">int age;
+bool hasID;
+cout &lt;&lt; "Enter age: ";
+cin &gt;&gt; age;
+cout &lt;&lt; "Do you have ID? (1=Yes, 0=No): ";
+cin &gt;&gt; hasID;
+
+if (age &gt;= 18 &amp;&amp; hasID) {
+    cout &lt;&lt; "Entry allowed" &lt;&lt; endl;
+} else {
+    cout &lt;&lt; "Entry denied" &lt;&lt; endl;
+}</pre>
+    <div class="out">Enter age: 20<br>Do you have ID? (1=Yes, 0=No): 0<br>Entry denied</div>
+    <div class="speak">"Age sahi thi lekin ID nahi — AND mein <b>ek bhi false toh sab false</b>. Do warden, dono ki haan chahiye."</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – switch: Day of Week</h3>
+    <pre class="src">int day;
+cout &lt;&lt; "Enter day number (1-7): ";
+cin &gt;&gt; day;
+
+switch (day) {
+    case 1: cout &lt;&lt; "Monday" &lt;&lt; endl; break;
+    case 2: cout &lt;&lt; "Tuesday" &lt;&lt; endl; break;
+    case 3: cout &lt;&lt; "Wednesday" &lt;&lt; endl; break;
+    case 4: cout &lt;&lt; "Thursday" &lt;&lt; endl; break;
+    case 5: cout &lt;&lt; "Friday" &lt;&lt; endl; break;
+    case 6: cout &lt;&lt; "Saturday" &lt;&lt; endl; break;
+    case 7: cout &lt;&lt; "Sunday" &lt;&lt; endl; break;
+    default: cout &lt;&lt; "Invalid day" &lt;&lt; endl;
+}</pre>
+    <div class="out">Enter day number (1-7): 3<br>Wednesday</div>
+    <p><b>Point out:</b> <code>default</code> wo case hai jo koi match na mile toh chalta hai — thali counter pe "ye number toh hai hi nahi".</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Fall-Through (break hatao aur dekho)</h3>
+    <pre class="src">int n = 2;
+switch (n) {
+    case 1: cout &lt;&lt; "One ";
+    case 2: cout &lt;&lt; "Two ";     // match yahan
+    case 3: cout &lt;&lt; "Three ";   // break nahi → ye bhi chalega!
+    default: cout &lt;&lt; "Done";    // aur ye bhi!
+}
+cout &lt;&lt; endl;</pre>
+    <div class="out">Two Three Done</div>
+    <div class="speak">"Match case 2 pe hua, lekin break nahi tha — toh neeche ke sab bhi chal gaye. Plate 3 uthaya, 4 aur 5 bhi utha liye. Isliye <b>har case ke baad break likhna</b> — jab tak jaan boojh ke fall-through na chahiye."</div>
+  </div>
+
+  <div class="card"><h3>Demo 7 – Ternary (ek line ka decision)</h3>
+    <pre class="src">int marks;
+cout &lt;&lt; "Enter marks: ";
+cin &gt;&gt; marks;
+
+string result = (marks &gt;= 33) ? "Pass" : "Fail";
+cout &lt;&lt; result &lt;&lt; endl;
+
+int num = 7;
+cout &lt;&lt; ((num % 2 == 0) ? "Even" : "Odd") &lt;&lt; endl;</pre>
+    <div class="out">Enter marks: 45<br>Pass<br>Odd</div>
+  </div>
+
+  <div class="card"><h3>Program 1: Bada Number Kaunsa?</h3>
+    <pre class="src">int a, b;
+cout &lt;&lt; "Enter two numbers: ";
+cin &gt;&gt; a &gt;&gt; b;
+
+if (a &gt; b) {
+    cout &lt;&lt; a &lt;&lt; " is bigger" &lt;&lt; endl;
+} else if (b &gt; a) {
+    cout &lt;&lt; b &lt;&lt; " is bigger" &lt;&lt; endl;
+} else {
+    cout &lt;&lt; "Both are equal" &lt;&lt; endl;
+}</pre>
+    <div class="out">Enter two numbers: 12 30<br>30 is bigger</div>
+  </div>
+
+  <div class="card"><h3>Program 2: Simple Login Check (nested if)</h3>
+    <pre class="src">string username;
+int pin;
+cout &lt;&lt; "Username: ";
+cin &gt;&gt; username;
+cout &lt;&lt; "PIN: ";
+cin &gt;&gt; pin;
+
+if (username == "admin") {
+    if (pin == 1234) {
+        cout &lt;&lt; "Login successful" &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "Wrong PIN" &lt;&lt; endl;
+    }
+} else {
+    cout &lt;&lt; "Unknown user" &lt;&lt; endl;
+}</pre>
+    <div class="out">Username: admin<br>PIN: 1111<br>Wrong PIN</div>
+    <p><b>Point out:</b> string comparison ke liye bhi <code>==</code> chalta hai. Nested if = "pehle gate cross karo, phir andar wala lock".</p>
+  </div>
+
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+  
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>else if ladder mein order kyu matter karta hai?</td><td>Upar se neeche check hota hai; pehli true condition pe ruk jata hai</td></tr>
+      <tr><td>2</td><td>switch range check kar sakta hai?</td><td>Nahi — sirf exact value match; range ke liye if-else</td></tr>
+      <tr><td>3</td><td>break ka kya kaam hai?</td><td>switch block se bahar nikalna; bina uske fall-through hota hai</td></tr>
+      <tr><td>4</td><td>default kya hai?</td><td>Wo block jo koi case match na hone pe chalta hai</td></tr>
+      <tr><td>5</td><td>if (marks = 33) mein kya bug hai?</td><td>Assignment ho raha hai, comparison nahi — condition hamesha true</td></tr>
+      <tr><td>6</td><td>Ternary kab use karein?</td><td>Jab do hi values mein se ek chunni ho — chhote decisions ke liye</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>int x = 10; if (x &gt; 5) cout &lt;&lt; "A"; else cout &lt;&lt; "B";</code></td><td><code>A</code></td></tr>
+      <tr><td><code>int n = 4; cout &lt;&lt; (n % 2 == 0 ? "Even" : "Odd");</code></td><td><code>Even</code></td></tr>
+      <tr><td><code>if (0) cout &lt;&lt; "Hi";</code></td><td>Kuch nahi — 0 false hota hai</td></tr>
+      <tr><td><code>int a = 5; if (a = 0) cout &lt;&lt; "Yes";</code></td><td>Kuch nahi — a 0 set hua, condition 0 (false); bug hai ye!</td></tr>
+      <tr><td><code>switch(3)</code> with cases 1,2,3 (no breaks) → kya print hoga?</td><td>Case 3 se aage sab — fall-through</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>if (marks &gt;= 33)</code> ke baad <code>;</code></td><td><code>if (x);</code> — khaali statement; if ka block khatam, else orphan ho jayega</td></tr>
+      <tr><td><code>if (age = 18)</code></td><td>Assignment bug — <code>==</code> likho</td></tr>
+      <tr><td><code>case marks &gt; 90:</code></td><td>switch mein expression nahi — sirf constant value</td></tr>
+      <tr><td><code>if (a &gt; b) cout &lt;&lt; "A" else ...</code></td><td>cout ke baad semicolon missing</td></tr>
+    </table>
+  </div>
+
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 4 (Class End, Bina Help Ke)</h2>
+  
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a conditional statement?</td><td>A statement that runs different code depending on whether a condition is true or false.</td></tr>
+      <tr><td>2</td><td>Difference between if-else and switch?</td><td>if-else checks any condition (ranges, logic); switch matches exact values against fixed cases.</td></tr>
+      <tr><td>3</td><td>What is fall-through?</td><td>When break is missing in a switch case, execution continues into the next cases.</td></tr>
+      <tr><td>4</td><td>What does default do in switch?</td><td>Runs when no case matches the switch value.</td></tr>
+      <tr><td>5</td><td>What does the ternary operator do?</td><td>Returns one of two values based on a condition: condition ? value1 : value2.</td></tr>
+      <tr><td>6</td><td>Why is = dangerous inside if?</td><td>It assigns instead of comparing, so the condition becomes the assigned value (usually true).</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">// Q1: Number positive, negative ya zero?
+#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n;
+    cout &lt;&lt; "Enter number: ";
+    cin &gt;&gt; n;
+    if (n &gt; 0) cout &lt;&lt; "Positive" &lt;&lt; endl;
+    else if (n &lt; 0) cout &lt;&lt; "Negative" &lt;&lt; endl;
+    else cout &lt;&lt; "Zero" &lt;&lt; endl;
+    return 0;
+}
+
+// Q2: Leap year check
+#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int year;
+    cout &lt;&lt; "Enter year: ";
+    cin &gt;&gt; year;
+    if ((year % 4 == 0 &amp;&amp; year % 100 != 0) || year % 400 == 0) {
+        cout &lt;&lt; "Leap year" &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "Not a leap year" &lt;&lt; endl;
+    }
+    return 0;
+}
+// Input 2024 → Leap year; Input 1900 → Not a leap year; Input 2000 → Leap year
+
+// Q3: Simple calculator with switch
+#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    double a, b;
+    char op;
+    cout &lt;&lt; "Enter expression (like 5 + 3): ";
+    cin &gt;&gt; a &gt;&gt; op &gt;&gt; b;
+    switch (op) {
+        case '+': cout &lt;&lt; a + b &lt;&lt; endl; break;
+        case '-': cout &lt;&lt; a - b &lt;&lt; endl; break;
+        case '*': cout &lt;&lt; a * b &lt;&lt; endl; break;
+        case '/': cout &lt;&lt; a / b &lt;&lt; endl; break;
+        default: cout &lt;&lt; "Invalid operator" &lt;&lt; endl;
+    }
+    return 0;
+}
+// Input 5 + 3 → 8; Input 6 * 7 → 42</pre>
+  </div>
+
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+  
+  <div class="card">
+    <ol>
+      <li>User se <b>age</b> lo aur category print karo: 0-12 Child, 13-19 Teen, 20-59 Adult, 60+ Senior (else if ladder).</li>
+      <li>Program likho jo <b>3 numbers</b> le aur <b>sabse bada</b> print kare (nested ya ladder — dono chalega).</li>
+      <li>User se <b>month number (1-12)</b> lo aur switch se <b>days in month</b> print karo (Feb ke liye 28/29 bolo, leap year abhi optional).</li>
+      <li><b>Vowel checker:</b> ek char input lo aur switch se batao vowel hai ya consonant (a, e, i, o, u — lowercase only).</li>
+      <li><b>Bonus:</b> Electricity bill program — units 100 tak ₹5/unit, 101-200 ₹7/unit, 200+ ₹10/unit (units × rate, slabs ke hisaab se). Ternary ya if-else — jo sahi lage.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">// 2. Sabse bada number
+#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int a, b, c;
+    cout &lt;&lt; "Enter 3 numbers: ";
+    cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+    if (a &gt;= b &amp;&amp; a &gt;= c) cout &lt;&lt; "Biggest: " &lt;&lt; a &lt;&lt; endl;
+    else if (b &gt;= a &amp;&amp; b &gt;= c) cout &lt;&lt; "Biggest: " &lt;&lt; b &lt;&lt; endl;
+    else cout &lt;&lt; "Biggest: " &lt;&lt; c &lt;&lt; endl;
+    return 0;
+}
+// Input 12 30 25 → Biggest: 30
+
+// 3. Days in month (switch)
+#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int month;
+    cout &lt;&lt; "Enter month (1-12): ";
+    cin &gt;&gt; month;
+    switch (month) {
+        case 1: case 3: case 5: case 7: case 8: case 10: case 12:
+            cout &lt;&lt; "31 days" &lt;&lt; endl; break;
+        case 4: case 6: case 9: case 11:
+            cout &lt;&lt; "30 days" &lt;&lt; endl; break;
+        case 2:
+            cout &lt;&lt; "28 or 29 days" &lt;&lt; endl; break;
+        default:
+            cout &lt;&lt; "Invalid month" &lt;&lt; endl;
+    }
+    return 0;
+}
+// Input 7 → 31 days
+// 👉 case 1: case 3: ... — ek hi output ke liye cases stack karna — pro pattern!
+
+// Bonus: Electricity bill
+#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int units;
+    cout &lt;&lt; "Enter units: ";
+    cin &gt;&gt; units;
+    double bill;
+    if (units &lt;= 100) bill = units * 5.0;
+    else if (units &lt;= 200) bill = 100 * 5.0 + (units - 100) * 7.0;
+    else bill = 100 * 5.0 + 100 * 7.0 + (units - 200) * 10.0;
+    cout &lt;&lt; "Bill: Rs " &lt;&lt; bill &lt;&lt; endl;
+    return 0;
+}
+// Input 250 → Bill: Rs 1700</pre>
+    <div class="warn">⚠️ Bonus mein slab logic dhyan se: 250 units = 100×5 + 100×7 + 50×10 = 1700. Students poore 250×10 kar dete hain — slab ka concept samjhao.</div>
+  </div>
+
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>if-else se Pass/Fail program khud likha</span></label>
+    <label><input type="checkbox" data-id="c2"><span>else-if ladder se grading banaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>&amp;&amp; / || ke saath compound condition likhi</span></label>
+    <label><input type="checkbox" data-id="c4"><span>switch-case se day-of-week program banaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>break hatane ka fall-through effect dekha</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Ternary operator ek line mein try kiya</span></label>
+  </div>
+
+  
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Fall-through wala demo zaroor karo — ye switch ka sabse common interview question hai aur live dekhne se kabhi nahi bhoolta.</div>
+  <div class="tip"><b>2.</b> Grading ladder mein 82 input karwao, 95 bhi karwao — do raaste chalte dikhao, tabhi ladder ka "ek baar haan, phir skip" concept pakadta hai.</div>
+  <div class="tip"><b>3.</b> = vs == wala bug abhi se drill banao — har if likhne se pehle student khud bole "do barabar!".</div>
+  <div class="tip"><b>4.</b> Homework ke month-switch mein <code>case 1: case 3:</code> stacking dikhao — ye pattern agle projects mein kaam aayega.</div>
+  <div class="tip"><b>5.</b> Nested if ko "gate ke andar lock" bolo — Day 26 ke Tic-Tac-Toe project mein yahi structure wapas aayega.</div>
+
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day3.html"><span class="dir">← PREV</span>Day 3: Operators, Input/Output (cin/cout)</a>
+    <a href="day5.html"><span class="dir">NEXT →</span>Day 5: Loops — for, while, do-while + Patterns</a>
+  </div>
+
+  <footer>🚀 PyHero • Day 4 of 30 • Kal program baar-baar chalega — loops aa rahe hain</footer>
+</div>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-cpp-d4-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

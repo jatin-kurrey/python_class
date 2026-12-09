@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 16 — Dynamic Memory — new, delete, Memory Leaks | PyHero C++</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=cpp">C++ Course</a>
+  <a class="link active" href="day16.html">Day 16</a>
+  <span class="spacer"></span>
+  <span class="pill">C++ • Day 16 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 16 — PHASE 4: MEMORY &amp; STL</div>
+    <h1>Dynamic Memory — new, delete, Memory Leaks</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🧠 Intermediate</span>
+      <span class="chip">🎯 Stack vs Heap + new/delete + Leak se bachav</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: pointers (Day 9) + references (Day 10)</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Stack vs Heap — memory ke do kamre</td><td>Board + Discussion</td></tr>
+    <tr><td>25–40 min</td><td><code>new</code> operator — heap pe memory maangna</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td><code>delete</code> aur <code>delete[]</code> — memory wapas karna</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td>Memory Leak + Dangling Pointer — do khatarnak bugs</td><td>Live demo (error dikhao)</td></tr>
+    <tr><td>70–80 min</td><td>Dynamic object with class — constructor/destructor order</td><td>Board + Code</td></tr>
+    <tr><td>80–85 min</td><td>Student Test</td><td>Written test</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Memory ke do kamre — Hotel Analogy 🏨</h3>
+    <div class="speak">"Socho ek hotel hai jiske do hisse hain. Ek <b>fixed floor</b> — jiske rooms ka number pehle se fixed hai aur check-in/check-out ka time bhi fixed (function ke start aur end). Doosra hissa hai <b>on-demand floor</b> — jahan tum jab chaaho room maangte ho aur jab kaam ho jaye khud checkout karte ho. C++ mein pehla floor <b>Stack</b> hai aur doosra <b>Heap</b>."</div>
+    <p>Board pe do column banao:</p>
+    <ul>
+      <li><b>Stack:</b> <code>int x = 5;</code> jaisi normal variables — function khatam, memory khud free</li>
+      <li><b>Heap:</b> <code>new</code> se mili memory — <b>tumhare control</b> mein, khud free karna padega</li>
+    </ul>
+    <p>👉 Aaj tak tumne sirf stack use kiya hai. Aaj pehli baar heap ka darwaza khulega.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Stack kyu kaafi nahi? — Size ka problem 📏</h3>
+    <div class="speak">"Ek sawal poocho: 'Agar mujhe 1 million numbers store karne hain, aur program chalne tak pata nahi kitne chahiye — kya karoge?'"</div>
+    <ul>
+      <li>Stack chhota hota hai — bada array <code>int arr[1000000]</code> stack pe crash kar sakta hai</li>
+      <li>Array ka size compile time pe fix hona chahiye — runtime pe user se pooch ke nahi bana sakte</li>
+      <li>Heap <b>bada</b> hai aur size <b>runtime pe</b> decide hota hai — yahi dynamic memory ka point hai</li>
+    </ul>
+    <div class="tip">🍬 Real-life example do: video editor kitne frames load karega, ye file dekhne ke baad pata chalta hai — compile time pe nahi. Isliye real software heap use karti hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: new — Room Booking 🎫</h3>
+    <div class="speak">"<code>new</code> ek booking form hai. Tum bologe 'ek int ke size ka room chahiye' — hotel tumhe room ka <b>chabi (address)</b> dega, room ki jagah nahi. Isliye <code>new</code> hamesha <b>pointer</b> return karta hai. Chabi tumhare paas hai — room ke andar jaane ke liye <code>*</code> (dereference) use karte hain."</div>
+    <ul>
+      <li><code>int* p = new int(25);</code> → heap pe int bana, uska address <code>p</code> mein</li>
+      <li><code>*p</code> → us memory ki value (room ke andar ghusna)</li>
+      <li><code>new int[10]</code> → poori corridor book kar li (array)</li>
+    </ul>
+    <p>👉 Ye line zaroor bolna: <b>pointer stack pe rehta hai, data heap pe.</b> Do alag jagah — ye picture dimaag mein fix karwao.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: delete — Checkout 🚪</h3>
+    <div class="speak">"Hotel ka rule: jo room tumne book kiya, usko <b>khud checkout</b> karna padta hai. <code>delete p;</code> checkout hai. Lekin dhyan do — delete karne ke baad bhi tumhare paas chabi (pointer) hai! Us chabi se ab koi aur guest use kar raha hoga. Isliye turant <code>p = nullptr;</code> karo — chabi ko kaagaz mein daal do."</div>
+    <div class="warn">⚠️ Do golden rules: (1) <code>new</code> ke saath <code>delete</code>, <code>new[]</code> ke saath <code>delete[]</code> — mismatch = undefined behaviour. (2) Ek memory <b>do baar delete</b> kabhi nahi — double delete crash deta hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Memory Leak — Booked Room, Koi Rehta Nahi 🕳️</h3>
+    <div class="speak">"Socho tumne room book kiya, chabi le li, aur chabi kho di — aur checkout bhi nahi kiya. Room ab bhi 'occupied' dikh raha hai lekin andar koi hai hi nahi. Hotel ke liye wo room barbaad hai. Yahi <b>memory leak</b> hai — memory allocate ki, pointer kho diya ya delete nahi kiya, toh wo memory program khatam hone tak waste padi rehti hai."</div>
+    <p>Chhote program mein leak se kuch nahi dikhta. Lekin server ya game jo <b>ghanton</b> chalta hai — har loop mein leak hote rahega toh RAM khatam ho jayegi aur system hang. Isliye ye chhote class ka topic nahi, bada professional topic hai.</p>
+    <div class="tip">🍬 Leak pakadne ke tools batao: <b>Valgrind</b> (Linux) aur <b>AddressSanitizer</b> (<code>g++ -fsanitize=address</code>) — professional log yahi use karte hain.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Dangling Pointer — Purani Chabi 🔑</h3>
+    <div class="speak">"Checkout kar diya, lekin chabi pocket mein abhi bhi hai. Ab agar tum us chabi se darwaza kholne ki koshish karoge — wo room kisi aur ka ho sakta hai. <code>delete</code> ke baad pointer use karna = <b>dangling pointer</b>. Program crash karega ya — aur bhi khatarnak — galat data dikhayega bina error ke."</div>
+    <p><b>Fix itna simple hai ki students hasenge:</b> delete ke turant baad <code>p = nullptr;</code>. Null pointer dereference karne pe kam se kam crash saaf hota hai — silent corruption nahi.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Dynamic Objects — Constructor/Destructor ka Order 🏗️</h3>
+    <div class="speak">"Class ka object bhi heap pe ban sakta hai: <code>Student* s = new Student("Amit");</code>. Ab destructor kab chalega? Stack wale object ka destructor <b>scope khatam hote hi</b> khud chalta hai — tumhare haath mein kuch nahi. Heap wale ka destructor sirf <code>delete</code> bolne pe chalega — <b>tumne bola tabhi</b>. Ye difference kal smart pointers ka poora base hai."</div>
+    <p>Ye WOW moment demo se dikhao (Demo 5) — output ka order students ko khud predict karwao, phir run karo.</p>
+  </div>
+
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+
+  <div class="card">
+    <h3>A. Stack vs Heap Table</h3>
+    <table>
+      <tr><th>Point</th><th>Stack</th><th>Heap</th></tr>
+      <tr><td>Size</td><td>Chhota (limited, ~MB)</td><td>Bada (OS dependent)</td></tr>
+      <tr><td>Allocation</td><td>Automatic</td><td>Manual — <code>new</code> se</td></tr>
+      <tr><td>Free hone ka time</td><td>Scope khatam = khud free</td><td><code>delete</code> bolna padega</td></tr>
+      <tr><td>Speed</td><td>Bahut fast</td><td>Thoda slow (management ka kharcha)</td></tr>
+      <tr><td>Size compile pe?</td><td>Fix hona chahiye</td><td>Runtime pe decide ho sakta hai</td></tr>
+      <tr><td>Bug ka risk</td><td>Kam</td><td>Leak, dangling pointer, double delete</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>B. Syntax Card (yaad rakhne wali lines)</h3>
+    <pre class="src">int* p  = new int(25);      // ek int, value 25
+delete p;                    // wapas karo
+p = nullptr;                 // dangling se bacho
+
+int* arr = new int[n];       // n-size array (runtime n)
+delete[] arr;                // array ke liye delete[]
+
+Student* s = new Student("Amit");  // object heap pe
+delete s;                          // destructor yahin chalega</pre>
+  </div>
+
+  <div class="card">
+    <h3>C. 3 Khatarnak Bugs (naam + ek line definition)</h3>
+    <ol>
+      <li><b>Memory Leak:</b> Allocate ki memory delete nahi hui ya uska pointer kho gaya — memory waste.</li>
+      <li><b>Dangling Pointer:</b> Delete hui memory ko point karta pointer — use karna undefined behaviour.</li>
+      <li><b>Double Delete:</b> Ek hi pointer do baar delete — program crash / undefined behaviour.</li>
+    </ol>
+    <p>✅ Fix teeno ka ek hi: <b>delete ke baad turant <code>nullptr</code></b> + har <code>new</code> ke liye ek <code>delete</code> track karo.</p>
+  </div>
+
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo (g++ -std=c++17):</p>
+
+  <div class="card"><h3>Demo 1 – new aur delete ek int pe</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int* p = new int(25);          // heap pe ek int banaya, value 25
+    cout &lt;&lt; "Value: " &lt;&lt; *p &lt;&lt; endl;
+    cout &lt;&lt; "Address: " &lt;&lt; p &lt;&lt; endl;
+    *p = *p + 5;                   // pointer ke through value change
+    cout &lt;&lt; "New value: " &lt;&lt; *p &lt;&lt; endl;
+    delete p;                      // memory wapas
+    p = nullptr;                   // dangling pointer se bachav
+    cout &lt;&lt; "Done safely" &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Value: 25<br>Address: 0x5f4a2c<br>New value: 30<br>Done safely</div>
+    <p>Address har machine pe alag hoga — ye batao. Value aur baaki lines same aayengi.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Runtime size ka dynamic array</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cout &lt;&lt; "Kitne students? ";
+    cin &gt;&gt; n;
+
+    int* marks = new int[n];       // runtime pe size decide hota hai
+
+    for (int i = 0; i &lt; n; i++) {
+        marks[i] = (i + 1) * 10;   // demo ke liye simple values
+    }
+
+    int total = 0;
+    for (int i = 0; i &lt; n; i++) {
+        cout &lt;&lt; "Student " &lt;&lt; i + 1 &lt;&lt; ": " &lt;&lt; marks[i] &lt;&lt; endl;
+        total += marks[i];
+    }
+    cout &lt;&lt; "Total: " &lt;&lt; total &lt;&lt; endl;
+
+    delete[] marks;                // array ke liye delete[]
+    return 0;
+}</pre>
+    <div class="out">Kitne students? 3<br>Student 1: 10<br>Student 2: 20<br>Student 3: 30<br>Total: 60</div>
+    <p>Ye line highlight karo: <code>new int[n]</code> — n user se aaya. <code>int arr[n]</code> (normal array) standard C++ mein ye allow nahi karta. Yahi dynamic memory ki power hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Memory Leak (bug ko zinda dikhao)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+void leaky() {
+    int* data = new int(100);
+    cout &lt;&lt; "data = " &lt;&lt; *data &lt;&lt; endl;
+    // delete data;  // ❌ ye line bhool gaye — LEAK!
+}   // function khatam, 'data' pointer stack se gaya,
+    // lekin heap wali memory ab kisi ke paas nahi
+
+int main() {
+    for (int i = 0; i &lt; 3; i++) {
+        leaky();   // har call = ek naya leaked int
+    }
+    cout &lt;&lt; "Program khatam — 3 int leak ho gaye" &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">data = 100<br>data = 100<br>data = 100<br>Program khatam — 3 int leak ho gaye</div>
+    <p>Output normal dikhega — yahi leak ka khatra hai: <b>dikhata nahi</b>. Phir comment hata ke <code>delete data;</code> on karke dikhao aur bolo "ab zero leak".</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Dangling Pointer (delete ke baad use)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int* p = new int(50);
+    delete p;          // memory wapas ho gayi
+    // cout &lt;&lt; *p;     // ❌ DANGLING — undefined behaviour, kabhi mat karo
+
+    // Sahi tarika:
+    p = nullptr;       // chabi ko cancel kar do
+    if (p != nullptr) {
+        cout &lt;&lt; *p;
+    } else {
+        cout &lt;&lt; "p null hai — use karne se pehle check kiya" &lt;&lt; endl;
+    }
+    return 0;
+}</pre>
+    <div class="out">p null hai — use karne se pehle check kiya</div>
+    <div class="warn">⚠️ Comment wali line ko ek baar uncomment karke dikhao — kuch machines pe 50 dikhega, kuch pe crash. Bolo: "undefined behaviour ka matlab — har baar alag result. Ye C++ ka sabse darawna bug type hai."</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Dynamic Object: Destructor ka Order (WOW moment)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Student {
+public:
+    string name;
+    Student(string n) : name(n) {
+        cout &lt;&lt; "Constructor: " &lt;&lt; name &lt;&lt; " ka object bana" &lt;&lt; endl;
+    }
+    ~Student() {
+        cout &lt;&lt; "Destructor: " &lt;&lt; name &lt;&lt; " ka object gaya" &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Student a("Stack wala");              // stack pe
+    Student* b = new Student("Heap wala"); // heap pe
+    delete b;                              // destructor yahin chalta hai
+    cout &lt;&lt; "main() khatam hone wala hai" &lt;&lt; endl;
+    return 0;
+}   // yahan 'a' ka destructor automatically chalta hai</pre>
+    <div class="out">Constructor: Stack wala ka object bana<br>Constructor: Heap wala ka object bana<br>Destructor: Heap wala ka object gaya<br>main() khatam hone wala hai<br>Destructor: Stack wala ka object gaya</div>
+    <p>Pehle students se output ka <b>order predict</b> karwao. Phir run karo — "Heap wala" pehle gaya (kyunki tumne delete bola) aur "Stack wala" last mein gaya (scope khatam hote hi khud). Ye ek demo poora stack-vs-heap samjha deta hai.</p>
+  </div>
+
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td><code>new</code> kya return karta hai — value ya address?</td><td>Address (pointer) — heap memory ka</td></tr>
+      <tr><td>2</td><td>Stack wali memory free karne ka code likhna padta hai?</td><td>Nahi — scope khatam hote hi khud free hoti hai</td></tr>
+      <tr><td>3</td><td><code>new int[10]</code> ke liye kya use karoge?</td><td><code>delete[]</code> — array wala delete</td></tr>
+      <tr><td>4</td><td>Memory leak ko output mein kaise pakde?</td><td>Output se nahi — Valgrind / AddressSanitizer jaise tools se</td></tr>
+      <tr><td>5</td><td><code>delete</code> karne ke baad pointer variable kahan rehta hai?</td><td>Stack pe abhi bhi — isliye usse <code>nullptr</code> karna zaroori hai</td></tr>
+      <tr><td>6</td><td><code>new</code> fail ho jaye toh?</td><td><code>std::bad_alloc</code> exception throw hota hai (memory khatam hone pe)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>int* p = new int(7); cout &lt;&lt; *p;</code></td><td><code>7</code></td></tr>
+      <tr><td><code>int* p = new int(7); cout &lt;&lt; p;</code></td><td>Address (jaise <code>0x5f4a2c</code>) — value nahi</td></tr>
+      <tr><td><code>delete p; delete p;</code></td><td>Double delete — undefined behaviour / crash</td></tr>
+      <tr><td><code>int* a = new int[3]; ... ; delete a;</code></td><td>Galat — <code>delete[] a;</code> chahiye tha</td></tr>
+      <tr><td><code>int* p = nullptr; cout &lt;&lt; *p;</code></td><td>Crash — null pointer dereference</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>int p = new int(5);</code></td><td><code>new</code> pointer deta hai — <code>int* p</code> hona chahiye</td></tr>
+      <tr><td><code>int* p = new int(5);</code> (delete bhoola)</td><td>Memory leak — <code>delete p;</code> add karo</td></tr>
+      <tr><td><code>delete[] p;</code> jab <code>p = new int(5);</code></td><td>Mismatch — single <code>new</code> ke liye sirf <code>delete</code></td></tr>
+      <tr><td>Function mein <code>new</code>, return se pehle pointer khud return nahi kiya</td><td>Leak — ya to pointer return karo, ya delete karo, ya (kal seekhoge) smart pointer use karo</td></tr>
+    </table>
+  </div>
+
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 16 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>Stack aur Heap mein do differences batao.</td><td>Stack: automatic allocation/free, chhota, fast. Heap: manual <code>new</code>/<code>delete</code>, bada, runtime size possible.</td></tr>
+      <tr><td>2</td><td><code>new</code> operator kya karta hai?</td><td>Heap pe memory allocate karta hai aur uska address (pointer) return karta hai.</td></tr>
+      <tr><td>3</td><td>Memory leak kya hai?</td><td>Allocate ki gayi memory jo delete nahi hui ya jiska pointer kho gaya — program khatam hone tak waste.</td></tr>
+      <tr><td>4</td><td>Dangling pointer kya hai aur uska fix?</td><td>Delete hui memory ko point karta pointer. Fix: delete ke turant baad <code>p = nullptr;</code>.</td></tr>
+      <tr><td>5</td><td><code>delete</code> vs <code>delete[]</code>?</td><td><code>delete</code> single <code>new</code> ke liye, <code>delete[]</code> <code>new[]</code> (array) ke liye. Mismatch = undefined behaviour.</td></tr>
+    </table>
+    <p><b>Total: 10 marks</b> (har question 2) — 8+ pass.</p>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">// Q1: Heap pe ek float banao value 9.5, print karo, free karo
+float* f = new float(9.5f);
+cout &lt;&lt; *f &lt;&lt; endl;    // 9.5
+delete f;
+
+// Q2: User se n lo, n-size int array banao, squares bharo, print karo
+int n;
+cin &gt;&gt; n;
+int* arr = new int[n];
+for (int i = 0; i &lt; n; i++) arr[i] = (i + 1) * (i + 1);
+for (int i = 0; i &lt; n; i++) cout &lt;&lt; arr[i] &lt;&lt; " ";
+cout &lt;&lt; endl;
+delete[] arr;
+
+// Q3: Function jo n-size array banake return kare (caller delete kare)
+int* makeArray(int n) {
+    int* a = new int[n];
+    for (int i = 0; i &lt; n; i++) a[i] = i;
+    return a;   // ownership caller ke paas gayi
+}
+
+// Q4: Safe delete ka pattern likho
+int* p = new int(10);
+delete p;
+p = nullptr;    // ab dobara delete bhi safe-ish, aur check easy
+
+// Q5: Class Counter — constructor "born", destructor "gone" print kare;
+// heap pe banao, delete karo
+class Counter {
+public:
+    Counter()  { cout &lt;&lt; "born" &lt;&lt; endl; }
+    ~Counter() { cout &lt;&lt; "gone" &lt;&lt; endl; }
+};
+Counter* c = new Counter();  // born
+delete c;                    // gone</pre>
+  </div>
+
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>User se n lekar <b>n random numbers</b> ka dynamic array banao, unka max aur min print karo, aur memory saaf free karo.</li>
+      <li>Ek function likho jo dynamic array leke uska <b>sum</b> return kare — function mein koi leak nahi hona chahiye.</li>
+      <li>Dynamic array banao, usme 5 values rakho, phir <b>bade naye array mein copy</b> karke purana delete karo (grow karne ka manual tarika — kal vector yahi karta hai!).</li>
+      <li>Class <code>Book</code> banao (title, price) — heap pe 3 objects banao, unka data print karo, sabko delete karo.</li>
+      <li><b>Bonus:</b> Apne program ko <code>g++ -fsanitize=address</code> se compile karke chalao aur leak report padhne ki koshish karo — jo leak mila use fix karo.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">// 1. Max/Min in dynamic array
+#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n; cin &gt;&gt; n;
+    int* a = new int[n];
+    for (int i = 0; i &lt; n; i++) cin &gt;&gt; a[i];
+    int mx = a[0], mn = a[0];
+    for (int i = 1; i &lt; n; i++) {
+        if (a[i] &gt; mx) mx = a[i];
+        if (a[i] &lt; mn) mn = a[i];
+    }
+    cout &lt;&lt; "Max: " &lt;&lt; mx &lt;&lt; ", Min: " &lt;&lt; mn &lt;&lt; endl;
+    delete[] a;
+    return 0;
+}
+
+// 2. Sum function (no leak — sirf read karta hai, delete caller karta hai)
+int sumArray(const int* a, int n) {
+    int s = 0;
+    for (int i = 0; i &lt; n; i++) s += a[i];
+    return s;
+}
+
+// 3. Manual grow
+int* old_a = new int[5]{1, 2, 3, 4, 5};
+int* new_a = new int[10];
+for (int i = 0; i &lt; 5; i++) new_a[i] = old_a[i];
+delete[] old_a;          // purana wapas
+// ab new_a[5..9] use kar sakte ho
+
+// 4. Heap pe Book objects
+Book* b1 = new Book("C++ Guide", 450);
+Book* b2 = new Book("DSA Book", 600);
+Book* b3 = new Book("Algorithms", 750);
+cout &lt;&lt; b1-&gt;title &lt;&lt; " " &lt;&lt; b1-&gt;price &lt;&lt; endl;
+delete b1; delete b2; delete b3;</pre>
+  </div>
+
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Stack vs Heap ka difference apne shabdon mein samjhaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span><code>new</code>/<code>delete</code> wala Demo 1 khud likha aur run kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Runtime-size dynamic array (<code>new int[n]</code> + <code>delete[]</code>) banaya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Memory leak aur dangling pointer ke demos khud reproduce kiye</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Destructor ka order (heap vs stack) predict karke Demo 5 se match kiya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student Test 8+ marks pe clear kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Hotel analogy board pe hi chhod do — poore din jab bhi student confuse ho, wahi reference karo: "ye room book hai ya checkout ho gaya?"</div>
+  <div class="tip"><b>2.</b> Leak wala demo jaan boojh ke "boring output" deta hai — ye hi asli lesson hai: leak dikhta nahi, tool se pakda jata hai.</div>
+  <div class="tip"><b>3.</b> Students ko bola do: "aaj se har <code>new</code> likhne pe ek second ruko aur socho — iska delete kahan hoga?" Ye habit kal smart pointers mein gold ho jayegi.</div>
+  <div class="tip"><b>4.</b> Demo 5 ka order prediction class activity banao — haath uthwao "Stack wala pehle gayega" kaun kehta hai. Wrong guesses se concept pakka hota hai.</div>
+
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day15.html"><span class="dir">← PREV</span>Day 15: Templates — Function aur Class Templates</a>
+    <a href="day17.html"><span class="dir">NEXT →</span>Day 17: Smart Pointers — unique_ptr, shared_ptr</a>
+  </div>
+
+  <footer>🚀 PyHero • Day 16 of 30 • Phase 4 shuru — ab memory ka asli khel shuru hota hai 🔥</footer>
+
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-cpp-d16-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

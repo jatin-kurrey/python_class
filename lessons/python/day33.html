@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 33 — Pandas Basics  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day33.html">Day 33</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 33 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 33</div>
+    <h1>Pandas Basics — Series, DataFrame &amp; CSV 🐼</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧠 Level: NumPy done (Day 31–32)</span>
+      <span class="chip">🎯 Series + DataFrame + read_csv + loc/iloc</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>NumPy recap + Pandas kyu?</td><td>Discussion</td></tr>
+    <tr><td>10–20 min</td><td><code>pip install pandas</code> + Series</td><td>Live coding</td></tr>
+    <tr><td>20–35 min</td><td>DataFrame from dict</td><td>Live coding</td></tr>
+    <tr><td>35–50 min</td><td><code>read_csv</code> + <code>head/tail/info/describe</code></td><td>Live demo</td></tr>
+    <tr><td>50–65 min</td><td>Column selection + <code>loc</code>/<code>iloc</code></td><td>Board + Code</td></tr>
+    <tr><td>65–80 min</td><td>Adding &amp; dropping columns</td><td>Live coding</td></tr>
+    <tr><td>80–95 min</td><td>Practice + Test</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <div class="warn">⚠️ Library abhi tak install nahi ki? Terminal mein run karo: <code>pip install numpy pandas matplotlib seaborn</code>. CSV file aur <code>.py</code> file <b>same folder</b> mein rakho, warna <code>read_csv</code> file nahi dhundega.</div>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Pandas kya hai? 🐼</h3>
+    <div class="speak">"Pandas = Excel ka Python avatar. Excel mein rows, columns, filter, formula — sab manually karte the. Pandas mein wahi sab <b>code se</b>, <b>lakhon rows</b> pe, <b>1 second</b> mein. Data Science ka 80% kaam pandas ke upar hi hota hai — isliye ye 3 din series sabse important hai."</div>
+    <p><b>Import convention:</b> <code>import pandas as pd</code> — duniya bhar ka standard, <code>pd</code> hi likhte hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Series — Naam Wali List 🏷️</h3>
+    <div class="speak">"List mein pata hota hai element kahan hai — position se (0, 1, 2). Series mein har element ka <b>naam (label/index)</b> bhi hota hai. Jaise school register mein roll number ke saath naam — Series mein position ke saath label. Ek Series = DataFrame ka <b>ek column</b>."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: DataFrame — Poori Excel Sheet 📊</h3>
+    <div class="speak">"DataFrame = rows + columns wali poori table. Python ke <b>dict</b> se banate hain: key = column ka naam, value = us column ka data. Socho dict = college ka register, har key ek column ki heading hai."</div>
+    <p>👉 Output mein jo <b>bold numbers</b> left mein dikhte hain (0, 1, 2...) wo <b>index</b> hai — har row ka address.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: CSV &amp; read_csv — File Se Data 📁</h3>
+    <div class="speak">"CSV = Comma Separated Values — ek notepad file jisme table comma se alag karke likhi hoti hai. Duniya ka 90% data CSV ke roop mein aata hai. <code>read_csv</code> ek second mein use pandas table bana deta hai. Excel file kholne se bhi fast, bina Excel ke!"</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: head / tail / info / describe — Doctor ka Check-up 🩺</h3>
+    <div class="speak">"Doctor pehle naadi dekhta hai, phir dawa. Data ke saath bhi wahi — pehle <b>check-up</b>: <code>head()</code> shuruaat jhalak, <code>info()</code> kaunsa column kis type ka aur kitni missing values, <code>describe()</code> numeric columns ka report card (mean, min, max...). Ye 4 commands har naye dataset pe <b>hamesha</b> sabse pehle chalao."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: loc vs iloc — Naam se ya Number se? 🔢</h3>
+    <div class="speak">"<code>loc</code> mein 'l' = <b>label</b> — naam se row/column uthao. <code>iloc</code> mein 'i' = <b>index position</b> — 0,1,2 wali counting se uthao. Aaj dono same lagenge (kyunki index 0,1,2 hi hai), par jis din index naam banega (dates, roll numbers) — tab farak samajh aayega."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Pandas:</b> A Python library for data manipulation and analysis using labeled tables.</li>
+      <li><b>Series:</b> A one-dimensional labeled array (a single column with an index).</li>
+      <li><b>DataFrame:</b> A two-dimensional labeled table with rows (index) and columns.</li>
+      <li><b>CSV:</b> Comma Separated Values — a plain text file format for storing tabular data.</li>
+      <li><b>Index:</b> The label/address of each row in a DataFrame (default: 0, 1, 2...).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. List vs Series vs NumPy Array vs DataFrame</h3>
+    <table>
+      <tr><th>Feature</th><th>List</th><th>NumPy Array</th><th>Series</th><th>DataFrame</th></tr>
+      <tr><td>Dimensions</td><td>1D</td><td>1D/2D/...</td><td>1D</td><td>2D</td></tr>
+      <tr><td>Labels</td><td>❌ (sirf position)</td><td>❌</td><td>✅ index</td><td>✅ index + column names</td></tr>
+      <tr><td>Use</td><td>General</td><td>Maths</td><td>Ek column</td><td>Poori table</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Data Check-up Commands</h3>
+    <table>
+      <tr><th>Command</th><th>Kya dikhata hai</th></tr>
+      <tr><td><code>df.head(n)</code></td><td>Pehli n rows (default 5)</td></tr>
+      <tr><td><code>df.tail(n)</code></td><td>Aakhri n rows</td></tr>
+      <tr><td><code>df.info()</code></td><td>Rows count, columns, non-null values, dtypes</td></tr>
+      <tr><td><code>df.describe()</code></td><td>Numeric columns ka count, mean, std, min, 25%, 50%, 75%, max</td></tr>
+      <tr><td><code>df.shape</code></td><td>(rows, columns)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. loc vs iloc</h3>
+    <table>
+      <tr><th>Command</th><th>Sense</th><th>Example</th><th>Deta hai</th></tr>
+      <tr><td><code>df.loc[0]</code></td><td>Label se</td><td><code>df.loc[2, "name"]</code></td><td>Row 2 ka name → <code>'Rahul'</code></td></tr>
+      <tr><td><code>df.iloc[1]</code></td><td>Position se</td><td><code>df.iloc[1, 3]</code></td><td>Row pos 1, col pos 3 → <code>92</code></td></tr>
+      <tr><td>Row slice</td><td>Dono se</td><td><code>df.loc[0:2, ["name","marks"]]</code></td><td>Rows 0–2 (loc mein <b>2 included</b>!)</td></tr>
+    </table>
+    <pre class="src">import pandas as pd                          # standard import
+s = pd.Series(data, index=labels)            # 1D labeled
+df = pd.DataFrame(dict)                      # table from dict
+df = pd.read_csv("file.csv")                 # CSV → DataFrame
+df["new_col"] = values                       # column add
+df.drop("col", axis=1, inplace=True)         # column drop</pre>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Series (Label Wali List)</h3>
+    <pre class="src">import pandas as pd
+
+marks = pd.Series([85, 92, 78], index=["Maths", "Science", "English"])
+print(marks)
+print("Science marks:", marks["Science"])</pre>
+    <pre class="out">Maths      85
+Science    92
+English    78
+dtype: int64
+Science marks: 92</pre>
+    <p>👉 Dekha? Position se bhi milta hai (<code>marks[1]</code>) aur label se bhi (<code>marks["Science"]</code>).</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – DataFrame from Dict</h3>
+    <pre class="src">import pandas as pd
+
+data = {
+    "name": ["Amit", "Priya", "Rahul", "Sneha"],
+    "age": [21, 20, 22, 21],
+    "marks": [85, 92, 78, 88]
+}
+df = pd.DataFrame(data)
+print(df)</pre>
+    <pre class="out">    name  age  marks
+0   Amit   21     85
+1  Priya   20     92
+2  Rahul   22     78
+3  Sneha   21     88</pre>
+    <div class="speak">"Dict ke keys columns ban gaye, values columns ke andar chali gayin, aur pandas ne khud 0,1,2,3 index laga diya. Bas — aapki Excel sheet Python mein ready hai."</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – read_csv (Asli Data!)</h3>
+    <p><b>Pehle Notepad mein ye file banao → save as <code>students.csv</code>:</b></p>
+    <pre class="src">name,age,city,marks
+Amit,21,Delhi,85
+Priya,20,Mumbai,92
+Rahul,22,Delhi,78
+Sneha,21,Pune,88
+Vikram,23,Mumbai,95</pre>
+    <pre class="src">import pandas as pd
+
+df = pd.read_csv("students.csv")
+print(df)
+print(df.head(2))
+print(df.tail(2))</pre>
+    <pre class="out">     name  age    city  marks
+0    Amit   21   Delhi     85
+1   Priya   20  Mumbai     92
+2   Rahul   22   Delhi     78
+3   Sneha   21    Pune     88
+4  Vikram   23  Mumbai     95
+    name  age   city  marks
+0   Amit   21  Delhi     85
+1  Priya   20 Mumbai     92
+     name  age    city  marks
+3   Sneha   21   Pune     88
+4  Vikram   23  Mumbai     95</pre>
+  </div>
+
+  <div class="card"><h3>Demo 4 – info() aur describe() (Data Check-up)</h3>
+    <pre class="src">print(df.info())
+print(df.describe())</pre>
+    <pre class="out">&lt;class 'pandas.core.frame.DataFrame'&gt;
+RangeIndex: 5 entries, 0 to 4
+Data columns (total 4 columns):
+ #   Column  Non-Null Count  Dtype 
+---  ------  --------------  ----- 
+ 0   name    5 non-null      object
+ 1   age     5 non-null      int64 
+ 2   city    5 non-null      object
+ 3   marks   5 non-null      int64 
+dtypes: int64(2), object(2)
+memory usage: 312.0+ bytes</pre>
+    <pre class="out">              age       marks
+count    5.000000    5.000000
+mean    21.400000   87.600000
+std      1.140175    6.580268
+min     20.000000   78.000000
+25%     21.000000   85.000000
+50%     21.000000   88.000000
+75%     22.000000   92.000000
+max     23.000000   95.000000</pre>
+    <div class="speak">"<code>info</code> ne bataya — 5 rows, koi value missing nahi (5 non-null har column mein), marks int64 hai. <code>describe</code> ne report card diya — average age 21.4, average marks 87.6. Ek second mein poori summary — Excel mein ye sab toh formula likhna padta!"</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Column Selection</h3>
+    <pre class="src">print(df["name"])             # ek column → Series
+print(df[["name", "marks"]])  # do columns → DataFrame (do brackets!)</pre>
+    <pre class="out">0      Amit
+1     Priya
+2     Rahul
+3     Sneha
+4    Vikram
+Name: name, dtype: object</pre>
+    <pre class="out">     name  marks
+0    Amit     85
+1   Priya     92
+2   Rahul     78
+3   Sneha     88
+4  Vikram     95</pre>
+    <p>📌 <b>Double bracket = DataFrame</b>, single = Series. Ye difference interview mein bhi poocha jata hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – loc aur iloc</h3>
+    <pre class="src">print(df.loc[0])               # label 0 wali poori row
+print(df.loc[2, "name"])       # row 2 ka name
+print(df.iloc[1, 3])           # position (row 1, col 3) → marks
+print(df.loc[0:2, ["name", "marks"]])</pre>
+    <pre class="out">name       Amit
+age         21
+city      Delhi
+marks       85
+Name: 0, dtype: object
+Rahul
+92
+    name  marks
+0   Amit     85
+1  Priya     92
+2  Rahul     78</pre>
+  </div>
+
+  <div class="card"><h3>Demo 7 – Adding &amp; Dropping Columns</h3>
+    <pre class="src">df["result"] = df["marks"] >= 85     # boolean column
+df["college"] = "IIT Delhi"          # same value har row mein
+print(df)
+
+df.drop("college", axis=1, inplace=True)   # column hatao
+print(df.shape)</pre>
+    <pre class="out">     name  age    city  marks  result    college
+0    Amit   21   Delhi     85   False  IIT Delhi
+1   Priya   20  Mumbai     92    True  IIT Delhi
+2   Rahul   22   Delhi     78   False  IIT Delhi
+3   Sneha   21    Pune     88    True  IIT Delhi
+4  Vikram   23  Mumbai     95    True  IIT Delhi
+(5, 4)</pre>
+    <div class="speak">"<code>axis=1</code> ka matlab 'column hatao' (axis=0 hota toh row jata). <code>inplace=True</code> matlab seedha usi table mein badlav — save karne ki zaroorat nahi. Result column dekho — comparison lagate hi True/False khud aa gaya. Ye hi kal filtering ka base banega!"</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Series aur List mein kya farak?</td><td>Series mein <b>index labels</b> + pandas ke ready-made functions</td></tr>
+      <tr><td>2</td><td>dict se DataFrame kaise banta hai?</td><td>Keys → column names, values → column data</td></tr>
+      <tr><td>3</td><td><code>df["marks"]</code> kya deta hai — Series ya DataFrame?</td><td>Series (single bracket). DataFrame chahiye toh double bracket</td></tr>
+      <tr><td>4</td><td>loc aur iloc mein farak?</td><td>loc = <b>label</b> se, iloc = <b>position</b> (counting) se</td></tr>
+      <tr><td>5</td><td><code>drop(..., axis=1)</code> mein 1 kyu?</td><td>axis=1 = columns ki taraf; axis=0 = rows</td></tr>
+      <tr><td>6</td><td><code>info()</code> sabse pehle kyu chalate hain?</td><td>Data ka size, types aur missing values ka quick check-up</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:55%">Code</th><th>Answer</th></tr>
+      <tr><td><code>df.shape</code> (5 rows, 4 columns)</td><td><code>(5, 4)</code></td></tr>
+      <tr><td><code>df["marks"].mean()</code></td><td><code>87.6</code></td></tr>
+      <tr><td><code>df.head(2)</code></td><td>Pehli 2 rows</td></tr>
+      <tr><td><code>df.loc[4, "city"]</code></td><td><code>'Mumbai'</code></td></tr>
+      <tr><td><code>df["age"].max()</code> − <code>df["age"].min()</code></td><td><code>3</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:48%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>pd.read_csv("students.csv")</code> → FileNotFoundError</td><td>File ya toh isi folder mein nahi hai, ya naam/spelling galat hai</td></tr>
+      <tr><td><code>df.name</code> ke bajaye <code>df["my col"]</code></td><td>Space wale column names bracket syntax se hi milte hain</td></tr>
+      <tr><td><code>df.drop("college")</code></td><td>Axis batana zaroori: <code>df.drop("college", axis=1)</code> warna row dhundega</td></tr>
+      <tr><td><code>df.loc[1, 3]</code></td><td>loc ko label chahiye — position ke liye <code>df.iloc[1, 3]</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 33 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is pandas?</td><td>A Python library for data manipulation and analysis using labeled tables.</td></tr>
+      <tr><td>2</td><td>Series vs DataFrame?</td><td>Series = one labeled column (1D); DataFrame = full table (2D) of rows and columns.</td></tr>
+      <tr><td>3</td><td>What does read_csv do?</td><td>Reads a CSV file and loads it into a DataFrame.</td></tr>
+      <tr><td>4</td><td>Use of df.info()?</td><td>Shows row count, column names, non-null counts and data types.</td></tr>
+      <tr><td>5</td><td>Use of df.describe()?</td><td>Gives summary statistics (count, mean, std, min, quartiles, max) of numeric columns.</td></tr>
+      <tr><td>6</td><td>How do you add a column?</td><td><code>df["new_col"] = values_or_formula</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: Dict se DataFrame — 3 players, runs
+data = {"player": ["Rohit", "Virat", "Dhoni"],
+        "runs": [48, 73, 55]}
+df = pd.DataFrame(data)
+print(df)
+
+# Q2: Runs column ka mean, max
+print(df["runs"].mean())    # 58.66...
+print(df["runs"].max())     # 73
+
+# Q3: 50+ runs wali rows (preview of filtering)
+print(df[df["runs"] > 50])
+
+# Q4: sirf player aur runs — loc se
+print(df.loc[:, ["player", "runs"]])</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Notepad mein <code>friends.csv</code> banao (name, age, city — 5 rows) → read karo → <code>head()</code>, <code>info()</code>, <code>shape</code> print karo.</li>
+      <li>5 cricketers ki runs ki Series banao (names as index) — sabse zyada runs print karo.</li>
+      <li>students.csv mein <code>percent</code> column add karo: <code>df["percent"] = df["marks"]</code> (marks hi percent maan lo) aur phir uska mean.</li>
+      <li><code>age</code> column drop karo aur final columns print karo.</li>
+      <li>3rd row ka name <b>donO tarike</b> se nikalo — <code>loc</code> aur <code>iloc</code> dono se.</li>
+      <li><b>Bonus:</b> <code>describe()</code> ka output dekh ke 3 lines mein likho — "is class ka data kaisa hai?"</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">import pandas as pd
+
+# 1. friends.csv check-up
+df = pd.read_csv("friends.csv")
+print(df.head(), df.info(), df.shape)
+
+# 2. Cricketers Series
+runs = pd.Series([85, 92, 78, 101, 66],
+                 index=["Rohit", "Virat", "Dhoni", "Sehwag", "Gill"])
+print("Highest:", runs.max())
+
+# 3. percent column
+students = pd.read_csv("students.csv")
+students["percent"] = students["marks"]
+print(students["percent"].mean())
+
+# 4. age drop
+students.drop("age", axis=1, inplace=True)
+print(students.columns)
+
+# 5. loc vs iloc (3rd row = index 2)
+print(students.loc[2, "name"])
+print(students.iloc[2, 0])</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>pip install pandas</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Series with custom index</span></label>
+    <label><input type="checkbox" data-id="c3"><span>DataFrame from dict</span></label>
+    <label><input type="checkbox" data-id="c4"><span>CSV file banayi + read_csv</span></label>
+    <label><input type="checkbox" data-id="c5"><span>head() / tail()</span></label>
+    <label><input type="checkbox" data-id="c6"><span>info() padhna</span></label>
+    <label><input type="checkbox" data-id="c7"><span>describe() padhna</span></label>
+    <label><input type="checkbox" data-id="c8"><span>Single vs double bracket selection</span></label>
+    <label><input type="checkbox" data-id="c9"><span>loc / iloc</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Column add + drop</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Student Test + Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> CSV file Notepad mein hi banwao — Excel se bachao (Excel extra rows/chhupi cheezein add kar deta hai jo confuse karti hain).</div>
+  <div class="tip"><b>2.</b> Har demo ke baad <code>df.shape</code> print karwao — rows/columns ka number aankhon ke saamne rehna chahiye.</div>
+  <div class="tip"><b>3.</b> Single vs double bracket wala demo zaroor karwao — <code>type(df["name"])</code> vs <code>type(df[["name"]])</code> print karo.</div>
+  <div class="tip"><b>4.</b> describe() ka output ek-ek line padh ke samjhao (25% = quartile kya hota hai) — ye aaj sirf pehchan hai, gehraai baad mein.</div>
+  <div class="tip"><b>5.</b> Kal missing data (NaN) hai — aaj teaser do: "agar students.csv mein koi marks likha hi na ho toh? Kal wahi problem solve karenge."</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day32.html"><span class="dir">← PREV</span>Day 32: NumPy Advanced (Broadcasting, Masking, Random)</a>
+    <a href="day34.html"><span class="dir">NEXT →</span>Day 34: Pandas Advanced (Cleaning, groupby, merge)</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 33 of 45 • Kal data cleaning ki asli class 🔥</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d33-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

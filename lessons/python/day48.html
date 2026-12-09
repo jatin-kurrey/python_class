@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 48 — Closures, First-Class Functions &amp; scope (LEGB) | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day48.html">Day 48</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 48 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 48</div>
+    <h1>Closures, First-Class Functions &amp; scope (LEGB)</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🧠 Advanced Track — Phase 9</span>
+      <span class="chip">🎯 Functions as objects + closures + LEGB</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–8 min</td><td>Day 47 recap — lambda ek object hai, sach mein?</td><td>Discussion</td></tr>
+    <tr><td>8–22 min</td><td>First-Class Functions — functions ko data ki tarah use karna</td><td>Live coding</td></tr>
+    <tr><td>22–38 min</td><td>Nested functions + function returning function</td><td>Live coding</td></tr>
+    <tr><td>38–55 min</td><td>Closures — function + uska backpack 🎒</td><td>Board + Demo</td></tr>
+    <tr><td>55–70 min</td><td>LEGB rule — Python variable kahan dhoondhta hai</td><td>Board + Demo</td></tr>
+    <tr><td>70–78 min</td><td><code>global</code> vs <code>nonlocal</code> — variable ko modify karna</td><td>Live coding</td></tr>
+    <tr><td>Last 5 min</td><td>Test + Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: First-Class Functions — Functions bhi "cheez" hain 📦</h3>
+    <div class="speak">"Python mein function koi special VIP nahi hai — wo bhi ek <b>object</b> hai, bilkul number ya string jaisa. Number ko variable mein daal sakte ho? Function ko bhi. Number ko list mein rakh sakte ho? Function ko bhi. Number ko doosre function ko de sakte ho? Function ko bhi! Jab koi language functions ko aise treat karti hai, hum kehte hain — <b>functions are first-class citizens</b>."</div>
+    <p>Board pe 4 powers likho: function ko (1) variable mein assign, (2) argument mein pass, (3) return karo, (4) data structure mein store karo.</p>
+    <div class="warn">⚠️ Sabse common confusion: <code>shout</code> vs <code>shout()</code>. Bina brackets = function ka <b>address</b> (khud function). Brackets ke saath = usko <b>chalane</b> ka order. Ye aaj ke poore lesson ki jaan hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Nested Functions — Ghar ke Andar Kamra 🏠</h3>
+    <div class="speak">"Ek function ke andar hum doosra function likh sakte hain — jaise ghar ke andar ek kamra. Andar wala kamra (inner function) bahar se direct nahi dikhta — usko pahunchane ka ek hi rasta hai: bahar wala function usko <b>return</b> kar de."</div>
+    <p>Ye pattern hi closures aur decorators (Day 49-50) ki neev hai — isko aaj pakka karo.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Closure — Function apna Backpack le ke ghoomta hai 🎒</h3>
+    <div class="speak">"Jab inner function apne bahar wale function ke variables ko yaad rakhta hai — aur bahar wala function khatam hone ke <b>baad bhi</b> — toh us pair ko <b>closure</b> kehte hain. Socho inner function ek school bag le ke nikla: bag mein uske bachpan ke notebooks (enclosing ke variables) hain. Ghar (outer function) toh band ho gaya, par bag uske paas hai — notebooks har waqt available!"</div>
+    <p>Technical definition board pe: <b>A closure is an inner function that remembers the variables of the outer function even after the outer function has finished executing.</b></p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Closures ki Asli Power — Factory Pattern 🏭</h3>
+    <div class="speak">"Ek hi function se kai alag-alag ready-made functions bana sakte ho. <code>multiplier(2)</code> se double banega, <code>multiplier(3)</code> se triple — har ek apna apna <code>n</code> apne backpack mein le ke chalta hai. Ek machine se custom machines banane ka idea — yahi closures ki asli power hai."</div>
+    <div class="tip">💡 <code>double.__closure__[0].cell_contents</code> se student ko backpack ke andar jhaankna sikhao — dekhenge ki <code>2</code> sach mein wahan pada hai. Ye demo sabse zyada "wow" deta hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: LEGB — Python ka Search Order 🏙️</h3>
+    <div class="speak">"Tum apni pens kho do toh kahan dhoondhte ho? Pehle apni <b>jeb</b> (Local), phir apne kamre ka bag (Enclosing), phir ghar ka drawyer (Global), aur aakhri mein dukaan se nayi khareedte ho (Built-in). Python bhi variable dhoondhte waqt bilkul isi order mein chalta hai — <b>L → E → G → B</b> — aur jahan pehli baar mila, wahin ruk gaya."</div>
+    <ul>
+      <li><b>L — Local:</b> current function ke andar</li>
+      <li><b>E — Enclosing:</b> bahar wale function ke andar</li>
+      <li><b>G — Global:</b> file ke top level pe</li>
+      <li><b>B — Built-in:</b> Python ke paas pehle se — <code>len</code>, <code>print</code>, <code>range</code></li>
+    </ul>
+    <div class="warn">⚠️ LEGB <b>padhne</b> ke liye hai, likhne ke liye nahi — Python variable ko modify nahi karega, sirf dhoundhega. Modify karne ke liye <code>global</code> ya <code>nonlocal</code> keyword chahiye.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: global vs nonlocal — Permission Slip ✍️</h3>
+    <div class="speak">"Agar function ke andar global variable ko <b>badalna</b> hai, toh Python ko permission slip deni padti hai — <code>global balance</code> likho. Aur agar enclosing (beech wale) function ka variable badalna hai toh <code>nonlocal</code> likho. Bina slip ke Python naya <b>local variable</b> bana dega aur tumhe lagega ki kaam ho gaya — par asli variable wahi purana rahega!"</div>
+    <p>Ye "silent new variable" bug aage chal ke sabse zyada pareshan karega — aaj hi dikhao.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>First-Class Functions:</b> Functions are treated like any other value — they can be assigned to variables, passed as arguments, and returned from other functions.</li>
+      <li><b>Nested Function:</b> A function defined inside another function; it is visible only inside the outer function.</li>
+      <li><b>Closure:</b> An inner function that remembers the variables of its enclosing scope even after the outer function has finished executing.</li>
+      <li><b>LEGB Rule:</b> Python's order of searching for a name — Local → Enclosing → Global → Built-in.</li>
+      <li><b>nonlocal:</b> Keyword that lets an inner function modify a variable of its enclosing function.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. LEGB Search Ladder (board diagram)</h3>
+    <pre class="src">Built-in   ← sabse aakhri (len, print, range...)
+Global     ← file ke top level
+Enclosing  ← bahar wale function ke andar
+Local      ← current function ke andar   ← sabse pehle yahan dhoondhta hai</pre>
+    <p>Arrow upar ki taraf draw karo — search <b>neeche se upar</b> jata hai, pehli mili variable wahi final.</p>
+  </div>
+
+  <div class="card">
+    <h3>C. Function Reference vs Function Call</h3>
+    <table>
+      <tr><th>Likha</th><th>Matlab</th><th>Kab use</th></tr>
+      <tr><td><code>shout</code></td><td>Function ka reference — "ye raha function"</td><td>Pass karna, assign karna, return karna</td></tr>
+      <tr><td><code>shout()</code></td><td>Function ko chalane ka order</td><td>Jab output chahiye</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. global vs nonlocal — Ek Line Table</h3>
+    <table>
+      <tr><th>Keyword</th><th>Kiska variable badalta hai</th><th>Kahan likhte hain</th></tr>
+      <tr><td><code>global</code></td><td>File-level (Global) variable</td><td>Us function ke andar, use se pehle</td></tr>
+      <tr><td><code>nonlocal</code></td><td>Enclosing function ka variable</td><td>Inner function ke andar</td></tr>
+      <tr><td>(kuch nahi)</td><td>Sirf padhna — sab scopes se padh sakta hai</td><td>—</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — file: <code>day48.py</code></p>
+
+  <div class="card"><h3>Demo 1 – Functions as Objects 📦</h3>
+    <pre class="src">def shout(text):
+    return text.upper() + "!"
+
+def whisper(text):
+    return text.lower() + "."
+
+speak = shout            # function ko variable mein daala — brackets NAHI
+print(speak("hello"))
+
+# function ko argument ki tarah pass karna
+def announce(style, msg):
+    return style(msg)
+
+print(announce(shout, "python rocks"))
+print(announce(whisper, "PYTHON ROCKS"))
+
+# list mein functions rakhna
+for f in [shout, whisper]:
+    print(f("PyHero"))</pre>
+    <div class="out">HELLO!<br>PYTHON ROCKS!<br>python rocks.<br>PYHERO!<br>pyhero.</div>
+    <p>Ek function <code>announce</code> ko kis function se bolna hai — ye decide karne ka power diya gaya. Yahi "passing behavior" hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Function Returning Function 🏠</h3>
+    <pre class="src">def make_greeter(greeting):
+    def greet(name):
+        return greeting + ", " + name + "!"
+    return greet            # inner function ko wapas bheja
+
+hello_maker = make_greeter("Hello")
+namaste_maker = make_greeter("Namaste")
+
+print(hello_maker("Rahul"))
+print(namaste_maker("Priya"))</pre>
+    <div class="out">Hello, Rahul!<br>Namaste, Priya!</div>
+    <p><code>make_greeter</code> toh kab ka khatam ho chuka — phir bhi <code>hello_maker</code> ko "Hello" yaad hai. Abhi bas seed dekho, agle demo mein asli dikhawa.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Closure + Backpack Mein Jhaankna 🎒</h3>
+    <pre class="src">def multiplier(n):
+    def times(x):
+        return x * n        # n bahar ka variable hai — backpack mein aaya
+    return times
+
+double = multiplier(2)
+triple = multiplier(3)
+
+print(double(10), triple(10))
+
+# backpack ke andar kya hai? __closure__ se jhaanko
+print(double.__closure__[0].cell_contents)
+print(triple.__closure__[0].cell_contents)
+
+# turant call bhi kar sakte hain
+print(multiplier(5)(6))</pre>
+    <div class="out">20 30<br>2<br>3<br>30</div>
+    <div class="speak">"Dekho — <code>double</code> ke backpack mein <b>2</b> pada hai, <code>triple</code> mein <b>3</b>. Dono alag-alag closures hain, ek doosre se bikhri nahi karte."</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Closure Counter (nonlocal ke saath) 🔢</h3>
+    <pre class="src">def make_counter():
+    count = 0
+    def counter():
+        nonlocal count          # enclosing variable ko modify karne ki permission
+        count += 1
+        return count
+    return counter
+
+c1 = make_counter()
+c2 = make_counter()
+
+print(c1(), c1(), c1())
+print(c2())</pre>
+    <div class="out">1 2 3<br>1</div>
+    <p><code>c1</code> apna alag count rakh raha hai, <code>c2</code> apna — har closure ka apna private backpack. Bina class ke private state ban gaya!</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – LEGB Live 🏙️</h3>
+    <pre class="src">message = "Global message"
+
+def level1():
+    message = "Enclosing message"
+    def level2():
+        message = "Local message"
+        print("level2 dekha:", message)   # Local mila — wahin ruk gaya
+    level2()
+    print("level1 dekha:", message)       # iska Local nahi, isliye Enclosing
+level1()
+print("bahar dekha:", message)            # file level — Global
+print(len("python"))                       # len Built-in se aaya</pre>
+    <div class="out">level2 dekha: Local message<br>level1 dekha: Enclosing message<br>bahar dekha: Global message<br>6</div>
+    <p>Har level apna version dikha raha hai — kyunki teeno alag-alag variables hain. Ab agla demo unhe <b>badalne</b> ka dikhata hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – global keyword (aur uska trap) ⚠️</h3>
+    <pre class="src">balance = 1000
+
+def withdraw(amount):
+    global balance              # permission slip
+    balance = balance - amount
+    print("Withdraw ho gaya, naya balance:", balance)
+
+withdraw(400)
+print("Bahar balance:", balance)
+
+# TRAP: bina global ke likhte toh?
+def bad_withdraw(amount):
+    balance = balance - amount   # ❌ UnboundLocalError
+
+# bad_withdraw(100)  → UnboundLocalError: balance ko pehle set karo</pre>
+    <div class="out">Withdraw ho gaya, naya balance: 600<br>Bahar balance: 600</div>
+    <div class="warn">⚠️ Bina <code>global</code> ke assignment karne pe Python sochta hai "naya local variable bana raha hai" — par usi line pe padhne ki bhi koshish karta hai, isliye <code>UnboundLocalError</code>. Ye error ek baar screen pe dikhao.</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td><code>shout</code> aur <code>shout()</code> mein farq?</td><td>Pehla function ka reference (address), doosra usko call karne ka order</td></tr>
+      <tr><td>2</td><td>Closure kya hai ek line mein?</td><td>Inner function jo enclosing ke variables ko outer function ke khatam hone ke baad bhi yaad rakhta hai</td></tr>
+      <tr><td>3</td><td>LEGB ka full form?</td><td>Local → Enclosing → Global → Built-in — search ka order</td></tr>
+      <tr><td>4</td><td><code>nonlocal</code> kab chahiye?</td><td>Jab inner function ko enclosing function ke variable ko modify karna ho</td></tr>
+      <tr><td>5</td><td>Do closures ek variable share karte hain?</td><td>Nahi — har <code>make_counter()</code> jaisi call apna fresh backpack banati hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>f = print; f("hi")</code></td><td><code>hi</code> — print bhi ek object hai!</td></tr>
+      <tr><td><code>multiplier(10)(5)</code> (Demo 3 wala)</td><td><code>50</code></td></tr>
+      <tr><td>Counter demo: <code>c1()</code> 4 baar</td><td><code>1, 2, 3, 4</code> — state yaad rehti hai</td></tr>
+      <tr><td>LEGB: Local mein <code>x</code> nahi, Enclosing mein hai</td><td>Enclosing wali value use hogi</td></tr>
+      <tr><td><code>def f(): print(len)</code></td><td><code>&lt;built-in function len&gt;</code> — B level se mila</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Bug</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Bug / Fix</th></tr>
+      <tr><td><code>announce(shout(), "hi")</code></td><td>Brackets laga diye — ab <b>result</b> pass ho raha, function nahi. <code>announce(shout, "hi")</code></td></tr>
+      <tr><td>Inner function mein <code>count += 1</code>, bina <code>nonlocal</code></td><td><code>UnboundLocalError</code> — <code>nonlocal count</code> add karo</td></tr>
+      <tr><td><code>def outer(): def inner(): ...</code> phir bahar <code>inner()</code></td><td><code>NameError</code> — inner bahar se visible nahi; outer ko return karna padta hai</td></tr>
+      <tr><td><code>return greet</code> ki jagah <code>return greet()</code></td><td>Function chal ke uska result return ho jayega — closure nahi banega</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 48 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory + Output — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>First-class functions ka matlab?</td><td>Functions can be assigned, passed as arguments, returned, and stored — like any other value.</td></tr>
+      <tr><td>2</td><td>Closure ki definition likho</td><td>An inner function that remembers variables of its enclosing scope after the outer function finishes.</td></tr>
+      <tr><td>3</td><td>LEGB ke chaaron levels likho</td><td>Local → Enclosing → Global → Built-in.</td></tr>
+      <tr><td>4</td><td><code>global</code> vs <code>nonlocal</code>?</td><td><code>global</code> file-level variable modify karta hai; <code>nonlocal</code> enclosing function ka.</td></tr>
+      <tr><td>5</td><td><code>double.__closure__[0].cell_contents</code> kya dikhata hai?</td><td>Closure ke backpack (cell) mein stored variable ki value — jaise <code>2</code>.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Question — Solution</h3>
+    <p><b>Q:</b> Closure factory likho jo <b>discount functions</b> banaye — <code>discount(10)</code> 10% kaat de.</p>
+    <pre class="src">def discount(percent):
+    def apply(price):
+        return price - (price * percent / 100)
+    return apply
+
+ten_off = discount(10)
+quarter_off = discount(25)
+
+print(ten_off(500))
+print(quarter_off(500))</pre>
+    <div class="out">450.0<br>375.0</div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek closure factory <code>make_adder(n)</code> likho — <code>add5 = make_adder(5)</code> phir <code>add5(3)</code> → <code>8</code> de.</li>
+      <li>Closure counter ko <b>reset</b> wala function bhi do — <code>make_counter()</code> ek tuple <code>(counter, reset)</code> return kare, dono same <code>count</code> share karein.</li>
+      <li>LEGB demo khud likho: Global, Enclosing, Local — teeno mein <code>city</code> naam ka variable ho, aur teeno values print karwao teeno levels se.</li>
+      <li>Functions ki list <code>[str.upper, str.lower, str.title]</code> pe loop chala ke ek string ke teen versions print karo (functions as data).</li>
+      <li><b>Bonus (challenging):</b> <code>make_bank_account()</code> closure likho jo private <code>balance</code> rakhe aur <code>deposit</code>, <code>withdraw</code>, <code>check</code> teen functions return kare — bahar se balance ko directly chhoo na paye koi. Ye mini-OOP hai, bina class ke!</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. make_adder
+def make_adder(n):
+    return lambda x: x + n      # lambda bhi closure hi hai!
+add5 = make_adder(5)
+print(add5(3))                  # 8
+
+# 2. Counter + reset
+def make_counter():
+    count = 0
+    def counter():
+        nonlocal count
+        count += 1
+        return count
+    def reset():
+        nonlocal count
+        count = 0
+        return count
+    return counter, reset
+up, down = make_counter()
+print(up(), up(), down())       # 1 2 0
+
+# 3. LEGB city demo
+city = "Global: India"
+def outer():
+    city = "Enclosing: Mumbai"
+    def inner():
+        city = "Local: Dadar"
+        print("inner:", city)
+    inner()
+    print("outer:", city)
+outer()
+print("file:", city)
+
+# 4. Functions as data
+text = "pyhero python"
+for f in [str.upper, str.lower, str.title]:
+    print(f(text))
+# PYHERO PYTHON / pyhero python / Pyhero Python
+
+# 5. Bonus: bank account closure
+def make_bank_account(start=0):
+    balance = start
+    def deposit(amt):
+        nonlocal balance
+        balance += amt
+        return balance
+    def withdraw(amt):
+        nonlocal balance
+        if amt &gt; balance:
+            return "Insufficient funds"
+        balance -= amt
+        return balance
+    def check():
+        return balance
+    return deposit, withdraw, check
+
+dep, wd, chk = make_bank_account(100)
+print(dep(500))     # 600
+print(wd(200))      # 400
+print(chk())        # 400</pre>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>First-class functions ke 4 powers board pe likhwaye</span></label>
+    <label><input type="checkbox" data-id="c2"><span>shout vs shout() ka farq demo se clear kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Closure backpack analogy + __closure__ jhaank dikhaya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>LEGB ladder board pe banaya aur Demo 5 chalaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>global/nonlocal aur UnboundLocalError trap dikhaya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student test + homework de diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Aaj ka lesson kal ke decorators ka <b>direct foundation</b> hai — agar koi student closure pe atka hai, toh aage mat badho. Decorator = closure jo function accept karta hai.</div>
+  <div class="tip"><b>2.</b> <code>__closure__[0].cell_contents</code> ka demo sabse yaadgar hota hai — "backpack khol ke dekho" moment. Ek student se khud karwao.</div>
+  <div class="tip"><b>3.</b> LEGB ko kahani se padhwao (jeb → bag → drawyer → dukaan) — rote learning se zyada time tikta hai. Phir har naye example pe levels poochte jao.</div>
+  <div class="tip"><b>4.</b> Demo 6 ka UnboundLocalError ek baar live dikhana zaroori hai — ye error students ko bahut baad tak pareshan karta hai, pehle dikha do toh dar hi khatam ho jata hai.</div>
+  <div class="tip"><b>5.</b> Bonus homework (bank account) unhe do jo tez hain — "bina class ke private data" wala twist unka dimag ghuma dega, aur Day 51 (OOP) mein yahi wapas aayega.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day47.html"><span class="dir">← PREV</span>Day 47: Lambda Functions, map(), filter(), reduce()</a>
+    <a href="day49.html"><span class="dir">NEXT →</span>Day 49: Decorators — Function Wrappers, @syntax, functools.wraps</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 48 of 90 • Kal decorators ka @ magic bolna 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d48-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

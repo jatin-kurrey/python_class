@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 1 — C++ Introduction, Compiler aur Setup (g++/VS Code) | PyHero C++</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=cpp">C++ Course</a>
+  <a class="link active" href="day1.html">Day 1</a>
+  <span class="spacer"></span>
+  <span class="pill">C++ • Day 1 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 1</div>
+    <h1>C++ Introduction, Compiler aur Setup (g++/VS Code)</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🧑‍🎓 Beginner (zero se)</span>
+      <span class="chip">🎯 Pehla C++ program compile + run</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>C++ kya hai? Kahan use hota hai?</td><td>Discussion</td></tr>
+    <tr><td>10–20 min</td><td>Compiler kya hota hai — C++ vs Python</td><td>Board + Discussion</td></tr>
+    <tr><td>20–35 min</td><td>Setup: g++ install + VS Code</td><td>Live setup</td></tr>
+    <tr><td>35–50 min</td><td>Pehla program — <code>day1.cpp</code> ka anatomy</td><td>Live coding</td></tr>
+    <tr><td>50–65 min</td><td>Compile + Run — terminal commands</td><td>Live demo</td></tr>
+    <tr><td>65–75 min</td><td><code>cout</code> ke variations + Comments</td><td>Live coding</td></tr>
+    <tr><td>75–85 min</td><td>Common Errors + Student Practice</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: C++ kya hai aur kyu powerful hai?</h3>
+    <div class="speak">"Socho C++ ek <b>race car</b> hai aur Python ek <b>comfortable family car</b>. Family car aasan hai chalana, race car tez hai lekin usse handle karna seekhna padta hai. Games, operating systems, browsers (Chrome), bank systems — jahan <b>speed</b> chahiye, wahan C++ chalta hai."</div>
+    <p><b>Where is C++ used?</b> Game engines (Unreal Engine), Operating Systems (Windows ke core parts), Browsers, Embedded systems (ATM, washing machine ke chips), Competitive programming.</p>
+    <p>👉 Ye line zaroor bolna: "C++ 1979 mein Bjarne Stroustrup ne banaya tha — 'C with Classes' se start hua. Aaj bhi DSA aur interviews mein C++ sabse zyada use hoti hai."</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Compiler — Patrakar (Translator) Analogy</h3>
+    <div class="speak">"Computer ko sirf ek language aati hai — <b>machine code</b> (0 aur 1). Tum C++ mein likhoge, wo samajh nahi payega. Toh beech mein ek <b>translator</b> chahiye — usi ko <b>compiler</b> kehte hain. Jaise ek letter Hindi mein likho, translator use English mein translate karta hai, phir company wale padh lete hain — waise compiler tumhara C++ code machine code mein badalta hai, phir computer usse chala pata hai."</div>
+    <p><b>Python vs C++ ka sabse bada difference yahin hai:</b></p>
+    <ul>
+      <li><b>Python — interpreted:</b> Bhashadhar saath mein baitha hai, line-by-line turant translate karta hai (thoda slow, lekin turant result).</li>
+      <li><b>C++ — compiled:</b> Poora letter pehle translate ho jata hai (compile), phir ek baar mein chalta hai (bahut fast).</li>
+    </ul>
+    <div class="tip">💡 Isi liye C++ mein ek extra step aata hai: <b>pehle compile karo, phir run karo</b>. Python mein sirf run hota tha. Ye step students ko confuse karta hai — pehle hi din clear kar do.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Setup — g++ aur VS Code</h3>
+    <ul>
+      <li><b>Windows:</b> MinGW-w64 install karo → <code>g++</code> PATH mein hona chahiye</li>
+      <li><b>Mac:</b> Terminal mein <code>xcode-select --install</code> → <code>clang++</code>/g++ mil jayega</li>
+      <li><b>Linux:</b> <code>sudo apt install g++</code></li>
+      <li><b>Editor:</b> VS Code + <b>C/C++ extension</b> (Microsoft wala)</li>
+      <li>Nayi file: <code>day1.cpp</code> → <b>C++ file ka extension .cpp hota hai</b> (c-plus-plus)</li>
+    </ul>
+    <div class="warn">⚠️ Check karne ka command: terminal mein <code>g++ --version</code> chalao. Version number dikhe toh setup sahi hai. Error aaye toh PATH problem hai — sabse pehle yahi fix karwao.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Pehla Program — Har Line Ka Matlab</h3>
+    <div class="speak">"Ye program ek <b>daawat ka invitation card</b> jaisa hai — har line ka ek fixed kaam hai, format fix hai. Format bigda toh mehman (compiler) entry nahi lega."</div>
+    <ul>
+      <li><code>#include &lt;iostream&gt;</code> → "<b>input-output ka toolbox le aao</b>" — <code>cout</code> isi mein hai</li>
+      <li><code>using namespace std;</code> → "<b>std:: likhne ki zaroorat khatam</b>" — shortcut</li>
+      <li><code>int main()</code> → "<b>program ki entry gate</b>" — execution yahin se start hota hai</li>
+      <li><code>cout &lt;&lt; ...</code> → screen pe output bhejna</li>
+      <li><code>return 0;</code> → "<b>kaam poora hua, bina problem ke</b>" — 0 = success</li>
+      <li><code>{ }</code> → main function ki <b>boundaries</b> — body isi ke andar</li>
+    </ul>
+    <p>👉 <code>&lt;&lt;</code> ko "insertion operator" bolte hain — socho ye ek <b>conveyor belt</b> hai jo data screen ki taraf bhej raha hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Semicolon — Full Stop 🛑</h3>
+    <div class="speak">"C++ mein har statement ke end pe <b>semicolon (;)</b> hota hai — jaise Hindi sentence ke end pe <b>poorna viram (|)</b> lagta hai. Bhool gaye toh compiler turant rok dega: <b>error</b>."</div>
+    <div class="warn">⚠️ Ye beginners ki #1 galti hai. Jaan boojh ke ek demo mein semicolon hatao aur compiler ka error dikhao — students ko error se darr nahi, dosti honi chahiye.</div>
+    <p>👉 Note karo: <code>#include</code> aur <code>int main()</code> ke baad semicolon <b>nahi</b> lagta — kyunki wo statements nahi, declarations/directives hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Comments — Aapke Liye, Computer Ke Liye Nahi</h3>
+    <div class="speak">"Comment wo lines hain jo compiler <b>bilkul ignore</b> karta hai. Ye sirf insaano ke liye hain — jaise notebook ke margin mein pencil se likhe notes. Exam mein teacher padhti hai, answer sheet checker machine nahi — same concept."</div>
+    <ul>
+      <li><code>//</code> → single line comment</li>
+      <li><code>/* ... */</code> → multi-line comment</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Compile + Run — 3 Commands Yaad Karwao</h3>
+    <div class="speak">"Teen steps, jaise khana banane ka process: <b>samaan lo (write) → pakao (compile) → khao (run)</b>. File likho <code>day1.cpp</code>, phir <code>g++ day1.cpp -o day1</code> se pakao, phir <code>./day1</code> se khao."</div>
+    <p><b>-o ka matlab:</b> output file ka naam khud do. Nahi doge toh Unix/Mac pe <code>a.out</code> ban jayegi, Windows pe <code>a.exe</code>.</p>
+    <div class="tip">💡 <code>./day1</code> mein <code>./</code> ka matlab hai "<b>is hi folder mein</b>" — Windows pe bas <code>day1.exe</code> ya <code>.\day1</code> likhna padta hai. Ye platform difference board pe likh do.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>C++:</b> A high-level, compiled, general-purpose programming language known for speed and performance.</li>
+      <li><b>Compiler:</b> A program that converts source code (C++) into machine code before execution.</li>
+      <li><b>Source File:</b> The file containing C++ code, with extension <code>.cpp</code>.</li>
+      <li><b>cout:</b> Object used to print output on the screen (character output).</li>
+      <li><b>Comment:</b> A line ignored by the compiler, written to explain code.</li>
+      <li><b>main():</b> The entry point function where execution of every C++ program starts.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Compilation Pipeline (Board pe arrow diagram)</h3>
+    <p><code>day1.cpp</code> (source code) → <b>g++ compiler</b> → <code>day1</code>/<code>day1.exe</code> (machine code) → <b>Run</b> → Output on screen</p>
+    <p>Compare karo Python se: <code>day1.py</code> → <b>interpreter</b> → output (beech mein koi alag executable file nahi banti).</p>
+  </div>
+
+  <div class="card">
+    <h3>C. Program Anatomy (5 Parts)</h3>
+    <table>
+      <tr><th>Part</th><th>Kya Karta Hai</th><th>Semicolon?</th></tr>
+      <tr><td><code>#include &lt;iostream&gt;</code></td><td>Input-output library import</td><td>❌ Nahi</td></tr>
+      <tr><td><code>using namespace std;</code></td><td><code>std::</code> prefix hatata hai</td><td>✅ Haan</td></tr>
+      <tr><td><code>int main() { }</code></td><td>Entry point — execution yahin se</td><td>❌ Nahi (body ke <code>{ }</code>)</td></tr>
+      <tr><td><code>cout &lt;&lt; "text";</code></td><td>Output print karta hai</td><td>✅ Haan</td></tr>
+      <tr><td><code>return 0;</code></td><td>OS ko batata hai — success</td><td>✅ Haan</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Terminal Commands (Ratta nahi — samajh)</h3>
+    <table>
+      <tr><th>Command</th><th>Kya Karta Hai</th></tr>
+      <tr><td><code>g++ --version</code></td><td>Compiler installed hai ya nahi — check</td></tr>
+      <tr><td><code>g++ day1.cpp -o day1</code></td><td>Compile → executable file banao</td></tr>
+      <tr><td><code>./day1</code> (Win: <code>.\day1</code>)</td><td>Program run karo</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – First Program (poora structure likhwao)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "Hello, World!" &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Hello, World!</div>
+    <p>👉 Har line pe ruk ke poocho: "ye line kya kar rahi hai?" Jo jawab na de paye, wahi concept dobara samjhao.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – cout ke Variations (chaining + numbers)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "PyHero" &lt;&lt; " C++" &lt;&lt; endl;
+    cout &lt;&lt; 100 &lt;&lt; endl;
+    cout &lt;&lt; 10 + 20 &lt;&lt; endl;
+    cout &lt;&lt; "Score: " &lt;&lt; 95 &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">PyHero C++<br>100<br>30<br>Score: 95</div>
+    <p><b>Point out karo:</b> <code>10 + 20</code> quotes mein nahi hai → compiler ne <b>calculate</b> karke 30 print kiya. Quotes mein hota toh "10 + 20" hi print hota.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – endl vs \n (dono ka kaam same)</h3>
+    <pre class="src">cout &lt;&lt; "Line 1" &lt;&lt; endl;
+cout &lt;&lt; "Line 2\n";
+cout &lt;&lt; "Line 3\n";</pre>
+    <div class="out">Line 1<br>Line 2<br>Line 3</div>
+    <p><b>Bolna:</b> "dono new line dete hain. <code>endl</code> lamba hai lekin readable, <code>\n</code> chhota hai. Abhi ke liye jo yaad rahe wo use karo."</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Comments (compiler ignore karta hai)</h3>
+    <pre class="src">// ye single line comment hai
+/* ye multi-line
+   comment hai */
+cout &lt;&lt; "Comments compiler ko dikhte hi nahi" &lt;&lt; endl;</pre>
+    <div class="out">Comments compiler ko dikhte hi nahi</div>
+    <p>👉 Comment hatao aur wapas chalao — output <b>bilkul same</b>. Proof: comments execution ko affect nahi karte.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Compile + Run (terminal live dikhao)</h3>
+    <pre class="src">$ g++ --version
+$ g++ day1.cpp -o day1
+$ ./day1</pre>
+    <div class="out">g++ (Ubuntu 11.4.0) 11.4.0<br>(koi output nahi — matlab compile successful)<br>Hello, World!</div>
+    <div class="tip">💡 Compile ke baad folder mein <code>day1</code> (Mac/Linux) ya <code>day1.exe</code> (Windows) file dikha do — "ye machine code hai, isko tum padh nahi sakte lekin computer chala sakta hai."</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Missing Semicolon (jaan boojh ke error do)</h3>
+    <pre class="src">int main() {
+    cout &lt;&lt; "Hello"      // semicolon gayab!
+    return 0;
+}</pre>
+    <div class="out">error: expected ';' after expression<br>1 error generated.</div>
+    <div class="speak">"Dekho compiler tumhe <b>exact line number</b> ke saath bata raha hai kya galat hai. Error padhna seekho — error dushman nahi, guide hai."</div>
+  </div>
+
+  <div class="card"><h3>Program 1: Biodata Print Karo</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "Name: Rahul" &lt;&lt; endl;
+    cout &lt;&lt; "Class: 12" &lt;&lt; endl;
+    cout &lt;&lt; "City: Delhi" &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Name: Rahul<br>Class: 12<br>City: Delhi</div>
+  </div>
+
+  <div class="card"><h3>Program 2: Simple Letter Design (multiple &lt;&lt; ki power)</h3>
+    <pre class="src">cout &lt;&lt; "*****" &lt;&lt; endl;
+cout &lt;&lt; "PyHero" &lt;&lt; endl;
+cout &lt;&lt; "*****" &lt;&lt; endl;</pre>
+    <div class="out">*****<br>PyHero<br>*****</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Compiler kya karta hai?</td><td>C++ source code ko machine code mein convert karta hai, run hone se pehle</td></tr>
+      <tr><td>2</td><td>C++ aur Python mein sabse bada difference?</td><td>C++ compiled hai (pehle compile, phir run), Python interpreted (line-by-line)</td></tr>
+      <tr><td>3</td><td><code>int main()</code> kyu likhte hain?</td><td>Program execution yahin se start hota hai — ye entry point hai</td></tr>
+      <tr><td>4</td><td><code>return 0;</code> ka matlab?</td><td>Program successfully khatam hua — 0 = no error</td></tr>
+      <tr><td>5</td><td><code>#include &lt;iostream&gt;</code> ke bina kya hoga?</td><td><code>cout</code> milega hi nahi — compiler error dega</td></tr>
+      <tr><td>6</td><td>.py vs .cpp — extension ka farak kyu?</td><td>Extension compiler/OS ko batata hai ye kis language ki file hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>cout &lt;&lt; "10 + 20";</code></td><td><code>10 + 20</code> (quotes mein hai — text hi print hoga)</td></tr>
+      <tr><td><code>cout &lt;&lt; 10 + 20;</code></td><td><code>30</code> (quotes nahi — calculation hui)</td></tr>
+      <tr><td><code>cout &lt;&lt; "A" &lt;&lt; "B" &lt;&lt; endl;</code></td><td><code>AB</code> (chaining ek hi line mein)</td></tr>
+      <tr><td><code>Cout &lt;&lt; "Hi";</code></td><td>Error — C++ <b>case-sensitive</b> hai, <code>cout</code> chhota letter se</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>cout &lt;&lt; "Hello"</code> (no ;)</td><td>Semicolon missing → <code>expected ';'</code></td></tr>
+      <tr><td><code>cout &lt;&lt; Hello;</code></td><td>Quotes missing — compiler <code>Hello</code> ko naam samjhega jo exist nahi karta</td></tr>
+      <tr><td><code>#include &lt;iostream&gt;;</code></td><td>Include line pe semicolon nahi lagta</td></tr>
+      <tr><td><code>int main( { }</code></td><td>Bracket mismatch — <code>()</code> aur <code>{ }</code> dono poore chahiye</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 1 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is C++?</td><td>A high-level, compiled, general-purpose programming language used for speed-critical software like games and operating systems.</td></tr>
+      <tr><td>2</td><td>What is a compiler?</td><td>A program that converts source code into machine code before the program runs.</td></tr>
+      <tr><td>3</td><td>What is the entry point of a C++ program?</td><td>The <code>main()</code> function — execution starts from here.</td></tr>
+      <tr><td>4</td><td>What is the use of cout?</td><td>To print/display output on the screen, using the &lt;&lt; operator.</td></tr>
+      <tr><td>5</td><td>Why is return 0 written in main()?</td><td>It tells the operating system that the program ended successfully.</td></tr>
+      <tr><td>6</td><td>Compiled vs interpreted — one line difference?</td><td>Compiled code is translated fully before running (C++); interpreted code runs line-by-line (Python).</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">// Q1: Apna naam, class aur city print karo
+#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    cout &lt;&lt; "Name: Rahul" &lt;&lt; endl;
+    cout &lt;&lt; "Class: 12" &lt;&lt; endl;
+    cout &lt;&lt; "City: Delhi" &lt;&lt; endl;
+    return 0;
+}
+
+// Q2: Do numbers ka sum print karo (values code mein fixed)
+#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    cout &lt;&lt; "Sum: " &lt;&lt; 15 + 25 &lt;&lt; endl;
+    return 0;
+}
+
+// Q3: Apne naam ka pehla letter bade size mein print karo
+cout &lt;&lt; "RRRR" &lt;&lt; endl;
+cout &lt;&lt; "R  R" &lt;&lt; endl;
+cout &lt;&lt; "RRRR" &lt;&lt; endl;
+cout &lt;&lt; "R  R" &lt;&lt; endl;
+cout &lt;&lt; "R  R" &lt;&lt; endl;</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Apne computer pe <b>g++ setup karo</b> aur <code>g++ --version</code> ka output likh ke lao.</li>
+      <li>Ek program likho jo <b>5 lines mein apna introduction</b> print kare (naam, school, hobby, city, favourite subject).</li>
+      <li>Ek program likho jo <b>ek rectangle ka border</b> stars se print kare (kam se kam 4 lines).</li>
+      <li>Do numbers <code>a = 12</code>, <code>b = 5</code> le kar unka <b>sum, difference aur product</b> <code>cout</code> se print karo (abhi values code mein hi rakho).</li>
+      <li><b>Bonus:</b> Jaan boojh ke 3 alag-alag errors banao (semicolon missing, quote missing, <code>Cout</code> capital) — teeno ke compiler errors copy karke lao aur fix karke dikhao.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">// 3. Rectangle border
+#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    cout &lt;&lt; "******" &lt;&lt; endl;
+    cout &lt;&lt; "*    *" &lt;&lt; endl;
+    cout &lt;&lt; "*    *" &lt;&lt; endl;
+    cout &lt;&lt; "******" &lt;&lt; endl;
+    return 0;
+}
+
+// 4. Sum, difference, product
+#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int a = 12, b = 5;
+    cout &lt;&lt; "Sum: " &lt;&lt; a + b &lt;&lt; endl;
+    cout &lt;&lt; "Difference: " &lt;&lt; a - b &lt;&lt; endl;
+    cout &lt;&lt; "Product: " &lt;&lt; a * b &lt;&lt; endl;
+    return 0;
+}</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>g++ install karke version check kiya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>VS Code + C/C++ extension setup kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Pehla Hello World program khud likha</span></label>
+    <label><input type="checkbox" data-id="c4"><span>g++ se compile karke ./day1 se run kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Missing semicolon ka error khud dekha aur fix kiya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Comments ka demo khud try kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Day 1 pe sirf setup aur compile-run cycle pe focus karo — "code likhna" kal aayega. Jo student aaj <code>g++ day1.cpp -o day1</code> chala leta hai, wo course pass ho gaya.</div>
+  <div class="tip"><b>2.</b> Error message ko ek dost ki tarah padhwao: line number dekho → message padho → fix karo. Ye habit poore 30 days kaam aayegi.</div>
+  <div class="tip"><b>3.</b> Compiler vs interpreter wala translator analogy board pe chhodo — Day 21 (Big-O) tak kaam aayega.</div>
+  <div class="tip"><b>4.</b> Jo student ka setup fail ho, use pair karo kisi working student ke saath — setup issues pe 20 min se zyada mat gawao.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a class="disabled" href="day1.html"><span class="dir">← PREV</span>Course start</a>
+    <a href="day2.html"><span class="dir">NEXT →</span>Day 2: Variables, Data Types aur const</a>
+  </div>
+
+  <footer>🚀 PyHero • Day 1 of 30 • Kal variables ke dabbe kholne wale hain</footer>
+</div>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-cpp-d1-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

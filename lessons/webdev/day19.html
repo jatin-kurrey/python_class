@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 19 — localStorage aur State Management Basics | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day19.html">Day 19</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 19 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 19</div>
+    <h1>localStorage aur State Management Basics</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Intermediate (Day 13 objects zaroori)</span>
+      <span class="chip">🎯 Browser ki memory mein data save karna — refresh-proof</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Problem: refresh pe data gayab kyu hota hai?</td><td>Discussion + Demo</td></tr>
+    <tr><td>10–25 min</td><td><code>localStorage</code> — set, get, remove, clear</td><td>Live coding</td></tr>
+    <tr><td>25–40 min</td><td>Strings only rule — objects ko JSON se pack karna</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>State kya hai — variable vs state</td><td>Board + Discussion</td></tr>
+    <tr><td>55–75 min</td><td>State + localStorage pattern: load → update → save</td><td>Board + Code</td></tr>
+    <tr><td>75–85 min</td><td>Mini demo: dark mode yaad rakhne wala page</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Refresh ka dukh 😩</h3>
+    <div class="speak">"Aaj tak humne jitne bhi pages banaye — quiz app, form — ek baat common thi: page refresh karo, sab <b>gayab</b>. Score zero, form khali, theme wapas light. Kyu? Kyunki humara saara data <b>variable</b> mein tha, aur variable browser ki <b>temporary memory</b> mein rehta hai — page band, memory flush. Aaj hum data ko aisi jagah save karenge jo refresh aur band hone ke baad bhi tikti rahe."</div>
+    <p><b>Zaroori live demo:</b> console mein <code>let x = 5</code> likho, page refresh karo, phir <code>x</code> poocho — "x is not defined". Ye 30 second ka demo poore topic ka hook hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: localStorage — Sticky Notebook Analogy 📒</h3>
+    <div class="speak">"Variable socho <b>blackboard</b> pe likha hua — class khatam, poora mit gaya. localStorage socho <b>apni personal diary</b> — aaj likha, kal kholo, wahi likha milega. Aur ye diary tumhari hai: har website ki apni alag diary hoti hai — Netflix ki diary mein tumhare shows, Amazon ki diary mein tumhara cart. Ek website doosri ki diary nahi padh sakti — ye browser khud ensure karta hai."</div>
+    <p>Chaar basic commands — board pe likhwao:</p>
+    <pre class="src">localStorage.setItem("key", "value");  // likho
+localStorage.getItem("key");            // padho
+localStorage.removeItem("key");         // ek item mitao
+localStorage.clear();                   // poori diary saaf</pre>
+    <div class="warn">⚠️ Keys aur values <b>dono strings</b> hain. Number daalo, string mil jaayegi — agle step mein iska bada nuksaan dekhenge.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Strings Only — Jaadui Dabba Problem 🎭</h3>
+    <div class="speak">"Ab aaj ka pehla WOW-shock. <code>localStorage.setItem("score", 100)</code> karo, phir <code>getItem</code> se nikalo aur 5 se jodo. Jawab aayega <b>'1005'</b> — kyunki wapas jo mila wo number nahi, <b>string '100'</b> tha. Yaad hai Day 1 Python wala '10' + '20' = '1020'? Same jaadu yahan bhi hai! Solution bhi wala hi hai: <code>Number()</code> se convert karo."</div>
+    <p>Objects ke liye aur bhi interesting — object seedha save karo toh <b>"[object Object]"</b> string ban jaata hai, data loss. Fix: <code>JSON.stringify</code> se pack karo, <code>JSON.parse</code> se kholo. Kal Day 18 ka JSON yahan kaam aayega — ye connection clearly bolo.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: State kya hai? — Mood Board Analogy 🎨</h3>
+    <div class="speak">"Ab ek naya shabd — <b>state</b>. State matlab 'app ki is waqt ki halat'. Tumhara phone ka state hai: brightness kitni, kaunsa app khula, volume kitna. Tumhare page ka state hai: dark mode on hai ya nahi, quiz mein kaunsa question chal raha hai, score kitna. Jab bhi user kuch karta hai — button click, input type — <b>state badalti hai</b>, aur screen us state ke hisaab se render honi chahiye."</div>
+    <p><b>Variable vs state ka farak:</b> variable bas ek value hai. State wo value hai <b>jise UI reflect karta hai</b> aur jo user ke actions se badalti hai. Day 15 quiz app mein <code>currentQuestion</code> aur <code>score</code> — wahi state thi, naam us waqt nahi bola tha.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: The Golden Pattern — Load → Update → Save 💾</h3>
+    <div class="speak">"Ab aaj ka sabse important pattern — teen steps jo har persistent app ke peeche hain. <b>Step 1 Load:</b> page khulte hi localStorage se data uthao (na mile toh default). <b>Step 2 Update:</b> user action pe state variable badlo aur UI update karo. <b>Step 3 Save:</b> naya state wapas localStorage mein likho. Teeno steps ka order kabhi mat badalna — pehle save karke load karne wale students hamesha bug banate hain."</div>
+    <p>Ye pattern ek line mein: <code>load() → user action → update() → save()</code>. Demo 4 mein poora chalta hua dikhega.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Limits aur Safety — Diary ki Seemaayein 🚧</h3>
+    <div class="speak">"localStorage free hai lekin unlimited nahi — lagbhag <b>5 MB</b> tak. Isliye movies nahi, sirf chhota structured data: settings, cart, scores, tokens. Doosri baat — localStorage <b>synchronous</b> hai: padhne pe code ruk jaata hai, isliye bade data pe slow. Teesri — ye plain text hai, DevTools se koi bhi padh sakta hai, isliye <b>password kabhi nahi</b>. Sensitive cheezein server pe rehti hain, browser mein sirf chhoti keys."</div>
+    <div class="tip">🍬 SessionStorage ka ek line mein zikr karo: "same commands, bas diary browser band hone pe udd jaati hai — tab ke liye."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>localStorage:</b> Browser storage that saves key-value string pairs permanently across page reloads and browser restarts.</li>
+      <li><b>State:</b> The current condition of the application — the data that decides what the UI shows.</li>
+      <li><b>Persistence:</b> Data surviving after the page is closed or refreshed.</li>
+      <li><b>JSON.stringify / parse:</b> Converting an object to a JSON string, and back.</li>
+      <li><b>sessionStorage:</b> Same API as localStorage, but data clears when the tab closes.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. localStorage API Table</h3>
+    <table>
+      <tr><th>Command</th><th>Work</th><th>Return</th></tr>
+      <tr><td><code>setItem(k, v)</code></td><td>Key-value save karo</td><td><code>undefined</code></td></tr>
+      <tr><td><code>getItem(k)</code></td><td>Value padho</td><td>string ya <code>null</code></td></tr>
+      <tr><td><code>removeItem(k)</code></td><td>Ek key delete</td><td><code>undefined</code></td></tr>
+      <tr><td><code>clear()</code></td><td>Sab delete (sirf is site ka)</td><td><code>undefined</code></td></tr>
+      <tr><td><code>localStorage.length</code></td><td>Kitni keys saved hain</td><td>number</td></tr>
+    </table>
+    <p>👉 <code>getItem</code> missing key pe <code>""</code> nahi, <b><code>null</code></b> deta hai — check <code>if (value === null)</code> se karo.</p>
+  </div>
+
+  <div class="card">
+    <h3>C. Variable vs localStorage vs sessionStorage</h3>
+    <table>
+      <tr><th>Storage</th><th>Refresh pe</th><th>Browser band pe</th><th>Type</th></tr>
+      <tr><td>Variable</td><td>Gayab</td><td>Gayab</td><td>Koi bhi JS type</td></tr>
+      <tr><td>sessionStorage</td><td>Bacha rehta hai</td><td>Gayab (tab close)</td><td>Sirf string</td></tr>
+      <tr><td>localStorage</td><td>Bacha rehta hai</td><td>Bacha rehta hai</td><td>Sirf string</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Kab Save Karein — Timing Options</h3>
+    <table>
+      <tr><th>Trigger</th><th>Kab use karein</th><th>Example</th></tr>
+      <tr><td>Button click pe</td><td>Jab user control chahta ho</td><td>"Save" button, form submit</td></tr>
+      <tr><td>Har change pe (input event)</td><td>Auto-save wala feel</td><td>Notes app, draft message</td></tr>
+      <tr><td>Page chhodte waqt</td><td>Rare — aakhri chance</td><td><code>beforeunload</code> warning</td></tr>
+    </table>
+    <p>👉 Beginner rule: <b>button click pe save</b> — predictable aur debug karna aasan. Auto-save baad mein aayega.</p>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein browser console pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Basic set/get/remove</h3>
+    <pre class="src">localStorage.setItem("player", "Rohit");
+localStorage.setItem("level", "7");
+
+console.log(localStorage.getItem("player"));
+console.log(localStorage.getItem("level"));
+console.log(localStorage.getItem("password")); // kabhi set nahi kiya
+
+localStorage.removeItem("level");
+console.log(localStorage.getItem("level"));</pre>
+    <div class="out">Rohit<br>7<br>null<br>null</div>
+    <p>👉 Yahan refresh karwa ke dikhao — "player" abhi bhi hai. Yahi persistence ka pehla live proof hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Strings Only: do traps ek saath</h3>
+    <pre class="src">// Trap 1: number string ban jaata hai
+localStorage.setItem("score", 100);
+const score = localStorage.getItem("score");
+console.log(typeof score, score + 5);        // '1005' 😱
+console.log(Number(score) + 5);              // 105 ✅
+
+// Trap 2: object seedha save — data loss
+localStorage.setItem("user", { name: "Aman" });
+console.log(localStorage.getItem("user"));</pre>
+    <div class="out">string 1005<br>105<br>[object Object]</div>
+    <p>👉 Dono traps ek hi demo mein — students kabhi nahi bhoolenge. Fix agle demo mein.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Objects: JSON ke saath sahi tarika</h3>
+    <pre class="src">const user = { name: "Aman", visits: 3, themes: ["dark", "ocean"] };
+
+// save: pack karo
+localStorage.setItem("user", JSON.stringify(user));
+
+// load: kholo + default safety
+const loaded = JSON.parse(localStorage.getItem("user")) || { name: "Guest", visits: 0 };
+console.log(`${loaded.name} — ${loaded.visits} visits — ${loaded.themes[0]}`);</pre>
+    <div class="out">Aman — 3 visits — dark</div>
+    <div class="tip">🍬 <code>|| default</code> wala trick batao — agar key <code>null</code> hai toh parse crash karega, isliye fallback object ready rakho. Ye production pattern hai.</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Golden Pattern: visit counter (poora chalta hua)</h3>
+    <pre class="src">function loadVisits() {
+  return Number(localStorage.getItem("visits")) || 0;
+}
+function saveVisits(n) {
+  localStorage.setItem("visits", String(n));
+}
+
+let visits = loadVisits();      // 1. LOAD
+visits = visits + 1;            // 2. UPDATE
+saveVisits(visits);             // 3. SAVE
+console.log(`Ye tumhari visit #${visits} hai`);</pre>
+    <div class="out">Ye tumhari visit #1 hai<br>(refresh ke baad chalaya:)<br>Ye tumhari visit #2 hai<br>(phir refresh:)<br>Ye tumhari visit #3 hai</div>
+    <p>👉 Har refresh pe number badhta hai — page band karke kal kholo toh bhi. Yahi "state persistence" hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Dark Mode yaad rakhne wala toggle (mini project)</h3>
+    <pre class="src">&lt;button id="theme-btn"&gt;🌙 Dark Mode&lt;/button&gt;
+
+&lt;script&gt;
+const btn = document.getElementById("theme-btn");
+const body = document.body;
+
+function applyTheme(theme) {
+  body.classList.toggle("dark", theme === "dark");
+  btn.textContent = theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+}
+
+let theme = localStorage.getItem("theme") || "light"; // LOAD
+applyTheme(theme);                                     // UI sync
+
+btn.addEventListener("click", () =&gt; {
+  theme = theme === "dark" ? "light" : "dark";         // UPDATE
+  localStorage.setItem("theme", theme);                // SAVE
+  applyTheme(theme);
+});
+&lt;/script&gt;</pre>
+    <div class="out">(click) ☀️ Light Mode — page dark<br>(refresh) page ABHI BHI dark, button "☀️ Light Mode"</div>
+    <p>👉 Teen steps (load → update → save) dikh rahe hain? Students se khud point karwao — "ye line konsa step hai?"</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Settings object: ek hi key, poora state</h3>
+    <pre class="src">const defaultSettings = { sound: true, difficulty: "easy", bestScore: 0 };
+
+function loadSettings() {
+  const saved = JSON.parse(localStorage.getItem("settings"));
+  return saved ? { ...defaultSettings, ...saved } : defaultSettings;
+}
+
+function saveSettings(s) {
+  localStorage.setItem("settings", JSON.stringify(s));
+}
+
+let settings = loadSettings();
+console.log(settings);
+
+settings.bestScore = 250;      // UPDATE
+saveSettings(settings);        // SAVE
+console.log(loadSettings().bestScore);</pre>
+    <div class="out">{sound: true, difficulty: 'easy', bestScore: 0}<br>250</div>
+    <p>👉 Ek key = poora app state. Naya setting add karna ho? Default object mein ek line. <code>{...default, ...saved}</code> se purane users ke saved data mein nayi settings auto-fill ho jaati hain — ye "migration" ka basic idea hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>localStorage mein kya store kar sakte hain?</td><td>Sirf strings — numbers/objects ko pehle String()/JSON.stringify se convert karo</td></tr>
+      <tr><td>2</td><td>Missing key pe getItem kya deta hai?</td><td><code>null</code> (empty string nahi)</td></tr>
+      <tr><td>3</td><td>localStorage aur variable mein main farak?</td><td>Variable page band pe gayab; localStorage refresh aur restart dono mein bachta hai</td></tr>
+      <tr><td>4</td><td>Object save karne ka sahi tarika?</td><td><code>setItem(k, JSON.stringify(obj))</code>, load pe <code>JSON.parse(getItem(k))</code></td></tr>
+      <tr><td>5</td><td>Password localStorage mein save karein?</td><td>Kabhi nahi — DevTools se koi bhi padh sakta hai; sensitive data server-side</td></tr>
+      <tr><td>6</td><td>State ka simple definition?</td><td>App ki current halat — jo data decide karta hai UI kya dikhata hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>setItem("n", 5); getItem("n") + 1</code></td><td><code>"51"</code> — string + number = concat</td></tr>
+      <tr><td><code>getItem("kabhi-nahi-dala")</code></td><td><code>null</code></td></tr>
+      <tr><td><code>setItem("a","1"); setItem("a","2"); getItem("a")</code></td><td><code>"2"</code> — same key overwrite</td></tr>
+      <tr><td><code>JSON.parse('{"x":10}').x * 2</code></td><td><code>20</code></td></tr>
+      <tr><td><code>clear()</code> ke baad <code>length</code></td><td><code>0</code></td></tr>
+      <tr><td><code>typeof localStorage.setItem("a", 1)</code></td><td><code>"undefined"</code> — setItem kuch return nahi karta</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>localStorage.setItem({name: "A"})</code></td><td>setItem ko do arguments chahiye (key, value) — aur object stringify karo</td></tr>
+      <tr><td><code>const u = localStorage.getItem("user"); u.name</code></td><td>u string hai, object nahi — <code>JSON.parse(u)</code> karo (aur null check bhi)</td></tr>
+      <tr><td><code>localStorage.getItem("x") + 10</code></td><td>string concat — <code>Number(getItem("x")) + 10</code></td></tr>
+      <tr><td><code>JSON.parse(getItem("missing"))</code></td><td>null pe parse crash — <code>|| default</code> fallback lagao</td></tr>
+      <tr><td>Save button nahi, sirf load logic likha</td><td>Golden pattern adhoora — UPDATE ke baad SAVE step zaroori hai</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 19 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Quick Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:38%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>Char localStorage commands likho.</td><td><code>setItem</code>, <code>getItem</code>, <code>removeItem</code>, <code>clear</code></td></tr>
+      <tr><td>2</td><td>Object save + load ka 2-line code?</td><td><code>setItem("d", JSON.stringify(obj)); const o = JSON.parse(getItem("d"));</code></td></tr>
+      <tr><td>3</td><td>Load → Update → Save pattern ke teen steps batao.</td><td>Page load pe localStorage se data uthao; user action pe state badlo; naya state wapas save karo</td></tr>
+      <tr><td>4</td><td>localStorage ki limit kitni hai (approx)?</td><td>Lagbhag 5 MB per site</td></tr>
+      <tr><td>5</td><td>sessionStorage kab data khota hai?</td><td>Tab/browser band hone pe</td></tr>
+      <tr><td>6</td><td>State badalne ke baad UI kyu update karna zaroori hai?</td><td>Kyunki UI state ka reflection hai — state badli, UI nahi badla toh user ko galat info dikhegi</td></tr>
+      <tr><td>7</td><td>Ek hi key mein poora app state rakhne ka kya fayda?</td><td>Ek hi setItem/getItem se saara data save-load — code simple, keys ka chaos nahi</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Question — Solution</h3>
+    <pre class="src">// Q: "best score" aisa save karo jo sirf zyada hone pe update ho
+function updateBestScore(newScore) {
+  const best = Number(localStorage.getItem("bestScore")) || 0;
+  if (newScore &gt; best) {
+    localStorage.setItem("bestScore", String(newScore));
+    console.log(`Naya best score: ${newScore}!`);
+  } else {
+    console.log(`Best score abhi bhi: ${best}`);
+  }
+}
+updateBestScore(70);  // Naya best score: 70!
+updateBestScore(50);  // Best score abhi bhi: 70</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Apna naam, class aur favourite subject ek object mein rakho, localStorage mein save karo, page refresh ke baad wapas nikaal ke DOM mein dikhao.</li>
+      <li>Ek counter button banao — har click pe count +1, aur count localStorage mein save. Refresh ke baad count wahin se continue ho.</li>
+      <li>Theme toggle (dark/light) localStorage ke saath banao — Demo 5 dekhe bina khud likhne ki koshish pehle karo.</li>
+      <li>Ek "notes" textarea banao — typing rukne pe (ya Save button pe) content localStorage mein jaaye, page load pe wapas textarea mein aaye.</li>
+      <li><b>Bonus:</b> Homework 4 mein "Clear saved notes" button add karo jo confirmation ke baad (confirm()) sirf notes wali key remove kare — <code>clear()</code> use karna mana hai, kyunki usse site ka baaki data bhi ud jaata hai.</li>
+      <li><b>Bonus 2:</b> Apne Day 15 quiz app mein score aur currentQuestion localStorage pe shift karo — page refresh ke baad quiz wahin se continue ho jaye.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Bonus Solution (Teacher Reference)</h3>
+    <pre class="src">const clearBtn = document.getElementById("clear-notes");
+clearBtn.addEventListener("click", () =&gt; {
+  if (confirm("Saved notes delete karein?")) {
+    localStorage.removeItem("notes");
+    document.getElementById("notes").value = "";
+    console.log("Notes cleared — baaki data safe hai");
+  }
+});</pre>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Refresh-pe-data-gayab wala hook demo kiya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Chaar localStorage commands khud try kiye</span></label>
+    <label><input type="checkbox" data-id="c3"><span>'1005' aur '[object Object]' dono traps dikhaye</span></label>
+    <label><input type="checkbox" data-id="c4"><span>JSON.stringify/parse se object save-load kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Load → Update → Save pattern board pe likhwaya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Dark mode yaad rakhne wala toggle chalaya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Demo 2 ke traps sequence mein karwao — pehle number, phir object. Dono ka fix same family ka hai (convert karo), isliye ek saath pakka ho jaata hai.</div>
+  <div class="tip"><b>2.</b> DevTools ka Application tab dikhao — localStorage visually dikhta hai. Students ko "mera data wahan pada hai" dekhna bahut pasand aata hai aur debugging bhi aasan hoti hai.</div>
+  <div class="tip"><b>3.</b> Golden pattern ka order roz subah 2 minute recap karo — Day 20 ka Todo App isi pattern pe khada hai. Aaj pattern weak raha toh kal project tootega.</div>
+  <div class="tip"><b>4.</b> "Password save karna safe hai kya?" wala question khud poochne do — phir DevTools khol ke unka hi localStorage dikhao. Security ka lesson kabhi nahi bhoolte.</div>
+  <div class="tip"><b>5.</b> Agar kisi ka browser private/incognito mode mein hai toh localStorage behave alag kar sakta hai — debugging se pehle normal window mein check karwao.</div>
+  <div class="tip"><b>6.</b> Class khat hone se pehle ye challenge do: "kal Todo App mein yahi pattern use hoga — aaj raat ko pattern 5 baar bol ke so jao." Humor se yaad rehta hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day18.html"><span class="dir">← PREV</span>Day 18: Fetch API, JSON aur Network Requests</a>
+    <a href="day20.html"><span class="dir">NEXT →</span>Day 20: ES6 Modules + Todo App Project</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d19-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 22 — Multithreading Basics — Threads, Runnable, Synchronization | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day22.html">Day 22</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 22 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 22</div>
+    <h1>Multithreading Basics — Threads, Runnable, Synchronization</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🚀 Advanced — Phase 5</span>
+      <span class="chip">🎯 Thread banao, chalao, race condition roko</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Thread kya hai? Program vs Process vs Thread</td><td>Discussion + Kitchen analogy</td></tr>
+    <tr><td>10–25 min</td><td>Thread banane ke 2 tarike: extends Thread vs implements Runnable</td><td>Board + Live coding</td></tr>
+    <tr><td>25–35 min</td><td>Thread lifecycle — NEW, RUNNABLE, TERMINATED</td><td>Board diagram</td></tr>
+    <tr><td>35–45 min</td><td>start() vs run() — sabse common galti</td><td>Live error demo</td></tr>
+    <tr><td>45–60 min</td><td>join(), sleep() aur output ka unpredictable hona</td><td>Live coding</td></tr>
+    <tr><td>60–72 min</td><td>Race Condition + synchronized keyword</td><td>Live coding + Board</td></tr>
+    <tr><td>72–78 min</td><td>Thread-safe counter fix + kab synchronized chahiye</td><td>Discussion</td></tr>
+    <tr><td>Last 5 min</td><td>Test + Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+  <div class="card">
+    <h3>Step 1: Thread kya hai? 👨‍🍳</h3>
+    <div class="speak">"Socho ek kitchen jisme <b>ek hi cook</b> hai. Wo pehle roti banata hai, phir sabzi, phir salad — ek ke baad ek. Ab agar do cooks aa jayein — ek roti, ek sabzi — toh khana jaldi taiyar hoga. Program mein ek cook = ek thread. Multithreading matlab ek hi program mein <b>kai cooks ek saath</b> kaam kar rahe hain."</div>
+    <p>Ek program (process) ke andar kai chhote workers (threads) hote hain jo <b>same memory share</b> karte hain — isi share hone se speed milti hai, aur isi se problem bhi (aage dekhenge).</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Thread banane ke 2 tarike</h3>
+    <div class="speak">"Thread banane ke do raste hain. Pehla — <code>Thread</code> ko <b>extends</b> karo (apne aap ko thread bana do). Dusra — <code>Runnable</code> ko <b>implements</b> karo (apna kaam ek box mein pack karo aur thread ko do). Interview mein poocha jata hai: kaunsa better hai? Java mein single inheritance hai — agar class ko extends karna pada, toh Runnable wala rasta hi bachta hai. Isliye <b>Runnable zyada flexible</b> hai."</div>
+    <ul>
+      <li>Tareeka 1: <code>class MyTask extends Thread</code> → <code>run()</code> override → <code>new MyTask().start()</code></li>
+      <li>Tareeka 2: <code>class MyTask implements Runnable</code> → <code>run()</code> override → <code>new Thread(new MyTask()).start()</code></li>
+      <li>Modern shortcut: <code>new Thread(() -&gt; System.out.println("kaam")).start()</code> — kal ka lambda yahan kaam aata hai!</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: start() vs run() — aaj ka WOW moment 🤯</h3>
+    <div class="speak">"Ye sabse badi galti hai jo har naya learner karta hai. <code>start()</code> Java se kehta hai — <b>naya worker banao aur kaam usko do</b>. <code>run()</code> seedha kehta hai — <b>main cook khud kaam kar le</b>. Agar tum <code>t.run()</code> likhoge toh koi naya thread hi nahi banega — sab kuch main thread pe hoga, ek ke baad ek."</div>
+    <p>Demo mein hum dono chala ke dikhayenge — output mein thread names alag honge. Ye line exam aur interview dono mein aati hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Thread Scheduler — kaun kab chalega? 🎲</h3>
+    <div class="speak">"Ek important sach: jab do threads start hote hain, hum <b>order decide nahi kar sakte</b>. Thread Scheduler ek moody manager hai — wo decide karta hai kaunsa cook kab stove pe chalega. Isliye multithreaded program ka output har baar thoda alag ho sakta hai. Ye bug nahi hai — ye normal hai!"</div>
+    <ul>
+      <li><code>sleep(ms)</code> — thread ko bol do "itni der aaram karo" (checked exception handle karni padti hai)</li>
+      <li><code>join()</code> — "tum pehle khatam karo, main wait karta hoon" — ek thread doosre ka intezaar karta hai</li>
+      <li><code>setName()</code> / <code>getName()</code> — worker ko naam dena, output padhne mein bahut help karta hai</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Race Condition — ek account, do haath 💥</h3>
+    <div class="speak">"Socho ek bank account mein <b>1000 rupaye</b> hain. Pati aur patni dono ek saath ATM pe card daal ke 800-800 nikalne ki koshish karte hain. Dono ne pehle balance <b>padha</b> (1000), dono ne socha paisa hai, dono ne nikal liya... Bank ghata mein! Ye hai <b>race condition</b> — jab do threads ek hi data ko ek saath padhte-likhte hain aur result galat ho jata hai."</div>
+    <p>Code mein problem teen steps mein hoti hai: <b>read balance → +1 socho → write back</b>. Do threads beech mein aa gaye toh ek update kho jata hai. 1000 baar increment karne pe bhi count 1000 se kam aa sakta hai!</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: synchronized — bathroom ka lock 🚪</h3>
+    <div class="speak">"Solution simple hai: jaise ghar mein bathroom ek waqt mein ek hi banda use karta hai, aur darwaze pe lock lagta hai — waise hi <code>synchronized</code> method pe <b>lock</b> lag jata hai. Pehla thread andar gaya, lock lagaya, kaam khatam kiya, lock khola. Doosra thread bahar khada wait karega. Ab data ki ladai nahi hogi."</div>
+    <div class="warn">⚠️ synchronized har jagah mat lagao — lock lene-dene mein bhi time lagta hai (overhead). Sirf <b>shared data</b> pe lagao jahan kai threads ek saath likh rahe hain.</div>
+    <div class="tip">🍬 Bonus line interview ke liye: counter jaise chhote kaamon ke liye Java mein <code>AtomicInteger</code> bhi hai — wo lock ke bina thread-safe hota hai. Bas naam aaj yaad rakho, detail agle course ki.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Thread:</b> The smallest unit of execution inside a program; ek program ke andar ka ek independent kaam ka rasta.</li>
+      <li><b>Multithreading:</b> Ek program mein multiple threads ka ek saath (concurrently) execute hona.</li>
+      <li><b>Runnable:</b> Ek functional interface jisme <code>run()</code> method hota hai — thread ka kaam isme hota hai.</li>
+      <li><b>Race Condition:</b> Jab do ya zyada threads shared data ko ek saath modify karein aur result timing pe depend kare.</li>
+      <li><b>Synchronization:</b> Ek hi waqt mein sirf ek thread ko shared resource pe kaam karne dene ka mechanism (lock).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Thread Lifecycle Diagram (board pe draw karo)</h3>
+    <pre class="src">  new Thread()          t.start()            run() khatam
+  ------------   →   ------------   →   ------------------
+  | NEW     |        | RUNNABLE |       | TERMINATED |
+  ------------        ------------       ------------------
+                          ↑    |
+                 scheduler |    | t.sleep() / wait
+                          ↓    ↓
+                      (chalta rehta hai / ruk jata hai)</pre>
+    <p>Yaad rakho: <code>new Thread()</code> banana kaafi nahi — <code>start()</code> call karna zaroori hai, warna thread kabhi chalega hi nahi.</p>
+  </div>
+
+  <div class="card">
+    <h3>C. Thread banane ke 2 Tarike — Comparison</h3>
+    <table>
+      <tr><th>Point</th><th>extends Thread</th><th>implements Runnable</th></tr>
+      <tr><td>Inheritance</td><td>Thread class khali jaati hai — doosri class extend nahi kar sakte</td><td>Class free rehti hai — koi bhi class extend kar sakte ho</td></tr>
+      <tr><td>Separation</td><td>Task aur thread mixed</td><td>Task (Runnable) aur runner (Thread) alag — clean design</td></tr>
+      <tr><td>Thread pool compatibility</td><td>Direct nahi</td><td>Haan — executors Runnable leti hain</td></tr>
+      <tr><td>Verdict</td><td>Chhote demos ke liye theek</td><td><b>Recommended</b> — real projects mein yahi</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Important Thread Methods</h3>
+    <table>
+      <tr><th>Method</th><th>Kya karta hai</th><th>Note</th></tr>
+      <tr><td><code>start()</code></td><td>Naya thread banata hai aur <code>run()</code> ko uspe chalata hai</td><td>Ek thread pe do baar call = IllegalThreadStateException</td></tr>
+      <tr><td><code>run()</code></td><td>Thread ka kaam — override karte hain</td><td>Seedha call kiya toh naya thread nahi banta!</td></tr>
+      <tr><td><code>sleep(ms)</code></td><td>Thread ko itne ms ke liye pause karta hai</td><td><code>InterruptedException</code> handle karni padti hai</td></tr>
+      <tr><td><code>join()</code></td><td>Calling thread us thread ke khatam hone ka intezaar karta hai</td><td>"Pehle tum, phir main"</td></tr>
+      <tr><td><code>setName()/getName()</code></td><td>Thread ka naam set/read</td><td>Debugging ke liye kaam aata hai</td></tr>
+      <tr><td><code>currentThread()</code></td><td>Abhi kaunsa thread chal raha hai</td><td><code>Thread.currentThread().getName()</code> common pattern</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — har demo ka file name alag rakho:</p>
+  <div class="card"><h3>Demo 1 – extends Thread: do downloads ek saath</h3>
+    <p>File: <code>Thread1.java</code> — do "downloads" parallel chalte hain, main turant aage badh jata hai.</p>
+    <pre class="src">class Downloader extends Thread {
+    private String fileName;
+    Downloader(String fileName) { this.fileName = fileName; }
+
+    public void run() {                       // thread ka kaam yahan
+        for (int i = 1; i &lt;= 3; i++) {
+            System.out.println(fileName + " downloading... part " + i);
+        }
+        System.out.println(fileName + " DONE");
+    }
+}
+
+public class Thread1 {
+    public static void main(String[] args) {
+        Downloader t1 = new Downloader("Song.mp3");
+        Downloader t2 = new Downloader("Movie.mp4");
+        t1.start();                           // naya thread
+        t2.start();                           // doosra naya thread
+        System.out.println("main: downloads started");
+    }
+}</pre>
+    <div class="out">main: downloads started<br>Song.mp3 downloading... part 1<br>Movie.mp4 downloading... part 1<br>Song.mp3 downloading... part 2<br>Movie.mp4 downloading... part 2<br>Song.mp3 downloading... part 3<br>Movie.mp4 downloading... part 3<br>Song.mp3 DONE<br>Movie.mp4 DONE</div>
+    <div class="warn">⚠️ <b>Order har baar thoda alag ho sakta hai</b> — ye Thread Scheduler decide karta hai. Students ko pehle hi bata do, warna "mera output match nahi kar raha" shuru ho jayega.</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – implements Runnable + lambda (modern style)</h3>
+    <p>File: <code>Thread2.java</code> — kal ke lambda aaj kaam aayenge.</p>
+    <pre class="src">public class Thread2 {
+    public static void main(String[] args) {
+        Runnable task1 = () -&gt; {
+            for (int i = 1; i &lt;= 3; i++) {
+                System.out.println("Worker-1: step " + i);
+            }
+        };
+        Runnable task2 = () -&gt; System.out.println("Worker-2: ek hi kaam, ek hi line!");
+
+        Thread t1 = new Thread(task1, "T-A");   // task + naam
+        Thread t2 = new Thread(task2, "T-B");
+        t1.start();
+        t2.start();
+    }
+}</pre>
+    <div class="out">Worker-1: step 1<br>Worker-2: ek hi kaam, ek hi line!<br>Worker-1: step 2<br>Worker-1: step 3</div>
+    <p>👉 <code>Runnable</code> ek <b>functional interface</b> hai — isliye lambda seedha assign ho gaya. Task aur thread alag cheezein ban gayi — yahi recommended design hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – start() vs run() (aaj ka WOW moment 🤯)</h3>
+    <p>File: <code>Thread3.java</code> — dono calls karke thread ka naam dikhao.</p>
+    <pre class="src">class Task extends Thread {
+    public void run() {
+        System.out.println("Chal raha hai: " + Thread.currentThread().getName());
+    }
+}
+
+public class Thread3 {
+    public static void main(String[] args) {
+        Task t = new Task();
+
+        System.out.println("--- t.run() call ---");
+        t.run();        // ❌ naya thread NAHI banta
+
+        System.out.println("--- t.start() call ---");
+        t.start();      // ✅ naya thread banta hai
+    }
+}</pre>
+    <div class="out">--- t.run() call ---<br>Chal raha hai: main<br>--- t.start() call ---<br>Chal raha hai: Thread-0</div>
+    <p>👉 <code>run()</code> pe kaam <b>main</b> thread ne kiya, <code>start()</code> pe <b>Thread-0</b> ne. Poora concept ek output mein clear.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – join() aur sleep(): order control karna</h3>
+    <p>File: <code>Thread4.java</code> — restaurant order: dono items parallel banenge, par khana dono ke baad.</p>
+    <pre class="src">class Order extends Thread {
+    private String item;
+    Order(String item) { this.item = item; }
+
+    public void run() {
+        try {
+            Thread.sleep(500);                  // banne mein 500 ms
+            System.out.println(item + " taiyar!");
+        } catch (InterruptedException e) {
+            System.out.println(item + " cancel ho gaya");
+        }
+    }
+}
+
+public class Thread4 {
+    public static void main(String[] args) throws InterruptedException {
+        Order chai = new Order("Chai");
+        Order samosa = new Order("Samosa");
+
+        chai.start();
+        samosa.start();
+
+        chai.join();      // chai ka intezaar
+        samosa.join();    // samosa ka intezaar
+
+        System.out.println("Dono aa gaye — khana shuru!");
+    }
+}</pre>
+    <div class="out">Chai taiyar!<br>Samosa taiyar!<br>Dono aa gaye — khana shuru!</div>
+    <p>👉 <code>join()</code> ke bina "khana shuru!" pehle bhi print ho sakta tha. join = "pehle tum khatam karo, phir main aage badhunga".</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Race Condition + synchronized fix</h3>
+    <p>File: <code>Thread5.java</code> — do threads ek counter ko 10000-10000 baar badhate hain.</p>
+    <pre class="src">class Counter {
+    private int count = 0;
+    public void increment() { count++; }   // read → +1 → write: teen steps!
+    public int get() { return count; }
+}
+
+public class Thread5 {
+    public static void main(String[] args) throws InterruptedException {
+        Counter counter = new Counter();
+
+        Runnable job = () -&gt; {
+            for (int i = 0; i &lt; 10000; i++) {
+                counter.increment();
+            }
+        };
+
+        Thread t1 = new Thread(job);
+        Thread t2 = new Thread(job);
+        t1.start();
+        t2.start();
+        t1.join();
+        t2.join();
+
+        System.out.println("Expected : 20000");
+        System.out.println("Actual   : " + counter.get());
+    }
+}</pre>
+    <div class="out">Expected : 20000<br>Actual   : 12437   (har run pe alag — 20000 se kam!)</div>
+    <p>👉 Kuch updates <b>kho gaye</b> — dono threads ne ek hi waqt pe wahi value padhi aur dono ne apna +1 likh diya. Ab fix dekho — sirf ek word badalna hai:</p>
+    <pre class="src">class SafeCounter {
+    private int count = 0;
+    public synchronized void increment() { count++; }   // 🔒 lock lag gaya
+    public int get() { return count; }
+}
+// Thread5 mein Counter ki jagah SafeCounter use karo</pre>
+    <div class="out">Expected : 20000<br>Actual   : 20000</div>
+    <div class="tip">🍬 Ye demo class ka sabse yaadgar moment hai — pehle galat result dikhao, students ko shock do, phir ek word (<code>synchronized</code>) se fix karke dikhao.</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Thread aur Process mein kya difference hai?</td><td>Process ek alag program hai apni memory ke saath; thread ek process ke andar ka light-weight worker jo memory share karta hai</td></tr>
+      <tr><td>2</td><td><code>t.start()</code> aur <code>t.run()</code> mein kya farak?</td><td>start() naya thread banata hai aur run() ko uspe chalata hai; run() seedha call karne pe kaam main thread pe hota hai — koi naya thread nahi</td></tr>
+      <tr><td>3</td><td>Runnable interface prefer kyu karte hain?</td><td>Java mein single inheritance hai — extends Thread se doosri class extend nahi kar sakte; Runnable se task aur thread alag rehte hain</td></tr>
+      <tr><td>4</td><td>Race condition kya hai?</td><td>Jab do ya zyada threads shared data ko ek saath padh/likh te hain aur result timing pe depend karta hai — updates kho sakte hain</td></tr>
+      <tr><td>5</td><td>synchronized kaise kaam karta hai?</td><td>Method/object pe lock lagata hai — ek waqt mein sirf ek thread andar, baaki wait karte hain</td></tr>
+      <tr><td>6</td><td>Multithreaded program ka output har baar same kyu nahi hota?</td><td>Thread Scheduler decide karta hai kaunsa thread kab chalega — order hum control nahi karte (bina join/sleep ke)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>Thread t = new Thread(() -&gt; System.out.println("Hi"));</code> — koi start() nahi</td><td>Kuch print nahi hoga — thread bana par start nahi hua</td></tr>
+      <tr><td><code>t.start(); t.start();</code></td><td>Doosri start() pe <code>IllegalThreadStateException</code></td></tr>
+      <tr><td>main thread mein <code>Thread.currentThread().getName()</code></td><td><code>main</code></td></tr>
+      <tr><td><code>t.join()</code> ka effect?</td><td>Calling thread (main) t ke khatam hone tak ruk jata hai</td></tr>
+      <tr><td>synchronized method + 2 threads, 5000-5000 increments</td><td>Hamesha exactly 10000 — koi update nahi kho jata</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>class MyTask extends Runnable</code></td><td>Runnable ek interface hai — <code>implements Runnable</code> likho</td></tr>
+      <tr><td><code>Thread.sleep(500);</code> bina try-catch</td><td><code>InterruptedException</code> checked hai — try-catch ya <code>throws</code> chahiye</td></tr>
+      <tr><td><code>new Thread(task).run();</code></td><td>Naya thread nahi banega — <code>.start()</code> call karo</td></tr>
+      <tr><td>Do threads shared <code>ArrayList</code> mein bina synchronization ke add kar rahe hain</td><td>Race condition — data corrupt ho sakta hai; synchronized block/use thread-safe structure</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <div class="card">
+    <h3>Quick Test — 5 marks (2 min theory + 3 min code)</h3>
+    <table>
+      <tr><th style="width:8%">Q</th><th style="width:52%">Question</th><th>Marks</th></tr>
+      <tr><td>1</td><td>Thread banane ke 2 tarike likho (sirf class/interface ke naam se).</td><td>1</td></tr>
+      <tr><td>2</td><td><code>start()</code> ki jagah <code>run()</code> call karne pe kya hota hai?</td><td>1</td></tr>
+      <tr><td>3</td><td>Race condition ek line mein define karo.</td><td>1</td></tr>
+      <tr><td>4</td><td>Code likho: lambda se ek thread banao jo "Hello Thread" print kare aur usko start karo.</td><td>2</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Model Answers (Teacher Reference)</h3>
+    <ol>
+      <li>(1) <code>extends Thread</code> &nbsp; (2) <code>implements Runnable</code> (ya lambda se Runnable).</li>
+      <li>Naya thread nahi banta — <code>run()</code> main thread pe normal method ki tarah chalta hai.</li>
+      <li>Do ya zyada threads shared data ko ek saath modify karke galat/inconsistent result banate hain.</li>
+      <li>
+        <pre class="src">new Thread(() -&gt; System.out.println("Hello Thread")).start();</pre>
+      </li>
+    </ol>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>3 threads banao jo apne naam ke saath 1 se 5 tak numbers print karein (naam <code>setName()</code> se do).</li>
+      <li>Ek program likho jisme main thread 2 worker threads start kare aur <code>join()</code> se unka intezaar kare, phir "Sab khatam!" print kare.</li>
+      <li>Ek <code>Ticket</code> class banao jisme <code>seats = 5</code> hon; 2 threads (2 users) ek saath <code>bookSeat()</code> call karein — pehle <b>bina</b> synchronization output dikhao, phir <code>synchronized</code> se fix karo.</li>
+      <li>Ek thread banao jo 1 se 10 tak numbers <b>1 second ke gap</b> se print kare (<code>sleep(1000)</code>).</li>
+      <li>Runnable lambda se ek "background task" banao jo "Checking server..." 3 baar print kare.</li>
+      <li><b>Bonus:</b> Race condition demo mein 3 threads aur 20000-20000 increments karke dekho — synchronized version ab bhi exact answer deta hai? Verify karo aur reason likho.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solution Hints (Teacher Reference — Q3 ka core logic)</h3>
+    <pre class="src">class Ticket {
+    private int seats = 5;
+
+    // BINA synchronized: dono users same seat book kar sakte hain (race)
+    // synchronized laga do toh: ek waqt mein ek hi booking
+    public synchronized void bookSeat(String user) {
+        if (seats &gt; 0) {
+            System.out.println(user + " ne seat book ki. Bachi: " + (--seats));
+        } else {
+            System.out.println(user + " ke liye seats khatam!");
+        }
+    }
+}
+
+public class Day22Homework {
+    public static void main(String[] args) throws InterruptedException {
+        Ticket t = new Ticket();
+        Runnable userA = () -&gt; { for (int i = 0; i &lt; 4; i++) t.bookSeat("User-A"); };
+        Runnable userB = () -&gt; { for (int i = 0; i &lt; 4; i++) t.bookSeat("User-B"); };
+        new Thread(userA).start();
+        new Thread(userB).start();
+    }
+}</pre>
+    <p>8 bookings, 5 seats — synchronized version mein kabhi negative ya duplicate booking nahi hogi. Bonus mein: synchronized hamesha exact 60000 dega, kyunki lock har increment ko serial bana deta hai.</p>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Thread kya hai — kitchen/cooks analogy se samjhaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>extends Thread aur implements Runnable dono tarike code karwaye</span></label>
+    <label><input type="checkbox" data-id="c3"><span>start() vs run() ka demo dikhaya (thread names output mein)</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Thread lifecycle diagram board pe banwaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Race condition ka galat output dikhaya, phir synchronized se fix karaya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student test + homework de diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Demo 3 (start vs run) pe sabse zyada time do — ye ek output poora concept khol deta hai. Students se pehle guess karwao "run() pe kaunsa naam aayega?", phir chalao.</div>
+  <div class="tip"><b>2.</b> Race condition demo mein pehle 2-3 baar bina synchronized chalao — har baar alag number aayega. "Dekha? Computer bhi kabhi kabhi galti karta hai... par galti hamari code ki hai" — ye punchline yaad rakhwao.</div>
+  <div class="tip"><b>3.</b> Output ka "order alag ho sakta hai" wala disclaimer har demo ke baad repeat karo — warna students apne laptop pe mismatch dekh ke confused honge.</div>
+  <div class="tip"><b>4.</b> Kal ke JDBC se bridge banao: "bank application Day 26 mein banegi — wahan do users ek saath account pe operate karenge, aaj ka synchronized wahin kaam aayega."</div>
+  <div class="tip"><b>5.</b> synchronized ka bathroom-lock analogy kaafi strong hai — lekin ye bhi batao ki lock lene mein time lagta hai, isliye har method synchronized nahi karte. Balance samjhana hi asli skill hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day21.html"><span class="dir">← PREV</span>Day 21: Lambda Expressions aur Stream API</a>
+    <a href="day23.html"><span class="dir">NEXT →</span>Day 23: JDBC — MySQL Database Connection</a>
+  </div>
+
+  <footer>☕ PyHero • Day 22 of 30 • Threads ka khel — kal "database" bolna 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d22-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

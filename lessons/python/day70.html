@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 70 — Logging, Code Style (PEP 8) aur Linters (flake8/black) | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day70.html">Day 70</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 70 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 70</div>
+    <h1>Logging, Code Style (PEP 8) aur Linters (flake8/black)</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🧪 Phase 13 — Testing &amp; Quality</span>
+      <span class="chip">🎯 Professional code — logs, style, automation</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>print() vs logging — production mein kya hota hai</td><td>Discussion</td></tr>
+    <tr><td>10–30 min</td><td>Logging levels + <code>basicConfig</code></td><td>Live coding</td></tr>
+    <tr><td>30–45 min</td><td>Format strings, named loggers, <code>__name__</code></td><td>Live coding</td></tr>
+    <tr><td>45–55 min</td><td><code>logger.exception</code> — errors ke saath traceback</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td>PEP 8 — naming, spacing, imports, line length</td><td>Board + before/after</td></tr>
+    <tr><td>70–85 min</td><td>flake8 chalana + black se auto-format</td><td>Live demo</td></tr>
+    <tr><td>85–90 min</td><td>Student Test + Homework</td><td>Written</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: print() ki shraadh — logging kyu zaroori hai?</h3>
+    <div class="speak">"Ab tak debugging ke liye hum print() use karte the. Socho wo print() wala code production mein chala gaya — server pe, raat 2 baje. Sab print statements screen pe ja rahe hain... par koi screen dekh nahi raha! Aur jab bug aaya, toh pata hi nahi kya hua tha. <b>Logging ek flight ka black box hai</b> — plane udte waqt har cheez record karta rehta hai, aur jab kuch galat ho, tum us recording ko wapas play karke dekh sakte ho ki kya hua tha, kab hua tha, kitni gahrai tak hua tha."</div>
+    <p>print vs logging ke 3 farq board pe likho:</p>
+    <ul>
+      <li>print sirf screen pe — logging <b>file, console, network</b> kahin bhi ja sakta hai</li>
+      <li>print sab kuch dikhata hai — logging <b>levels</b> se decide hota hai kya dikhe</li>
+      <li>print hataana padta hai — logging <b>level badal ke</b> chup ho jaata hai, code nahi chhedna padta</li>
+    </ul>
+    <p>Ek line aur: logging ka fayda tabhi hai jab <b>har run</b> mein record bane — print sirf tab kaam karta hai jab tum khud screen ke saamne ho. Server pe tum wahan nahi hote. Isliye rule: <b>development mein debugger, production mein logs.</b></p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Levels — hospital ka triage system 🏥</h3>
+    <div class="speak">"Hospital mein receptionist sabko same nahi dekhta — halki bimari wala waiting room mein, serious wala ICU mein. Logging ke levels wahi hai: <b>DEBUG</b> (developer ke liye chhoti details), <b>INFO</b> (normal kaam ki khabar — 'user login hua'), <b>WARNING</b> (kuch ajeeb hai, abhi toh chal raha hai — 'disk 80% full'), <b>ERROR</b> (kaam fail ho gaya), <b>CRITICAL</b> (poora system khatre mein). Default mein Python sirf WARNING se upar dikhata hai — kyunki normal log file ko bharne ki zaroorat nahi, sirf shor sunna hai."</div>
+    <p>👉 Live dikhao: <code>logging.debug(...)</code> aur <code>logging.info(...)</code> chalao — kuch nahi aayega. Students confuse honge — yahi WOW moment hai: "maine call kiya, output kahan gaya?" Jawab: level filter ke neeche hai.</p>
+    <p>Levels ke saath numbers bhi yaad dilao (DEBUG=10 ... CRITICAL=50) — kyunki <code>setLevel(25)</code> jaisi baatein aage aati hain, aur "level ek number hai" wali soch hi samajh aati hai. Numbers bracket mein board pe likh do.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Format — har log line ka ID card 🪪</h3>
+    <div class="speak">"Ek log line ka sirf message kaafi nahi — kab hua (asctime), kitna serious tha (levelname), kis module se aaya (name). <code>basicConfig(format=...)</code> se hum log line ka <b>ID card</b> design karte hain. Server pe 10,000 lines ki file mein '%(asctime)s' hi wo cheez hai jo batati hai bug kis waqt hua. Aur <code>%(name)s</code> mein <code>__name__</code> daal do — har module apna naam khud likhega, jaise har letter pe sender ka address."</div>
+    <div class="tip">🍬 Yaad dilwao: <code>logger.info("user %s ne login kiya", name)</code> — f-string ki jagah %-style arguments. Kyu? Kyunki logging lazy hai — agar INFO level off hai toh string banti hi nahi, time bachta hai. (Chhote projects mein f-string bhi chalega, par best practice %-style hai.)</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: logger.exception — error ke saath poori kahani 📎</h3>
+    <div class="speak">"Jab except block mein error aata hai, sirf message log karne se aadhi kahani hi milti hai. <code>logger.exception(...)</code> ERROR level pe message ke saath <b>poora traceback</b> bhi jod deta hai — jaise doctor ko sirf 'dard hua' na bolke poori report dena. Production mein ye hi cheez raat ko bug reproduce karne se bachaati hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: PEP 8 — code ki grammar book 📖</h3>
+    <div class="speak">"PEP 8 Python ka <b>style guide</b> hai — grammar book jaisi. Code sahi chal sakta hai bina grammar ke — jaise 'main ghar ja raha hu' samajh aata hai, par 'Main ghar ja raha hoon.' professional likha jaata hai. Code 70% baar <b>padhne</b> ke liye hota hai, likhne ke liye nahi — aur padhne wala aksar tumhara agle wala self hota hai, 6 mahine baad. PEP 8 ke 4 bade rules: <b>naming</b> (functions/variables snake_case, classes PascalCase, constants UPPER_CASE), <b>spacing</b> (operators ke aas-paas space, comma ke baad space), <b>imports</b> (har import apni line pe, top pe), aur <b>line length</b> (79 characters — pehli baar mein ajeeb lagta hai, par side-by-side diff mein kamaal dikhata hai)."</div>
+    <p>Ek chhota live game khelo: board pe 3 identifiers likho — <code>my_function</code>, <code>MyClass</code>, <code>MAX_SIZE</code> — aur poocho kaun kiska style hai. Phir galat naam do (<code>My_function</code>, <code>myclass</code>) aur students sudhaarein. 2 minute ka game, rule hamesha ke liye yaad.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Linters — Grammarly for code ✍️</h3>
+    <div class="speak">"PEP 8 yaad rakhna ek kaam hai, har line pe check karna doosra — insaan ke liye namumkin. Isliye tools: <b>flake8</b> ek <b>Grammarly</b> hai — code padh ke saari spelling/grammar galtiyan report karta hai (har galti ka code: E231, F401...). Aur <b>black</b> 'The Uncompromising Code Formatter' hai — Grammarly jo khud hi correct kar deta hai, bina poochhe. Black ka funda: <b>style pe debate khatam</b> — jo black likhe wahi sahi. Google jaise companies ye hi karti hain: style pe time waste nahi, logic pe time."</div>
+    <p>Install + run:</p>
+    <pre class="src">pip install flake8 black
+flake8 myfile.py     # galtiyan report karo
+black myfile.py      # khud format kar do</pre>
+    <p>Dono ko kisi bhi file pe chala sakte ho — ek file, poora folder (<code>flake8 .</code>), ya project. <code>black --check .</code> se sirf check hota hai, badlaav nahi (CI mein yahi use hota hai).</p>
+    <p>👉 Demo mein ye dikhana zaroori: black ke baad bhi flake8 kuch cheezein pakadta hai (jaise unused imports) — kyunki black sirf <b>formatting</b> theek karta hai, <b>logic-level style issues</b> nahi. Dono ka combo hi full solution hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Aaj ka big picture — Phase 13 ka wrap 🎁</h3>
+    <div class="speak">"5 din se hum quality ki baat kar rahe hain. Ab poora picture dekho: <b>tests</b> (Day 66-67) batate hain code sahi chalta hai, <b>mocks</b> (Day 68) batate hain dependencies ke bina bhi test hoga, <b>debugger</b> (Day 69) batata hai jab toota toh kahan toota, aur aaj — <b>logging</b> record rakhta hai aur <b>linters</b> dekh lete hain ki code likha kaise gaya. Ye chaaron milke 'professional codebase' banate hain. Kal se naya phase shuru — databases aur APIs."</div>
+  </div>
+
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+
+  <div class="card">
+    <h3>A. Logging Levels Table + Definitions</h3>
+    <table>
+      <tr><th>Level</th><th>Kab use karein</th><th>Example message</th><th>Default mein dikhega?</th></tr>
+      <tr><td><code>DEBUG</code> (10)</td><td>Developer ki chhoti details</td><td><code>x = 5, list len = 3</code></td><td>❌</td></tr>
+      <tr><td><code>INFO</code> (20)</td><td>Normal flow ki khabar</td><td><code>user login: amit</code></td><td>❌</td></tr>
+      <tr><td><code>WARNING</code> (30)</td><td>Achhi baat nahi, par chal raha hai</td><td><code>disk 80% full</code></td><td>✅</td></tr>
+      <tr><td><code>ERROR</code> (40)</td><td>Ek kaam fail hua</td><td><code>payment failed for order 42</code></td><td>✅</td></tr>
+      <tr><td><code>CRITICAL</code> (50)</td><td>Poora system khatre mein</td><td><code>database down!</code></td><td>✅</td></tr>
+    </table>
+    <ol>
+      <li><b>Logger:</b> Wo object jisse messages issue hote hain — <code>logging.getLogger(__name__)</code> se module-wise logger milta hai.</li>
+      <li><b>Handler:</b> Decide karta hai log kahan jaata hai — console (<code>StreamHandler</code>) ya file (<code>FileHandler</code>).</li>
+      <li><b>Formatter:</b> Log line ka template — time, level, name, message ka layout.</li>
+      <li><b>Level filter:</b> Logger jo messages uske set level se neeche hain unko ignore karta hai.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. PEP 8 Quick Rules + flake8 Error Codes</h3>
+    <table>
+      <tr><th>Rule</th><th>Sahi ✅</th><th>Galat ❌</th></tr>
+      <tr><td>Functions/variables: snake_case</td><td><code>calc_total()</code>, <code>user_name</code></td><td><code>calcTotal()</code>, <code>userName</code></td></tr>
+      <tr><td>Classes: PascalCase</td><td><code>ShoppingCart</code></td><td><code>shopping_cart</code>, <code>shoppingcart</code></td></tr>
+      <tr><td>Constants: UPPER_CASE</td><td><code>MAX_RETRY = 3</code></td><td><code>maxRetry = 3</code></td></tr>
+      <tr><td>Operators ke aas-paas space</td><td><code>x = a + b</code></td><td><code>x=a+b</code></td></tr>
+      <tr><td>Comma ke baad space</td><td><code>f(a, b)</code></td><td><code>f(a,b)</code></td></tr>
+      <tr><td>Imports — har ek apni line pe, file ke top pe</td><td><code>import os</code> phir nayi line pe <code>import sys</code></td><td><code>import sys, os</code></td></tr>
+      <tr><td>Line length ≤ 79 chars</td><td>—</td><td>Lambi line</td></tr>
+    </table>
+    <p>flake8 ke common codes (report padhne ke liye):</p>
+    <table>
+      <tr><th>Code</th><th>Matlab</th></tr>
+      <tr><td><code>E231</code></td><td>Missing whitespace after ','</td></tr>
+      <tr><td><code>E225</code></td><td>Missing whitespace around operator</td></tr>
+      <tr><td><code>E302</code></td><td>Expected 2 blank lines (functions/classes ke beech)</td></tr>
+      <tr><td><code>E401</code></td><td>Multiple imports on one line</td></tr>
+      <tr><td><code>F401</code></td><td>Imported but unused — import likha, use nahi kiya</td></tr>
+    </table>
+    <div class="tip">🍬 Code ke pehle letter se family pata chalti hai: <b>E</b> = style error (pycodestyle), <b>F</b> = logical issue (pyflakes), <b>W</b> = warning. Interview mein "F401 kya hai?" pooch sakte hain — ab tum jaante ho.</div>
+  </div>
+
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Demos 1-3 logging ke hain; 4-5 linters ke. Sab files ek folder mein rakho:</p>
+
+  <div class="card"><h3>Demo 1 – Default level ka chhupav (demo1.py)</h3>
+    <pre class="src">import logging
+
+logging.basicConfig(level=logging.WARNING)
+
+logging.debug("debug: variable x ki value 5 hai")     # chhupa rahega
+logging.info("info: user ne login kiya")              # chhupa rahega
+logging.warning("warning: disk space 80% full")
+logging.error("error: payment failed!")
+logging.critical("critical: database down!")</pre>
+    <div class="out">WARNING:root:warning: disk space 80% full<br>ERROR:root:error: payment failed!<br>CRITICAL:root:critical: database down!</div>
+    <p>👉 Pehle <code>level=logging.WARNING</code> hata ke chalao — phir bhi same output! Kyunki <b>default level hi WARNING hai</b>. Ab <code>level=logging.DEBUG</code> karke chalao — paanchon lines aa jaayengi. Level ek darwaza hai: uske neeche wale messages darwaze pe hi ruk jaate hain.</p>
+    <p>Output ka format bhi tod ke dikhao: <code>WARNING:root:message</code> — level, logger ka naam (root, kyunki humne named logger nahi banaya), phir message. Demo 2 mein isi ko custom karenge.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Format se sundar log lines (demo2.py)</h3>
+    <pre class="src">import logging
+
+logging.basicConfig(
+    level=logging.DEBUG,
+    format="%(asctime)s | %(levelname)-8s | %(name)s | %(message)s",
+    datefmt="%H:%M:%S",
+)
+
+logger = logging.getLogger("shop.inventory")
+
+logger.debug("stock check started")
+logger.info("5 items added to cart")
+logger.warning("item 'pen' stock low: 2 left")
+logger.error("payment gateway timeout")</pre>
+    <div class="out">17:39:14 | DEBUG&nbsp;&nbsp;&nbsp;&nbsp;| shop.inventory | stock check started<br>17:39:14 | INFO&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| shop.inventory | 5 items added to cart<br>17:39:14 | WARNING&nbsp;&nbsp;| shop.inventory | item 'pen' stock low: 2 left<br>17:39:14 | ERROR&nbsp;&nbsp;&nbsp;&nbsp;| shop.inventory | payment gateway timeout</div>
+    <p>👉 <code>%(levelname)-8s</code> ka <code>-8</code> note karwao: level ka naam minimum 8 characters ki column mein — saari lines aligned. Aur <code>%(name)s</code> mein hamara chosen naam "shop.inventory" aaya — bade apps mein ye module ka path hota hai, jisse pata chalta hai kaunsi file se log aaya.</p>
+    <p>Ek sawal poocho: "asal mein ye 4 lines alag waqt pe chali hongi — time kyu same dikha?" Jawab: demo itna fast chala ki seconds mein hi sab aa gaya. <code>datefmt</code> mein milliseconds bhi jod sakte ho — <code>%(msecs)03d</code> — production logs mein wo hi asli kaam aata hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – logger.exception: error ke saath traceback (demo3.py)</h3>
+    <pre class="src">import logging
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(levelname)s:%(name)s:%(message)s",
+)
+
+logger = logging.getLogger(__name__)   # __name__ = "__main__" is file mein
+
+def read_config(path):
+    logger.info("config file read kar rahe hain: %s", path)
+    try:
+        with open(path) as f:
+            return f.read()
+    except FileNotFoundError:
+        logger.exception("config file nahi mili — default use karenge")
+        return "defaults"
+
+print("config:", read_config("nahi_hai_ye_file.ini"))</pre>
+    <div class="out">INFO:__main__:config file read kar rahe hain: nahi_hai_ye_file.ini<br>ERROR:__main__:config file nahi mili — default use karenge<br>Traceback (most recent call last):<br>&nbsp;&nbsp;File "demo3.py", line 13, in read_config<br>&nbsp;&nbsp;&nbsp;&nbsp;with open(path) as f:<br>FileNotFoundError: [Errno 2] No such file or directory: 'nahi_hai_ye_file.ini'<br>config: defaults</div>
+    <p>👉 Teen cheezein ek saath: program <b>crash nahi hua</b> (aakhri line ne defaults diya), error <b>record hua</b> (message + poora traceback), aur flow aage badha. Yahi production error handling ka pattern hai — catch karo, log karo, graceful fallback do.</p>
+    <p>Ek aur detail dikhao: <code>logger.info(...)</code> mein <code>%s</code> use kiya, message mein phone/path directly concat nahi kiya — yahi lazy formatting hai jo Step 3 mein boli thi. <code>logger.exception</code> ke andar message hamara tha, traceback usne khud joda.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – flake8: Grammarly report (bad_style.py)</h3>
+    <pre class="src"># bad_style.py — jaan boojh ke ganda likha gaya
+import sys,os
+def Calc(x,y):
+    z=x+y
+    return  z
+def  area(r ):
+    PI=3.14
+    return PI*r**2
+x = Calc(2,3)
+print( "sum:",x, "area:",area(2), "unused below")
+unused_var = 123</pre>
+    <p>Terminal mein: <code>flake8 bad_style.py</code></p>
+    <p class="sub">(Note: flake8 ko install karne ke baad direct command chalega; agar "command not found" aaye toh <code>python -m flake8 bad_style.py</code> bhi kaam karta hai.)</p>
+    <div class="out">bad_style.py:1:1: F401 'sys' imported but unused<br>bad_style.py:1:1: F401 'os' imported but unused<br>bad_style.py:1:11: E401 multiple imports on one line<br>bad_style.py:1:11: E231 missing whitespace after ','<br>bad_style.py:2:1: E302 expected 2 blank lines, found 0<br>bad_style.py:2:11: E231 missing whitespace after ','<br>bad_style.py:3:6: E225 missing whitespace around operator<br>bad_style.py:4:11: E271 multiple spaces after keyword<br>bad_style.py:5:1: E302 expected 2 blank lines, found 0<br>bad_style.py:5:4: E271 multiple spaces after keyword<br>bad_style.py:5:12: E202 whitespace before ')'<br>bad_style.py:6:7: E225 missing whitespace around operator<br>bad_style.py:8:1: E305 expected 2 blank lines after class or function definition, found 0<br>bad_style.py:8:11: E231 missing whitespace after ','<br>bad_style.py:9:7: E201 whitespace after '('<br>bad_style.py:9:14: E231 missing whitespace after ','<br>bad_style.py:9:25: E231 missing whitespace after ','</div>
+    <p>👉 17 galtiyan! Format samjhao: <code>file:line:column: code message</code>. Ek bhi <b>syntax error nahi hai</b> — ye code chalta hai — par professional codebase mein ye merge nahi hoga. flake8 exit code 1 deta hai jab galtiyan hon — isliye CI pipelines isko automation mein use karti hain.</p>
+    <p>Do lines pe students ka dhyan kheencho: <code>4:11: E271 multiple spaces after keyword</code> — <code>return  z</code> mein return ke baad do spaces the. Aur <code>5:4</code> wali <code>def  area</code> — wahan bhi. flake8 <b>column number</b> bhi deta hai — matlab exact character tak nishana.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – black: auto-format aur phir flake8 (wahi file)</h3>
+    <p>Terminal mein: <code>black bad_style.py</code></p>
+    <div class="out">reformatted bad_style.py<br><br>All done! ✨ 🍰 ✨<br>1 file reformatted.</div>
+    <p>File ab aisi dikhti hai:</p>
+    <pre class="src">import sys, os
+
+
+def Calc(x, y):
+    z = x + y
+    return z
+
+
+def area(r):
+    PI = 3.14
+    return PI * r**2
+
+
+x = Calc(2, 3)
+print("sum:", x, "area:", area(2), "unused below")
+unused_var = 123</pre>
+    <p>Ab dobara flake8 chalao:</p>
+    <div class="out">bad_style.py:1:1: F401 'sys' imported but unused<br>bad_style.py:1:1: F401 'os' imported but unused<br>bad_style.py:1:11: E401 multiple imports on one line</div>
+    <p>👉 17 → 3! Black ne saari <b>formatting</b> galtiyan (E231, E225, E302...) theek kar di. Jo bach gaye wo <b>logic-level</b> issues hain: unused imports aur multiple imports — ye black nahi chhoedta, developer ko khud karna padta hai. Lesson: <b>black formatting ka, flake8 quality ka</b> — dono chahiye.</p>
+    <p>Ab students se karwao: <code>sys</code> aur <code>os</code> hata do, aur <code>import sys</code> / <code>import os</code> alag-alag lines pe likh do — flake8 exit code 0 deta hai aur screen bilkul saaf. Wo "all green" ka feeling hi aadat banati hai.</p>
+  </div>
+
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <p><b>Q:</b> Logger ko har file mein <code>getLogger(__name__)</code> kyu likhte hain, <code>logging.info(...)</code> seedha kyu nahi?<br>
+    <b style="color:var(--green)">A:</b> <code>logging.info(...)</code> root logger pe chalta hai — sab kuch ek hi naam "root" ke aayega. <code>getLogger(__name__)</code> se har module ka <b>apna naam wala logger</b> banta hai, aur log line mein <code>%(name)s</code> se pata chalta hai message kis file se aaya. Bade projects mein hierarchy bhi milti hai — <code>shop.inventory</code> ka level alag, <code>shop.billing</code> ka alag set kar sakte ho.</p>
+
+    <p><b>Q:</b> Logs file mein kaise likhein console ki jagah?<br>
+    <b style="color:var(--green)">A:</b> <code>logging.basicConfig(filename="app.log", level=logging.INFO)</code> — bas itna. Bade setup ke liye <code>FileHandler</code> ya <code>RotatingFileHandler</code> use hota hai jo file ek size se badi hone pe purani file ko rotate kar deta hai — warna log file kabhi khatam nahi hoti aur disk bhar jaata hai.</p>
+
+    <p><b>Q:</b> PEP 8 ki 79 character wali line limit kyu — modern screens toh badi hain?<br>
+    <b style="color:var(--green)">A:</b> Historical reason hai purani terminals, lekin aaj bhi kaam ka hai: side-by-side code review (do files saath mein), GitHub diff view, aur pair programming mein lambi line scroll karwati hai. Waise black khud 88 characters use karta hai — thoda liberal. Asli point: <b>ek limit honi chahiye</b>, exact number pe mat atko.</p>
+
+    <p><b>Q:</b> black ne mera code badal diya jo mujhe pasand nahi tha — rok sakte hain?<br>
+    <b style="color:var(--green)">A:</b> "Uncompromising" naam isi liye hai — black pe <code>--line-length</code> jaisi thodi settings hain, par baaki debate khatam. Team mein sab same format chalate hain. Agar koi specific line nahi badalni toh usko <code># fmt: skip</code> comment se chhod sakte ho — par ye rare hona chahiye.</p>
+
+    <p><b>Q:</b> flake8 roz chalana bhool jaunga — automation hai kya?<br>
+    <b style="color:var(--green)">A:</b> Teen levels: (1) <b>Editor</b> — VS Code extensions real-time dikhate hain; (2) <b>Pre-commit</b> — <code>pre-commit</code> framework se Git commit se pehle black/flake8 khud chal jaate hain; (3) <b>CI</b> — GitHub Actions mein test ke saath flake8 chalao, gandagi wali PR merge hi nahi hogi. Professional teams teeno use karti hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:48%">Code / Situation</th><th>Answer</th></tr>
+      <tr><td>Default config mein <code>logging.info("hi")</code></td><td>Kuch nahi dikhega — INFO default level se neeche hai</td></tr>
+      <tr><td><code>basicConfig(level=logging.DEBUG)</code> ke baad wahi call</td><td><code>DEBUG:root:hi</code></td></tr>
+      <tr><td><code>logger.exception("oops")</code> except block ke <b>bahar</b> chalaya</td><td>ERROR log aayega, par asli traceback nahi — kabhi-kabhi <code>NoneType: None</code> jaisi khaali line bhi; traceback sirf except ke andar milta hai</td></tr>
+      <tr><td><code>Max_Retry = 3</code> likha (constant ke liye)</td><td>PEP 8 violation — constants <code>MAX_RETRY</code> UPPER_CASE hote hain</td></tr>
+      <tr><td>flake8 exit code jab galtiyan hain</td><td>1 (zero = sab saaf)</td></tr>
+      <tr><td>black chalaya file pe jo pehle se formatted hai</td><td><code>1 file left unchanged.</code></td></tr>
+    </table>
+  </div>
+
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min — bina help ke)</h2>
+
+  <div class="card">
+    <h3>Theory + Practical — Total 10 marks</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:42%">Question</th><th>Model Answer</th><th style="width:10%">Marks</th></tr>
+      <tr><td>1</td><td>Logging ke 5 levels naam se bolo, kam se kam 3.</td><td>DEBUG, INFO, WARNING, ERROR, CRITICAL.</td><td>2</td></tr>
+      <tr><td>2</td><td>Default level kya hai aur iska matlab?</td><td>WARNING — DEBUG aur INFO messages default mein nahi dikhte.</td><td>2</td></tr>
+      <tr><td>3</td><td><code>logger.exception</code> vs <code>logger.error</code>?</td><td>exception (except block ke andar) message ke saath poora traceback bhi log karta hai; error sirf message.</td><td>2</td></tr>
+      <tr><td>4</td><td>PEP 8: class, function aur constant ka naming style?</td><td>Class → PascalCase; function/variable → snake_case; constant → UPPER_CASE.</td><td>2</td></tr>
+      <tr><td>5</td><td>flake8 aur black mein kya difference hai?</td><td>flake8 galtiyan <b>report</b> karta hai (style + logical issues); black khud <b>format</b> kar deta hai — formatting issues fix, logical issues nahi.</td><td>2</td></tr>
+    </table>
+    <p class="sub">Passing marks: 6/10. Q3 mein jo student "exception hamesha traceback deta hai" bole, usko Demo 3 ke output pe wapas bhejo — traceback sirf except block ke andar milta hai.</p>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+
+  <div class="card">
+    <ol>
+      <li>Apne Day 68 wale OTP project mein logging add karo: INFO pe "otp sent to &lt;phone&gt;", ERROR pe failure — aur <code>format</code> mein time + level + name dikhao.</li>
+      <li>Ek <code>FileHandler</code> wala setup likho jo logs <code>app.log</code> mein likhe, aur ek test run karke file ka content dikhao.</li>
+      <li>Apne kisi purane assignment file pe <code>flake8</code> chalao — saare errors ka count likho, phir <code>black</code> chala ke dobara count karo. Before/after dono numbers likho.</li>
+      <li>Ek chhoti <code>shapes.py</code> likho PEP 8 follow karte hue (2 classes PascalCase, functions snake_case, constants UPPER_CASE) — aur flake8 se zero-error proof do.</li>
+      <li><b>Bonus:</b> <code>RotatingFileHandler</code> try karo (maxBytes=1000, backupCount=2) — loop chala ke 50 logs likhwao aur dekho files kaise rotate hoti hain. Output ka structure notes mein likho.</li>
+    </ol>
+    <p class="sub">Submission: <code>homework_day70/</code> mein code + <code>app.log</code> sample + before/after flake8 counts.</p>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solution Hint (Q1 — Teacher Reference)</h3>
+    <pre class="src">import logging
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)-8s | %(name)s | %(message)s",
+    datefmt="%H:%M:%S",
+)
+logger = logging.getLogger("otp")
+
+def send_otp(sms_service, phone):
+    if len(phone) != 10:
+        logger.error("invalid phone: %s", phone)
+        raise ValueError("phone 10 digits ka hona chahiye")
+    sms_service.send(phone, "Your OTP is 4321")
+    logger.info("otp sent to %s", phone)
+
+send_otp(MagicMock(), "9876543210")   # INFO line dikhegi
+try:
+    send_otp(MagicMock(), "123")
+except ValueError:
+    pass                               # ERROR line file/console mein aayi</pre>
+    <p>👉 Yaad dilwao: message mein <code>%s</code> aur arguments alag — f-string abhi allowed hai par %-style best practice hai (lazy formatting).</p>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Logging levels ka default behaviour khud dekha (DEBUG/INFO chhupe)</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Custom format wala logger banaya (time + level + name)</span></label>
+    <label><input type="checkbox" data-id="c3"><span><code>logger.exception</code> se error + traceback log kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>PEP 8 naming rules apne purane code pe check kiye</span></label>
+    <label><input type="checkbox" data-id="c5"><span>flake8 chala ke errors ka report padha</span></label>
+    <label><input type="checkbox" data-id="c6"><span>black chala ke file format ki aur flake8 se dobara check kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Logging mein students sabse pehle "itna lamba setup kyu" poochte hain — jawab do: setup ek baar, faida har bug pe. Ek real kahani sunao jahan log file ne raat ko bug pakda.</div>
+  <div class="tip"><b>2.</b> Demo 4 ka 17-errors wala output screen pe poora dikhao aur count karwao — number ka shock hi motivation hai black ke liye.</div>
+  <div class="tip"><b>3.</b> "black ke baad bhi flake8 ke 3 errors" wala point miss mat karo — ye dono tools ka division clear karta hai: formatting vs logic.</div>
+  <div class="tip"><b>4.</b> Students ke purane assignments pe flake8 chalwana sabse effective hai — apni hi galtiyan dekhne se style ki value samajh aati hai.</div>
+  <div class="tip"><b>5.</b> Phase 13 khatam — aaj recap zaroor karo: tests, mocks, debugger, logs, style. Kal se Day 71: SQLite. Pichhle 5 din ka kaam capstone project (Day 89) mein seedha kaam aayega.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day69.html"><span class="dir">← PREV</span>Day 69: Debugging Like a Pro — pdb, breakpoints, reading tracebacks</a>
+    <a href="day71.html"><span class="dir">NEXT →</span>Day 71: SQLite from Python — sqlite3, CRUD Operations</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 70 of 90 • Phase 13 complete: Testing, Debugging &amp; Quality • Kal se Data &amp; APIs ka safar 🗄️</footer>
+</div>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d70-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

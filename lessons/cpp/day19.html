@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 19 — STL — map, set, unordered_map + Algorithms (sort, find) | PyHero C++</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=cpp">C++ Course</a>
+  <a class="link active" href="day19.html">Day 19</a>
+  <span class="spacer"></span>
+  <span class="pill">C++ • Day 19 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 19 — PHASE 4: MEMORY &amp; STL</div>
+    <h1>STL — map, set, unordered_map + Algorithms (sort, find)</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 25 min</span>
+      <span class="chip">🧠 Intermediate</span>
+      <span class="chip">🎯 Key-value data + duplicates control + STL algorithms</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: vector, size/capacity (Day 18)</td><td>Discussion</td></tr>
+    <tr><td>10–30 min</td><td><code>map</code> — key-value pairs, sorted keys</td><td>Live coding</td></tr>
+    <tr><td>30–45 min</td><td><code>set</code> — duplicates ki chhutti, auto-sort</td><td>Live coding</td></tr>
+    <tr><td>45–60 min</td><td><code>unordered_map</code> — hash wala fast cousin</td><td>Live coding + Board</td></tr>
+    <tr><td>60–75 min</td><td>Algorithms: <code>sort</code>, <code>find</code>, <code>count</code>, <code>binary_search</code></td><td>Live coding</td></tr>
+    <tr><td>75–85 min</td><td>Practice: word frequency counter</td><td>Student practice</td></tr>
+    <tr><td>85–90 min</td><td>Student Test + Homework</td><td>Written test</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: map — School Diary ka Index 📇</h3>
+    <div class="speak">"Socho school diary mein har student ke naam ke aage uske marks likhe hain. Tum naam bolte ho, marks milte hain — roll number yaad rakhne ki zaroorat nahi. <code>map</code> yahi hai: har value ke saath ek <b>key</b> — naam se data milta hai, index se nahi. Python walon ke liye ye dictionary jaisa hai; C++ mein naam <code>map</code> hai."</div>
+    <ul>
+      <li><code>map&lt;string, int&gt;</code> — key string, value int</li>
+      <li><code>marks["Amit"] = 85;</code> — likhna; <code>marks["Amit"]</code> — padhna</li>
+      <li>Same key dobara likha toh <b>overwrite</b> — duplicate key ban hi nahi sakti</li>
+    </ul>
+    <p>👉 Sabse interesting cheez Demo 1 mein dikhao: map apne elements <b>key ke hisaab se sorted</b> rakhta hai — Amit, Bhavna, Chetan apne aap order mein aa gaye, tumne sort nahi kiya.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: set — VIP Guest List 🎟️</h3>
+    <div class="speak">"Shaadi ka VIP list socho. Ek naam ek baar — 'Amit' dobara likha toh manager bolega 'wo already hai'. <code>set</code> aisi list hai — <b>duplicates allowed hi nahi</b>. Aur bonus: elements apne aap <b>sorted</b> rehte hain. <code>insert</code> karo, baaki set sambhal leta hai."</div>
+    <ul>
+      <li>Insert karo 5, 3, 5, 1 — set sirf {1, 3, 5} rakhega</li>
+      <li><code>s.count(x)</code> — hai ya nahi (1 ya 0)</li>
+      <li><code>s.erase(x)</code> — hata do</li>
+    </ul>
+    <div class="tip">🍬 Classic use case batao: "ek array mein duplicate dhundo" ya "sirf unique values chahiye" — sab elements set mein daal do, kaam khatam.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: map vs unordered_map — Phone Book ke Do Tarike 📞</h3>
+    <div class="speak">"Purana paper phone book — naam <b>alphabetical order</b> mein, isliye koi bhi naam dhoondo, systematic search hota hai. <code>map</code> aisi hi hai — sorted, har operation O(log n). Naya zamana — <code>unordered_map</code> — wo valet chabi stand jaisa hai: chabi do, wo <b>direct jagah</b> pe pahuncha de (hash function se), average O(1). Lekin usme order nahi — elements kisi bhi sequence mein mil sakte hain."</div>
+    <table>
+      <tr><th></th><th>map / set</th><th>unordered_map / unordered_set</th></tr>
+      <tr><td>Order</td><td>Sorted keys</td><td>Koi order nahi (hash)</td></tr>
+      <tr><td>Speed</td><td>O(log n)</td><td>O(1) average</td></tr>
+      <tr><td>Kab</td><td>Sorted output chahiye</td><td>Sirf fast lookup chahiye</td></tr>
+    </table>
+    <p>Interview favourite: "map internally kya use karta hai?" — <b>balanced BST (Red-Black tree)</b>; unordered_map — <b>hash table</b>. Ye do lines ratta nahi, samajh hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: sort — Library ki Shelf 📚</h3>
+    <div class="speak">"<code>std::sort</code> librarian hai — books ko order mein lagata hai. Do addresses do: shuruaat kahan, ant kahan — <code>sort(v.begin(), v.end())</code>. Default chhoti se badi. Ulta chahiye toh <code>greater&lt;int&gt;()</code> bhej do — librarian ko bol do 'neeche se upar lagao'."</div>
+    <p>Ye pehli baar hai jab students <b>function ko argument</b> ki tarah pass karte dekh rahe hain — isko point out karo, Day 21 (Big-O) aur aage ke liye foundation hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: find vs binary_search — Do Tarah ke Dhoondhne 🔍</h3>
+    <div class="speak">"<code>find</code> wo aadmi hai jo shelf ke har book ko ek-ek karke kholega — O(n), lekin <b>koi shart nahi</b> (sort hone ki zaroorat nahi). <code>binary_search</code> wo smart aadmi hai jo beech ki book kholta hai, dekhta hai badi hai ya chhoti, aur aadhi shelf turant chhod deta hai — O(log n). Lekin uski ek <b>sakht shart</b> hai: data sorted hona chahiye, warna jawab galat aayega — aur ye galat jawab error ki tarah nahi dikhega!"</div>
+    <div class="warn">⚠️ Board pe bada likho: <code>binary_search</code> sirf <b>sorted</b> data pe. Unsorted pe chalaya toh crash nahi hoga — <b>chupchaap galat answer</b> dega. Ye C++ ka classic trap hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: iterator — find ka Jawab Kaise Padhein 🧭</h3>
+    <div class="speak">"<code>find</code> address deta hai — 'ye position pe mila'. Us address ko <code>iterator</code> bolte hain. Check karo: <code>it != v.end()</code> — end ka matlab 'list khatam, nahi mila'. Mila toh <code>it - v.begin()</code> se index nikaalo. Ye pattern har STL algorithm ke saath same hai — ek baar samajh gaye toh sab samajh aa jayega."</div>
+  </div>
+
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+
+  <div class="card">
+    <h3>A. Containers Family Table</h3>
+    <table>
+      <tr><th>Container</th><th>Kya rakhta hai</th><th>Duplicates?</th><th>Order</th><th>Header</th></tr>
+      <tr><td><code>vector</code></td><td>Sequence</td><td>Haan</td><td>Insert order</td><td><code>&lt;vector&gt;</code></td></tr>
+      <tr><td><code>map</code></td><td>Key → value pairs</td><td>Keys unique</td><td>Sorted by key</td><td><code>&lt;map&gt;</code></td></tr>
+      <tr><td><code>set</code></td><td>Sirf unique values</td><td>Nahi</td><td>Sorted</td><td><code>&lt;set&gt;</code></td></tr>
+      <tr><td><code>unordered_map</code></td><td>Key → value pairs</td><td>Keys unique</td><td>Hash (koi nahi)</td><td><code>&lt;unordered_map&gt;</code></td></tr>
+    </table>
+    <p>Internals: <code>map</code>/<code>set</code> = balanced BST (Red-Black tree); <code>unordered_map</code> = hash table.</p>
+  </div>
+
+  <div class="card">
+    <h3>B. Syntax Card</h3>
+    <pre class="src">map&lt;string, int&gt; m;
+m["Amit"] = 85;                    // insert/update
+cout &lt;&lt; m["Amit"];                 // read
+if (m.count("Deepak") == 0) ...    // hai ya nahi
+for (auto&amp; p : m)                  // p.first = key, p.second = value
+
+set&lt;int&gt; s;
+s.insert(5); s.erase(3);           // add/remove
+if (s.count(5)) ...                // membership
+
+unordered_map&lt;string, int&gt; um;     // same syntax, hash based
+
+sort(v.begin(), v.end());                       // ascending
+sort(v.begin(), v.end(), greater&lt;int&gt;());       // descending
+auto it = find(v.begin(), v.end(), x);          // iterator ya end()
+bool b = binary_search(v.begin(), v.end(), x);  // SIRF sorted pe!</pre>
+  </div>
+
+  <div class="card">
+    <h3>C. Algorithm Cheat Table</h3>
+    <table>
+      <tr><th>Algorithm</th><th>Kya karta hai</th><th>Shart</th><th>Cost</th></tr>
+      <tr><td><code>sort</code></td><td>Order mein lagata hai</td><td>—</td><td>O(n log n)</td></tr>
+      <tr><td><code>find</code></td><td>Pehli occurrence ka iterator</td><td>—</td><td>O(n)</td></tr>
+      <tr><td><code>count</code></td><td>Kitni baar mila</td><td>—</td><td>O(n)</td></tr>
+      <tr><td><code>binary_search</code></td><td>Hai ya nahi (bool)</td><td><b>Sorted zaroori</b></td><td>O(log n)</td></tr>
+      <tr><td><code>max_element</code> / <code>min_element</code></td><td>Sabse bada/chhota ka iterator</td><td>—</td><td>O(n)</td></tr>
+    </table>
+    <p>Header yaad rakho: <code>#include &lt;algorithm&gt;</code> — bina iske sort/find compile nahi honge.</p>
+  </div>
+
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo (g++ -std=c++17):</p>
+
+  <div class="card"><h3>Demo 1 – map: key-value, overwrite, sorted output</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;map&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    map&lt;string, int&gt; marks;
+
+    marks["Amit"] = 85;
+    marks["Bhavna"] = 92;
+    marks["Chetan"] = 78;
+    marks["Amit"] = 88;          // purani value overwrite
+
+    for (auto&amp; pair : marks) {
+        cout &lt;&lt; pair.first &lt;&lt; " -&gt; " &lt;&lt; pair.second &lt;&lt; endl;
+    }
+    cout &lt;&lt; "Amit ke marks: " &lt;&lt; marks["Amit"] &lt;&lt; endl;
+
+    if (marks.count("Deepak") == 0) {
+        cout &lt;&lt; "Deepak record mein nahi hai" &lt;&lt; endl;
+    }
+    return 0;
+}</pre>
+    <div class="out">Amit -&gt; 88<br>Bhavna -&gt; 92<br>Chetan -&gt; 78<br>Amit ke marks: 88<br>Deepak record mein nahi hai</div>
+    <p>Do WOW points: (1) Amit 85 → 88 overwrite hua — duplicate key nahi bani. (2) Humne kabhi sort nahi kiya, phir bhi output alphabetical hai — map khud sorted rehta hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – set: duplicates ka auto-rejection</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;set&gt;
+using namespace std;
+
+int main() {
+    set&lt;int&gt; s;
+
+    int nums[] = {5, 3, 5, 1, 3, 9};
+    for (int x : nums) {
+        s.insert(x);
+        cout &lt;&lt; "insert " &lt;&lt; x &lt;&lt; " -&gt; set size: " &lt;&lt; s.size() &lt;&lt; endl;
+    }
+
+    cout &lt;&lt; "Set ke andar: ";
+    for (int x : s) cout &lt;&lt; x &lt;&lt; " ";   // sorted order mein!
+    cout &lt;&lt; endl;
+
+    if (s.count(5)) cout &lt;&lt; "5 mila" &lt;&lt; endl;
+    s.erase(3);
+    cout &lt;&lt; "3 hatane ke baad: ";
+    for (int x : s) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">insert 5 -&gt; set size: 1<br>insert 3 -&gt; set size: 2<br>insert 5 -&gt; set size: 2<br>insert 1 -&gt; set size: 3<br>insert 3 -&gt; set size: 3<br>insert 9 -&gt; set size: 4<br>Set ke andar: 1 3 5 9<br>5 mila<br>3 hatane ke baad: 1 5 9</div>
+    <p>Students se size column ki ginti karwao: 6 numbers daale, size sirf 4 — duplicates chupchap reject. Aur output sorted — do features ek demo mein.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – unordered_map: fast lookup</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;unordered_map&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    unordered_map&lt;string, int&gt; stock;
+
+    stock["pen"] = 50;
+    stock["book"] = 20;
+    stock["bag"] = 8;
+
+    string item = "pen";
+    if (stock.find(item) != stock.end()) {
+        cout &lt;&lt; item &lt;&lt; " ka stock: " &lt;&lt; stock[item] &lt;&lt; endl;
+    }
+
+    stock["pen"] += 30;   // update
+    cout &lt;&lt; "Update ke baad pen: " &lt;&lt; stock["pen"] &lt;&lt; endl;
+    cout &lt;&lt; "Total items: " &lt;&lt; stock.size() &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">pen ka stock: 50<br>Update ke baad pen: 80<br>Total items: 3</div>
+    <p>Bolo: "syntax map jaisa hi — bas 'unordered' likha. Farak andar ka hai: ye hash table use karta hai, isliye lookup lagbhag instant. Lekin agar isko print karte toh order guarantee nahi hota."</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – sort + binary_search (shart wala algorithm)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; v = {42, 7, 19, 3, 25};
+
+    sort(v.begin(), v.end());
+    cout &lt;&lt; "Sorted: ";
+    for (int x : v) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; endl;
+
+    // binary search se PEHLE sort zaroori hai
+    bool milega = binary_search(v.begin(), v.end(), 19);
+    cout &lt;&lt; "19 milega? " &lt;&lt; (milega ? "Haan" : "Nahi") &lt;&lt; endl;
+
+    bool miss = binary_search(v.begin(), v.end(), 100);
+    cout &lt;&lt; "100 milega? " &lt;&lt; (miss ? "Haan" : "Nahi") &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Sorted: 3 7 19 25 42<br>19 milega? Haan<br>100 milega? Nahi</div>
+    <div class="warn">⚠️ Live experiment karwao: sort wali line comment karke binary_search chalao — 19 hoke bhi "Nahi" aayega (descending/galat order pe). Ye silent wrong answer hi is trap ka khatra hai — crash bhi nahi hota.</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – find, count, max_element (iterator pattern)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    vector&lt;string&gt; names = {"Chetan", "Amit", "Bhavna"};
+
+    // find — pehli occurrence ki position
+    auto it = find(names.begin(), names.end(), "Amit");
+    if (it != names.end()) {
+        cout &lt;&lt; "Amit index " &lt;&lt; (it - names.begin()) &lt;&lt; " pe mila" &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "Amit nahi mila" &lt;&lt; endl;
+    }
+
+    auto miss = find(names.begin(), names.end(), "Zoya");
+    if (miss == names.end()) cout &lt;&lt; "Zoya list mein nahi" &lt;&lt; endl;
+
+    // count — kitni baar
+    vector&lt;int&gt; v = {2, 5, 2, 8, 2};
+    cout &lt;&lt; "2 aaya: " &lt;&lt; count(v.begin(), v.end(), 2) &lt;&lt; " baar" &lt;&lt; endl;
+
+    // max_element / min_element
+    cout &lt;&lt; "Max: " &lt;&lt; *max_element(v.begin(), v.end()) &lt;&lt; endl;
+    cout &lt;&lt; "Min: " &lt;&lt; *min_element(v.begin(), v.end()) &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Amit index 1 pe mila<br>Zoya list mein nahi<br>2 aaya: 3 baar<br>Max: 8<br>Min: 2</div>
+    <p><code>*max_element</code> ka star dikhao — iterator address hai, star se value milti hai (pointer jaisa, Day 9 ka recap). Ye pattern 100 baar kaam aayega.</p>
+  </div>
+
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>map mein same key do baar likha toh?</td><td>Purani value overwrite hoti hai — duplicate key nahi banti</td></tr>
+      <tr><td>2</td><td>map sorted kyu rehta hai?</td><td>Andar balanced BST (Red-Black tree) hota hai — isliye keys ka order maintain hota hai</td></tr>
+      <tr><td>3</td><td>map vs unordered_map kab kya?</td><td>Sorted output / ordered traversal chahiye → map; sirf fast lookup → unordered_map</td></tr>
+      <tr><td>4</td><td>binary_search pehle kyu sort karna padta hai?</td><td>Wo beech element dekh ke aadha data chhodta hai — ye sirf sorted data pe sahi kaam karta hai</td></tr>
+      <tr><td>5</td><td><code>it != v.end()</code> ka matlab?</td><td>end() "dhundhna khatam, nahi mila" ka signal hai — isse alag hai toh element mila</td></tr>
+      <tr><td>6</td><td>set mein duplicates ka kya hota hai?</td><td>Chupchap ignore — insert call gaya, size nahi badha</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>map&lt;string,int&gt; m; m["x"]=1; m["x"]=2; cout &lt;&lt; m["x"];</code></td><td><code>2</code> (overwrite)</td></tr>
+      <tr><td><code>set&lt;int&gt; s = {3,1,2,1}; cout &lt;&lt; s.size();</code></td><td><code>3</code></td></tr>
+      <tr><td><code>set&lt;int&gt; s = {3,1,2};</code> → print karo</td><td><code>1 2 3</code> (sorted)</td></tr>
+      <tr><td><code>m["newkey"];</code> (sirf read, kabhi set nahi kiya)</td><td>Key <b>ban jati hai</b> value 0 ke saath — bada trap!</td></tr>
+      <tr><td><code>count(v.begin(), v.end(), 7)</code> jab 7 nahi hai</td><td><code>0</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>binary_search</code> unsorted vector pe</td><td>Wrong answer bina error — pehle <code>sort</code> karo</td></tr>
+      <tr><td><code>sort(v.begin(), v.end())</code> bina <code>#include &lt;algorithm&gt;</code></td><td>Compile error — algorithm header add karo</td></tr>
+      <tr><td><code>if (find(...) == 0)</code></td><td>find iterator deta hai, index nahi — <code>!= end()</code> se compare karo</td></tr>
+      <tr><td><code>map&lt;int,int&gt; m; cout &lt;&lt; m[5];</code> (5 kabhi add nahi kiya)</td><td>0 print hoga aur key 5 insert bhi ho gayi — pehle <code>count(5)</code> se check karo</td></tr>
+    </table>
+  </div>
+
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 19 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>map kya store karta hai?</td><td>Key-value pairs — har key unique, har key se uski value milti hai; keys sorted rehti hain.</td></tr>
+      <tr><td>2</td><td>set ka main feature kya hai?</td><td>Sirf unique values — duplicates automatically reject, aur values sorted rehti hain.</td></tr>
+      <tr><td>3</td><td>map aur unordered_map ka internal difference?</td><td>map = balanced BST (O(log n), sorted); unordered_map = hash table (O(1) average, no order).</td></tr>
+      <tr><td>4</td><td>binary_search ki shart kya hai?</td><td>Data pehle se sorted hona chahiye — warna wrong answer, bina kisi error ke.</td></tr>
+      <tr><td>5</td><td>find() ka result kaise check karte hain?</td><td>Returned iterator ko <code>end()</code> se compare karo — barabar hai toh element nahi mila.</td></tr>
+    </table>
+    <p><b>Total: 10 marks</b> (har question 2) — 8+ pass.</p>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">// Q1: 5 fruits ko set mein daalo, sorted print karo
+set&lt;string&gt; fruits = {"kela", "aam", "seb", "aam", "angoor"};
+for (const string&amp; f : fruits) cout &lt;&lt; f &lt;&lt; " ";
+cout &lt;&lt; endl;   // aam angoor kela seb  (4 unique, sorted)
+
+// Q2: map se student marks, sabse zyada marks wala naam
+map&lt;string, int&gt; marks = {{"Amit", 85}, {"Bhavna", 92}, {"Chetan", 78}};
+string topper; int best = -1;
+for (auto&amp; p : marks) {
+    if (p.second &gt; best) { best = p.second; topper = p.first; }
+}
+cout &lt;&lt; topper &lt;&lt; endl;   // Bhavna
+
+// Q3: vector sort karke descending print karo
+vector&lt;int&gt; v = {4, 1, 9, 2};
+sort(v.begin(), v.end(), greater&lt;int&gt;());
+for (int x : v) cout &lt;&lt; x &lt;&lt; " ";   // 9 4 2 1
+
+// Q4: vector mein 25 hai ya nahi (binary_search se)
+sort(v.begin(), v.end());   // pehle ascending
+cout &lt;&lt; (binary_search(v.begin(), v.end(), 25) ? "Haan" : "Nahi");
+
+// Q5: unordered_map se word frequency
+unordered_map&lt;string, int&gt; freq;
+string words[] = {"aaj", "barish", "aaj", "thi"};
+for (const string&amp; w : words) freq[w]++;
+for (auto&amp; p : freq) cout &lt;&lt; p.first &lt;&lt; ": " &lt;&lt; p.second &lt;&lt; endl;
+// aaj: 2, baaki 1-1 (order guarantee nahi)</pre>
+  </div>
+
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>User se 10 numbers lo — <code>set</code> mein daalo aur <b>unique values sorted</b> print karo, saath mein batao kitne duplicates reject hue.</li>
+      <li>Ek paragraph input lo <code>getline</code> se aur <code>map&lt;string,int&gt;</code> se <b>har word ka count</b> nikalo (Day 18 ka stringstream yahi kaam aayega).</li>
+      <li><code>map&lt;string, vector&lt;int&gt;&gt;</code> banao: subject ka naam → marks ki list. Har subject ka average print karo.</li>
+      <li>Vector mein se ek value <code>find</code> se dhundo aur <code>erase</code> se hatao — value na mile toh friendly message do (crash nahi!).</li>
+      <li><b>Bonus:</b> <code>unordered_map&lt;char,int&gt;</code> se kisi string mein <b>har character ka count</b> nikalo, aur sabse zyada aane wala character print karo.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">// 1. Unique sorted + duplicate count
+#include &lt;iostream&gt;
+#include &lt;set&gt;
+using namespace std;
+int main() {
+    set&lt;int&gt; s;
+    int dup = 0;
+    for (int i = 0; i &lt; 10; i++) {
+        int x; cin &gt;&gt; x;
+        if (s.count(x)) dup++;
+        s.insert(x);
+    }
+    for (int x : s) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; endl &lt;&lt; "Rejected duplicates: " &lt;&lt; dup &lt;&lt; endl;
+    return 0;
+}
+
+// 2. Word frequency (Day 18 + aaj ka map)
+#include &lt;map&gt;
+#include &lt;sstream&gt;
+string line; getline(cin, line);
+map&lt;string, int&gt; freq;
+stringstream ss(line);
+string w;
+while (ss &gt;&gt; w) freq[w]++;
+for (auto&amp; p : freq) cout &lt;&lt; p.first &lt;&lt; " " &lt;&lt; p.second &lt;&lt; endl;
+// map use kiya toh words sorted order mein aayenge
+
+// 5. Most frequent character
+unordered_map&lt;char, int&gt; cc;
+string s = "programming";
+for (char c : s) cc[c]++;
+char bestCh = ' '; int bestCt = 0;
+for (auto&amp; p : cc) {
+    if (p.second &gt; bestCt) { bestCt = p.second; bestCh = p.first; }
+}
+cout &lt;&lt; bestCh &lt;&lt; " " &lt;&lt; bestCt &lt;&lt; endl;   // g 2 ya r 2 (tie)</pre>
+  </div>
+
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span><code>map</code> se key-value demo khud likha (overwrite + sorted output dekha)</span></label>
+    <label><input type="checkbox" data-id="c2"><span><code>set</code> se duplicates reject karke demo kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>map vs unordered_map ka internal difference (BST vs hash) samjhaya</span></label>
+    <label><input type="checkbox" data-id="c4"><span><code>sort</code> ascending + <code>greater&lt;int&gt;()</code> descending dono try kiye</span></label>
+    <label><input type="checkbox" data-id="c5"><span>binary_search ka sorted-only trap khud reproduce kiya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student Test 8+ marks pe clear kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Demo 2 mein size column ko students se khud padhwao — "6 insert, size 4 kyu?" Jab wo khud bole "duplicate tha!", concept lock ho gaya.</div>
+  <div class="tip"><b>2.</b> binary_search ka trap (bina sort ke chalana) live karwao lekin dhyan se — students ko ye samajhna hai ki C++ kabhi-kabhi <b>bina error ke galat</b> jawab deta hai, isliye discipline zaroori hai.</div>
+  <div class="tip"><b>3.</b> <code>m["newkey"]</code> wala trap (read karte hi key ban jana) rapid fire mein zaroor poocho — ye real code mein bugs banata hai.</div>
+  <div class="tip"><b>4.</b> Word frequency homework Day 18 ke stringstream se judta hai — jo student wahan atka tha, usko pehle pakdo, warna kal file I/O mein wahi gap dikhega.</div>
+
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day18.html"><span class="dir">← PREV</span>Day 18: STL — vector aur string Deep Dive</a>
+    <a href="day20.html"><span class="dir">NEXT →</span>Day 20: File I/O — ifstream, ofstream</a>
+  </div>
+
+  <footer>🚀 PyHero • Day 19 of 30 • Ab data sirf store nahi, manage hota hai 🔥</footer>
+
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-cpp-d19-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

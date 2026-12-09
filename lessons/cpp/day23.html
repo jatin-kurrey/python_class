@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 23 — Searching — Linear aur Binary Search | PyHero C++</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=cpp">C++ Course</a>
+  <a class="link active" href="day23.html">Day 23</a>
+  <span class="spacer"></span>
+  <span class="pill">C++ • Day 23 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 23</div>
+    <h1>Searching — Linear aur Binary Search</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🧑‍🎓 DSA Phase 1 — Beginner friendly</span>
+      <span class="chip">🎯 O(n) vs O(log n) ka live muqabla</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Searching kya hai — real life examples (dictionary, WhatsApp)</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Linear Search — code + found/not found cases</td><td>Live coding</td></tr>
+    <tr><td>25–40 min</td><td>Binary Search — dictionary page flipping analogy</td><td>Board + Demo</td></tr>
+    <tr><td>40–55 min</td><td>Binary Search code — lo, hi, mid trace</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td>Comparison counter — linear vs binary live race</td><td>Live coding</td></tr>
+    <tr><td>70–85 min</td><td><code>lower_bound</code> + first occurrence problem</td><td>Live coding</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Hook — Dictionary kaise kholte ho? 📖</h3>
+    <div class="speak">"Ek sawal: dictionary mein 'MANGO' dhoondhna ho toh kya tum pehla page khol ke A se padhna shuru karoge? Nahi na! Tum beech mein kholte ho, dekhte ho M aa gaya ya nahi, phir aadha range chhod dete ho. Tum bina jaane <b>binary search</b> kar rahe ho — har insaan ye karta hai, bas naam nahi pata."</div>
+    <p>Phir ulta poocho: "Agar mere desk pe 5 hi kagaz bikhre hain, kya dictionary wala jhanjhat karoge?" — Nahi, ek-ek utha lo. Yahi <b>linear search</b> hai. Chhota data → linear theek hai. Bada data → binary jeet.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Linear Search — Ek-ek check karo 🚶</h3>
+    <div class="speak">"Linear search bilkul seedha hai: array ka pehla element dekho — match? Nahi. Dusra — nahi. Teesra... jahan mila, wahan ruk jao. Jaise queue mein apna dost dhoondhna — har chehre pe nazar daalni padegi."</div>
+    <p>Do outcomes hamesha yaad dilao: <b>found (index return)</b> ya <b>not found (−1 return)</b>. −1 ek signal hai, kyunki index 0 bhi valid jagah hai — 0 return karna "not found" hota toh confusion hota.</p>
+    <div class="tip">🍬 Class game: ek student ki jeb mein chit, 10 students ki line, ek-ek check karwao. Kitne checks hue? Wahi comparisons count hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Binary Search ki shart 📏</h3>
+    <div class="speak">"Binary search ka ek non-negotiable rule hai: <b>array sorted hona chahiye</b>. Dictionary sorted hai isliye hum aadha karte hain. Agar pages random mein hote, toh beech mein kholne se kuch pata hi nahi chalta. Ye line board pe likhwao — binary search ki 90% galtiyan isi se hoti hain."</div>
+    <div class="warn">⚠️ Unsorted array pe binary search chalana = wrong answer, aur compiler kuch nahi bolega. Silent bug sabse khatarnak hota hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Binary Search — lo, hi, mid ke teen dost 🎯</h3>
+    <div class="speak">"Teen variables yaad rakho: <code>lo</code> — range ka pehla index, <code>hi</code> — range ka aakhri index, <code>mid</code> — beech ka banda. Har step mein: mid dekho. Match mil gaya? Party. Key bada hai? Left side khatam — <code>lo = mid + 1</code>. Key chhota hai? Right side khatam — <code>hi = mid − 1</code>. Jab <code>lo &gt; hi</code> ho jaye — element nahi hai, game over."</div>
+    <p>Board pe trace likhwao: <code>[2, 5, 8, 12, 16, 23, 38, 56, 72, 91]</code>, key = 23. Mid=4 (16) → right. Mid=7 (56) → left. Mid=5 (23) → <b>found!</b> Sirf 3 steps.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Live Race — Aaj ka WOW moment 🤯</h3>
+    <div class="speak">"Ab dono ko ek hi array pe daudate hain, aur comparison counter laga dete hain. 10 elements pe linear ne 6 baar dekha, binary ne 3. 'Bas itna?' mat bolna — ab array 10 lakh ka karo: linear <b>10,00,000</b> checks, binary <b>20</b>. Ye difference samajh gaye toh aaj ka din safal."</div>
+    <p>Day 21 ka growth table yaad dilao: linear = O(n), binary = O(log n). Aaj wo theory <b>code mein</b> dikhi.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: mid ka sahi formula — Overflow wala nuskha 🧮</h3>
+    <div class="speak">"Interview mein ek trick question aata hai: <code>mid = (lo + hi) / 2</code> kyun galat ho sakta hai? Kyunki agar lo aur hi dono bahut bade hon (2 billion ke paas), toh unka <b>jod</b> int ki limit paar kar sakta hai — overflow. Isliye pro likhte hain: <code>mid = lo + (hi - lo) / 2</code>. Same answer, safe math."</div>
+    <div class="tip">🍬 Ye line interview mein bolne se interviewer impress hota hai — "ye student ne socha hai."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Searching:</b> Finding the position of a target value (key) within a collection of data.</li>
+      <li><b>Linear Search:</b> Check every element one by one from start to end; works on any array. Complexity O(n).</li>
+      <li><b>Binary Search:</b> Repeatedly halve a <b>sorted</b> array by comparing the key with the middle element. Complexity O(log n).</li>
+      <li><b>Key:</b> The value we are searching for.</li>
+      <li><b>Sentinel value:</b> A special return value (here −1) meaning "not found".</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Binary Search Trace (board pe poora likho)</h3>
+    <pre class="src">Array (sorted): [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]   Key = 23
+
+Step 1: lo=0, hi=9, mid=4  -&gt; arr[4]=16 &lt; 23  -&gt; lo = 5
+Step 2: lo=5, hi=9, mid=7  -&gt; arr[7]=56 &gt; 23  -&gt; hi = 6
+Step 3: lo=5, hi=6, mid=5  -&gt; arr[5]=23 == 23 -&gt; FOUND at index 5
+
+Total comparisons: 3   (Linear search would take 6)</pre>
+    <p><b>Loop condition:</b> <code>while (lo &lt;= hi)</code> — equal sign zaroori hai, warna single-element range miss ho jayegi.</p>
+  </div>
+
+  <div class="card">
+    <h3>C. Linear vs Binary — Comparison Table</h3>
+    <table>
+      <tr><th>Feature</th><th>Linear Search</th><th>Binary Search</th></tr>
+      <tr><td>Sorted required?</td><td>Nahi</td><td><b>Haan — must</b></td></tr>
+      <tr><td>Complexity</td><td>O(n)</td><td>O(log n)</td></tr>
+      <tr><td>10 lakh elements</td><td>~10,00,000 checks</td><td>~20 checks</td></tr>
+      <tr><td>Kab use karein</td><td>Chhota/unsorted data</td><td>Bada + sorted data</td></tr>
+      <tr><td>Data structure</td><td>Array, vector, linked list</td><td>Array, vector (random access chahiye)</td></tr>
+    </table>
+    <div class="tip">🍬 Golden line: "Sorting ek baar O(n log n) mein karo, phir lakhon searches O(log n) mein — investment ek baar, fayda har query pe."</div>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Linear Search (found case)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int linearSearch(int arr[], int n, int key) {
+    for (int i = 0; i &lt; n; i++) {
+        if (arr[i] == key) return i;   // jahan mila, wahi index
+    }
+    return -1;   // not found ka signal
+}
+
+int main() {
+    int arr[] = {10, 25, 3, 48, 7};
+    int n = 5;
+    int key = 48;
+
+    int idx = linearSearch(arr, n, key);
+    if (idx != -1)
+        cout &lt;&lt; key &lt;&lt; " found at index " &lt;&lt; idx &lt;&lt; endl;
+    else
+        cout &lt;&lt; key &lt;&lt; " not found" &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">48 found at index 3</div>
+    <p><b>Point out karo:</b> Function banaya — same logic baar-baar likhne ki zaroorat nahi. Return −1 convention explain karo.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Linear Search (not found + duplicates)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int arr[] = {10, 25, 3, 25, 7};
+    int n = 5;
+    int key = 25;
+
+    int first = -1, count = 0;
+    for (int i = 0; i &lt; n; i++) {
+        if (arr[i] == key) {
+            if (first == -1) first = i;
+            count++;
+        }
+    }
+    cout &lt;&lt; "First at index: " &lt;&lt; first &lt;&lt; endl;
+    cout &lt;&lt; "Total occurrences: " &lt;&lt; count &lt;&lt; endl;
+
+    int missing = 99;
+    int idx = -1;
+    for (int i = 0; i &lt; n; i++) {
+        if (arr[i] == missing) { idx = i; break; }
+    }
+    cout &lt;&lt; missing &lt;&lt; " found? " &lt;&lt; (idx != -1 ? "Yes" : "No") &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">First at index: 1<br>Total occurrences: 2<br>99 found? No</div>
+    <p><b>Discuss karo:</b> Break laga do toh first occurrence pe ruk jate ho; poora loop chalao toh count milta hai. Requirement se decide hota hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Binary Search (with full trace print)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int arr[] = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91};
+    int n = 10;
+    int key = 23;
+
+    int lo = 0, hi = n - 1;
+    int idx = -1, step = 0;
+
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        step++;
+        cout &lt;&lt; "Step " &lt;&lt; step &lt;&lt; ": lo=" &lt;&lt; lo
+             &lt;&lt; " hi=" &lt;&lt; hi &lt;&lt; " mid=" &lt;&lt; mid
+             &lt;&lt; " arr[mid]=" &lt;&lt; arr[mid] &lt;&lt; endl;
+
+        if (arr[mid] == key) { idx = mid; break; }
+        else if (arr[mid] &lt; key) lo = mid + 1;
+        else hi = mid - 1;
+    }
+
+    if (idx != -1) cout &lt;&lt; "Found at index " &lt;&lt; idx &lt;&lt; endl;
+    else cout &lt;&lt; "Not found" &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Step 1: lo=0 hi=9 mid=4 arr[mid]=16<br>Step 2: lo=5 hi=9 mid=7 arr[mid]=56<br>Step 3: lo=5 hi=6 mid=5 arr[mid]=23<br>Found at index 5</div>
+    <p><b>Board pe saath trace karo</b> — lo, hi, mid teeno columns mein. Ye trace interview mein bhi aise hi likhte hain.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – The Race: linear vs binary counters 🤯</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int arr[] = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91};
+    int n = 10, key = 91;
+
+    // Linear search
+    int linComp = 0, linIdx = -1;
+    for (int i = 0; i &lt; n; i++) {
+        linComp++;
+        if (arr[i] == key) { linIdx = i; break; }
+    }
+
+    // Binary search
+    int binComp = 0, binIdx = -1;
+    int lo = 0, hi = n - 1;
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        binComp++;
+        if (arr[mid] == key) { binIdx = mid; break; }
+        else if (arr[mid] &lt; key) lo = mid + 1;
+        else hi = mid - 1;
+    }
+
+    cout &lt;&lt; "Linear: index " &lt;&lt; linIdx &lt;&lt; " in " &lt;&lt; linComp &lt;&lt; " checks" &lt;&lt; endl;
+    cout &lt;&lt; "Binary: index " &lt;&lt; binIdx &lt;&lt; " in " &lt;&lt; binComp &lt;&lt; " checks" &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Linear: index 9 in 10 checks<br>Binary: index 9 in 4 checks</div>
+    <div class="speak">"Ab mentally n = 10 lakh kar do. Linear: worst case 10 lakh. Binary: log₂(10 lakh) ≈ 20. Yahi O(n) vs O(log n) ka asli matlab hai — Day 21 ki theory aaj jeet gayi."</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – lower_bound: STL ka binary search</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int main() {
+    int arr[] = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91};
+    int n = 10;
+
+    int* pos = lower_bound(arr, arr + n, 23);
+    if (pos != arr + n &amp;&amp; *pos == 23)
+        cout &lt;&lt; "23 found at index " &lt;&lt; (pos - arr) &lt;&lt; endl;
+    else
+        cout &lt;&lt; "23 not found" &lt;&lt; endl;
+
+    int* miss = lower_bound(arr, arr + n, 50);
+    cout &lt;&lt; "First element &gt;= 50 is " &lt;&lt; *miss
+         &lt;&lt; " at index " &lt;&lt; (miss - arr) &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">23 found at index 5<br>First element &gt;= 50 is 56 at index 7</div>
+    <p><b>Explain karo:</b> <code>lower_bound</code> pehla element deta hai jo key se <b>bada ya barabar</b> ho. Key mil gayi toh search done, na mile toh "agle bade" ki position — insert karne ki jagah. Competitive programming mein ye roz kaam aayega (Day 28).</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Binary search unsorted array pe chalega?</td><td>Nahi — sorted array zaroori hai, warna galat answer (silent bug)</td></tr>
+      <tr><td>2</td><td>"Not found" ke liye 0 return kyun nahi karte?</td><td>0 ek valid index hai; −1 ko sentinel value ke roop mein use karte hain</td></tr>
+      <tr><td>3</td><td><code>while (lo &lt; hi)</code> likha toh kya hoga?</td><td>Single-element range (lo == hi) miss ho sakti hai — <code>lo &lt;= hi</code> likho</td></tr>
+      <tr><td>4</td><td>10 lakh elements mein binary search ke max kitne steps?</td><td>~20 (log₂ 10⁶ ≈ 20)</td></tr>
+      <tr><td>5</td><td>Linked list pe binary search kyun nahi chalta?</td><td>Random access nahi hai — mid tak pahunchne ke liye poori walk karni padti hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Trace (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:55%">Situation</th><th>Answer</th></tr>
+      <tr><td><code>[1,3,5,7,9]</code>, key = 7 — pehla mid index?</td><td>2 (arr[2] = 5 &lt; 7 → lo = 3)</td></tr>
+      <tr><td><code>[1,3,5,7,9]</code>, key = 4 — kitne steps mein "not found"?</td><td>3 steps: mid=5 → left; mid=3 → left; mid=1 → left; lo&gt;hi</td></tr>
+      <tr><td>Key array ke sabse pehle ho (linear)</td><td>1 check — linear ka best case O(1)</td></tr>
+      <tr><td>Sorted array mein element double hai — binary kya dega?</td><td><b>Koi ek</b> occurrence — kaunsi, guarantee nahi</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Bug</h3>
+    <table>
+      <tr><th style="width:50%">Code</th><th>Bug / Fix</th></tr>
+      <tr><td><code>mid = (lo + hi) / 2</code> with very large lo, hi</td><td>Int overflow possible — <code>lo + (hi - lo) / 2</code> use karo</td></tr>
+      <tr><td>Match hone ke baad bhi loop chalna jaari</td><td><code>break</code> ya <code>return</code> bhool gaye</td></tr>
+      <tr><td><code>lo = mid;</code> instead of <code>lo = mid + 1;</code></td><td>Infinite loop — mid update se range shrink nahi hoti</td></tr>
+      <tr><td>Unsorted array pe <code>lower_bound</code> chalaya</td><td>STL binary tools ko sorted range chahiye — pehle <code>sort()</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 23 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is linear search?</td><td>Checking every element one by one until the key is found or the array ends. Works on unsorted data. O(n).</td></tr>
+      <tr><td>2</td><td>What is the precondition of binary search?</td><td>The array must be sorted.</td></tr>
+      <tr><td>3</td><td>Why is −1 returned when not found?</td><td>Because 0 is a valid index; −1 is an impossible index used as a "not found" signal.</td></tr>
+      <tr><td>4</td><td>Complexity of binary search and why?</td><td>O(log n) — each comparison halves the search space.</td></tr>
+      <tr><td>5</td><td>What does lower_bound return?</td><td>Pointer/iterator to the first element greater than or equal to the key.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Question — Solution (recursive-style binary search function)</h3>
+    <pre class="src">// Q: binarySearch(arr, lo, hi, key) function likho —
+// index return karo ya -1. Test: arr = {4,9,15,21,34,57}, key = 21
+#include &lt;iostream&gt;
+using namespace std;
+
+int binarySearch(int arr[], int lo, int hi, int key) {
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (arr[mid] == key) return mid;
+        else if (arr[mid] &lt; key) lo = mid + 1;
+        else hi = mid - 1;
+    }
+    return -1;
+}
+
+int main() {
+    int arr[] = {4, 9, 15, 21, 34, 57};
+    int n = 6;
+    int idx = binarySearch(arr, 0, n - 1, 21);
+    cout &lt;&lt; "21 at index " &lt;&lt; idx &lt;&lt; endl;
+    cout &lt;&lt; "99 result: " &lt;&lt; binarySearch(arr, 0, n - 1, 99) &lt;&lt; endl;
+    return 0;
+}
+// Output: 21 at index 3
+//         99 result: -1</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Linear search likho jo <b>last occurrence</b> ka index return kare (first nahi) — array <code>{5, 8, 5, 2, 5}</code>, key = 5 → answer index 4.</li>
+      <li>Binary search ka dry run notebook mein likho: <code>[3, 6, 9, 12, 15, 18, 21]</code>, key = 18. Har step mein lo, hi, mid likho.</li>
+      <li>Ek program likho jo binary search se ye check kare ki key array mein <b>hai ya nahi</b>, aur na hone pe "insert position" bataye (kaunsi index pe daalna chahiye).</li>
+      <li><code>lower_bound</code> use karke ek sorted array mein 3 alag-alag keys search karo — ek jo ho, ek jo na ho, ek jo array ke sabse bade element se badi ho. Teeno ka output likho.</li>
+      <li><b>Bonus:</b> 1 se 1000 tak ek number socho. Apne dost se "guess karwao" — uska har guess pe bolo zyada/kam/barabar. Dost ko kitne guesses lage? log₂(1000) ≈ 10 se compare karo. Ye exercise likh kar lao.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solution Reference (Q3 — insert position)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int arr[] = {2, 5, 8, 12, 16};
+    int n = 5;
+    int key = 10;
+
+    int lo = 0, hi = n - 1;
+    int idx = -1;
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (arr[mid] == key) { idx = mid; break; }
+        else if (arr[mid] &lt; key) lo = mid + 1;
+        else hi = mid - 1;
+    }
+
+    if (idx != -1)
+        cout &lt;&lt; key &lt;&lt; " already at index " &lt;&lt; idx &lt;&lt; endl;
+    else
+        cout &lt;&lt; key &lt;&lt; " not present; insert position = " &lt;&lt; lo &lt;&lt; endl;
+    return 0;
+}
+// Output: 10 not present; insert position = 3
+// (loop khatam hone pe lo hi wo jagah hoti hai jahan key baithni chahiye —
+// yahan 8 (index 2) aur 12 (index 3) ke beech)</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Linear search function (−1 convention ke saath) khud likha</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Binary search ka lo/hi/mid trace board pe banaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Binary search code likha aur sorted array pe test kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Linear vs binary comparison counter wala race chalaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>lower_bound se search aur insert position dono nikale</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Overflow-safe mid formula notebook mein likha</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Binary search ka trace <b>table format</b> mein karwao (step | lo | hi | mid | arr[mid]) — students ko pattern dikhta hai aur infinite-loop wali galtiyan khud pakde jaati hain.</div>
+  <div class="tip"><b>2.</b> Unsorted array pe binary search chala ke galat answer zaroor dikhao — "compiler ne kuch nahi bola" wala silent bug unke dimaag mein hamesha ke liye baith jata hai.</div>
+  <div class="tip"><b>3.</b> Race demo mein key ko last element rakho — linear ko worst case milta hai aur difference dramatic dikhta hai.</div>
+  <div class="tip"><b>4.</b> Day 24 recursion se jodna hai: "binary search ko recursion se bhi likh sakte hain — kal dekhenge." Curiosity ka hook chhod do.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day22.html"><span class="dir">← PREV</span>Day 22: Sorting Algorithms — Bubble, Selection, Insertion + std::sort</a>
+    <a href="day24.html"><span class="dir">NEXT →</span>Day 24: Recursion — Call Stack, Classic Problems</a>
+  </div>
+
+  <footer>🚀 PyHero • Day 23 of 30 • Kal function khud ko bulayega — recursion ka jaadu</footer>
+</div>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-cpp-d23-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

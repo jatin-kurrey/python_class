@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 9 — Functions, Parameters, Return, Scope  | PyHero</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day9.html">Day 9</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 9 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 9</div>
+    <h1>Functions, Parameters, Return, Scope 🧩</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Beginner friendly (Hinglish)</span>
+      <span class="chip">🎯 def + return + scope + Calculator/Prime/Converter programs</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Function kya hai? Copy-paste problem</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td><code>def</code> syntax, parameters vs arguments</td><td>Board + Code</td></tr>
+    <tr><td>25–40 min</td><td><code>return</code> vs <code>print()</code> (WOW moment)</td><td>Live coding</td></tr>
+    <tr><td>40–50 min</td><td>Default parameters</td><td>Live coding</td></tr>
+    <tr><td>50–65 min</td><td>Local vs Global scope + <code>global</code> keyword</td><td>Board + Code</td></tr>
+    <tr><td>65–75 min</td><td>Docstrings + <code>help()</code></td><td>Live coding</td></tr>
+    <tr><td>75–90 min</td><td>Programs: Calculator, Prime Checker, Temperature Converter</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Function kya hai? — Blender Analogy 🥤</h3>
+    <div class="speak">"Socho ghar ka blender. Aap usme aam daalte ho (input), button dabate ho, aur mango shake milta hai (output). Aapko har baar blender ka circuit nahi samajhna padta — bas use karna aata hai. Function bhi wahi hai: ek <b>naam diya hua code ka dabba</b> jo input leta hai, kaam karta hai, aur result deta hai."</div>
+    <p><b>Copy-paste problem se shuru karo:</b> Pehle ye dikhaao —</p>
+    <pre class="src">print("Welcome Rahul!")
+print("Welcome Riya!")
+print("Welcome Aman!")</pre>
+    <p>Poocho: "100 naam ho toh 100 lines likhoge? 😅 Nahi — ek baar function banao, <b>baar-baar call</b> karo."</p>
+    <p>👉 <b>Definition (board pe):</b> Function = named block of reusable code that performs a specific task.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: def ka Anatomy 📝</h3>
+    <div class="speak">"def ka matlab hai <b>define</b> — Python ko bolo 'ye function bana, main isse ye naam dunga'. Function banane ko <b>define</b> karna, aur use karne ko <b>call</b> karna kehte hain. Define hone pe code nahi chalta — call karne pe chalta hai. Ye line zor se bolna!"</div>
+    <pre class="src">def greet(name):        # def + naam + (parameters) + colon
+    print("Hello", name)   # andar ka code — INDENTED
+
+greet("Rahul")          # call — round brackets ke andar ARGUMENT
+greet("Riya")</pre>
+    <p>Colon bhoolna = sabse common pehla error. Indentation bhoolna = dusra.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Parameter vs Argument — Tiffin Analogy 🍱</h3>
+    <div class="speak">"Parameter = <b>tiffin ke khaali slots</b> (def ke waqt likhe). Argument = <b>tiffin mein daala gaya asli khana</b> (call karte waqt diya). Slots pehle se fixed hote hain, khana har call mein naya."</div>
+    <table>
+      <tr><th></th><th>Parameter</th><th>Argument</th></tr>
+      <tr><td>Kahan milta hai?</td><td><code>def</code> line mein, brackets ke andar</td><td>Function <b>call</b> mein, brackets ke andar</td></tr>
+      <tr><td>Kya hota hai?</td><td>Naam (variable) — placeholder</td><td>Asli value — jo copy hoti hai parameter mein</td></tr>
+      <tr><td>Example</td><td><code>def add(a, b):</code></td><td><code>add(10, 20)</code></td></tr>
+    </table>
+    <p><b>Positional argument:</b> order se match hota hai. <b>Keyword argument:</b> naam se — <code>add(b=20, a=10)</code> — order ka jhanjhat khatam. (Keyword arguments ka full detail Day 10 mein.)</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: return vs print — Aaj ka WOW moment 🤯</h3>
+    <div class="speak">"print() sirf <b>screen pe dikhata</b> hai — value bahar nahi jaati. return value ko <b>function ke bahar wapas bhejta</b> hai — jaise courier. Screen pe dikhana aur wapas bhejna do alag cheezein hain!"</div>
+    <p>Ye demo khud student se karwao:</p>
+    <pre class="src">def add_print(a, b):
+    print(a + b)      # sirf screen pe dikhaya
+
+def add_return(a, b):
+    return a + b      # value bahar bheji
+
+x = add_print(2, 3)
+print("x =", x)            # x = None  😱
+
+y = add_return(2, 3)
+print("y =", y)            # y = 5 ✅
+print(add_return(2, 3) + 10)  # 15 — return ki value pe aage kaam ho sakta hai</pre>
+    <p>👉 Function mein <code>return</code> nahi likha toh Python <code>None</code> return karta hai. Ye line board pe likhwao.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Default Parameters — Chai ki Sugar Analogy 🍵</h3>
+    <div class="speak">"Jab aap 'ek chai' bologe, wala bhai sugar by default daal deta hai — aap bologe toh kam ya zyada. Default parameter bhi wahi hai: agar value nahi di, toh <b>pre-set value</b> use hogi."</div>
+    <pre class="src">def chai(name, sugar=2):
+    print(name, "ki chai,", "sugar:", sugar)
+
+chai("Rahul")            # sugar: 2 (default)
+chai("Riya", sugar=0)    # sugar: 0 (override)</pre>
+    <div class="warn">⚠️ Rule: default wale parameters <b>hamesha last mein</b> — <code>def f(a, b=5)</code> ✔️, <code>def f(a=5, b)</code> ❌ SyntaxError.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Local vs Global Scope — School Analogy 🏫</h3>
+    <div class="speak">"Global variable = <b>school ka notice board</b> — har class mein dikhta hai. Local variable = <b>ek class ka duster</b> — sirf usi class mein kaam karta hai, dusri class mein utthaoge toh 'not defined' bolenge."</div>
+    <ul>
+      <li>Function ke <b>andar</b> banaya variable = local — bahar nahi dikhega.</li>
+      <li>Function ke <b>bahar</b> banaya = global — andar <b>padh</b> sakte ho, lekin badal nahi sakte (bina <code>global</code> keyword ke).</li>
+    </ul>
+    <div class="tip">🍬 <b>Board example:</b> <code>x = 10</code> (notice board). Function andar <code>x + 5</code> padh sakte ho ✔️. <code>x = x + 5</code> andar likha toh error — kyunki wo <b>naya local x</b> banata hai jo pehle set nahi hua.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Docstring — Function ka ID Card 🪪</h3>
+    <div class="speak">"Har function ke andar pehli line pe triple quotes mein wo likho jo koi pooche 'ye function karta kya hai?'. Ye docstring hai — Python ka built-in <code>help()</code> isi ko dikhata hai. Ek mahine baad khud ko dhanyavad dega."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Function:</b> A named block of reusable code that performs a specific task.</li>
+      <li><b>Parameter:</b> A variable name written in the function definition that receives a value.</li>
+      <li><b>Argument:</b> The actual value passed to a function when it is called.</li>
+      <li><b>return:</b> A statement that sends a value back from the function to the caller and ends the function.</li>
+      <li><b>Scope:</b> The region of the program where a variable can be accessed.</li>
+      <li><b>Docstring:</b> A string written as the first line of a function that documents what the function does.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. return vs print Table</h3>
+    <table>
+      <tr><th></th><th><code>return</code></th><th><code>print()</code></th></tr>
+      <tr><td>Kya karta hai?</td><td>Value ko caller ko <b>wapas bhejta</b> hai</td><td>Value ko <b>screen pe dikhata</b> hai</td></tr>
+      <tr><td>Value variable mein aati hai?</td><td>Haan — <code>y = f()</code> mein <code>y</code> mein value</td><td>Nahi — <code>y = print(...)</code> mein <code>y = None</code></td></tr>
+      <tr><td>Aage calculation?</td><td>Ho sakti hai — <code>f(2,3) + 10</code></td><td>Nahi hoti — value bahar nahi aayi</td></tr>
+      <tr><td>return na likha toh?</td><td>Function <code>None</code> return karta hai</td><td>—</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Scope Rules (5 points)</h3>
+    <ol>
+      <li>Function ke andar banaya variable = <b>local</b>, function khatam = variable khatam.</li>
+      <li>Bahar banaya variable = <b>global</b>, poori file mein dikhta hai.</li>
+      <li>Function andar global variable ko <b>read</b> kar sakte ho.</li>
+      <li>Andar <code>name = value</code> likha toh Python <b>naya local</b> banata hai (shadow).</li>
+      <li>Global ko andar badalna hai toh <code>global name</code> likhna padta hai.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>D. Syntax Card</h3>
+    <pre class="src">def func_name(param1, param2=default):   # define
+    """Docstring: ye function kya karta hai."""
+    # kaam
+    return result                          # value bahar
+
+func_name(10, 20)          # call — positional
+func_name(param2=20, param1=10)            # call — keyword</pre>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Pehla Function</h3>
+    <pre class="src">def greet():
+    print("Hello PyHero!")
+
+greet()
+greet()</pre>
+    <div class="out">Hello PyHero!<br>Hello PyHero!</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Parameter ke saath</h3>
+    <pre class="src">def greet(name):
+    print("Hello", name)
+
+greet("Rahul")
+greet("Riya")</pre>
+    <div class="out">Hello Rahul<br>Hello Riya</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Do parameters + return</h3>
+    <pre class="src">def add(a, b):
+    return a + b
+
+result = add(10, 20)
+print(result)
+print(add(5, 7) * 2)   # return ki value pe aage kaam</pre>
+    <div class="out">30<br>24</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – return na ho toh None (WOW) 🤯</h3>
+    <pre class="src">def add(a, b):
+    print(a + b)      # print kiya, return nahi
+
+x = add(2, 3)
+print(x)</pre>
+    <div class="out">5<br>None</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Default Parameter</h3>
+    <pre class="src">def welcome(name, course="Python"):
+    print("Welcome", name, "to", course)
+
+welcome("Aman")
+welcome("Riya", "Data Science")</pre>
+    <div class="out">Welcome Aman to Python<br>Welcome Riya to Data Science</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Scope Error (jaan boojh ke karwao)</h3>
+    <pre class="src">def demo():
+    y = 5          # local
+    print(y)
+
+demo()
+print(y)           # ❌ NameError: name 'y' is not defined</pre>
+  </div>
+
+  <div class="card"><h3>Demo 7 – global keyword</h3>
+    <pre class="src">count = 0
+
+def increment():
+    global count
+    count = count + 1
+
+increment()
+increment()
+print("Count:", count)</pre>
+    <div class="out">Count: 2</div>
+  </div>
+
+  <div class="card"><h3>Demo 8 – Docstring + help()</h3>
+    <pre class="src">def area(radius):
+    """Circle ka area nikalta hai (3.14 * r**2)."""
+    return 3.14 * radius ** 2
+
+print(area(5))
+help(area)</pre>
+    <div class="out">78.5<br>Help on function area in module __main__:<br><br>area(radius)<br>    Circle ka area nikalta hai (3.14 * r**2).</div>
+  </div>
+
+  <div class="card"><h3>Program 1: Calculator with Functions</h3>
+    <pre class="src">def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+
+def multiply(a, b):
+    return a * b
+
+def divide(a, b):
+    if b == 0:
+        return "Zero se divide nahi kar sakte!"
+    return a / b
+
+print("1) Add  2) Subtract  3) Multiply  4) Divide")
+choice = input("Choice (1-4): ")
+x = float(input("First number: "))
+y = float(input("Second number: "))
+
+if choice == "1":
+    print("Result:", add(x, y))
+elif choice == "2":
+    print("Result:", subtract(x, y))
+elif choice == "3":
+    print("Result:", multiply(x, y))
+elif choice == "4":
+    print("Result:", divide(x, y))
+else:
+    print("Invalid choice")</pre>
+    <p><b>Sample run</b> (choice 1, 10, 4):</p>
+    <div class="out">1) Add  2) Subtract  3) Multiply  4) Divide<br>Choice (1-4): 1<br>First number: 10<br>Second number: 4<br>Result: 14.0</div>
+  </div>
+
+  <div class="card"><h3>Program 2: Prime Checker</h3>
+    <pre class="src">def is_prime(n):
+    """Return True agar n prime hai, warna False."""
+    if n &lt; 2:
+        return False
+    i = 2
+    while i * i &lt;= n:
+        if n % i == 0:
+            return False
+        i = i + 1
+    return True
+
+num = int(input("Enter a number: "))
+if is_prime(num):
+    print(num, "is a prime number")
+else:
+    print(num, "is not a prime number")</pre>
+    <p><b>Sample run</b> (input 29, phir 30):</p>
+    <div class="out">Enter a number: 29<br>29 is a prime number<br>Enter a number: 30<br>30 is not a prime number</div>
+    <div class="tip">🍬 Logic yaad karo: 2 se <b>√n tak</b> check karna kaafi hai — <code>i * i &lt;= n</code> isi ka shortcut hai.</div>
+  </div>
+
+  <div class="card"><h3>Program 3: Temperature Converter</h3>
+    <pre class="src">def c_to_f(c):
+    """Celsius ko Fahrenheit mein badalta hai."""
+    return (c * 9/5) + 32
+
+def f_to_c(f):
+    """Fahrenheit ko Celsius mein badalta hai."""
+    return (f - 32) * 5/9
+
+print("37°C =", c_to_f(37), "°F")
+print("212°F =", f_to_c(212), "°C")</pre>
+    <div class="out">37°C = 98.6 °F<br>212°F = 100.0 °C</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Function define hone pe chalta hai ya call hone pe?</td><td>Call hone pe — define pe sirf naam register hota hai</td></tr>
+      <tr><td>2</td><td>Parameter aur argument mein difference?</td><td>Parameter definition mein naam hai, argument call mein di gayi asli value</td></tr>
+      <tr><td>3</td><td>Function mein return na likha toh kya milta hai?</td><td><code>None</code></td></tr>
+      <tr><td>4</td><td>Local variable function ke bahar kyu nahi dikhta?</td><td>Function khatam hote hi uska namespace delete ho jata hai</td></tr>
+      <tr><td>5</td><td>Default parameter wale arguments last mein kyu?</td><td>Kyunki positional matching left se hoti hai — beech mein default raha toh confusion/error</td></tr>
+      <tr><td>6</td><td>Docstring kaise padhte hain?</td><td><code>help(func_name)</code> ya <code>func_name.__doc__</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:55%">Code</th><th>Answer</th></tr>
+      <tr><td><code>def f(x):</code> → <code>return x * 2</code> → <code>print(f(5))</code></td><td><code>10</code></td></tr>
+      <tr><td><code>def f():</code> → <code>pass</code> → <code>print(f())</code></td><td><code>None</code></td></tr>
+      <tr><td><code>def f(a, b=1):</code> → <code>print(f(5))</code></td><td><code>6</code> (a=5, b=default 1)</td></tr>
+      <tr><td><code>def f(a):</code> → <code>return a</code> → <code>print(f(3) + f(4))</code></td><td><code>7</code></td></tr>
+      <tr><td><code>print(type(5))</code></td><td><code>&lt;class 'int'&gt;</code> — <code>type</code> bhi ek function hai!</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>def add(a, b)</code> → <code>return a + b</code></td><td>Colon missing — <code>def add(a, b):</code></td></tr>
+      <tr><td><code>def f():</code> → <code>print("hi")</code> (bina indent)</td><td>Body indented honi chahiye (4 spaces)</td></tr>
+      <tr><td><code>add(2)</code> jab <code>def add(a, b)</code> hai</td><td>TypeError: missing argument — <code>add(2, 3)</code> karo</td></tr>
+      <tr><td>Function ke andar <code>global_var = global_var + 1</code></td><td>UnboundLocalError — andar <code>global global_var</code> likho</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 9 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a function?</td><td>A named block of reusable code that performs a specific task.</td></tr>
+      <tr><td>2</td><td>Difference between parameter and argument?</td><td>Parameter is the variable in the function definition; argument is the actual value passed during the call.</td></tr>
+      <tr><td>3</td><td>Difference between return and print?</td><td>return sends a value back to the caller; print only displays it on screen. A function without return gives None.</td></tr>
+      <tr><td>4</td><td>What is a default parameter?</td><td>A parameter with a preset value used when the caller does not pass an argument.</td></tr>
+      <tr><td>5</td><td>What is scope?</td><td>The region of the program where a variable can be accessed — local (inside function) or global (outside).</td></tr>
+      <tr><td>6</td><td>What is a docstring?</td><td>A triple-quoted string as the first line of a function that documents its purpose; read with help().</td></tr>
+      <tr><td>7</td><td>global keyword kab use hota hai?</td><td>Jab function ke andar global variable ko modify karna ho.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: Cube nikalne wala function
+def cube(n):
+    return n ** 3
+print(cube(4))          # 64
+
+# Q2: Name + marks wala function
+def result(name, marks):
+    return name + " scored " + str(marks)
+print(result("Aman", 85))   # Aman scored 85
+
+# Q3: Even check function
+def is_even(n):
+    return n % 2 == 0
+print(is_even(10), is_even(7))   # True False
+
+# Q4: Maximum of three (return se)
+def maximum(a, b, c):
+    m = a
+    if b &gt; m:
+        m = b
+    if c &gt; m:
+        m = c
+    return m
+print(maximum(4, 9, 6))     # 9
+
+# Q5: Table print karne wala function
+def table(n):
+    for i in range(1, 11):
+        print(n, "x", i, "=", n * i)
+table(3)</pre>
+    <div class="out">64<br>Aman scored 85<br>True False<br>9<br>3 x 1 = 3<br>3 x 2 = 6<br>3 x 3 = 9<br>3 x 4 = 12<br>3 x 5 = 15<br>3 x 6 = 18<br>3 x 7 = 21<br>3 x 8 = 24<br>3 x 9 = 27<br>3 x 10 = 30</div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Function likho <code>area_circle(r)</code> jo area <b>return</b> kare.</li>
+      <li>Function <code>is_leap(year)</code> — leap year check (True/False return).</li>
+      <li>Function <code>count_vowels(text)</code> — vowels gine (a, e, i, o, u).</li>
+      <li>Function <code>power(base, exp=2)</code> — default parameter se square/power.</li>
+      <li>Global counter banake 3 baar increment karo — <code>global</code> keyword se.</li>
+      <li><b>Bonus:</b> <code>simple_interest(p, r, t=1)</code> — t ka default 1 year.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Area of circle
+def area_circle(r):
+    """Circle ka area (3.14 * r**2)."""
+    return 3.14 * r ** 2
+print(area_circle(7))       # 153.86
+
+# 2. Leap year
+def is_leap(year):
+    return (year % 4 == 0 and year % 100 != 0) or year % 400 == 0
+print(is_leap(2024), is_leap(2023))   # True False
+
+# 3. Count vowels
+def count_vowels(text):
+    count = 0
+    for ch in text:
+        if ch in "aeiou":
+            count = count + 1
+    return count
+print(count_vowels("pycourse"))    # 3
+
+# 4. Default power
+def power(base, exp=2):
+    return base ** exp
+print(power(5), power(2, 10))      # 25 1024
+
+# 5. Global counter
+count = 0
+def increment():
+    global count
+    count = count + 1
+increment(); increment(); increment()
+print(count)                       # 3
+
+# Bonus: Simple interest
+def simple_interest(p, r, t=1):
+    return (p * r * t) / 100
+print(simple_interest(1000, 5))        # 50.0
+print(simple_interest(1000, 5, 2))     # 100.0</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Function kya hai + copy-paste problem</span></label>
+    <label><input type="checkbox" data-id="c2"><span>def syntax + Function Call</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Parameters vs Arguments</span></label>
+    <label><input type="checkbox" data-id="c4"><span>return vs print (None demo)</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Default Parameters</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Local vs Global Scope</span></label>
+    <label><input type="checkbox" data-id="c7"><span>global keyword</span></label>
+    <label><input type="checkbox" data-id="c8"><span>Docstrings + help()</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Program: Calculator with Functions</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Program: Prime Checker</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Program: Temperature Converter</span></label>
+    <label><input type="checkbox" data-id="c12"><span>Student Test</span></label>
+    <label><input type="checkbox" data-id="c13"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> return vs print wala None demo <b>student se khud karwao</b> — "maine to x mein 5 daala tha, None kyu aaya?" ye confusion hi learning hai.</div>
+  <div class="tip"><b>2.</b> Har function ka naam verb rakhwao — <code>add</code>, <code>check</code>, <code>convert</code>. Naam se kaam dikhna chahiye.</div>
+  <div class="tip"><b>3.</b> Scope samjhane ke liye do alag colour ke sticky notes: yellow = local (class mein hi), green = global (poora school). Physical demo yaad rehta hai.</div>
+  <div class="tip"><b>4.</b> Prime checker mein <code>i * i &lt;= n</code> ka shortcut mat chhupao — "35 ke liye 5 tak check karna kaafi hai, 35 nahi" pooch ke samjhao.</div>
+  <div class="tip"><b>5.</b> Function likhne se pehle comment mein <b>kaam ek line mein</b> likhwao — wahi docstring banega.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day8.html"><span class="dir">← PREV</span>Day 8: Tuples, Sets and Dictionaries</a>
+    <a href="day10.html"><span class="dir">NEXT →</span>Day 10: *args, **kwargs &amp; Flexible Functions</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 9 of 45 • Kal "return aur print ka difference" zaroor poochna 🔥</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d9-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

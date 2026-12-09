@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 27 — Project: Bank Account Manager (File Storage) | PyHero C++</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=cpp">C++ Course</a>
+  <a class="link active" href="day27.html">Day 27</a>
+  <span class="spacer"></span>
+  <span class="pill">C++ • Day 27 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 27 — PHASE 6: PROJECTS &amp; COMPETITIVE PROGRAMMING</div>
+    <h1>Project: Bank Account Manager (File Storage)</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🛠️ Project Day</span>
+      <span class="chip">🎯 Classes + File I/O + Menu-driven program</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: classes (Day 11–12) + file I/O (Day 20)</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Design: Account class + file format decide karna</td><td>Board + Discussion</td></tr>
+    <tr><td>25–45 min</td><td><code>Account</code> class — deposit/withdraw validation</td><td>Live coding</td></tr>
+    <tr><td>45–60 min</td><td><code>ofstream</code>/<code>ifstream</code> — records save aur load</td><td>Live coding</td></tr>
+    <tr><td>60–80 min</td><td>Menu-driven program — poora Bank Manager</td><td>Live coding</td></tr>
+    <tr><td>80–90 min</td><td>Persistence test + Student Test</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Program band hua to data kahan gaya? 🤔</h3>
+    <div class="speak">"Ek sawal se shuru karo: 'Kal humne Tic-Tac-Toe banaya. Us game ka score program band karte hi kahan gaya?' Kahin nahi — RAM mein tha, bijli gayi to sab gaya. Aaj hum data ko <b>disk pe</b> likhenge file mein, taaki program band hone ke baad bhi wo zinda rahe. Bank ka data to har hal mein save rehna chahiye, hai na?"</div>
+    <p>Ye Day 20 (File I/O) ka recap bhi hai aur aaj ka theme bhi: <b>memory temporary hai, file permanent hai.</b></p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Design — passbook analogy 📔</h3>
+    <div class="speak">"Socho bank ka <b>passbook</b>. Har page pe teen cheezein likhi hain: account number, naam, balance. Aur passbook ke saath kuch rules hain — paisa daal sakte ho, nikaal sakte ho, lekin minus mein nahi ja sakte. Hamari <code>Account</code> class wahi passbook hai: teen data members aur do rules wale functions."</div>
+    <ul>
+      <li><b>Data:</b> <code>int accNo</code>, <code>string name</code>, <code>double balance</code></li>
+      <li><b>Actions:</b> <code>deposit()</code>, <code>withdraw()</code>, <code>display()</code></li>
+      <li><b>Rules:</b> amount 0 se bada ho; withdraw ke liye itna balance ho</li>
+    </ul>
+    <div class="tip">🍬 File format bhi design ka hissa hai — pehle hi decide karo: har line pe <code>accNo name balance</code>. Jaise passbook ka fixed format hota hai, file ka format bhi fix rehna chahiye taaki wapas padhna aasan ho.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Validation — bank ka security guard 💂</h3>
+    <div class="speak">"Bank mein counter pe ek guard khada hota hai. Tum -500 rupaye deposit nahi kar sakte, aur jitna paisa hai usse zyada nikaal nahi sakte. Hamare <code>deposit()</code> aur <code>withdraw()</code> wahi guard hain — shuru mein check karte hain, galat request to turant reject. Balance kabhi ganda nahi ho sakta."</div>
+    <div class="warn">⚠️ Students se ye bhi karwao: agar validation na ho to kya hoga? <code>withdraw(99999)</code> balance ko <b>negative</b> kar dega — aur wo galat balance file mein bhi save ho jayega. Ek chhota check, badi bachat.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: ofstream/ifstream — likhne aur padhne ke do darwaze 🚪</h3>
+    <div class="speak">"Do yaad rakho: <b>o</b>fstream ka <b>o</b> = output = file mein <b>likhna</b>. <b>i</b>fstream ka <b>i</b> = input = file se <b>padhna</b>. Aur ek jaadu wali line: <code>while (in &gt;&gt; no &gt;&gt; name &gt;&gt; bal)</code> — ye loop khud pata lagata hai ki file khatam ho gayi, tab tak har line padhta rehta hai. Counting hume karne ki zaroorat nahi."</div>
+    <p>File format ka contract batao:</p>
+    <ul>
+      <li>Har account = ek line: <code>101 Rahul 5000</code></li>
+      <li>Space = separator — <code>cin &gt;&gt;</code> waise hi <code>in &gt;&gt;</code> space pe rukta hai</li>
+      <li>Naam mein space nahi (ya phir <code>getline</code> use karna padega — abhi simple rakho)</li>
+    </ul>
+  </div>
+
+  <!-- MAIN -->
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span><code>Account</code> class khud likha — deposit/withdraw validation ke saath</span></label>
+    <label><input type="checkbox" data-id="c2"><span><code>ofstream</code> se records file mein likhe aur file khol ke dekhi</span></label>
+    <label><input type="checkbox" data-id="c3"><span><code>ifstream</code> + <code>while (in &gt;&gt; ...)</code> se records wapas padhe</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Menu-driven program chalaya — account banaya, deposit kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Persistence test kiya — program band karke dobara chalaya, data zinda tha</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student Test 8+ marks pe clear kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Persistence ka WOW moment demo ke end mein hi dikhao — program band karo, dobara chalao, data wapas aa gaya. Ye "file storage kyu hai" ka poora jawab ek jhatke mein samjha deta hai.</div>
+  <div class="tip"><b>2.</b> <code>bank.txt</code> ko Notepad/VS Code mein khol ke dikhao — students ko file ka "asli roop" dekhna zaroori hai, warna file I/O jaadu lagta hai.</div>
+  <div class="tip"><b>3.</b> Save-after-every-change ka pattern bolo: "har change ke baad <code>save()</code> — bijli chali toh kuch nahi khoyna chahiye." Real banks bhi yahi karte hain.</div>
+  <div class="tip"><b>4.</b> Kal CP shuru hoga jahan input bahut bada hota hai — aaj ka <code>while (in &gt;&gt; ...)</code> pattern uski neev hai, isliye ise zaroor likhwao.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day26.html"><span class="dir">← PREV</span>Day 26: Project: Tic-Tac-Toe (OOP Design)</a>
+    <a href="day28.html"><span class="dir">NEXT →</span>Day 28: Competitive Programming Introduction — Fast I/O, Templates</a>
+  </div>
+
+  <footer>🚀 PyHero • Day 27 of 30 • Data ab disk pe safe hai — kal CP ki duniya 🏁</footer>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-cpp-d27-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

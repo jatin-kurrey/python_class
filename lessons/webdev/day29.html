@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 29 — React Introduction — Components, Props, State (Preview) | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day29.html">Day 29</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 29 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 29</div>
+    <h1>React Introduction — Components, Props, State (Preview)</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20–35 min</span>
+      <span class="chip">🧑‍🎓 Intermediate (JS solid ho toh maza aayega)</span>
+      <span class="chip">🎯 UI ko components mein sochna — React ka mindset</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Bade app ki problem — DOM managment ka dard</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Component soch — page ko blocks mein todna</td><td>Board + Discussion</td></tr>
+    <tr><td>25–40 min</td><td>Vanilla mein "component" banake dikhana (warm-up)</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>React setup (CDN) + pehla component</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td>Props — data pass karna</td><td>Board + Code</td></tr>
+    <tr><td>70–85 min</td><td>State — <code>useState</code> se counter</td><td>Live coding</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+  <div class="card">
+    <h3>Step 1: Problem se shuru — bade app mein kya dard hai? 😫</h3>
+    <div class="speak">"Poocho: 'Day 20 ke Todo app mein jab ek item delete hua, toh kya kiya tha?' — DOM se element dhoonda, usse remove kiya, count update kiya, empty message dikhaya... har change ke liye haath se DOM handle karna pada. Chhota app mein ye chalta hai. Instagram jaisi app mein ek screen pe hazaaron cheezein badalti hain — har cheez ke liye <code>querySelector</code> likhoge? Isi dard se paida hua <b>React</b> — duniya ka sabse popular UI library. Ye aaj preview hai: asli deep React aage apni journey mein."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Component — Cookie Mould Analogy 🍪</h3>
+    <div class="speak">"Socho tumhare paas ek <b>cookie cutter</b> hai — star shape ka. Ek baar mould bana lo, phir jitni cookies chahiye ban jayengi — sab same shape. React component wahi mould hai: ek baar likho <code>Card</code>, phir jitne users chahiye utne cards — sab same design, alag data. Aur mould ke andar mould bhi ho sakta hai — bade component ke andar chhote components. Yahi React ka poora funda hai: <b>UI ko reusable blocks mein todna</b>."</div>
+    <p><b>Board pe page todna:</b> Portfolio page = Navbar + Hero + ProjectCard × 3 + Footer. Har block ek component.</p>
+    <p>👉 Poocho: "Tumhare Day 25 portfolio mein kya-kya repeat hua?" — project cards! Wahi pehla component banega.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Props — Order Slip Analogy 🧾</h3>
+    <div class="speak">"Cookie mould same hai, lekin har cookie thodi alag ho sakti hai — ek choco chip, ek plain. Component ko data kaise milega? <b>Props</b> se — jaise restaurant mein waiter ko order slip dete ho: 'table 4, do chai, ek samosa.' Slip component ko batati hai kya banana hai. Component wahi rehta hai, data badalta hai. <code>&lt;Card name="Priya" role="Developer" /&gt;</code> — ye ek order slip hai."</div>
+    <p>👉 Golden rule: props <b>parent se child</b> ko jaati hain, neeche ki taraf. Child unhe badal nahi sakta — sirf padh sakta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: State — Order Status Board Analogy 📋</h3>
+    <div class="speak">"Props wo data hai jo bahar se aata hai aur fixed hai. Lekin kuch cheezein <b>badalti</b> hain — restaurant ka status board: 'order #12 ban raha hai', 'order #13 ready'. Ye board ka data waqt ke saath badalta hai, aur jab bhi badalta hai, sab jo board dekh rahe hain unhe nazar aa jaata hai. React mein aisi badalti hui data ko <b>state</b> bolte hain. State badli → React khud screen update kar deta hai. Tumhe <code>querySelector</code>, <code>innerHTML</code> — kuch nahi likhna. Yahi React ka magic hai."</div>
+    <div class="warn">⚠️ Sabse zaroori line: <b>kabhi state ko seedha mat badlo</b> — <code>count = count + 1</code> ❌. Hamesha setter function use karo — <code>setCount(count + 1)</code> ✅. Isi se React ko pata chalta hai ki screen update karni hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: JSX — HTML jaisa dikhta hai, JS hai 🎭</h3>
+    <div class="speak">"React mein UI likhne ka style <b>JSX</b> hai — JavaScript ke andar HTML jaisa code. Dekhne mein HTML, asliyat mein JavaScript. Chhote farak yaad rakho: <code>class</code> ki jagah <code>className</code>, aur ek component sirf <b>ek</b> element return kar sakta hai — isliye sab kuch ek <code>&lt;div&gt;</code> ya <code>&lt;&gt;</code> mein wrap karte hain. Curly braces <code>{}</code> ke andar JavaScript likh sakte ho — variable, calculation, koi bhi expression."</div>
+    <p>👉 Browsers JSX seedha nahi samajhte — isliye ek tool (Babel) usse normal JS mein badalta hai. Aaj hum CDN + Babel se ye kaam karwayenge.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Aaj sirf preview hai — dar mat 🧭</h3>
+    <div class="speak">"Aaj ka goal expert banna nahi hai. Goal ye hai ki jab tum aage React seekho, toh ye concepts — component, props, state, JSX — naye na lagein. Tumne aaj inhe dekha hai, chalaya hai, output dekha hai. Aage jaa ke sirf depth badhegi. Ye bilkul waise hi hai jaise Day 11 pe JavaScript preview tha — wahan se tumne 18 din mein JS master kiya. Ye wahi pehla kadam hai next journey ka."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>A. Page → Components Breakdown (board pe tree banao)</h3>
+    <pre class="src">  Portfolio App
+  ├── Navbar
+  ├── Hero          (naam, tagline)
+  ├── Projects
+  │   ├── ProjectCard  (props: title, desc, link)
+  │   ├── ProjectCard
+  │   └── ProjectCard
+  └── Footer
+
+  Ek ProjectCard ban gaya → jitne projects chahiye, utni baar use karo</pre>
+  </div>
+
+  <div class="card">
+    <h3>B. Props vs State — Sabse Important Table</h3>
+    <table>
+      <tr><th></th><th>Props</th><th>State</th></tr>
+      <tr><td><b>Kya hai</b></td><td>Parent se aaya data</td><td>Component ka apna data</td></tr>
+      <tr><td><b>Badal sakta hai?</b></td><td>Nahi — read only</td><td>Haan — setter se</td></tr>
+      <tr><td><b>Kaun badalta hai</b></td><td>Parent (naye props bhej ke)</td><td>Component khud</td></tr>
+      <tr><td><b>Example</b></td><td>User ka naam, product ka price</td><td>Counter value, input text, open/closed menu</td></tr>
+    </table>
+    <p>👉 Ek line mein: <b>Props = order slip (bahar se aaya), State = status board (andar badalta hai)</b>.</p>
+  </div>
+
+  <div class="card">
+    <h3>C. React Setup (CDN — practice ke liye)</h3>
+    <pre class="src">&lt;script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"&gt;&lt;/script&gt;
+&lt;script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://unpkg.com/@babel/standalone/babel.min.js"&gt;&lt;/script&gt;
+
+&lt;div id="root"&gt;&lt;/div&gt;   &lt;!-- React yahan render karega --&gt;
+
+&lt;script type="text/babel"&gt;
+  // saara React code yahan
+&lt;/script&gt;</pre>
+    <div class="warn">⚠️ <code>type="text/babel"</code> zaroori hai — iske bina browser JSX samajh nahi payega aur console mein error aayega. Real projects mein Babel build step khud karta hai.</div>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Pehle vanilla se dard dikhao, phir React ka ilaaj — ye order class ka mood banata hai:</p>
+
+  <div class="card"><h3>Demo 1 – Vanilla JS ka Dard: Manual DOM Update</h3>
+    <pre class="src">&lt;h2&gt;Likes: &lt;span id="count"&gt;0&lt;/span&gt;&lt;/h2&gt;
+&lt;button id="likeBtn"&gt;❤️ Like&lt;/button&gt;
+
+&lt;script&gt;
+  let count = 0;
+  const countEl = document.getElementById("count");
+  const btn = document.getElementById("likeBtn");
+
+  btn.addEventListener("click", function () {
+    count = count + 1;
+    countEl.textContent = count;   // DOM khud update karna pada
+  });
+&lt;/script&gt;</pre>
+    <div class="out">Page load: "Likes: 0"
+Click 1: "Likes: 1"
+Click 2: "Likes: 2"
+( har update ke liye TUM ne DOM ko haath se badla )</div>
+    <p>👉 Chhote example mein theek hai. Socho ye kaam 50 jagah ho raha ho — 50 alag <code>getElementById</code>. Yahi dard React solve karta hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Vanilla mein "Component" Ki Idea (warm-up)</h3>
+    <pre class="src">&lt;div id="cards"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+  // mould — ek baar banao
+  function makeCard(user) {
+    return `
+      &lt;div class="card"&gt;
+        &lt;h3&gt;${user.name}&lt;/h3&gt;
+        &lt;p&gt;${user.role}&lt;/p&gt;
+      &lt;/div&gt;`;
+  }
+
+  const users = [
+    { name: "Priya", role: "Frontend Developer" },
+    { name: "Aman",  role: "Backend Developer" },
+    { name: "Sara",  role: "UI Designer" }
+  ];
+
+  // jitni cookies chahiye, utni baar mould use karo
+  document.getElementById("cards").innerHTML =
+    users.map(makeCard).join("");
+&lt;/script&gt;</pre>
+    <div class="out">Priya — Frontend Developer
+Aman — Backend Developer
+Sara — UI Designer
+( teen cards, ek hi function se, alag-alag data ke saath )</div>
+    <div class="speak">"Ye 'component ki soch' hai — mould ek baar, cookies kai baar. React yahi karta hai, lekin DOM update ka kaam bhi khud le leta hai. Ab asli React dekho."</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Pehla React Component</h3>
+    <pre class="src">&lt;div id="root"&gt;&lt;/div&gt;
+
+&lt;script type="text/babel"&gt;
+  function Welcome() {
+    return &lt;h1&gt;Namaste, React! 🎉&lt;/h1&gt;;
+  }
+
+  ReactDOM.createRoot(document.getElementById("root"))
+    .render(&lt;Welcome /&gt;);
+&lt;/script&gt;</pre>
+    <div class="out">Browser mein: Namaste, React! 🎉
+( ek bhi innerHTML nahi likha — React ne khud DOM banaya )</div>
+    <p>👉 Dhyan do: <code>&lt;Welcome /&gt;</code> — HTML jaisa tag, lekin wo tumhara <b>JavaScript function</b> hai! JSX mein capital letter wale tags components hote hain.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Props: Order Slip Bhejna</h3>
+    <pre class="src">&lt;script type="text/babel"&gt;
+  function ProjectCard(props) {
+    return (
+      &lt;div className="card"&gt;
+        &lt;h3&gt;{props.title}&lt;/h3&gt;
+        &lt;p&gt;{props.desc}&lt;/p&gt;
+        &lt;a href={props.link}&gt;Live Demo ↗&lt;/a&gt;
+      &lt;/div&gt;
+    );
+  }
+
+  function App() {
+    return (
+      &lt;div&gt;
+        &lt;ProjectCard
+          title="Weather App"
+          desc="Day 24 ka project — real API ke saath"
+          link="https://rahul-weather.netlify.app" /&gt;
+        &lt;ProjectCard
+          title="Quiz App"
+          desc="Day 15 ka project — score aur restart"
+          link="https://rahul-quiz.netlify.app" /&gt;
+      &lt;/div&gt;
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById("root"))
+    .render(&lt;App /&gt;);
+&lt;/script&gt;</pre>
+    <div class="out">Weather App — Day 24 ka project — real API ke saath [Live Demo ↗]
+Quiz App — Day 15 ka project — score aur restart [Live Demo ↗]
+( same mould, do alag order slips )</div>
+    <p>👉 <code>title</code>, <code>desc</code>, <code>link</code> — ye teeno <b>props</b> hain. Component ek hai, data do baar alag. Aur dekho — <code>className</code> use hua, <code>class</code> nahi (JSX rule).</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – State: Counter (React ka Magic Moment)</h3>
+    <pre class="src">&lt;script type="text/babel"&gt;
+  const { useState } = React;
+
+  function LikeButton() {
+    const [count, setCount] = useState(0);
+
+    return (
+      &lt;div&gt;
+        &lt;h2&gt;Likes: {count}&lt;/h2&gt;
+        &lt;button onClick={() =&gt; setCount(count + 1)}&gt;
+          ❤️ Like
+        &lt;/button&gt;
+      &lt;/div&gt;
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById("root"))
+    .render(&lt;LikeButton /&gt;);
+&lt;/script&gt;</pre>
+    <div class="out">Page load: "Likes: 0"
+Click: "Likes: 1"   ← React ne khud screen badli
+Click: "Likes: 2"
+( getElementById kahin nahi — sirf setCount, baaki sab React )</div>
+    <div class="speak">"Compare karo Demo 1 se — wahan humne DOM update kiya tha, yahan sirf data badla. Data badla → screen khud badal gayi. Isi ko bolte hain <b>UI = f(state)</b> — screen tumhari state ka reflection hai. Ye ek line React ka poora philosophy hai."</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – State + Props Saath (chhota practical)</h3>
+    <pre class="src">&lt;script type="text/babel"&gt;
+  const { useState } = React;
+
+  function Cart() {
+    const [items, setItems] = useState(0);
+    const pricePerItem = 499;
+
+    return (
+      &lt;div&gt;
+        &lt;p&gt;Cart mein: {items} item&lt;/p&gt;
+        &lt;p&gt;Total: ₹{items * pricePerItem}&lt;/p&gt;
+        &lt;button onClick={() =&gt; setItems(items + 1)}&gt;+ Add&lt;/button&gt;
+        &lt;button onClick={() =&gt; setItems(Math.max(0, items - 1))}&gt;
+          − Remove
+        &lt;/button&gt;
+      &lt;/div&gt;
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById("root"))
+    .render(&lt;Cart /&gt;);
+&lt;/script&gt;</pre>
+    <div class="out">Cart mein: 0 item
+Total: ₹0
+[+ Add] click → "Cart mein: 1 item / Total: ₹499"
+[+ Add] x2 → "Cart mein: 3 item / Total: ₹1497"
+[− Remove] → "Cart mein: 2 item / Total: ₹998"
+(0 pe Remove dabao → wahi 0 rahega — Math.max ki wajah se)</div>
+    <div class="tip">🍬 <code>{items * pricePerItem}</code> — curly braces ke andar calculation. JSX mein koi bhi expression chal jaata hai. Aur <code>Math.max(0, ...)</code> se count kabhi minus mein nahi jaata — chhota sa real-world guard.</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Component kya hai?</td><td>UI ka reusable block — ek baar likho, kai baar use karo (cookie mould)</td></tr>
+      <tr><td>2</td><td>Props aur State mein farak?</td><td>Props parent se aata hai aur read-only hai; state component ka apna badalta hua data hai</td></tr>
+      <tr><td>3</td><td>JSX mein <code>class</code> kyun nahi, <code>className</code>?</td><td>JSX asal mein JavaScript hai — <code>class</code> JS ka reserved keyword hai</td></tr>
+      <tr><td>4</td><td><code>count = count + 1</code> kyun kaam nahi karta?</td><td>State seedha badalne se React ko update ka pata nahi chalta — setter (<code>setCount</code>) se badalte hain</td></tr>
+      <tr><td>5</td><td>Component ka naam capital kyun?</td><td>JSX mein capital tag = component, chhota tag = HTML element — React aise pehchanta hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>&lt;h2&gt;Total: {3 * 499}&lt;/h2&gt;</code></td><td><code>Total: 1497</code> — expression evaluate hota hai</td></tr>
+      <tr><td><code>const [n, setN] = useState(5)</code></td><td>Shuruat mein screen pe n = 5</td></tr>
+      <tr><td><code>setN(10)</code> ke baad screen?</td><td>10 — state badla, React ne re-render kiya</td></tr>
+      <tr><td><code>&lt;greeting /&gt;</code> (chhota g)</td><td>React ise HTML tag samjhega — component kaam nahi karega. <code>&lt;Greeting /&gt;</code> chahiye</td></tr>
+      <tr><td><code>&lt;Card name="Aman" /&gt;</code> → <code>props.name</code></td><td><code>"Aman"</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>&lt;div class="card"&gt;</code> (JSX mein)</td><td><code>className="card"</code> use karo</td></tr>
+      <tr><td><code>return &lt;h1&gt;Hi&lt;/h1&gt;&lt;p&gt;Bye&lt;/p&gt;</code></td><td>Do bhai-bhai elements — ek wrapper chahiye: <code>&lt;&gt;...&lt;/&gt;</code> ya <code>&lt;div&gt;</code></td></tr>
+      <tr><td><code>&lt;script&gt;</code> mein JSX likha, <code>type="text/babel"</code> nahi lagaya</td><td>Browser JSX nahi samajhta — type attribute add karo</td></tr>
+      <tr><td><code>props.name = "Sara"</code> (child ke andar)</td><td>Props read-only hain — badal nahi sakte; naya data parent se aayega</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <div class="card">
+    <h3>Quick Fire — 5 Questions, 10 Marks</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:40%">Question</th><th>Answer</th><th style="width:12%">Marks</th></tr>
+      <tr><td>1</td><td>React kya solve karta hai?</td><td>Manual DOM management ka dard — state badlo, UI khud update ho</td><td>2</td></tr>
+      <tr><td>2</td><td>Component ki definition do</td><td>UI ka reusable, self-contained block — function jo JSX return karta hai</td><td>2</td></tr>
+      <tr><td>3</td><td>Props ka ek rule aur ek example</td><td>Read-only, parent se child; jaise <code>&lt;Card title="..." /&gt;</code></td><td>2</td></tr>
+      <tr><td>4</td><td>State badalne ka sahi tareeka likho</td><td>Setter function se — <code>setCount(count + 1)</code>, seedha assignment nahi</td><td>2</td></tr>
+      <tr><td>5</td><td>JSX mein HTML se 2 farak batao</td><td><code>className</code> instead of <code>class</code>; <code>{}</code> mein JS expressions; single root element (koi bhi 2)</td><td>2</td></tr>
+    </table>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>CDN setup karke ek <code>Greeting</code> component banao jo "Namaste, [apna naam]!" dikhaye — aur use render karo.</li>
+      <li>Ek <code>SkillBadge</code> component banao — props: <code>name</code> aur <code>color</code> — aur usse 4 baar alag-alag skills ke saath render karo.</li>
+      <li>LikeButton ko upgrade karo: Like + Dislike do buttons, ek hi count state, count 0 se neeche na jaye.</li>
+      <li>Vanilla wala Demo 2 (<code>makeCard</code>) aur React wala Demo 4 (<code>ProjectCard</code>) side-by-side likho — teen similarities aur teen differences note karo.</li>
+      <li><b>Bonus:</b> Ek <code>MiniTodo</code> banao — input + Add button, items state array mein, list <code>map()</code> se render (Day 17 ka array method yahan kaam aayega).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solution (Bonus — Teacher Reference)</h3>
+    <pre class="src">&lt;script type="text/babel"&gt;
+  const { useState } = React;
+
+  function MiniTodo() {
+    const [items, setItems] = useState([]);
+    const [text, setText] = useState("");
+
+    function addItem() {
+      if (text.trim() === "") return;   // khali item nahi
+      setItems([...items, text]);       // purana + naya
+      setText("");                      // input clear
+    }
+
+    return (
+      &lt;div&gt;
+        &lt;input value={text}
+               onChange={(e) =&gt; setText(e.target.value)} /&gt;
+        &lt;button onClick={addItem}&gt;Add&lt;/button&gt;
+        &lt;ul&gt;
+          {items.map((item, i) =&gt; &lt;li key={i}&gt;{item}&lt;/li&gt;)}
+        &lt;/ul&gt;
+        &lt;p&gt;Total: {items.length} items&lt;/p&gt;
+      &lt;/div&gt;
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById("root"))
+    .render(&lt;MiniTodo /&gt;);
+&lt;/script&gt;</pre>
+    <p>👉 Do states hain — <code>items</code> (list) aur <code>text</code> (input ki current value). Input ko state se control karna hi <b>controlled input</b> hai — React forms ki foundation. Aur <code>[...items, text]</code> — Day 16 wala spread operator!</p>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Component soch samjhi — apne portfolio ko blocks mein toda</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Vanilla mein makeCard function se component idea demo kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>React CDN setup karke pehla component render kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Props se ek component ko 2+ baar alag data ke saath use kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>useState counter banaya aur setter rule samjha</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Props vs State table apni notebook mein banaya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Order matter karta hai: pehle Demo 1 ka dard, phir Demo 2 ka idea, tab React. Seedha React se shuru karoge toh students "magic" dekh ke confused rahenge — dard pehle, ilaaj baad mein.</div>
+  <div class="tip"><b>2.</b> Props vs State wala table class ka sabse important 2 minute hai — isse board pe likhwa ke photo khichwao. Ye confusion hi React ke 80% beginner bugs ka source hai.</div>
+  <div class="tip"><b>3.</b> Console errors se mat ghabrawao — Babel wali CDN setup mein ek typo se poora page blank ho jaata hai. Blank screen pe sabse pehla step: console kholo. Ye aadat aaj hi banao.</div>
+  <div class="tip"><b>4.</b> "Preview" ka expectation clear rakho — koi hooks deep-dive nahi, koi useEffect nahi. Aaj sirf teen shabd: component, props, state. Baki sab aage ki kahani hai.</div>
+  <div class="tip"><b>5.</b> Demo 5 ke baad zaroor poocho: "isme getElementById kahan hai?" — jawab "kahin nahi" hi wo moment hai jisme React samajh aana shuru hota hai.</div>
+
+  <h2 class="sec">🎓 Aakhri Baat</h2>
+  <div class="speak">"Aaj tumne duniya ke sabse popular frontend library ka pehla kadam liya — aur notice kiya hoga ki kuch bhi bilkul naya nahi tha. Template literals se JSX tak, array methods se lists tak, events se onClick tak — tumne 29 din jo banaya hai, wahi sab React ke roop mein pehchaan mein aa gaya. Isliye kehta hoon: React koi alag duniya nahi hai — wahi duniya hai, naye shehar ki boli hai. Kal course ka aakhri din hai: final project aur career roadmap. Taiyaar raho. 🧭"</div>
+  <!-- ADVICE -->
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day28.html"><span class="dir">← PREV</span>Day 28: Tailwind CSS Introduction — Utility-First Workflow</a>
+    <a href="day30.html"><span class="dir">NEXT →</span>Day 30: Final Project + Web Development Career Roadmap</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d29-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

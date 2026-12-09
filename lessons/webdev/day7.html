@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 7 — Box Model, Display aur Positioning | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day7.html">Day 7</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 7 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 7</div>
+    <h1>Box Model, Display aur Positioning 📦</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20–35 min</span>
+      <span class="chip">🧑‍🎓 Beginner+</span>
+      <span class="chip">🎯 Layout ki neev — box model samajhna</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>"Sab kuch box hai" — CSS ka pehla funda</td><td>Discussion</td></tr>
+    <tr><td>10–30 min</td><td>Box Model — content, padding, border, margin</td><td>Board diagram + Demo</td></tr>
+    <tr><td>30–45 min</td><td>Display — block, inline, inline-block, none</td><td>Live coding</td></tr>
+    <tr><td>45–70 min</td><td>Position — static, relative, absolute, fixed, sticky</td><td>Live coding</td></tr>
+    <tr><td>70–85 min</td><td>Practical: card layout + Test</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Sab kuch box hai 📦</h3>
+    <div class="speak">"Aaj ka sabse bada secret: browser ki nazar mein website ke <b>har element ek box</b> hai. Heading box hai, paragraph box hai, image box hai, button bhi box hai. HTML dikhne mein alag-alag lagta hai, lekin CSS ke liye sab ek jaise dabbe hain. Ye samajh gaye toh aadha CSS samajh gaye."</div>
+    <p>Screen pe DevTools (Inspect) kholo — kisi bhi element pe hover karo, uske around ek blue/colored box dikhega. Ye live dikhana zaroori hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Box Model — Courier parcel analogy 🚚</h3>
+    <div class="speak">"Box model ko courier parcel se samjho. Andar <b>content</b> hai — tumhari asli cheez, jaise kitab. Kitab ke around <b>bubble wrap</b> hai — ye <b>padding</b> hai, cheez aur dabbe ki deewar ke beech ki hawa. Dabba khud <b>border</b> hai — cardboard ki deewar. Aur do dabbo ke beech ki doori — <b>margin</b> hai, jaise shelf pe do dabbo ke beech khali jagah."</div>
+    <p>Order yaad karwao (andar se bahar): <b>content → padding → border → margin</b>.</p>
+    <div class="warn">⚠️ Sabse common confusion: <b>padding andar</b> ki jagah hai, <b>margin bahar</b> ki. Bol do: "Padding = apne andar ki saans, margin = padosi se doori."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: box-sizing — Dabbe ka total size 📏</h3>
+    <div class="speak">"Agar maine dabba 100cm ka mangwaya aur phir andar bubble wrap daal diya — dabba badha ya nahi? By default CSS mein <b>padding size ko bahar ki taraf badha deta hai</b>. Isliye har project mein hum ek line likhte hain jo bolta hai: 'jo size bola hai, wahi final rahe — padding andar hi samet lo.'"</div>
+    <pre class="src">* {
+  box-sizing: border-box;
+}</pre>
+    <p>Ye line har CSS file ke top pe likhwao — industry standard hai. Ab <code>width: 200px</code> ka matlab hai <b>total 200px</b>, padding-border sab included.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Display — Bus vs Auto vs Cycle 🚌</h3>
+    <div class="speak">"Display batata hai ki element <b>line mein kaise baithta hai</b>. <b>block</b> element bus hai — poori seat (poori line) apne paas leta hai, agli cheez neeche jaayegi. <b>inline</b> element auto hai — jitni jagah mili utni baith gaya, baaki log uske bagal mein baith sakte hain. <b>inline-block</b> cycle hai — chhota hai (jitna chahiye utna leta hai) lekin usme apna saman (padding, width) set kar sakte ho."</div>
+    <ul>
+      <li><b>block:</b> <code>div, p, h1, section</code> — full width, nayi line se shuru</li>
+      <li><b>inline:</b> <code>span, a, strong</code> — width/height set nahi hote</li>
+      <li><b>inline-block:</b> dono ka mix — line mein baithta hai, lekin size control hota hai</li>
+      <li><b>none:</b> element gayab — screen pe dikhega hi nahi</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Position — Anchor vs Drone ⚓</h3>
+    <div class="speak">"Position sochne ka tareeka: har element normally <b>document ke flow</b> mein baitha hai — jaise line mein log. <b>relative</b> matlab 'main apni jagah se thoda hil sakta hoon, lekin meri jagah reserved rahegi' — jaise line mein khade ho kar ek kadam aage-peeche. <b>absolute</b> matlab 'main line chhod raha hoon, mujhe apne nearest boss (positioned parent) ke hisaab se rakho' — jaise drone ud ke kahin bhi. <b>fixed</b> matlab 'main screen se chipak gaya, scroll karo ya na karo, main wahin rahunga' — jaise video call wala chhota window. <b>sticky</b> matlab 'jab tak meri baari hai main normal hoon, scroll pe mujhe jagah mil gayi toh main atak jaunga' — jaise phone ke contact list mein A, B, C wale headers."</div>
+    <div class="tip">🍬 absolute wale element ko <b>relative parent</b> chahiye hota hai — "parent ke andar chipka drone" — ye demo zaroor dikhao.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Jab boxes takrayein — z-index 🥞</h3>
+    <div class="speak">"Agar do boxes ek dusre ke <b>upar</b> aa gaye (absolute positioning se hota hai), toh kaun upar dikhega? <code>z-index</code> batata hai — jaise plates ki dher. Jo plate sabse upar rakhi, wahi dikhegi. <code>z-index: 10</code> wala box <code>z-index: 5</code> wale ke upar. Yaad rakho — z-index tabhi kaam karta hai jab position static na ho."</div>
+    <p>Ye badge, dropdown, modal — sab ke peeche ka secret hai. Aaj sirf introduce karo, deep nahi jao.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Box Model Diagram (board pe banao)</h3>
+    <p>Board pe concentric rectangles banao — bahar se andar:</p>
+    <ol>
+      <li><b>margin</b> — sabse bahar, doosre elements se doori (transparent)</li>
+      <li><b>border</b> — dabbe ki deewar (color/width/style set hota hai)</li>
+      <li><b>padding</b> — border ke andar, content ke around ka cushion</li>
+      <li><b>content</b> — sabse andar, asli text/image</li>
+    </ol>
+    <p>Formula likhwao: <b>Total width = content + padding-left + padding-right + border-left + border-right</b> (default <code>box-sizing: content-box</code> mein).</p>
+  </div>
+
+  <div class="card">
+    <h3>B. Display aur Position Cheat Sheet</h3>
+    <table>
+      <tr><th>Property</th><th>Value</th><th>Matlab</th></tr>
+      <tr><td><code>display</code></td><td><code>block</code></td><td>Full width, nayi line, size control possible</td></tr>
+      <tr><td><code>display</code></td><td><code>inline</code></td><td>Line mein baithta hai, width/height ignore</td></tr>
+      <tr><td><code>display</code></td><td><code>inline-block</code></td><td>Line mein baithta hai + size control</td></tr>
+      <tr><td><code>display</code></td><td><code>none</code></td><td>Element dikhta hi nahi, jagah bhi nahi leta</td></tr>
+      <tr><td><code>position</code></td><td><code>static</code></td><td>Default — normal flow</td></tr>
+      <tr><td><code>position</code></td><td><code>relative</code></td><td>Apni jagah se offset, jagah reserved rehti hai</td></tr>
+      <tr><td><code>position</code></td><td><code>absolute</code></td><td>Nearest positioned parent ke hisaab se, flow se bahar</td></tr>
+      <tr><td><code>position</code></td><td><code>fixed</code></td><td>Screen (viewport) se chipak jaata hai</td></tr>
+      <tr><td><code>position</code></td><td><code>sticky</code></td><td>Scroll pe atak jaata hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Shorthand — Ek line mein chaar side</h3>
+    <p>Padding/margin har side alag likh sakte hain, lekin shorthand zyada use hota hai. Clockwise yaad karo: <b>top → right → bottom → left</b>.</p>
+    <table>
+      <tr><th>Code</th><th>Matlab</th></tr>
+      <tr><td><code>padding: 20px;</code></td><td>Chaaro sides 20px</td></tr>
+      <tr><td><code>padding: 10px 20px;</code></td><td>Top-Bottom 10px, Left-Right 20px</td></tr>
+      <tr><td><code>padding: 10px 20px 30px 40px;</code></td><td>Top 10, Right 20, Bottom 30, Left 40 (clockwise)</td></tr>
+      <tr><td><code>margin: 0 auto;</code></td><td>Upar-neeche 0, left-right <b>auto — box center</b> mein aa jaata hai</td></tr>
+    </table>
+    <div class="tip">🍬 <code>margin: 0 auto;</code> block element ko center karne ka classic tareeka hai — "auto" matlab "bacha hua space barabar baant lo".</div>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Har demo ke liye ek chhoti <code>index.html</code> + <code>style.css</code> pair rakho, browser mein DevTools khol ke dikhao.</p>
+
+  <div class="card"><h3>Demo 1 – Box Model ka live proof</h3>
+    <pre class="src">&lt;div class="parcel"&gt;Main content hoon&lt;/div&gt;
+
+.parcel {
+  width: 200px;
+  padding: 20px;
+  border: 5px solid crimson;
+  margin: 30px;
+  background-color: lightyellow;
+}</pre>
+    <div class="out">Ek <b>light yellow dabba</b> dikhega: andar text, text ke around <b>20px ka khali cushion</b>, phir <b>5px crimson border</b>. Dabbe ke bahar 30px ki khali jagah — doosre elements usse door rahenge. DevTools ke Box Model panel mein charo layers alag colors mein dikhengi. Total width: 200 + 40 + 10 = <b>250px</b> (default content-box mein).</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – box-sizing ka farak</h3>
+    <pre class="src">.a {
+  box-sizing: content-box; /* default */
+  width: 200px;
+  padding: 20px;
+}
+.b {
+  box-sizing: border-box;
+  width: 200px;
+  padding: 20px;
+}</pre>
+    <div class="out">Box A ki asli width <b>240px</b> hogi (200 + 20+20 padding). Box B ki asli width <b>200px</b> hi rahegi — content khud 160px ho gaya, padding andar samaa gayi. Screen pe Box B chhota dikhega, dono ki "declared" width same hote hue bhi.</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – block vs inline vs inline-block</h3>
+    <pre class="src">&lt;p&gt;Ye <span class="inl">inline span</span> hai aur <span class="inb">inline-block span</span> bhi.&lt;/p&gt;
+
+.inl {
+  display: inline;
+  background-color: gold;
+  padding: 30px;      /* upar-neeche kaam NAHI karega */
+}
+.inb {
+  display: inline-block;
+  background-color: lightgreen;
+  padding: 30px;      /* ab kaam karta hai */
+}</pre>
+    <div class="out">Gold span sirf <b>left-right</b> padding dikhata hai — line ki height nahi badhti, kyunki inline height ignore karta hai. Green span ke around <b>poora 30px padding</b> dikhega aur wo apni line ki height badha dega — text uske upar-neeche khisak jayega. Ye contrast students ko turant samajh aata hai.</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – relative vs absolute (parent-child)</h3>
+    <pre class="src">&lt;div class="stage"&gt;
+  &lt;div class="drone"&gt;OFFER!&lt;/div&gt;
+&lt;/div&gt;
+
+.stage {
+  position: relative;   /* yahi "boss" hai */
+  width: 300px;
+  height: 150px;
+  background-color: #eee;
+}
+.drone {
+  position: absolute;   /* stage ke hisaab se */
+  top: 10px;
+  right: 10px;
+  background-color: crimson;
+  color: white;
+  padding: 8px 12px;
+}</pre>
+    <div class="out">Gray stage ke <b>top-right corner</b> pe ek crimson "OFFER!" badge chipka dikhega. Agar <code>position: relative</code> stage se hata do, toh badge <b>poore page ke corner</b> pe chala jayega — kyunki ab uska boss page hai. Ye do baar run karwa ke farak dikhao.</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – fixed navbar (real website jaisa)</h3>
+    <pre class="src">&lt;nav class="topbar"&gt;PyHero&lt;/nav&gt;
+&lt;p&gt;Lambi paragraph...&lt;/p&gt;
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: #111;
+  color: white;
+  padding: 14px 20px;
+}
+body {
+  margin: 0;
+  padding-top: 60px; /* navbar ki jagah pehle se chhod do */
+}</pre>
+    <div class="out">Page scroll karne pe lamba content upar se neeche guzarta hai, lekin dark navbar <b>screen ke top pe chipka</b> rehta hai — bilkul jaise real websites pe hota hai. <code>padding-top: 60px</code> na ho toh navbar pehla heading dhak leta hai — ye bhi jaan boojh ke dikhao.</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Padding aur margin mein kya farak hai?</td><td>Padding border ke <b>andar</b> ki space hai, margin border ke <b>bahar</b> — padosi elements se doori</td></tr>
+      <tr><td>2</td><td><code>display: none</code> aur element ko invisible karna same hai?</td><td>Nahi — <code>none</code> mein jagah bhi nahi bachi; <code>visibility: hidden</code> mein element chhupta hai lekin jagah leta hai</td></tr>
+      <tr><td>3</td><td>inline element pe width kaam kyu nahi karta?</td><td>Inline apna size content ke hisaab se rakhta hai; size control ke liye <code>inline-block</code> ya <code>block</code> karo</td></tr>
+      <tr><td>4</td><td>absolute element apni position kiske hisaab se leta hai?</td><td>Nearest <b>positioned ancestor</b> (relative/absolute/fixed parent) se; koi na ho toh page se</td></tr>
+      <tr><td>5</td><td><code>box-sizing: border-box</code> kyu likhte hain?</td><td>Taaki width ka matlab total width ho — padding-border andar samaa jaye, calculation aasan ho</td></tr>
+      <tr><td>6</td><td>Block element ko horizontally center kaise karein?</td><td><code>margin: 0 auto;</code> — left-right ka auto space barabar baant leta hai (fixed width chahiye)</td></tr>
+      <tr><td>7</td><td>z-index kab kaam karta hai?</td><td>Jab element ki position static ke alawa kuch ho (relative, absolute, fixed, sticky)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:50%">Setup</th><th>Answer</th></tr>
+      <tr><td><code>width:100px; padding:10px; border:5px;</code> (content-box)</td><td>Total width <b>130px</b></td></tr>
+      <tr><td>Same values + <code>box-sizing: border-box</code></td><td>Total width <b>100px</b>, content 70px</td></tr>
+      <tr><td>Do divs (block) side by side likhe ho</td><td>Dono <b>alag-alag lines</b> pe dikhenge — block full width leta hai</td></tr>
+      <tr><td><code>position: fixed; top: 0;</code> wala box, scroll karo</td><td>Box <b>screen pe wahin</b> rahega, content neeche guzrega</td></tr>
+      <tr><td><code>padding: 10px 20px 30px 40px;</code></td><td>Clockwise: upar 10, right 20, neeche 30, left 40</td></tr>
+      <tr><td>Do sibling divs, pehle pe <code>margin-bottom: 30px</code>, dusre pe <code>margin-top: 20px</code></td><td>Beech mein 30px dikhega, 50px nahi — margins <b>merge</b> ho jaate hain (bada jeetta hai)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code / Situation</th><th>Error / Fix</th></tr>
+      <tr><td><code>span { width: 200px; }</code> — width kaam nahi kar rahi</td><td>Span inline hai — <code>display: inline-block;</code> ya <code>block</code> karo</td></tr>
+      <tr><td><code>position: absolute; top: 20px;</code> — element page ke hisaab se chala gaya</td><td>Parent pe <code>position: relative;</code> nahi hai — parent ko positioned banao</td></tr>
+      <tr><td><code>padding: 10px 20px;</code> — neeche zyada gap chahiye</td><td>2-value shorthand mein pehla top-bottom hai — <code>padding: 20px 10px;</code> ya chaar values likho</td></tr>
+      <tr><td>Fixed navbar pehla heading dhak raha hai</td><td>Body pe <code>padding-top</code> do — navbar ki height ke barabar</td></tr>
+      <tr><td><code>z-index: 999;</code> likha, par upar nahi aaya</td><td>Element <code>position: static</code> hai — z-index ke liye pehle position set karo</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 7 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Test Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:38%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>Box model ke 4 parts naam se likho (andar se bahar).</td><td>Content → Padding → Border → Margin</td></tr>
+      <tr><td>2</td><td>Padding aur margin ka difference?</td><td>Padding element ke border ke andar ka space hai; margin element ke bahar, doosre elements se doori.</td></tr>
+      <tr><td>3</td><td>block aur inline element mein 2 differences likho.</td><td>Block full width leta hai aur nayi line se shuru hota hai; inline jitna content utna aur line mein baithta hai. Block pe width/height kaam karte hain, inline pe nahi.</td></tr>
+      <tr><td>4</td><td>fixed aur sticky positioning ka farak?</td><td>Fixed hamesha viewport se chipka rehta hai; sticky normal flow mein rehta hai aur scroll hone pe apni sticky position pe atak jaata hai.</td></tr>
+      <tr><td>5</td><td>width: 200px, padding: 20px, border: 5px — content-box mein total width?</td><td>200 + (20×2) + (5×2) = 250px</td></tr>
+    </table>
+    <p><b>Total: 10 marks</b> (Q1=2, Q2=2, Q3=3, Q4=2, Q5=1)</p>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek <b>profile card</b> banao: 250px width, padding 20px, border 2px, margin 30px — aur comment mein likho uski total width kya banegi.</li>
+      <li>Ek page pe 3 <b>inline-block buttons</b> banao jinke beech 10px ki doori ho (padding + margin se).</li>
+      <li><code>display: none</code> aur <code>visibility: hidden</code> ka farak apne page pe prove karo — dono ka demo ek saath rakho.</li>
+      <li>Ek chhoti gallery banao jisme 4 image boxes ho, aur ek box ko <code>position: absolute</code> se corner pe "NEW" badge lagao.</li>
+      <li><b>Bonus:</b> Ek page banao jisme ek <b>sticky sidebar</b> ho — scroll karte waqt sidebar atak jaaye, content scroll hota rahe.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">/* 1. Profile card — total width: 250 + 40 + 4 = 294px */
+.profile-card {
+  width: 250px;
+  padding: 20px;
+  border: 2px solid #333;
+  margin: 30px;
+  border-radius: 8px;
+}
+
+/* 2. Teen inline-block buttons, 10px doori */
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  background-color: steelblue;
+  color: white;
+  margin-right: 10px;   /* agle button se 10px doori */
+  border-radius: 6px;
+}
+
+/* 3. none vs hidden ka farak */
+.gone    { display: none; }        /* jagah bhi gayab */
+.ghost   { visibility: hidden; }   /* chhupa, jagah pakki */
+
+/* 4. Gallery + NEW badge */
+.gallery { position: relative; }
+.item    { display: inline-block; width: 120px; padding: 10px; }
+.badge {
+  position: absolute;
+  top: 0; right: 0;
+  background-color: crimson;
+  color: white;
+  padding: 4px 10px;
+}
+
+/* Bonus: sticky sidebar */
+.layout  { display: flex; }
+.sidebar {
+  position: sticky;
+  top: 20px;
+  align-self: flex-start;  /* stretch na ho */
+  width: 200px;
+}</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Box model ke 4 layers DevTools mein khud dekhe</span></label>
+    <label><input type="checkbox" data-id="c2"><span>box-sizing: border-box ka farak khud verify kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>block vs inline vs inline-block ka demo chalaya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>relative parent + absolute child wala badge banaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Fixed navbar banake scroll test kiya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student test 10 mein se 7+ score kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Box model board pe sirf mat banao — DevTools ka Box Model panel screen pe dikhao, wahan har layer alag color mein hoti hai, ek baar mein clear ho jaata hai.</div>
+  <div class="tip"><b>2.</b> absolute positioning pe sabse zyada time do — "relative parent" wala concept miss hua toh students ke layouts aage har jagah tootenge.</div>
+  <div class="tip"><b>3.</b> Margin collapse ko aaj mat kholo — beginner ko confuse karega; Day 10 ke baad advanced batch mein sikhao.</div>
+  <div class="tip"><b>4.</b> Har demo ke baad ek value badal kar run karwao — padding 20 se 60 karo, students khud farak dekhenge. Yahi active learning hai.</div>
+  <div class="tip"><b>5.</b> Shorthand (padding: 10px 20px) sikhaane se pehle longhand (padding-top, padding-right...) dikhao — pehle "chaar alag lines", phir shortcut. Ulta karoge toh students ko clockwise order kabhi yaad nahi rahega.</div>
+  <div class="tip"><b>6.</b> Position wale demos mein har element ko alag background color do — bina color ke overlap samajhna mushkil hai, color ke saath turant dikhta hai.</div>
+  <div class="tip"><b>7.</b> Class khatam hone se pehle ye poll karwao: "block, inline, inline-block, none — charo ka ek-ek example bolo." Jo ye bol gaya, Day 9 Flexbox ke liye taiyar hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day6.html"><span class="dir">← PREV</span>Day 6: CSS Introduction — Selectors, Colors, Specificity</a>
+    <a href="day8.html"><span class="dir">NEXT →</span>Day 8: Typography, Google Fonts aur Units</a>
+  </div>
+
+  <footer>📦 PyHero Web Dev • Day 7 of 30 • Kal fonts aur units — "px vs rem" ka sawaal ready rakho 🔤</footer>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d7-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

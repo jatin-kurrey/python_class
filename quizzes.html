@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quizzes — Apna Knowledge Test Karo | PyHero</title>
+<meta name="description" content="PyHero Python course ke phase quizzes — basics, control flow, functions, OOP, data science aur advanced Python ke MCQ tests.">
+<meta name="theme-color" content="#3b5bdb">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="index.html">Home</a>
+  <a class="link" href="dashboard.html">Dashboard</a>
+  <a class="link active" href="quizzes.html">Quizzes</a>
+  <a class="link" href="certificate.html">Certificate</a>
+  <span class="spacer"></span>
+  <button class="theme-toggle" id="theme-toggle" title="Theme badlo" aria-label="Toggle theme">◐</button>
+</nav>
+
+<div class="wrap">
+
+  <section class="hero-mini">
+    <div class="kicker">Test Yourself</div>
+    <h1>Quizzes</h1>
+    <p class="lead" style="margin-bottom:8px">Har phase ke baad ek quiz. Attempt karne pe best score save hota hai — Dashboard pe dikhega.</p>
+  </section>
+
+  <div class="flex" id="quiz-tabs" style="gap:8px;flex-wrap:wrap;margin-bottom:20px"></div>
+  <div id="quiz-list"><!-- JS renders quiz cards --></div>
+
+</div>
+
+<footer class="site-footer">
+  <span>🐍 <b>PyHero</b> — Python Course Platform</span>
+  <span class="flex"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="certificate.html">Certificate</a></span>
+</footer>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="js/data.js"></script>
+<script src="js/quizzes.js"></script>
+<script src="js/quizzes-webdev.js"></script>
+<script src="js/quizzes-java.js"></script>
+<script src="js/quizzes-cpp.js"></script>
+<script src="js/quizzes-sql.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 37 — Requests + REST APIs  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day37.html">Day 37</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 37 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 37</div>
+    <h1>Requests + REST APIs 🌐</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🧑‍💻 Level: File handling ke baad</span>
+      <span class="chip">🎯 Weather App + GitHub Fetcher</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#programs">🚀 Main Programs</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>API kya hai? Real life examples (Zomato, weather app)</td><td>Discussion</td></tr>
+    <tr><td>10–20 min</td><td><code>pip install requests</code> + HTTP GET basics</td><td>Live setup</td></tr>
+    <tr><td>20–35 min</td><td><code>status_code</code> + <code>response.json()</code></td><td>Live coding</td></tr>
+    <tr><td>35–50 min</td><td>Query params + Headers</td><td>Board + Code</td></tr>
+    <tr><td>50–65 min</td><td>try/except around requests (network errors)</td><td>Live coding</td></tr>
+    <tr><td>65–75 min</td><td>Program 1: Weather App CLI</td><td>Student practice</td></tr>
+    <tr><td>75–80 min</td><td>Program 2: GitHub User Fetcher</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: API kya hai? 🤝</h3>
+    <div class="speak">"Socho tum restaurant mein gaye. Tum waiter ko bolte ho 'ek paneer do', waiter kitchen se leke deta hai. Tum kitchen mein ghus kar khud khana nahi banate. <b>API bhi wahi waiter hai</b> — tum usse request bhejte ho, wo data lekar aata hai."</div>
+    <p><b>Daily life examples:</b> Weather app har ghante temperature <b>khud nahi naapta</b> — kisi API se mangwata hai. Zomato Google Maps ka data mangwata hai. Sab API ke through.</p>
+    <p>👉 <b>REST API</b> = internet ke upar chalne wali API jo URLs se baat karti hai. Data mostly <b>JSON</b> format mein aata hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: HTTP GET — Dakiya Analogy 📬</h3>
+    <div class="speak">"HTTP request ek letter hai. <b>GET</b> ka matlab hai 'mujhe ye cheez de do'. URL uska address hai. Server jawab mein <b>response</b> bhejta hai — status code + data."</div>
+    <pre class="src">import requests
+
+r = requests.get("https://api.github.com/users/torvalds")
+print(r.status_code)</pre>
+    <div class="out">200</div>
+    <p><b>Poochna:</b> "200 kya hai?" → Server ka jawab: "sab theek hai, lo data".</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: status_code — Result ka Number 🎫</h3>
+    <div class="speak">"Status code exam ka number jaisa hai. <b>2xx</b> = pass, <b>4xx</b> = tumhari galti, <b>5xx</b> = server ki galti."</div>
+    <ul>
+      <li><b>200</b> → OK, mil gaya ✅</li>
+      <li><b>404</b> → jo mangta wo exist hi nahi karta (galat username)</li>
+      <li><b>401 / 403</b> → pehle login/permission chahiye</li>
+      <li><b>500</b> → server khud phata 😅</li>
+    </ul>
+    <div class="tip">🍬 Yaad rakhne ka trick: <b>4xx</b> = "<b>4</b>get mat karo, galti TUMHARI hai", <b>5xx</b> = "<b>5</b>erver phata hai".</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: response.json() — JSON ko Dictionary banana 📦</h3>
+    <div class="speak">"Server data bhejta hai <b>text</b> ki shakal mein, jaise sab kuch likha hua ek letter pe. <code>.json()</code> us letter ko Python <b>dictionary</b> mein convert kar deta hai — phir hum keys se data nikaal sakte hain."</div>
+    <pre class="src">data = r.json()
+print(data["login"])
+print(data["public_repos"])</pre>
+    <p>👉 JSON key-value pairs = Python dictionary. Bas is baar data tumne likha nahi, <b>internet se aaya</b> hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Query Params + Headers — Letter ke Extra Add-ons 📎</h3>
+    <div class="speak">"Query params wo hain jo URL ke <b>?</b> ke baad likhe jaate hain — jaise Zomato mein 'location=Jaipur' filter. Headers envelope pe likhi extra instructions hain — 'ye bhejne wala kaun hai'."</div>
+    <p>Python mein <code>params={...}</code> aur <code>headers={...}</code> dictionaries se dete hain — URL mein haath se <b>?</b> likhne ki zaroorat nahi.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: try/except — Internet bharosemand nahi hai ⚠️</h3>
+    <div class="speak">"Real life mein network kabhi bhi gir sakta hai — WiFi chala jayega, server soya hoga, time out ho gaya. Program crash hona chahiye nahi, <b>pyaar se handle</b> hona chahiye."</div>
+    <div class="warn">⚠️ Rule yaad karwana: <b>requests wali har line try ke andar</b> + <code>timeout=</code> hamesha do. Bina timeout ka request kabhi-kabhi hamesha ke liye atak jata hai.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>API:</b> Application Programming Interface — ek tarika jisse do programs aapas mein baat karte hain.</li>
+      <li><b>REST API:</b> Web API jo HTTP methods (GET, POST, PUT, DELETE) se URLs par kaam karti hai.</li>
+      <li><b>HTTP GET:</b> Server se data mangne wali request.</li>
+      <li><b>JSON:</b> JavaScript Object Notation — data exchange ka text format, jo dictionary jaisa dikhta hai.</li>
+      <li><b>Status Code:</b> Server ka 3-digit number jawab jo request ka result batata hai.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Status Codes Table</h3>
+    <table>
+      <tr><th>Code</th><th>Matlab</th><th>Example</th></tr>
+      <tr><td><code>200</code></td><td>OK — sab sahi</td><td>Data mil gaya</td></tr>
+      <tr><td><code>404</code></td><td>Not Found</td><td>Galat username / URL</td></tr>
+      <tr><td><code>401</code></td><td>Unauthorized</td><td>API key nahi di</td></tr>
+      <tr><td><code>429</code></td><td>Too Many Requests</td><td>Bahut zyada requests maar di</td></tr>
+      <tr><td><code>500</code></td><td>Server Error</td><td>Server khud toot gaya</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. requests Cheatsheet</h3>
+    <table>
+      <tr><th>Code</th><th>Kya karta hai</th></tr>
+      <tr><td><code>requests.get(url)</code></td><td>GET request bhejta hai</td></tr>
+      <tr><td><code>requests.get(url, params=d)</code></td><td>Query params ke saath (URL me ?key=value jodta hai)</td></tr>
+      <tr><td><code>requests.get(url, headers=h)</code></td><td>Extra info bhejne ke liye (User-Agent, API key)</td></tr>
+      <tr><td><code>r.status_code</code></td><td>Response ka number (200, 404...)</td></tr>
+      <tr><td><code>r.json()</code></td><td>Response ko Python dict/list banata hai</td></tr>
+      <tr><td><code>r.text</code></td><td>Raw text response (HTML/JSON string)</td></tr>
+      <tr><td><code>r.raise_for_status()</code></td><td>4xx/5xx aaye toh error utha deta hai</td></tr>
+    </table>
+    <pre class="src">r = requests.get(url, params=params, headers=headers, timeout=10)
+data = r.json()          # dict ban gaya
+r.raise_for_status()     # galat code aaye toh exception</pre>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Pehle terminal mein: <code>pip install requests</code></p>
+
+  <div class="card"><h3>Demo 1 – Pehli GET Request</h3>
+    <pre class="src">import requests
+
+r = requests.get("https://api.github.com/users/torvalds", timeout=10)
+print(r.status_code)
+print(type(r.text))</pre>
+    <div class="out">200<br>&lt;class 'str'&gt;</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – .json() se Dictionary 🤯</h3>
+    <pre class="src">import requests
+
+r = requests.get("https://api.github.com/users/torvalds", timeout=10)
+data = r.json()
+print(type(data))
+print(data["login"], "ke paas", data["public_repos"], "repos hain")</pre>
+    <div class="out">&lt;class 'dict'&gt;<br>torvalds ke paas 8 repos hain</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Query Params (open-meteo)</h3>
+    <pre class="src">import requests
+
+url = "https://api.open-meteo.com/v1/forecast"
+params = {"latitude": 28.61, "longitude": 77.21, "current_weather": "true"}
+
+r = requests.get(url, params=params, timeout=10)
+data = r.json()
+print(data["current_weather"]["temperature"])</pre>
+    <div class="out">24.3</div>
+    <div class="tip">🍬 <code>params</code> na doge toh URL khud likhna padega: <code>...?latitude=28.61&amp;longitude=77.21</code> — dictionary wala tarika saaf hai.</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Headers bhejna</h3>
+    <pre class="src">import requests
+
+headers = {"User-Agent": "pycourse-student-app"}
+r = requests.get("https://api.github.com/users/guidovanthem",
+                 headers=headers, timeout=10)
+print(r.status_code, r.json()["name"])</pre>
+    <div class="out">200 Guido van Rossum</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Error Handling (jaan boojh ke galat URL)</h3>
+    <pre class="src">import requests
+
+try:
+    r = requests.get("https://api.github.com/users/nahi-hai-ye-user-xyz",
+                     timeout=10)
+    print(r.status_code)          # 404
+    r.raise_for_status()          # yahan error aayega
+    print("ye line kabhi chalegi nahi")
+except requests.exceptions.HTTPError:
+    print("Server ne mana kar di:", r.status_code)
+except requests.exceptions.ConnectionError:
+    print("Internet check karo!")
+except requests.exceptions.Timeout:
+    print("Server ne jawab nahi diya")</pre>
+    <div class="out">404<br>Server ne mana kar di: 404</div>
+  </div>
+
+  <!-- 5. MAIN PROGRAMS -->
+  <h2 class="sec" id="programs">5️⃣ Main Programs (Student Se Karwao)</h2>
+
+  <div class="card"><h3>🚀 Program 1: Weather App CLI (open-meteo — free, no key)</h3>
+    <pre class="src">import requests
+
+CITIES = {"delhi": (28.61, 77.21), "mumbai": (19.07, 72.87),
+          "jaipur": (26.91, 75.78), "kolkata": (22.57, 88.36)}
+
+city = input("City (delhi/mumbai/jaipur/kolkata): ").strip().lower()
+
+if city not in CITIES:
+    print("Ye city list mein nahi hai!")
+else:
+    lat, lon = CITIES[city]
+    try:
+        r = requests.get("https://api.open-meteo.com/v1/forecast",
+                         params={"latitude": lat, "longitude": lon,
+                                 "current_weather": "true"},
+                         timeout=10)
+        r.raise_for_status()
+        w = r.json()["current_weather"]
+        print("----", city.upper(), "----")
+        print("Temperature :", w["temperature"], "°C")
+        print("Hawa        :", w["windspeed"], "km/h")
+    except requests.exceptions.RequestException as e:
+        print("Request fail:", e)</pre>
+    <div class="out">City (delhi/mumbai/jaipur/kolkata): jaipur<br>---- JAIPUR ----<br>Temperature : 31.2 °C<br>Hawa        : 12.4 km/h</div>
+  </div>
+
+  <div class="card"><h3>🚀 Program 2: GitHub User Info Fetcher</h3>
+    <pre class="src">import requests
+
+user = input("GitHub username: ").strip()
+url = f"https://api.github.com/users/{user}"
+headers = {"User-Agent": "pycourse-app"}
+
+try:
+    r = requests.get(url, headers=headers, timeout=10)
+    if r.status_code == 404:
+        print("Aisa koi user nahi mila!")
+    else:
+        r.raise_for_status()
+        d = r.json()
+        print("Name        :", d.get("name"))
+        print("Public repos:", d.get("public_repos"))
+        print("Followers   :", d.get("followers"))
+        print("Profile     :", d.get("html_url"))
+except requests.exceptions.RequestException:
+    print("Network problem — thodi der baad try karo.")</pre>
+    <div class="out">GitHub username: torvalds<br>Name        : Linus Torvalds<br>Public repos: 8<br>Followers   : 230000+<br>Profile     : https://github.com/torvalds</div>
+    <div class="warn">⚠️ Batao: GitHub free API <b>60 requests/ghanta</b> deta hai (bina login). Zyada chahiye toh API key lagti hai — 429 aa jayega toh yahi wajah hogi.</div>
+  </div>
+
+  <!-- 6. QUESTIONS -->
+  <h2 class="sec" id="questions">6️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Concept Check (jawab ke saath)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>API kya hai apne words mein?</td><td>Do programs ke beech waiter jaisa middleman jo request leta hai aur data lauta hai</td></tr>
+      <tr><td>2</td><td><code>r.text</code> aur <code>r.json()</code> mein fark?</td><td>text = raw string, json() = string ko Python dict/list mein convert</td></tr>
+      <tr><td>3</td><td>404 ka kya matlab?</td><td>Not Found — jo manga wo server pe exist nahi karta</td></tr>
+      <tr><td>4</td><td>timeout kyu dena chahiye?</td><td>Taaki request hamesha ke liye atke nahi — fixed time baad error aayega</td></tr>
+      <tr><td>5</td><td>Query params kya hote hain?</td><td>URL ke ? ke baad wali extra info, jaise ?latitude=28.61</td></tr>
+      <tr><td>6</td><td>try/except kyu lagate hain requests ke saath?</td><td>Network kabhi bhi fail ho sakta hai — crash nahi, message dikhana hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:50%">Code</th><th>Answer</th></tr>
+      <tr><td><code>r = requests.get(url)</code> → <code>print(r.status_code)</code>, URL sahi hai</td><td><code>200</code></td></tr>
+      <tr><td><code>data = r.json()</code> → <code>print(type(data))</code></td><td><code>&lt;class 'dict'&gt;</code> (ya list, JSON pe depend)</td></tr>
+      <tr><td><code>print(data["name"])</code> jab "name" key hi nahi hai</td><td><code>KeyError</code> — isliye <code>data.get("name")</code> safe hai</td></tr>
+      <tr><td>WiFi off hai, GET call kiya, try/except nahi laga</td><td><code>ConnectionError</code> — program crash</td></tr>
+    </table>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>GitHub se kisi bhi user ke <b>followers ki list</b> nikaalo: <code>https://api.github.com/users/NAME/followers</code> — pehle 5 ka login print karo.</li>
+      <li>Weather app aisa banao ki user <b>3 dafa</b> city pooche jaaye (loop), jab tak "exit" na likhe.</li>
+      <li><code>open-meteo</code> se temperature + windspeed + <b>weathercode</b> teeno print karwao.</li>
+      <li>Ek program likho jo galat URL pe <b>3 baar try</b> kare (loop + try/except), tab bhi fail ho toh "raasta band hai" print kare.</li>
+      <li><b>Bonus:</b> <code>https://api.open-meteo.com/v1/forecast</code> mein <code>daily</code> params dekh ke aaj + kal ka max temperature nikaalo.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference)</h3>
+    <pre class="src"># 1. Followers list
+import requests
+r = requests.get("https://api.github.com/users/torvalds/followers", timeout=10)
+for i, f in enumerate(r.json()[:5], start=1):
+    print(i, f["login"])
+
+# 2. Weather loop
+import requests
+CITIES = {"delhi": (28.61, 77.21), "mumbai": (19.07, 72.87)}
+while True:
+    city = input("City (ya 'exit'): ").strip().lower()
+    if city == "exit":
+        break
+    if city in CITIES:
+        lat, lon = CITIES[city]
+        r = requests.get("https://api.open-meteo.com/v1/forecast",
+                         params={"latitude": lat, "longitude": lon,
+                                 "current_weather": "true"}, timeout=10)
+        print(r.json()["current_weather"]["temperature"], "°C")
+
+# 3. Teen values
+w = r.json()["current_weather"]
+print(w["temperature"], w["windspeed"], w["weathercode"])
+
+# 4. 3 retries
+import time
+url = "https://api.github.com/users/torvalds"
+for attempt in range(3):
+    try:
+        r = requests.get(url, timeout=5)
+        r.raise_for_status()
+        print("Safal!")
+        break
+    except requests.exceptions.RequestException:
+        print("Try", attempt + 1, "fail...")
+        time.sleep(2)
+else:
+    print("Raasta band hai.")
+
+# 5. Bonus: daily max temp (dates bhi aate hain)
+p = {"latitude": 28.61, "longitude": 77.21, "daily": "temperature_2m_max"}
+d = requests.get("https://api.open-meteo.com/v1/forecast", params=p,
+                 timeout=10).json()
+print(d["daily"]["time"])
+print(d["daily"]["temperature_2m_max"])</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>API kya hai (waiter analogy)</span></label>
+    <label><input type="checkbox" data-id="c2"><span>pip install requests</span></label>
+    <label><input type="checkbox" data-id="c3"><span>HTTP GET + status_code</span></label>
+    <label><input type="checkbox" data-id="c4"><span>response.json() → dictionary</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Query params</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Headers</span></label>
+    <label><input type="checkbox" data-id="c7"><span>try/except + timeout</span></label>
+    <label><input type="checkbox" data-id="c8"><span>open-meteo demo</span></label>
+    <label><input type="checkbox" data-id="c9"><span>GitHub API demo</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Program 1: Weather App</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Program 2: GitHub Fetcher</span></label>
+    <label><input type="checkbox" data-id="c12"><span>Concept Check Questions</span></label>
+    <label><input type="checkbox" data-id="c13"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Pehle browser mein hi API URL kholwa do (address bar mein paste karo) — student dekhe ki JSON asli mein ek text hai. Phir wahi URL Python mein chalao.</div>
+  <div class="tip"><b>2.</b> <code>data.get("name")</code> vs <code>data["name"]</code> ka fark live dikhao — missing key pe ek crash karega, dusra None dega.</div>
+  <div class="tip"><b>3.</b> WiFi/lan jaan boojh ke off karke ConnectionError dikhao — "dekha? isliye try/except" wala moment sabse yaadgar hota hai.</div>
+  <div class="tip"><b>4.</b> JSON Viewer jaise browser extension se response pretty dikha sakte ho — nested dictionary samajhna aasan ho jata hai.</div>
+  <div class="tip"><b>5.</b> Students ko yaad dilao: API se aaya data bhi wahi Python hai — loops, conditions, dictionaries. Kuch naya nahi, bas source internet hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day36.html"><span class="dir">← PREV</span>Day 36</a>
+    <a href="day38.html"><span class="dir">NEXT →</span>Day 38: Web Scraping with BeautifulSoup</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 37 of 45 • API khaana hai — mangwao, khaao 😋</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d37-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

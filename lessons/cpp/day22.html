@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 22 — Sorting Algorithms — Bubble, Selection, Insertion + std::sort | PyHero C++</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=cpp">C++ Course</a>
+  <a class="link active" href="day22.html">Day 22</a>
+  <span class="spacer"></span>
+  <span class="pill">C++ • Day 22 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 22</div>
+    <h1>Sorting Algorithms — Bubble, Selection, Insertion + std::sort</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 25 min</span>
+      <span class="chip">🧑‍🎓 DSA Phase 1 — Beginner friendly</span>
+      <span class="chip">🎯 3 classic sorts haath se likhna</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Sorting kyun zaroori hai + Day 21 ka O(n²) recap</td><td>Discussion</td></tr>
+    <tr><td>10–30 min</td><td>Bubble Sort — padosi se compare karo</td><td>Board + Live coding</td></tr>
+    <tr><td>30–50 min</td><td>Selection Sort — sabse chhota uthao</td><td>Live coding</td></tr>
+    <tr><td>50–70 min</td><td>Insertion Sort — cards ki tarah lagao</td><td>Live coding</td></tr>
+    <tr><td>70–85 min</td><td><code>std::sort</code> + comparator (descending)</td><td>Live coding</td></tr>
+    <tr><td>85–90 min</td><td>Teeno ka comparison + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Hook — Exam papers wali desk 📄</h3>
+    <div class="speak">"Socho teacher ke paas 40 students ke answer sheets pade hain, roll number ki unordered line mein. Unhe 1 se 40 tak lagana hai. Tum kaise karoge? Ek-ek utha ke sahi jagah daaloge? Sabse pehle sabse chhota roll number dhundoge? Ya padosi sheets compare karke swap karoge? Aaj ke teen sorting algorithms — yehi teen tareeke hain, bas computer ki language mein."</div>
+    <p>Class se votes karwao: "kaunsa tareeka sabse easy laga?" — phir batao ki har tareeke ka ek algorithm naam hai jo aaj seekhenge.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Bubble Sort — Paani ke bubbles 🫧</h3>
+    <div class="speak">"Bubble sort mein har element apne padosi se compare hota hai. Bada number right side slide karta rehta hai — jaise paani ke bubble upar chadh te hain. Ek poora pass chalne ke baad <b>sabse bada element apni final jagah</b> pe pahunch jata hai — end mein."</div>
+    <p>Board pe chhota array banao: <code>[5, 3, 8, 1]</code>. Pehla pass karke dikhao: 5-3 swap → 5-8 no → 8-1 swap → <code>[3, 5, 1, 8]</code>. Bola: "8 apni jagah pe lock ho gaya, ab use touch nahi karenge."</p>
+    <div class="tip">🍬 Physical demo: 4 students ko height ke random order mein khada karo aur bubble pass karwao — swap unki "positions" badal kar dikhata hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Selection Sort — Sabse chhota pehle uthao 🥇</h3>
+    <div class="speak">"Selection sort mein hum poori line mein <b>sabse chhota</b> dhoondte hain, use pehli jagah le aate hain. Phir bache hue mein se agla sabse chhota, dusri jagah. Jaise sports day pe race: pehle winner decide, usko position 1 — phir bache hue mein se winner, position 2."</div>
+    <p>Same array <code>[5, 3, 8, 1]</code> pe selection ka pehla pass dikhao: min = 1 → swap with 5 → <code>[1, 3, 8, 5]</code>. Compare karo bubble ke result se — different intermediate steps, same final answer.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Insertion Sort — Playing cards ka game 🃏</h3>
+    <div class="speak">"Tum haath mein cards kaise sambhalte ho? Nayi card aaye toh usse <b>sahi jagah pe ghusa dete ho</b> — peechhe wale cards ko shift karke. Bas yahi insertion sort hai. Left side hamesha sorted rehta hai, right side unsorted ka dher."</div>
+    <p><code>[5, 3, 8, 1]</code>: 5 sorted | 3 ko 5 ke peechhe ghusao → <code>[3, 5]</code> | 8 already sahi | 1 ko sabse aage → done. Ye sort <b>live</b> hai — jaise-jaise elements aate hain, sort hota jata hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Teeno ka comparison — Aaj ka WOW moment 🤯</h3>
+    <p>Board pe teeno ke liye ek hi question: "kitne comparisons honge n = 4 pe?" Ginte karwao: bubble ≈ 6, selection = 6, insertion ≈ variable. Phir bada n lagao:</p>
+    <table>
+      <tr><th>Algorithm</th><th>Best Case</th><th>Worst Case</th><th>Idea</th></tr>
+      <tr><td>Bubble</td><td>O(n) — already sorted (optimized)</td><td>O(n²)</td><td>Padosi swap</td></tr>
+      <tr><td>Selection</td><td>O(n²) — hamesha</td><td>O(n²)</td><td>Min uthao</td></tr>
+      <tr><td>Insertion</td><td>O(n) — almost sorted data</td><td>O(n²)</td><td>Sahi jagah ghusao</td></tr>
+      <tr><td>std::sort</td><td colspan="2">O(n log n)</td><td>Advanced (quicksort family)</td></tr>
+    </table>
+    <div class="speak">"n = 10,000 pe O(n²) matlab 1 crore kaam, O(n log n) matlab ~1.3 lakh. Isliye real projects mein std::sort — lekin interview mein Bubble/Selection/Insertion haath se likhna padta hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: std::sort — Superhero entry 🦸</h3>
+    <div class="speak">"C++ ek ready-made superhero deta hai: <code>std::sort</code>. Do cheezein yaad rakho — kahan se kahan tak (pointers) aur optional comparator. Default chalao toh chhota se bada. Descending chahiye? <code>greater&lt;int&gt;()</code> pass kar do. Apna rule chahiye? Apna comparator function likho — jaise marks ke hisaab se students sort karna."</div>
+    <div class="warn">⚠️ <code>std::sort</code> ke liye <code>#include &lt;algorithm&gt;</code> bhoolna sabse common galti hai. Compile error dikhao aur khud fix karwao.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Sorting:</b> Arranging data in a specific order (ascending ya descending).</li>
+      <li><b>Bubble Sort:</b> Repeatedly compare adjacent elements and swap if out of order; largest bubbles to the end each pass.</li>
+      <li><b>Selection Sort:</b> Find the minimum of the unsorted part and place it at the beginning; repeat.</li>
+      <li><b>Insertion Sort:</b> Take each element and insert it into its correct position within the sorted part.</li>
+      <li><b>Comparator:</b> A function that tells sort() the ordering rule (returns true if first should come before second).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Bubble Sort — Pass-by-Pass Trace (board pe poora likho)</h3>
+    <pre class="src">Array: [5, 3, 8, 1]
+
+Pass 1: [5,3] swap -&gt; [3,5] | [5,8] ok | [8,1] swap -&gt; [3, 5, 1, 8]   (8 final)
+Pass 2: [3,5] ok       | [5,1] swap -&gt; [3, 1, 5, 8]                   (5 final)
+Pass 3: [3,1] swap -&gt; [1, 3, 5, 8]                                    (3 final)
+Sorted: [1, 3, 5, 8]</pre>
+    <p><b>Pattern:</b> n elements → n−1 passes; pass i mein comparisons = n − 1 − i. Total worst case ≈ n(n−1)/2 → O(n²).</p>
+  </div>
+
+  <div class="card">
+    <h3>C. Teeno Sorts — Ek Nazar Mein</h3>
+    <table>
+      <tr><th>Sort</th><th>Swap Count (worst)</th><th>Kab Use Karein</th></tr>
+      <tr><td>Bubble</td><td>Zyada (har out-of-order pair)</td><td>Sirf learning ke liye</td></tr>
+      <tr><td>Selection</td><td>Kam (max n−1 swaps)</td><td>Jab swap costly ho (memory write)</td></tr>
+      <tr><td>Insertion</td><td>Variable</td><td>Almost-sorted data — best O(n)</td></tr>
+      <tr><td>std::sort</td><td>Internal</td><td>Real code — hamesha</td></tr>
+    </table>
+    <div class="tip">🍬 Interview line: "Selection sort mein swaps kam hote hain, insertion sort mein comparisons kam — almost sorted array pe insertion jeet jata hai."</div>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Bubble Sort (pass counter ke saath)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int arr[] = {64, 25, 12, 22, 11};
+    int n = 5;
+
+    for (int i = 0; i &lt; n - 1; i++) {
+        for (int j = 0; j &lt; n - 1 - i; j++) {
+            if (arr[j] &gt; arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+        cout &lt;&lt; "After pass " &lt;&lt; i + 1 &lt;&lt; ": ";
+        for (int k = 0; k &lt; n; k++) cout &lt;&lt; arr[k] &lt;&lt; " ";
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</pre>
+    <div class="out">After pass 1: 25 12 22 11 64<br>After pass 2: 12 22 11 25 64<br>After pass 3: 12 11 22 25 64<br>After pass 4: 11 12 22 25 64</div>
+    <p><b>Point out karo:</b> Har pass ke baad ek bada number end mein "lock" ho jata hai — bubble upar chadh gaya.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Selection Sort (min index track karo)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int arr[] = {64, 25, 12, 22, 11};
+    int n = 5;
+
+    for (int i = 0; i &lt; n - 1; i++) {
+        int minIdx = i;
+        for (int j = i + 1; j &lt; n; j++) {
+            if (arr[j] &lt; arr[minIdx]) minIdx = j;
+        }
+        int temp = arr[i];
+        arr[i] = arr[minIdx];
+        arr[minIdx] = temp;
+
+        cout &lt;&lt; "Pass " &lt;&lt; i + 1 &lt;&lt; " (min = " &lt;&lt; arr[i] &lt;&lt; "): ";
+        for (int k = 0; k &lt; n; k++) cout &lt;&lt; arr[k] &lt;&lt; " ";
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</pre>
+    <div class="out">Pass 1 (min = 11): 11 25 12 22 64<br>Pass 2 (min = 12): 11 12 25 22 64<br>Pass 3 (min = 22): 11 12 22 25 64<br>Pass 4 (min = 25): 11 12 22 25 64</div>
+    <p><b>Explain karo:</b> Har pass mein sirf <b>ek swap</b> hota hai — pehle min dhoondte hain, phir uthate hain. Isliye selection sort swaps mein kanjoos hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Insertion Sort (cards ki tarah)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int arr[] = {64, 25, 12, 22, 11};
+    int n = 5;
+
+    for (int i = 1; i &lt; n; i++) {
+        int key = arr[i];      // ye card uthaya
+        int j = i - 1;
+        while (j &gt;= 0 &amp;&amp; arr[j] &gt; key) {
+            arr[j + 1] = arr[j];   // bade cards right shift
+            j--;
+        }
+        arr[j + 1] = key;      // key ko sahi jagah ghusao
+    }
+
+    cout &lt;&lt; "Sorted: ";
+    for (int k = 0; k &lt; n; k++) cout &lt;&lt; arr[k] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Sorted: 11 12 22 25 64</div>
+    <div class="warn">⚠️ <code>while (j &gt;= 0 &amp;&amp; ...)</code> mein <code>j &gt;= 0</code> pehle likhna zaroori hai — warna <code>arr[-1]</code> access ho sakta hai. Order of conditions matter karta hai!</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – std::sort (ascending + descending)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;   // sort ke liye zaroori
+using namespace std;
+
+int main() {
+    int arr[] = {5, 2, 9, 1, 7};
+    int n = 5;
+
+    sort(arr, arr + n);   // default: ascending
+    cout &lt;&lt; "Ascending: ";
+    for (int i = 0; i &lt; n; i++) cout &lt;&lt; arr[i] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+
+    sort(arr, arr + n, greater&lt;int&gt;());   // descending
+    cout &lt;&lt; "Descending: ";
+    for (int i = 0; i &lt; n; i++) cout &lt;&lt; arr[i] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Ascending: 1 2 5 7 9<br>Descending: 9 7 5 2 1</div>
+    <p><b>Explain karo:</b> <code>arr</code> aur <code>arr + n</code> pointers hain — range batate hain [pehla, last ke baad wala). Ye STL ka standard pattern hai, Day 19 mein <code>find</code> ke saath dekha tha.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – std::sort with custom comparator (marks ke hisaab se)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+bool byMarks(pair&lt;string, int&gt; a, pair&lt;string, int&gt; b) {
+    return a.second &gt; b.second;   // zyada marks pehle
+}
+
+int main() {
+    pair&lt;string, int&gt; students[] = {
+        {"Amit", 72}, {"Bhavna", 95}, {"Chirag", 88}
+    };
+    int n = 3;
+
+    sort(students, students + n, byMarks);
+    for (int i = 0; i &lt; n; i++) {
+        cout &lt;&lt; students[i].first &lt;&lt; " - " &lt;&lt; students[i].second &lt;&lt; endl;
+    }
+    return 0;
+}</pre>
+    <div class="out">Bhavna - 95<br>Chirag - 88<br>Amit - 72</div>
+    <p><b>Point out karo:</b> Comparator <code>true</code> return kare jab pehla element pehle aaye. Ye pattern interview mein bahut poocha jata hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Bubble sort mein pehle pass ke baad kya guarantee hai?</td><td>Sabse bada element last index pe final ho jata hai</td></tr>
+      <tr><td>2</td><td>Selection sort mein kitne swaps hote hain?</td><td>Maximum n−1 — har pass mein sirf ek</td></tr>
+      <tr><td>3</td><td>Insertion sort ka best case kya hai?</td><td>O(n) — jab array already sorted ho</td></tr>
+      <tr><td>4</td><td>Teeno ka worst case same kyun hai?</td><td>Teeno comparison-based O(n²) hain — har pair tak pahunchna padta hai</td></tr>
+      <tr><td>5</td><td><code>std::sort</code> kaunsi complexity deta hai?</td><td>O(n log n)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:55%">Code / Trace</th><th>Answer</th></tr>
+      <tr><td>Bubble pass 1 on <code>[4, 2, 7, 1]</code></td><td><code>[2, 4, 1, 7]</code></td></tr>
+      <tr><td>Selection pass 1 on <code>[4, 2, 7, 1]</code></td><td><code>[1, 2, 7, 4]</code></td></tr>
+      <tr><td>Insertion on <code>[1, 2, 3]</code> — kitne shifts?</td><td>0 — already sorted (best case O(n))</td></tr>
+      <tr><td><code>sort(a, a+3, greater&lt;int&gt;())</code> on <code>{1,5,3}</code></td><td><code>5 3 1</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Bug</h3>
+    <table>
+      <tr><th style="width:50%">Code</th><th>Bug / Fix</th></tr>
+      <tr><td>Bubble: <code>for (j = 0; j &lt; n; j++)</code></td><td>Out of bounds — <code>j &lt; n-1-i</code> hona chahiye, warna last index ke aage compare</td></tr>
+      <tr><td>Insertion: <code>while (arr[j] &gt; key)</code> (bina <code>j &gt;= 0</code>)</td><td>Negative index access — condition order fix karo</td></tr>
+      <tr><td><code>sort</code> use kiya bina <code>#include &lt;algorithm&gt;</code></td><td>Compile error — include add karo</td></tr>
+      <tr><td>Swap bina temp: <code>arr[j] = arr[j+1]; arr[j+1] = arr[j];</code></td><td>Dono same value ho jayenge — temp variable ya <code>swap()</code> use karo</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 22 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>Explain bubble sort in one line.</td><td>Repeatedly compare adjacent elements and swap if out of order, so the largest element bubbles to the end in each pass.</td></tr>
+      <tr><td>2</td><td>Which sort makes at most n−1 swaps?</td><td>Selection sort.</td></tr>
+      <tr><td>3</td><td>Which sort is best for almost-sorted data?</td><td>Insertion sort — best case O(n).</td></tr>
+      <tr><td>4</td><td>What is the complexity of std::sort?</td><td>O(n log n).</td></tr>
+      <tr><td>5</td><td>What does a comparator function return?</td><td>true if the first argument should be placed before the second.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Question — Solution (Bubble sort on marks)</h3>
+    <pre class="src">// Q: 6 students ke marks descending order mein sort karo
+#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int marks[] = {78, 92, 45, 88, 67, 95};
+    int n = 6;
+
+    for (int i = 0; i &lt; n - 1; i++) {
+        for (int j = 0; j &lt; n - 1 - i; j++) {
+            if (marks[j] &lt; marks[j + 1]) {   // &lt; for descending
+                int temp = marks[j];
+                marks[j] = marks[j + 1];
+                marks[j + 1] = temp;
+            }
+        }
+    }
+
+    for (int i = 0; i &lt; n; i++) cout &lt;&lt; marks[i] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+    return 0;
+}
+// Output: 95 92 88 78 67 45</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Bubble sort ko <b>optimized</b> likho — agar kisi pass mein koi swap na ho toh loop break ho jaye (flag variable use karke). Already sorted array pe kitne comparisons bache, likho.</li>
+      <li>Selection sort se 8 elements ka array descending order mein sort karo — sirf comparison operator badalna hai, trace notebook mein banao.</li>
+      <li>Insertion sort ka dry run likho array <code>[7, 4, 9, 2, 6]</code> ke liye — har pass ke baad array ki state dikhao.</li>
+      <li><code>std::sort</code> + custom comparator se 5 students (name + marks) ko marks ke <b>ascending</b> order mein sort karo.</li>
+      <li><b>Bonus:</b> Ek program likho jo bubble sort ke <b>total swaps</b> gine — array <code>{5, 1, 4, 2, 8}</code> ke liye answer predict karke phir run karo. (Hint: swap counter bubble ke andar ++ karo.)</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solution Reference (Q1 — optimized bubble)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int arr[] = {1, 2, 3, 4, 5};   // already sorted
+    int n = 5;
+    int comparisons = 0;
+
+    for (int i = 0; i &lt; n - 1; i++) {
+        bool swapped = false;
+        for (int j = 0; j &lt; n - 1 - i; j++) {
+            comparisons++;
+            if (arr[j] &gt; arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+                swapped = true;
+            }
+        }
+        if (!swapped) {
+            cout &lt;&lt; "Early exit at pass " &lt;&lt; i + 1 &lt;&lt; endl;
+            break;
+        }
+    }
+    cout &lt;&lt; "Total comparisons: " &lt;&lt; comparisons &lt;&lt; endl;
+    return 0;
+}
+// Output: Early exit at pass 1
+//         Total comparisons: 4</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Bubble sort khud likha aur pass-by-pass output dekha</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Selection sort mein min-index logic samjha aur likha</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Insertion sort ka card-shift while loop likha</span></label>
+    <label><input type="checkbox" data-id="c4"><span>std::sort ascending aur dono (greater) descending chalaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Custom comparator wala marks-sorting demo khud banaya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Teeno sorts ki best/worst case table notebook mein likhi</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Har sort pehle <b>board pe trace</b> karwao, phir code. Code dekh kar trace banane wala student aaj seekhta hai, kal bhool jata hai.</div>
+  <div class="tip"><b>2.</b> Bubble sort mein <code>n - 1 - i</code> wali line sabse zyada confusion karti hai — "kyun minus i?" ka jawab board pe dikhao: har pass ke baad end mein locked elements badhte hain.</div>
+  <div class="tip"><b>3.</b> std::sort aakhri 15 min mein hi intro karo — depth nahi, sirf "ye real code ka tool hai". Day 23 aur Day 28 mein iska practical use aayega.</div>
+  <div class="tip"><b>4.</b> Swap counter wala bonus homework agle din check karo — ye Day 21 ke O(n²) ko physically connect karta hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day21.html"><span class="dir">← PREV</span>Day 21: Time Complexity aur Big-O with C++ Examples</a>
+    <a href="day23.html"><span class="dir">NEXT →</span>Day 23: Searching — Linear aur Binary Search</a>
+  </div>
+
+  <footer>🚀 PyHero • Day 22 of 30 • Kal searching — O(n) vs O(log n) ka asli muqabla</footer>
+</div>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-cpp-d22-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

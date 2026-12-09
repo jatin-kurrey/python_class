@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 59 — Efficient Code — List Comprehensions vs Loops, string building, sets | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day59.html">Day 59</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 59 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 59</div>
+    <h1>Efficient Code — List Comprehensions vs Loops, string building, sets ⚡</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🧑‍💻 Advanced</span>
+      <span class="chip">🎯 Pythonic + fast patterns</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: Big-O ladder + aaj ka plan</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>List comprehension vs loop — syntax + kab kya</td><td>Live coding</td></tr>
+    <tr><td>25–40 min</td><td>Generator expressions — memory bachao</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>String building — <code>+=</code> vs <code>join()</code></td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td>Sets — dedupe, membership, set operations</td><td>Live coding</td></tr>
+    <tr><td>70–85 min</td><td>Dict/set comprehensions + refactor practice</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Efficient code = sahi data structure + sahi pattern 🎯</h3>
+    <div class="speak">"Kal humne Big-O seekha — aaj usko code mein utaarenge. Efficient code do cheezon se banta hai: <b>sahi container</b> (list vs set vs generator) aur <b>sahi pattern</b> (loop vs comprehension vs join). Magic tricks nahi hain ye — Python ke andar pehle se bane shortcuts hain jo C speed pe chalte hain."</div>
+    <p><b>Aaj ka promise:</b> same result, kam code, fast execution — teeno ek saath.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: List comprehension — loop ka compressed form 🗜️</h3>
+    <div class="speak">"Comprehension ek factory line hai: raw material andar jata hai, transformed product bahar aata hai — ek hi line mein. <code>[n * n for n in numbers]</code> padho aise: '<b>har n ke liye</b>, <b>n * n</b> ki list banao.' Filter bhi lag sakta hai: <code>if n % 2 == 0</code> — 'sirf even ke liye.'"</div>
+    <p><b>Kyu fast:</b> normal loop mein har iteration pe <code>append</code> method ko dhoondhna padta hai; comprehension mein ye kaam interpreter optimized bytecode se karta hai. Plus code 4 line se 1 line.</p>
+    <div class="warn">⚠️ Comprehension readable hona chahiye — 2 se zyada nested <code>for</code> ya complex <code>if</code> ho jaye toh wapas normal loop likho. Clever nahi, <b>clear</b> code jeetta hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Generator expression — lazy factory 🚰</h3>
+    <div class="speak">"List comprehension poora saman ek saath bana ke dabbe mein rakh deta hai. Generator expression ek <b>nal</b> hai — value demand pe ek-ek karke deta hai, poora tanki memory mein nahi bharta. 1 lakh numbers ki squares list = lakhs of bytes; wahi generator = sirf ~200 bytes. Agar values ek hi baar use karni hain (jaise <code>sum()</code>), nal wala version lo."</div>
+    <p><b>Syntax ka sirf ek farak:</b> square brackets → round brackets. <code>[x*x for x in r]</code> vs <code>(x*x for x in r)</code>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: String building — <code>join()</code> hi kyu? 🧵</h3>
+    <div class="speak">"Strings immutable hain — Day 56 mein dekha tha. Matlab <code>s = s + "x"</code> har baar <b>nayi string banata hai</b> aur purani ko copy karta hai. 50,000 baar kiya toh lakhs of characters copy hue. <code>"".join(parts)</code> pehle sab parts ginta hai, phir <b>ek hi baar</b> final string banata hai. Jaise ek-ek brick haath se le jaana vs poori gaddi ek baar mein uthana."</div>
+    <p><b>Pattern yaad rakho:</b> parts ko list mein collect karo → <code>separator.join(list)</code>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Sets — duplicate ka dushman, lookup ka dost 🎯</h3>
+    <div class="speak">"Set do kaam ka boss hai. Pehla: <b>dedupe</b> — <code>set(votes)</code> ek line mein duplicates saaf. Dusra: <b>membership</b> — kal dekha tha, set lookup O(1) hai. Aur bonus: do sets ka <code>&amp;</code>, <code>|</code>, <code>-</code> — common, sab, aur sirf ek wale items — ek operator mein. Interview mein 'two lists ka common element' poocha jaye toh jawab set intersection hai."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Comprehension Syntax (3 forms)</h3>
+    <pre class="src">[expression for item in iterable]                     # transform
+[expression for item in iterable if condition]        # transform + filter
+[expression if condition else other for item in it]   # conditional value</pre>
+    <p>Examples:</p>
+    <pre class="src">[n * n for n in nums]                    # squares
+[n for n in nums if n % 2 == 0]          # sirf even
+["even" if n % 2 == 0 else "odd" for n in nums]</pre>
+    <div class="warn">⚠️ Teesra form mein <code>if-else</code> <code>for</code> ke <b>pehle</b> aata hai; doosre form mein filter <code>if</code> <code>for</code> ke <b>baad</b>. Ye confusion common hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>B. Memory: List vs Generator</h3>
+    <table>
+      <tr><th>Expression</th><th>Type</th><th>Memory</th><th>Kab use karein</th></tr>
+      <tr><td><code>[x*x for x in r]</code></td><td>list</td><td>Saari values ek saath</td><td>Values baar-baar chahiye, index chahiye</td></tr>
+      <tr><td><code>(x*x for x in r)</code></td><td>generator</td><td>~200 bytes (lazy)</td><td>Values ek hi baar use hongi (<code>sum</code>, <code>max</code>, loop)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. String Building Rules</h3>
+    <ol>
+      <li>Loop ke andar <code>s = s + x</code> ya <code>s += x</code> — har iteration mein copy ka risk — <b>avoid in hot paths</b></li>
+      <li>Sahi pattern: list mein append karo → <code>"".join(parts)</code> / <code>"\n".join(lines)</code></li>
+      <li>Chhote, fixed pieces ke liye f-string theek hai — <code>f"Hello {name}"</code> ek hi kaam hai</li>
+      <li>Rule of thumb: <b>loop ke andar string jodna dikhe → join sochho</b></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>D. Set Operations Cheat Sheet</h3>
+    <table>
+      <tr><th>Operation</th><th>Operator</th><th>Method</th><th>Matlab</th></tr>
+      <tr><td>Intersection</td><td><code>a &amp; b</code></td><td><code>a.intersection(b)</code></td><td>Dono mein common</td></tr>
+      <tr><td>Union</td><td><code>a | b</code></td><td><code>a.union(b)</code></td><td>Sab items (no duplicates)</td></tr>
+      <tr><td>Difference</td><td><code>a - b</code></td><td><code>a.difference(b)</code></td><td>Sirf <code>a</code> mein, <code>b</code> mein nahi</td></tr>
+      <tr><td>Symmetric diff</td><td><code>a ^ b</code></td><td>—</td><td>Sirf ek mein ho (common nahi)</td></tr>
+      <tr><td>Dedupe</td><td colspan="2"><code>set(lst)</code></td><td>Duplicates hatao (order gaya)</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — outputs real hain:</p>
+
+  <div class="card"><h3>Demo 1 – Loop vs comprehension (same result)</h3>
+    <pre class="src">numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+# Purana tareeka: loop + append
+squares = []
+for n in numbers:
+    squares.append(n * n)
+
+# Naya tareeka: comprehension
+squares_lc = [n * n for n in numbers]
+
+print(squares)
+print(squares == squares_lc)
+
+# Filter ke saath: sirf even numbers
+evens = [n for n in numbers if n % 2 == 0]
+print(evens)</pre>
+    <div class="out">[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]<br>True<br>[2, 4, 6, 8, 10]</div>
+    <p>👉 Dono ka result identical — par comprehension 1 line mein hai aur internally fast. Padhna bhi aasan: "n * n, har n ke liye, jahan n even hai."</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Generator expression: memory ka proof</h3>
+    <pre class="src">import sys
+
+big_list = [x * x for x in range(100000)]
+big_gen  = (x * x for x in range(100000))
+
+print("list  size:", sys.getsizeof(big_list), "bytes")
+print("gen   size:", sys.getsizeof(big_gen), "bytes")
+print("sum:", sum(big_gen))</pre>
+    <div class="out">list  size: 800984 bytes<br>gen   size: 208 bytes<br>sum: 333328333350000</div>
+    <p>👉 List ne ~8 lakh bytes liye, generator sirf 208 — aur <code>sum()</code> ne poora kaam waise hi kar diya. Values ek hi baar chahiye thi, toh list banana memory waste tha.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – String building: <code>+=</code> vs <code>join()</code></h3>
+    <pre class="src">import time
+
+n = 50000
+
+# Slow tareeka: har baar nayi string
+start = time.perf_counter()
+s = ""
+for i in range(n):
+    s = s + "x"
+t_plus = time.perf_counter() - start
+
+# Fast tareeka: collect + join
+start = time.perf_counter()
+chunks = []
+for i in range(n):
+    chunks.append("x")
+fast = "".join(chunks)
+t_join = time.perf_counter() - start
+
+print("s = s + 'x' :", round(t_plus, 4), "sec")
+print("''.join()   :", round(t_join, 4), "sec")
+print("same result :", s == fast, len(fast))</pre>
+    <div class="out">s = s + 'x' : 0.015 sec<br>''.join()   : 0.0009 sec<br>same result : True 50000</div>
+    <p>👉 50,000 characters pe bhi join ~15× fast — aur ye gap input badhne pe aur badhta hai, kyunki <code>+=</code> ka copy kaam badhta rehta hai aur join ka nahi. (Timings machine pe vary karte hain — ratio dekho, exact numbers nahi.)</p>
+    <p>Real-world form: report/CSV lines banana:</p>
+    <pre class="src">parts = []
+for i in range(1, 6):
+    parts.append(f"line-{i}")
+print("\n".join(parts))</pre>
+    <div class="out">line-1<br>line-2<br>line-3<br>line-4<br>line-5</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Sets: dedupe + membership + operations</h3>
+    <pre class="src">votes = ["pizza", "burger", "pizza", "pasta",
+         "burger", "pizza"]
+
+unique = set(votes)
+print(sorted(unique))       # dedupe + readable order
+print("pizza" in unique)    # O(1) lookup
+
+a = {1, 2, 3, 4}
+b = {3, 4, 5, 6}
+print(a &amp; b, a | b, a - b)</pre>
+    <div class="out">['burger', 'pasta', 'pizza']<br>True<br>{3, 4} {1, 2, 3, 4, 5, 6} {1, 2}</div>
+    <p>👉 <code>set(votes)</code> ek line mein dedupe. <code>&amp;</code> common items, <code>|</code> sab items, <code>-</code> sirf <code>a</code> wale. Teen operators, teen business questions.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Dict comprehension + nested comprehension</h3>
+    <pre class="src">names = ["amit", "priya", "neha"]
+
+# dict comprehension: naam -> length
+lengths = {name: len(name) for name in names}
+print(lengths)
+
+# nested comprehension: 2D list ko flatten
+matrix = [[1, 2, 3], [4, 5, 6]]
+flat = [x for row in matrix for x in row]
+print(flat)</pre>
+    <div class="out">{'amit': 4, 'priya': 5, 'neha': 4}<br>[1, 2, 3, 4, 5, 6]</div>
+    <p>👉 Dict comprehension mein colon expression ke pehle key, baad mein value. Nested comprehension padho left-to-right jaise loops likhe hote: "har row ke liye... har x ke liye..."</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Comprehension loop se fast kyu hai?</td><td>Append method lookup har iteration pe nahi hota; optimized bytecode + C-level loop chalta hai</td></tr>
+      <tr><td>2</td><td>Generator kab use karein, list kab?</td><td>Values ek hi baar use ho (sum/max/loop) → generator; baar-baar/index se chahiye → list</td></tr>
+      <tr><td>3</td><td><code>s += x</code> loop mein kyu slow ho sakta hai?</td><td>Strings immutable — har addition nayi string banati hai, purana content copy hota hai</td></tr>
+      <tr><td>4</td><td><code>set(lst)</code> ke baad order kyu badal jata hai?</td><td>Set unordered hai (hash-based); order chahiye toh <code>sorted(set(lst))</code> ya dict se preserve karo</td></tr>
+      <tr><td>5</td><td>Filter <code>if</code> aur conditional <code>if-else</code> mein position ka fark?</td><td>Filter <code>if</code> for ke baad aata hai; conditional value wala <code>if-else</code> expression ke saath, for se pehle</td></tr>
+      <tr><td>6</td><td>Nested comprehension kab avoid karein?</td><td>Jab padhna mushkil ho jaye — do level se aage normal loop hi readable hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:52%">Code</th><th>Answer</th></tr>
+      <tr><td><code>[w.upper() for w in ["hi", "yo"]]</code></td><td><code>['HI', 'YO']</code></td></tr>
+      <tr><td><code>[x for x in range(10) if x % 3 == 0]</code></td><td><code>[0, 3, 6, 9]</code></td></tr>
+      <tr><td><code>sum(x for x in range(5))</code></td><td><code>10</code></td></tr>
+      <tr><td><code>"".join(["p", "y"])</code></td><td><code>py</code></td></tr>
+      <tr><td><code>{1, 2} | {2, 3}</code></td><td><code>{1, 2, 3}</code></td></tr>
+      <tr><td><code>{n: n * n for n in [2, 3]}</code></td><td><code>{2: 4, 3: 9}</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error / Output</h3>
+    <table>
+      <tr><th style="width:48%">Code</th><th>Error / Explanation</th></tr>
+      <tr><td><code>[n for n in nums if n % 2 == 0 else 0]</code></td><td><code>SyntaxError</code> — filter <code>if</code> ke saath <code>else</code> nahi lagta; conditional value chahiye toh <code>[n if ... else 0 for n in nums]</code></td></tr>
+      <tr><td><code>g = (x for x in range(3))</code> → <code>sum(g)</code> do baar</td><td>Pehli baar <code>3</code>, dusri baar <code>0</code> — generator ek hi baar chalta hai (exhaust ho jata hai)</td></tr>
+      <tr><td><code>sorted(set([3, 1, 2]))</code></td><td><code>[1, 2, 3]</code> — set se order wapas lane ka sahi tareeka</td></tr>
+      <tr><td><code>"-".join("abc")</code></td><td><code>a-b-c</code> — join ko iterable chahiye, string bhi iterable hai (chars pe chalta hai)</td></tr>
+      <tr><td><code>{x: x * 2 for x in range(3)}</code> → <code>d[1]</code></td><td><code>2</code> — dict comprehension normal dict jaisa hi kaam karta hai</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 59 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:38%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>List comprehension ka syntax likho (filter ke saath).</td><td><code>[expression for item in iterable if condition]</code></td></tr>
+      <tr><td>2</td><td>Generator expression list comprehension se kaise alag hai?</td><td>Round brackets use karta hai aur lazy hai — values demand pe ek-ek generate hoti hain, memory mein poori list nahi banti.</td></tr>
+      <tr><td>3</td><td>Loop mein string banane ka efficient pattern?</td><td>Parts list mein collect karo, phir <code>"".join(parts)</code> — join total length ka ek hi final string banata hai.</td></tr>
+      <tr><td>4</td><td>Do lists ka common elements nikalne ka fastest tareeka?</td><td><code>set(a) &amp; set(b)</code> — set intersection, O(n + m).</td></tr>
+      <tr><td>5</td><td><code>[n for n in nums if n % 2]</code> kya deta hai?</td><td>Sirf odd numbers — kyunki <code>n % 2</code> odd pe 1 (truthy) hota hai.</td></tr>
+    </table>
+    <p><b>Marks: 5 × 2 = 10</b></p>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>1 se 100 tak numbers mein se jo 3 aur 5 dono se divide hote hain, unki list comprehension se nikalo.</li>
+      <li>Words ki list ko uppercase dict comprehension se <code>{word: uppercase}</code> banao.</li>
+      <li>CSV jaisi lines banao: <code>"name,age"</code> format mein 5 logon ka data — loop se parts collect karke <code>"\n".join()</code> se final string.</li>
+      <li>Do lists (students jo maths choose kiye, students jo science choose kiye) se set operations se nikalo: dono wale, sirf maths wale, koi na koi wale.</li>
+      <li>1 se 100000 tak ke squares ka <b>sum</b> do tarike se nikalo — list comprehension aur generator expression — aur <code>sys.getsizeof</code> se memory fark report karo.</li>
+      <li><b>Bonus:</b> Kal ke duplicate-check homework ko set-based comprehension style mein refactor karo aur dono versions ki lines gino.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. 3 aur 5 dono se divisible
+both = [n for n in range(1, 101) if n % 3 == 0 and n % 5 == 0]
+print(both)   # [15, 30, 45, 60, 75, 90]
+
+# 2. Uppercase dict
+words = ["python", "java", "go"]
+upper = {w: w.upper() for w in words}
+print(upper)   # {'python': 'PYTHON', 'java': 'JAVA', 'go': 'GO'}
+
+# 3. CSV lines
+people = [("Amit", 25), ("Priya", 30), ("Neha", 28),
+          ("Rahul", 22), ("Sana", 27)]
+lines = []
+for name, age in people:
+    lines.append(f"{name},{age}")
+csv_text = "\n".join(lines)
+print(csv_text)
+# Amit,25
+# Priya,30
+# Neha,28
+# Rahul,22
+# Sana,27
+
+# 4. Set operations
+maths = {"Amit", "Priya", "Neha"}
+science = {"Priya", "Rahul"}
+print(maths &amp; science)      # {'Priya'}
+print(maths - science)      # {'Amit', 'Neha'}
+print(maths ^ science)      # {'Amit', 'Neha', 'Rahul'}
+
+# 5. Squares sum, dono tarike
+import sys
+n = 100000
+total_list = sum([x * x for x in range(1, n + 1)])
+total_gen  = sum(x * x for x in range(1, n + 1))
+print(total_list == total_gen, total_gen)
+print(sys.getsizeof([x * x for x in range(1, n + 1)]))
+# True 333338333350000
+# (list ka size ~8 lakh bytes; generator ~200)
+
+# 6. Bonus refactor
+def has_dup(lst):
+    return len(lst) != len(set(lst))
+print(has_dup([1, 2, 3, 2]))   # True
+print(has_dup([1, 2, 3]))      # False</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Loop wale code ko comprehension mein refactor kiya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Generator vs list ka memory demo chalaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span><code>+=</code> vs <code>join()</code> timing demo khud run kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Set ke 3 operations (<code>&amp;</code> <code>|</code> <code>-</code>) use kiye</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Dict comprehension se ek mapping banayi</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Filter <code>if</code> vs conditional <code>if-else</code> ka position rule yaad hai</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Har demo pehle loop version se shuru karo, phir refactor karo — "pehle sahi, phir fast, phir Pythonic" ye order students ke andar baithna chahiye.</div>
+  <div class="tip"><b>2.</b> Generator ka 208 bytes vs 8 lakh bytes wala number board pe bada likho — ye aaj ka screenshot moment hai.</div>
+  <div class="tip"><b>3.</b> Timing outputs machine pe badalte hain — students ke laptop pe alag number aaye toh ghabrana nahi; ratio aur pattern hi asli lesson hai.</div>
+  <div class="tip"><b>4.</b> Comprehension overuse bhi bimari hai — har cheez comprehension mein likhwana band karo; readability rule yaad dilate raho.</div>
+  <div class="tip"><b>5.</b> Set operations ko real-life language mein sikhao: <code>&amp;</code> = "dono wale", <code>-</code> = "sirf hum wale", <code>^</code> = "ek-doosre se alag wale."</div>
+  <div class="tip"><b>6.</b> Kal profiling tools aayenge — aaj ke patterns ko wahan <code>timeit</code> se measure karenge, isliye aaj ke demos ke code notes mein save rakho.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day58.html"><span class="dir">← PREV</span>Day 58: Time Complexity aur Big-O</a>
+    <a href="day60.html"><span class="dir">NEXT →</span>Day 60: Profiling aur Optimization</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d59-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

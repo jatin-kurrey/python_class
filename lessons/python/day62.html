@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 62 — Multiprocessing — Process Pools, CPU-bound Work | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day62.html">Day 62</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 62 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 62</div>
+    <h1>Multiprocessing — Process Pools, CPU-bound Work</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20–30 min</span>
+      <span class="chip">🧠 Advanced (Phase 12)</span>
+      <span class="chip">🎯 Process banane + Pool se CPU ka pura use karna</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: threads ne CPU-bound kaam mein madad kyu nahi ki</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Process vs Thread — memory ka farak</td><td>Board + Discussion</td></tr>
+    <tr><td>25–40 min</td><td><code>Process</code> class — start, join, PID dekhna</td><td>Live coding</td></tr>
+    <tr><td>40–45 min</td><td><code>if __name__ == "__main__"</code> — kyu zaroori hai</td><td>Board + Warn</td></tr>
+    <tr><td>45–60 min</td><td><code>Pool</code> aur <code>pool.map()</code> — data distribute karna</td><td>Live coding</td></tr>
+    <tr><td>60–75 min</td><td>CPU-bound speedup — live timing demo</td><td>Live demo</td></tr>
+    <tr><td>75–85 min</td><td><code>ProcessPoolExecutor</code> + kab use kare</td><td>Live coding</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Test + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Kal ka cliffhanger — threads ne speedup kyu nahi diya? 🤔</h3>
+    <div class="speak">"Kal humne threads banaye aur I/O wale kaam 5x fast hue. Lekin ek baat maine jaan boojh ke chhupayi — agar tumne threads se koi <b>bhaari calculation</b> karwayi (crores of numbers add karna), toh speedup mila hi nahi, jitna kaam 1 thread karta hai utna hi 4 threads ne bhi kiya. Kyu? Kyunki Python mein ek <b>chowkidar</b> hai jo ek waqt pe sirf ek thread ko Python code chalane deta hai. Uska naam — GIL, Global Interpreter Lock. Aaj hum GIL ko <b>bypass</b> karenge. Poora detail agle Day 65 pe — aaj bas itna: GIL ko cheat karne ka tareeka hai <b>naya Python interpreter launch karna</b>, aur wo hota hai process banakar."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Process vs Thread — restaurant branches ki analogy 🏪</h3>
+    <div class="speak">"Kal wali analogy yaad karo — ek restaurant mein extra workers (threads). Aaj socho tumne restaurant ki <b>nayi branch</b> khol di. Nayi branch ka apna kitchen hai, apna storeroom hai, apna staff hai. Ek branch mein aag lag gayi toh doosri branch safe hai. Process = nayi branch. Thread = same branch mein extra worker. Branch kholna mehenga hai (start hone mein time lagta hai, alag memory chahiye), lekin har branch ka <b>apna Python interpreter</b> milta hai — matlab apna chowkidar. GIL per-process hota hai, per-thread nahi!"</div>
+    <p>Board pe comparison table (Board Work section mein detail hai) — ye 3 lines zaroor bolna:</p>
+    <ul>
+      <li>Threads: same memory, sasta, lekin GIL ek hi kaam pe CPU chalata hai</li>
+      <li>Processes: alag memory, thoda mehenga, lekin <b>har process ka apna CPU core</b></li>
+      <li>Isliye: I/O-bound → threads; CPU-bound → processes</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Pehla process — PID se proof do 👶</h3>
+    <div class="speak">"Student ko sabse pehle <b>proof</b> dikhao ki ye sach mein alag program hai. Har process ka ek PID hota hai — Process ID, jaise branch ka licence number. <code>os.getpid()</code> se current process ka PID milta hai, <code>os.getppid()</code> se parent ka. Child process ka PID alag hoga, lekin uska parent PID hamare main program ke barabar hoga — ye dikhao, wahin click hota hai."</div>
+    <div class="warn">⚠️ Sabse important rule: <code>if __name__ == "__main__":</code> ke andar hi process banao. Kyu? Kyunki Windows/macOS pe naya process <b>poori file dobara import</b> karta hai — aur agar import ke waqt hi process ban gaya, toh wo process aur process banayega... infinite process! Isko "fork bomb" kehte hain. Guard ke bina multiprocessing chalana beginner ka #1 error hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Data ka safar — pickle ki gaadi 🚚</h3>
+    <div class="speak">"Ab dikkat suno. Nayi branch ka apna storeroom hai — matlab child process ko parent ke variables <b>directly nahi dikhte</b>. Toh data kaise jata hai? Python sab kuch <b>pickle</b> karke bhejta hai — saman pack karo, gaadi se bhejo, doosri side unpack karo. Isliye jo cheez pickle ho sakti hai wahi pass ho sakti hai, aur bade data ko bhejna slow hai. Rule yaad rakho: <b>processes ke beech data bhejna mehenga hai — chhota input bhejo, bada answer wapas le aao</b>."</div>
+    <p><b>Poochne wala question:</b> Child process mein parent ka global variable kyu nahi dikha?<br>
+    <b style="color:var(--green)">Answer:</b> Har process ki apni alag memory hoti hai. Parent ka data child ko explicitly pass karna padta hai (args se ya Queue/Pipe se).</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Pool — delivery vans ki fleet 🚐</h3>
+    <div class="speak">"Har delivery ke liye nayi branch kholna pagalpan hai. Isliye <code>Pool</code> hai — socho company ke paas <b>4 delivery vans</b> hain. 100 parcels aaye toh vans pehle-aaye serve karte rehte hain, koi naya van nahi kholna padta. <code>Pool(processes=4)</code> = 4 vans. <code>pool.map(func, list)</code> = list ke har item pe func chalao, vans mein baant kar. Aur result <b>input order</b> mein wapas milta hai — chahe kaam kis bhi order mein complete hue."</div>
+    <div class="tip">🍬 <code>pool.map</code> vs <code>pool.apply_async</code>: map = sab items pe same kaam, order preserved. apply_async = ek kaam background mein daalo aur aage badho, result baad mein <code>.get()</code> se lo. Dono dikhao, map pe focus rakho.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Speedup ka WOW moment 🤯</h3>
+    <p>Ye demo class ka highlight hai — timing screen pe live dikhao:</p>
+    <div class="speak">"Same heavy kaam — 4 baar 10 million numbers ka sum. Pehle ek ke baad ek (sequential), phir Pool se. Machine ke cores dekh ke result aayega. Tumhare laptop mein jitne cores hain, utna hi max speedup mil sakta hai — 8 cores pe 8x tak. Ye number jo tumne aaj pehli baar dekha — yahi hai <b>parallel computing</b> ka asli fayda."</div>
+    <p><b>Poochne wala question:</b> Speedup perfect 4x kyu nahi mila?<br>
+    <b style="color:var(--green)">Answer:</b> Processes start hone mein time lagta hai (nayi branch kholna), data pickle hota hai, aur OS ko bhi baaki kaam karna hota hai. Real-world speedup hamesha theoretical se thoda kam hota hai.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Process:</b> An independent program in execution with its own memory space.</li>
+      <li><b>Multiprocessing:</b> Running multiple processes in parallel, each on a separate CPU core.</li>
+      <li><b>CPU-bound task:</b> A task whose speed is limited by CPU computation (e.g., heavy math loops).</li>
+      <li><b>I/O-bound task:</b> A task whose speed is limited by waiting (network, disk, keyboard).</li>
+      <li><b>Process Pool:</b> A fixed set of worker processes that are reused for multiple tasks.</li>
+      <li><b>Pickling:</b> Converting a Python object into bytes so it can be sent between processes.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Process vs Thread — Board Table</h3>
+    <table>
+      <tr><th></th><th>Thread</th><th>Process</th></tr>
+      <tr><td><b>Memory</b></td><td>Shared (same dabba)</td><td>Separate (apna-apna dabba)</td></tr>
+      <tr><td><b>Start cost</b></td><td>Bahut kam</td><td>Zyada (naya interpreter)</td></tr>
+      <tr><td><b>Communication</b></td><td>Direct (global variables)</td><td>Pickling / Queue / Pipe</td></tr>
+      <tr><td><b>GIL</b></td><td>Ek GIL, CPU-bound pe no speedup</td><td>Har process ka apna GIL — full speedup</td></tr>
+      <tr><td><b>Crash impact</b></td><td>Poora program gir sakta hai</td><td>Sirf wahi process girta hai</td></tr>
+      <tr><td><b>Best for</b></td><td>I/O-bound</td><td>CPU-bound</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Multiprocessing Syntax Card</h3>
+    <pre class="src">from multiprocessing import Process, Pool, Queue
+
+p = Process(target=f, args=(x,))   # naya process
+p.start(); p.join()                # chalao, wait karo
+
+with Pool(processes=4) as pool:
+    pool.map(func, iterable)       # bat kar chalao, order preserved
+    pool.apply_async(func, (x,))   # ek kaam background mein
+
+os.getpid(), os.getppid()          # IDs — proof ke liye</pre>
+    <div class="warn">⚠️ <code>if __name__ == "__main__":</code> ke bahar Process/Pool banana = Windows/macOS pe infinite processes. Ye guard HAR multiprocessing file mein hona chahiye.</div>
+    <div class="tip">🍬 Notebook mein ye bhi likhwao: <code>cpu_count()</code> — <code>import os; os.cpu_count()</code> batata hai machine mein kitne cores hain. Pool ka default size bhi yahi hota hai. Apne laptop ka count abhi check karwao.</div>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">PID wale outputs har machine pe alag honge — wo normal hai, students ko batao.</p>
+
+  <div class="card"><h3>Demo 1 – Pehla Child Process (PID proof)</h3>
+    <pre class="src">from multiprocessing import Process
+import os
+
+def child_task(n):
+    print(f"Child {n}: PID = {os.getpid()}, parent PID = {os.getppid()}")
+
+if __name__ == "__main__":                    # Windows/macOS pe zaroori!
+    print("Parent PID:", os.getpid())
+    p1 = Process(target=child_task, args=(1,))
+    p2 = Process(target=child_task, args=(2,))
+    p1.start(); p2.start()
+    p1.join(); p2.join()
+    print("Dono children khatam")</pre>
+    <div class="out">Parent PID: 15369<br>Child 1: PID = 15371, parent PID = 15369<br>Child 2: PID = 15372, parent PID = 15369<br>Dono children khatam</div>
+    <p><b>Point out karo:</b> Har child ka PID <b>alag</b> hai (alag program), lekin parent PID dono ka same hai — wo hamara main program hai. Ye hai family tree ka proof.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Pool.map() — vans mein baant do 🚐</h3>
+    <pre class="src">from multiprocessing import Pool
+
+def square(n):
+    return n * n
+
+if __name__ == "__main__":
+    with Pool(processes=4) as pool:
+        results = pool.map(square, [1, 2, 3, 4, 5, 6, 7, 8])
+    print("Squares:", results)
+    print("Sum    :", sum(results))</pre>
+    <div class="out">Squares: [1, 4, 9, 16, 25, 36, 49, 64]<br>Sum    : 204</div>
+    <p><b>Point out karo:</b> 8 kaam 4 processes mein bat gaye, aur results <b>exactly input order</b> mein aaye — [1, 4, 9, ...] ka sequence kabhi nahi badalta, chahe andar kaunsa process pehle khatam hue.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – CPU-bound Speedup (WOW moment 🤯)</h3>
+    <pre class="src">from multiprocessing import Pool
+import time
+
+def heavy_sum(end):
+    total = 0
+    for i in range(end):
+        total += i * i
+    return total
+
+if __name__ == "__main__":
+    jobs = [10_000_000] * 4
+
+    start = time.time()
+    seq_results = [heavy_sum(j) for j in jobs]
+    seq_time = time.time() - start
+    print(f"Sequential : {seq_time:.2f} seconds")
+
+    start = time.time()
+    with Pool() as pool:
+        par_results = pool.map(heavy_sum, jobs)
+    par_time = time.time() - start
+    print(f"4 processes: {par_time:.2f} seconds")
+    print(f"Speedup    : {seq_time / par_time:.2f}x")
+    print("Same result:", seq_results == par_results)</pre>
+    <div class="out">Sequential : 0.81 seconds<br>4 processes: 0.35 seconds<br>Speedup    : 2.35x<br>Same result: True</div>
+    <p><b>Samjhao:</b> Timings machine pe depend karti hain — students apne laptop pe chalayein. Speedup 4x se kam kyu aaya? Process start + pickling ka overhead. Bade jobs (50 million) pe speedup 3.5x+ tak jayega — overhead fixed hota hai, kaam badhta jata hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – ProcessPoolExecutor (concurrent.futures style)</h3>
+    <pre class="src">from concurrent.futures import ProcessPoolExecutor
+
+def cube(n):
+    return n ** 3
+
+if __name__ == "__main__":
+    with ProcessPoolExecutor(max_workers=3) as pool:
+        futures = [pool.submit(cube, i) for i in [3, 5, 7]]
+        for f in futures:
+            print(f.result())</pre>
+    <div class="out">27<br>125<br>343</div>
+    <p><b>Point out karo:</b> <code>submit()</code> har kaam ke liye ek <b>future</b> (receipt) deta hai — <code>.result()</code> us receipt pe result mangwata hai. Yaad karo kal: ThreadPoolExecutor bhi isi style ka tha. Faayda: ThreadPool aur ProcessPool dono mein <b>same code style</b> — sirf class ka naam badalna hai.</p>
+    <div class="tip">🍬 <code>future.result()</code> blocking call hai — result ready hone tak wahin ruk jata hai. Isliye pehle SAB futures bana lete hain, phir ek-ek karke result lete hain — sab kaam parallel mein chalta rehta hai.</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Queue se processes ki baat-cheet 📬</h3>
+    <pre class="src">from multiprocessing import Process, Queue
+
+def producer(q):
+    for item in ["pizza", "burger", "pasta"]:
+        q.put(f"ready: {item}")
+    q.put(None)                     # khatam hone ka signal
+
+def consumer(q):
+    while True:
+        item = q.get()
+        if item is None:
+            break
+        print("Served:", item)
+
+if __name__ == "__main__":
+    q = Queue()
+    p1 = Process(target=producer, args=(q,))
+    p2 = Process(target=consumer, args=(q,))
+    p1.start(); p2.start()
+    p1.join(); p2.join()
+    print("Restaurant band!")</pre>
+    <div class="out">Served: ready: pizza<br>Served: ready: burger<br>Served: ready: pasta<br>Restaurant band!</div>
+    <p><b>Point out karo:</b> Alag-alag memory wale do processes ne baat ki — kaise? <code>Queue</code> andar se data ko <b>pickle karke</b> ek process se doosre mein le jaata hai. <code>None</code> bhejna ek <b>signal pattern</b> hai — "kaam khatam, band ho jao". Ye pattern aksar interviews mein poocha jata hai.</p>
+    <div class="warn">⚠️ <code>q.get()</code> empty queue pe <b>block</b> kar deta hai — isliye consumer hamesha khatam hone ka signal (<code>None</code>) check karta hai, warna program hamesha ke liye ruk jayega.</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td><code>if __name__ == "__main__"</code> kyu likhna padta hai?</td><td>Windows/macOS pe child process poori file import karta hai; guard ke bina import ke waqt hi naye processes ban jate hain — infinite loop</td></tr>
+      <tr><td>2</td><td>Child process parent ka global variable padh sakta hai?</td><td>Nahi — alag memory hai. Data args/Queue se pass karna padta hai</td></tr>
+      <tr><td>3</td><td>Speedup kabhi cores se zyada ho sakta hai?</td><td>Nahi — jitne cores, utna hi parallel asli kaam. Overhead ki wajah se practical speedup cores se kam hi hota hai</td></tr>
+      <tr><td>4</td><td>Pool ke results ka order kyu sahi rehta hai?</td><td><code>map()</code> internally input order ke hisaab se results jodta hai — completion order se koi lena-dena nahi</td></tr>
+      <tr><td>5</td><td>Lambda ko Pool mein pass kyu nahi kar sakte?</td><td>Lambda pickle nahi hoti — processes ke beech sirf picklable cheezein ja sakti hain; top-level function likho</td></tr>
+      <tr><td>6</td><td>Thread vs Process — ek line mein?</td><td>Thread = same ghar ka room-mate (shared memory), Process = alag ghar (separate memory)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <p class="sub">Har code piece 10 second do — jawab chhupao, reveal karo.</p>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>Process(target=f)</code> bana, <code>start()</code> nahi kiya — kya hua?</td><td>Kuch nahi — process start hone tak soya rahta hai (thread jaisa hi rule)</td></tr>
+      <tr><td><code>pool.map(square, range(4))</code> ka result?</td><td><code>[0, 1, 4, 9]</code></td></tr>
+      <tr><td>Guard ke bina Process banaya (Windows) — kya hua?</td><td>RuntimeError / infinite processes — file re-import hoti rahegi</td></tr>
+      <tr><td>Child mein <code>global_count += 1</code> kiya — parent ko dikhega?</td><td>Nahi — child ki apni copy thi, parent ka count waise ka waisa</td></tr>
+      <tr><td><code>os.getppid()</code> child mein kya deta hai?</td><td>Parent (main) process ka PID</td></tr>
+      <tr><td><code>with Pool() as p:</code> — kitne processes banenge by default?</td><td><code>os.cpu_count()</code> jitne — machine ke cores ke barabar</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 62 (Class End, Bina Help Ke) — 5 marks</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:38%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>Process aur Thread mein 2 farak? (2 marks)</td><td>Process ki alag memory hoti hai aur wo alag interpreter chalata hai; thread shared memory use karta hai aur ek hi interpreter mein rehta hai. Process start hona slow/safe hai, thread fast/risky.</td></tr>
+      <tr><td>2</td><td>CPU-bound kaam ke liye kya use karenge aur kyu? (1 mark)</td><td>Multiprocessing — kyunki har process ko alag CPU core milta hai aur GIL per-process hota hai; threads GIL ki wajah se CPU-bound pe speedup nahi dete.</td></tr>
+      <tr><td>3</td><td><code>pool.map(f, items)</code> kya karta hai? (1 mark)</td><td>Items ko worker processes mein baant kar f apply karta hai aur results input order mein list banakar deta hai.</td></tr>
+      <tr><td>4</td><td>Pickling ka role kya hai multiprocessing mein? (1 mark)</td><td>Objects ko bytes mein convert karke processes ke beech bhejna — kyunki memory shared nahi hoti.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Question — Solution (Teacher Reference)</h3>
+    <pre class="src"># Q: Pool se 1 se 10 tak har number ka cube nikaalo, 3 processes use karke,
+#     aur sirf even cubes print karo.
+from multiprocessing import Pool
+
+def cube(n):
+    return n ** 3
+
+if __name__ == "__main__":
+    with Pool(processes=3) as pool:
+        cubes = pool.map(cube, range(1, 11))
+    even_cubes = [c for n, c in zip(range(1, 11), cubes) if n % 2 == 0]
+    print("Even cubes:", even_cubes)
+
+# Output:
+# Even cubes: [8, 64, 216, 512, 1000]</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek program likho jo 1 se 1,000,000 tak numbers mein <b>prime numbers</b> gine — pehle sequential, phir <code>Pool</code> se (range ko 4 chunks mein baant kar) — dono timings compare karo.</li>
+      <li><code>Process</code> class se 3 child processes banao — har ek apna naam aur PID print kare. Parent un sab ka wait kare.</li>
+      <li>Ek dictionary <code>{"a": 1, "b": 2, ...}</code> ko <code>Pool.map</code> se process karwao jisme har key-value ka format ki hui string bane — prove karo ki dict <b>pickle ho kar</b> child tak pahuncha.</li>
+      <li><code>ProcessPoolExecutor</code> se <code>submit()</code> use karke 5 files ka "hash" calculate karo (simulated heavy loop) aur results <code>.result()</code> se lo.</li>
+      <li><b>Bonus (challenging):</b> <code>Queue</code> se producer-consumer banao <b>processes</b> ke saath — ek producer process 1-10 numbers daale, 2 consumer processes unko nikaal kar square print karein. Thread version se compare karo: kya <code>Lock</code> ki zaroorat padi?</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Hints (Teacher Reference)</h3>
+    <pre class="src"># Q1 ka core idea — range ko chunks mein baantna:
+def count_primes(start_end):
+    start, end = start_end
+    count = 0
+    for n in range(start, end):
+        if n &gt; 1 and all(n % d for d in range(2, int(n ** 0.5) + 1)):
+            count += 1
+    return count
+
+if __name__ == "__main__":
+    chunk = 1_000_000 // 4
+    jobs = [(1 + i * chunk, 1 + (i + 1) * chunk) for i in range(4)]
+    with Pool() as pool:
+        print(sum(pool.map(count_primes, jobs)))   # 78498 primes
+
+# Bonus ka jawab: Queue khud hi thread/process-safe hai —
+# andar se lock use karta hai, isliye ALAG Lock ki zaroorat nahi padi.</pre>
+    <div class="tip">Bonus discussion zaroor karo — "Queue safe hai kyunki uske andar pehle se lock built-in hai" — ye Day 65 ke patterns ka seedha link hai.</div>
+  </div>
+
+
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Demo 1 ka PID proof mat chhodna — student ko khud dono PIDs note karwao aur parent PID match karwao. Proof dekhne se concept 10x tikta hai.</div>
+  <div class="tip"><b>2.</b> <code>__main__</code> guard wali galti LIVE karwa ke dikhao (ek baar, carefully) — error message padhwa ke phir guard lagwao. Error se darr hatata hai.</div>
+  <div class="tip"><b>3.</b> Speedup number machine-to-machine badlega — ye normal hai. Student se poocho: "tumhare laptop pe kitna aaya? Cores kitne hain?" — comparison khud discussion ban jata hai.</div>
+  <div class="tip"><b>4.</b> "Process = nayi branch, Thread = extra worker" analogy ko kal ke lesson se link karo — continuity se dono concepts ek saath settle hote hain.</div>
+  <div class="tip"><b>5.</b> Lambda-in-Pool wala error live dikhao: <code>pool.map(lambda x: x*x, ...)</code> → PicklingError. Ye interview favourite hai.</div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span><code>Process</code> class se child process banakar PID print karwaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span><code>if __name__ == "__main__"</code> guard ka reason samjha aur use kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span><code>Pool.map()</code> se kaam bat kar chalaya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>CPU-bound demo mein sequential vs parallel timing khud naapi</span></label>
+    <label><input type="checkbox" data-id="c5"><span><code>ProcessPoolExecutor</code> se futures ka result nikala</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student test aur homework complete kiya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day61.html"><span class="dir">← PREV</span>Day 61: Threading — Threads, Locks, Race Conditions</a>
+    <a href="day63.html"><span class="dir">NEXT →</span>Day 63: asyncio Introduction</a>
+  </div>
+
+  <footer>🐍 PyHero • Python Course • Day 62 of 90</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d62-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

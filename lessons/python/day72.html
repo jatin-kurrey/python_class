@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 72 — CSV, JSON aur Real Data Processing Pipelines | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day72.html">Day 72</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 72 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 72</div>
+    <h1>CSV, JSON aur Real Data Processing Pipelines 📊</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍💻 Intermediate</span>
+      <span class="chip">🎯 Real data padho, process karo, report banao</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Real-world data formats — CSV vs JSON</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td><code>csv</code> module — writer, reader</td><td>Live coding</td></tr>
+    <tr><td>25–40 min</td><td><code>DictReader</code>/<code>DictWriter</code></td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td><code>json</code> module — dump, load, loads, dumps</td><td>Board + Code</td></tr>
+    <tr><td>55–75 min</td><td>Full Pipeline: CSV → process → JSON report</td><td>Live project</td></tr>
+    <tr><td>75–85 min</td><td>Data cleaning — types, missing values</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Test + Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Duniya ka data kahan rehta hai? 🌍</h3>
+    <div class="speak">"Ab tak tumne data variables aur database mein rakha. Lekin asli duniya mein data <b>files</b> ke roop mein aata hai — Excel se export hui CSV files, websites aur APIs se aaya JSON. Aaj hum seekhenge in dono ko Python mein kaise khaalte hain. Ye skill har data job ki foundation hai."</div>
+    <p><b>Do formats, do duniya:</b></p>
+    <ul>
+      <li><b>CSV</b> (Comma Separated Values) — spreadsheet jaisa, rows aur columns — Excel, banks, schools</li>
+      <li><b>JSON</b> (JavaScript Object Notation) — Python dict jaisa — websites, APIs, mobile apps</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: CSV — Dabba Bazaar ki Register Book 📒</h3>
+    <div class="speak">"CSV ek <b>register book</b> hai — har line ek entry, har entry mein comma se alag kiye gaye columns. Pehli line aksar header hoti hai: naam, subject, marks. Python ka <code>csv</code> module ek <b>chowkidar</b> hai jo commas ka dhyan rakhta hai — agar kisi naam ke andar hi comma ho ('Khan, Aarav') toh wo usse bacha leta hai."</div>
+    <div class="warn">⚠️ Isi liye <code>open("f.csv")</code> karke khud <code>line.split(",")</code> mat karo — comma-in-value wala data toot jayega. Hamesha <code>csv</code> module use karo.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: reader vs DictReader — Index vs Naam 🔍</h3>
+    <div class="speak">"<code>csv.reader</code> rows ko <b>list</b> deta hai — column 0, column 1... <code>DictReader</code> rows ko <b>dictionary</b> deta hai — naam se value milegi. Jaise ek dukaan pe number bol ke saman mangwao, doosri pe naam bol ke. Naam se mangwana aasan aur safe hai — column badal jaye toh code tootta nahi."</div>
+    <p><b>Writer side:</b> <code>csv.writer</code> lists likhta hai, <code>DictWriter</code> dicts likhta hai (headers bhi khud likhta hai <code>writeheader()</code> se).</p>
+    <div class="tip">💡 <code>open(..., newline="")</code> likhna zaroori hai — warna Windows pe har row ke baad khaali line aa jayegi.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: JSON — Python dict ka Desi Bhai 🐍</h3>
+    <div class="speak">"JSON dikhta hai Python dictionary jaisa — curly brackets, key:value. Fark itna hai ki JSON mein True ki jagah true, None ki jagah null hota hai, aur keys hamesha double quotes mein. Python ka <code>json</code> module dono taraf ka <b>translator</b> hai."</div>
+    <p><b>Chaar functions — s ki yaad rakho:</b></p>
+    <table>
+      <tr><th>Function</th><th>Kya karta hai</th><th>Direction</th></tr>
+      <tr><td><code>json.dump(obj, f)</code></td><td>Python object → JSON <b>file</b></td><td>Save</td></tr>
+      <tr><td><code>json.load(f)</code></td><td>JSON <b>file</b> → Python object</td><td>Read</td></tr>
+      <tr><td><code>json.dumps(obj)</code></td><td>Python object → JSON <b>string</b> (s = string)</td><td>Convert</td></tr>
+      <tr><td><code>json.loads(text)</code></td><td>JSON <b>string</b> → Python object</td><td>Parse</td></tr>
+    </table>
+    <p>👉 API se aaya text → <code>loads</code>. File se aaya → <code>load</code>. Kal Day 74 pe APIs mein yahi roz use hoga.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Pipeline — Factory ki Assembly Line 🏭</h3>
+    <div class="speak">"Data pipeline ek <b>factory ki assembly line</b> hai. Kachha maal aata hai (CSV file), har station pe ek kaam hota hai (clean karo → calculate karo), aur end mein tayyar product nikalta hai (JSON report). Aaj hum yahi poora line khud banayenge — ye hi asli data analyst ka kaam hai."</div>
+    <p>Pipeline ke stations: <b>Read → Clean (types) → Process (aggregate) → Write (report)</b></p>
+    <p><b>Aaj ka WOW moment:</b> CSV se aayi marks <b>string</b> hoti hai — <code>'85'</code>. Bina <code>int()</code> kiye sum karoge toh <code>TypeError</code> ya galat jod. Data cleaning is not optional!</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Data Cleaning ke 3 Common Rules</h3>
+    <ul>
+      <li><b>Types theek karo:</b> CSV se sab string aati hai → <code>int()</code>, <code>float()</code> lagao</li>
+      <li><b>Missing values:</b> khaali cell → <code>if row["marks"] == "": continue</code> ya default do</li>
+      <li><b>Whitespace:</b> <code>row["name"].strip()</code> — " Aarav " → "Aarav"</li>
+    </ul>
+    <div class="tip">💡 Data scientists ka 80% time cleaning mein jata hai — ye mazak nahi, asli skill hai.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>CSV:</b> Comma Separated Values — a plain-text format storing tabular data, one record per line.</li>
+      <li><b>JSON:</b> JavaScript Object Notation — a lightweight text format for structured data, based on key-value pairs and lists.</li>
+      <li><b>Data Pipeline:</b> A sequence of steps that reads raw data, transforms it, and produces an output.</li>
+      <li><b>Data Cleaning:</b> Fixing types, missing values and inconsistencies in raw data before processing.</li>
+      <li><b>Serialization:</b> Converting a Python object into a text format (JSON) so it can be stored or sent.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Python ↔ JSON Type Mapping (board pe table)</h3>
+    <table>
+      <tr><th>Python</th><th>JSON</th><th>Note</th></tr>
+      <tr><td><code>dict</code></td><td><code>object</code> <code>{ }</code></td><td>keys strings ban jati hain</td></tr>
+      <tr><td><code>list</code>, <code>tuple</code></td><td><code>array</code> <code>[ ]</code></td><td>tuple wapas list hi aata hai</td></tr>
+      <tr><td><code>str</code></td><td><code>string</code></td><td>double quotes</td></tr>
+      <tr><td><code>int</code>, <code>float</code></td><td><code>number</code></td><td></td></tr>
+      <tr><td><code>True</code> / <code>False</code></td><td><code>true</code> / <code>false</code></td><td>capital nahi!</td></tr>
+      <tr><td><code>None</code></td><td><code>null</code></td><td></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. csv + json Cheat Sheet</h3>
+    <pre class="src">import csv, json
+
+# CSV likhna
+with open("data.csv", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["name", "marks"])
+    w.writerow(["Aarav", 85])
+
+# CSV padhna (dict style)
+with open("data.csv") as f:
+    rows = list(csv.DictReader(f))
+
+# JSON save / load
+with open("out.json", "w") as f:
+    json.dump(rows, f, indent=2)
+with open("out.json") as f:
+    data = json.load(f)
+
+# JSON string parse (API se aaya text)
+data = json.loads('{"a": 1}')</pre>
+    <p><b>Memory trick:</b> dumps/loads mein <b>s = string</b>. File wale functions mein s nahi hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>D. Pipeline Flow (board diagram)</h3>
+    <pre class="src">marks.csv            Python memory              report.json
+┌──────────┐   DictReader   ┌──────────────┐  dump   ┌───────────┐
+│ name,sub │ ─────────────► │ rows = [...] │ ──────► │ { average │
+│ Aarav,85 │                │ clean: int() │         │   topper  │
+│ Diya,92  │                │ process: sum │         │   ... }   │
+└──────────┘                └──────────────┘         └───────────┘
+   RAW INPUT                  TRANSFORM                 OUTPUT</pre>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Pehle file banao, phir padho, phir JSON, phir poora pipeline:</p>
+
+  <div class="card"><h3>Demo 1 – CSV Likhna aur Padhna</h3>
+    <pre class="src">import csv
+
+with open("marks.csv", "w", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerow(["name", "subject", "marks"])
+    writer.writerow(["Aarav", "Maths", 85])
+    writer.writerow(["Diya", "Maths", 92])
+    writer.writerow(["Kabir", "Maths", 78])
+
+with open("marks.csv") as f:
+    for row in csv.reader(f):
+        print(row)</pre>
+    <div class="out">['name', 'subject', 'marks']<br>['Aarav', 'Maths', '85']<br>['Diya', 'Maths', '92']<br>['Kabir', 'Maths', '78']</div>
+    <p><b>Student se poocho:</b> "85 quotes mein kyu aaya?" — kyunki CSV file mein sab kuch <b>text</b> hai. Ye hi cleaning ka point hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – DictReader: Naam se Value</h3>
+    <pre class="src">import csv
+
+with open("marks.csv") as f:
+    for row in csv.DictReader(f):
+        print(row["name"], "->", row["marks"])</pre>
+    <div class="out">Aarav -&gt; 85<br>Diya -&gt; 92<br>Kabir -&gt; 78</div>
+    <div class="tip">💡 Har row ek dict hai: <code>{'name': 'Aarav', 'subject': 'Maths', 'marks': '85'}</code> — pehli line header ki wajah se keys ban gayi.</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – JSON: Save, Load, Parse</h3>
+    <pre class="src">import json
+
+student = {"name": "Aarav", "marks": [85, 92, 78], "city": "Pune"}
+
+with open("student.json", "w") as f:
+    json.dump(student, f, indent=2)
+
+with open("student.json") as f:
+    data = json.load(f)
+
+print(data["name"], "avg:", sum(data["marks"]) / len(data["marks"]))
+print(type(data))
+
+# API jaisa JSON string parse karna
+api_text = '{"status": "ok", "count": 3, "tags": ["python", "sql"]}'
+parsed = json.loads(api_text)
+print(parsed["status"], parsed["count"], parsed["tags"][0])
+print(json.dumps(parsed))   # wapas string</pre>
+    <div class="out">Aarav avg: 85.0<br>&lt;class 'dict'&gt;<br>ok 3 python<br>{"status": "ok", "count": 3, "tags": ["python", "sql"]}</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Full Pipeline: CSV → Clean → Report JSON 🏆</h3>
+    <pre class="src">import csv, json
+
+# Station 1: READ
+rows = []
+with open("marks.csv") as f:
+    for row in csv.DictReader(f):
+        # Station 2: CLEAN — string ko int banao
+        row["marks"] = int(row["marks"])
+        rows.append(row)
+
+# Station 3: PROCESS
+total = sum(r["marks"] for r in rows)
+report = {
+    "subject": rows[0]["subject"],
+    "students": len(rows),
+    "average": round(total / len(rows), 2),
+    "topper": max(rows, key=lambda r: r["marks"])["name"],
+}
+
+# Station 4: WRITE
+with open("report.json", "w") as f:
+    json.dump(report, f, indent=2)
+
+print(json.dumps(report, indent=2))</pre>
+    <div class="out">{<br>  "subject": "Maths",<br>  "students": 3,<br>  "average": 85.0,<br>  "topper": "Diya"<br>}</div>
+    <div class="speak">"Dekha? Chaar stations, ek factory. Yehi pattern kal APIs ke data pe, aur agle projects mein har jagah chalega. <code>max(rows, key=...)</code> Day 47 wale lambdas ka bhi use hai!"</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – DictWriter + Missing Data Handling</h3>
+    <pre class="src">import csv
+
+results = [
+    {"name": "Aarav", "grade": "A"},
+    {"name": "Diya", "grade": "A+"},
+    {"name": "Kabir", "grade": ""},      # missing grade
+]
+
+with open("grades.csv", "w", newline="") as f:
+    writer = csv.DictWriter(f, fieldnames=["name", "grade"])
+    writer.writeheader()
+    for r in results:
+        if not r["grade"]:
+            r["grade"] = "N/A"           # default do
+        writer.writerow(r)
+
+with open("grades.csv") as f:
+    print(f.read())</pre>
+    <div class="out">name,grade<br>Aarav,A<br>Diya,A+<br>Kabir,N/A</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>CSV se padhi value ka type kya hota hai?</td><td>Hamesha <code>str</code> — numbers khud convert karne padte hain</td></tr>
+      <tr><td>2</td><td>json.dump aur json.dumps ka fark?</td><td>dump file mein likhta hai, dumps string banata hai (s = string)</td></tr>
+      <tr><td>3</td><td>JSON mein Python ka True kaise likha jata hai?</td><td><code>true</code> (small) — None → <code>null</code></td></tr>
+      <tr><td>4</td><td>newline="" kyu likhte hain CSV open mein?</td><td>Windows pe extra blank rows na aayein — csv module khud line handle karta hai</td></tr>
+      <tr><td>5</td><td>DictReader vs reader kab kya?</td><td>Columns ke naam se kaam karna ho toh DictReader, warna plain reader</td></tr>
+      <tr><td>6</td><td>Kya tuple JSON mein save ho sakta hai?</td><td>Haan, lekin load hone pe wapas <b>list</b> ban jata hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>json.loads('{"x": 2}')["x"] + 3</code></td><td><code>5</code> — number int hi milta hai</td></tr>
+      <tr><td><code>json.dumps([1, 2, 3])</code></td><td><code>'[1, 2, 3]'</code> — string</td></tr>
+      <tr><td><code>type(json.loads('["a"]'))</code></td><td><code>&lt;class 'list'&gt;</code></td></tr>
+      <tr><td>CSV row <code>'85'</code> pe <code>row["marks"] + 5</code></td><td><code>TypeError</code> — string + int nahi hota; <code>int()</code> lagao</td></tr>
+      <tr><td><code>json.loads('{"a": 1}')["b"]</code></td><td><code>KeyError</code> — dict jaisa hi behave karta hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>json.load('{"a": 1}')</code></td><td><code>TypeError</code> — load ko file chahiye; string pe <code>loads()</code></td></tr>
+      <tr><td>CSV likha bina <code>newline=""</code> (Windows)</td><td>Har row ke beech khaali line — open mein <code>newline=""</code> do</td></tr>
+      <tr><td><code>DictWriter</code> mein <code>writeheader()</code> bhool gaye</td><td>Header line nahi likhi jayegi — pehli row se pehle call karo</td></tr>
+      <tr><td><code>json.loads("{name: 'Aarav'}")</code></td><td><code>JSONDecodeError</code> — JSON keys double quotes mein honi chahiye</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 72 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is CSV?</td><td>Comma Separated Values — a plain-text format for tabular data with one record per line.</td></tr>
+      <tr><td>2</td><td>What is JSON?</td><td>JavaScript Object Notation — a lightweight text format for structured data using key-value pairs and lists.</td></tr>
+      <tr><td>3</td><td>Why use csv module instead of split(",")?</td><td>The csv module correctly handles commas inside quoted values; manual split breaks such data.</td></tr>
+      <tr><td>4</td><td>Difference between json.load and json.loads?</td><td>load reads from a file object; loads parses a JSON string.</td></tr>
+      <tr><td>5</td><td>What are the stages of a data pipeline?</td><td>Read → Clean → Process → Write.</td></tr>
+      <tr><td>6</td><td>Why is data cleaning necessary?</td><td>Raw data has string types, missing values and whitespace; without cleaning, calculations fail or give wrong results.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: sales.csv (item, qty, price) likho 3 rows ke saath
+import csv
+with open("sales.csv", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["item", "qty", "price"])
+    w.writerow(["Pen", 10, 5.0])
+    w.writerow(["Book", 3, 120.0])
+    w.writerow(["Bag", 2, 450.0])
+
+# Q2: DictReader se padho, har item ka total (qty * price) print karo
+with open("sales.csv") as f:
+    for row in csv.DictReader(f):
+        total = int(row["qty"]) * float(row["price"])
+        print(row["item"], "=>", total)
+
+# Q3: Poore din ka total sale nikalo
+grand = 0
+with open("sales.csv") as f:
+    for row in csv.DictReader(f):
+        grand += int(row["qty"]) * float(row["price"])
+print("Grand total:", grand)
+
+# Q4: Grand total JSON report mein save karo
+import json
+with open("sales_report.json", "w") as f:
+    json.dump({"grand_total": grand}, f, indent=2)</pre>
+    <div class="out">Pen =&gt; 50.0<br>Book =&gt; 360.0<br>Bag =&gt; 900.0<br>Grand total: 1310.0</div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek <b>students.csv</b> banao (name, roll, marks) — 5 rows likho <code>DictWriter</code> se, phir padh kar sab print karo.</li>
+      <li>Us file mein se marks <b>70 se kam</b> wale students ki alag file <b>weak_students.csv</b> mein likho.</li>
+      <li>Ek JSON file <b>config.json</b> banao jisme app ka naam, version aur features ki list ho — use <code>json.load</code> se padh kar print karo.</li>
+      <li>Ek JSON string <code>'[{"city": "Pune", "temp": 29}, {"city": "Delhi", "temp": 34}]'</code> parse karo aur sabse garam city ka naam print karo.</li>
+      <li><b>Bonus (challenging):</b> Poora pipeline likho — <code>inventory.csv</code> (item, stock, price) padho, total stock value calculate karo, sabse mehnga item dhoondo, aur teeno values wali <b>inventory_report.json</b> banao. Missing stock wali rows ko skip karna bhi handle karo.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Hints (Teacher Reference)</h3>
+    <pre class="src"># Q4 ka core:
+cities = json.loads('[{"city": "Pune", "temp": 29}, {"city": "Delhi", "temp": 34}]')
+hottest = max(cities, key=lambda c: c["temp"])
+print(hottest["city"])   # Delhi
+
+# Bonus ka cleaning step:
+with open("inventory.csv") as f:
+    for row in csv.DictReader(f):
+        if row["stock"] == "":
+            continue
+        stock = int(row["stock"])
+        value = stock * float(row["price"])</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>CSV file khud likhi aur csv.reader se padhi</span></label>
+    <label><input type="checkbox" data-id="c2"><span>DictReader se naam-based columns use kiye</span></label>
+    <label><input type="checkbox" data-id="c3"><span>json.dump/load aur dumps/loads ka fark samjha</span></label>
+    <label><input type="checkbox" data-id="c4"><span>CSV → clean → JSON report ka pipeline chalaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Missing values aur string-to-int cleaning handle ki</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Predict-the-output rapid fire sahi kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Demo 1 mein jaan boojh ke string '85' pe focus karo — "yehi asli data ka sach hai, sab kuch text aata hai" wali baat yaad rehti hai.</div>
+  <div class="tip"><b>2.</b> Pipeline ko board pe 4 boxes bana ke chalao — har station pe student se poocho "iska input kya hai, output kya hoga?"</div>
+  <div class="tip"><b>3.</b> Notepad mein marks.csv khol ke dikhao — students ko CSV ka "asli look" dekhna zaroori hai, warna file = magic box reh jati hai.</div>
+  <div class="tip"><b>4.</b> dumps/loads ka "s" trick sabko ratao — exam aur interviews dono mein poocha jata hai.</div>
+  <div class="tip"><b>5.</b> Kal web scraping hai — bolo ke JSON aaj ki tayyari kal API data ko samajhne mein seedha kaam aayegi.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day71.html"><span class="dir">← PREV</span>Day 71: SQLite from Python — CRUD</a>
+    <a href="day73.html"><span class="dir">NEXT →</span>Day 73: Web Scraping — requests + BeautifulSoup</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 72 of 90 • Kal "Bro Python Day 73" bolna 🔥</footer>
+</div>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d72-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

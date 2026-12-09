@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PyHero — Coding Courses: Python, Web Dev, Java, C++, SQL (Hinglish)</title>
+<meta name="description" content="5 coding courses — Python (90 din advanced tak), Web Development, Java, C++ aur SQL. Hinglish medium, structured lessons, quizzes, projects aur certificates. Bilkul free.">
+<meta property="og:title" content="PyHero — 5 Coding Courses: Python, Web Dev, Java, C++, SQL">
+<meta property="og:description" content="Python, Web Development, Java, C++ aur SQL — structured Hinglish courses with quizzes, projects aur certificates. Zero se Advanced tak, bilkul free.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#3b5bdb">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="dashboard.html">Dashboard</a>
+  <a class="link" href="#courses">Courses</a>
+  <a class="link" href="quizzes.html">Quizzes</a>
+  <a class="link" href="certificate.html">Certificate</a>
+  <span class="spacer"></span>
+  <button class="theme-toggle" id="theme-toggle" title="Theme badlo" aria-label="Toggle theme">◐</button>
+  <a class="btn btn-sm" href="course.html?c=python" style="margin-left:4px">Start Learning</a>
+</nav>
+
+<div class="wrap wrap-wide">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="kicker">5 Coding Courses · Hinglish Medium · 100% Free</div>
+    <h1>Zero se <span class="grad">Coder</span> tak —<br><span class="grad-warm">5 courses</span>, ek structured platform</h1>
+    <p class="lead">
+      Python (90 din advanced tak), Web Development, Java, C++ aur SQL —
+      har din ek structured lesson: teaching script, live code demos, quiz aur homework ke saath.
+      Koi login nahi, koi payment nahi.
+    </p>
+    <div class="flex" style="justify-content:center">
+      <a class="btn" href="course.html?c=python">Python Course Kholo</a>
+      <a class="btn btn-ghost" href="#courses">Sare Courses Dekho</a>
+    </div>
+    <div class="chips">
+      <span class="chip">200 Lessons</span>
+      <span class="chip">Python · Web · Java · C++ · SQL</span>
+      <span class="chip">Zero se Advanced</span>
+      <span class="chip">DSA + Projects</span>
+      <span class="chip">Hinglish Medium</span>
+    </div>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <section class="stat-grid" aria-label="Course stats">
+    <div class="stat"><b data-count="200">0</b><span>Structured Lessons</span></div>
+    <div class="stat"><b data-count="5">0</b><span>Coding Courses</span></div>
+    <div class="stat"><b data-count="39">0</b><span>Learning Phases</span></div>
+    <div class="stat"><b data-count="15">0</b><span>Real Projects</span></div>
+    <div class="stat"><b data-count="5">0</b><span>Certificates</span></div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <h2 class="sec text-center" style="margin-top:64px">Kyun PyHero?</h2>
+  <p class="sub text-center mb-2">Random YouTube tutorials se better — kyunki yahan structure hai, practice hai, aur progress dikhti hai.</p>
+  <div class="grid mt-2">
+    <div class="card">
+      <div class="feature-icon">01</div>
+      <h3>Day-by-Day Structure</h3>
+      <p class="muted small">Roz ka clear timetable — kya padhna hai, kitne minute mein, kaise. Confusion khatam, consistency build.</p>
+    </div>
+    <div class="card">
+      <div class="feature-icon">02</div>
+      <h3>Live Code Demos</h3>
+      <p class="muted small">Har concept ke saath chalane wala code + expected output. Copy button ke saath — turant try karo.</p>
+    </div>
+    <div class="card">
+      <div class="feature-icon">03</div>
+      <h3>Hinglish Medium</h3>
+      <p class="muted small">Technical terms English mein, explanation desi style mein. Samajh aisi aayegi ki yaad rahegi.</p>
+    </div>
+    <div class="card">
+      <div class="feature-icon">04</div>
+      <h3>Quizzes + Homework</h3>
+      <p class="muted small">Har phase ka quiz, har din ka homework. Sirf dekhna nahi — karke seekhna.</p>
+    </div>
+    <div class="card">
+      <div class="feature-icon">05</div>
+      <h3>Progress Tracking</h3>
+      <p class="muted small">Checklists aur completed days automatically save hote hain — Dashboard pe apni growth dekho.</p>
+    </div>
+    <div class="card">
+      <div class="feature-icon">06</div>
+      <h3>Completion Certificate</h3>
+      <p class="muted small">Har course complete karo, apne naam ke saath personalized certificate generate karo aur share karo.</p>
+    </div>
+  </div>
+
+  <!-- ================= COURSE CATALOG ================= -->
+  <h2 class="sec" id="courses">5 Courses — Ek Hi Platform</h2>
+  <p class="sub mb-2">Har course structured phases mein banta hai — roadmap kholo, Day 1 se shuru karo. Progress automatically save hoti hai.</p>
+  <div class="grid" id="course-grid"><!-- JS renders course cards --></div>
+  <div class="text-center mt-3">
+    <a class="btn" href="dashboard.html">Dashboard pe Progress Dekho</a>
+  </div>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <h2 class="sec">Kaise Kaam Karta Hai</h2>
+  <div class="grid">
+    <div class="card"><h3>Step 1 — Course chuno, Day 1 kholo</h3><p class="muted small">5 courses mein se apna path chuno. Har lesson mein timetable, teaching script aur demos hain.</p></div>
+    <div class="card"><h3>Step 2 — Code khud chalao</h3><p class="muted small">Har demo ka copy button hai — apne editor mein paste karo, output verify karo. Practice hi asli seekhna hai.</p></div>
+    <div class="card"><h3>Step 3 — Checklist tick karo</h3><p class="muted small">Lesson ke end mein checklist hai — tick karte hi progress save ho jaati hai (browser mein, private).</p></div>
+    <div class="card"><h3>Step 4 — Quiz pass karo, Certificate lo</h3><p class="muted small">Phase quizzes do, course complete karo, aur apna PyHero certificate banao.</p></div>
+  </div>
+
+  <!-- ================= FAQ ================= -->
+  <h2 class="sec">Frequently Asked Questions</h2>
+  <details class="faq-item"><summary>Kya ye course bilkul free hai?</summary><div class="faq-body">Haan — koi payment nahi, koi login nahi. Kholo aur seekhna shuru karo. Progress sirf tumhare browser mein save hoti hai.</div></details>
+  <details class="faq-item"><summary>Mujhe coding ka zero experience hai. Kaunsa course lu?</summary><div class="faq-body">Python se shuru karo — Day 1 se sab kuch zero assume karke samjhaya gaya hai. Baaki courses (Web, Java, C++, SQL) bhi beginner-friendly hain.</div></details>
+  <details class="faq-item"><summary>Kitna time lagega roz?</summary><div class="faq-body">Roz 1–1.5 ghante. Har lesson ka timetable diya hota hai — 60–90 min mein padhai + practice + homework.</div></details>
+  <details class="faq-item"><summary>Kya mujhe certificate milega?</summary><div class="faq-body">Haan — har course ka alag certificate hai. Course ke tasks complete karo, Certificate page pe apna naam daalo aur professional certificate generate + download kar sakte ho.</div></details>
+  <details class="faq-item"><summary>Progress delete ho gayi toh?</summary><div class="faq-body">Progress browser ke localStorage mein save hoti hai. Same browser use karo, ya Dashboard se backup export/import kar lo.</div></details>
+
+  <!-- ================= FINAL CTA ================= -->
+  <section class="card text-center" style="margin-top:48px;padding:40px 24px;background:var(--navy);border-color:var(--navy)">
+    <h2 class="mt-0" style="font-size:clamp(22px,4vw,30px);color:#fff">Aaj se shuru karo — free hai</h2>
+    <p class="sub" style="max-width:540px;margin:8px auto 20px;color:#aab6d6">Python, Web Dev, Java, C++ ya SQL — ek course chuno aur aaj Day 1 complete karo.</p>
+    <a class="btn" href="course.html?c=python" style="background:#fff;color:var(--navy)">Python Day 1 Shuru Karo — Free</a>
+  </section>
+
+</div>
+
+<footer class="site-footer">
+  <span><b>PyHero</b> — Coding Course Platform · Made with care for Indian students</span>
+  <span class="flex">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="quizzes.html">Quizzes</a>
+    <a href="certificate.html">Certificate</a>
+    <a href="#courses">Courses</a>
+  </span>
+</footer>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-box">
+    <input type="text" id="search-input" placeholder="Lessons search karo… (e.g. loops, dictionary, oop)" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> kholo</span><span><kbd>Esc</kbd> band karo</span></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/search-index.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

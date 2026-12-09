@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 87 — Packaging — Apni Python Library banana aur PyPI pe publish karna | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day87.html">Day 87</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 87 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 87</div>
+    <h1>Packaging — Apni Python Library banana aur PyPI pe publish karna</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20–35 min</span>
+      <span class="chip">🧑‍🎓 Advanced (Phase 17 — Capstone &amp; Career)</span>
+      <span class="chip">🎯 Khud ki library + <code>pip install</code> + TestPyPI upload</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Library kya hoti hai — <code>requests</code> jaisi cheez khud banane ki baat</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Project structure — <code>src/</code> layout aur files ka kaam</td><td>Board + Walkthrough</td></tr>
+    <tr><td>25–40 min</td><td><code>pyproject.toml</code> — package ka Aadhaar card</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td><code>pip install -e .</code> — editable install aur uska magic</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td>Build — sdist vs wheel, <code>python -m build</code></td><td>Live coding</td></tr>
+    <tr><td>70–85 min</td><td>TestPyPI pe upload — twine, API token, version bump</td><td>Walkthrough</td></tr>
+    <tr><td>85–90 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Library kya hai — Tiffin Dabba Model 🍱</h3>
+    <div class="speak">"90 din se tum <code>import requests</code> jaise commands doosron ke tiffin kha rahe the. Aaj hum apna tiffin pack karenge. Library ka matlab: tumhara useful code ek <b>labelled dabbe</b> mein pack ho, jispe naam likha ho, andar kya hai wo list ho, aur koi bhi <code>pip install</code> se use kar sake. Code sirf tab valuable hota hai jab doosra banda use utha sake — akela script folder kisi kaam ka nahi."</div>
+    <p>👉 Ek line ka definition board pe likho: <b>Package = code + metadata + instructions, jo ek command se install ho sake.</b></p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Project Structure — Har File ka Kaam 🗂️</h3>
+    <div class="speak">"Restaurant ka kitchen dekha hai? Raw material alag, plating alag, billing alag. Package ka structure bhi waisa hi hai — code ek jagah, uska 'bio-data' ek file mein, tests alag, docs alag. Ye structure industry standard hai — isse hatoge toh senior log turant pakad lenge."</div>
+    <pre class="src">stringkit/
+├── pyproject.toml        # package ka Aadhaar card (naam, version, dependencies)
+├── README.md             # kya hai, kaise use karein
+├── LICENSE               # kaun use kar sakta hai (MIT sabse common)
+├── src/
+│   └── stringkit/
+│       ├── __init__.py   # "yahan se import karo" wala darwaza
+│       └── core.py       # asli functions
+└── tests/
+    └── test_core.py      # pytest tests (Day 67 wale)</pre>
+    <div class="tip">🍬 <code>src/</code> layout ka fayda batao: tests hamesha <b>installed</b> package ko test karte hain, folder wale ko nahi — isliye "mere paas toh chal raha tha" bug install ke baad nahi nikalta.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: pyproject.toml — Package ka Aadhaar Card 🪪</h3>
+    <div class="speak">"Har official document mein naam, DOB, address hota hai. <code>pyproject.toml</code> package ka wahi document hai — PyPI isse hi jaanta hai ki package ka naam kya hai, kaun likha hai, kaunse Python version pe chalega, aur install ke saath kaunsi doosri libraries aani chahiye. Ek waqt tha jab <code>setup.py</code> likhna padta tha — ab modern duniya sirf TOML likhti hai."</div>
+    <ul>
+      <li><code>name</code> — PyPI pe <b>unique</b> hona zaroori; pehle PyPI pe search karke hi naam pakdo</li>
+      <li><code>version</code> — har upload pe <b>badalna zaroori</b>; same version dobara upload nahi hota</li>
+      <li><code>dependencies</code> — "requests &gt;= 2.28" jaisi lines; yahi Day 88 ke dependency management se judta hai</li>
+      <li><code>requires-python</code> — "kam se kam 3.9" — purane Python pe install hote hi clear error milega</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Editable Install — Developer ka Jugaad 🔧</h3>
+    <div class="speak">"Normal install ek <b>photocopy</b> banata hai — library ki copy site-packages mein chali jaati hai, aur tum apne folder mein badlav karo, installed copy nahi badalti. <code>pip install -e .</code> mein <b>-e ka matlab editable</b> hai — photocopy nahi, <b>live link</b>. Tum code badlo, import turant naya dikhaye. Development ke waqt ye habit ban jaata hai: code badlo → test chalao → turant result."</div>
+    <div class="warn">⚠️ Common confusion: editable install sirf <b>tumhari machine</b> pe chalta hai. Doosre log ke liye phir bhi package build karke publish karna padega — wahi aaj ka aadha kaam hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Build — Recipe Card vs Ready-to-Eat 📦</h3>
+    <div class="speak">"Build karne pe do cheezein banti hain. <b>sdist</b> (source distribution) = recipe card + saamaan — install ke waqt machine pe banaya jaata hai. <b>wheel</b> (.whl) = ready-to-eat dabba — seedha unpack hota hai, fast install. PyPI pe dono upload karo; <code>pip</code> wheel mile toh wheel lega (fast), warna sdist. Yaad rakho: wheel filename mein Python version aur platform hota hai — pure-Python package ki wheel sab jagah chalti hai."</div>
+    <p>👉 Command: <code>python -m build</code> — ye <code>dist/</code> folder mein dono files banata hai. Isi folder ko twine upload karta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: PyPI Upload — Registered Courier 📮</h3>
+    <div class="speak">"PyPI = Python ki duniya ka app store. Upload karne ke liye <b>twine</b> use karte hain — ye registered courier hai jo check karta hai ki dabba theek pack hua hai. Pehli baar? <b>TestPyPI</b> pe practice karo — wahan galtiyan free hain. Account banao, <b>API token</b> lo (password nahi), aur upload karo. Real PyPI pe ek baar naam le liya toh wo naam <b>hamesha tumhara</b> hai — dobara reuse nahi hota, isliye pehli baar TestPyPI hi."</div>
+    <ol>
+      <li>test.pypi.org pe account banao</li>
+      <li>Account settings → API tokens → scope: entire account</li>
+      <li><code>twine upload --repository testpypi dist/*</code></li>
+      <li>Test: <code>pip install --index-url https://test.pypi.org/simple/ stringkit</code></li>
+      <li>Sab theek? Tabhi real PyPI pe version 0.1.0 upload karo</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Versioning — Movie Sequel System 🔢</h3>
+    <div class="speak">"Version teen numbers: <b>major.minor.patch</b>. Bug fix kiya, kuch toota nahi → patch badhao (0.1.0 → 0.1.1). Naya feature add kiya, purana code abhi bhi chalta hai → minor (0.1.0 → 0.2.0). Purana behaviour badal diya jo logon ka code tod sakta hai → major (1.0.0 → 2.0.0). Jaise movie sequels — same story continue (minor), naya twist (major), chhoti editing (patch)."</div>
+    <div class="tip">🍬 0.x ka matlab: "ye beta hai, kuch bhi badal sakta hai". 1.0.0 ka matlab: "ab main promise karta hoon ki breaking change major version ke saath hi aayega."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. pyproject.toml — Full Anatomy (board pe poora likhwao)</h3>
+    <pre class="src">[build-system]
+requires = ["setuptools&gt;=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stringkit"
+version = "0.1.0"
+description = "Chhote string utilities — slugify, initials, title-case"
+readme = "README.md"
+requires-python = "&gt;=3.9"
+license = {text = "MIT"}
+authors = [{name = "PyHero Student"}]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/student/stringkit"</pre>
+    <p>👉 <code>dependencies = []</code> khun hai kyunki stringkit sirf standard library use karta hai — kam dependencies = kam dard (kal Day 88 ka bridge yahi hai).</p>
+  </div>
+
+  <div class="card">
+    <h3>B. Command Cheat Sheet</h3>
+    <table>
+      <tr><th>Command</th><th>Kya karta hai</th></tr>
+      <tr><td><code>pip install -e .</code></td><td>Editable install — code badlo, import turant naya</td></tr>
+      <tr><td><code>python -m build</code></td><td><code>dist/</code> mein sdist + wheel banata hai</td></tr>
+      <tr><td><code>twine check dist/*</code></td><td>Packaging sahi hai ya nahi — upload se pehle zaroori</td></tr>
+      <tr><td><code>twine upload --repository testpypi dist/*</code></td><td>TestPyPI pe practice upload</td></tr>
+      <tr><td><code>pip install --index-url https://test.pypi.org/simple/ stringkit</code></td><td>TestPyPI se install karke verify</td></tr>
+      <tr><td><code>pip show stringkit</code></td><td>Installed package ka metadata dekho</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Publish Checklist (exam answer — 6 steps)</h3>
+    <ol>
+      <li>Naam PyPI pe unique hai — pehle search karo</li>
+      <li><code>pyproject.toml</code> complete: name, version, description, readme, requires-python</li>
+      <li>README likha hai (PyPI page wahi dikhata hai)</li>
+      <li>Tests pass ho rahe hain (<code>pytest</code>)</li>
+      <li><code>python -m build</code> + <code>twine check</code> clean</li>
+      <li>TestPyPI pe try, phir real PyPI + <b>version bump har upload pe</b></li>
+    </ol>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein chalao — outputs asli hain:</p>
+
+  <div class="card"><h3>Demo 1 – Library ka Core: src/stringkit/core.py</h3>
+    <pre class="src">def slugify(text):
+    """URL-friendly slug banao."""
+    return text.strip().lower().replace(" ", "-")
+
+def initials(name):
+    """'A P J Abdul Kalam' -&gt; 'A.P.J.A.K.'"""
+    return ".".join(word[0].upper() for word in name.split()) + "."
+
+def title_case(sentence):
+    """Har word ka pehla letter capital."""
+    return " ".join(w.capitalize() for w in sentence.split())</pre>
+    <p>👉 Docstrings pe dhyan dilao — <code>help(stringkit.slugify)</code> inhi lines ko dikhata hai. Documentation code ke andar likhi jaati hai, alag se nahi.</p>
+    <div class="tip">🍬 Type hints add karne ka bhi time hai: <code>def slugify(text: str) -&gt; str:</code>. PyPI pe modern packages sab type-hinted hote hain, aur editors autocomplete isi se dete hain. Chhoti cheez, bada professional signal.</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – __init__.py: Darwaza Set Karna</h3>
+    <pre class="src"># src/stringkit/__init__.py
+from .core import slugify, initials, title_case
+
+__version__ = "0.1.0"</pre>
+    <p>Ab user ko andar ki file ka pata nahi hona chahiye — sirf package ka naam:</p>
+    <pre class="src">import stringkit
+
+print(stringkit.slugify("  Hello PyHero World  "))
+print(stringkit.initials("A P J Abdul Kalam"))
+print(stringkit.title_case("python packaging day"))
+print(stringkit.__version__)</pre>
+    <div class="out">hello-pyhero-world
+A.P.J.A.K.
+Python Packaging Day
+0.1.0</div>
+    <p>👉 <code>from .core import ...</code> mein dot = "is package ke andar". Ye line hi decide karti hai ki user <code>stringkit.slugify</code> likh sake.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Editable Install aur Verify</h3>
+    <pre class="src">pip install -e .
+pip show stringkit</pre>
+    <div class="out">Name: stringkit
+Version: 0.1.0
+Summary: Chhote string utilities — slugify, initials, title-case
+Location: /home/student/stringkit/src
+Requires: 
+Required-by: </div>
+    <pre class="src">python -c "import stringkit; print(stringkit.initials('Sundar Pichai'))"</pre>
+    <div class="out">S.P.</div>
+    <p>👉 Ab <code>core.py</code> mein ek function badlo aur turant phir se <code>python -c</code> chalao — naya result. Photocopy nahi, live link. <code>pip uninstall stringkit</code> se hatana bhi sikha do.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Build: sdist + wheel</h3>
+    <pre class="src">python -m build</pre>
+    <div class="out">* Building sdist...
+Successfully built stringkit-0.1.0.tar.gz
+* Building wheel from sdist...
+Successfully built stringkit-0.1.0-py3-none-any.whl</div>
+    <pre class="src">ls dist/</pre>
+    <div class="out">stringkit-0.1.0-py3-none-any.whl
+stringkit-0.1.0.tar.gz</div>
+    <p>👉 Wheel filename padhna sikhao: <code>py3</code> = Python 3, <code>none-any</code> = koi bhi platform. Pure-Python package ka yahi badge of honour hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – TestPyPI pe Upload</h3>
+    <pre class="src">twine check dist/*
+twine upload --repository testpypi dist/*</pre>
+    <div class="out">Checking dist/stringkit-0.1.0-py3-none-any.whl: PASSED
+Checking dist/stringkit-0.1.0.tar.gz: PASSED
+
+Uploading stringkit-0.1.0-py3-none-any.whl
+100% ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.6/12.6 kB • 00:01
+View at:
+https://test.pypi.org/project/stringkit/0.1.0/</div>
+    <pre class="src">pip install --index-url https://test.pypi.org/simple/ stringkit</pre>
+    <div class="out">Looking in indexes: https://test.pypi.org/simple/
+Collecting stringkit
+  Downloading https://test.pypi.org/.../stringkit-0.1.0-py3-none-any.whl (2.1 kB)
+Installing collected packages: stringkit
+Successfully installed stringkit-0.1.0</div>
+    <div class="warn">⚠️ Agar <code>400 Client Error: File already exists</code> aaye — matlab same version dobara upload karne ki koshish ki. Version bump karo (0.1.0 → 0.1.1) aur dobara build + upload. Ye error har naye packager ki pehli mistake hai — pehle hi dikha do.</div>
+  </div>
+
+  <div class="card">
+    <h3>D. Publish Flow — Poora Pipeline Ek Nazar Mein</h3>
+    <pre class="src">code likho  →  tests pass  →  version bump  →  python -m build
+     →  twine check  →  TestPyPI upload  →  install karke verify
+     →  real PyPI upload  →  git tag v0.2.0  →  GitHub release</pre>
+    <p>👉 <code>git tag v0.2.0</code> wala last step batao: har release ko ek tag milta hai, taaki "kaunsa code kaunsa version tha" hamesha pata rahe. Ye Day 86 ke Git skills ka direct use hai.</p>
+    <p>👉 <b>Naam dobara kabhi nahi milta:</b> PyPI pe ek baar <code>stringkit</code> upload ho gaya (chahe delete kar lo), wo naam hamesha reserved rehta hai. Isliye pehli upload se pehle 2 minute soch lo.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td><code>__init__.py</code> ka role kya hai?</td><td>Package ka entry point — batata hai import hone pe kya expose hoga</td></tr>
+      <tr><td>2</td><td>sdist aur wheel mein difference?</td><td>sdist = source (install pe build hota hai), wheel = pre-built (fast, direct install)</td></tr>
+      <tr><td>3</td><td>-e flag kya karta hai?</td><td>Editable install — site-packages copy ke bajaye source folder ka live link</td></tr>
+      <tr><td>4</td><td>Same version dobara upload kyu nahi hota?</td><td>PyPI versions ko immutable maanta hai — reproducibility ke liye; fix = version bump</td></tr>
+      <tr><td>5</td><td>0.1.0 se 0.2.0 kab badhao?</td><td>Naya feature add kiya aur purana code abhi bhi chal raha hai (minor bump)</td></tr>
+      <tr><td>6</td><td>README kyu zaroori hai?</td><td>PyPI project page wahi dikhata hai — ye hi tumhara marketing document hai</td></tr>
+      <tr><td>7</td><td>API token password se better kyu hai?</td><td>Scope-limited hota hai, revoke kar sakte ho, password jaisa permanent risk nahi</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code / Command</th><th>Answer</th></tr>
+      <tr><td><code>stringkit.slugify("Big  Data  Day")</code></td><td><code>big--data--day</code> (replace sirf single space badalta hai — edge case!)</td></tr>
+      <tr><td><code>stringkit.initials("ada lovelace")</code></td><td><code>A.L.</code></td></tr>
+      <tr><td><code>pip show stringkit</code> ka Version field</td><td><code>0.1.0</code> (jo pyproject mein likha)</td></tr>
+      <tr><td>Build ke baad <code>dist/</code> mein kitni files?</td><td>2 — ek .tar.gz (sdist), ek .whl (wheel)</td></tr>
+      <tr><td>twine upload bina <code>twine check</code> ke?</td><td>Chal sakta hai, lekin broken metadata PyPI pe public sharminda hone ke baad dikhega</td></tr>
+      <tr><td><code>pip uninstall stringkit</code> ke baad <code>import stringkit</code>?</td><td><code>ModuleNotFoundError</code> — package ab installed nahi hai</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 87 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>pyproject.toml kya hai?</td><td>Package ka metadata file — name, version, dependencies, build backend sab isi mein.</td></tr>
+      <tr><td>2</td><td>sdist vs wheel?</td><td>sdist source archive hai jo install ke waqt build hota hai; wheel pre-built distribution hai jo fast install hota hai.</td></tr>
+      <tr><td>3</td><td>Editable install kya hai?</td><td><code>pip install -e .</code> — package source folder se live link ke saath install hota hai, code changes turant dikhte hain.</td></tr>
+      <tr><td>4</td><td>Semantic versioning explain karo.</td><td>major.minor.patch — breaking change / naya feature / bug fix ke hisaab se number badhana.</td></tr>
+      <tr><td>5</td><td>TestPyPI kyu use karte hain?</td><td>Real upload process ki practice bina real PyPI ke naam jalaye — mistakes free hain.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Task — Solutions (Teacher Reference)</h3>
+    <pre class="src"># Task: stringkit mein naya function add karo aur version bump karo
+# src/stringkit/core.py mein:
+def shout(text):
+    """Upper-case + exclamation."""
+    return text.strip().upper() + "!"
+
+# __init__.py mein export add karo:
+# from .core import slugify, initials, title_case, shout
+
+# pyproject.toml mein version = "0.2.0"
+# phir:
+python -c "import stringkit; print(stringkit.shout('ready'))"
+python -m build
+twine check dist/*</pre>
+    <div class="out">READY!
+* Building sdist...
+Successfully built stringkit-0.2.0.tar.gz
+* Building wheel from sdist...
+Successfully built stringkit-0.2.0-py3-none-any.whl
+Checking dist/stringkit-0.2.0-py3-none-any.whl: PASSED
+Checking dist/stringkit-0.2.0.tar.gz: PASSED</div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li><code>stringkit</code> jaisi apni chhoti library banao (kam se kam 4 useful functions) — proper <code>src/</code> layout ke saath.</li>
+      <li>Uska <code>pyproject.toml</code> + README + MIT LICENSE likho aur <code>pip install -e .</code> se test karo.</li>
+      <li><code>python -m build</code> chalao aur <code>dist/</code> ki dono files ka naam notebook mein likho.</li>
+      <li>TestPyPI pe account banao, API token lo, aur apni library upload karo — install karke verify bhi.</li>
+      <li><b>Bonus:</b> Apni library ke liye 2 pytest tests likho (Day 67 wala skill) aur unhe pass karwao.</li>
+    </ol>
+    <div class="warn">⚠️ Real PyPI pe upload optional hai — lekin jo student TestPyPI tak le jaata hai, wo resume mein "published a Python package" likh sakta hai (link ke saath). Ye line interview mein kaam aati hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Homework Grading Rubric (Teacher Reference)</h3>
+    <table>
+      <tr><th>Item</th><th>Full marks jab</th></tr>
+      <tr><td>Structure</td><td>src/ layout, tests folder, README, LICENSE — sab present</td></tr>
+      <tr><td>Metadata</td><td>pyproject.toml mein saare required fields, requires-python sahi set</td></tr>
+      <tr><td>Build</td><td>dist/ mein dono files, twine check PASSED</td></tr>
+      <tr><td>Upload</td><td>TestPyPI pe project page live + local install verify ka screenshot</td></tr>
+    </table>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>src/ layout ke saath library structure banaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>pyproject.toml khud likha (copy-paste nahi)</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Editable install karke live-link magic dekha</span></label>
+    <label><input type="checkbox" data-id="c4"><span>sdist + wheel build ki aur filenames padhe</span></label>
+    <label><input type="checkbox" data-id="c5"><span>TestPyPI pe upload + install verify kiya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Semantic versioning table notebook mein likha</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Naam ka clash sabse common blocker hai — class ke shuru mein hi sabko PyPI pe apna package name search karwao, duplicate naam wale abhi direction badal lenge.</div>
+  <div class="tip"><b>2.</b> "already exists" wala error jaan boojh ke dikhao aur version bump ka fix live karo — ye do minute ka demo ghar pe ghanton ka confusion bachata hai.</div>
+  <div class="tip"><b>3.</b> Student se poocho: "tumhari library ka user kaun hai?" — khud bhi chalega. Isse README likhne ka motivation aata hai.</div>
+  <div class="tip"><b>4.</b> Kal dependency management hai — bolo: aaj tumne dependencies = [] likha, kal seekhoge jab dependencies badhti hain toh version pinning kaise hoti hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day86.html"><span class="dir">← PREV</span>Day 86: Git &amp; GitHub Pro — Branching, PRs, Collaboration</a>
+    <a href="day88.html"><span class="dir">NEXT →</span>Day 88: Virtual Environments, pip-tools aur Dependency Management</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 87 of 90 • Tumhari library ab duniya ke liye available hai 🌍</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d87-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

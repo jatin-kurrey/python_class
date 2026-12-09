@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 43 — Testing, Debugging &amp; Git  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day43.html">Day 43</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 43 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 43</div>
+    <h1>Testing, Debugging &amp; Git 🧪</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20–35 min</span>
+      <span class="chip">🧑‍🎓 Beginner friendly</span>
+      <span class="chip">🎯 unittest + pytest + pdb + Git basics</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Testing kyu zaroori hai? Manual vs Automated</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td><code>unittest</code> — TestCase, assertEqual, assertTrue, running tests</td><td>Live coding</td></tr>
+    <tr><td>25–35 min</td><td><code>pytest</code> basics — test functions + plain <code>assert</code></td><td>Live coding</td></tr>
+    <tr><td>35–50 min</td><td>Debugging — traceback padhna, print vs <code>pdb</code></td><td>Board + Demo</td></tr>
+    <tr><td>50–65 min</td><td>Git basics — init, add, commit, status, log</td><td>Terminal demo</td></tr>
+    <tr><td>65–75 min</td><td>GitHub — push, clone, <code>.gitignore</code></td><td>Live setup</td></tr>
+    <tr><td>75–90 min</td><td>Questions + Student Test + Homework</td><td>Practice</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Testing kyu? 🤔</h3>
+    <div class="speak">"Socho tumne ek 500-line ka app likha aur kal kuch badla. Ab kaise pata chalega ki kuch toota nahi? Har cheez haath se check karna? Nahi! Hum code likhenge jo <b>code ko check kare</b> — isi ko automated testing bolte hain."</div>
+    <p><b>Analogy do:</b> Gaadi ko har mahine service pe le jaate ho — brake, light, horn sab check hota hai. Test = code ki free service checkup. 🚗</p>
+    <p>👉 3 fayde bolo: 1) Bug pehle pakda jaata hai, 2) Badlav karte waqt himmat milti hai, 3) Code ka proof reh jaata hai ki wo sahi hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: unittest — built-in checker 🧪</h3>
+    <div class="speak">"unittest Python ke andar hi milega, kuch install nahi karna. Tum ek <b>exam checker</b> banate ho — usse bologe 'ye function ko 2 aur 3 do, jawab 5 aana chahiye'. Sahi hua to pass, warna fail red mein."</div>
+    <p>Do files chahiye — pehle jise test karna hai:</p>
+    <pre class="src"># mathlib.py
+def add(a, b):
+    return a + b
+
+def is_even(n):
+    return n % 2 == 0</pre>
+    <p>Ab test file — class <code>unittest.TestCase</code> se banegi, har test method <code>test_</code> se start hogi:</p>
+    <pre class="src"># test_mathlib.py
+import unittest
+from mathlib import add, is_even
+
+class TestMathLib(unittest.TestCase):
+
+    def test_add_positive(self):
+        self.assertEqual(add(2, 3), 5)
+
+    def test_add_negative(self):
+        self.assertEqual(add(-2, -3), -5)
+
+    def test_is_even(self):
+        self.assertTrue(is_even(4))     # sach hona chahiye
+        self.assertFalse(is_even(7))    # jhooth hona chahiye
+
+if __name__ == "__main__":
+    unittest.main()</pre>
+    <p>Chalao: <code>python -m unittest test_mathlib.py -v</code></p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: pytest — kam likho, zyada test karo ⚡</h3>
+    <div class="speak">"pytest mein class banane ki zaroorat nahi — sirf ek function jiska naam <code>test_</code> se shuru ho, aur andar seedha <code>assert</code> lagao. Bas."</div>
+    <pre class="src"># install: python -m pip install pytest
+
+# test_calc.py
+from calc import square
+
+def test_square_positive():
+    assert square(4) == 16
+
+def test_square_negative():
+    assert square(-3) == 9
+
+def test_square_zero():
+    assert square(0) == 0</pre>
+    <p>Chalao: terminal mein sirf <code>pytest -v</code>. Rule yaad rakhwao: file <code>test_*.py</code> aur function <code>test_*</code> — pytest yahi naamon ko uthata hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Debugging — traceback FIR hai 🕵️</h3>
+    <div class="speak">"Traceback Python ka <b>FIR report</b> hai — kahan, kaise, kisne galti ki. Ye <b>neeche se upar</b> padho: sabse neeche wali line error ka naam batati hai, upar wali lines uski jagah (file + line number)."</div>
+    <p>Live traceback dikhaao (Demo 5 mein hai), phir poocho: "kaunsi line culprit hai?" Student ko line 2 dhundhwao.</p>
+    <p><b>print debugging:</b> sabse tez tareeka — shak wali variable ko beech mein print karwa lo:</p>
+    <pre class="src">def average(marks):
+    print("DEBUG marks:", marks)   # temporary probe — baad mein hatao
+    return sum(marks) / len(marks)</pre>
+    <p><b>pdb basics:</b> jab print kaafi nahi, code ko pause karke andar ka haal dekho:</p>
+    <pre class="src">import pdb
+
+def average(marks):
+    pdb.set_trace()        # yahan ruk jao (ya sirf: breakpoint())
+    return sum(marks) / len(marks)</pre>
+    <div class="tip">🍬 pdb ke 5 commands: <code>n</code> next line, <code>s</code> step andar, <code>c</code> continue, <code>p x</code> variable print, <code>q</code> quit.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Git — project ki time machine ⏳</h3>
+    <div class="speak">"Git tumhare project ka <b>photo album</b> hai. Har <code>commit</code> ek photo — 'aaj is haalat mein project tha'. Kal kuch toota to kisi bhi photo pe wapas aa sakte ho. GitHub wahi album hai jo internet pe pahunch jaata hai."</div>
+    <p>4 step ka mantra board pe likho: <b>init → add → commit → push</b>. (Clone = kisi aur ka album download karna.)</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Automated Test:</b> A piece of code that checks whether another piece of code gives the expected result.</li>
+      <li><b>Test Case:</b> Ek specific input aur uska expected output (e.g., <code>add(2,3) → 5</code>).</li>
+      <li><b>Traceback:</b> The report Python prints when an error occurs, showing the error type, message and call path.</li>
+      <li><b>Debugger (pdb):</b> A tool to pause a running program, inspect variables and execute code line by line.</li>
+      <li><b>Git:</b> A version control system that records snapshots (commits) of a project over time.</li>
+      <li><b>Commit:</b> A saved snapshot of the project with a message.</li>
+      <li><b>.gitignore:</b> A file listing files/folders Git should never track (databases, temp files, secrets).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. unittest vs pytest Table</h3>
+    <table>
+      <tr><th>Feature</th><th>unittest</th><th>pytest</th></tr>
+      <tr><td>Install?</td><td>Built-in (nahi karna)</td><td><code>pip install pytest</code></td></tr>
+      <tr><td>Test likhne ka style</td><td>Class + <code>unittest.TestCase</code> + <code>self.assertEqual()</code></td><td>Plain function + seedha <code>assert</code></td></tr>
+      <tr><td>Test ka naam</td><td>Method <code>test_</code> se start</td><td>Function <code>test_</code> se start, file <code>test_*.py</code></td></tr>
+      <tr><td>Run kaise</td><td><code>python -m unittest ...</code></td><td>Sirf <code>pytest</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Common Assertions Table</h3>
+    <table>
+      <tr><th>Assertion</th><th>Matlab</th></tr>
+      <tr><td><code>assertEqual(a, b)</code></td><td>a aur b barabar hone chahiye</td></tr>
+      <tr><td><code>assertTrue(x)</code> / <code>assertFalse(x)</code></td><td>x sach / jhooth hona chahiye</td></tr>
+      <tr><td><code>assertIn(item, container)</code></td><td>item andar hona chahiye</td></tr>
+      <tr><td><code>assertRaises(Error)</code></td><td>code ko ye error dena chahiye</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Git Commands Table</h3>
+    <table>
+      <tr><th>Command</th><th>Kya karta hai</th></tr>
+      <tr><td><code>git init</code></td><td>Current folder ko naya Git repository banata hai</td></tr>
+      <tr><td><code>git status</code></td><td>Kya badla hai, kya staged hai — haal dikhata hai</td></tr>
+      <tr><td><code>git add file</code> / <code>git add .</code></td><td>Changes ko commit ke liye tayyar (stage) karta hai</td></tr>
+      <tr><td><code>git commit -m "message"</code></td><td>Staged changes ka snapshot save karta hai</td></tr>
+      <tr><td><code>git log --oneline</code></td><td>Purane commits ki list dikhata hai</td></tr>
+      <tr><td><code>git push</code></td><td>Local commits GitHub pe bhejta hai</td></tr>
+      <tr><td><code>git clone URL</code></td><td>GitHub se poora project download karta hai</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe chalao:</p>
+
+  <div class="card"><h3>Demo 1 – Passing unittest suite</h3>
+    <p>Upar wali <code>mathlib.py</code> + <code>test_mathlib.py</code> chalao:</p>
+    <pre class="src">$ python -m unittest test_mathlib.py -v</pre>
+    <div class="out">test_add_negative (test_mathlib.TestMathLib.test_add_negative) ... ok<br>test_add_positive (test_mathlib.TestMathLib.test_add_positive) ... ok<br>test_is_even (test_mathlib.TestMathLib.test_is_even) ... ok<br><br>----------------------------------------------------------------------<br>Ran 3 tests in 0.001s<br><br>OK</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Failing test (jaan boojh ke karwao 😈)</h3>
+    <p><code>test_add</code> mein expected 5 ki jagah 6 likhwaao:</p>
+    <pre class="src">def test_add(self):
+    self.assertEqual(add(2, 3), 6)   # ❌ galat expectation</pre>
+    <div class="out">F<br>======================================================================<br>FAIL: test_add (test_mathlib.TestMathLib.test_add)<br>----------------------------------------------------------------------<br>AssertionError: 5 != 6<br><br>----------------------------------------------------------------------<br>Ran 1 test in 0.000s<br><br>FAILED (failures=1)</div>
+    <div class="speak">"Dekho — fail hua to error ne bata diya: 5 aaya, 6 chahiye tha. Test khud hi detective hai."</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – pytest chalao</h3>
+    <pre class="src">$ pytest -v</pre>
+    <div class="out">============================= test session starts =============================<br>collected 3 items<br><br>test_calc.py ...<br><br>============================== 3 passed in 0.02s ==============================</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – pytest fail output (compact)</h3>
+    <pre class="src">def test_square():
+    assert square(3) == 6    # square(3) = 9</pre>
+    <div class="out">test_calc.py F<br><br>E       assert 9 == 6<br>E        +  where 9 = square(3)<br><br>========================= 1 failed in 0.03s =========================</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Traceback padhna 🕵️</h3>
+    <pre class="src"># report.py
+def average(marks):
+    return sum(marks) / len(marks)
+
+data = [80, 70, "90"]     # ek string ghus gayi!
+print(average(data))</pre>
+    <div class="out">Traceback (most recent call last):<br>  File "report.py", line 5, in &lt;module&gt;<br>    print(average(data))<br>  File "report.py", line 2, in average<br>    return sum(marks) / len(marks)<br>TypeError: unsupported operand type(s) for +: 'int' and 'str'</div>
+    <p>Student se 3 sawaal: 1) Error kya hai? → <b>TypeError</b>. 2) Kahan? → file <b>report.py</b>, line 2. 3) Kyu? → int aur str ko jod nahi sakte. Fix: <code>data = [80, 70, 90]</code> ya <code>int("90")</code>.</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – pdb session</h3>
+    <pre class="src">import pdb
+
+def average(marks):
+    pdb.set_trace()
+    return sum(marks) / len(marks)
+
+print(average([80, 70, "90"]))</pre>
+    <div class="out">&gt; /home/you/report.py(4)average()<br>-&gt; return sum(marks) / len(marks)<br>(Pdb) p marks<br>[80, 70, '90']<br>(Pdb) q</div>
+    <div class="speak">"(Pdb) prompt pe ruk gaye — ab variable ka asli roop dekh sakte ho: '90' quotes ke saath string hai. Bug khud pakda gaya."</div>
+  </div>
+
+  <div class="card"><h3>Demo 7 – Git: init → add → commit</h3>
+    <pre class="src">$ cd expense-tracker
+$ git init
+Initialized empty Git repository in /home/you/expense-tracker/.git/
+
+$ git status
+Untracked files:
+  expense.py  test_expense.py
+
+$ git add .
+$ git commit -m "first commit: expense tracker banaya"
+[master (root-commit) 3f8a1c2] first commit: expense tracker banaya
+ 2 files changed, 84 insertions(+)
+
+$ git log --oneline
+3f8a1c2 first commit: expense tracker banaya</pre>
+  </div>
+
+  <div class="card"><h3>Demo 8 – Git: push aur clone</h3>
+    <pre class="src">$ git remote add origin https://github.com/rahul/expense-tracker.git
+$ git push -u origin main
+
+$ git clone https://github.com/rahul/expense-tracker.git
+Cloning into 'expense-tracker'...
+remote: Enumerating objects: 12, done.
+Receiving objects: 100% (12/12), done.</pre>
+    <div class="tip">🍬 <b>.gitignore file</b> — project folder mein banao, Git in cheezon ko ignore karega:<br><code>__pycache__/</code>, <code>*.pyc</code>, <code>expenses.db</code>, <code>.env</code>, <code>.venv/</code></div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td><code>assertEqual(a, b)</code> aur <code>assertTrue(x)</code> mein fark?</td><td>assertEqual do values compare karta hai; assertTrue bas check karta hai ki expression <code>True</code> hai</td></tr>
+      <tr><td>2</td><td>pytest test function ka naam kaisa hona chahiye?</td><td><code>test_</code> se start — warna pytest usse chalayega hi nahi</td></tr>
+      <tr><td>3</td><td>Traceback kis order mein padhte hain?</td><td>Neeche se upar — last line pehle (error type + message)</td></tr>
+      <tr><td>4</td><td><code>git add</code> aur <code>git commit</code> mein fark?</td><td>add = changes ko stage karna (line mein khada karna); commit = snapshot pack karke save karna</td></tr>
+      <tr><td>5</td><td>.gitignore kyu chahiye?</td><td>Databases, temp files, passwords (secrets) Git pe na chadhein</td></tr>
+      <tr><td>6</td><td>print debugging kab kaafi nahi?</td><td>Jab program ke beech mein ruk ke kai variables ka aapas ka relation dekhna ho → pdb</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:55%">Code</th><th>Answer</th></tr>
+      <tr><td><code>self.assertEqual(10 // 3, 3)</code></td><td>Pass (OK) — 10 // 3 = 3</td></tr>
+      <tr><td><code>self.assertEqual(10 / 3, 3)</code></td><td>Fail — 10 / 3 = 3.333..., 3 nahi</td></tr>
+      <tr><td><code>self.assertTrue("a" in "cat")</code></td><td>Pass (OK)</td></tr>
+      <tr><td><code>self.assertEqual("10", 10)</code></td><td>Fail — "10" string hai, 10 integer</td></tr>
+      <tr><td>0 tests likhe aur <code>unittest.main()</code> chalaya</td><td><code>Ran 0 tests — OK</code> (khali suite bhi green hota hai!)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:48%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>def check_add(self):</code> (unittest mein)</td><td>Test method <code>test_</code> se start honi chahiye, warna <code>Ran 0 tests</code></td></tr>
+      <tr><td><code>def test_add():</code> (self nahi likha)</td><td><code>TypeError: test_add() takes 0 positional arguments but 1 was given</code> — self zaroori hai</td></tr>
+      <tr><td><code>git commit -m "..."</code> bina add kiye</td><td>"no changes added to commit" — pehle <code>git add</code> karo</td></tr>
+      <tr><td><code>git push</code> bina remote set kiye</td><td>Remote repository nahi mili — <code>git remote add origin URL</code> karo</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 43 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is automated testing?</td><td>Writing code that checks whether another piece of code gives the expected result, so we don't have to check manually every time.</td></tr>
+      <tr><td>2</td><td>What does assertEqual(a, b) do?</td><td>It passes the test if a and b are equal, otherwise the test fails with an AssertionError.</td></tr>
+      <tr><td>3</td><td>How do you run unittest tests?</td><td><code>python -m unittest test_file.py -v</code>, or call <code>unittest.main()</code> inside <code>if __name__ == "__main__"</code>.</td></tr>
+      <tr><td>4</td><td>What are pytest naming conventions?</td><td>Test files named <code>test_*.py</code> and test functions named <code>test_*</code>.</td></tr>
+      <tr><td>5</td><td>How should you read a traceback?</td><td>From bottom to top — the last line gives the error type and message, the lines above show the file and line numbers.</td></tr>
+      <tr><td>6</td><td>print vs pdb debugging?</td><td>print temporarily shows variable values; pdb pauses the program so you can inspect variables and step through lines.</td></tr>
+      <tr><td>7</td><td>What is a Git commit?</td><td>A saved snapshot of the project's staged changes, labelled with a message.</td></tr>
+      <tr><td>8</td><td>Name 4 things .gitignore usually excludes.</td><td><code>__pycache__/</code>, <code>*.pyc</code>, database files like <code>expenses.db</code>, secret files like <code>.env</code>.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: is_palindrome ka unittest
+# string_utils.py
+def is_palindrome(text):
+    return text == text[::-1]
+
+# test_string_utils.py
+import unittest
+from string_utils import is_palindrome
+
+class TestPalindrome(unittest.TestCase):
+    def test_simple(self):
+        self.assertTrue(is_palindrome("madam"))
+        self.assertFalse(is_palindrome("hello"))
+
+if __name__ == "__main__":
+    unittest.main()
+
+# Q2: same test pytest mein — class aur self ki zaroorat nahi
+def test_simple():
+    assert is_palindrome("madam")
+    assert not is_palindrome("hello")
+
+# Q3: divide + ZeroDivisionError test (dono style)
+# mathlib.py
+def divide(a, b):
+    return a / b
+
+# unittest style
+class TestDivide(unittest.TestCase):
+    def test_divide_by_zero(self):
+        with self.assertRaises(ZeroDivisionError):
+            divide(10, 0)
+
+# pytest style
+import pytest
+
+def test_divide_by_zero():
+    with pytest.raises(ZeroDivisionError):
+        divide(10, 0)
+
+# Q4: sahi Git order (homework project ke liye)
+# git init  →  git add .  →  git commit -m "..."  →  git push</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li><code>mathlib.py</code> mein <code>multiply(a, b)</code> aur <code>divide(a, b)</code> likho — dono ke unittest likho (divide(10, 0) pe <code>assertRaises</code> bhi).</li>
+      <li><code>is_prime(n)</code> likho aur uske liye kam se kam 2 test methods likho (primes + non-primes).</li>
+      <li>Neeche diye gaye buggy code ka traceback padho, error ka naam + line likho, aur fix karo.</li>
+      <li>Apne project folder pe <code>git init</code> karo, <code>.gitignore</code> banao, aur 3 alag-alag meaningful messages ke saath 3 commits karo. GitHub pe push karo.</li>
+      <li><b>Bonus:</b> Kisi buggy loop pe <code>breakpoint()</code> laga ke <code>p</code> command se variables inspect karo — jo seekha wo 2 line mein likho.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. mathlib.py + tests
+def multiply(a, b):
+    return a * b
+
+def divide(a, b):
+    return a / b
+
+class TestMathLib2(unittest.TestCase):
+    def test_multiply(self):
+        self.assertEqual(multiply(3, 4), 12)
+
+    def test_divide(self):
+        self.assertEqual(divide(10, 4), 2.5)
+
+    def test_divide_by_zero(self):
+        with self.assertRaises(ZeroDivisionError):
+            divide(10, 0)
+
+# 2. is_prime + tests
+def is_prime(n):
+    if n &lt; 2:
+        return False
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+class TestPrime(unittest.TestCase):
+    def test_primes(self):
+        for n in (2, 3, 5, 7, 13):
+            self.assertTrue(is_prime(n))
+
+    def test_not_primes(self):
+        for n in (0, 1, 4, 9, 15):
+            self.assertFalse(is_prime(n))
+
+# 3. Buggy code:
+#    total = 0
+#    for n in [1, 2, 3]:
+#        total = total + n
+#    print("Total:", totall)      # ❌
+#    Traceback neeche se: NameError: name 'totall' is not defined
+#    File "...", line 4 — 'totall' ki jagah 'total' likho.
+
+# 4. Git flow (terminal):
+# git init
+# echo "__pycache__/" &gt;&gt; .gitignore
+# git add .
+# git commit -m "add main program"
+# git commit -m "add tests"      (naye changes ke baad)
+# git commit -m "update README"
+# git push -u origin main
+
+# 5. Bonus — pdb mein:
+# breakpoint() lagao, phir:  p n   →  current value dekho
+# n se agli line, c se continue, q se quit.</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Testing kyu zaroori hai — samjhaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>unittest — TestCase &amp; test methods</span></label>
+    <label><input type="checkbox" data-id="c3"><span>assertEqual / assertTrue / assertFalse / assertRaises</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Running tests + passing/failing output dikhaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>pytest basics (plain assert style)</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Traceback padhna — live demo</span></label>
+    <label><input type="checkbox" data-id="c7"><span>Print debugging</span></label>
+    <label><input type="checkbox" data-id="c8"><span>pdb basics (breakpoint, n/s/c/p/q)</span></label>
+    <label><input type="checkbox" data-id="c9"><span>git init / status / add / commit / log</span></label>
+    <label><input type="checkbox" data-id="c10"><span>git push / clone + GitHub setup</span></label>
+    <label><input type="checkbox" data-id="c11"><span>.gitignore banwaya</span></label>
+    <label><input type="checkbox" data-id="c12"><span>Student Test liya</span></label>
+    <label><input type="checkbox" data-id="c13"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Failing test pehle dikhao, passing baad mein — "green tick" ka khushi tab asli lagti hai jab student red dekh chuka ho.</div>
+  <div class="tip"><b>2.</b> Traceback ko darawna mat samjhwao — bolo "ye Python ne tumhari madad ke liye likha hai". Error padhna seekh gaya to aadha debugging seekh gaya.</div>
+  <div class="tip"><b>3.</b> Git demo mein hi student se 3 commit karwao — theory baad mein bhi chalegi, haath ganda aaj karna hai.</div>
+  <div class="tip"><b>4.</b> Commit message hamesha meaningful — "update" nahi, "add category total feature" jaisa. Ye habit interview mein kaam aayegi.</div>
+  <div class="tip"><b>5.</b> Git ke outputs version ke hisaab se thode alag ho sakte hain (main/master) — ye batana zaroori hai warna student confuse hoga.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day42.html"><span class="dir">← PREV</span>Day 42: Excel Automation (openpyxl)</a>
+    <a href="day44.html"><span class="dir">NEXT →</span>Day 44: Final Project Build Day</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 43 of 45 • Kal Final Project Build Day hai — tests, Git sab kaam aayenge 🔥</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d43-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 2 — Conditional Statements  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day2.html">Day 2</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 2 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 2</div>
+    <h1>Conditional Statements — Program Ko Decision Lena Sikhao 🔀</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Beginner</span>
+      <span class="chip">🎯 if / elif / else + match-case + 4 Programs</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap Day 1 + Aaj ka goal: Decision Making</td><td>Discussion</td></tr>
+    <tr><td>10–20 min</td><td>Comparison + Logical Operators</td><td>Board + Code</td></tr>
+    <tr><td>20–35 min</td><td><code>if</code> / <code>else</code> + Indentation</td><td>Live coding</td></tr>
+    <tr><td>35–50 min</td><td><code>elif</code> Ladder + Nested <code>if</code></td><td>Live coding</td></tr>
+    <tr><td>50–60 min</td><td><code>match-case</code> + Truthiness</td><td>Live coding</td></tr>
+    <tr><td>60–80 min</td><td>4 Programs (Grade, Even/Odd, Leap Year, Max of 3)</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Conditional Statement kya hai? 🚦</h3>
+    <div class="speak">"Socho traffic signal. Red dikha toh ruk jao, green dikha toh chal do. Tum ye decision roz lete ho. <b>if statement</b> program ko yahi sikhata hai — 'agar YE sach hai toh YE karo, warna WO karo.'"</div>
+    <p><b>Kya hai (definition):</b> Conditional statement ek aisa statement hai jo code ka block <b>sirf tab chalata hai jab diya gaya condition True ho</b>. Agar condition False hai toh wo block skip ho jata hai.</p>
+    <p>👉 Day 1 tak humare program <b>seedhi line</b> chalte the. Aaj se program <b>sochne</b> lagega — ye line zaroor bolna.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Comparison Operators — Sawaal Poochne Wale Operators ⚖️</h3>
+    <div class="speak">"Comparison operator ek sawaal hai jiska jawab sirf True ya False hota hai. <code>10 &gt; 3</code> pooch raha hai — 'kya 10 bada hai 3 se?' — Python jawab dega: True."</div>
+    <div class="warn">⚠️ <b>Exam ka favourite:</b> <code>=</code> matlab <b>value dalo</b> (assignment), <code>==</code> matlab <b>dono barabar hain kya?</b> (comparison). <code>if a = 5:</code> likha toh SyntaxError aayega — live dikhao.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: if / else Syntax — Colon + Indentation 🔑</h3>
+    <div class="speak">"Colon (:) ka matlab hai — 'ab andar ka kaam shuru'. Indentation (4 space) batata hai ki kaam <b>if ke andar</b> hai. Jaise copy mein paragraph se pehle margin chhodte hain — wahi margin Python mein block banata hai."</div>
+    <p>Live demo karo: indentation hata ke error dikhao. Students ko yaad dilao — Python <b>indentation se hi</b> block pehchanta hai, braces se nahi.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: elif Ladder — Upar Se Neeche, Pehli TRUE Pe Ruk Jao 🪜</h3>
+    <div class="speak">"elif = else + if. Python ladder ke top se neeche check karta hai aur <b>pehli True condition milte hi ruk jata hai</b>. Isliye ladder ka order matter karta hai — sabse strict condition sabse upar."</div>
+    <p><b>Zaroori demo karo</b> — galat order mein ladder likho aur result dikhao (Questions section, Predict #5 mein hai).</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Nesting — Dabbe Ke Andar Dabba 📦</h3>
+    <div class="speak">"Nested if matlab if ke andar if. Jaise dabbe ke andar chhota dabba — pehle bade dabbe ka darwaza khulega, tabhi chhota khulega."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: match-case — Menu Card Analogy 🍽️</h3>
+    <div class="speak">"elif ladder ek menu hai jisme har item ki keemat check karni padti hai. match-case seedha menu card hai — jis number pe finger rakhoge, wahi dish milegi. <code>case _:</code> wala underscore 'default' hai — 'kuch bhi match nahi hua toh ye'."</div>
+    <div class="tip">🍬 match-case ko Python <b>3.10 ya usse naye</b> version mein hi mila hai. <code>python --version</code> se pehle check karwao.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Truthiness — Har Cheez Sach Ya Jhooth Bolti Hai 🤯</h3>
+    <div class="speak">"Python mein har value ko True/False ki tarah treat kiya ja sakta hai. 0 jhooth hai, 42 sach hai. Khaali string jhooth hai, bharī string sach hai. Rule simple hai — <b>'khaali / zero' = False, 'kuch bhi content' = True</b>."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Conditional Statement:</b> A statement that runs a block of code only when a given condition is True.</li>
+      <li><b>Condition:</b> An expression whose result is either True or False (boolean).</li>
+      <li><b>Indentation:</b> The spaces at the beginning of a line that show which block the code belongs to.</li>
+      <li><b>Nested if:</b> An if statement written inside another if statement.</li>
+      <li><b>Truthiness:</b> Treating non-boolean values as True or False in a condition.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Comparison Operators Table</h3>
+    <table>
+      <tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Output</th></tr>
+      <tr><td><code>==</code></td><td>Equal to</td><td><code>10 == 10</code></td><td><code>True</code></td></tr>
+      <tr><td><code>!=</code></td><td>Not equal to</td><td><code>10 != 5</code></td><td><code>True</code></td></tr>
+      <tr><td><code>&gt;</code></td><td>Greater than</td><td><code>10 &gt; 5</code></td><td><code>True</code></td></tr>
+      <tr><td><code>&lt;</code></td><td>Less than</td><td><code>10 &lt; 5</code></td><td><code>False</code></td></tr>
+      <tr><td><code>&gt;=</code></td><td>Greater than or equal</td><td><code>10 &gt;= 10</code></td><td><code>True</code></td></tr>
+      <tr><td><code>&lt;=</code></td><td>Less than or equal</td><td><code>10 &lt;= 5</code></td><td><code>False</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Logical Operators Table</h3>
+    <table>
+      <tr><th>Operator</th><th>Rule</th><th>Example</th><th>Output</th></tr>
+      <tr><td><code>and</code></td><td>Dono conditions True hon toh True</td><td><code>(5 &gt; 3) and (2 &gt; 1)</code></td><td><code>True</code></td></tr>
+      <tr><td><code>or</code></td><td>Koi ek bhi True ho toh True</td><td><code>(5 &gt; 3) or (2 &gt; 5)</code></td><td><code>True</code></td></tr>
+      <tr><td><code>not</code></td><td>Ulta kar deta hai</td><td><code>not (5 &gt; 3)</code></td><td><code>False</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. if / elif / else Syntax (copy as-it-is)</h3>
+    <pre class="src">if condition1:
+    # condition1 True hai toh ye chalega
+elif condition2:
+    # condition2 True hai toh ye chalega
+else:
+    # koi bhi True nahi toh ye chalega</pre>
+    <p>✅ Yaad rakhne ka rule: <b>if zaroori, elif optional (kai baar), else optional (last, bina condition)</b>.</p>
+  </div>
+
+  <div class="card">
+    <h3>E. Truthiness Table</h3>
+    <table>
+      <tr><th>Value</th><th>bool(Value)</th><th>Kyu?</th></tr>
+      <tr><td><code>0</code>, <code>0.0</code></td><td>False</td><td>Zero = kuch nahi</td></tr>
+      <tr><td><code>""</code> (khaali string)</td><td>False</td><td>Koi content nahi</td></tr>
+      <tr><td><code>[]</code> (khaali list — Day 7 preview)</td><td>False</td><td>Koi item nahi</td></tr>
+      <tr><td><code>42</code>, <code>-1</code>, <code>"hi"</code>, <code>[1]</code></td><td>True</td><td>Kuch content hai</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Simple if</h3>
+    <pre class="src">age = 20
+if age &gt;= 18:
+    print("You can vote")
+print("Program ended")</pre>
+    <div class="out">You can vote<br>Program ended</div>
+    <p>Ab <code>age = 15</code> karke chalao → sirf <code>Program ended</code> print hoga. Dono runs dikhana zaroori hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – if / else</h3>
+    <pre class="src">marks = 35
+if marks &gt;= 40:
+    print("Pass")
+else:
+    print("Fail")</pre>
+    <div class="out">Fail</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – elif Ladder (Traffic Light)</h3>
+    <pre class="src">light = "yellow"
+if light == "red":
+    print("STOP")
+elif light == "yellow":
+    print("READY")
+else:
+    print("GO")</pre>
+    <div class="out">READY</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Nested if</h3>
+    <pre class="src">age = 20
+has_id = True
+if age &gt;= 18:
+    if has_id:
+        print("Entry allowed")
+    else:
+        print("ID laao, phir aana")
+else:
+    print("18+ only")</pre>
+    <div class="out">Entry allowed</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Logical Operators</h3>
+    <pre class="src">age = 25
+salary = 40000
+if age &gt;= 21 and salary &gt;= 30000:
+    print("Loan approved")
+if age &lt; 18 or salary &lt; 20000:
+    print("Not eligible")
+if not age &lt; 18:
+    print("Adult")</pre>
+    <div class="out">Loan approved<br>Adult</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – match-case</h3>
+    <pre class="src">choice = 3
+match choice:
+    case 1:
+        print("Tea")
+    case 2:
+        print("Coffee")
+    case 3:
+        print("Juice")
+    case _:
+        print("Invalid choice")</pre>
+    <div class="out">Juice</div>
+  </div>
+
+  <div class="card"><h3>Demo 7 – Truthiness</h3>
+    <pre class="src">name = ""
+if name:
+    print("Welcome", name)
+else:
+    print("Name khaali hai!")
+print(bool(0), bool(7), bool(""), bool("hi"), sep=", ")</pre>
+    <div class="out">Name khaali hai!<br>False, True, False, True</div>
+  </div>
+
+  <div class="card"><h3>Program 1: Grade Calculator</h3>
+    <pre class="src">marks = int(input("Enter your marks: "))
+if marks &gt;= 90:
+    print("Grade: A")
+elif marks &gt;= 75:
+    print("Grade: B")
+elif marks &gt;= 60:
+    print("Grade: C")
+elif marks &gt;= 40:
+    print("Grade: D")
+else:
+    print("Grade: F (Fail)")</pre>
+    <div class="out">Enter your marks: 85<br>Grade: B</div>
+  </div>
+
+  <div class="card"><h3>Program 2: Even / Odd</h3>
+    <pre class="src">n = int(input("Enter a number: "))
+if n % 2 == 0:
+    print(n, "is Even")
+else:
+    print(n, "is Odd")</pre>
+    <div class="out">Enter a number: 7<br>7 is Odd</div>
+    <div class="tip">🍬 Day 1 wala <code>%</code> operator yaad karo — <code>n % 2 == 0</code> matlab 2 se bhaag kar kachra (remainder) 0 bacha.</div>
+  </div>
+
+  <div class="card"><h3>Program 3: Leap Year</h3>
+    <pre class="src">year = int(input("Enter a year: "))
+if (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0):
+    print(year, "is a Leap Year")
+else:
+    print(year, "is NOT a Leap Year")</pre>
+    <div class="out">Enter a year: 2024<br>2024 is a Leap Year</div>
+    <p>Teen test case class mein zaroor karwao: <code>2024</code> → Leap, <code>1900</code> → NOT, <code>2000</code> → Leap. Ye century wala case hi asli samajh dikhata hai.</p>
+  </div>
+
+  <div class="card"><h3>Program 4: Maximum of 3 Numbers</h3>
+    <pre class="src">a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+c = int(input("Enter third number: "))
+if a &gt;= b and a &gt;= c:
+    print("Maximum:", a)
+elif b &gt;= a and b &gt;= c:
+    print("Maximum:", b)
+else:
+    print("Maximum:", c)</pre>
+    <div class="out">Enter first number: 45<br>Enter second number: 89<br>Enter third number: 33<br>Maximum: 89</div>
+    <div class="warn">⚠️ <code>&gt;</code> ki jagah <code>&gt;=</code> use karo — warna 5, 5, 3 dene pe koi bhi condition True nahi hogi aur galat answer aayega.</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td><code>if a = 5:</code> kyu galat hai?</td><td><code>=</code> assignment hai, comparison ke liye <code>==</code> chahiye</td></tr>
+      <tr><td>2</td><td>elif ladder mein order kyu matter karta hai?</td><td>Python upar se neeche check karta hai aur pehli True condition pe ruk jata hai</td></tr>
+      <tr><td>3</td><td>if ke baad colon (:) kyu lagta hai?</td><td>Colon batata hai ki block (andar ka kaam) shuru ho raha hai</td></tr>
+      <tr><td>4</td><td><code>and</code> kab True deta hai?</td><td>Jab dono conditions True hon</td></tr>
+      <tr><td>5</td><td><code>10 == "10"</code> ka result?</td><td>False — ek int hai, dusri string</td></tr>
+      <tr><td>6</td><td>match-case chalane ke liye kaunsa version chahiye?</td><td>Python 3.10 ya usse naya</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:55%">Code</th><th>Answer</th></tr>
+      <tr><td><code>print(10 &gt; 3)</code></td><td><code>True</code></td></tr>
+      <tr><td><code>x = 5</code> → <code>if x &gt; 10: print("A")</code> → <code>print("B")</code></td><td>Sirf <code>B</code> (A skip hua, error nahi aaya)</td></tr>
+      <tr><td><code>print(bool(-1))</code></td><td><code>True</code> (non-zero sab True)</td></tr>
+      <tr><td><code>print(5 == 5.0)</code></td><td><code>True</code> (value compare hoti hai, type nahi)</td></tr>
+      <tr><td><code>marks = 95</code> → <code>if marks &gt;= 60: print("C")</code> → <code>elif marks &gt;= 90: print("A")</code></td><td><code>C</code> — order matter karta hai! 60 pehle hi True ho gaya</td></tr>
+      <tr><td><code>if not 0: print("Yes")</code></td><td><code>Yes</code> (bool(0) False, not False = True)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:42%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>if x = 5:</code></td><td><code>=</code> ki jagah <code>==</code> likho</td></tr>
+      <tr><td><code>if x &gt; 5</code></td><td>Line ke end mein colon (<code>:</code>) missing hai</td></tr>
+      <tr><td><code>if x &gt; 5:</code> → agli line pe bina space ke <code>print("Hi")</code></td><td>IndentationError — if ke andar ka code 4 space andar hona chahiye</td></tr>
+      <tr><td><code>x = 10</code> → <code>elif x &gt; 5:</code></td><td>elif hamesha kisi if/elif ke <b>baad</b> aata hai, akela nahi chal sakta</td></tr>
+      <tr><td><code>if x &gt; 5 and &lt; 10:</code></td><td>Adhoori condition — fix: <code>if x &gt; 5 and x &lt; 10:</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 2 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a conditional statement?</td><td>A statement that runs a block of code only when a given condition is True.</td></tr>
+      <tr><td>2</td><td>What is indentation?</td><td>The spaces at the beginning of a line that show which block the code belongs to (Python uses 4 spaces).</td></tr>
+      <tr><td>3</td><td>Difference between <code>=</code> and <code>==</code>?</td><td><code>=</code> assigns a value to a variable; <code>==</code> compares two values and gives True/False.</td></tr>
+      <tr><td>4</td><td>What is elif?</td><td>Short for "else if" — when the previous condition is False, Python checks the next condition.</td></tr>
+      <tr><td>5</td><td>Explain and, or, not.</td><td><code>and</code> is True when both conditions are True; <code>or</code> is True when at least one is True; <code>not</code> reverses the result.</td></tr>
+      <tr><td>6</td><td>What is truthiness?</td><td>Treating non-boolean values as True/False — zero, empty string and empty containers are False; everything else is True.</td></tr>
+      <tr><td>7</td><td>What is nested if?</td><td>An if statement written inside another if statement — inner runs only when outer is True.</td></tr>
+      <tr><td>8</td><td>What is match-case and <code>case _:</code>?</td><td>match-case compares one value against many fixed cases (Python 3.10+); <code>case _:</code> is the default case.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: Positive / Negative / Zero
+n = int(input("Enter a number: "))
+if n &gt; 0:
+    print("Positive")
+elif n &lt; 0:
+    print("Negative")
+else:
+    print("Zero")
+
+# Q2: Voting eligibility
+age = int(input("Enter your age: "))
+if age &gt;= 18:
+    print("You can vote")
+else:
+    print("You cannot vote yet")
+
+# Q3: Largest of two numbers
+a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+if a &gt; b:
+    print("Largest:", a)
+elif b &gt; a:
+    print("Largest:", b)
+else:
+    print("Both are equal")
+
+# Q4: Divisible by 3 and/or 5
+n = int(input("Enter a number: "))
+if n % 3 == 0 and n % 5 == 0:
+    print("Divisible by both 3 and 5")
+elif n % 3 == 0:
+    print("Divisible by 3 only")
+elif n % 5 == 0:
+    print("Divisible by 5 only")
+else:
+    print("Not divisible by 3 or 5")
+
+# Q5: Vowel or Consonant
+ch = input("Enter a letter: ").lower()
+if ch in "aeiou":
+    print(ch, "is a Vowel")
+else:
+    print(ch, "is a Consonant")</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Write a program to calculate <b>electricity bill</b>: first 100 units → ₹5/unit, next 100 units (101–200) → ₹7/unit, above 200 → ₹10/unit.</li>
+      <li>Write a program to check whether a number is a <b>3-digit number</b> or not.</li>
+      <li>Using <b>match-case</b>, make a menu: <code>+</code> → Addition, <code>-</code> → Subtraction, <code>*</code> → Multiplication of two numbers.</li>
+      <li>Write a <b>login check</b>: username <code>admin</code> aur password <code>1234</code> sahi ho toh "Welcome Admin" warna "Invalid credentials".</li>
+      <li><b>Bonus:</b> Teen sides input lo aur batao triangle <b>Equilateral, Isosceles ya Scalene</b> hai.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Electricity bill
+units = int(input("Enter units consumed: "))
+if units &lt;= 100:
+    bill = units * 5
+elif units &lt;= 200:
+    bill = units * 7
+else:
+    bill = units * 10
+print("Total Bill: Rs.", bill)
+
+# 2. 3-digit number check
+n = int(input("Enter a number: "))
+if n &gt;= 100 and n &lt;= 999:
+    print("3-digit number")
+else:
+    print("Not a 3-digit number")
+
+# 3. Menu with match-case
+a = float(input("Enter first number: "))
+b = float(input("Enter second number: "))
+choice = input("Choose (+, -, *): ")
+match choice:
+    case "+":
+        print("Sum:", a + b)
+    case "-":
+        print("Difference:", a - b)
+    case "*":
+        print("Product:", a * b)
+    case _:
+        print("Invalid choice")
+
+# 4. Login check
+username = input("Username: ")
+password = input("Password: ")
+if username == "admin" and password == "1234":
+    print("Welcome Admin!")
+else:
+    print("Invalid credentials")
+
+# Bonus: Type of triangle
+a = int(input("Side 1: "))
+b = int(input("Side 2: "))
+c = int(input("Side 3: "))
+if a == b == c:
+    print("Equilateral Triangle")
+elif a == b or b == c or a == c:
+    print("Isosceles Triangle")
+else:
+    print("Scalene Triangle")</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Comparison Operators</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Logical Operators (and/or/not)</span></label>
+    <label><input type="checkbox" data-id="c3"><span>if Statement + Indentation</span></label>
+    <label><input type="checkbox" data-id="c4"><span>if-else Statement</span></label>
+    <label><input type="checkbox" data-id="c5"><span>elif Ladder</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Nested if</span></label>
+    <label><input type="checkbox" data-id="c7"><span>match-case</span></label>
+    <label><input type="checkbox" data-id="c8"><span>Truthiness</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Program: Grade Calculator</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Program: Even/Odd</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Program: Leap Year</span></label>
+    <label><input type="checkbox" data-id="c12"><span>Program: Max of 3 Numbers</span></label>
+    <label><input type="checkbox" data-id="c13"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> <code>=</code> vs <code>==</code> ki confusion aaj hi khatam karwao — bina iske aage kuch nahi chalega.</div>
+  <div class="tip"><b>2.</b> elif ladder ko hamesha "upar se neeche, pehli True pe ruk jao" bol ke padhwayein — student ko trace karwao.</div>
+  <div class="tip"><b>3.</b> Leap year ka 1900/2000 case board pe bina code ke poocho — 90% galti karenge, tabhi logic dikhega.</div>
+  <div class="tip"><b>4.</b> Indentation error jaan boojh ke karke dikhao aur undo karo — error message padhna seekhna aaj ka secondary goal hai.</div>
+  <div class="tip"><b>5.</b> match-case ko "elif ka clean bhai" bolo — par zaroor batana ki version 3.10+ chahiye.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day1.html"><span class="dir">← PREV</span>Day 1: Introduction to Python</a>
+    <a href="day3.html"><span class="dir">NEXT →</span>Day 3: Loops (for &amp; while)</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 2 of 45 • Kal "Bro Python Day 3" bolna 🔥</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d2-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

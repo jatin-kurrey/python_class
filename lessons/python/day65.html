@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 65 — GIL, Concurrency Patterns aur kaunsa model kab use karein | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day65.html">Day 65</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 65 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 65</div>
+    <h1>GIL, Concurrency Patterns aur kaunsa model kab use karein</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20–30 min</span>
+      <span class="chip">🧠 Advanced (Phase 12)</span>
+      <span class="chip">🎯 GIL samajhna + producer-consumer pattern + sahi model chunna</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>3 din ka recap — threads, processes, asyncio</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>GIL kya hai — mic wali analogy + live proof</td><td>Board + Demo</td></tr>
+    <tr><td>25–40 min</td><td>CPU-bound vs I/O-bound — GIL kab rukta hai, kab nahi</td><td>Live demo</td></tr>
+    <tr><td>40–50 min</td><td>CPU-bound ka ilaaj — multiprocessing se speedup</td><td>Live demo</td></tr>
+    <tr><td>50–70 min</td><td>Pattern 1: Producer-Consumer with <code>queue.Queue</code></td><td>Live coding</td></tr>
+    <tr><td>70–80 min</td><td>Pattern 2: Fan-out/Fan-in + Decision Framework</td><td>Board + Demo</td></tr>
+    <tr><td>80–85 min</td><td>Phase 12 ka poora revision</td><td>Discussion</td></tr>
+    <tr><td>Last 5 min</td><td>Test + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Teen din ka safar — aur ek pending sawaal 🗺️</h3>
+    <div class="speak">"Teen din humne concurrency ki duniya ghoomi — Day 61 threads, Day 62 processes, Day 63-64 asyncio. Aaj wo din hai jab sab kuch jodte hain. Aur wo mystery bhi suljhayenge jo Day 62 pe maine batayi thi — Python ke andar ek chowkidar hai jo ek waqt pe sirf ek thread ko Python bytecode chalane deta hai. Aaj us chowkidar ko officially milte hain: <b>GIL — Global Interpreter Lock</b>."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: GIL — courtroom ka ek hi mic 🎙️</h3>
+    <div class="speak">"Socho ek courtroom hai jisme 100 log baithe hain (tumhare threads), lekin courtroom mein <b>sirf ek mic</b> hai. Jo bolna chahta hai, mic lena padega. Mic ek waqt pe ek hi ke paas rehta hai. 100 log hain, par ek waqt pe <b>ek hi bol raha hai</b>. GIL wahi mic hai — Python interpreter ke andar ek lock jo ek waqt pe sirf ek thread ko bytecode chalne deta hai. Tumhare 8 cores hain, 8 threads banaye — phir bhi ek waqt pe ek hi Python code chala raha hoga."</div>
+    <p>Ab sabse important sawaal — jo students khud poochte hain: <b>"Toh threads ka fayda kya tha?!"</b></p>
+    <div class="speak">"Mic ek waqt pe ek hi ko milta hai — LEKIN jab koi <b>bolna band kar ke wait</b> karta hai (network, disk, sleep), toh wo mic <b>neeche rakh deta hai</b> — aur doosra utha leta hai. Wait ke waqt mic free! Isliye I/O-bound kaam (jo zyada tar wait karta hai) threads se fast hota hai. Lekin calculation wala kaam (jo kabhi wait nahi karta, bas bolta rehta hai) — mic ke bina ek hi banda bol sakta hai. Isliye CPU-bound pe threads se kuch nahi hota."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Live proof — GIL ko court mein pesh karo 🤯</h3>
+    <p>Do demos back-to-back chalao — pehla CPU-bound (no speedup), doosra I/O-bound (full speedup):</p>
+    <div class="speak">"Dekho — 4 threads, CPU ka kaam: 0.86 sec → 0.80 sec. Speedup 1.07x — matlab kuch nahi mila. Ab wahi 4 threads, I/O ka kaam: 4 sec → 1 sec. Speedup 4x — perfect! Same threads, same Python — farak sirf itna: ek kaam bolta rehta hai (CPU), doosra wait karta hai (I/O). Ye do numbers GIL ki poori kahani hain."</div>
+    <p><b>Poochne wala question:</b> GIL hata do toh threads se CPU-bound fast ho jayega?<br>
+    <b style="color:var(--green)">Answer:</b> Haan — isiliye Python 3.13+ mein free-threaded (no-GIL) build bhi aayi hai, aur Python 3.14 mein experimental hai. Lekin abhi standard builds mein GIL hai, isliye CPU-bound ke liye processes hi practical jawab hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: CPU-bound ka ilaaj — alag courtroom 🏛️</h3>
+    <div class="speak">"GIL per-process hota hai — har process ka apna mic. Toh CPU-bound kaam ke liye kya karenge? <b>Naya courtroom kholo</b> — Day 62 wali multiprocessing. 4 processes = 4 mics = 4 cores pe ek saath. Live dikhao: 0.86 sec ka sequential kaam processes se ~0.34 sec mein. Ye hai Day 62 ka recap + aaj ka proof, ek saath."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Pattern 1 — Producer-Consumer 🏭</h3>
+    <div class="speak">"Ab patterns — ready-made designs jo har codebase mein dikhte hain. Pehla: <b>Producer-Consumer</b>. Ek side producer (order lene wala), doosri side consumer (order banane wala), beech mein ek <b>queue</b> (order ticket ki rail). Producer tickets daalta rehta hai, consumer uthata rehta hai. Queue full? Producer wait karega. Queue empty? Consumer wait karega. Dono apni speed pe chalte hain — queue dono ke beech ka <b>shock absorber</b> hai. Jaise restaurant mein waiter aur kitchen ek hi table pe nahi ladte — ticket rail se kaam hota hai."</div>
+    <p>Highlight karo: <code>queue.Queue</code> khud thread-safe hai — andar lock built-in hai, humein alag se lagana nahi padta.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Pattern 2 — Fan-out/Fan-in aur Decision Framework 🧭</h3>
+    <div class="speak">"Doosra pattern: <b>Fan-out/Fan-in</b> — ek jagah se kaam baant do (fan-out), sab ke results wapas ikatthe karo (fan-in). <code>pool.map()</code>, <code>asyncio.gather()</code>, <code>executor.map()</code> — teeno isi pattern ke ready-made tools hain. Aur ab sabse zaroori cheez — <b>decision framework</b>: naya kaam aaya toh kaunsa model chunna hai? Do sawaal poocho: (1) Kaam wait ka hai ya calculation ka? (2) Kitna scale chahiye? Iska poora chart board pe banayenge."</div>
+    <div class="tip">🍬 Yaad dilao: yahi sawaal interviews mein aata hai — "Python mein 1000 URLs download karne hain, kaise karoge?" Ab teen students se poocho — teeno alag-alag sahi jawab de sakte hain (threads, asyncio, ya dono ka mix) — aur tum unko judge kar sakte ho.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>GIL (Global Interpreter Lock):</b> A mutex in CPython that allows only one thread to execute Python bytecode at a time.</li>
+      <li><b>CPU-bound:</b> Task limited by computation speed (loops, math, image processing).</li>
+      <li><b>I/O-bound:</b> Task limited by waiting for input/output (network, disk, database).</li>
+      <li><b>Producer-Consumer:</b> Pattern where producers add work to a queue and consumers remove and process it.</li>
+      <li><b>Fan-out/Fan-in:</b> Pattern where work is distributed to many workers and results are collected back together.</li>
+      <li><b>Thread-safe:</b> Code/data structure that works correctly when used by multiple threads (e.g., queue.Queue).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. GIL Rules (board pe 4 points)</h3>
+    <ol>
+      <li>GIL ek waqt pe <b>ek thread</b> ko Python bytecode chalne deta hai</li>
+      <li><b>I/O pe GIL release</b> hota hai — network, disk, sleep ke waqt doosre thread chal sakte hain</li>
+      <li><b>CPU-bound pe GIL kabhi release nahi hota</b> (beech-beech mein switch hota hai, par parallel nahi) — isliye no speedup</li>
+      <li>GIL <b>per-process</b> hai — naya process = naya GIL = naya mic</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>C. Decision Framework — kaunsa model kab? (sabse important card)</h3>
+    <table>
+      <tr><th>Situation</th><th>Model</th><th>Kyu</th></tr>
+      <tr><td>CPU-bound (math, image, ML)</td><td><b>multiprocessing</b></td><td>Har process ko alag core + apna GIL</td></tr>
+      <tr><td>I/O-bound, 10–100 tasks, blocking libs</td><td><b>threading</b></td><td>Wait ke waqt GIL release; requests jaisi libs ke saath aasan</td></tr>
+      <tr><td>I/O-bound, 100–10,000 tasks, async libs</td><td><b>asyncio</b></td><td>Ek thread par hazaaron connections — sabse halka</td></tr>
+      <tr><td>Mixed (CPU + I/O dono)</td><td><b>Combo</b></td><td>asyncio + ProcessPoolExecutor (<code>loop.run_in_executor</code>)</td></tr>
+      <tr><td>Simple parallel map</td><td><b>Pool/Executor</b></td><td><code>map()</code> se kaam ho gaya, patterns ki zaroorat nahi</td></tr>
+    </table>
+    <div class="warn">⚠️ Golden line board pe likhwao: <b>"CPU-bound → processes. I/O-bound → asyncio (ya threads). Confused? Pehle yeh poocho: kaam wait kar raha hai ya calculate?"</b></div>
+  </div>
+
+  <div class="card">
+    <h3>D. queue.Queue Cheat Sheet</h3>
+    <table>
+      <tr><th>Code</th><th>Kya karta hai</th></tr>
+      <tr><td><code>queue.Queue(maxsize=5)</code></td><td>Thread-safe queue (max 5 items)</td></tr>
+      <tr><td><code>q.put(item)</code></td><td>Item daalo (full ho toh block)</td></tr>
+      <tr><td><code>q.get()</code></td><td>Item nikalo (empty ho toh block)</td></tr>
+      <tr><td><code>q.task_done()</code></td><td>Ek item ka processing complete</td></tr>
+      <tr><td><code>q.join()</code></td><td>Saare items process hone tak wait</td></tr>
+      <tr><td><code>q.put(None)</code></td><td>Shutdown signal (classic pattern)</td></tr>
+    </table>
+    <div class="tip">🍬 <code>Queue</code> ke andar lock pehle se hai — isliye producer-consumer mein alag <code>Lock</code> ki zaroorat nahi. Ye Day 62 ke homework bonus ka jawab tha!</div>
+    <p class="sub">Ye table agle Phase 13 (Testing) tak ka reference rahegi — copy karke rakh lo.</p>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Timing wale demos machine pe depend karte hain — apne laptop pe numbers thode alag aayenge, pattern wahi rahega.</p>
+
+  <div class="card"><h3>Demo 1 – GIL Proof: CPU-bound pe threads = no speedup 🎙️</h3>
+    <pre class="src">import threading, time
+
+N = 10_000_000
+
+def cpu_work():
+    total = 0
+    for i in range(N):
+        total += i * i
+    return total
+
+# Sequential
+t0 = time.time()
+cpu_work(); cpu_work(); cpu_work(); cpu_work()
+seq = time.time() - t0
+print(f"Sequential (1 baar ek saath): {seq:.2f} sec")
+
+# 4 threads — same total kaam
+t0 = time.time()
+threads = [threading.Thread(target=cpu_work) for _ in range(4)]
+for t in threads: t.start()
+for t in threads: t.join()
+thr = time.time() - t0
+print(f"4 threads                   : {thr:.2f} sec")
+print(f"Speedup: {seq / thr:.2f}x  (GIL ki wajah se ~1x hi hai)")</pre>
+    <div class="out">Sequential (1 baar ek saath): 0.86 sec<br>4 threads                   : 0.80 sec<br>Speedup: 1.07x  (GIL ki wajah se ~1x hi hai)</div>
+    <p><b>Samjhao:</b> 4 threads ban gaye, lekin kaam 4 guna fast nahi hua — GIL ne ek waqt pe ek hi ko bytecode chalne diya. 1.07x ka chhota fayda sirf OS scheduling ki wajah se hai — real parallelism nahi.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – I/O-bound pe threads = full speedup ⏱️</h3>
+    <pre class="src">import threading, time
+
+def io_work():
+    time.sleep(1)          # network/disk wait ka simulation
+
+# Sequential: 4 kaam, ek ke baad ek
+t0 = time.time()
+for _ in range(4):
+    io_work()
+seq = time.time() - t0
+print(f"Sequential: {seq:.2f} sec")
+
+# 4 threads — wait ke waqt doosra kaam karta hai
+t0 = time.time()
+threads = [threading.Thread(target=io_work) for _ in range(4)]
+for t in threads: t.start()
+for t in threads: t.join()
+thr = time.time() - t0
+print(f"4 threads : {thr:.2f} sec")
+print(f"Speedup: {seq / thr:.2f}x  (wait ke waqt GIL release ho jata hai)")</pre>
+    <div class="out">Sequential: 4.02 sec<br>4 threads : 1.01 sec<br>Speedup: 4.00x  (wait ke waqt GIL release ho jata hai)</div>
+    <p><b>Samjhao:</b> Same 4 threads — ab 4x speedup! Kyunki <code>time.sleep</code> (aur network wait) ke waqt thread GIL <b>release</b> kar deta hai, aur doosra thread mic utha leta hai. Demo 1 + Demo 2 ka difference hi GIL hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – CPU-bound ka ilaaj: processes 🏛️</h3>
+    <pre class="src">from multiprocessing import Pool
+import time
+
+def cpu_work(n):
+    total = 0
+    for i in range(n):
+        total += i * i
+    return total
+
+if __name__ == "__main__":
+    t0 = time.time()
+    with Pool() as pool:
+        pool.map(cpu_work, [10_000_000] * 4)
+    print(f"4 processes: {time.time() - t0:.2f} sec")</pre>
+    <div class="out">4 processes: 0.34 sec</div>
+    <p><b>Samjhao:</b> Demo 1 mein threads ne 0.80 sec liya tha — processes ne 0.34 sec. Har process ka apna GIL, apna core. Ye teeno demos (1, 2, 3) ek hi story hain: <b>kaam dekho, model chuno</b>.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Producer-Consumer with queue.Queue 🏭</h3>
+    <pre class="src">import threading, queue, time
+
+q = queue.Queue(maxsize=5)
+
+def producer():
+    for item in range(1, 6):
+        q.put(f"order-{item}")          # full ho toh yahan WAIT karega
+        print(f"Produced: order-{item}")
+        time.sleep(0.1)
+    q.put(None)                          # "band karo" ka signal
+
+def consumer():
+    while True:
+        item = q.get()                   # khali ho toh yahan WAIT karega
+        if item is None:
+            break
+        print(f"Consumed: {item}")
+        time.sleep(0.2)                  # processing ka time
+        q.task_done()
+
+t1 = threading.Thread(target=producer)
+t2 = threading.Thread(target=consumer)
+t1.start(); t2.start()
+t1.join(); t2.join()
+print("Sab orders process ho gaye!")</pre>
+    <div class="out">Produced: order-1<br>Consumed: order-1<br>Produced: order-2<br>Consumed: order-2<br>Produced: order-3<br>Produced: order-4<br>Consumed: order-3<br>Produced: order-5<br>Consumed: order-4<br>Consumed: order-5<br>Sab orders process ho gaye!</div>
+    <p><b>Samjhao:</b> Producer fast hai (0.1s), consumer slow (0.2s) — beech mein queue ne balance kiya. Output dekho: kabhi 2 orders pehle produce hue (order-3, order-4) kyunki consumer busy tha. Dono threads ek hi queue share kar rahe hain — bina kisi Lock ke — kyunki Queue khud thread-safe hai. Aur <code>None</code> = "kaam khatam" ka signal — ye pattern har codebase mein milega.</p>
+    <div class="warn">⚠️ Agar consumer ko signal se pehle hi band karna ho, toh <code>q.get(timeout=1)</code> aur <code>queue.Empty</code> exception ka use karo — warna consumer kabhi ka ruk hi nahi sakta.</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>GIL ek waqt pe kitne threads ko chalne deta hai?</td><td>Ek — sirf ek thread Python bytecode chala sakta hai (CPython mein)</td></tr>
+      <tr><td>2</td><td>Toh threads ka fayda kab milta hai?</td><td>I/O-bound kaam pe — wait ke waqt GIL release hota hai, doosra thread chal leta hai</td></tr>
+      <tr><td>3</td><td>NumPy/ML libraries threads se fast kyu hoti hain?</td><td>Wo C/Fortran level pe compute karti hain aur apna GIL release kar deti hain — Python ka GIL unhe nahi rokta</td></tr>
+      <tr><td>4</td><td>Producer-Consumer mein Lock kyu nahi lagaya?</td><td><code>queue.Queue</code> khud thread-safe hai — andar locking built-in hai</td></tr>
+      <tr><td>5</td><td>1000 URLs download karne hain — kya chunoge?</td><td>asyncio (aiohttp + Semaphore) — sabse halka aur fastest; agar async libs available nahi toh ThreadPoolExecutor(20-50)</td></tr>
+      <tr><td>6</td><td>Image processing ke 100 files — kya chunoge?</td><td>multiprocessing/ProcessPoolExecutor — CPU-bound hai, cores ka pura use hoga</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <p class="sub">Har piece 10 second do — jawab chhupao, phir reveal karo.</p>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td>8 cores, 8 threads, pure Python loop — expected speedup?</td><td>~1x — GIL ki wajah se parallelism nahi milti</td></tr>
+      <tr><td><code>time.sleep(1)</code> wale 8 threads — expected speedup?</td><td>~8x — sleep pe GIL release hota hai</td></tr>
+      <tr><td><code>q.get()</code> empty queue pe kya karega?</td><td>Block karega — item aane tak wait</td></tr>
+      <tr><td><code>q.put(x)</code> full queue pe kya karega?</td><td>Block karega — jagah khali hone tak wait</td></tr>
+      <tr><td>Producer ne <code>None</code> daala, consumer ne nahi dekha — kya hoga?</td><td>Consumer hamesha ke liye <code>q.get()</code> pe atka rahega — signal hamesha bhejo</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 65 (Class End, Bina Help Ke) — 5 marks</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:38%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>GIL kya hai? (2 marks)</td><td>CPython interpreter ka ek lock (mutex) jo ek waqt pe sirf ek thread ko Python bytecode execute karne deta hai.</td></tr>
+      <tr><td>2</td><td>GIL ke bawajood threads se speedup kab aur kyu milta hai? (1 mark)</td><td>I/O-bound tasks pe — network/disk/sleep ke waqt thread GIL release karta hai, doosra thread tab chal leta hai.</td></tr>
+      <tr><td>3</td><td>CPU-bound task ke liye best model kaunsa hai aur kyu? (1 mark)</td><td>Multiprocessing — har process ka apna GIL aur apna CPU core hota hai, isliye real parallel speedup milta hai.</td></tr>
+      <tr><td>4</td><td>Producer-Consumer pattern mein queue ka role kya hai? (1 mark)</td><td>Producer aur consumer ko decouple karta hai — dono apni speed pe chalte hain; queue thread-safe hai aur full/empty pe dono ko safely block karti hai.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Question — Solution (Teacher Reference)</h3>
+    <pre class="src"># Q: Decision framework se solve karo (har case mein model ka naam + 1 line reason):
+# (a) 200 CSV files parse karna (CPU-heavy parsing)
+# (b) 5000 webhook URLs ko ping karna (har ek 0.5s wait)
+# (c) Ek shared log file mein 10 threads se likhna
+# (d) Ek API se data fetch karke uspe heavy ML prediction chalana
+
+# Answers:
+# (a) multiprocessing/ProcessPoolExecutor — CPU-bound, cores chahiye
+# (b) asyncio + Semaphore — I/O-bound, bahut saare connections, async libs use karo
+# (c) threading + Lock (ya Queue) — shared resource pe concurrent write protect karo
+# (d) Combo — asyncio se fetch (I/O), ProcessPoolExecutor se prediction (CPU);
+#     loop.run_in_executor(process_pool, predict, data) se CPU kaam alag pool mein</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Teeno models ka <b>benchmark report</b> banao: ek CPU-bound function (10M loop) ko — sequential, 4 threads, 4 processes — teeno se chalao. Ek table banao: model, time, speedup. Apne laptop ke cores ka number bhi likho.</li>
+      <li>Producer-Consumer extend karo: <b>2 consumers</b> rakho aur <code>queue.Queue</code> se 20 orders process karo. Har consumer ka naam print karwao — dekho kaam kaise bat jata hai.</li>
+      <li>Ek "web scraper simulator" likho: 10 URLs (sleep se simulate), ThreadPoolExecutor(5) se fetch karo, aur ek shared <code>dict</code> mein results daalo — <b>Lock ke saath</b>. Phir Lock hat kar dekho — kabhi kabhi data missing hota hai? Analysis likho.</li>
+      <li>Decision framework ko apni notebook mein ek <b>flowchart</b> ki tarah draw karo: "Kaam wait ka hai ya calculation ka?" se shuru ho kar har branch pe model ka naam.</li>
+      <li><b>Bonus (challenging):</b> Phase 12 ka ek-page cheat sheet banao — teeno models ka syntax, kab use kare, common mistakes (race condition, blocking calls, missing <code>__main__</code> guard, deadlock). Ye interview revision ka document hoga.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Hints (Teacher Reference)</h3>
+    <pre class="src"># Q3 ka core — shared dict + Lock:
+import threading
+from concurrent.futures import ThreadPoolExecutor
+
+results = {}
+results_lock = threading.Lock()
+
+def fetch(url_id):
+    time.sleep(0.5)                    # network simulate
+    data = f"data-{url_id}"
+    with results_lock:                 # bina is ke dict update race hai
+        results[url_id] = data
+
+with ThreadPoolExecutor(max_workers=5) as pool:
+    pool.map(fetch, range(10))
+print(results)
+
+# Q1 ki table ka sample (numbers tumhare laptop pe alag honge):
+# Sequential: 0.86 sec (1.00x) | 4 threads: 0.80 sec (1.07x) | 4 processes: 0.34 sec (2.5x)</pre>
+    <div class="tip">Bonus cheat sheet class mein share karo — best wala agle batch mein reference banao. Jo student khud apne words mein likhta hai, wo concept kabhi nahi bhoolta.</div>
+  </div>
+
+
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Demo 1 aur Demo 2 back-to-back chalao, beech mein ruk mat jao — contrast hi lesson hai. "Same threads, alag result" ye punchline dono ke baad bolo.</div>
+  <div class="tip"><b>2.</b> GIL ko "mic" analogy se hi sikhao, "lock" jargon se nahi — mic wali kahani 6 mahine baad bhi yaad rahegi.</div>
+  <div class="tip"><b>3.</b> Decision framework ka flowchart student se KHUD banwao — tum sirf situations do, wo model chune. Galat chune toh wahi best learning moment hai.</div>
+  <div class="tip"><b>4.</b> Producer-Consumer demo mein producer ki speed badal kar (0.1 → 0.05) dobara chalao — queue full hone pe producer ka block hona output mein dikh jayega.</div>
+  <div class="tip"><b>5.</b> Phase 12 khatam hote hi 3 students se bulwao ki wo apne project mein kaunsa model use karenge aur kyu — real project se link hone pe concepts permanent ho jaate hain.</div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>GIL wala CPU-bound demo khud chala kar no-speedup dekha</span></label>
+    <label><input type="checkbox" data-id="c2"><span>I/O-bound demo mein threads ka real speedup (4x) verify kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Multiprocessing se CPU-bound kaam 3x+ speedup karke dikhaya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Producer-Consumer pattern <code>queue.Queue</code> se likha</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Decision framework apni notebook mein banaya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student test aur homework complete kiya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day64.html"><span class="dir">← PREV</span>Day 64: Async in Practice — aiohttp</a>
+    <a href="day66.html"><span class="dir">NEXT →</span>Day 66: unittest — Test Cases, Assertions</a>
+  </div>
+
+  <footer>🐍 PyHero • Python Course • Day 65 of 90</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d65-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

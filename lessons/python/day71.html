@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 71 — SQLite from Python — sqlite3, CRUD Operations | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day71.html">Day 71</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 71 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 71</div>
+    <h1>SQLite from Python — sqlite3, CRUD Operations 🗄️</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍💻 Intermediate (Phase 14 start)</span>
+      <span class="chip">🎯 Database banao + CRUD master karo</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Database kya hai? SQLite vs MySQL</td><td>Discussion</td></tr>
+    <tr><td>10–20 min</td><td><code>sqlite3</code> connect, cursor, commit</td><td>Live coding</td></tr>
+    <tr><td>20–35 min</td><td>CREATE TABLE + INSERT (Create)</td><td>Board + Code</td></tr>
+    <tr><td>35–50 min</td><td>SELECT, fetchone/fetchall (Read)</td><td>Live coding</td></tr>
+    <tr><td>50–65 min</td><td>UPDATE + DELETE + rowcount</td><td>Live coding</td></tr>
+    <tr><td>65–80 min</td><td>Parameterized queries + SQL Injection</td><td>Board + Code</td></tr>
+    <tr><td>80–90 min</td><td>Mini CRUD App + Student Test</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Database kya hai? 🗄️</h3>
+    <div class="speak">"Ab tak tumhara data kahan rehta tha? Variables mein — program band, data gaya. Files mein — thoda better, lekin 10,000 students ka record Excel jaisi file mein dhoondhna? Dukh dene wala kaam hai. Database ek <b>organized almari</b> hai — data shelves mein saaf-suthra rakha jata hai, aur usse poochne ki language hai SQL."</div>
+    <p><b>Analogy:</b> File = ek bada doodle jisme sab kuch likha hai. Database = library — har book apni shelf pe, aur librarian (SQL) second mein book nikal deta hai: <i>"class 12 ke top 5 students lao"</i>.</p>
+    <p>👉 Aaj hum <b>SQLite</b> use karenge — poora database ek single file mein. Koi server nahi, koi setup nahi. Python ke andar hi built-in hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: SQLite vs MySQL — kab kya? ⚖️</h3>
+    <div class="speak">"SQLite ek <b>tiffin box</b> hai — apna khana, apne saath, kahin bhi kholo. MySQL ek <b>hotel ki badi rasoi</b> hai — bahut log ek saath khana mangte hain, toh server chahiye."</div>
+    <ul>
+      <li><b>SQLite:</b> learning, mobile apps, small tools, prototypes — file based, zero setup</li>
+      <li><b>MySQL/PostgreSQL:</b> websites, multi-user apps, production servers</li>
+      <li>SQL syntax dono mein <b>90% same</b> hai — SQLite seekh lo, baaki easily shift ho jaoge</li>
+    </ul>
+    <div class="tip">💡 Python mein <code>sqlite3</code> module standard library ka part hai — <code>pip install</code> ki zaroorat nahi.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Connection aur Cursor — Manager aur Chaprasi 😄</h3>
+    <div class="speak">"<code>connect()</code> database ka <b>darwaza</b> kholta hai. Cursor wo <b>chaprasi</b> hai jo darwaze ke andar jaake aapke orders execute karta hai. Aap cursor ko SQL bhejte ho, cursor database se result wapas laata hai."</div>
+    <p>Teen steps yaad rakho — <b>Connect → Cursor → Commit</b>:</p>
+    <ul>
+      <li><code>conn = sqlite3.connect("school.db")</code> — file se connection (file na ho toh <b>ban jati hai</b>)</li>
+      <li><code>cur = conn.cursor()</code> — commands bhejne ka object</li>
+      <li><code>conn.commit()</code> — changes <b>save</b> karo (warna data memory mein hi rehta hai!)</li>
+    </ul>
+    <div class="warn">⚠️ Sabse common beginner mistake: INSERT kiya, commit nahi kiya, program band kiya — data gayab! Commit = save button.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: CRUD — Database ki Chaar Kriyein 🔄</h3>
+    <div class="speak">"CRUD matlab Create, Read, Update, Delete. Jaise WhatsApp pe: naya chat banao (Create), chats padho (Read), message edit karo (Update), message delete karo (Delete). Har app jo tum use karte ho, andar yahi chaar kaam ho rahe hain."</div>
+    <table>
+      <tr><th>CRUD</th><th>SQL Command</th><th>Example</th></tr>
+      <tr><td><b>C</b>reate</td><td><code>INSERT</code></td><td>naya student add karo</td></tr>
+      <tr><td><b>R</b>ead</td><td><code>SELECT</code></td><td>saare students dikhao</td></tr>
+      <tr><td><b>U</b>pdate</td><td><code>UPDATE</code></td><td>Kabir ke marks badlo</td></tr>
+      <tr><td><b>D</b>elete</td><td><code>DELETE</code></td><td>Diya ka record hatao</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Placeholder <code>?</code> — Aaj ka WOW + Security Moment 🛡️</h3>
+    <p>Ye khud student se karwao — pehle galat tareeka:</p>
+    <pre class="src">name = "x' OR '1'='1"
+query = "SELECT * FROM users WHERE name = '" + name + "'"
+cur.execute(query)   # poori table leak ho gayi!</pre>
+    <div class="speak">"Ye hai <b>SQL Injection</b> — duniya ki sabse purani aur sabse khatarnak hacking tricks mein se ek. User ne quotes ke jaadu se aapki query hi badal di. Ilaaj simple hai: string jodna band karo, aur <code>?</code> placeholder use karo. SQLite khud value ko <b>safe daalna</b> sambhal lega."</div>
+    <pre class="src">cur.execute("SELECT * FROM users WHERE name = ?", (name,))  # ✅ safe</pre>
+    <div class="tip">💡 Placeholder <code>?</code> ko <b>parameterized query</b> kehte hain. Value tuple mein pass hoti hai — ek element wale tuple ka comma yaad rakho: <code>(name,)</code>.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: fetchone vs fetchall vs fetchmany</h3>
+    <ul>
+      <li><code>fetchone()</code> — ek row (tuple) ya <code>None</code> — "ek samosa do"</li>
+      <li><code>fetchall()</code> — saari rows ki list — "poori plate do"</li>
+      <li><code>fetchmany(5)</code> — jitni maango — "5 samose do"</li>
+    </ul>
+    <p>Row ek <b>tuple</b> hoti hai: <code>(1, 'Aarav', 85)</code> — index se ya loop se access karo.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Database:</b> An organized collection of structured data stored electronically.</li>
+      <li><b>SQLite:</b> A lightweight, serverless, file-based relational database built into Python.</li>
+      <li><b>Cursor:</b> An object used to execute SQL commands and fetch results.</li>
+      <li><b>CRUD:</b> Create, Read, Update, Delete — the four basic database operations.</li>
+      <li><b>SQL Injection:</b> An attack where malicious SQL is inserted through user input.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. sqlite3 Workflow Diagram (board pe banao)</h3>
+    <pre class="src">Python Program                    school.db (file)
+┌──────────────┐   connect()      ┌──────────────┐
+│   sqlite3    │ ───────────────► │   DATABASE   │
+│              │   cursor()       │   (tables)   │
+│  cur.execute │ ───────────────► │              │
+│  ("SQL...")  │ ◄─────────────── │    rows      │
+│              │   fetchall()     │              │
+│  conn.commit │ ─── SAVE ──────► │              │
+└──────────────┘                  └──────────────┘</pre>
+    <p>Flow yaad rakho: <b>connect → cursor → execute → (fetch) → commit → close</b></p>
+  </div>
+
+  <div class="card">
+    <h3>C. SQL Commands Cheat Sheet</h3>
+    <table>
+      <tr><th>Command</th><th>Kya karta hai</th><th>Example</th></tr>
+      <tr><td><code>CREATE TABLE</code></td><td>Nayi table banao</td><td><code>CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, marks INTEGER)</code></td></tr>
+      <tr><td><code>INSERT INTO</code></td><td>Naya row daalo</td><td><code>INSERT INTO students (name, marks) VALUES (?, ?)</code></td></tr>
+      <tr><td><code>SELECT</code></td><td>Rows padho</td><td><code>SELECT * FROM students WHERE marks &gt; 80</code></td></tr>
+      <tr><td><code>UPDATE</code></td><td>Row badlo</td><td><code>UPDATE students SET marks = ? WHERE name = ?</code></td></tr>
+      <tr><td><code>DELETE</code></td><td>Row hatao</td><td><code>DELETE FROM students WHERE id = ?</code></td></tr>
+    </table>
+    <div class="warn">⚠️ <code>UPDATE</code> ya <code>DELETE</code> mein <code>WHERE</code> bhool gaye toh <b>poori table badal/purge ho jayegi</b>. Pehle WHERE likhne ki aadat banao.</div>
+  </div>
+
+  <div class="card">
+    <h3>D. Common SQLite Data Types</h3>
+    <table>
+      <tr><th>Type</th><th>Kab use karein</th><th>Example</th></tr>
+      <tr><td><code>INTEGER</code></td><td>poorne numbers, id, marks</td><td><code>85</code></td></tr>
+      <tr><td><code>TEXT</code></td><td>strings, naam, address</td><td><code>'Aarav'</code></td></tr>
+      <tr><td><code>REAL</code></td><td>decimal numbers</td><td><code>85.5</code></td></tr>
+      <tr><td><code>NULL</code></td><td>value absent hai</td><td><code>NULL</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — har demo pichle wale pe banta hai:</p>
+
+  <div class="card"><h3>Demo 1 – Database Banao aur Data Daalo (Create)</h3>
+    <pre class="src">import sqlite3
+
+conn = sqlite3.connect("school.db")        # file ban jayegi
+cur = conn.cursor()
+
+cur.execute("""CREATE TABLE IF NOT EXISTS students (
+    id INTEGER PRIMARY KEY,
+    name TEXT,
+    marks INTEGER
+)""")
+
+cur.execute("INSERT INTO students (name, marks) VALUES (?, ?)", ("Aarav", 85))
+cur.execute("INSERT INTO students (name, marks) VALUES (?, ?)", ("Diya", 92))
+conn.commit()
+
+print("Rows inserted:", cur.rowcount)
+conn.close()</pre>
+    <div class="out">Rows inserted: 1</div>
+    <p><b>Note:</b> <code>rowcount</code> last execute ki baat batata hai. <code>IF NOT EXISTS</code> se dobara run karne pe error nahi aayega. Folder mein <code>school.db</code> file dikh jayegi — wahi hamara poora database hai!</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Data Padho (Read)</h3>
+    <pre class="src">import sqlite3
+
+conn = sqlite3.connect("school.db")
+cur = conn.cursor()
+
+cur.execute("SELECT * FROM students")
+rows = cur.fetchall()
+for row in rows:
+    print(row)
+
+conn.close()</pre>
+    <div class="out">(1, 'Aarav', 85)<br>(2, 'Diya', 92)</div>
+    <p><b>Chalao aur dikhao:</b> program do baar run karo — data har baar wahi milega, kyunki commit se data file mein <b>permanent</b> ho gaya.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Safe Search + SQL Injection (jaan boojh ke karwao)</h3>
+    <pre class="src">import sqlite3
+
+conn = sqlite3.connect("users.db")
+cur = conn.cursor()
+cur.execute("CREATE TABLE IF NOT EXISTS users (name TEXT, pass TEXT)")
+cur.execute("INSERT INTO users VALUES ('admin', 's3cret')")
+conn.commit()
+
+# ❌ Galat tareeka — string jodna
+user_input = "x' OR '1'='1"
+bad_query = "SELECT * FROM users WHERE name = '" + user_input + "'"
+cur.execute(bad_query)
+print("Bad query leaked rows:", len(cur.fetchall()))
+
+# ✅ Sahi tareeka — placeholder
+cur.execute("SELECT * FROM users WHERE name = ?", ("admin",))
+print("Safe lookup:", cur.fetchone())
+
+conn.close()</pre>
+    <div class="out">Bad query leaked rows: 1<br>Safe lookup: ('admin', 's3cret')</div>
+    <div class="speak">"Dekha? Bina password jaane poora row nikal aaya. Hacker aisa input bhejta hai. Ab se rule yaad rakho — <b>user input SQL mein kabhi directly nahi jayega, hamesha <code>?</code> se jayega.</b>"</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Update aur Delete</h3>
+    <pre class="src">import sqlite3
+
+conn = sqlite3.connect("school2.db")
+cur = conn.cursor()
+cur.execute("CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, marks INTEGER)")
+cur.executemany("INSERT INTO students (name, marks) VALUES (?, ?)",
+                [("Aarav", 85), ("Diya", 92), ("Kabir", 78)])
+conn.commit()
+
+cur.execute("UPDATE students SET marks = ? WHERE name = ?", (95, "Kabir"))
+print("Updated rows:", cur.rowcount)
+
+cur.execute("DELETE FROM students WHERE name = ?", ("Diya",))
+print("Deleted rows:", cur.rowcount)
+
+cur.execute("SELECT * FROM students")
+for row in cur.fetchall():
+    print(row)
+
+conn.close()</pre>
+    <div class="out">Updated rows: 1<br>Deleted rows: 1<br>(1, 'Aarav', 85)<br>(3, 'Kabir', 95)</div>
+    <p><b>Note:</b> <code>executemany()</code> ek saath kai rows daalta hai — list of tuples leta hai. Kabir ka id <b>3</b> hi raha — SQLite ids kabhi recycle nahi karta.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Mini CRUD App (functions ke saath)</h3>
+    <pre class="src">import sqlite3
+
+def add_student(cur, name, marks):
+    cur.execute("INSERT INTO students (name, marks) VALUES (?, ?)", (name, marks))
+
+def get_all(cur):
+    cur.execute("SELECT * FROM students")
+    return cur.fetchall()
+
+def topper(cur):
+    cur.execute("SELECT name, MAX(marks) FROM students")
+    return cur.fetchone()
+
+conn = sqlite3.connect(":memory:")   # temporary database
+cur = conn.cursor()
+cur.execute("CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, marks INTEGER)")
+
+add_student(cur, "Aarav", 85)
+add_student(cur, "Diya", 92)
+add_student(cur, "Kabir", 78)
+conn.commit()
+
+for s in get_all(cur):
+    print(s)
+print("Topper:", topper(cur))
+cur.execute("SELECT AVG(marks) FROM students")
+print("Average:", round(cur.fetchone()[0], 2))
+conn.close()</pre>
+    <div class="out">(1, 'Aarav', 85)<br>(2, 'Diya', 92)<br>(3, 'Kabir', 78)<br>Topper: ('Diya', 92)<br>Average: 85.0</div>
+    <div class="tip">💡 <code>":memory:"</code> = database RAM mein banta hai, file nahi — testing ke liye perfect. <code>AVG()</code>, <code>MAX()</code>, <code>COUNT()</code> jaise aggregate functions SQL ke andar hi tez chalte hain.</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>commit() na karein toh kya hoga?</td><td>Changes file mein save nahi honge — program band hote hi data gayab</td></tr>
+      <tr><td>2</td><td>sqlite3 install karna padta hai?</td><td>Nahi — Python ki standard library mein built-in hai</td></tr>
+      <tr><td>3</td><td>fetchone() empty result pe kya deta hai?</td><td><code>None</code> — isliye check karna: <code>if row is not None:</code></td></tr>
+      <tr><td>4</td><td>Placeholder <code>?</code> kyu use karein?</td><td>SQL Injection se bachne ke liye — SQLite values ko safely escape karta hai</td></tr>
+      <tr><td>5</td><td>PRIMARY KEY ka kya kaam hai?</td><td>Har row ki unique pehchaan — duplicate nahi ho sakta, auto-increment hota hai</td></tr>
+      <tr><td>6</td><td>school.db file delete kar di toh?</td><td>Next run pe <code>CREATE TABLE IF NOT EXISTS</code> se fresh database ban jayega — purana data chala gaya</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>cur.execute("SELECT COUNT(*) FROM students")</code> → <code>cur.fetchone()</code></td><td><code>(3,)</code> — aggregate bhi tuple hi deta hai</td></tr>
+      <tr><td><code>conn = sqlite3.connect("new.db")</code> — new.db exist nahi karta</td><td>Error nahi — <b>nayi file ban jati hai</b></td></tr>
+      <tr><td><code>cur.execute("SELECT * FROM students WHERE marks &gt; 90")</code> pe 0 rows</td><td><code>fetchall()</code> → <code>[]</code> (empty list, error nahi)</td></tr>
+      <tr><td><code>cur.execute("SELECT * FROM students WHERE name = ?", ("Aarav",))</code> — comma hata diya</td><td><code>ProgrammingError</code> — single value bhi tuple honi chahiye</td></tr>
+      <tr><td>Do baar <code>INSERT</code> same PRIMARY KEY ke saath</td><td><code>IntegrityError</code> — duplicate id allowed nahi</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>cur.execute("SELECT * FROM studnts")</code></td><td><code>OperationalError: no such table</code> — spelling check karo</td></tr>
+      <tr><td>INSERT ke baad seedha SELECT, commit beech mein nahi</td><td>Same connection mein dikhega, lekin doosre program ko nahi — <b>commit() zaroori</b></td></tr>
+      <tr><td><code>cur.execute("SELECT * FROM students WHERE name = " + name)</code></td><td>SQL Injection risk + quote error — placeholder <code>?</code> use karo</td></tr>
+      <tr><td><code>row[3]</code> jab table mein sirf 3 columns hain</td><td><code>IndexError</code> — tuple index 0 se start hota hai, 3rd column = <code>row[2]</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 71 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is SQLite?</td><td>A lightweight, serverless, file-based relational database that is built into Python via the sqlite3 module.</td></tr>
+      <tr><td>2</td><td>What does CRUD stand for?</td><td>Create, Read, Update, Delete — implemented via INSERT, SELECT, UPDATE, DELETE.</td></tr>
+      <tr><td>3</td><td>What is the role of commit()?</td><td>It permanently saves pending changes to the database file; without it, changes are lost when the program ends.</td></tr>
+      <tr><td>4</td><td>Why use ? placeholders?</td><td>To pass user input safely — prevents SQL Injection attacks.</td></tr>
+      <tr><td>5</td><td>Difference between fetchone() and fetchall()?</td><td>fetchone() returns a single row (or None); fetchall() returns a list of all remaining rows.</td></tr>
+      <tr><td>6</td><td>What is SQL Injection?</td><td>An attack where malicious SQL is injected through unsanitized user input to manipulate a query.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: "products" table (id, name, price) banao, 3 products daalo
+import sqlite3
+conn = sqlite3.connect("shop.db")
+cur = conn.cursor()
+cur.execute("CREATE TABLE IF NOT EXISTS products (id INTEGER PRIMARY KEY, name TEXT, price REAL)")
+cur.executemany("INSERT INTO products (name, price) VALUES (?, ?)",
+                [("Pen", 10.0), ("Notebook", 45.5), ("Pencil", 5.0)])
+conn.commit()
+
+# Q2: Saare products print karo
+cur.execute("SELECT * FROM products")
+for row in cur.fetchall():
+    print(row)
+
+# Q3: Notebook ka price 50.0 update karo
+cur.execute("UPDATE products SET price = ? WHERE name = ?", (50.0, "Notebook"))
+conn.commit()
+
+# Q4: Pencil delete karo
+cur.execute("DELETE FROM products WHERE name = ?", ("Pencil",))
+conn.commit()
+
+# Q5: 20 se mehnge products ka naam aur price
+cur.execute("SELECT name, price FROM products WHERE price &gt; ?", (20,))
+print(cur.fetchall())
+conn.close()</pre>
+    <div class="out">(1, 'Pen', 10.0)<br>(2, 'Notebook', 45.5)<br>(3, 'Pencil', 5.0)<br>...update/delete ke baad:<br>[('Notebook', 50.0)]</div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek <b>contacts.db</b> banao jisme <code>contacts</code> table ho (id, name, phone) — 5 contacts INSERT karo aur sab print karo.</li>
+      <li>Program likho jo user se naam le aur us contact ko <b>parameterized query</b> se search karke dikhaye (na mile toh "Not found").</li>
+      <li><code>library</code> table (id, title, author, year) banao, 4 books daalo, aur <b>year 2000 ke baad</b> wali books SELECT karo.</li>
+      <li>Ek function <code>delete_student(cur, student_id)</code> likho jo id se record delete kare aur deleted rows ka count print kare.</li>
+      <li><b>Bonus (challenging):</b> Menu-driven CRUD app banao — loop mein user se poocho: 1) Add 2) View 3) Update 4) Delete 5) Exit. Har option ka kaam functions se karo. Exit pe <code>conn.close()</code> zaroor karo.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Hints (Teacher Reference)</h3>
+    <pre class="src"># Q2 ka core logic:
+name = input("Search name: ")
+cur.execute("SELECT * FROM contacts WHERE name = ?", (name,))
+row = cur.fetchone()
+if row is None:
+    print("Not found")
+else:
+    print(row)
+
+# Bonus app ka skeleton:
+while True:
+    choice = input("1-Add 2-View 3-Update 4-Delete 5-Exit: ")
+    if choice == "1":
+        add_student(cur, input("Name: "), int(input("Marks: ")))
+        conn.commit()
+    elif choice == "2":
+        for s in get_all(cur):
+            print(s)
+    elif choice == "5":
+        break
+conn.close()</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Database concepts (SQLite vs MySQL) samjhe aur explain kiye</span></label>
+    <label><input type="checkbox" data-id="c2"><span>school.db banaya aur usme INSERT + commit kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>SELECT, fetchone aur fetchall ka demo khud likha</span></label>
+    <label><input type="checkbox" data-id="c4"><span>UPDATE aur DELETE WHERE clause ke saath karke dikhaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>SQL Injection demo dekha aur ? placeholder se fix kiya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Mini CRUD app functions ke saath chalaya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> commit() wali mistake sabse pehle khud karke dikhao — data gayab hone ka dard hi sikhata hai ki commit = save button.</div>
+  <div class="tip"><b>2.</b> Injection demo mein student se poocho: "tumhara bank app agar aise likha ho toh kya hoga?" — security ab abstract nahi rahegi.</div>
+  <div class="tip"><b>3.</b> Har SQL chalane se pehle WHERE check karwao — "UPDATE mein WHERE hatado toh kya hoga?" sab ke saamne karke dikhao (test db pe!).</div>
+  <div class="tip"><b>4.</b> :memory: ka use samjhao — test likhne mein kaam aayega (Day 66-67 yaad dilao).</div>
+  <div class="tip"><b>5.</b> Kal CSV/JSON padhenge — bolo ke soch ke aayein: "database aur file mein data rakhna — kab kya better?"</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day70.html"><span class="dir">← PREV</span>Day 70: Logging, Code Style aur Linters</a>
+    <a href="day72.html"><span class="dir">NEXT →</span>Day 72: CSV, JSON aur Data Pipelines</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 71 of 90 • Kal "Bro Python Day 72" bolna 🔥</footer>
+</div>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d71-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

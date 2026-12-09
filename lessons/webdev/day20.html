@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 20 — ES6 Modules + Project : Todo App with localStorage | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day20.html">Day 20</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 20 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 20</div>
+    <h1>ES6 Modules + Project: Todo App with localStorage</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30–45 min</span>
+      <span class="chip">🧑‍🎓 Intermediate (Day 16-19 sab lagenge)</span>
+      <span class="chip">🎯 Code ko files mein baantna + Phase 3 ka capstone project</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Ek file mein 500 lines — problem kya hai?</td><td>Discussion</td></tr>
+    <tr><td>10–30 min</td><td><code>export</code> aur <code>import</code> — named + default</td><td>Live coding</td></tr>
+    <tr><td>30–40 min</td><td>Live Server + <code>type="module"</code> setup</td><td>Live setup</td></tr>
+    <tr><td>40–50 min</td><td>Todo App plan — features, files, state shape</td><td>Board planning</td></tr>
+    <tr><td>50–85 min</td><td>Todo App build — modules + localStorage + DOM</td><td>Guided project</td></tr>
+    <tr><td>85–90 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Ek File Ki Bimari 🧳</h3>
+    <div class="speak">"Ab tak humara saara JavaScript ek hi <code>script.js</code> mein tha. 50 lines theek hai. Lekin socho 500 lines — quiz ka logic, calculator ka logic, weather ka logic, sab ek jagah. Ye ek <b>bhada hua suitcase</b> hai jisme sab kuch ek saath pda hai — kuch dhoondhna ho toh poora khali karna padta hai. Modules ka matlab: alag-alag <b>tiffin boxes</b> — sabzi ek mein, roti ek mein, mithai ek mein. Jo chahiye wahi kholo."</div>
+    <p>Modules ke 3 fayde board pe likhwao: <b>1)</b> code dhoondhna aasan, <b>2)</b> ek file ka bug doosre ko nahi todta, <b>3)</b> same code multiple projects mein reuse.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: export / import — Dukaan aur Customer 🏪</h3>
+    <div class="speak">"Har module ek chhoti dukaan hai. <code>export</code> matlab dukaan ke counter pe saaman rakhna — 'ye milega'. <code>import</code> matlab customer aake mangwana. Do tarike hain: <b>named export</b> — counter pe naam ke tag ke saath saaman, ek se zyada items bech sakta hai. Aur <b>default export</b> — dukaan ki main dish, ek hi hoti hai, naam bina pooche mil jaati hai."</div>
+    <p>Rule of thumb yaad karwao: utility file (jisme kai helper functions ho) se <b>named exports</b>; ek file = ek main cheez (jaise ek class) ho toh <b>default export</b>. Dono ek file mein bhi ho sakte hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: type="module" — Naya Driving License 🪪</h3>
+    <div class="speak">"Browser ko batana padta hai ki ye normal script nahi, module hai — HTML mein <code>&lt;script type="module"&gt;</code> likhoge. Aur ek zaroori baat: modules <b>file:// se nahi chalte</b> — double click karke HTML khologe toh CORS error aayega. Live Server (VS Code extension) ya kisi local server se chalana padega. Ye setup aaj pehla kaam hoga — pehle server chalu, phir code."</div>
+    <div class="warn">⚠️ <code>Access to script at 'file:///...' from origin 'null' has been blocked by CORS policy</code> — ye error dikhe toh code galat nahi hai, server missing hai. Ye error students ko sabse zyada daraata hai — pehle hi bata do.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Project Plan — Blueprint Pehle, Imaad Baad Mein 📐</h3>
+    <div class="speak">"Aaj Phase 3 ka capstone hai — <b>Todo App with localStorage</b>. Pehle blueprint, phir coding. Har developer yahi karta hai: pehle features list, phir data ka shape, phir files ka plan, phir code. Code pehle likhne wale log do baar likhte hain."</div>
+    <p>Board pe ye plan likhwao:</p>
+    <ul>
+      <li><b>Features:</b> task add karo, list dikhao, complete toggle karo, delete karo, refresh ke baad sab yaad rahe</li>
+      <li><b>State shape:</b> ek array of objects — <code>{ id, text, done }</code></li>
+      <li><b>Files:</b> <code>storage.js</code> (save/load), <code>ui.js</code> (DOM render), <code>app.js</code> (logic + events), <code>index.html</code></li>
+      <li><b>Pattern:</b> Day 19 wala Load → Update → Save har action pe</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Build Order — Roti, Phir Sabzi 🍞</h3>
+    <div class="speak">"Coding ka order bhi plan hota hai. Pehle <code>storage.js</code> — sabse chhota, sabse independent. Phir <code>ui.js</code> — render karna. Phir <code>app.js</code> — dono ko jodna. Kyun ye order? Kyunki har naya file pichle ready cheez pe khada hota hai — jaise pehle roti sekho, phir sabzi. Agar sab ek saath likhoge toh 5 jagah error honge aur koi pata nahi kahan se shuru karein."</div>
+    <p>Har file complete hone pe ek baar chala ke test karna <b>compulsory</b> — "chhote steps, har step pe green signal."</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Debugging Modules — Error Padhna Seekho 🔎</h3>
+    <div class="speak">"Modules mein teen classic errors aayenge — teeno ko pehchano. <b>'does not provide an export named'</b> — matlab tumne import kiya par export bhool gaye, ya naam galat likha. <b>'Unexpected token'</b> HTML mein — matlab <code>type="module"</code> miss ho gaya. <b>CORS/null origin</b> — matlab server nahi chal raha. Console pehli jagah dekhna hai, code badalna doosri."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Module:</b> A separate JavaScript file that exports some values and imports others; each file has its own scope.</li>
+      <li><b>Named Export:</b> <code>export const x = ...</code> — import with the same name in curly braces; many per file.</li>
+      <li><b>Default Export:</b> <code>export default ...</code> — one per file; import without curly braces, any name.</li>
+      <li><b>Module Scope:</b> Variables inside a module are private until exported.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Syntax Reference</h3>
+    <pre class="src">// storage.js
+export const VERSION = "1.0";              // named export
+export function load() { ... }             // named export
+export default class Store { ... }         // default export
+
+// app.js
+import Store, { VERSION, load } from "./storage.js";  // default + named ek saath</pre>
+    <table>
+      <tr><th>Export type</th><th>Export likhna</th><th>Import likhna</th></tr>
+      <tr><td>Named</td><td><code>export const add = ...</code></td><td><code>import { add } from "./math.js"</code></td></tr>
+      <tr><td>Default</td><td><code>export default add</code></td><td><code>import add from "./math.js"</code></td></tr>
+      <tr><td>Rename</td><td>—</td><td><code>import { add as sum } from "./math.js"</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Todo App Architecture (naksha)</h3>
+    <pre class="src">index.html
+  └── js/
+      ├── storage.js   → STORAGE_KEY, loadTodos(), saveTodos()
+      ├── ui.js        → renderTodos(), clearInput()
+      └── app.js       → todos array, add/delete/toggle handlers
+
+Data flow (har action pe):
+  user action → todos array update → saveTodos() → renderTodos()</pre>
+    <p>👉 Ek hi rule: <b>UI hamesha todos array se render hota hai</b> — DOM ko kabhi manually "theek" nahi karenge, state badlenge aur render dubara chalayenge. Yahi modern framework (React) ka core idea hai.</p>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Sab demos Live Server se chalao — file:// pe modules kaam nahi karte:</p>
+
+  <div class="card"><h3>Demo 1 – Pehla module: math.js + app.js</h3>
+    <pre class="src">// 📄 math.js
+export const add = (a, b) =&gt; a + b;
+export const PI = 3.14159;
+export default (n) =&gt; n * n;   // default: square function
+
+// 📄 app.html ke script tag mein (type="module")
+import square, { add, PI } from "./math.js";
+console.log(add(2, 3));
+console.log(`Circumference of r=2: ${(2 * PI * 2).toFixed(2)}`);
+console.log(square(9));</pre>
+    <div class="out">5<br>Circumference of r=2: 12.57<br>81</div>
+    <p>👉 Default import ka naam tumne khud diya (<code>square</code>) — named import ka naam file jaisa hi hai. Ye farak board pe dobara dikhao.</p>
+    <div class="warn">⚠️ <code>import square from "./math.js"</code> mein <code>square</code> naam kuch bhi ho sakta hai — kyunki default export naam ke saath nahi jaata. Lekin named import ka naam match hona <b>zaroori</b> hai.</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – storage.js: chhota, test ho gaya, aage badho</h3>
+    <pre class="src">// 📄 storage.js
+const STORAGE_KEY = "pyhero-todos";
+
+export function loadTodos() {
+  return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+}
+
+export function saveTodos(todos) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+}
+
+// 📄 app.js — pehla test
+import { loadTodos, saveTodos } from "./storage.js";
+console.log("Loaded:", loadTodos());
+saveTodos([{ id: 1, text: "Test todo", done: false }]);
+console.log("After save:", loadTodos());</pre>
+    <div class="out">Loaded: []<br>After save: [{id: 1, text: 'Test todo', done: false}]</div>
+    <p>👉 Ye file hi Todo App ka dil hai — Day 19 ka poora JSON pattern 10 lines mein.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – ui.js: render function</h3>
+    <pre class="src">// 📄 ui.js
+export function renderTodos(todos) {
+  const list = document.getElementById("todo-list");
+  list.innerHTML = "";
+
+  todos.forEach((todo) =&gt; {
+    const li = document.createElement("li");
+    li.className = todo.done ? "done" : "";
+    li.innerHTML = `
+      &lt;span class="text"&gt;${todo.text}&lt;/span&gt;
+      &lt;button class="toggle" data-id="${todo.id}"&gt;✓&lt;/button&gt;
+      &lt;button class="delete" data-id="${todo.id}"&gt;✕&lt;/button&gt;`;
+    list.appendChild(li);
+  });
+
+  document.getElementById("count").textContent =
+    `${todos.filter(t =&gt; !t.done).length} pending`;
+}</pre>
+    <div class="out">• Buy milk [✓] [✕]<br>• Finish homework [✓] [✕]<br>2 pending</div>
+    <p>👉 <code>data-id</code> attribute — button se todo ka pata lagane ka standard tarika. Event delegation Day 15 se yaad ho toh connect karo.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – app.js: poora app jodna (final build)</h3>
+    <pre class="src">// 📄 app.js
+import { loadTodos, saveTodos } from "./storage.js";
+import { renderTodos } from "./ui.js";
+
+let todos = loadTodos();                    // LOAD
+
+function refresh() {
+  saveTodos(todos);                         // SAVE
+  renderTodos(todos);                       // UI
+}
+
+document.getElementById("add-btn").addEventListener("click", () =&gt; {
+  const input = document.getElementById("todo-input");
+  const text = input.value.trim();
+  if (!text) return;
+  todos.push({ id: Date.now(), text, done: false });  // UPDATE
+  input.value = "";
+  refresh();
+});
+
+document.getElementById("todo-list").addEventListener("click", (e) =&gt; {
+  const id = Number(e.target.dataset.id);
+  if (!id) return;
+  if (e.target.classList.contains("toggle")) {
+    todos = todos.map(t =&gt; t.id === id ? { ...t, done: !t.done } : t);
+  }
+  if (e.target.classList.contains("delete")) {
+    todos = todos.filter(t =&gt; t.id !== id);
+  }
+  refresh();
+});
+
+renderTodos(todos);   // page load pe pehla render</pre>
+    <div class="out">(type "Buy milk" → Add)  • Buy milk [✓] [✕]  1 pending<br>(✓ click)          • Buy milk (strikethrough) [✓] [✕]  0 pending<br>(refresh page)      • Buy milk — ABHI BHI wahin hai</div>
+    <div class="tip">🍬 Ye ~30 lines Phase 3 ka poora summary hain: Day 16 arrow/destructuring, Day 17 map/filter, Day 19 localStorage, aur aaj ke modules. Students ko ye connection ek-ek line pe karwa do.</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Classic module errors (jaan boojh ke karwao)</h3>
+    <pre class="src">// app.js — export bhool gaye storage.js mein
+import { loadTodos } from "./storage.js";
+console.log(loadTodos());
+
+// Console error:
+// Uncaught SyntaxError: The requested module './storage.js'
+// does not provide an export named 'loadTodos'</pre>
+    <div class="out">Uncaught SyntaxError: The requested module './storage.js' does not provide an export named 'loadTodos'</div>
+    <p>👉 Error message padho — module ka naam aur export ka naam dono usme likha hai. Fix: <code>storage.js</code> mein <code>export</code> keyword add karo.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Named aur default export mein main farak?</td><td>Named: many per file, import in <code>{}</code> with same name; default: one per file, import without braces, any name</td></tr>
+      <tr><td>2</td><td>Module ke andar ki variable bahar kyu nahi dikhti?</td><td>Har module ka apna scope hai — sirf exported cheezein bahar jaati hain</td></tr>
+      <tr><td>3</td><td>Modules file:// se kyu nahi chalte?</td><td>Browser security (CORS) — module loading ko server origin chahiye</td></tr>
+      <tr><td>4</td><td>Todo App mein id kyu chahiye?</td><td>Toggle/delete ke liye har todo uniquely identify hona zaroori hai — text same ho sakta hai</td></tr>
+      <tr><td>5</td><td>UI manually badalne ki jagah render dubara kyun chalate hain?</td><td>Ek hi source of truth (todos array) rehta hai — UI aur state kabhi alag nahi ho sakte</td></tr>
+      <tr><td>6</td><td><code>input.value.trim()</code> kyu?</td><td>Sirf spaces wala todo na bane aur input ke aage-peeche ka faltu space hat jaye</td></tr>
+      <tr><td>7</td><td><code>Date.now()</code> ko id kyu banaya?</td><td>Har naye todo ko unique number mil jaata hai — bina counter library ke</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>import { add } from "./m.js"</code> par m.js mein export nahi</td><td>SyntaxError — export named 'add' nahi mila</td></tr>
+      <tr><td>Do default exports ek file mein</td><td>SyntaxError — default ek hi hota hai</td></tr>
+      <tr><td><code>Date.now()</code> do baar jaldi-jaldi call</td><td>Same ya lagbhag same number — milliseconds timestamp</td></tr>
+      <tr><td>Khali input pe Add dabaya (guard <code>if (!text) return</code>)</td><td>Kuch nahi hoga — khali todo nahi bana</td></tr>
+      <tr><td>Toggle do baar same todo pe</td><td>done true → false — wapas pehle jaisa</td></tr>
+      <tr><td><code>import square, { PI } from "./m.js"</code> — kaunsa kaunsa?</td><td><code>square</code> default export, <code>PI</code> named export</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>import add from "./math.js"</code> (add named hai)</td><td>Named import ke liye braces: <code>import { add } from ...</code></td></tr>
+      <tr><td><code>import { add } from "math.js"</code></td><td>Relative path <code>./</code> lagao — <code>"./math.js"</code></td></tr>
+      <tr><td><code>&lt;script src="app.js"&gt;</code> bina type</td><td><code>type="module"</code> add karo warna import/export chalenge hi nahi</td></tr>
+      <tr><td>storage.js mein <code>function load()</code> bina export</td><td>Function ko <code>export</code> karo, warna import error dega</td></tr>
+      <tr><td>todos.push(...) ke baad seedha render, save nahi</td><td>refresh() pattern — UPDATE ke baad SAVE + UI dono</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 20 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Quick Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:38%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>Ek named export aur uska import likho.</td><td><code>export const PI = 3.14;</code> / <code>import { PI } from "./m.js";</code></td></tr>
+      <tr><td>2</td><td>HTML mein module script kaise lagate hain?</td><td><code>&lt;script type="module" src="app.js"&gt;&lt;/script&gt;</code></td></tr>
+      <tr><td>3</td><td>Todo ki state shape likho.</td><td>Array of objects: <code>{ id, text, done }</code></td></tr>
+      <tr><td>4</td><td>Delete ka logic ek line mein (filter se)?</td><td><code>todos = todos.filter(t =&gt; t.id !== id);</code></td></tr>
+      <tr><td>5</td><td>refresh() function ke teen kaam kya hain?</td><td>saveTodos (localStorage), renderTodos (UI), aur state ke baad dono sync rakhna</td></tr>
+      <tr><td>6</td><td>Toggle ka logic ek line mein (map se)?</td><td><code>todos = todos.map(t =&gt; t.id === id ? { ...t, done: !t.done } : t);</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Question — Solution</h3>
+    <pre class="src">// Q: "Clear completed" button ka logic likho (app.js ke andar)
+document.getElementById("clear-done").addEventListener("click", () =&gt; {
+  const before = todos.length;
+  todos = todos.filter(t =&gt; !t.done);
+  console.log(`${before - todos.length} completed todos hataye`);
+  refresh();
+});
+// Output example: 2 completed todos hataye</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek <code>stringUtils.js</code> banao jisme <code>capitalize</code>, <code>reverse</code> aur <code>countWords</code> named exports hon — ek HTML page se test karke dikhao.</li>
+      <li>Todo App mein Enter key se bhi todo add ho (input pe <code>keydown</code>, <code>key === "Enter"</code>).</li>
+      <li>"Clear completed" button add karo (Test wala logic use kar sakte ho) aur uska count bhi dikhao.</li>
+      <li>Ek <code>filter.js</code> module banao: <code>filterTodos(todos, mode)</code> — mode "all", "pending", ya "done" ke hisaab se array return kare, aur UI usse render ho.</li>
+      <li><b>Bonus:</b> Todo App mein edit feature — todo pe double click karke <code>prompt()</code> se naya text lo, state update karo, refresh() chalao. Id se match karna wahi pattern hai.</li>
+      <li><b>Bonus 2:</b> Apna Todo App GitHub pe push karo — README mein features ki list aur ek screenshot. (Day 26 mein Git detail mein aayega, aaj bas basics.)</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Bonus Solution (Teacher Reference)</h3>
+    <pre class="src">// app.js mein add karo
+document.getElementById("todo-list").addEventListener("dblclick", (e) =&gt; {
+  const id = Number(e.target.closest("li")?.querySelector(".toggle")?.dataset.id);
+  if (!id) return;
+  const newText = prompt("Naya text:");
+  if (newText === null) return;               // cancel
+  const text = newText.trim();
+  if (!text) return;
+  todos = todos.map(t =&gt; t.id === id ? { ...t, text } : t);
+  refresh();
+});</pre>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Live Server setup + type="module" chalaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Named aur default export dono import karke dikhaye</span></label>
+    <label><input type="checkbox" data-id="c3"><span>storage.js likha aur test kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>ui.js ka render function DOM pe chalaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Poora Todo App add/toggle/delete ke saath bana</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Refresh ke baad todos bache — persistence verify ki</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Aaj class ki speed Todo App ke hisaab se rakho, modules ke hisaab se nahi — modules 30 minute, project 45+. Project hi Phase 3 ka capstone hai.</div>
+  <div class="tip"><b>2.</b> Har file ke baad sabka console check karwao — "green signal" wali aadat yahin banao. Ek file mein error hua toh pichli file pe wapas jao, aage mat badho.</div>
+  <div class="tip"><b>3.</b> Students se app khud use karwao — apna aaj ka homework todo mein daalwao. Apna banaya app apne aap use karna sabse bada motivation hai.</div>
+  <div class="tip"><b>4.</b> Jo students jaldi khatam kar lein, unhe Bonus (edit feature) de do — slow students ko Demo 4 ki lines pe comment likhwao ("ye line LOAD hai" etc.).</div>
+  <div class="tip"><b>5.</b> Day 21 (CSS Animations) ka bridge banao: "kal hum isi app ko zinda karenge — animations se. HTML/JS ready hai, ab feel aayegi."</div>
+  <div class="tip"><b>6.</b> Agar kisi ka Todo App kaam kar gaya toh usse class ke saamne 2 minute mein demo karwao — "explain karo, har file kya kar rahi hai." Jo explain kar paya, usne seekh liya.</div>
+  <div class="tip"><b>7.</b> Phase 3 complete hone ki baat zaroor karo — "teens din pehle tum JS nahi jaante the, aaj full app likh chuke ho." Motivation ka ye moment waste mat hone do.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day19.html"><span class="dir">← PREV</span>Day 19: localStorage aur State Management</a>
+    <a href="day21.html"><span class="dir">NEXT →</span>Day 21: CSS Animations, Transitions aur Micro-interactions</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d20-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

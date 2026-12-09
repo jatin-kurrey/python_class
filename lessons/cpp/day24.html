@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 24 — Recursion — Call Stack, Classic Problems | PyHero C++</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=cpp">C++ Course</a>
+  <a class="link active" href="day24.html">Day 24</a>
+  <span class="spacer"></span>
+  <span class="pill">C++ • Day 24 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 24</div>
+    <h1>Recursion — Call Stack, Classic Problems</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 25 min</span>
+      <span class="chip">🧑‍🎓 DSA Phase 1 — Thoda challenging</span>
+      <span class="chip">🎯 Function jo khud ko bulaye + base case</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recursion kya hai — Russian dolls / mirror analogy</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Base case + recursive case — dono zaroori</td><td>Board</td></tr>
+    <tr><td>25–45 min</td><td>Factorial + call stack trace</td><td>Live coding</td></tr>
+    <tr><td>45–60 min</td><td>Sum of digits, reverse print</td><td>Live coding</td></tr>
+    <tr><td>60–75 min</td><td>Fibonacci + tree recursion ka cost</td><td>Board + Code</td></tr>
+    <tr><td>75–85 min</td><td>Tower of Hanoi (wow demo)</td><td>Live coding</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Hook — Do mirror samne rakh do 🪞</h3>
+    <div class="speak">"Do sheeshe samne-samne rakho. Ek mirror dusre mein dikhta hai, jo dusre mein dikh raha hai wo pehle mein... andar andar jaata jata hai. Ye hai recursion ka visual — <b>chhoti copy of the same problem, andar</b>. Programming mein ek function khud ko hi bulata hai — thodi chhoti problem ke saath."</div>
+    <p>Dusra visual: <b>Russian dolls</b>. Badi doll kholo, uske andar chhoti, uske andar aur chhoti... jab sabse chhoti mile (jo khulti nahi) — wahi <b>base case</b> hai. Wahan rukna zaroori hai, warna khulti hi jayengi... yaani stack overflow.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Do hisse — Base case aur Recursive case 🧩</h3>
+    <div class="speak">"Har recursive function ke do hisse hote hain, aur dono lazmi hain. <b>Base case</b> — wo situation jab function khud ko bulana band kar de aur seedha jawab de. <b>Recursive case</b> — jab wo khud ko bulaye, lekin hamesha <b>chhote input</b> ke saath. Agar input chhota nahi ho raha, toh ye infinite call ka jaal hai."</div>
+    <div class="warn">⚠️ Base case bhool gaye? Program crash — "segmentation fault" ya "stack overflow". Ye recursion ki sabse pehli galti hai, jaan boojh ke dikhao aur fix karwao.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Call Stack — Plates ka dher 🍽️</h3>
+    <div class="speak">"Jab bhi function call hota hai, uska ek chhota 'record' ek dher pe rakh diya jata hai — jaise plates stack karti ho. Neeche wali plate (pehli call) tab tak intezaar karegi jab tak upar wali khatam na ho. Recursion mein ye dher jitna lamba hoga, utni zyada memory. Isi dher ko <b>call stack</b> kehte hain."</div>
+    <p>Factorial(4) ka trace board pe likhwao — neeche se upar calls, phir upar se neeche returns. Students ko bolna: "har call apna apna n yaad rakhta hai" — isi liye har function ko apni memory chahiye.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Factorial — Recursion ka "Hello World" ✖️</h3>
+    <div class="speak">"Factorial ka math yaad karo: 5! = 5 × 4 × 3 × 2 × 1. Isko chhote tukde mein likho: 5! = 5 × 4!. Aur 4! = 4 × 3!... Dekho pattern? Har bada factorial apne chhote bhai pe depend karta hai. Aur sabse chhota — 1! = 1 — wahi base case. Math already recursive tha, humne bas code mein likh diya."</div>
+    <p>Board trace: <code>fact(4) → 4 × fact(3) → 3 × fact(2) → 2 × fact(1) → 1</code>, phir wapas multiply hote hue: 1 → 2 → 6 → 24.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Fibonacci — Tree recursion ka kharcha 🌳</h3>
+    <div class="speak">"Fibonacci mein function <b>do baar</b> khud ko bulata hai — isliye uska call tree banta hai, stack nahi. Chhote n ke liye pyara hai, lekin fib(50) pe calls ki tadad lakhon mein. Kyun? Kyunki same kaam baar-baar ho raha hai — fib(5) ko fib(3) do baar calculate karna padta hai. Iska ilaaj <b>memoization</b> hai — jo aage DSA mein aayega."</div>
+    <div class="tip">🍬 Board pe fib(5) ka tree banao aur same numbers ko circle mein mark karwao — repeat hua kaam aankhon ke samne aayega.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Tower of Hanoi — Aaj ka WOW moment 🗼</h3>
+    <div class="speak">"Ek puzzle: teen khambhe, n discs. Rule — ek waqt mein ek disc, aur badi disc ke upar chhoti kabhi nahi. Loop se ye likhna nightmare hai. Recursion se? <b>Teen line</b>. Socho: n−1 discs ko side pe hatao (recursion), sabse badi ko destination pe rakho, phir n−1 wapas upar (phir recursion). Bas. Recursion ka power yahi hai — bade problem ko do chhote problems mein tod do."</div>
+    <p>n = 3 pe 7 moves hote hain — ye live dikhao aur ginte karwao. Formula: 2ⁿ − 1 moves.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Recursion vs Loop — kab kya? ⚖️</h3>
+    <div class="speak">"Koi bhi recursive code loop se likha ja sakta hai — aur mostly loop hi efficient hota hai. Toh recursion kyun? Kyunki kuch problems <b>recursion mein sochna aasan</b> hai — trees, puzzles, 'divide and conquer'. Simple counting ke liye loop, tree-jaisi structure ke liye recursion. Tool problem ke hisaab se chuno."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Recursion:</b> A function calling itself (with a smaller input) to solve a problem.</li>
+      <li><b>Base Case:</b> The condition where recursion stops and a direct answer is returned.</li>
+      <li><b>Recursive Case:</b> The part where the function calls itself with a smaller/simpler input.</li>
+      <li><b>Call Stack:</b> Memory structure that stores each active function call; calls are pushed on entry and popped on return.</li>
+      <li><b>Stack Overflow:</b> Crash that happens when the call stack grows too deep (missing/wrong base case).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Factorial Call Stack Trace (board pe poora likho)</h3>
+    <pre class="src">fact(4)
+ |  4 * fact(3)
+ |      |  3 * fact(2)
+ |      |      |  2 * fact(1)
+ |      |      |      |  fact(1) = 1   &lt;-- base case
+ |      |      |  2 * 1 = 2
+ |      |  3 * 2 = 6
+ |  4 * 6 = 24
+
+Calls: pehle sab neeche utarte hain (push),
+jawab wapas upar se aata hai (pop).</pre>
+    <p><b>Two phases:</b> Pehle "winding" — calls push hote hain. Phir "unwinding" — answers multiply hote wapas aate hain. Students ko dono phases alag-alag bolwao.</p>
+  </div>
+
+  <div class="card">
+    <h3>C. Recursion Checklist (har problem pe ye 3 sawal)</h3>
+    <ol>
+      <li><b>Base case kya hai?</b> — sabse chhota input aur uska seedha jawab.</li>
+      <li><b>Chhota input kaunsa hai?</b> — n ya n−1? n/2? n%10? Har call mein zaroor chhota ho.</li>
+      <li><b>Chhote jawab se bada jawab kaise banta hai?</b> — multiply, add, compare, combine.</li>
+    </ol>
+    <div class="tip">🍬 Ye 3 sawal interview mein bhi pooche jate hain — "explain your base case" sabse common follow-up hai.</div>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Factorial with call-depth print</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+long long factorial(int n, int depth) {
+    for (int i = 0; i &lt; depth; i++) cout &lt;&lt; "  ";
+    cout &lt;&lt; "call factorial(" &lt;&lt; n &lt;&lt; ")" &lt;&lt; endl;
+
+    if (n &lt;= 1) return 1;              // base case
+    return n * factorial(n - 1, depth + 1);
+}
+
+int main() {
+    cout &lt;&lt; "Result: " &lt;&lt; factorial(4, 0) &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">call factorial(4)<br>  call factorial(3)<br>    call factorial(2)<br>      call factorial(1)<br>Result: 24</div>
+    <p><b>Point out karo:</b> Indentation hi call stack hai — jitna andar, utna gehra. Depth badhta gaya jab tak base case na mila.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Sum of digits (recursion se)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int sumDigits(int n) {
+    if (n == 0) return 0;              // base case
+    return (n % 10) + sumDigits(n / 10);   // last digit + baaki ka sum
+}
+
+int main() {
+    cout &lt;&lt; "sumDigits(4723) = " &lt;&lt; sumDigits(4723) &lt;&lt; endl;
+    cout &lt;&lt; "sumDigits(9) = " &lt;&lt; sumDigits(9) &lt;&lt; endl;
+    cout &lt;&lt; "sumDigits(1000) = " &lt;&lt; sumDigits(1000) &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">sumDigits(4723) = 16<br>sumDigits(9) = 9<br>sumDigits(1000) = 1</div>
+    <p><b>Explain karo:</b> <code>n % 10</code> last digit deta hai, <code>n / 10</code> baaki number. Har call mein number chhota ho raha hai — guaranteed base case tak pahunchna.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Reverse print 1 se n (stack ka kamaal)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+void printUp(int n) {
+    if (n == 0) return;
+    printUp(n - 1);              // PEHLE chhota print
+    cout &lt;&lt; n &lt;&lt; " ";
+}
+
+void printDown(int n) {
+    if (n == 0) return;
+    cout &lt;&lt; n &lt;&lt; " ";            // PEHLE khud print
+    printDown(n - 1);
+}
+
+int main() {
+    printUp(5);
+    cout &lt;&lt; endl;
+    printDown(5);
+    cout &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">1 2 3 4 5<br>5 4 3 2 1</div>
+    <div class="speak">"Sirf ek line ka order badla — print call pehle ya baad — aur output ulat gaya. Jab print baad mein hota hai, toh wo print stack se <b>wapas nikalte waqt</b> hota hai. Call stack sirf memory nahi, ek tool hai!"</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Fibonacci + kitni calls hui? 🤯</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int calls = 0;
+
+int fib(int n) {
+    calls++;
+    if (n &lt;= 1) return n;        // base cases: fib(0)=0, fib(1)=1
+    return fib(n - 1) + fib(n - 2);
+}
+
+int main() {
+    for (int i = 0; i &lt;= 7; i++) {
+        calls = 0;
+        cout &lt;&lt; "fib(" &lt;&lt; i &lt;&lt; ") = " &lt;&lt; fib(i)
+             &lt;&lt; "  (calls: " &lt;&lt; calls &lt;&lt; ")" &lt;&lt; endl;
+    }
+    return 0;
+}</pre>
+    <div class="out">fib(0) = 0  (calls: 1)<br>fib(1) = 1  (calls: 1)<br>fib(2) = 1  (calls: 3)<br>fib(3) = 2  (calls: 5)<br>fib(4) = 3  (calls: 9)<br>fib(5) = 5  (calls: 15)<br>fib(6) = 8  (calls: 25)<br>fib(7) = 13  (calls: 41)</div>
+    <p><b>Point out karo:</b> n badhne pe calls exponentially badh rahe hain — ye Day 21 ke O(2ⁿ) ka live proof hai. "Memoization se ye fix hota hai" — teaser chhod do.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Tower of Hanoi (3 discs) 🗼</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+void hanoi(int n, char from, char to, char via) {
+    if (n == 0) return;                        // base case
+    hanoi(n - 1, from, via, to);               // upar wale side pe
+    cout &lt;&lt; "Disk " &lt;&lt; n &lt;&lt; ": " &lt;&lt; from
+         &lt;&lt; " -&gt; " &lt;&lt; to &lt;&lt; endl;               // sabse badi neeche
+    hanoi(n - 1, via, to, from);               // wapas destination pe
+}
+
+int main() {
+    hanoi(3, 'A', 'C', 'B');
+    return 0;
+}</pre>
+    <div class="out">Disk 1: A -&gt; C<br>Disk 2: A -&gt; B<br>Disk 1: C -&gt; B<br>Disk 3: A -&gt; C<br>Disk 1: B -&gt; A<br>Disk 2: B -&gt; C<br>Disk 1: A -&gt; C</div>
+    <p><b>Point out karo:</b> 7 moves = 2³ − 1. n = 10 hota toh 1023 moves — aur code wahi teen line ka. Recursion ki power ka sabse bada proof.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Base case na ho toh kya hoga?</td><td>Function khud ko hamesha call karta rahega → call stack bhar jayega → stack overflow / crash</td></tr>
+      <tr><td>2</td><td>Call stack mein kya store hota hai?</td><td>Har active call ka record — uske local variables (jaise n) aur wapas lautne ki jagah</td></tr>
+      <tr><td>3</td><td>fib(5) mein fib(3) kitni baar calculate hota hai?</td><td>Do baar — isliye tree recursion costly hai</td></tr>
+      <tr><td>4</td><td>Recursion har jagah loop se better hai?</td><td>Nahi — simple tasks pe loop better (no extra memory); tree/puzzle-type problems mein recursion natural hai</td></tr>
+      <tr><td>5</td><td>factorial(20) int mein kyun fail hoga?</td><td>Overflow — 20! bahut bada hai, isliye <code>long long</code> use karte hain</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:55%">Code</th><th>Answer</th></tr>
+      <tr><td><code>sumDigits(987)</code></td><td>24 (9+8+7)</td></tr>
+      <tr><td><code>printUp(3)</code> — print call pehle likha ho</td><td>3 2 1 (print pehle → wahi order)</td></tr>
+      <tr><td><code>fact(0)</code> with <code>if (n &lt;= 1) return 1;</code></td><td>1</td></tr>
+      <tr><td>Hanoi with n = 2 — kitne moves?</td><td>3 (2² − 1)</td></tr>
+      <tr><td><code>fib(6)</code></td><td>8</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Bug</h3>
+    <table>
+      <tr><th style="width:50%">Code</th><th>Bug / Fix</th></tr>
+      <tr><td><code>int fact(int n) { return n * fact(n-1); }</code></td><td>Base case missing → stack overflow. Add: <code>if (n &lt;= 1) return 1;</code></td></tr>
+      <tr><td><code>int sum(int n) { if (n==0) return 0; return n + sum(n); }</code></td><td>Input chhota nahi ho raha — <code>sum(n-1)</code> hona chahiye. Infinite recursion</td></tr>
+      <tr><td><code>if (n == 1) return 1;</code> phir <code>fact(0)</code> call kiya</td><td>0 ka case miss — <code>n &lt;= 1</code> use karo ya alag base case</td></tr>
+      <tr><td>Fibonacci mein <code>return fib(n-1) + fib(n-2);</code> base case ke bina</td><td>Negative n pe jaayega — <code>if (n &lt;= 1) return n;</code> pehle likho</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 24 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is recursion?</td><td>A technique where a function calls itself with a smaller input to solve a problem.</td></tr>
+      <tr><td>2</td><td>What is a base case?</td><td>The stopping condition where the function returns a direct answer without calling itself.</td></tr>
+      <tr><td>3</td><td>What is the call stack?</td><td>Memory structure storing each active function call; pushes on call, pops on return.</td></tr>
+      <tr><td>4</td><td>Why does missing base case crash the program?</td><td>Calls never stop, so the call stack keeps growing until memory runs out (stack overflow).</td></tr>
+      <tr><td>5</td><td>Tower of Hanoi: how many moves for n discs?</td><td>2ⁿ − 1 moves.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">// Q1: Recursive power function — pow(x, n) = x raised to n
+#include &lt;iostream&gt;
+using namespace std;
+
+long long power(int x, int n) {
+    if (n == 0) return 1;              // base case
+    return x * power(x, n - 1);        // x * (x^(n-1))
+}
+
+// Q2: Reverse a number using recursion
+int revNum(int n, int acc) {
+    if (n == 0) return acc;
+    return revNum(n / 10, acc * 10 + n % 10);
+}
+
+int main() {
+    cout &lt;&lt; "power(2, 10) = " &lt;&lt; power(2, 10) &lt;&lt; endl;
+    cout &lt;&lt; "reverse of 4723 = " &lt;&lt; revNum(4723, 0) &lt;&lt; endl;
+    return 0;
+}
+// Output: power(2, 10) = 1024
+//         reverse of 4723 = 3274</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Recursive function likho <code>sumNatural(n)</code> — 1 se n tak ka sum. Trace likho <code>sumNatural(5)</code> ke liye (calls aur returns dono).</li>
+      <li>Recursive function likho jo array ka <b>maximum element</b> return kare — compare karo: pehla element vs baaki ka max (recursion se).</li>
+      <li>Recursive function likho jo string ko <b>reverse order mein print</b> kare (print after the recursive call — Day ka concept use karo).</li>
+      <li>Fibonacci ka call counter laga ke <code>fib(20)</code> tak ka table banao — n vs calls ka pattern notebook mein likho. Kya ye exponential lag raha hai?</li>
+      <li><b>Bonus:</b> Tower of Hanoi <code>n = 4</code> chalao aur total moves gino — answer 2⁴ − 1 = 15 se match karwao. Phir soch ke likho: n = 20 pe kitne moves? (Answer print karne ki zaroorat nahi — calculator se check karo!)</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solution Reference (Q2 — recursive max)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int maxOf(int arr[], int n) {
+    if (n == 1) return arr[0];              // base case: ek element
+    int restMax = maxOf(arr + 1, n - 1);    // baaki array ka max
+    return (arr[0] &gt; restMax) ? arr[0] : restMax;
+}
+
+int main() {
+    int arr[] = {12, 45, 7, 89, 23};
+    cout &lt;&lt; "Max = " &lt;&lt; maxOf(arr, 5) &lt;&lt; endl;
+    return 0;
+}
+// Output: Max = 89
+// (arr + 1 pointer ko ek aage shift karta hai — Day 9 ka pointer arithmetic yahan kaam aaya)</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Base case aur recursive case ki definition likhi aur example diya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Factorial ka call stack trace khud banaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Sum of digits recursion khud likha aur test kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>printUp vs printDown ka order trick samjha</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Fibonacci ke call counts dekh ke exponential growth samjhi</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Tower of Hanoi ka 7-move output verify kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Recursion pehle <b>haath se trace</b> karwao, code baad mein. Jo student fact(4) ka stack diagram bana leta hai, wo code khud likh lega.</div>
+  <div class="tip"><b>2.</b> Base case missing wala crash <b>jaan boojh ke</b> karwao — students ko crash ka darr nahi, process ka pata hona chahiye. Error message padhna seekho.</div>
+  <div class="tip"><b>3.</b> printUp/printDown wala demo aaj ka best teaching moment hai — "ek line ki position badli, output ulat gaya." Isse call stack ka concept physically samajh aata hai.</div>
+  <div class="tip"><b>4.</b> Fibonacci ke call counter se Day 21 (O(2ⁿ)) aur aane wali memoization dono ka connection banao — same example teen jagah use hota hai, memory strong hoti hai.</div>
+  <div class="tip"><b>5.</b> Tower of Hanoi ko time de do — students se real discs ya coins se karwao. Jo concept haath se chhoota hai, wo dimaag mein tikta hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day23.html"><span class="dir">← PREV</span>Day 23: Searching — Linear aur Binary Search</a>
+    <a href="day25.html"><span class="dir">NEXT →</span>Day 25: Stacks, Queues (STL) aur Linked List Introduction</a>
+  </div>
+
+  <footer>🚀 PyHero • Day 24 of 30 • Kal plates ka dher aur train ke bogie — stack, queue, linked list</footer>
+</div>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-cpp-d24-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

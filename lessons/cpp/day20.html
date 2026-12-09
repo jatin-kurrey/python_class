@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 20 — File I/O — ifstream, ofstream | PyHero C++</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=cpp">C++ Course</a>
+  <a class="link active" href="day20.html">Day 20</a>
+  <span class="spacer"></span>
+  <span class="pill">C++ • Day 20 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 20 — PHASE 4: MEMORY &amp; STL</div>
+    <h1>File I/O — ifstream, ofstream</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🧠 Intermediate</span>
+      <span class="chip">🎯 Files likhna/padhna + append mode + records parse karna</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: Phase 4 ab tak — memory, smart pointers, STL</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Data ka permanent hona — file kyu chahiye</td><td>Discussion</td></tr>
+    <tr><td>25–40 min</td><td><code>ofstream</code> — file mein likhna</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td><code>ifstream</code> — file padhna + file check karna</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td><code>getline</code> vs <code>&gt;&gt;</code> + append mode (<code>ios::app</code>)</td><td>Live coding + Board</td></tr>
+    <tr><td>70–80 min</td><td>Records parse karna — marks file se average/topper</td><td>Student practice</td></tr>
+    <tr><td>80–85 min</td><td>Student Test</td><td>Written test</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Phase 4 complete celebrate 🎉</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Data ka bhoolna — Program Band = Sab Gayab? 😱</h3>
+    <div class="speak">"Ek sawal se shuru karo: 'Tumhare program ne 100 students ke marks store kiye. Program band kiya. Dobara khola — marks kahan hain?' Gayab. Kyunki RAM (variables, vectors) toh bijli ke saath chalti hai aur bijli ke saath jaati hai. Data ko <b>permanent</b> banane ke liye usse <b>file</b> mein likhna padta hai — disk pe, jo bijli jaane ke baad bhi tikti hai."</div>
+    <p>Board pe do box banao: <b>RAM = temporary</b> (program ki zindagi tak), <b>File = permanent</b> (jab tak delete na karo). Yahi aaj ka poora motivation hai.</p>
+    <p>👉 Real examples pooch ke nikalo: game ka save file, bank ka transaction record, school ka result sheet — sab file I/O ka khel hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Do Dishaon ke Darwaze — Post Box Analogy 📮</h3>
+    <div class="speak">"Do naye tools hain, dono fstream family se. <code>ofstream</code> = <b>out</b> ka box — tum letters daalte ho, file mein jaate hain (likhna). <code>ifstream</code> = <b>in</b> ka box — file se letters bahar aate hain, tum padhte ho. Naam yaad rakhne ka trick: 'o' of-stream = output, 'i' if-stream = input. Aur dono ka kaam bilkul <code>cout</code>/<code>cin</code> jaisa hi hai — bas destination alag hai!"</div>
+    <ul>
+      <li><code>out &lt;&lt; "hello"</code> — screen ki jagah file mein gaya</li>
+      <li><code>in &gt;&gt; name</code> — keyboard ki jagah file se aaya</li>
+      <li>Isliye syntax naya nahi hai — sirf objects naye hain. Ye students ko relax karta hai.</li>
+    </ul>
+    <div class="tip">🍬 Header: <code>#include &lt;fstream&gt;</code> — teeno (ifstream, ofstream, fstream) isi mein hain.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: File Check Karna — Darwaza Khatam Nahi? 🚪</h3>
+    <div class="speak">"<code>ifstream in("marks.txt");</code> likha — lekin agar ye file exist hi nahi karti? Program chupchap aage badh jayega aur loop kabhi chalega hi nahi! Isliye pehla step hamesha: <code>if (!in)</code> — 'kya darwaza khula hi nahi?' Haan toh aage badho, nahi toh message do aur nikal jao. Professional code mein ye check har jagah hota hai."</div>
+    <div class="warn">⚠️ ofstream ka behaviour samjhao: likhne ke liye file kholo aur file <b>exist nahi karti</b> → nayi ban jayegi. Lekin file <b>exist karti hai</b> → default mode mein uska <b>poora content saaf</b> ho jata hai! Purana data bachana hai toh append mode chahiye (Step 5).</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: >> vs getline — Do Padhne ke Tarike 📖</h3>
+    <div class="speak">"<code>in &gt;&gt; name &gt;&gt; marks</code> — ye <b>whitespace pe todta</b> hai. 'Amit 85' aaya toh name='Amit', marks=85 — record parse karne ke liye perfect. <code>getline(in, line)</code> — ye <b>poori line</b> leta hai, spaces samet. Kab kya? Rule simple hai: <b>structured records ke liye &gt;&gt;, free text ke liye getline.</b>"</div>
+    <p>Day 18 wala concept yahan repeat hota hai — cin aur ifstream dono streams hain, rules same. Ye connection explicitly bolo.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: ios::app — Diary Mode 📔</h3>
+    <div class="speak">"Personal diary kholte ho toh purani entries nahi Phaadte — neeche nayi entry likhte ho. <code>ofstream log("diary.txt", ios::app);</code> wahi hai — <b>append mode</b>: cursor file ke end pe jata hai, purani lines safe. Default mode (bina ios::app) = naya register kharidna — purana sab saaf."</div>
+    <ul>
+      <li><code>ios::app</code> — end mein jodo (purana safe)</li>
+      <li>Default — file poori overwrite (purana gaya)</li>
+      <li><code>ios::in</code> / <code>ios::out</code> — direction batane ke liye (fstream ke saath)</li>
+    </ul>
+    <p>Demo 3 mein file <b>do baar</b> chalwa ke dikhao — dobara chalne pe lines double hoti hain. Ye append ka sabse saaf proof hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: close() aur RAII — Chabi Wapas 🔐</h3>
+    <div class="speak">"File use karne ke baad <code>close()</code> karna achhi aadat hai — jaise bank ka locker use ke baad band karna. Aur ek mazedaar baat: file objects bhi <b>RAII</b> follow karte hain — kal smart pointers wala rule! Scope khatam, file khud close. Isliye close() bhool bhi gaye toh destructor bacha lega — lekin aadat banao, likha karo."</div>
+    <p>Phase 4 ka poora arc yahan judta hai: Day 16 manual memory → Day 17 smart pointers → Day 18-19 STL containers → aaj file streams — <b>sab ek hi idea pe khade hain: object ki zindagi = resource ki zindagi.</b></p>
+  </div>
+
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+
+  <div class="card">
+    <h3>A. Stream Family Table</h3>
+    <table>
+      <tr><th>Object</th><th>Disha</th><th>Kaam</th><th>Header</th></tr>
+      <tr><td><code>cout</code> / <code>cin</code></td><td>Screen / Keyboard</td><td>Console I/O</td><td><code>&lt;iostream&gt;</code></td></tr>
+      <tr><td><code>ofstream</code></td><td>Program → File</td><td>File mein likhna</td><td><code>&lt;fstream&gt;</code></td></tr>
+      <tr><td><code>ifstream</code></td><td>File → Program</td><td>File padhna</td><td><code>&lt;fstream&gt;</code></td></tr>
+      <tr><td><code>fstream</code></td><td>Dono</td><td>Read + Write ek object se</td><td><code>&lt;fstream&gt;</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>B. Syntax Card</h3>
+    <pre class="src">#include &lt;fstream&gt;
+
+ofstream out("data.txt");            // likhne ke liye (overwrite)
+out &lt;&lt; "Amit 85" &lt;&lt; endl;
+out.close();
+
+ofstream log("diary.txt", ios::app); // append — purana safe
+log &lt;&lt; "nayi entry" &lt;&lt; endl;
+
+ifstream in("data.txt");             // padhne ke liye
+if (!in) { /* file nahi mili */ }
+
+string name; int marks;
+while (in &gt;&gt; name &gt;&gt; marks) { ... }  // record-by-record
+
+string line;
+while (getline(in, line)) { ... }    // line-by-line</pre>
+  </div>
+
+  <div class="card">
+    <h3>C. Open Modes + Safety Rules</h3>
+    <table>
+      <tr><th>Mode</th><th>Behaviour</th></tr>
+      <tr><td>Default (ofstream)</td><td>File banao; exist karti hai toh <b>poori overwrite</b></td></tr>
+      <tr><td><code>ios::app</code></td><td>End mein append — purana data safe</td></tr>
+      <tr><td><code>ios::in</code></td><td>Read ke liye kholo</td></tr>
+      <tr><td><code>ios::out</code></td><td>Write ke liye kholo</td></tr>
+    </table>
+    <ol>
+      <li>ifstream kholne ke <b>turan baad</b> <code>if (!in)</code> check karo.</li>
+      <li>Kaam khatam → <code>close()</code> (ya RAII pe bharosa, par likhna aadat banao).</li>
+      <li>Overwrite vs append ka farak pehli baar hi samajh lo — data udne ke baad wapas nahi aata.</li>
+    </ol>
+  </div>
+
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo (g++ -std=c++17). Demo 1 ke baad file ko <code>cat marks.txt</code> se bhi dikhao:</p>
+
+  <div class="card"><h3>Demo 1 – ofstream: file mein likhna</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+int main() {
+    ofstream out("marks.txt");     // file kholi (ya ban gayi)
+
+    out &lt;&lt; "Amit 85" &lt;&lt; endl;
+    out &lt;&lt; "Bhavna 92" &lt;&lt; endl;
+    out &lt;&lt; "Chetan 78" &lt;&lt; endl;
+
+    out.close();                   // likhna band
+    cout &lt;&lt; "File likh di gayi" &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">File likh di gayi</div>
+    <p>Screen pe sirf ek line aayi — asli output <code>marks.txt</code> file mein hai. Terminal mein <code>cat marks.txt</code> chalwa ke dikhao:</p>
+    <div class="out">Amit 85<br>Bhavna 92<br>Chetan 78</div>
+    <p>Pehli baar students dekh rahe hain ki program ka output screen ke bajaye file mein "gayab" ho gaya — ye moment enjoy karne do.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – ifstream: records padhna + file check</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    ifstream in("marks.txt");      // file padhne ke liye kholi
+
+    if (!in) {                     // file na mili?
+        cout &lt;&lt; "File nahi mili!" &lt;&lt; endl;
+        return 1;
+    }
+
+    string name;
+    int marks;
+    while (in &gt;&gt; name &gt;&gt; marks) {  // ek record = naam + number
+        cout &lt;&lt; name &lt;&lt; " ne " &lt;&lt; marks &lt;&lt; " laye" &lt;&lt; endl;
+    }
+
+    in.close();
+    return 0;
+}</pre>
+    <div class="out">Amit ne 85 laye<br>Bhavna ne 92 laye<br>Chetan ne 78 laye</div>
+    <p>While loop ki shart samjhao: <code>in &gt;&gt; name &gt;&gt; marks</code> khud ek expression hai jo success/fail batata hai — file khatam hote hi loop khud ruk jata hai. Koi counter nahi, koi guess nahi.</p>
+    <div class="warn">⚠️ Live test: filename galat kar do ("markss.txt") — <code>File nahi mili!</code> aayega. Ye safety check aaj se har file program mein likhwao.</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – ios::app: diary mode (WOW moment)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    // ios::app = append mode — purani lines safe rehti hain
+    ofstream log("diary.txt", ios::app);
+    log &lt;&lt; "Din 20: File I/O seekha" &lt;&lt; endl;
+    log.close();
+
+    // ab poori file padho
+    ifstream in("diary.txt");
+    string line;
+    while (getline(in, line)) {
+        cout &lt;&lt; line &lt;&lt; endl;
+    }
+    in.close();
+    return 0;
+}</pre>
+    <div class="out">Din 20: File I/O seekha</div>
+    <p>Ye program <b>do-teen baar</b> chalwao — har run ke baad ek line aur judti jayegi (dobara chalne pe output mein 2, 3 lines dikhengi). Phir wahi program <code>ios::app</code> hata ke chalao — har run pe sirf ek line, kyunki file overwrite ho gayi. Ye contrast hi aaj ka sabse bada lesson hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – getline vs >> (do padhne ke tarike)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    ofstream out("notes.txt");
+    out &lt;&lt; "C++ ek compiled language hai" &lt;&lt; endl;
+    out &lt;&lt; "STL ready-made containers deta hai" &lt;&lt; endl;
+    out.close();
+
+    // Tarika 1: >> — sirf pehla word
+    ifstream in1("notes.txt");
+    string first;
+    in1 &gt;&gt; first;
+    cout &lt;&lt; "&gt;&gt; ne diya: " &lt;&lt; first &lt;&lt; endl;
+    in1.close();
+
+    // Tarika 2: getline — poori line
+    ifstream in2("notes.txt");
+    string line;
+    int lineNo = 1;
+    while (getline(in2, line)) {
+        cout &lt;&lt; "Line " &lt;&lt; lineNo &lt;&lt; ": " &lt;&lt; line &lt;&lt; endl;
+        lineNo++;
+    }
+    in2.close();
+    return 0;
+}</pre>
+    <div class="out">&gt;&gt; ne diya: C++<br>Line 1: C++ ek compiled language hai<br>Line 2: STL ready-made containers deta hai</div>
+    <p>Same file, do padhne ke tarike — farak side-by-side dikhao. <code>&gt;&gt;</code> ne space pe ruk ke sirf "C++" diya; getline ne poori line uthayi.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Mini project: file se average aur topper</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    ofstream out("students.txt");
+    out &lt;&lt; "Amit 85" &lt;&lt; endl;
+    out &lt;&lt; "Bhavna 92" &lt;&lt; endl;
+    out &lt;&lt; "Chetan 78" &lt;&lt; endl;
+    out &lt;&lt; "Deepak 60" &lt;&lt; endl;
+    out.close();
+
+    ifstream in("students.txt");
+    string name;
+    int marks;
+    int count = 0, total = 0, topper = -1;
+    string topperName = "";
+    while (in &gt;&gt; name &gt;&gt; marks) {
+        count++;
+        total += marks;
+        if (marks &gt; topper) {
+            topper = marks;
+            topperName = name;
+        }
+    }
+    in.close();
+
+    cout &lt;&lt; "Students: " &lt;&lt; count &lt;&lt; endl;
+    cout &lt;&lt; "Average: " &lt;&lt; total / count &lt;&lt; endl;
+    cout &lt;&lt; "Topper: " &lt;&lt; topperName &lt;&lt; " (" &lt;&lt; topper &lt;&lt; ")" &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Students: 4<br>Average: 78<br>Topper: Bhavna (92)</div>
+    <p>Ye Phase 4 ka mini-capstone hai: file likhi, padhi, data parse kiya, STL-style logic (max track karna) chalaya — sab kuch ek program mein. Isko students se khud banwao, mat sirf dikhao.</p>
+  </div>
+
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>ofstream aur ifstream mein direction kiski?</td><td>ofstream: program → file (likhna); ifstream: file → program (padhna)</td></tr>
+      <tr><td>2</td><td>Default mode mein ofstream file kholi jo pehle se thi — hua kya?</td><td>Poora content overwrite — purana data gaya</td></tr>
+      <tr><td>3</td><td>File exist nahi karti, ifstream se kholi — kya hua?</td><td>Stream fail state mein — <code>if (!in)</code> se pakdo, warna loop kabhi chalega nahi</td></tr>
+      <tr><td>4</td><td><code>while (in &gt;&gt; name &gt;&gt; marks)</code> kab rukta hai?</td><td>Jab file khatam ya read fail — stream khud false ho jata hai</td></tr>
+      <tr><td>5</td><td>&gt;&gt; aur getline kab kya?</td><td>Structured records (naam + number) → &gt;&gt;; poori line with spaces → getline</td></tr>
+      <tr><td>6</td><td>close() bhool gaye toh leak hoga?</td><td>Nahi — file object RAII follow karta hai, destructor close karta hai; phir bhi close() likhna achhi aadat</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>ofstream o("x.txt"); o &lt;&lt; 5 &lt;&lt; " " &lt;&lt; 7;</code></td><td>x.txt mein <code>5 7</code> (screen pe kuch nahi)</td></tr>
+      <tr><td><code>if (!in) return 1;</code> — file exist nahi karti</td><td>Program turant band, return code 1</td></tr>
+      <tr><td><code>in &gt;&gt; name;</code> jab file mein "Amit 85"</td><td><code>name = "Amit"</code> (space tak)</td></tr>
+      <tr><td><code>ios::app</code> ke saath 3 baar likha</td><td>File mein 3 lines — purani zinda rahi</td></tr>
+      <tr><td><code>getline</code> wale loop mein lineNo++ kya karta hai?</td><td>Line numbers 1, 2, 3... deta hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>ifstream in("data.txt"); in &gt;&gt; x;</code> bina <code>if (!in)</code></td><td>File missing ho toh chupchap kuch nahi padha jayega — pehle check karo</td></tr>
+      <tr><td><code>#include &lt;iostream&gt;</code> likha, fstream nahi</td><td>Compile error — file classes ke liye <code>&lt;fstream&gt;</code> chahiye</td></tr>
+      <tr><td>ofstream se purani file kholi, data ud gaya</td><td>Overwrite hua — purana data chahiye toh <code>ios::app</code> mode</td></tr>
+      <tr><td><code>getline(in, name)</code> ke baad <code>in &gt;&gt; marks</code> mixed use mein galat parse</td><td>Mixing getline aur &gt;&gt; newline pe atak jata hai — ek tarika chuno ya buffer handle karo</td></tr>
+    </table>
+  </div>
+
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 20 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>ofstream kya karta hai?</td><td>File mein data likhta hai (program se file ki direction mein output stream).</td></tr>
+      <tr><td>2</td><td>ifstream kholne ke baad pehla step kya hai?</td><td><code>if (!in)</code> se check karna ki file khuli ya nahi (exist karti hai ya nahi).</td></tr>
+      <tr><td>3</td><td>ios::app kya karta hai?</td><td>Append mode — file ke end mein likhta hai, purana data safe rehta hai.</td></tr>
+      <tr><td>4</td><td>&gt;&gt; aur getline ka farak file reading mein?</td><td>&gt;&gt; whitespace tak ek token padhta hai (records ke liye); getline poori line (enter tak) padhta hai.</td></tr>
+      <tr><td>5</td><td>Program band hone par variables ka data kyun gayab hota hai?</td><td>Variables RAM mein hote hain — temporary. Permanent ke liye file (disk) mein likhna padta hai.</td></tr>
+    </table>
+    <p><b>Total: 10 marks</b> (har question 2) — 8+ pass.</p>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">// Q1: 1 se 10 tak numbers file mein likho
+ofstream out("nums.txt");
+for (int i = 1; i &lt;= 10; i++) out &lt;&lt; i &lt;&lt; endl;
+out.close();
+
+// Q2: nums.txt padho, unka sum print karo
+ifstream in("nums.txt");
+if (!in) { cout &lt;&lt; "File nahi mili"; return 1; }
+int x, sum = 0;
+while (in &gt;&gt; x) sum += x;
+in.close();
+cout &lt;&lt; "Sum: " &lt;&lt; sum &lt;&lt; endl;   // 55
+
+// Q3: User se naam lo aur names.txt mein append karo
+string name;
+cout &lt;&lt; "Naam: ";
+getline(cin, name);
+ofstream app("names.txt", ios::app);
+app &lt;&lt; name &lt;&lt; endl;
+app.close();
+
+// Q4: File ki har line ka number laga ke print karo
+ifstream f("notes.txt");
+string line; int n = 1;
+while (getline(f, line)) {
+    cout &lt;&lt; n &lt;&lt; ": " &lt;&lt; line &lt;&lt; endl;
+    n++;
+}
+f.close();
+
+// Q5: marks.txt mein se 75 se kam marks wale students dhundo
+ifstream m("marks.txt");
+string nm; int mk;
+while (m &gt;&gt; nm &gt;&gt; mk) {
+    if (mk &lt; 75) cout &lt;&lt; nm &lt;&lt; " " &lt;&lt; mk &lt;&lt; endl;
+}
+m.close();   // Chetan 78? nahi — Deepak 60 aisa milega</pre>
+  </div>
+
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Program likho jo 1 se 50 tak <b>sirf even numbers</b> <code>evens.txt</code> mein likhe, phir wahi file padh ke unka sum print kare.</li>
+      <li>Ek <b>simple diary app</b> banao: user jo likhe wo <code>diary.txt</code> mein <b>append</b> ho, aur menu se "padho" choose kare toh poori diary print ho.</li>
+      <li><code>students.txt</code> (naam + marks, kam se kam 5 records) banao aur usse ek nayi file <code>results.txt</code> mein likho: har student ke naam ke saath <b>Pass (≥75) / Fail</b>.</li>
+      <li>File mein sabse lambi line aur total lines ki ginti karke print karo (getline loop se).</li>
+      <li><b>Bonus:</b> Contact book banao — user se naam aur phone lo, <code>contacts.txt</code> mein append karo, aur naam search karke phone number dikhao. File na mile toh friendly error.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">// 1. Even numbers + sum
+#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+int main() {
+    ofstream out("evens.txt");
+    for (int i = 2; i &lt;= 50; i += 2) out &lt;&lt; i &lt;&lt; endl;
+    out.close();
+
+    ifstream in("evens.txt");
+    int x, sum = 0;
+    while (in &gt;&gt; x) sum += x;
+    in.close();
+    cout &lt;&lt; "Sum: " &lt;&lt; sum &lt;&lt; endl;   // 650
+    return 0;
+}
+
+// 3. Pass/Fail report
+ifstream in("students.txt");
+ofstream res("results.txt");
+string name; int marks;
+while (in &gt;&gt; name &gt;&gt; marks) {
+    res &lt;&lt; name &lt;&lt; " " &lt;&lt; (marks &gt;= 75 ? "Pass" : "Fail") &lt;&lt; endl;
+}
+in.close(); res.close();
+
+// 5. Contact search (core logic)
+ifstream c("contacts.txt");
+string nm, phone, searchName;
+cin &gt;&gt; searchName;
+bool found = false;
+while (c &gt;&gt; nm &gt;&gt; phone) {
+    if (nm == searchName) {
+        cout &lt;&lt; "Phone: " &lt;&lt; phone &lt;&lt; endl;
+        found = true;
+    }
+}
+if (!found) cout &lt;&lt; "Contact nahi mila" &lt;&lt; endl;
+c.close();</pre>
+  </div>
+
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span><code>ofstream</code> se file likhke <code>cat</code> se content verify kiya</span></label>
+    <label><input type="checkbox" data-id="c2"><span><code>ifstream</code> + <code>if (!in)</code> check wala Demo 2 khud likha</span></label>
+    <label><input type="checkbox" data-id="c3"><span><code>ios::app</code> vs default overwrite ka farak live dekha</span></label>
+    <label><input type="checkbox" data-id="c4"><span>&gt;&gt; aur getline dono tarikon se same file padhi</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Demo 5 (average + topper) khud banaya, sirf copy nahi kiya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student Test 8+ marks pe clear kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Demo 3 (append) ko do-teen baar chalwana hi asli padhai hai — "dobara chalao, dekho kya hua" se overwrite vs append hamesha ke liye clear ho jata hai.</div>
+  <div class="tip"><b>2.</b> Har file program mein <code>if (!in)</code> ki aadat aaj se banao — Day 27 ke Bank Account Manager project mein yahi check fail hone pe sabse pehle bug aata hai.</div>
+  <div class="tip"><b>3.</b> Phase 4 khatam hote waqt 5-minute recap karwao: Day 16 new/delete → 17 smart pointers → 18-19 STL → 20 files. Students ko khud bolne do ki har day ka ek-line summary kya hai.</div>
+  <div class="tip"><b>4.</b> Demo 5 ko "mini project" ki tarah treat karo — pehle output dikhao, phir code pehle se likhe hue ko line-by-line unse explain karwao. Kal se DSA shuru — aaj ka confidence kaam aayega.</div>
+
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day19.html"><span class="dir">← PREV</span>Day 19: STL — map, set, unordered_map + Algorithms (sort, find)</a>
+    <a href="day21.html"><span class="dir">NEXT →</span>Day 21: Time Complexity aur Big-O with C++ Examples</a>
+  </div>
+
+  <footer>🚀 PyHero • Day 20 of 30 • Phase 4 complete — ab DSA ka safar shuru 🔥</footer>
+
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-cpp-d20-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

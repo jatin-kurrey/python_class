@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 7 — Strings aur String Methods | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day7.html">Day 7</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 7 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 7</div>
+    <h1>Strings aur String Methods</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🌱 Phase 2 — Core Java</span>
+      <span class="chip">🎯 String class, immutability, 10+ methods, StringBuilder</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>String kya hai — object wala angle</td><td>Discussion</td></tr>
+    <tr><td>10–20 min</td><td>Immutability + String pool concept</td><td>Board + Demo</td></tr>
+    <tr><td>20–40 min</td><td>Core methods: length, charAt, substring, indexOf</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>Comparison: == vs equals, compareTo</td><td>Board + Demo</td></tr>
+    <tr><td>55–70 min</td><td>Case methods, trim, replace, split, isEmpty</td><td>Live coding</td></tr>
+    <tr><td>70–80 min</td><td>StringBuilder + char loop patterns</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Test + Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: String ek object hai — char array ka upgrade 📦</h3>
+    <div class="speak">"Kal humne array dekha — numbers ka dabba. String bhi ek tarah ka dabba hai, lekin usme <b>characters</b> rakhe hote hain. Farak ye hai ki String ek ready-made <b>class</b> hai — uske andar pehle se 10+ useful methods bane baithe hain. Matlab tumhe sirf kaam batana hai, tools String ke paas hain."</div>
+    <p>Board pe likho: <code>String name = "Aarav";</code> — ye actually ek object hai. Isliye dot lagate hi method list khud dikh jati hai (IDE autocomplete dikhao — wow moment hota hai).</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Immutability — Printed T-Shirt Analogy 👕</h3>
+    <div class="speak">"String ek <b>printed t-shirt</b> hai. Ek baar print ho gaya toh usi t-shirt pe kuch mita ke naya likh nahi sakte. Naya message chahiye? <b>Nayi t-shirt</b> banegi. Java mein har string operation ek <b>nayi String</b> return karta hai — purani wali waise ki waisi rehti hai."</div>
+    <pre class="src">String s = "hello";
+s.toUpperCase();          // ❌ kuch nahi hua — nayi string bani aur gayab
+System.out.println(s);    // hello
+s = s.toUpperCase();      // ✅ nayi string ko wapas pakda
+System.out.println(s);    // HELLO</pre>
+    <p>Ye galti har beginner karta hai — "method call kiya, output kyu nahi aaya?" Kyunki return value ko variable mein <b>capture</b> karna padta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: String Pool — Hostel Room Allotment Analogy 🏨</h3>
+    <div class="speak">"Java clever hai. Jab tum <code>"hello"</code> likhte ho, wo pehle ek special jagah — <b>String pool</b> — mein dekhta hai ki ye word pehle se kisi ke paas hai kya. Hai toh wahi <b>room share</b> kar leta hai, naya room nahi banata. Isliye do same literals <code>==</code> se bhi equal nikal aate hain."</div>
+    <p>Lekin <code>new String("hello")</code> likha toh Java zabardasti <b>naya room</b> banata hai — isliye <code>==</code> fail ho jata hai. Iska lesson simple hai: text compare karne ke liye <b>hamesha <code>equals()</code></b>, kabhi <code>==</code> nahi.</p>
+    <div class="warn">⚠️ <code>==</code> addresses compare karta hai, content nahi. "Dono log same ghar mein rehte hain" aur "dono ke naam same hain" — alag cheezein!</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Core Methods — Swiss Knife Analogy 🔧</h3>
+    <div class="speak">"String class ek Swiss knife hai — har kaam ke liye ek blade. <code>length()</code> batata hai kitne characters, <code>charAt(i)</code> i wala character nikalta hai, <code>substring()</code> beech ka tukda kaatta hai, <code>indexOf()</code> batata hai koi cheez kahan rakhi hai."</div>
+    <p>Har method ka demo live karo aur output board pe likhwao. Yaad dilao: <code>charAt</code> ka index bhi <b>0 se</b> start hota hai — kal wala array concept yahan bhi chal raha hai.</p>
+    <div class="tip">🍬 <code>substring(2, 5)</code> mein 2 include hota hai, 5 exclude — "start se <b>leke</b>, end tak <b>lekin end nahi</b>". Ye exam favourite hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: String Comparison — Three Doors 🚪</h3>
+    <div class="speak">"Strings compare karne ke teen darwaze hain. Pehla darwaza <code>==</code> — ye <b>gharon ke address</b> check karta hai. Dusra <code>equals()</code> — <b>ghar ke andar ka samaan</b> (exact content, case ke saath). Teesra <code>equalsIgnoreCase()</code> — samaan same ho, bas capital-small ki laparwahi maaf."</div>
+    <p>Dictionary order ke liye <code>compareTo()</code> batao: result <code>0</code> = same, negative = pehli string dictionary mein pehle, positive = baad mein.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: String + char Loop — Aaj ka WOW moment 🤯</h3>
+    <div class="speak">"Ab String ko <b>character by character</b> padhenge — jaise kal array ke elements gine the. <code>length()</code> se loop chalao, <code>charAt(i)</code> se har character uthao. Isi pattern se vowels ginte hain, reverse karte hain, palindrome check karte hain — interview ke 10 sawal isi ek pattern se bante hain."</div>
+    <p>Live demo mein "JAVA" ko ulta print karwao aur class se prediction poocho pehle — phir run karo.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: StringBuilder — Whiteboard vs Notebook Analogy 🖍️</h3>
+    <div class="speak">"Agar 100 baar naya t-shirt banana padega toh mehnga padega, hai na? <b>StringBuilder ek whiteboard hai</b> — usi board pe likhte jao, mitate jao, jodte jao. Jab final chahiye, <code>toString()</code> se ek baar copy le lo. Bahut saari jodai (concatenation) ho toh StringBuilder, ek-do baar jodna ho toh <code>+</code> operator kaafi hai."</div>
+    <p><code>sb.append("x")</code> — "end mein jod do". <code>sb.reverse()</code> — bonus method, string ulta karne ka shortcut.</p>
+    <div class="warn">⚠️ Loop ke andar <code>+</code> se string jodna har baar naya object banata hai — chhote program mein farak nahi dikhta, bade program mein speed kha jata hai. Interview mein ye line sunne wali hai.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>String:</b> A sequence of characters, represented by the <code>String</code> class in <code>java.lang</code> package.</li>
+      <li><b>Immutable:</b> Ek baar banne ke baad String ka content change nahi hota; har operation nayi String return karta hai.</li>
+      <li><b>String Pool:</b> JVM ka special memory area jahan same literals share kiye jate hain.</li>
+      <li><b>StringBuilder:</b> A mutable sequence of characters — repeated modification ke liye efficient.</li>
+      <li><b>charAt(i):</b> Returns the character at index i (0-based).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. String Methods Table (board pe poora likhwao)</h3>
+    <table>
+      <tr><th>Method</th><th>Work</th><th>Example → Result</th></tr>
+      <tr><td><code>length()</code></td><td>Characters ki ginti</td><td><code>"Java".length()</code> → <code>4</code></td></tr>
+      <tr><td><code>charAt(i)</code></td><td>i-index ka character</td><td><code>"Java".charAt(1)</code> → <code>'a'</code></td></tr>
+      <tr><td><code>substring(a, b)</code></td><td>a se b−1 tak ka tukda</td><td><code>"Java".substring(1,3)</code> → <code>"av"</code></td></tr>
+      <tr><td><code>indexOf(s)</code></td><td>Pehli occurrence ka index</td><td><code>"Java".indexOf("a")</code> → <code>1</code></td></tr>
+      <tr><td><code>toUpperCase()</code></td><td>SAB BADA</td><td><code>"java"</code> → <code>"JAVA"</code></td></tr>
+      <tr><td><code>toLowerCase()</code></td><td>sab chhota</td><td><code>"JAVA"</code> → <code>"java"</code></td></tr>
+      <tr><td><code>trim()</code></td><td>Aage-peeche ke spaces hataye</td><td><code>" hi "</code> → <code>"hi"</code></td></tr>
+      <tr><td><code>replace(a, b)</code></td><td>a ko b se badle</td><td><code>"aaa".replace("a","b")</code> → <code>"bbb"</code></td></tr>
+      <tr><td><code>contains(s)</code></td><td>Andar hai kya?</td><td><code>"Java".contains("av")</code> → <code>true</code></td></tr>
+      <tr><td><code>equals(s)</code></td><td>Content compare (case-sensitive)</td><td><code>"Hi".equals("hi")</code> → <code>false</code></td></tr>
+      <tr><td><code>equalsIgnoreCase(s)</code></td><td>Case ignore karke compare</td><td><code>"Hi".equalsIgnoreCase("hi")</code> → <code>true</code></td></tr>
+      <tr><td><code>split(regex)</code></td><td>Array mein tode</td><td><code>"a,b".split(",")</code> → <code>["a","b"]</code></td></tr>
+      <tr><td><code>isEmpty()</code></td><td>length == 0?</td><td><code>"".isEmpty()</code> → <code>true</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. == vs equals() — Decision Card</h3>
+    <pre class="src">String a = "java";
+String b = "java";
+String c = new String("java");
+
+a == b          // true  — dono pool ka same literal
+a == c          // false — c naya object hai
+a.equals(c)     // true  — content same
+a.equals("Java")          // false — case different
+a.equalsIgnoreCase("Java") // true</pre>
+    <p>Rule board pe bade letters mein: <b>"CONTENT? equals(). ADDRESS? =="</b></p>
+  </div>
+
+  <div class="card">
+    <h3>D. Char Loop Pattern (sab problems ki jaan)</h3>
+    <pre class="src">String s = "hello";
+for (int i = 0; i &lt; s.length(); i++) {
+    char ch = s.charAt(i);
+    // har character ke saath jo karna hai, yahan karo
+}</pre>
+    <div class="warn">⚠️ <code>charAt(s.length())</code> likha toh StringIndexOutOfBoundsException — last valid index <code>length()-1</code> hai. Array wala rule, wahi yahan.</div>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Basic Methods</h3>
+    <pre class="src">public class Demo1 {
+    public static void main(String[] args) {
+        String name = "PyHero Java";
+        System.out.println("Length: " + name.length());
+        System.out.println("First char: " + name.charAt(0));
+        System.out.println("Char at 6: " + name.charAt(6));
+        System.out.println("Substring: " + name.substring(7));
+        System.out.println("Substring: " + name.substring(0, 6));
+        System.out.println("Index of 'J': " + name.indexOf("J"));
+    }
+}</pre>
+    <div class="out">Length: 10<br>First char: P<br>Char at 6: o<br>Substring: Java<br>Substring: PyHero<br>Index of 'J': 7</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Immutability (wow moment)</h3>
+    <pre class="src">public class Demo2 {
+    public static void main(String[] args) {
+        String s = "hello";
+        s.toUpperCase();                 // result ko pakda hi nahi
+        System.out.println(s);           // hello
+        s = s.toUpperCase();             // ab nayi string assign hui
+        System.out.println(s);           // HELLO
+        System.out.println("hello".replace('l', 'L'));  // heLLo
+        System.out.println(s);           // HELLO — replace ne bhi naya banaya
+    }
+}</pre>
+    <div class="out">hello<br>HELLO<br>heLLo<br>HELLO</div>
+    <div class="speak">"Dekho — pehli call ka result hawa mein gayab. Return value ko pakadna zaroori hai."</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – == vs equals()</h3>
+    <pre class="src">public class Demo3 {
+    public static void main(String[] args) {
+        String a = "java";
+        String b = "java";
+        String c = new String("java");
+
+        System.out.println(a == b);        // true (pool)
+        System.out.println(a == c);        // false (naya object)
+        System.out.println(a.equals(c));   // true (content)
+        System.out.println(a.equals("Java"));            // false
+        System.out.println(a.equalsIgnoreCase("Java"));  // true
+    }
+}</pre>
+    <div class="out">true<br>false<br>true<br>false<br>true</div>
+    <p>Har line ka <b>kyu</b> class se poocho — sirf answer nahi, reason chahiye.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Vowel Counter (char loop pattern)</h3>
+    <pre class="src">public class Demo4 {
+    public static void main(String[] args) {
+        String s = "Programming is fun";
+        int vowels = 0, spaces = 0;
+        for (int i = 0; i &lt; s.length(); i++) {
+            char ch = s.charAt(i);
+            if (ch=='a' || ch=='e' || ch=='i' || ch=='o' || ch=='u') {
+                vowels++;
+            } else if (ch == ' ') {
+                spaces++;
+            }
+        }
+        System.out.println("Vowels: " + vowels);
+        System.out.println("Spaces: " + spaces);
+        System.out.println("Consonants: " + (s.length() - vowels - spaces));
+    }
+}</pre>
+    <div class="out">Vowels: 6<br>Spaces: 2<br>Consonants: 10</div>
+    <p><b>Trick:</b> "Programming is fun" mein 'i' do baar hai (is, fun mein nahi — Programming ke 'i') — ginti class se karwao, phir code se verify karo.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Reverse String: do tarike</h3>
+    <pre class="src">public class Demo5 {
+    public static void main(String[] args) {
+        String s = "JAVA";
+        // Tarika 1: loop se peeche se
+        String rev = "";
+        for (int i = s.length() - 1; i &gt;= 0; i--) {
+            rev += s.charAt(i);
+        }
+        System.out.println("Reverse (loop): " + rev);
+        // Tarika 2: StringBuilder shortcut
+        StringBuilder sb = new StringBuilder(s);
+        System.out.println("Reverse (SB): " + sb.reverse());
+    }
+}</pre>
+    <div class="out">Reverse (loop): AVAJ<br>Reverse (SB): AVAJ</div>
+    <div class="tip">🍬 Interview mein dono batana — loop wala logic dikhata hai ki tum fundamentals jaante ho, SB wala dikhata hai ki tools bhi jaante ho.</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Palindrome Check + trim/split</h3>
+    <pre class="src">public class Demo6 {
+    public static void main(String[] args) {
+        String word = "madam";
+        StringBuilder sb = new StringBuilder(word);
+        if (word.equals(sb.reverse().toString())) {
+            System.out.println(word + " is a palindrome");
+        } else {
+            System.out.println(word + " is NOT a palindrome");
+        }
+
+        String data = "  Ravi , 22 , Pune  ";
+        String[] parts = data.trim().split(",");
+        for (String p : parts) {
+            System.out.println("[" + p.trim() + "]");
+        }
+    }
+}</pre>
+    <div class="out">madam is a palindrome<br>[Ravi]<br>[22]<br>[Pune]</div>
+    <p>Point out karo: <code>trim()</code> chain mein use hua — ek line mein do kaam. Method chaining ka concept bolo.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>String immutable ka matlab kya hai?</td><td>Content change nahi hota; har operation nayi String banata hai</td></tr>
+      <tr><td>2</td><td>"Java" mein last character ka index kya hai?</td><td><code>3</code> — length 4, last index length−1</td></tr>
+      <tr><td>3</td><td><code>==</code> aur <code>equals()</code> mein farak?</td><td><code>==</code> reference (address) compare karta hai, <code>equals()</code> content</td></tr>
+      <tr><td>4</td><td><code>substring(1, 4)</code> kitne characters dega?</td><td>3 — index 1, 2, 3 (end exclude)</td></tr>
+      <tr><td>5</td><td>Loop mein bahut saari strings jodni hain toh kya use karein?</td><td><code>StringBuilder</code> — har <code>+</code> naya object nahi banata</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>"Java".length()</code></td><td><code>4</code></td></tr>
+      <tr><td><code>"Java".charAt(2)</code></td><td><code>'v'</code></td></tr>
+      <tr><td><code>"Java".substring(2)</code></td><td><code>"va"</code></td></tr>
+      <tr><td><code>"Java".indexOf("av")</code></td><td><code>1</code></td></tr>
+      <tr><td><code>"ab".equals("AB")</code></td><td><code>false</code></td></tr>
+      <tr><td><code>"  hi  ".trim().length()</code></td><td><code>2</code></td></tr>
+      <tr><td><code>"abc".compareTo("abc")</code></td><td><code>0</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>String s = "hi"; s.length;</code></td><td>String ka <code>length()</code> method hai — brackets lagao</td></tr>
+      <tr><td><code>if (name == "Ravi")</code></td><td>Content compare nahi hota — <code>name.equals("Ravi")</code></td></tr>
+      <tr><td><code>"Java".charAt(4)</code></td><td>Valid index 0–3 — StringIndexOutOfBounds</td></tr>
+      <tr><td><code>s.toUpperCase();</code> phir <code>print(s)</code></td><td>Result capture nahi hua — <code>s = s.toUpperCase();</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 7 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a String in Java?</td><td>A sequence of characters represented by the String class; it is an object, not a primitive.</td></tr>
+      <tr><td>2</td><td>Why are Strings immutable?</td><td>Once created their content cannot change; every modification returns a new String. This makes them safe to share and cache in the String pool.</td></tr>
+      <tr><td>3</td><td>What does substring(2, 5) return?</td><td>Characters from index 2 up to index 4 (end index excluded).</td></tr>
+      <tr><td>4</td><td>When do you use StringBuilder?</td><td>When a string must be built or modified repeatedly, especially inside loops, to avoid creating many temporary String objects.</td></tr>
+      <tr><td>5</td><td>What does indexOf() return if not found?</td><td><code>-1</code>.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">// Q1: User se naam lo, uska length aur first char print karo
+import java.util.Scanner;
+Scanner sc = new Scanner(System.in);
+String name = sc.nextLine();
+System.out.println("Length: " + name.length());
+System.out.println("First letter: " + name.charAt(0));
+
+// Q2: String mein kitne capital letters hain?
+int caps = 0;
+for (int i = 0; i &lt; name.length(); i++) {
+    if (Character.isUpperCase(name.charAt(i))) caps++;
+}
+System.out.println("Capitals: " + caps);
+
+// Q3: Do strings user se lo, batao kaunsi dictionary mein pehle
+String s1 = sc.nextLine();
+String s2 = sc.nextLine();
+int r = s1.compareTo(s2);
+if (r == 0)      System.out.println("Same");
+else if (r &lt; 0)  System.out.println(s1 + " pehle aayegi");
+else             System.out.println(s2 + " pehle aayegi");
+
+// Q4: String ko words mein todo aur har word ki length print karo
+String line = "Java is powerful";
+String[] words = line.split(" ");
+for (String w : words) {
+    System.out.println(w + " -&gt; " + w.length());
+}</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>User se sentence lo aur usme <b>kitne vowels</b> hain, count karke print karo.</li>
+      <li>String ko <b>reverse</b> karo — loop wala tareeka use karo (StringBuilder bonus mein).</li>
+      <li>Program likho jo check kare string <b>palindrome</b> hai ya nahi (case ignore karke).</li>
+      <li>Ek sentence lo aur har word ka <b>pehla letter capital</b> karo (Title Case) — split + charAt + substring se.</li>
+      <li>String mein koi character <b>kitni baar</b> aaya hai, gino (jaise 'a' in "banana" → 3).</li>
+      <li><b>Bonus:</b> StringBuilder ke bina — sirf char loop se — string ke har word ko <b>ulta karke</b> wapas jodo: "Java is fun" → "avaJ si nuf".</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solution Hint (Bonus — har word ulta)</h3>
+    <pre class="src">String line = "Java is fun";
+String[] words = line.split(" ");
+StringBuilder result = new StringBuilder();
+for (String w : words) {
+    for (int i = w.length() - 1; i &gt;= 0; i--) {
+        result.append(w.charAt(i));
+    }
+    result.append(" ");
+}
+System.out.println(result.toString().trim());
+// Output: avaJ si nuf</pre>
+    <p>Do loops ka combination — bahar words pe, andar characters pe. Ye nested pattern Day 6 ke 2D array jaisa hi soch hai.</p>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>String-as-object aur immutability samjhaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>String pool + == vs equals() ka demo chalaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Core methods (length, charAt, substring, indexOf) karwaye</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Char loop pattern se vowel counter banwaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Reverse + palindrome demo complete kiya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>StringBuilder ka whiteboard analogy explain kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Immutability ko sirf mat batao — dikhao. Pehle bina assign kiye method call karwao, output fail hone do, phir fix karwao. Ye 2-minute ka drama poore concept ko pakka kar deta hai.</div>
+  <div class="tip"><b>2.</b> <code>==</code> vs <code>equals()</code> ko hostel room ki story se padhao — story yaad rehti hai, rule bhool jate hain.</div>
+  <div class="tip"><b>3.</b> Char loop pattern ko "master pattern" naam do — bolo ki isse vowels, reverse, palindrome, frequency sab ban jayenge. Ek cheez seekh ke 10 problems jeetne ka confidence aata hai.</div>
+  <div class="tip"><b>4.</b> Method chaining (<code>trim().split()</code>) dikhaake bolo: "left to right padho, har method pichle result pe chalta hai."</div>
+  <div class="tip"><b>5.</b> Homework ka Title Case task unke liye mushkil hoga jo substring exclude-rule nahi samjhe — pehle board pe <code>substring(0,1)</code> vs <code>substring(1)</code> ka chhota demo do.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day6.html"><span class="dir">← PREV</span>Day 6: Arrays — 1D, 2D aur Array Algorithms</a>
+    <a href="day8.html"><span class="dir">NEXT →</span>Day 8: Methods, Parameters, Return Types aur Overloading</a>
+  </div>
+
+  <footer>🅹 PyHero • Day 7 of 30 • Kal "code ka reusable tukda" bolna 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d7-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

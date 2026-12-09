@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 24 — GUI Introduction — Swing Basics | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day24.html">Day 24</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 24 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 24</div>
+    <h1>GUI Introduction — Swing Basics</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🚀 Advanced — Phase 5</span>
+      <span class="chip">🎯 JFrame + Buttons + Events + Mini Calculator UI</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>GUI kya hai? Console vs Window</td><td>Discussion + Ghar analogy</td></tr>
+    <tr><td>10–20 min</td><td>Swing vs AWT — kaunsa kyu</td><td>Discussion</td></tr>
+    <tr><td>20–35 min</td><td>JFrame — pehli window (title, size, close)</td><td>Live coding</td></tr>
+    <tr><td>35–50 min</td><td>Components: JLabel, JButton, JTextField, FlowLayout</td><td>Live coding</td></tr>
+    <tr><td>50–65 min</td><td>Events — ActionListener, button click pe kaam</td><td>Live coding</td></tr>
+    <tr><td>65–75 min</td><td>Mini project: Simple Calculator UI (Add/Subtract)</td><td>Live coding</td></tr>
+    <tr><td>75–80 min</td><td>Event Dispatch Thread — SwingUtilities</td><td>Discussion</td></tr>
+    <tr><td>Last 5 min</td><td>Test + Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+  <div class="card">
+    <h3>Step 1: GUI kya hai — Ghar ka analogy 🏠</h3>
+    <div class="speak">"Ab tak humara program ek <b>construction site</b> tha — cement, bricks, pipes sab dikhta tha (System.out.println, Scanner). GUI matlab ghar <b>ready</b> — darwaza, khidki, switch board sab jagah pe. User ko andar ka wiring nahi dikhti, wo sirf switch dabata hai aur light jal jaati hai. Wahi feel aaj banayenge — window, button, text box."</div>
+    <p>Console app = ek tarfa baat (program bolta hai). GUI app = <b>do tarfa baat</b> — user click karta hai, program react karta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Swing kya hai, AWT kya hai</h3>
+    <div class="speak">"Java mein GUI ke do purane tools hain. <b>AWT</b> sabse purana — ye OS ke asli buttons udhaar leta tha (heavyweight). <b>Swing</b> uska upgraded bhai — apne khud ke buttons banata hai, har OS pe same dikhte hain (lightweight). Aaj kal Swing hi padhate hain — package ka naam yaad rakho: <code>javax.swing</code>."</div>
+    <ul>
+      <li>AWT: <code>java.awt</code> — purana, OS-dependent</li>
+      <li>Swing: <code>javax.swing</code> — modern-ish, cross-platform consistent, zyada components</li>
+      <li>Hum Swing use karenge — par layout ke liye <code>java.awt</code> ke FlowLayout jaisi cheezein bhi leni padti hain (wo shared base hai)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: JFrame — pehli window 🪟</h3>
+    <div class="speak">"JFrame ek <b>khali frame/chaukhat</b> hai — jaise painting frame. Usme hum cheezein chipkaate hain: label, button, text box. Frame banana 4 steps ka kaam hai: banao → size do → close pe kya ho bole → dikhao. Ye 4 steps har GUI program mein same hain."</div>
+    <ul>
+      <li><code>new JFrame("Title")</code> — frame banao</li>
+      <li><code>frame.setSize(400, 300)</code> — width x height pixels</li>
+      <li><code>frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE)</code> — X dabao toh program khatam</li>
+      <li><code>frame.setVisible(true)</code> — <b>ye bhoole toh window kabhi nahi dikhegi!</b></li>
+    </ul>
+    <div class="warn">⚠️ Sabse common galti: <code>setVisible(true)</code> bhoolna. Code chala, koi error nahi, par window bhi nahi. Ye line pehle hi likhwa do students se.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Components — kitchen ke tools 🍳</h3>
+    <div class="speak">"Swing ke components kitchen ke tools jaise hain — har ek ka ek kaam. <code>JLabel</code> = plate pe likha naam (sirf dikhata hai). <code>JTextField</code> = dabba jisme user cheez daalta hai. <code>JButton</code> = switch — dabao toh kaam hota hai. In teeno se aaj ka calculator ban jayega."</div>
+    <p>Components seedha frame pe nahi chipakte — pehle <code>frame.add(component)</code> karte hain, aur <b>layout manager</b> decide karta hai ki wo kaha baithega. Aaj <code>FlowLayout</code> — simple: jo aaye, left se right line mein lagta jaye, jagah khatam toh agli line.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Events — darwaze ki ghanti 🔔</h3>
+    <div class="speak">"Button dikhta hai toh sirf dikhava hai — asli magic hai <b>event</b> mein. Socho darwaze ki ghanti: koi dabata hai (event), aur andar wala sunta hai (listener) aur darwaza kholta hai (action). Java mein: <code>ActionListener</code> = andar wala banda, <code>actionPerformed</code> = darwaza kholne wala kaam, <code>button.addActionListener(...)</code> = ghanti button se jodna."</div>
+    <p>Modern shortcut: lambda se listener — <code>btn.addActionListener(e -&gt; System.out.println("clicked!"))</code>. Kal ka lambda phir kaam aaya!</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Aaj ka WOW moment — event kab chalta hai? 🤯</h3>
+    <div class="speak">"Ek sawal poocho: 'main() ke last statement ke baad program khatam ho jata hai na — toh window kyu khadi rehti hai?' Jawab: <b>Event Dispatch Thread</b> — ek alag thread chal raha hai jo click, typing, mouse movement ke events sun raha hai. Jab tak window band nahi hoti, program khatam nahi hota. Yaad hai Day 22 ka multithreading? Yahi wapas aaya!"</div>
+    <div class="tip">🍬 Pro habit: GUI start karne ke liye <code>SwingUtilities.invokeLater(() -&gt; new MyWindow());</code> likhte hain — GUI ko apne khaas thread pe chalane ke liye. Aaj bas naam yaad rakho.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>GUI:</b> Graphical User Interface — program se interact karne ka visual tareeka (windows, buttons, text fields) jisme user ko commands yaad rakhne ki zaroorat nahi.</li>
+      <li><b>Swing:</b> Java ka GUI toolkit (<code>javax.swing</code>) — lightweight, cross-platform components deta hai.</li>
+      <li><b>JFrame:</b> Ek top-level window jisme doosre components rakhe jaate hain.</li>
+      <li><b>Component:</b> GUI ka ek visual piece — JLabel, JButton, JTextField, etc.</li>
+      <li><b>Event:</b> User ka koi action — click, typing, key press — jise program sun sakta hai.</li>
+      <li><b>Event Listener:</b> Wo code jo event hone pe react karta hai (jaise ActionListener).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. JFrame Setup — 4 Steps (har program mein same)</h3>
+    <pre class="src">JFrame frame = new JFrame("Title");                       // 1. banao
+frame.setSize(400, 300);                                  // 2. size do
+frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);     // 3. close rule
+frame.setVisible(true);                                   // 4. dikhao!</pre>
+    <p>Order yaad rakho: <b>B-S-C-V</b> — "Bhai, Size Chahiye Visible!"</p>
+  </div>
+
+  <div class="card">
+    <h3>C. Common Swing Components Table</h3>
+    <table>
+      <tr><th>Component</th><th>Kya hai</th><th>Common methods</th></tr>
+      <tr><td><code>JFrame</code></td><td>Khali window (frame)</td><td><code>setSize</code>, <code>add</code>, <code>setVisible</code></td></tr>
+      <tr><td><code>JLabel</code></td><td>Text/image dikhane ke liye (read-only)</td><td><code>setText</code>, <code>getText</code></td></tr>
+      <tr><td><code>JTextField</code></td><td>Ek line ka input box</td><td><code>getText</code>, <code>setText</code>, <code>setColumns</code></td></tr>
+      <tr><td><code>JButton</code></td><td>Clickable button</td><td><code>addActionListener</code>, <code>setText</code></td></tr>
+      <tr><td><code>JOptionPane</code></td><td>Ready-made popup dialog</td><td><code>showMessageDialog</code>, <code>showInputDialog</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Event Handling Diagram (board pe draw karo)</h3>
+    <pre class="src">  USER                SWING (background)              TUMHARA CODE
+   |                        |                             |
+ click!  ────────→  Event bana (ActionEvent)  ────→  actionPerformed()
+   |                        |                             |
+   |                  ghanti baji                kaam: result nikalo,
+   |                  listener sun raha hai      label update karo</pre>
+    <p>Yaad rakho: button pe listener <b>pehle</b> judna chahiye, warna click hone pe kaun sunega?</p>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">GUI demos console output nahi dete — window dikhti hai. Har demo ka "output" window ka description hai:</p>
+  <div class="card"><h3>Demo 1 – Pehli Window (JFrame)</h3>
+    <p>File: <code>MyFirstWindow.java</code> — chalao toh ek khali window khulegi.</p>
+    <pre class="src">import javax.swing.JFrame;
+
+public class MyFirstWindow {
+    public static void main(String[] args) {
+        JFrame frame = new JFrame("Meri Pehli Window");
+        frame.setSize(400, 300);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setVisible(true);
+
+        System.out.println("Window khul gayi — main() ka kaam khatam!");
+    }
+}</pre>
+    <div class="out">(400x300 ki window khulti hai, title bar pe "Meri Pehli Window")<br>Window khul gayi — main() ka kaam khatam!</div>
+    <p>👉 Dhyan do: <code>println</code> console pe aaya, par program <b>khatam nahi hua</b> — window khadi hai kyunki Event Dispatch Thread events sun raha hai. X dabao toh hi band hoga.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Components + FlowLayout</h3>
+    <p>File: <code>GreetApp.java</code> — label, text field aur button ek line mein.</p>
+    <pre class="src">import javax.swing.*;
+import java.awt.FlowLayout;
+
+public class GreetApp {
+    public static void main(String[] args) {
+        JFrame frame = new JFrame("Greet App");
+        frame.setSize(380, 150);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setLayout(new FlowLayout());      // left-to-right arrangement
+
+        JLabel label = new JLabel("Naam likho:");
+        JTextField nameField = new JTextField(10);   // 10 columns chaudi
+        JButton greetBtn = new JButton("Greet");
+
+        frame.add(label);
+        frame.add(nameField);
+        frame.add(greetBtn);
+        frame.setVisible(true);
+    }
+}</pre>
+    <div class="out">(Window: "Naam likho:" text, uske aage ek input box, phir "Greet" button — sab ek hi line mein left se right)</div>
+    <p>👉 <code>FlowLayout</code> ne teeno components ko ek line mein laga diya — jaise shelf pe kitaabein. Abhi button dabane pe kuch nahi hoga — kyunki <b>listener juda hi nahi</b>. Agla demo mein magic aayega.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Event Handling: Button Click pe Kaam 🔔</h3>
+    <p>File: <code>GreetApp2.java</code> — ab button zinda hai.</p>
+    <pre class="src">import javax.swing.*;
+import java.awt.FlowLayout;
+
+public class GreetApp2 {
+    public static void main(String[] args) {
+        JFrame frame = new JFrame("Greet App 2");
+        frame.setSize(380, 150);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setLayout(new FlowLayout());
+
+        JTextField nameField = new JTextField(10);
+        JButton greetBtn = new JButton("Greet");
+        JLabel output = new JLabel("...");
+
+        greetBtn.addActionListener(e -&gt; {
+            String name = nameField.getText();      // box se text nikala
+            if (name.isEmpty()) {
+                output.setText("Pehle naam likho!");
+            } else {
+                output.setText("Hello, " + name + "!");
+            }
+        });
+
+        frame.add(nameField);
+        frame.add(greetBtn);
+        frame.add(output);
+        frame.setVisible(true);
+    }
+}</pre>
+    <div class="out">(Naam "Riya" likh ke Greet dabaya → label badal gaya: "Hello, Riya!")<br>(Khali chhod ke Greet dabaya → "Pehle naam likho!")</div>
+    <p>👉 Ye hai GUI ka dil: user ne click kiya (event) → listener suna → <code>actionPerformed</code> wala lambda chala → label badal gaya. Console mein <code>println</code> ki jagah <code>label.setText()</code> — wahi concept, naya darwaza.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – JOptionPane: Ready-made Popups 💬</h3>
+    <p>File: <code>PopupDemo.java</code> — bina apna layout banaye dialog box.</p>
+    <pre class="src">import javax.swing.JOptionPane;
+
+public class PopupDemo {
+    public static void main(String[] args) {
+        // Input dialog — user se poochta hai
+        String ageText = JOptionPane.showInputDialog("Age kitni hai?");
+
+        try {
+            int age = Integer.parseInt(ageText);
+            // Message dialog — user ko dikhata hai
+            JOptionPane.showMessageDialog(null,
+                age &gt;= 18 ? "Vote de sakte ho!" : "Abhi chhote ho!");
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(null, "Number hi likho!");
+        }
+    }
+}</pre>
+    <div class="out">(Popup 1: input box "Age kitni hai?" → user ne 20 likha)<br>(Popup 2: message "Vote de sakte ho!" with OK button)</div>
+    <p>👉 <code>JOptionPane</code> = ready-made popup — input lena aur message dikhana, dono ek line mein. Scanner ki jagah GUI app mein yahi use hota hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Mini Project: Simple Calculator UI 🧮</h3>
+    <p>File: <code>CalcUI.java</code> — aaj ka sabse bada demo: do numbers, + aur − buttons.</p>
+    <pre class="src">import javax.swing.*;
+import java.awt.FlowLayout;
+
+public class CalcUI {
+    public static void main(String[] args) {
+        JFrame frame = new JFrame("Mini Calculator");
+        frame.setSize(340, 180);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setLayout(new FlowLayout());
+
+        JTextField num1 = new JTextField(5);
+        JTextField num2 = new JTextField(5);
+        JButton addBtn = new JButton("+");
+        JButton subBtn = new JButton("-");
+        JLabel result = new JLabel("Result: ");
+
+        frame.add(new JLabel("Num1:"));
+        frame.add(num1);
+        frame.add(new JLabel("Num2:"));
+        frame.add(num2);
+        frame.add(addBtn);
+        frame.add(subBtn);
+        frame.add(result);
+
+        addBtn.addActionListener(e -&gt; {
+            try {
+                double a = Double.parseDouble(num1.getText());
+                double b = Double.parseDouble(num2.getText());
+                result.setText("Result: " + (a + b));
+            } catch (NumberFormatException ex) {
+                result.setText("Numbers daalo!");
+            }
+        });
+
+        subBtn.addActionListener(e -&gt; {
+            try {
+                double a = Double.parseDouble(num1.getText());
+                double b = Double.parseDouble(num2.getText());
+                result.setText("Result: " + (a - b));
+            } catch (NumberFormatException ex) {
+                result.setText("Numbers daalo!");
+            }
+        });
+
+        frame.setVisible(true);
+    }
+}</pre>
+    <div class="out">(Num1: 15, Num2: 7, "+" dabaya → "Result: 22.0")<br>(Num1: 15, Num2: 7, "-" dabaya → "Result: 8.0")<br>(Num1: "abc" likha, "+" dabaya → "Numbers daalo!")</div>
+    <p>👉 Dekho kitna purana syllabus yahan laga: <b>variables</b>, <b>try-catch</b> (Day 16), <b>lambda</b> (Day 21), <b>ternary</b> — sab ek window mein. Yahi Java seekhne ka asli maza hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>GUI aur Console app mein kya difference hai?</td><td>Console mein sirf text input/output hota hai; GUI mein visual components (window, buttons) hote hain jisse user interact karta hai</td></tr>
+      <tr><td>2</td><td>JFrame banane ke 4 zaroori steps?</td><td>Banao → setSize → setDefaultCloseOperation → setVisible(true)</td></tr>
+      <tr><td>3</td><td><code>setVisible(true)</code> na likha toh kya hoga?</td><td>Window kabhi nahi dikhegi — koi error bhi nahi aayega</td></tr>
+      <tr><td>4</td><td>ActionListener kya karta hai?</td><td>Button jaise components ke events (click) ko sunta hai aur <code>actionPerformed</code> code chalata hai</td></tr>
+      <tr><td>5</td><td>JTextField se user ka input kaise nikalte hain?</td><td><code>field.getText()</code> — hamesha String milti hai, number chahiye toh parse karo</td></tr>
+      <tr><td>6</td><td>Window khuli rehti hai par main() khatam — kaise?</td><td>Event Dispatch Thread alag se chal raha hai jo events sun raha hai, jab tak window band na ho</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td>JFrame bana, size diya, par setVisible nahi likha</td><td>Koi window nahi dikhegi, koi error nahi</td></tr>
+      <tr><td><code>new JTextField(10)</code> ka 10 kya hai?</td><td>Text field ki chaudi (10 characters approx) — limit nahi</td></tr>
+      <tr><td><code>nameField.getText()</code> se aaya "25", <code>nameField.getText() + 1</code></td><td><code>251</code> — String + int concatenate hota hai! Parse karna padega</td></tr>
+      <tr><td>Button pe do baar <code>addActionListener</code> lagaya</td><td>Dono chalenge — click pe dono listeners fire honge</td></tr>
+      <tr><td><code>JOptionPane.showInputDialog(...)</code> user ne Cancel dabaya</td><td><code>null</code> return hota hai — check karna chahiye</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>int age = nameField.getText();</code></td><td>getText() String deta hai — <code>Integer.parseInt(nameField.getText())</code></td></tr>
+      <tr><td>Button banaya, frame mein add kiya, listener nahi lagaya</td><td>Click pe kuch nahi hoga — <code>addActionListener</code> juda hi nahi</td></tr>
+      <tr><td><code>frame.setLayout(FlowLayout);</code></td><td>Object chahiye — <code>new FlowLayout()</code></td></tr>
+      <tr><td><code>import java.swing.*;</code></td><td>Package galat — <code>javax.swing.*</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <div class="card">
+    <h3>Quick Test — 5 marks (2 min theory + 3 min code)</h3>
+    <table>
+      <tr><th style="width:8%">Q</th><th style="width:52%">Question</th><th>Marks</th></tr>
+      <tr><td>1</td><td>JFrame setup ke 4 steps code mein likho.</td><td>1</td></tr>
+      <tr><td>2</td><td>Event handling ke 3 parts kya hain (event, listener, action)?</td><td>1</td></tr>
+      <tr><td>3</td><td>JLabel aur JTextField mein difference?</td><td>1</td></tr>
+      <tr><td>4</td><td>Code likho: button click pe JTextField ka text JLabel mein dikhao.</td><td>2</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Model Answers (Teacher Reference)</h3>
+    <ol>
+      <li>
+        <pre class="src">JFrame f = new JFrame("T");
+f.setSize(400, 300);
+f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+f.setVisible(true);</pre>
+      </li>
+      <li>Event (user ka action, jaise click) → Listener (usko sunne wala ActionListener) → Action (actionPerformed mein likha kaam).</li>
+      <li>JLabel sirf text/image <b>dikhata</b> hai (read-only); JTextField se user <b>input</b> de sakta hai.</li>
+      <li>
+        <pre class="src">btn.addActionListener(e -&gt; output.setText(nameField.getText()));</pre>
+      </li>
+    </ol>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>Ek window banao jisme <b>3 JLabels</b> ho — apna naam, course ka naam, aur aaj ka date.</li>
+      <li>GreetApp2 ko upgrade karo: button click pe greet <code>JOptionPane.showMessageDialog</code> se popup mein dikhao, label ki jagah.</li>
+      <li>Calculator mein <b>*</b> aur <b>/</b> ke buttons add karo (divide mein zero-check bhi: b == 0 toh "Zero se divide nahi!").</li>
+      <li>Ek "Vote Checker" app banao: age input lo (JTextField), button dabao, result label mein dikhao (18+ = "Eligible").</li>
+      <li>Window ke title mein apna naam dikhao aur size 500x400 karo — frame ke 4 steps khud se likho bina dekhe.</li>
+      <li><b>Bonus:</b> Calculator mein <b>Clear</b> button add karo — dono text fields khali kare aur result "Result: " ho jaye.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solution Hints (Teacher Reference — Q3 ka core logic)</h3>
+    <pre class="src">JButton mulBtn = new JButton("*");
+JButton divBtn = new JButton("-");
+frame.add(mulBtn);
+frame.add(divBtn);
+
+mulBtn.addActionListener(e -&gt; {
+    double a = Double.parseDouble(num1.getText());
+    double b = Double.parseDouble(num2.getText());
+    result.setText("Result: " + (a * b));
+});
+
+divBtn.addActionListener(e -&gt; {
+    double a = Double.parseDouble(num1.getText());
+    double b = Double.parseDouble(num2.getText());
+    if (b == 0) {
+        result.setText("Zero se divide nahi!");
+    } else {
+        result.setText("Result: " + (a / b));
+    }
+});</pre>
+    <p>Bonus ka hint: <code>num1.setText(""); num2.setText(""); result.setText("Result: ");</code> — bas teen calls. Clear button sabse aasan hai, students ko khud karne do.</p>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>GUI vs Console ka difference ghar/construction analogy se samjhaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>JFrame ke 4 steps board pe likhwaye (B-S-C-V)</span></label>
+    <label><input type="checkbox" data-id="c3"><span>setVisible(true) bhoolne wali galti sabko dikhayi</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Event handling demo chalaya — click pe label badalte dekhaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Mini Calculator UI banaya aur invalid input ka try-catch test kiya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student test + homework de diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Demo 1 ke baad zaroor ek baar <code>setVisible(true)</code> hata ke chalao — "code chala, kuch nahi hua" ka shock students ko kabhi nahi bhoolta. Ye aaj ka WOW moment hai.</div>
+  <div class="tip"><b>2.</b> Har demo mein pehle students se guess karwao — "button dabaya toh kya hoga?" — phir chalao. GUI mein anticipation natural hoti hai, use kaam mein lagao.</div>
+  <div class="tip"><b>3.</b> "25" + 1 = 251 wala rapid-fire sabko karwao — getText() hamesha String deta hai, ye Day 1 ke input() wale concept ka GUI version hai.</div>
+  <div class="tip"><b>4.</b> Calculator demo ko live type karo, copy-paste nahi — components add karne ka rhythm (banao → set karo → add karo → listener lagao) haath mein aana zaroori hai.</div>
+  <div class="tip"><b>5.</b> Kal Spring Boot mein "REST API se browser baat karta hai" — bridge: "aaj user button dabata tha, kal user URL hit karega. Dono mein user ka action → tumhara code chalta hai."</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day23.html"><span class="dir">← PREV</span>Day 23: JDBC — MySQL Database Connection</a>
+    <a href="day25.html"><span class="dir">NEXT →</span>Day 25: Spring Boot Hello World</a>
+  </div>
+
+  <footer>☕ PyHero • Day 24 of 30 • Pehli window bani — kal "Spring Boot" bolna 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d24-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

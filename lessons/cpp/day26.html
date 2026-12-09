@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 26 — Project: Tic-Tac-Toe (OOP Design) | PyHero C++</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=cpp">C++ Course</a>
+  <a class="link active" href="day26.html">Day 26</a>
+  <span class="spacer"></span>
+  <span class="pill">C++ • Day 26 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 26 — PHASE 6: PROJECTS &amp; COMPETITIVE PROGRAMMING</div>
+    <h1>Project: Tic-Tac-Toe (OOP Design)</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🛠️ Project Day</span>
+      <span class="chip">🎯 Complete game — classes, game loop, winner logic</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: classes, constructors, member functions (Day 11–12)</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Game ka design — Board class ka blueprint banan</td><td>Board + Discussion</td></tr>
+    <tr><td>25–45 min</td><td>Board class: <code>print()</code> + <code>place()</code> likhna</td><td>Live coding</td></tr>
+    <tr><td>45–60 min</td><td><code>winner()</code> — 8 winning lines ka logic</td><td>Live coding</td></tr>
+    <tr><td>60–80 min</td><td>Game loop — do players, turn switching, draw check</td><td>Live coding</td></tr>
+    <tr><td>80–90 min</td><td>Poora game khelna + Student Test</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Aaj code nahi, pehle DESIGN 📐</h3>
+    <div class="speak">"Aaj hum sirf code nahi likhenge — pehle <b>design</b> karenge. Jaise ghar banane se pehle naksha banta hai, waise game banane se pehle hum decide karenge: kaunsi classes chahiye, unke andar kya data hoga, kaunse functions honge. Ye 10 minute ka design aage ke 80 minute bacha lega."</div>
+    <p>Board pe sawal likho aur students se poocho:</p>
+    <ul>
+      <li>Tic-Tac-Toe mein <b>data</b> kya hai? → 9 khaane (grid)</li>
+      <li><b>Actions</b> kya hain? → board dikhana, move lagana, winner check karna, draw check karna</li>
+      <li>Data + Actions ek jagah rehne chahiye → yahi to <b>class</b> hai!</li>
+    </ul>
+    <p>👉 Isse bolo: "Data aur uske actions ka group = class. Tic-Tac-Toe ka dil ek <code>Board</code> class hai."</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Board class ka blueprint 🏗️</h3>
+    <div class="speak">"Socho Board ek <b>sarkari form</b> hai — usme 9 khaane pre-printed hain (hamara <code>cells[9]</code> array), aur form bharne ke rules fix hain (<code>place()</code> function). Form ke bahar se koi seedha khaane pe likh nahi sakta — sirf rules ke through likh sakta hai. Isi control ko <b>encapsulation</b> bolte hain, jo Day 11 mein seekha tha."</div>
+    <ul>
+      <li><code>char cells[9]</code> — private data, 9 khaane</li>
+      <li><code>reset()</code> — khaane wapas 1–9 kar do (naya game)</li>
+      <li><code>print()</code> — board screen pe dikhao</li>
+      <li><code>place(pos, mark)</code> — move lagao, galat move to <code>false</code> return</li>
+      <li><code>winner()</code> — koi jeeta? to <code>'X'</code> ya <code>'O'</code>, warna <code>' '</code></li>
+      <li><code>full()</code> — board bhar gaya? (draw ka check)</li>
+    </ul>
+    <div class="tip">🍬 Students se poocho: "cells ko public kyu nahi rakha?" Jawab sunna hai: tab koi bhi <code>cells[4] = 'X'</code> likh ke rules tod sakta — pehle bina khel ke X laga dega! Private data + public methods = rules ka rakhwala.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: print() — khaane kaise dikhayein 🎨</h3>
+    <div class="speak">"Board print karna sabse aasan hissa hai. 9 khaane ko 3-3 ki rows mein dikhana hai, beech mein <b>---</b> ki lines. Trick ye hai: khaanon ke andar shuru mein numbers 1–9 hain — '1' se '9' tak characters. Haan, numbers bhi characters ban sakte hain: <code>'1' + i</code> se hum character bana lete hain."</div>
+    <p><code>'1' + i</code> ki trick samjhao: i = 0 pe <code>'1'</code>, i = 4 pe <code>'5'</code>. Character + number = ASCII table mein aage badhna — Day 8 wali yaad taza karo.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: place() — Rules ka rakhwala 👮</h3>
+    <div class="speak">"<code>place()</code> do cheezein check karta hai: (1) position 1 se 9 ke andar hai? (2) wo khaana khali hai? Dono theek to mark laga do aur <code>true</code> return karo — warna <code>false</code>. Game loop is <code>false</code> ko dekh ke bolega 'Invalid move, dobara try karo'. Matlab galat move board ko chhoo bhi nahi sakta."</div>
+    <div class="warn">⚠️ Common mistake: students position <code>pos</code> ko seedha <code>cells[pos]</code> mein daal dete hain. Position 1–9 hai lekin array index 0–8 — isliye <code>cells[pos - 1]</code>. Ye off-by-one aaj sabse zyada galti hogi — pehle se bata do.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: winner() — 8 lines ka checklist 🏆</h3>
+    <div class="speak">"Tic-Tac-Toe jeetne ke sirf 8 tareeke hain: 3 rows, 3 columns, 2 diagonals. In 8 ko hum ek table mein likh dete hain — <code>int lines[8][3]</code> — har row mein teen indexes. Phir loop chalao: kya teeno khaane same hain? Same hain to wahi mark winner hai. Nahi to khali character return karo — matlab abhi koi nahi jeeta."</div>
+    <p>Board pe 8 lines ka diagram banao:</p>
+    <ul>
+      <li>Rows: {0,1,2}, {3,4,5}, {6,7,8}</li>
+      <li>Columns: {0,3,6}, {1,4,7}, {2,5,8}</li>
+      <li>Diagonals: {0,4,8}, {2,4,6}</li>
+    </ul>
+    <div class="tip">🍬 Ye table hardcode karna <b>bura nahi</b> hai — ye data hai, logic nahi. Interview mein bhi bola jata hai: "jo cheez table mein fit ho, usse loop mat likhwao."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Game loop — turn switching 🔄</h3>
+    <div class="speak">"Ab poora game ek <b>infinite loop</b> hai jo teen cheezein check karta hai: move lega → board dikhayega → jeet/draw check karega → turn badal dega. Turn badalne ki ek line ki jaadu: <code>mark = (mark == 'X') ? 'O' : 'X';</code> — jaise baton pass karna. Jisne last mein ball phenki, agla uske saath hi rukta hai."</div>
+    <p>Loop ka structure students ko pehle batao, phir code likho:</p>
+    <ol>
+      <li>Position poocho (<code>cin &gt;&gt; pos</code>)</li>
+      <li><code>place()</code> false de to warning + <code>continue</code> (turn nahi badlega!)</li>
+      <li>Board print karo</li>
+      <li>Winner mila to congrats + <code>break</code></li>
+      <li>Board full to draw + <code>break</code></li>
+      <li>Turn doosre player ko do</li>
+    </ol>
+    <div class="warn">⚠️ <code>continue</code> ka point highlight karo: invalid move pe turn <b>same player ka rehta hai</b> — wo dobara try karta hai. Ye chhoti detail game ko fair banati hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Draw ka check — full() 🤝</h3>
+    <div class="speak">"Ek aur ending hai — draw. Board ke saare 9 khaane X ya O se bhare, par kisi ne jeeta nahi. <code>full()</code> loop chala ke dekhta hai: koi khaana aisa hai jisme na X hai na O? To abhi khali hai, <code>false</code> return. Sab bhare? <code>true</code>. Game loop mein winner check ke <b>baad</b> ye check hota hai — order matter karta hai, pehle winner dekho."</div>
+    <p>👉 Students se poocho: "winner check pehle kyu?" Jawab: last move pe dono cheezein ho sakti hain — board full <b>aur</b> jeet. Jeet pehle check hogi to sahi winner milega.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+
+  <div class="card">
+    <h3>A. Design Diagram — Board class ka naksha</h3>
+    <pre class="src">+------------------------------------------+
+|                 class Board              |
++------------------------------------------+
+| PRIVATE (data)                           |
+|   char cells[9]   -> 9 khaane            |
++------------------------------------------+
+| PUBLIC (actions)                         |
+|   Board()      -> shuru mein 1..9 bharo  |
+|   reset()      -> naya game              |
+|   print()      -> board dikhao           |
+|   place(pos,m) -> move lagao / reject    |
+|   winner()     -> 'X'/'O'/' '            |
+|   full()       -> true/false             |
++------------------------------------------+
+        |                     |
+        v                     v
+   main() game loop      2 players (X, O)</pre>
+    <p>Ye diagram board pe hi chhod do — students homework mein isi se code likh payenge.</p>
+  </div>
+
+  <div class="card">
+    <h3>B. 8 Winning Lines (indexes 0-based)</h3>
+    <table>
+      <tr><th>Type</th><th>Index Combination</th></tr>
+      <tr><td>Row 1</td><td><code>0, 1, 2</code></td></tr>
+      <tr><td>Row 2</td><td><code>3, 4, 5</code></td></tr>
+      <tr><td>Row 3</td><td><code>6, 7, 8</code></td></tr>
+      <tr><td>Col 1</td><td><code>0, 3, 6</code></td></tr>
+      <tr><td>Col 2</td><td><code>1, 4, 7</code></td></tr>
+      <tr><td>Col 3</td><td><code>2, 5, 8</code></td></tr>
+      <tr><td>Diag ↘</td><td><code>0, 4, 8</code></td></tr>
+      <tr><td>Diag ↙</td><td><code>2, 4, 6</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Key Syntax (yaad rakhne wali lines)</h3>
+    <pre class="src">cells[i] = '1' + i;              // number se character
+mark = (mark == 'X') ? 'O' : 'X'; // turn switch
+if (!board.place(pos, mark)) {    // invalid move
+    cout &lt;&lt; "Invalid!"; continue;
+}
+if (w == 'X' || w == 'O') break;  // jeet</pre>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo (g++ -std=c++17):</p>
+
+  <div class="card"><h3>Demo 1 – Board class: print aur place</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+class Board {
+    char cells[9];
+public:
+    Board() { reset(); }
+    void reset() {
+        for (int i = 0; i &lt; 9; i++) cells[i] = '1' + i;
+    }
+    void print() {
+        cout &lt;&lt; endl;
+        cout &lt;&lt; " " &lt;&lt; cells[0] &lt;&lt; " | " &lt;&lt; cells[1] &lt;&lt; " | " &lt;&lt; cells[2] &lt;&lt; endl;
+        cout &lt;&lt; "---+---+---" &lt;&lt; endl;
+        cout &lt;&lt; " " &lt;&lt; cells[3] &lt;&lt; " | " &lt;&lt; cells[4] &lt;&lt; " | " &lt;&lt; cells[5] &lt;&lt; endl;
+        cout &lt;&lt; "---+---+---" &lt;&lt; endl;
+        cout &lt;&lt; " " &lt;&lt; cells[6] &lt;&lt; " | " &lt;&lt; cells[7] &lt;&lt; " | " &lt;&lt; cells[8] &lt;&lt; endl;
+        cout &lt;&lt; endl;
+    }
+    bool place(int pos, char mark) {
+        if (pos &lt; 1 || pos &gt; 9) return false;
+        if (cells[pos - 1] == 'X' || cells[pos - 1] == 'O') return false;
+        cells[pos - 1] = mark;
+        return true;
+    }
+};
+
+int main() {
+    Board b;
+    cout &lt;&lt; "Empty board:" &lt;&lt; endl;
+    b.print();
+    b.place(5, 'X');
+    b.place(1, 'O');
+    cout &lt;&lt; "After X-&gt;5, O-&gt;1:" &lt;&lt; endl;
+    b.print();
+    bool ok = b.place(5, 'O');
+    cout &lt;&lt; "place(5,'O') returned: " &lt;&lt; boolalpha &lt;&lt; ok &lt;&lt; endl;
+    bool bad = b.place(12, 'X');
+    cout &lt;&lt; "place(12,'X') returned: " &lt;&lt; bad &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Empty board:<br><br> 1 | 2 | 3<br>---+---+---<br> 4 | 5 | 6<br>---+---+---<br> 7 | 8 | 9<br><br>After X-&gt;5, O-&gt;1:<br><br> O | 2 | 3<br>---+---+---<br> 4 | X | 6<br>---+---+---<br> 7 | 8 | 9<br><br>place(5,'O') returned: false<br>place(12,'X') returned: false</div>
+    <p>Dhyan do: occupied khaane (5) aur range ke bahar (12) — dono reject hue, board untouched raha. Yahi <code>place()</code> ka rakhwala pan hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – winner() aur full() ka test</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+class Board {
+    char cells[9];
+public:
+    Board() { reset(); }
+    void reset() { for (int i = 0; i &lt; 9; i++) cells[i] = '1' + i; }
+    bool place(int pos, char mark) {
+        if (pos &lt; 1 || pos &gt; 9) return false;
+        if (cells[pos - 1] == 'X' || cells[pos - 1] == 'O') return false;
+        cells[pos - 1] = mark;
+        return true;
+    }
+    char winner() {
+        int lines[8][3] = {
+            {0,1,2},{3,4,5},{6,7,8},
+            {0,3,6},{1,4,7},{2,5,8},
+            {0,4,8},{2,4,6}
+        };
+        for (int i = 0; i &lt; 8; i++) {
+            int a = lines[i][0], b = lines[i][1], c = lines[i][2];
+            if (cells[a] == cells[b] &amp;&amp; cells[b] == cells[c]) return cells[a];
+        }
+        return ' ';
+    }
+    bool full() {
+        for (int i = 0; i &lt; 9; i++)
+            if (cells[i] != 'X' &amp;&amp; cells[i] != 'O') return false;
+        return true;
+    }
+};
+
+int main() {
+    Board b;
+    cout &lt;&lt; "Khali board: winner = '" &lt;&lt; b.winner() &lt;&lt; "'" &lt;&lt; endl;
+    b.place(1, 'X'); b.place(2, 'X'); b.place(3, 'X');
+    cout &lt;&lt; "1,2,3 pe X: winner = '" &lt;&lt; b.winner() &lt;&lt; "'" &lt;&lt; endl;
+
+    Board d;
+    d.place(3, 'O'); d.place(5, 'O'); d.place(7, 'O');
+    cout &lt;&lt; "3,5,7 pe O: winner = '" &lt;&lt; d.winner() &lt;&lt; "'" &lt;&lt; endl;
+
+    Board e;
+    e.place(1, 'X'); e.place(2, 'O'); e.place(3, 'X');
+    e.place(4, 'O'); e.place(5, 'X'); e.place(6, 'O');
+    e.place(7, 'O'); e.place(8, 'X'); e.place(9, 'O');
+    cout &lt;&lt; "Draw board full? " &lt;&lt; boolalpha &lt;&lt; e.full() &lt;&lt; endl;
+    cout &lt;&lt; "Draw board winner = '" &lt;&lt; e.winner() &lt;&lt; "'" &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Khali board: winner = ' '<br>1,2,3 pe X: winner = 'X'<br>3,5,7 pe O: winner = 'O'<br>Draw board full? true<br>Draw board winner = ' '</div>
+    <p>Board pe X ke squares dikhao aur poocho: "kaunsi winning line complete hogi?" — phir run karo. Diagonal {0,4,8} aur {2,4,6} ka answer sabse pehle aata hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Poora Game: Tic-Tac-Toe (FINAL)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+class Board {
+    char cells[9];
+public:
+    Board() { reset(); }
+    void reset() {
+        for (int i = 0; i &lt; 9; i++) cells[i] = '1' + i;
+    }
+    void print() {
+        cout &lt;&lt; endl;
+        cout &lt;&lt; " " &lt;&lt; cells[0] &lt;&lt; " | " &lt;&lt; cells[1] &lt;&lt; " | " &lt;&lt; cells[2] &lt;&lt; endl;
+        cout &lt;&lt; "---+---+---" &lt;&lt; endl;
+        cout &lt;&lt; " " &lt;&lt; cells[3] &lt;&lt; " | " &lt;&lt; cells[4] &lt;&lt; " | " &lt;&lt; cells[5] &lt;&lt; endl;
+        cout &lt;&lt; "---+---+---" &lt;&lt; endl;
+        cout &lt;&lt; " " &lt;&lt; cells[6] &lt;&lt; " | " &lt;&lt; cells[7] &lt;&lt; " | " &lt;&lt; cells[8] &lt;&lt; endl;
+        cout &lt;&lt; endl;
+    }
+    bool place(int pos, char mark) {
+        if (pos &lt; 1 || pos &gt; 9) return false;
+        if (cells[pos - 1] == 'X' || cells[pos - 1] == 'O') return false;
+        cells[pos - 1] = mark;
+        return true;
+    }
+    char winner() {
+        int lines[8][3] = {
+            {0,1,2},{3,4,5},{6,7,8},
+            {0,3,6},{1,4,7},{2,5,8},
+            {0,4,8},{2,4,6}
+        };
+        for (int i = 0; i &lt; 8; i++) {
+            int a = lines[i][0], b = lines[i][1], c = lines[i][2];
+            if (cells[a] == cells[b] &amp;&amp; cells[b] == cells[c]) return cells[a];
+        }
+        return ' ';
+    }
+    bool full() {
+        for (int i = 0; i &lt; 9; i++)
+            if (cells[i] != 'X' &amp;&amp; cells[i] != 'O') return false;
+        return true;
+    }
+};
+
+int main() {
+    Board board;
+    char mark = 'X';
+    int pos;
+    cout &lt;&lt; "=== TIC-TAC-TOE ===" &lt;&lt; endl;
+    cout &lt;&lt; "Player 1: X | Player 2: O" &lt;&lt; endl;
+    board.print();
+
+    while (true) {
+        cout &lt;&lt; "Player " &lt;&lt; mark &lt;&lt; ", position (1-9): ";
+        cin &gt;&gt; pos;
+        if (!board.place(pos, mark)) {
+            cout &lt;&lt; "Invalid move! Dobara try karo." &lt;&lt; endl;
+            continue;
+        }
+        board.print();
+        char w = board.winner();
+        if (w == 'X' || w == 'O') {
+            cout &lt;&lt; "Player " &lt;&lt; w &lt;&lt; " WINS!" &lt;&lt; endl;
+            break;
+        }
+        if (board.full()) {
+            cout &lt;&lt; "It's a DRAW!" &lt;&lt; endl;
+            break;
+        }
+        mark = (mark == 'X') ? 'O' : 'X';
+    }
+    return 0;
+}</pre>
+    <div class="out">=== TIC-TAC-TOE ===<br>Player 1: X | Player 2: O<br><br> 1 | 2 | 3<br>---+---+---<br> 4 | 5 | 6<br>---+---+---<br> 7 | 8 | 9<br><br>Player X, position (1-9): <br> 1 | 2 | 3<br>---+---+---<br> 4 | X | 6<br>---+---+---<br> 7 | 8 | 9<br><br>Player O, position (1-9): <br> 1 | 2 | O<br>---+---+---<br> 4 | X | 6<br>---+---+---<br> 7 | 8 | 9<br><br>Player X, position (1-9): <br> X | 2 | O<br>---+---+---<br> 4 | X | 6<br>---+---+---<br> 7 | 8 | 9<br><br>Player O, position (1-9): <br> X | 2 | O<br>---+---+---<br> 4 | X | 6<br>---+---+---<br> O | 8 | 9<br><br>Player X, position (1-9): <br> X | 2 | O<br>---+---+---<br> 4 | X | 6<br>---+---+---<br> O | 8 | X<br><br>Player X WINS!</div>
+    <p>Ye run class mein do students se khud karwao — X ne 5, 1, 9 khel ke diagonal {1,5,9} banaya. Jeetne ke baad loop <code>break</code> se saaf bahar nikla.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Invalid move ka behaviour (live test)</h3>
+    <pre class="src">// Demo 3 ke game mein ye moves try karo:
+// X -> 5   (theek hai)
+// O -> 5   (already occupied!)
+// O -> 99  (range ke bahar!)
+// O -> 1   (ab theek hai)</pre>
+    <div class="out">Player X, position (1-9): <br>...board print...<br>Player O, position (1-9): Invalid move! Dobara try karo.<br>Player O, position (1-9): Invalid move! Dobara try karo.<br>Player O, position (1-9): <br>...O ka move lag gaya...</div>
+    <p>Notice karo: dono invalid tries pe prompt <b>dobara O ko hi</b> aaya — <code>continue</code> ne turn nahi badla. Ye chhota behaviour hi game ko professional banata hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td><code>cells</code> array private kyu rakha?</td><td>Taaki koi rules tod ke seedha mark na laga de — sirf <code>place()</code> ke through change ho</td></tr>
+      <tr><td>2</td><td><code>place()</code> bool kyu return karta hai, void kyu nahi?</td><td>Game loop ko batana hai move laga ya nahi — false pe warning + retry</td></tr>
+      <tr><td>3</td><td><code>winner()</code> ' ' kyu return karta hai, 0 kyu nahi?</td><td>' ' matlab "koi winner nahi" — X/O characters se conflict nahi hota</td></tr>
+      <tr><td>4</td><td>Position 1–9, index 0–8 — code mein kaise handle kiya?</td><td><code>cells[pos - 1]</code> — ek off-by-one conversion</td></tr>
+      <tr><td>5</td><td>Winner check pehle, full check baad mein — kyu?</td><td>Last move pe board full aur jeet dono ho sakti hain — jeet ki priority zyada hai</td></tr>
+      <tr><td>6</td><td>Invalid move pe turn kyu nahi badla?</td><td><code>continue</code> loop ke start pe wapas le gaya, turn-switch line skip ho gayi</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>char c = '1' + 4; cout &lt;&lt; c;</code></td><td><code>5</code> (character, ASCII arithmetic)</td></tr>
+      <tr><td><code>Board b; b.place(5,'X'); cout &lt;&lt; b.place(5,'O');</code></td><td><code>0</code> (false — occupied)</td></tr>
+      <tr><td>Board: X on 0,4,8 — <code>winner()</code>?</td><td><code>'X'</code> (diagonal {0,4,8})</td></tr>
+      <tr><td><code>mark = 'O'; mark = (mark=='X') ? 'O' : 'X';</code></td><td><code>X</code> — turn switch ho gaya</td></tr>
+      <tr><td>9 khaane bhare, koi line nahi — <code>full() ?</code></td><td><code>true</code> — aur winner ' ' → DRAW</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>cells[pos] = mark;</code> (pos 1–9)</td><td>Off-by-one — <code>cells[pos - 1]</code> chahiye; pos=9 pe index 9 out of bounds</td></tr>
+      <tr><td><code>if (cells[a] == cells[b] == cells[c])</code></td><td>Chained comparison galat — <code>a==b &amp;&amp; b==c</code> likhna padega</td></tr>
+      <tr><td><code>winner()</code> mein <code>return cells[a];</code> loop ke andar nahi likha</td><td>Jeet mili to turant return karna zaroori — warna ' ' overwrite</td></tr>
+      <tr><td>Game loop mein <code>while (pos != 0)</code></td><td>Ending condition move pe nahi, win/draw pe hai — <code>while (true)</code> + <code>break</code> sahi pattern</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 26 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>Board class mein data aur actions kaunse hain?</td><td>Data: <code>char cells[9]</code>. Actions: <code>reset()</code>, <code>print()</code>, <code>place()</code>, <code>winner()</code>, <code>full()</code>.</td></tr>
+      <tr><td>2</td><td>Encapsulation is game mein kahan dikhta hai?</td><td><code>cells</code> private hai; change sirf public methods (<code>place()</code>) ke rules se hota hai.</td></tr>
+      <tr><td>3</td><td>Jeet check karne ke kitne combinations hain?</td><td>8 — 3 rows, 3 columns, 2 diagonals.</td></tr>
+      <tr><td>4</td><td>Invalid move pe kya hota hai aur kaise?</td><td><code>place()</code> false return karta hai; loop warning print karke <code>continue</code> karta hai — turn same player ka rehta hai.</td></tr>
+      <tr><td>5</td><td>Draw kab declare hota hai?</td><td>Jab <code>full()</code> true ho aur <code>winner()</code> ' ' ho — board bhar gaya, koi line nahi bani.</td></tr>
+    </table>
+    <p><b>Total: 10 marks</b> (har question 2) — 8+ pass.</p>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">// Q1: Board class mein score counters add karo — kitne X jeete, kitne O
+// (main mein static ya global nahi — game loop ke bahar int variables)
+int xWins = 0, oWins = 0;
+// jeet mili to: (w == 'X') ? xWins++ : oWins++;
+cout &lt;&lt; "Score - X: " &lt;&lt; xWins &lt;&lt; ", O: " &lt;&lt; oWins &lt;&lt; endl;
+
+// Q2: playAgain() function — user se 'y'/'n' pooch ke naya game
+char again;
+cout &lt;&lt; "Phir khelna hai? (y/n): ";
+cin &gt;&gt; again;
+if (again == 'y') { board.reset(); mark = 'X'; }
+
+// Q3: cellAt(int pos) getter likho — pos ka character return kare
+char cellAt(int pos) { return cells[pos - 1]; }
+
+// Q4: winner() ko bina lines table ke likhna (lambi tarika — compare karo)
+// 3 rows alag, 3 columns alag, 2 diagonals alag if-statements
+// Conclusion: table + loop = chhota, readable code
+
+// Q5: lastMove variable track karo — kaunse position pe kya laga
+int lastPos = -1; char lastMark = ' ';
+// place() true dene ke baad: lastPos = pos; lastMark = mark;</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Game mein <b>score system</b> add karo — X aur O ke jeetne ka count rakho aur "play again" pooch ke naya game start karo.</li>
+      <li>Ek <b>move history</b> likho — har move ke baad "Move 3: X ne position 5 pe khela" print ho.</li>
+      <li><code>cellAt(int pos)</code> getter method add karo jo private cell padh ke de — test karo ki bina getter ke private data padhna compile error deta hai.</li>
+      <li>Game ko <b>3x3 se 4x4</b> karne ki koshish karo (sirf design socho — kaunsi lines badlengi, kya code change hoga; likhna optional).</li>
+      <li><b>Bonus (challenging):</b> Ek <b>computer opponent</b> banao jo random khali khaane pe O khel de — <code>rand()</code> aur ek loop jo khali position dhoondhe.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">// 1. Score + play again (core idea)
+int xWins = 0, oWins = 0;
+char again = 'y';
+while (again == 'y') {
+    Board board;               // naya game
+    char mark = 'X';
+    // ...poora game loop (Demo 3 jaisa)...
+    // jeet mili to: if (w=='X') xWins++; else if (w=='O') oWins++;
+    cout &lt;&lt; "Score - X: " &lt;&lt; xWins &lt;&lt; ", O: " &lt;&lt; oWins &lt;&lt; endl;
+    cout &lt;&lt; "Phir khelna hai? (y/n): ";
+    cin &gt;&gt; again;
+}
+
+// 2. Move history (game loop ke andar, place() ke baad)
+moveNo++;
+cout &lt;&lt; "Move " &lt;&lt; moveNo &lt;&lt; ": " &lt;&lt; mark
+     &lt;&lt; " ne position " &lt;&lt; pos &lt;&lt; " pe khela" &lt;&lt; endl;
+
+// 3. Getter + private proof
+char cellAt(int pos) { return cells[pos - 1]; }
+// bina getter: b.cells[4] = 'X';  -> error: 'cells' is private
+
+// 5. Random computer opponent (bonus)
+#include &lt;cstdlib&gt;
+#include &lt;ctime&gt;
+srand(time(0));
+int pos;
+do {
+    pos = rand() % 9 + 1;      // 1..9 random
+} while (!board.place(pos, 'O'));   // jab tak khali na mile</pre>
+  </div>
+
+  <!-- MAIN -->
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Board class ka design khud likha — data + methods decide kiye</span></label>
+    <label><input type="checkbox" data-id="c2"><span><code>place()</code> ka invalid-move check khud test kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>8 winning lines ka <code>winner()</code> logic likha aur verify kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Poora Tic-Tac-Toe game end-to-end khel ke dekha (X jeeta)</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Draw condition (<code>full()</code>) apne code mein add kiya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student Test 8+ marks pe clear kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Aaj code likhne se pehle 5 minute sirf <b>design</b> par baat karo — "Board class mein kya data hoga, kaunse functions honge?" Ye habit hi OOP ka asli skill hai.</div>
+  <div class="tip"><b>2.</b> Students ko poora game ek saath mat likhwao — pehle board print, phir move, phir winner. Har chhota hissa run karke dekhna confidence deta hai.</div>
+  <div class="tip"><b>3.</b> Demo 3 ka output predict karwao — "X ka teesra move ke baad kya print hoga?" Prediction galat hua toh wahi best learning moment hai.</div>
+  <div class="tip"><b>4.</b> Jo student jaldi khatam kar le, usse bonus do: "play again" loop ya computer opponent — agle project ke liye warm-up.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day25.html"><span class="dir">← PREV</span>Day 25: Stacks, Queues (STL) aur Linked List Introduction</a>
+    <a href="day27.html"><span class="dir">NEXT →</span>Day 27: Project: Bank Account Manager (File Storage)</a>
+  </div>
+
+  <footer>🚀 PyHero • Day 26 of 30 • Pehla poora project bana — kal bank manager banayenge 🏦</footer>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-cpp-d26-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

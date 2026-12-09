@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 2 — Variables, Data Types aur const | PyHero C++</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=cpp">C++ Course</a>
+  <a class="link active" href="day2.html">Day 2</a>
+  <span class="spacer"></span>
+  <span class="pill">C++ • Day 2 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 2</div>
+    <h1>Variables, Data Types aur const</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 25 min</span>
+      <span class="chip">🧑‍🎓 Beginner</span>
+      <span class="chip">🎯 Saare data types + const ka demo</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Day 1 recap + Variables kya hote hain?</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Declaration aur Initialization</td><td>Live coding</td></tr>
+    <tr><td>25–40 min</td><td>Data Types — int, float, double, char, bool, string</td><td>Board + Code</td></tr>
+    <tr><td>40–50 min</td><td><code>sizeof</code> — har type ki memory</td><td>Live demo</td></tr>
+    <tr><td>50–62 min</td><td>Type Conversion Traps (int x = 9.8)</td><td>Live demo</td></tr>
+    <tr><td>62–75 min</td><td><code>const</code> keyword</td><td>Live coding</td></tr>
+    <tr><td>75–85 min</td><td>Practice Programs + Test</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Variable kya hai? — Locker Analogy</h3>
+    <div class="speak">"Socho school mein tumhare naam ka ek <b>locker</b> hai. Locker ka number fix hai, lekin andar kya rakoge wo tum decide karte ho — kal kitab, aaj tiffin. <b>Variable bhi memory ka ek naam wala locker hai</b> — naam fix, andar ka data badal sakta hai."</div>
+    <p><b>C++ mein ek extra rule hai jo Python mein nahi tha:</b> locker banate hi batana padta hai ki andar <b>kis type ka saaman</b> rakha jayega — kitab hi rahegi ya tiffin? Isi ko <b>data type</b> kehte hain. Ek hi locker mein do alag type ke saaman nahi rakh sakte.</p>
+    <p>👉 Isi liye C++ mein likhna padta hai: <code>int age = 20;</code> — Python mein bas <code>age = 20</code> likh dete the. C++ yahan <b>strict</b> hai, aur ye strictness hi speed banati hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Declaration vs Initialization — Form Bharo, Phir Sign Karo</h3>
+    <div class="speak">"<b>Declaration</b> = bank mein form leke naam likhna (dabba bana, khaali hai). <b>Initialization</b> = form pe pehla paisa jama karna (dabbe mein pehli value daali). Dono ek saath kar sakte ho: <code>int age = 20;</code>"</div>
+    <p><b>Warning wala point:</b> C++ mein declare ki hui variable agar initialize nahi ki, toh usme <b>kachra (garbage value)</b> hota hai — jo pehle us memory address pe pada tha. Python mein aisa nahi hota tha.</p>
+    <div class="warn">⚠️ "Uninitialized variable use mat karo" — ye aaj ki sabse zaroori safety rule hai. Board pe bada likh do.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Data Types — Dabbe Ke Sizes</h3>
+    <div class="speak">"Har type ek <b>alag size ka dabba</b> hai. <code>char</code> ek matchbox hai — sirf ek letter. <code>int</code> ek school bag. <code>double</code> ek bada suitcase — decimal numbers ke liye. Bada dabba zyada memory khata hai, isliye jo chahiye utna hi bada lo."</div>
+    <ul>
+      <li><code>int</code> → poora number (20, -5, 1000)</li>
+      <li><code>float</code> → decimal, ~7 digits accuracy (85.5)</li>
+      <li><code>double</code> → decimal, ~15 digits accuracy (3.14159265358979)</li>
+      <li><code>char</code> → <b>ek</b> character, single quotes mein ('A')</li>
+      <li><code>bool</code> → true ya false (screen pe 1 ya 0 print hota hai!)</li>
+      <li><code>string</code> → text, double quotes mein ("Rahul") — iske liye <code>#include &lt;string&gt;</code></li>
+    </ul>
+    <div class="tip">💡 <b>Quotes ka rule board pe likho:</b> char = single quotes 'A', string = double quotes "A". Ye exam favourite hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: sizeof — Dabbe Ki Naap-Tol</h3>
+    <div class="speak">"<code>sizeof</code> ek <b>measuring tape</b> hai — batata hai har type kitni memory (bytes) khata hai. 1 byte = 8 bits. char 1 byte, int 4 byte, double 8 byte — ye numbers yaad ho jayein toh aadha memory chapter ho gaya."</div>
+    <p>👉 Live demo mein har student apne machine pe chalaye — 64-bit system pe answers same aayenge: char 1, bool 1, int 4, float 4, double 8.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Type Conversion Trap — Aaj ka WOW moment</h3>
+    <p>Ye khud mat batao, student se karwao:</p>
+    <pre class="src">int x = 9.8;
+cout &lt;&lt; x;</pre>
+    <p>Student expect karega 9.8 → output aayega <b>9</b>. Poocho: "0.8 kahan gaya?"</p>
+    <div class="speak">"Jab bade dabbe ka saaman chhote dabbe mein daalte ho, toh jo fit nahi hota wo <b>kat jata hai</b>. int sirf poora hissa rakh sakta hai — decimal part phenk diya jata hai, round nahi hota. Isi ko <b>truncation</b> kehte hain."</div>
+    <div class="warn">⚠️ <code>int marks = 39.9;</code> → 39 milega, 40 nahi! Round up hone ki umeed mat rakho. Rounding ke liye baad mein <code>round()</code> aayega.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: const — Permanent Marker</h3>
+    <div class="speak">"<code>const</code> matlab <b>permanent marker se likha hua</b> — likh diya toh badla nahi ja sakta. Jaise tumhara date of birth: change ho hi nahi sakta. Aisi values jo program mein kabhi nahi badalni — PI, GST rate, max marks — unko <code>const</code> bana do."</div>
+    <p><b>Kyu use karein?</b> 1) Galti se change hone se bachata hai (compiler khud rok dega). 2) Code padhne wale ko turant samajh aata hai ye value fix hai. 3) Convention: const variables <b>UPPER_CASE</b> mein likhte hain.</p>
+    <div class="tip">💡 Live demo mein <code>PI = 3.14;</code> ki line add karke compile karo — compiler ka error sabko dikhao. "Compiler hi tumhara pehla bodyguard hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Ek Line Mein Multiple Variables</h3>
+    <div class="speak">"Ek hi type ke dabbe ek saath mangwa sakte ho — jaise ek hi order mein 3 copy: <code>int a = 5, b = 10, c = 15;</code>. Lekin alag-alag types ek line mein nahi — har type ka apna order form hai."</div>
+  </div>
+
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+  
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Variable:</b> A named memory location used to store data of a specific type.</li>
+      <li><b>Data Type:</b> Defines what kind of data a variable can store and how much memory it occupies.</li>
+      <li><b>Declaration:</b> Creating a variable by specifying its type and name.</li>
+      <li><b>Initialization:</b> Giving a variable its first value at the time of declaration.</li>
+      <li><b>const:</b> A keyword that makes a variable's value unchangeable after initialization.</li>
+      <li><b>sizeof:</b> An operator that returns the memory size (in bytes) of a type or variable.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Data Types Table (Board pe poora likhwao)</h3>
+    <table>
+      <tr><th>Type</th><th>Stores</th><th>Example</th><th>Size (64-bit)</th></tr>
+      <tr><td><code>int</code></td><td>Whole numbers</td><td><code>20</code>, <code>-5</code></td><td>4 bytes</td></tr>
+      <tr><td><code>float</code></td><td>Decimals (~7 digits)</td><td><code>85.5f</code></td><td>4 bytes</td></tr>
+      <tr><td><code>double</code></td><td>Decimals (~15 digits)</td><td><code>3.14159</code></td><td>8 bytes</td></tr>
+      <tr><td><code>char</code></td><td>Single character</td><td><code>'A'</code></td><td>1 byte</td></tr>
+      <tr><td><code>bool</code></td><td>true / false</td><td><code>true</code></td><td>1 byte</td></tr>
+      <tr><td><code>string</code></td><td>Text</td><td><code>"Rahul"</code></td><td>varies</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Naming Rules (5 Rules)</h3>
+    <ol>
+      <li>Naam <b>letter ya underscore</b> se start hota hai</li>
+      <li><b>Number se start nahi</b> hota</li>
+      <li><b>Space allowed nahi</b> — <code>student_age</code> sahi, <code>student age</code> galat</li>
+      <li><b>Keywords reserved</b> hain — <code>int</code>, <code>const</code>, <code>return</code> naam nahi ban sakte</li>
+      <li>C++ <b>case-sensitive</b> hai — <code>age</code> aur <code>Age</code> do alag variables hain</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>D. Declaration Syntax Patterns</h3>
+    <pre class="src">int age;                 // declaration (khaali dabba — garbage!)
+int age = 20;            // declaration + initialization
+int a = 5, b = 10;       // ek line, same type
+const double PI = 3.14159;  // const — badlega nahi</pre>
+  </div>
+
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+  
+  <div class="card"><h3>Demo 1 – Saare Types Ek Program Mein</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    int age = 20;
+    float marks = 85.5f;
+    double pi = 3.14159;
+    char grade = 'A';
+    bool isPass = true;
+    string name = "Rahul";
+
+    cout &lt;&lt; age &lt;&lt; endl;
+    cout &lt;&lt; marks &lt;&lt; endl;
+    cout &lt;&lt; pi &lt;&lt; endl;
+    cout &lt;&lt; grade &lt;&lt; endl;
+    cout &lt;&lt; isPass &lt;&lt; endl;
+    cout &lt;&lt; name &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">20<br>85.5<br>3.14159<br>A<br>1<br>Rahul</div>
+    <p><b>Ruk ke poocho:</b> "bool true tha, output 1 kyu aaya?" — next demo iska jawab hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – bool ka Secret: 1/0 vs boolalpha</h3>
+    <pre class="src">bool isPass = true;
+cout &lt;&lt; isPass &lt;&lt; endl;                 // 1
+cout &lt;&lt; boolalpha &lt;&lt; isPass &lt;&lt; endl;    // true
+cout &lt;&lt; false &lt;&lt; endl;                  // false (boolalpha ab on hai)</pre>
+    <div class="out">1<br>true<br>false</div>
+    <div class="speak">"Computer ke liye true ka matlab 1 hai aur false ka 0. <code>boolalpha</code> ek switch hai jo bolta hai — 'numbers ki jagah words dikhao'."</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – sizeof (measuring tape)</h3>
+    <pre class="src">cout &lt;&lt; "char: " &lt;&lt; sizeof(char) &lt;&lt; " bytes" &lt;&lt; endl;
+cout &lt;&lt; "bool: " &lt;&lt; sizeof(bool) &lt;&lt; " bytes" &lt;&lt; endl;
+cout &lt;&lt; "int: " &lt;&lt; sizeof(int) &lt;&lt; " bytes" &lt;&lt; endl;
+cout &lt;&lt; "float: " &lt;&lt; sizeof(float) &lt;&lt; " bytes" &lt;&lt; endl;
+cout &lt;&lt; "double: " &lt;&lt; sizeof(double) &lt;&lt; " bytes" &lt;&lt; endl;</pre>
+    <div class="out">char: 1 bytes<br>bool: 1 bytes<br>int: 4 bytes<br>float: 4 bytes<br>double: 8 bytes</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Variable Ki Value Badalna (locker ka saaman)</h3>
+    <pre class="src">int score = 50;
+cout &lt;&lt; score &lt;&lt; endl;   // 50
+score = 75;
+cout &lt;&lt; score &lt;&lt; endl;   // 75
+score = score + 5;
+cout &lt;&lt; score &lt;&lt; endl;   // 80</pre>
+    <div class="out">50<br>75<br>80</div>
+    <p><b>Point out:</b> <code>score = score + 5</code> — right side pehle calculate hota hai (80), phir dabbe mein jata hai. Math wali equality se alag socho.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Truncation Trap (wow moment)</h3>
+    <pre class="src">int x = 9.8;
+cout &lt;&lt; x &lt;&lt; endl;        // 9 — decimal kat gaya!
+
+double price = 99.99;
+int rupees = price;
+cout &lt;&lt; rupees &lt;&lt; endl;   // 99 — round nahi, cut!</pre>
+    <div class="out">9<br>99</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – const Error (jaan boojh ke karwao)</h3>
+    <pre class="src">const double PI = 3.14159;
+PI = 3.14;   // ❌ const ko badalna allowed nahi</pre>
+    <div class="out">error: cannot assign to variable 'PI' with const-qualified type 'const double'<br>note: variable 'PI' declared const here</div>
+    <div class="speak">"Dekho compiler ne pehle hi rok diya — ye hi toh const ka fayda hai. Bina const ke ye bug chupchap chalta rehta."</div>
+  </div>
+
+  <div class="card"><h3>Program 1: Marksheet Variables</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string name = "Rahul";
+    int rollNo = 27;
+    float maths = 88.5f;
+    float science = 92.0f;
+    bool isPass = true;
+
+    cout &lt;&lt; "Name: " &lt;&lt; name &lt;&lt; endl;
+    cout &lt;&lt; "Roll No: " &lt;&lt; rollNo &lt;&lt; endl;
+    cout &lt;&lt; "Maths: " &lt;&lt; maths &lt;&lt; endl;
+    cout &lt;&lt; "Science: " &lt;&lt; science &lt;&lt; endl;
+    cout &lt;&lt; "Pass: " &lt;&lt; boolalpha &lt;&lt; isPass &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Name: Rahul<br>Roll No: 27<br>Maths: 88.5<br>Science: 92<br>Pass: true</div>
+    <div class="tip">💡 <code>92.0f</code> print hoke <code>92</code> dikha — ye normal hai, cout trailing zero hata deta hai. Student pooche toh batao, warna skip karo.</div>
+  </div>
+
+  <div class="card"><h3>Program 2: const se Circle ki Circumference</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    const double PI = 3.14159;
+    double radius = 7.0;
+    cout &lt;&lt; "Circumference: " &lt;&lt; 2 * PI * radius &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Circumference: 43.9823</div>
+  </div>
+
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+  
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Python aur C++ mein variable banane ka main farak?</td><td>C++ mein type batana zaroori hai (<code>int age</code>), Python mein nahi</td></tr>
+      <tr><td>2</td><td>'A' aur "A" mein kya farak?</td><td>'A' char hai (single quotes), "A" string hai (double quotes)</td></tr>
+      <tr><td>3</td><td>float aur double mein kya choose karoge price ke liye?</td><td>double — zyada accuracy (~15 digits vs ~7)</td></tr>
+      <tr><td>4</td><td>Declare ki hui variable use ki bina initialize kiye?</td><td>Garbage value milti hai — undefined behaviour, kabhi mat karo</td></tr>
+      <tr><td>5</td><td>const variable ko badla toh kya hoga?</td><td>Compile hi nahi hoga — compiler error dega</td></tr>
+      <tr><td>6</td><td>bool true screen pe kaise dikhta hai?</td><td>Default mein 1; boolalpha lagao toh "true"</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>int x = 7.9; cout &lt;&lt; x;</code></td><td><code>7</code> (truncation — round nahi)</td></tr>
+      <tr><td><code>cout &lt;&lt; sizeof(double);</code></td><td><code>8</code></td></tr>
+      <tr><td><code>bool a = false; cout &lt;&lt; a;</code></td><td><code>0</code></td></tr>
+      <tr><td><code>char ch = 'B'; cout &lt;&lt; ch;</code></td><td><code>B</code></td></tr>
+      <tr><td><code>int n = 5; n = n * 2; cout &lt;&lt; n;</code></td><td><code>10</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>int 2marks = 50;</code></td><td>Naam number se start nahi ho sakta</td></tr>
+      <tr><td><code>char name = "Rahul";</code></td><td>char sirf ek letter — ye string hai; <code>string name</code> karo</td></tr>
+      <tr><td><code>const int x = 5; x = 6;</code></td><td>const change nahi hota — const hatao ya assignment hatao</td></tr>
+      <tr><td><code>string city = "Delhi";</code> (bina <code>#include &lt;string&gt;</code>)</td><td>Kuch compilers pe chalega, lekin sahi code mein <code>&lt;string&gt;</code> include karo</td></tr>
+    </table>
+  </div>
+
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 2 (Class End, Bina Help Ke)</h2>
+  
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a variable?</td><td>A named memory location that stores data of a specific type.</td></tr>
+      <tr><td>2</td><td>Difference between declaration and initialization?</td><td>Declaration creates the variable; initialization gives it its first value.</td></tr>
+      <tr><td>3</td><td>Difference between float and double?</td><td>Both store decimals; float has ~7 digits of precision (4 bytes), double has ~15 (8 bytes).</td></tr>
+      <tr><td>4</td><td>What does const do?</td><td>Makes a variable unchangeable after initialization; changing it causes a compile error.</td></tr>
+      <tr><td>5</td><td>What happens when 9.8 is stored in an int?</td><td>The decimal part is truncated (cut), so it becomes 9 — no rounding.</td></tr>
+      <tr><td>6</td><td>What is sizeof?</td><td>An operator that returns the memory size of a type in bytes.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">// Q1: Apni details 4 types mein store karke print karo
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+int main() {
+    string name = "Priya";
+    int age = 19;
+    double height = 5.4;
+    bool isStudent = true;
+    cout &lt;&lt; name &lt;&lt; " " &lt;&lt; age &lt;&lt; " " &lt;&lt; height &lt;&lt; " " &lt;&lt; boolalpha &lt;&lt; isStudent &lt;&lt; endl;
+    return 0;
+}
+
+// Q2: const se GST calculate karo (18%)
+#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    const double GST = 0.18;
+    double price = 500.0;
+    cout &lt;&lt; "GST amount: " &lt;&lt; price * GST &lt;&lt; endl;
+    return 0;
+}
+// Output: GST amount: 90
+
+// Q3: Do variables swap karo (temp dabbe se)
+int a = 10, b = 20;
+int temp = a;
+a = b;
+b = temp;
+cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b;   // 20 10</pre>
+  </div>
+
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+  
+  <div class="card">
+    <ol>
+      <li>Ek program likho jisme apni <b>5 details</b> ho — har ek alag data type mein (string, int, double, char, bool) — aur sab print karo.</li>
+      <li><code>const</code> use karke <b>Speed of Light</b> (299792458) store karo aur usko 2 se multiply karke print karo.</li>
+      <li>Program likho jo <code>double</code> mein temperature 36.6 rakhe, use <code>int</code> variable mein daale, aur dono print kare — output mein <b>difference explain karo</b> comment se.</li>
+      <li>Teen variables <code>a = 5, b = 10, c = 15</code> banao aur unka <b>average</b> double mein print karo.</li>
+      <li><b>Bonus:</b> Ek program jisme ek int variable ki value <b>3 baar badli</b> jaye (har baar print karke) — aur last value <code>const</code> wale variable mein copy karke dikhao.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">// 3. Temperature truncation
+#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    double temp = 36.6;
+    int rounded = temp;   // 36 — decimal cut, round nahi
+    cout &lt;&lt; temp &lt;&lt; endl;      // 36.6
+    cout &lt;&lt; rounded &lt;&lt; endl;   // 36
+    return 0;
+}
+
+// 4. Average
+#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int a = 5, b = 10, c = 15;
+    double avg = (a + b + c) / 3.0;   // 3.0 zaroori — warna 10 aayega!
+    cout &lt;&lt; "Average: " &lt;&lt; avg &lt;&lt; endl;   // 10
+    return 0;
+}
+
+// Bonus: value badalte hue
+#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int score = 10;
+    cout &lt;&lt; score &lt;&lt; endl;   // 10
+    score = 50;
+    cout &lt;&lt; score &lt;&lt; endl;   // 50
+    score = 99;
+    cout &lt;&lt; score &lt;&lt; endl;   // 99
+    const int FINAL_SCORE = score;
+    cout &lt;&lt; FINAL_SCORE &lt;&lt; endl;   // 99
+    return 0;
+}</pre>
+    <div class="warn">⚠️ Solution 4 mein <code>/ 3</code> likha toh answer <b>10</b> aayega (integer division), <code>/ 3.0</code> likha toh sahi aayega. Ye Day 3 ka teaser hai — abhi bas itna bolo: "C++ mein int / int = int hota hai."</div>
+  </div>
+
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>6 data types ke variables khud declare kiye</span></label>
+    <label><input type="checkbox" data-id="c2"><span>sizeof ka demo chala kar sizes note kiye</span></label>
+    <label><input type="checkbox" data-id="c3"><span>bool ka 1/0 vs boolalpha wala demo dekha</span></label>
+    <label><input type="checkbox" data-id="c4"><span>int x = 9.8 truncation wala trap khud try kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>const variable change karke compile error dekha</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Marksheet program khud likha aur run kiya</span></label>
+  </div>
+
+  
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Truncation wala demo (9.8 → 9) khud student se karwao — jo khud hairan hua, wo kabhi nahi bhoolega.</div>
+  <div class="tip"><b>2.</b> bool ka 1/0 output abhi hi clear kar do — Day 4 conditionals mein <code>if (marks &gt;= 33)</code> ka logic isi pe tikega.</div>
+  <div class="tip"><b>3.</b> const ka compile error sabke saamne dikhao — "compiler bodyguard" wali line repeat karo, ye confidence building hai.</div>
+  <div class="tip"><b>4.</b> sizeof table board pe chhod do — Day 16 (Dynamic Memory) mein wahi numbers wapas kaam aayenge.</div>
+  <div class="tip"><b>5.</b> Homework solution 4 ka <code>/ 3.0</code> trap abhi mat kholo — Day 3 ki pehli line ka hook ban jayega.</div>
+
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day1.html"><span class="dir">← PREV</span>Day 1: C++ Introduction, Compiler aur Setup</a>
+    <a href="day3.html"><span class="dir">NEXT →</span>Day 3: Operators, Input/Output (cin/cout)</a>
+  </div>
+
+  <footer>🚀 PyHero • Day 2 of 30 • Kal cin/cout se baat-cheet hogi</footer>
+</div>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-cpp-d2-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

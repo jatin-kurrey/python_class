@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 60 — Profiling &amp; Optimization — timeit, cProfile, practical speedups | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day60.html">Day 60</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 60 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 60</div>
+    <h1>Profiling &amp; Optimization — timeit, cProfile, practical speedups 🔬</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🧑‍💻 Advanced (Phase 11 finish)</span>
+      <span class="chip">🎯 Measure pehle, optimize baad mein</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: Big-O + efficient patterns</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td><code>timeit</code> — micro-benchmarks the right way</td><td>Live coding</td></tr>
+    <tr><td>25–40 min</td><td><code>repeat()</code> + <code>setup</code> — fair comparison</td><td>Live coding</td></tr>
+    <tr><td>40–60 min</td><td><code>cProfile</code> — poore program ki X-ray</td><td>Live coding</td></tr>
+    <tr><td>60–75 min</td><td>Practical speedups: set, join, <code>lru_cache</code></td><td>Live coding</td></tr>
+    <tr><td>75–85 min</td><td>Optimization workflow practice</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Guessing vs measuring — doctor analogy 🩺</h3>
+    <div class="speak">"Jab bimar hote ho toh doctor pehle test karwata hai — X-ray, blood report — phir dawa likhta hai. Bina test ke dawa? Wo andha kaam hai. Code ki speed ka bhi same rule hai: <b>pehle profile karo (measure), phir optimize karo.</b> Programmers ki sabse badi galti hai galat jagah optimize karna — jis line pe lagta hai 90% time ja raha hai, asli mein wahan sirf 5% ja raha hota hai."</div>
+    <p><b>Golden quote board pe likho:</b> "Premature optimization is the root of all evil" — Donald Knuth. Matlab: bina measurement ke optimization shuru mat karo.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: <code>timeit</code> — stopwatch jo cheaters ko pakadta hai ⏱️</h3>
+    <div class="speak">"Tum sochoge ki <code>time.perf_counter()</code> se ek baar code chala ke time naap lenge? Problem: ek baar ka run mein OS ke baaki kaam, CPU ki cache, luck — sab mix ho jata hai. <code>timeit</code> code ko <b>hazaaron baar</b> chalata hai aur average nikalta hai — jaise race ek baar naapi jaati hai, par record 10 runs ka best hota hai. Isliye micro-benchmarks ke liye timeit hi standard hai."</div>
+    <p><b>Parameters:</b> <code>number</code> = kitni baar chalana hai, <code>setup</code> = jo code har run se pehle ek baar (data bana ne ke liye, wo timing mein nahi gina jayega).</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Fair comparison ke 3 rules ⚖️</h3>
+    <div class="speak">"Benchmark mein cheating hoti hai — unintentional. Teen rules yaad rakho. Ek: <b>setup mein data banao</b>, timing code mein nahi — warna data banane ka time bhi count ho jayega. Do: <code>repeat()</code> se kai runs lo aur <b>minimum</b> lo — minimum sabse saaf signal hai, noise kam karta hai. Teen: dono versions ko <b>same machine, same number</b> pe chalao — apples to apples."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: <code>cProfile</code> — program ki X-ray report 🩻</h3>
+    <div class="speak">"timeit ek chhota snippet naapta hai. Par poore program mein 50 functions hain — kaunsa chor hai? <code>cProfile</code> har function ka record rakhta hai: kitni baar call hua, khud kitna time liya (<code>tottime</code>), apne bachon samet kitna (<code>cumtime</code>). Report aise padho: <b>sabse bade cumtime wale function se shuru karo</b>, wahi hot path hai."</div>
+    <ul>
+      <li><code>ncalls</code> — kitni baar call hua</li>
+      <li><code>tottime</code> — function ke apne code ka time</li>
+      <li><code>cumtime</code> — apna + calls ke andar ka time</li>
+    </ul>
+    <div class="tip">💡 Profiling on karne se code thoda slow chalta hai — ye normal hai; ratios dekho, absolute numbers nahi.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Practical speedups — 3 hathyar 🔧</h3>
+    <div class="speak">"Aaj ke 3 proven hathyar yaad rakho. Ek: <b>membership ke liye set/dict</b> — O(n) scan se O(1) lookup, sabse zyada ROI. Do: <b>string join</b> — kal kiya, aaj measure karenge. Teen: <code>functools.lru_cache</code> — repeated calls ke results cache karta hai; recursive fib jo kal 26 lakh calls le raha tha, cache ke saath 36 computations. Ye teen cheezein 90% practical speedups cover karti hain."</div>
+    <div class="warn">⚠️ Optimization ka order: (1) algorithm/data structure badlo — sabse bada asar, (2) built-in/comprehension use karo, (3) micro-tweaks sabse aakhri mein. Pehle se ulta mat karo.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Profiling Toolkit</h3>
+    <table>
+      <tr><th>Tool</th><th>Kya naapta hai</th><th>Kab use karein</th></tr>
+      <tr><td><code>timeit</code></td><td>Chhote snippet ka average time</td><td>Do versions compare karne ho</td></tr>
+      <tr><td><code>time.perf_counter()</code></td><td>Ek specific run ka wall time</td><td>Bade block ka rough time</td></tr>
+      <tr><td><code>cProfile</code></td><td>Har function ke calls + time</td><td>Program slow hai, culprit dhoondhna hai</td></tr>
+      <tr><td><code>pstats</code></td><td>cProfile report ko sort/print karna</td><td>Badi profile reports padhne ke liye</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>B. timeit Syntax (copy karwao)</h3>
+    <pre class="src">import timeit
+
+# 1. Simple: string code, number of runs
+timeit.timeit("code", number=1000)
+
+# 2. Setup ke saath (data banane ka time count nahi hota)
+timeit.timeit("target in items",
+              setup="items = list(range(50000)); target = 49999",
+              number=1000)
+
+# 3. repeat: 5 runs, minimum lo
+min(timeit.repeat("code", repeat=5, number=1000))</pre>
+    <p>Note: <code>timeit</code> ka code apne alag scope mein chalta hai — isliye variables <code>setup</code> mein hi banane padte hain (ya <code>globals=globals()</code> pass karo).</p>
+  </div>
+
+  <div class="card">
+    <h3>C. cProfile Report — Kaise Padhein</h3>
+    <ol>
+      <li><b><code>ncalls</code></b> — zyada calls = zyada kaam; unexpected bade number = bug ya wrong algorithm</li>
+      <li><b><code>tottime</code></b> — is function ne khud kitna time khaya (uske andar ke calls chhod ke)</li>
+      <li><b><code>cumtime</code></b> — is function se shuru hone wala poora kaam (calls samet)</li>
+      <li>Optimization shuru karo us function se jiska <code>cumtime</code> sabse bada hai</li>
+      <li>Har change ke baad <b>dobara profile karo</b> — proof chahiye, andhvishwas nahi</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>D. Optimization Checklist (Order Matters)</h3>
+    <ol>
+      <li>Profile karo — culprit function dhoondo</li>
+      <li>Algorithm/data structure badlo (O(n²) → O(n), list → set)</li>
+      <li>Built-ins aur comprehensions use karo (C speed)</li>
+      <li>Repeated computation ho toh cache (<code>lru_cache</code>)</li>
+      <li>Micro-tweaks (variable caching etc.) — last mein, sirf proof ke saath</li>
+    </ol>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — outputs real hain (timings aapki machine pe thode alag honge — ratio dekho):</p>
+
+  <div class="card"><h3>Demo 1 – <code>timeit</code>: comprehension vs loop</h3>
+    <pre class="src">import timeit
+
+t1 = timeit.timeit("[n * n for n in range(10000)]", number=200)
+t2 = timeit.timeit("""
+squares = []
+for n in range(10000):
+    squares.append(n * n)
+""", number=200)
+
+print("comprehension:", round(t1, 3), "sec")
+print("loop + append :", round(t2, 3), "sec")</pre>
+    <div class="out">comprehension: 0.029 sec<br>loop + append : 0.034 sec</div>
+    <p>👉 Dono ne 200 baar 10,000 squares banaye. Comprehension ~15–20% fast — har run pe saaf. Chhota margin hai, par free ka margin hai: same result, ek line, fast bhi.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Fair benchmark: <code>repeat</code> + <code>setup</code></h3>
+    <pre class="src">import timeit
+
+t_list = min(timeit.repeat("target in items",
+    setup="items = list(range(50000)); target = 49999",
+    repeat=5, number=1000))
+t_set = min(timeit.repeat("target in items",
+    setup="items = set(range(50000)); target = 49999",
+    repeat=5, number=1000))
+
+print("list  membership:", round(t_list, 4), "sec")
+print("set   membership:", round(t_set, 6), "sec")</pre>
+    <div class="out">list  membership: 0.1525 sec<br>set   membership: 9e-06 sec</div>
+    <p>👉 Data <code>setup</code> mein bana — uska time count nahi hua. <code>min()</code> of 5 repeats — noise kam. Result: list scan ~0.15 sec vs set lookup ~0.000009 sec — <b>~17,000× speedup</b>. Yahi kal ka Big-O theory aaj measured proof ban gaya.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – <code>cProfile</code>: poore program ki X-ray</h3>
+    <p>Is code ko <code>profiling_demo.py</code> naam se save karke run karo:</p>
+    <pre class="src">import cProfile
+
+def build_report():
+    parts = []
+    for i in range(20000):
+        parts.append(str(i) + ":")
+    return "".join(parts)
+
+def sum_squares():
+    return sum(n * n for n in range(100000))
+
+cProfile.run("build_report(); sum_squares()", sort="cumtime")</pre>
+    <div class="out">         120008 function calls in 0.013 seconds
+
+   Ordered by: cumulative time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.013    0.013 {built-in method builtins.exec}
+        1    0.000    0.000    0.013    0.013 &lt;string&gt;:1(&lt;module&gt;)
+        1    0.000    0.000    0.009    0.009 profiling_demo.py:9(sum_squares)
+        1    0.005    0.005    0.009    0.009 {built-in method builtins.sum}
+   100001    0.004    0.000    0.004    0.000 profiling_demo.py:10(&lt;genexpr&gt;)
+        1    0.003    0.003    0.004    0.004 profiling_demo.py:3(build_report)
+    20000    0.001    0.000    0.001    0.000 {method 'append' of 'list' objects}
+        1    0.000    0.000    0.000    0.000 {method 'join' of 'str' objects}
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}</div>
+    <p>👉 Report padho upar se neeche: <code>sum_squares</code> ka <code>cumtime</code> 0.009s — isme se 0.005s <code>sum</code> ka aur 0.004s generator expression ka (1,00,001 calls!). <code>build_report</code> sirf 0.004s. Matlab optimization ke liye <b>sum_squares ka hot path</b> sabse pehle dekhne layak hai — guess nahi, report ne bataya.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – <code>lru_cache</code>: repeated work ka ilaaj</h3>
+    <pre class="src">from functools import lru_cache
+import time
+
+@lru_cache(maxsize=None)
+def fib(n):
+    if n &lt;= 1:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+start = time.perf_counter()
+result = fib(35)
+elapsed = time.perf_counter() - start
+
+print("fib(35) =", result)
+print("time:", round(elapsed, 5), "sec")
+print(fib.cache_info())</pre>
+    <div class="out">fib(35) = 9227465<br>time: 1e-05 sec<br>CacheInfo(hits=33, misses=36, maxsize=None, currsize=36)</div>
+    <p>👉 Kal ke counter se yaad karo: bina cache <code>fib(35)</code> ~2.9 <b>crore</b> calls karta. Cache ke saath: 69 calls total (36 misses = naya computation, 33 hits = cache se turant). Decorator ek line ka hai — yahi practical optimization ka ROI hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Optimize karne se pehle kya karna chahiye?</td><td>Profile/measure — culprit dhoondo, guess pe kaam mat karo</td></tr>
+      <tr><td>2</td><td><code>timeit</code> <code>number</code> aur <code>repeat</code> mein fark?</td><td><code>number</code> = ek measurement mein kitne runs; <code>repeat</code> = kitne alag measurements lo (min use karo)</td></tr>
+      <tr><td>3</td><td><code>setup</code> parameter kyu zaroori hai?</td><td>Data banane ka code timing se bahar rehta hai — warna comparison unfair ho jata</td></tr>
+      <tr><td>4</td><td><code>tottime</code> aur <code>cumtime</code> mein fark?</td><td><code>tottime</code> = function ka apna time; <code>cumtime</code> = apna + uske andar ke calls ka time</td></tr>
+      <tr><td>5</td><td><code>lru_cache</code> kab galat hai?</td><td>Jab function ke results har call pe alag hon (random, current time, mutable args) — cache purana galat jawab dega</td></tr>
+      <tr><td>6</td><td>Profile ke time code slow kyu chalta hai?</td><td>Profiler har call ka record rakhta hai — overhead hota hai; ratios par bharosa karo</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Rapid Fire — Tool Choice</h3>
+    <table>
+      <tr><th style="width:55%">Situation</th><th>Right Tool</th></tr>
+      <tr><td>"Ye do lines mein se kaunsi fast hai?"</td><td><code>timeit</code></td></tr>
+      <tr><td>"Poora program slow hai, culprit function dhoondo"</td><td><code>cProfile</code></td></tr>
+      <tr><td>"Ek loop ka rough time chahiye"</td><td><code>time.perf_counter()</code></td></tr>
+      <tr><td>"Same function baar-baar same input pe call ho raha"</td><td><code>functools.lru_cache</code></td></tr>
+      <tr><td>"List mein hazaron baar membership check"</td><td>Set banao (Day 58-59 pattern)</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 60 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:38%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>"Measure, don't guess" ka matlab optimization mein?</td><td>Profile karo (timeit/cProfile) pehle; culprit function dhoondho; tabhi optimize karo — warna galat jagah time waste hota hai.</td></tr>
+      <tr><td>2</td><td><code>timeit.timeit()</code> ke 2 important parameters?</td><td><code>number</code> (kitne runs) aur <code>setup</code> (preparation code jo timing mein nahi gina jata).</td></tr>
+      <tr><td>3</td><td>cProfile report mein pehle kya dekhte hain?</td><td>Sabse bade <code>cumtime</code> wale function ko — wahi hot path hai.</td></tr>
+      <tr><td>4</td><td><code>lru_cache</code> kya karta hai?</td><td>Function ke results ko (arguments ke hisaab se) cache karta hai; same inputs pe dobara compute nahi hota.</td></tr>
+      <tr><td>5</td><td>Optimization ka sahi order kya hai?</td><td>(1) Algorithm/data structure, (2) built-ins/comprehensions, (3) caching, (4) micro-tweaks — har step ke baad dobara measure.</td></tr>
+    </table>
+    <p><b>Marks: 5 × 2 = 10</b></p>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li><code>timeit</code> se compare karo: <code>sum(range(100000))</code> vs manual loop jo total jodta hai. Setup use karke fair benchmark likho.</li>
+      <li>Day 59 ka <code>+=</code> vs <code>join</code> demo ko <code>timeit</code> + <code>repeat(5)</code> se measure karo aur dono ka minimum report karo.</li>
+      <li>Ek function likho jisme list membership loop ho (target dhoondhna), uska <code>cProfile</code> report nikalo, phir set-based version likho aur speedup ratio report karo.</li>
+      <li>Naive recursive <code>fib</code> pe <code>lru_cache</code> lagao aur <code>cache_info()</code> print karke hits/misses likho.</li>
+      <li>Apne purane kisi project/assignment ka ek function profile karo aur ek paragraph likho: sabse zyada time kahan ja raha tha.</li>
+      <li><b>Bonus:</b> <code>pstats</code> module explore karo — <code>Stats</code> object bana ke report ko <code>sort_stats("cumtime")</code> aur <code>print_stats(5)</code> se top 5 functions dikhao.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye; timings machine pe vary)</h3>
+    <pre class="src"># 1. sum vs manual loop
+import timeit
+t1 = timeit.timeit("sum(range(100000))", number=100)
+t2 = timeit.timeit("""
+total = 0
+for i in range(100000):
+    total += i
+""", number=100)
+print(round(t1, 4), round(t2, 4))
+# Typical: sum() ~0.15s vs loop ~0.5s — built-in C speed jeeta
+
+# 2. join vs += with repeat
+import timeit
+t_plus = min(timeit.repeat("""
+s = ""
+for i in range(20000):
+    s = s + "x"
+""", repeat=5, number=20))
+t_join = min(timeit.repeat("""
+parts = []
+for i in range(20000):
+    parts.append("x")
+s = "".join(parts)
+""", repeat=5, number=20))
+print(round(t_plus, 3), round(t_join, 4))
+# Typical: join 2-4x fast is size pe; gap bade n ke saath badhta hai
+
+# 3. membership profile + set fix
+import cProfile
+def find_in_list():
+    items = list(range(100000))
+    found = 0
+    for target in range(0, 100000, 1000):
+        if target in items:
+            found += 1
+    return found
+cProfile.run("find_in_list()")
+
+def find_in_set():
+    items = set(range(100000))
+    found = 0
+    for target in range(0, 100000, 1000):
+        if target in items:
+            found += 1
+    return found
+cProfile.run("find_in_set()")
+# dono found=100; pehla version ka tottime kai guna bada hoga
+
+# 4. lru_cache on fib
+from functools import lru_cache
+
+@lru_cache(maxsize=None)
+def fib(n):
+    if n &lt;= 1:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+fib(35)
+print(fib.cache_info())
+# CacheInfo(hits=33, misses=36, maxsize=None, currsize=36)
+
+# 6. Bonus: pstats
+import cProfile, pstats
+pr = cProfile.Profile()
+pr.enable()
+find_in_list()
+pr.disable()
+stats = pstats.Stats(pr)
+stats.sort_stats("cumtime")
+stats.print_stats(5)</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span><code>timeit</code> se do versions compare kiye</span></label>
+    <label><input type="checkbox" data-id="c2"><span><code>setup</code> + <code>repeat</code> ka fair benchmark khud likha</span></label>
+    <label><input type="checkbox" data-id="c3"><span><code>cProfile</code> report padh ke hot path identify kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span><code>lru_cache</code> ka speedup demo chalaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Optimization order (algorithm → built-ins → cache) yaad hai</span></label>
+    <label><input type="checkbox" data-id="c6"><span>"Measure, don't guess" apne shabdon mein notebook mein likha</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day59.html"><span class="dir">← PREV</span>Day 59: Efficient Code Patterns</a>
+    <a href="day61.html"><span class="dir">NEXT →</span>Day 61: Threading — Threads, Locks, Race Conditions</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d60-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

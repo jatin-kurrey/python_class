@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 67 — pytest — Fixtures, Parametrize, Better Assertions | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day67.html">Day 67</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 67 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 67</div>
+    <h1>pytest — Fixtures, Parametrize, Better Assertions</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🧪 Phase 13 — Testing &amp; Quality</span>
+      <span class="chip">🎯 Industry-standard testing framework haath mein aana</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap unittest + pytest install (<code>pip install pytest</code>)</td><td>Discussion + setup</td></tr>
+    <tr><td>10–25 min</td><td>Plain <code>assert</code> tests — bina class ke</td><td>Live coding</td></tr>
+    <tr><td>25–40 min</td><td>Fail hua test — pytest ka assert introspection padhna</td><td>Live demo</td></tr>
+    <tr><td>40–60 min</td><td>Fixtures — <code>@pytest.fixture</code> aur reuse</td><td>Live coding</td></tr>
+    <tr><td>60–75 min</td><td><code>@pytest.mark.parametrize</code> — ek test, kai data</td><td>Live coding</td></tr>
+    <tr><td>75–85 min</td><td><code>pytest.raises</code> + useful flags (<code>-k</code>, <code>-x</code>, <code>-s</code>)</td><td>Live demo</td></tr>
+    <tr><td>85–90 min</td><td>Student Test + Homework</td><td>Written</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: unittest vs pytest — kyu ek aur framework?</h3>
+    <div class="speak">"Kal humne unittest se tests likhe — wo theek hai, built-in hai. Lekin notice karo uska 'formal dress code': class banana padti hai, <code>unittest.TestCase</code> inherit karna padta hai, <code>self.assertEqual</code> lamba lagta hai. pytest ek <b>smart assistant</b> hai — bolta hai 'tum bas ek normal function likho jiska naam <code>test_</code> se shuru ho, aur andar simple <code>assert</code> use karo. Baaki saaf-safai main khud kar dunga.' Industry mein zyadatar naye projects pytest use karte hain — isliye aaj ye zaroori hai."</div>
+    <p><b>Side-by-side board pe likho:</b></p>
+    <pre class="src"># unittest (kal wala)              # pytest (aaj wala)
+class TestAdd(unittest.TestCase):  def test_add():
+    def test_add(self):                assert add(2, 3) == 5
+        self.assertEqual(add(2, 3), 5)</pre>
+    <p>👉 4 lines → 2 lines, aur har test ke liye ye repeat nahi hota.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Plain assert — pytest ka magic 🔮</h3>
+    <div class="speak">"Yaad karo Day 8 wali baat — <code>assert</code> statement bolta hai 'ye condition True honi chahiye, warna crash'. Normal Python mein assert fail hone pe sirf ek bland error aata hai. Lekin pytest ke andar chalane pe wo assert <b>smart ho jaata hai</b> — pytest fail hone pe poora mahaul recreate kar deta hai: left side ki value kya thi, right side kya thi, dono ka diff kya tha. Isko <b>assert introspection</b> kehte hain. Matlab fail ka report khud hi likha aata hai."</div>
+    <div class="tip">🍬 Demo 2 mein ye live dikhao — <code>'Amit Sharma' == 'Amit  Sharma'</code> fail hone pe pytest dono strings ka character-by-character diff dikhata hai. Ye moment students ko yaad rehta hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Fixtures — tiffin service model 🍱</h3>
+    <div class="speak">"unittest mein <code>setUp()</code> tha — ek method jo har test se pehle chalti thi. pytest mein iska upgrade hai: <b>fixture</b>. Fixture ek <b>tiffin service</b> jaisa hai — tum ek baar recipe likh dete ho (<code>@pytest.fixture</code> wala function), aur jo bhi test ko tiffin chahiye, wo bas parameter mein naam maang leta hai. Fresh tiffin har test ko milta hai, aur jo test ko nahi chahiye wo maangega hi nahi — setUp sabpe thop deta tha, fixture sirf maangne pe deta hai."</div>
+    <p>👉 Test function ka parameter naam fixture ke function ke naam se exactly match hona chahiye — yahi pytest ka dependency injection hai.</p>
+    <p>Ek aur advantage batao: fixture ek <b>named dependency</b> hai — test ka signature padh ke turant samajh aata hai usse kya chahiye. unittest mein ye relationship chhupa hota tha <code>self.</code> ke peeche. Bade projects mein fixtures ka poora graph ban jaata hai — ek fixture doosre fixture ko bhi parameter ke roop mein maang sakta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Parametrize — ek sawaal, poora class 📝</h3>
+    <div class="speak">"Socho teacher ko leap year check karana hai. Kya wo 4 alag-alag test functions likhegi? Nahi — wo ek sawaal print karegi aur 4 students ko alag-alag input degi. <code>@pytest.mark.parametrize</code> exactly yahi karta hai: ek test function, aur data ki list. Har row ek alag test ban jaati hai — verbose output mein har row ka apna naam dikhta hai, jaise <code>test_is_leap[1900-False]</code>. Ek case fail ho toh report batati hai kaunsi row toota."</div>
+    <div class="warn">⚠️ Common mistake: <code>parametrize</code> mein tuples ka order aur test function ke parameters ka order match nahi kiya — <code>("year", "expected")</code> aur <code>def test_is_leap(year, expected)</code> ka order same hona chahiye.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: pytest.raises — unittest wala kaam, pyaare syntax se</h3>
+    <div class="speak">"Exception testing kal <code>with self.assertRaises(...)</code> se ki thi. pytest mein wahi kaam <code>with pytest.raises(...)</code> se hota hai — bas <code>self.</code> hata do. Aur ek bonus: <code>as</code> lagake exception ka message bhi check kar sakte ho — <code>excinfo.value</code> mein poora exception hota hai."</div>
+    <p>Board pe ek line likh do: <b>"Test sirf ye nahi check karta ki exception aayi — ye bhi check kar sakta hai ki sahi wali exception, sahi message ke saath aayi."</b> Ye soch hi senior developers ka test style hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Useful flags — examiner ki shortcuts ⌨️</h3>
+    <div class="speak">"Teen flags roz kaam aayenge. <code>pytest -k name</code> — sirf un tests ko chalao jinke naam mein 'name' hai (jaise 'cart'). <code>pytest -x</code> — pehle fail pe ruk jao, baaki waste mat karo. <code>pytest -s</code> — print statements dikhao (warna pytest unhe chupa deta hai). Aur sabse useful baat: sirf <code>pytest</code> likho, wo khud current folder aur subfolders mein <code>test_*.py</code> files dhoondh lega — discovery free mein built-in hai."</div>
+    <p>Ek comparison point aur: unittest mein run karne ke liye <code>python -m unittest ...</code> poora command likhna padta tha; pytest mein sirf ek word — aur wo bhi kis bhi folder se, jab tak project root mein ho. Chhoti si baat, roz ke 100 runs mein badi baat.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: conftest.py — fixtures ka ghar 🏠</h3>
+    <div class="speak">"Ek problem socho: <code>cart</code> fixture 5 test files mein chahiye. Kya har file mein same fixture copy karoge? Nahi — pytest ka rule hai: jis folder mein <code>conftest.py</code> naam ki file hai, uske andar likhe fixtures <b>us folder ke saare test files ko automatically mil jaate hain</b> — import likhne ki bhi zaroorat nahi. Ye pytest ka shared kitchen hai — recipe ek jagah, sabko tiffin."</div>
+    <pre class="src"># conftest.py (tests/ folder ke andar)
+import pytest
+from shop import Cart
+
+@pytest.fixture
+def cart():
+    c = Cart()
+    c.add("pen", 2, 20)
+    return c
+
+# test_cart.py — import pytest bhi nahi chahiye fixture ke liye!
+def test_total(cart):
+    assert cart.total() == 40</pre>
+    <p>👉 Bolo: "conftest.py ka naam kabhi mat badalna — pytest usko naam se hi pehchanta hai."</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+
+  <div class="card">
+    <h3>A. Definitions + unittest vs pytest Comparison</h3>
+    <ol>
+      <li><b>Fixture:</b> A function decorated with <code>@pytest.fixture</code> that provides fresh test data/objects to any test that asks for it by name.</li>
+      <li><b>Parametrize:</b> A mark that runs the same test function multiple times with different data rows.</li>
+      <li><b>Assert Introspection:</b> pytest ki ability — fail hue assert ki dono sides ki actual values report mein dikhana.</li>
+    </ol>
+    <table>
+      <tr><th>Cheez</th><th>unittest (Day 66)</th><th>pytest (aaj)</th></tr>
+      <tr><td>Test likhne ka tareeka</td><td>Class + <code>TestCase</code> inherit</td><td>Plain function, naam <code>test_</code> se</td></tr>
+      <tr><td>Equality check</td><td><code>self.assertEqual(a, b)</code></td><td><code>assert a == b</code></td></tr>
+      <tr><td>Setup</td><td><code>setUp()</code> sab tests pe lagoo</td><td>Fixture — sirf maangne wale test pe</td></tr>
+      <tr><td>Multiple data</td><td>Alag-alag methods ya loop</td><td><code>@pytest.mark.parametrize</code></td></tr>
+      <tr><td>Install?</td><td>Built-in</td><td><code>pip install pytest</code></td></tr>
+      <tr><td>Report quality</td><td>Achhi, par values plain dikhti hain</td><td>Assert introspection — values + diff</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>B. Command Cheat Sheet</h3>
+    <pre class="src">pip install pytest                # ek baar install
+pytest                            # current folder se sab tests auto-discover
+pytest -v                         # verbose — har test ka naam + PASSED/FAILED
+pytest test_shop.py               # ek specific file
+pytest -k "cart"                  # naam mein 'cart' wale tests only
+pytest -x                         # pehli failure pe ruk jao
+pytest -s                         # print() ka output dikhao
+pytest --fixtures                 # project ke saare fixtures ki list</pre>
+    <p>Files ka naam <code>test_*.py</code> ya <code>*_test.py</code> hona chahiye, functions ka naam <code>test_*</code> — tabhi pytest collect karta hai.</p>
+    <div class="warn">⚠️ <code>pytest</code> ko project ke <b>root</b> se chalao, tests folder ke andar se nahi — warna imports (<code>from grades import grade</code>) toot jaate hain. Root mein rehte hue pytest imports ko project root ke hisaab se resolve karta hai.</div>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Pehle <code>pip install pytest</code> karwao. Har demo alag <code>test_*.py</code> file mein hai:</p>
+
+  <div class="card"><h3>Demo 1 – Bina class ke tests</h3>
+    <pre class="src"># test_demo1.py
+def add(a, b):
+    return a + b
+
+def test_add_positive():
+    assert add(2, 3) == 5
+
+def test_add_negative():
+    assert add(-2, -3) == -5
+
+def test_add_zero():
+    assert add(0, 7) == 7</pre>
+    <p>Terminal mein: <code>pytest test_demo1.py -v</code></p>
+    <div class="out">============================= test session starts ==============================<br>rootdir: ...<br>collecting ... collected 3 items<br><br>test_demo1.py::test_add_positive PASSED                                  [ 33%]<br>test_demo1.py::test_add_negative PASSED                                  [ 66%]<br>test_demo1.py::test_add_zero PASSED                                      [100%]<br><br>============================== 3 passed in 0.00s ===============================</div>
+    <p>👉 Point out karo: koi class nahi, koi import nahi, koi <code>self.</code> nahi — sirf function aur assert.</p>
+    <p>Ek sawaal aur poocho: "pytest ko kaise pata chala ki ye teen functions test hain?" — jawab do: naam. <code>test_</code> prefix hi pytest ka contract hai. Naam badal do toh ye functions chup-chaap ignore ho jayenge, bilkul unittest ki tarah.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Assert Introspection (aaj ka WOW moment)</h3>
+    <pre class="src"># test_demo2.py
+def make_full_name(first, last):
+    return first + " " + last
+
+def test_full_name():
+    assert make_full_name("Amit", "Sharma") == "Amit  Sharma"   # do spaces — jaan boojh ke</pre>
+    <div class="out">test_demo2.py F                                                          [100%]<br><br>=================================== FAILURES ===================================<br>________________________________ test_full_name ________________________________<br><br>&nbsp;&nbsp;&nbsp;&nbsp;def test_full_name():<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assert make_full_name("Amit", "Sharma") == "Amit  Sharma"<br>E&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AssertionError: assert 'Amit Sharma' == 'Amit  Sharma'<br>E&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>E&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Amit  Sharma<br>E&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;?&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-<br>E&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ Amit Sharma<br><br>test_demo2.py:5: AssertionError<br>=========================== short test summary info ============================<br>FAILED test_demo2.py::test_full_name - AssertionError: assert 'Amit Sharma' =...<br>============================== 1 failed in 0.01s ===============================</div>
+    <p>👉 Diff wali 3 lines padhwao: <code>-</code> = expected (jo tumne maanga), <code>+</code> = actual (jo aaya), <code>?</code> line exact position dikhati hai jahan strings alag hain. unittest ye nahi deta — pytest ka sabse bada plus point.</p>
+    <p>Yahi report unittest mein kaisi hoti — ye sawal zaroor poocho. Wahan sirf <code>AssertionError: 'Amit Sharma' != 'Amit  Sharma'</code> milta; yahan kaunsa character extra hai, wo bhi dikh gaya. Debugging ka aadha kaam pytest ne khud kar diya.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Fixture: tiffin service</h3>
+    <pre class="src"># test_demo3.py
+import pytest
+
+class Cart:
+    def __init__(self):
+        self.items = {}
+
+    def add(self, item, qty, price):
+        self.items[item] = qty * price
+
+    def total(self):
+        return sum(self.items.values())
+
+@pytest.fixture
+def cart():
+    print("\n  -&gt; fixture: fresh cart bana")
+    c = Cart()
+    c.add("pen", 2, 20)
+    c.add("book", 1, 150)
+    return c
+
+def test_cart_total(cart):
+    assert cart.total() == 190
+
+def test_cart_has_items(cart):
+    assert "pen" in cart.items and "book" in cart.items</pre>
+    <p>Terminal mein: <code>pytest test_demo3.py -v -s</code></p>
+    <div class="out">test_demo3.py::test_cart_total&nbsp;<br>&nbsp;&nbsp;-&gt; fixture: fresh cart bana<br>PASSED<br>test_demo3.py::test_cart_has_items&nbsp;<br>&nbsp;&nbsp;-&gt; fixture: fresh cart bana<br>PASSED<br><br>============================== 2 passed in 0.01s ===============================</div>
+    <p>👉 Print output se confirm hota hai: fixture <b>har test ke liye alag baar</b> chala — 2 tests, 2 fresh carts. Dono test functions ne bas parameter mein <code>cart</code> maanga.</p>
+    <p>Ab unittest wale <code>setUp()</code> se compare karwao: wahan setup class-level tha — har test pe thopa jaata tha. Yahan test khud maangta hai. Ek line ka difference, par design soch badal deti hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Parametrize: ek test, chaar cases</h3>
+    <pre class="src"># test_demo4.py
+import pytest
+
+def is_leap(year):
+    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+
+@pytest.mark.parametrize("year, expected", [
+    (2024, True),
+    (2023, False),
+    (1900, False),   # 100 se divide hota hai, 400 se nahi
+    (2000, True),    # 400 se bhi divide hota hai
+])
+def test_is_leap(year, expected):
+    assert is_leap(year) == expected</pre>
+    <div class="out">test_demo4.py::test_is_leap[2024-True] PASSED                            [ 25%]<br>test_demo4.py::test_is_leap[2023-False] PASSED                           [ 50%]<br>test_demo4.py::test_is_leap[1900-False] PASSED                           [ 75%]<br>test_demo4.py::test_is_leap[2000-True] PASSED                            [100%]<br><br>============================== 4 passed in 0.00s ===============================</div>
+    <p>👉 Har data row apna naam le ke ek alag test ban gayi — <code>[1900-False]</code>. Agar 1900 wala case toota toh report exact wahi row dikhati.</p>
+    <p>Ek aur design point poocho: "1900 aur 2000 wale cases kyu rakhe?" — kyunki leap year ka rule 100 aur 400 se juda hai. <b>Edge cases</b> hi parametrize ki asli taakat hain: ek line mein poori boundary table cover.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – pytest.raises</h3>
+    <pre class="src"># test_demo5.py
+import pytest
+
+def divide(a, b):
+    if b == 0:
+        raise ZeroDivisionError("b zero nahi ho sakta")
+    return a / b
+
+def test_normal_division():
+    assert divide(10, 4) == 2.5
+
+def test_zero_division_raises():
+    with pytest.raises(ZeroDivisionError):
+        divide(10, 0)</pre>
+    <div class="out">test_demo5.py::test_normal_division PASSED                               [ 50%]<br>test_demo5.py::test_zero_division_raises PASSED                          [100%]<br><br>============================== 2 passed in 0.00s ===============================</div>
+    <p>👉 Bonus version dikhao: <code>with pytest.raises(ZeroDivisionError) as excinfo:</code> ke baad <code>assert "zero" in str(excinfo.value)</code> — message bhi test ho gaya.</p>
+    <p>Ek aur baat note karwao: <code>pytest.raises</code> ke andar sirf <b>wo ek line</b> rakho jo exception degi — poori function body nahi, warna koi doosri bug chhup jaayega aur test galat tareeke se pass ho jayega.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>📁 Side note: <code>.pytest_cache</code> folder kya hai?</h3>
+    <p>Pytest pehli baar chalne ke baad project mein ek <code>.pytest_cache</code> folder bana deta hai — isme last run ka chhota record (kaunse tests fail hue the) hota hai, taaki agle run pe <code>pytest --lf</code> (last failed) se sirf wahi dobara chala sako. Ye folder delete karne se kuch nahi bigadta, aur isko <code>.gitignore</code> mein daal dena chahiye — Git commit mein nahi jaana chahiye.</p>
+    <div class="tip">🍬 Teen useful recovery flags: <code>--lf</code> (sirf last failed), <code>-v</code> (verbose), <code>--tb=short</code> (chhota traceback). Interview mein "--lf se main sirf toote tests dobara chalata hoon" bolna achha impression chhodta hai.</div>
+  </div>
+
+  <div class="card">
+    <p><b>Q:</b> Kya unittest aur pytest ek hi project mein saath chal sakte hain?<br>
+    <b style="color:var(--green)">A:</b> Haan! pytest unittest ke <code>TestCase</code> classes ko bhi chalata hai. Isliye purana unittest code todne ki zaroorat nahi — naye tests pytest style mein likho, dono ek saath <code>pytest</code> command se chalenge.</p>
+
+    <p><b>Q:</b> Fixture har test ke liye fresh kyu banta hai? Ek hi object sabko mile toh fast nahi hoga?<br>
+    <b style="color:var(--green)">A:</b> Fast zaroor hoga, lekin <b>tests independent nahi rahenge</b> — ek test ne object ki state badli toh agla test galat result de sakta hai. Fresh fixture = har test apne alag duniya mein. (Aage chalke scope=<code>"module"</code> se share karna sikhenge, tab bhi dhyan se.)</p>
+
+    <p><b>Q:</b> <code>assert</code> toh normal Python mein bhi hai — pytest usko special kaise banata hai?<br>
+    <b style="color:var(--green)">A:</b> pytest test files ko import se pehle <b>rewrite</b> karta hai (assertion rewriting) — har assert ke dono sides ki values capture hoti hain, taaki fail hone pe diff dikha sake. Tumhare likhe code ka behaviour nahi badalta, sirf fail report ameer ban jaati hai.</p>
+
+    <p><b>Q:</b> Parametrize mein data rows badhne se test ka naam ajeeb ho jata hai — control kar sakte hain?<br>
+    <b style="color:var(--green)">A:</b> Haan — <code>ids=</code> parameter do: <code>@pytest.mark.parametrize("year, expected", [...], ids=["recent-leap", "normal", "century", "400-rule"])</code>. Report mein wahi readable ids dikhengi.</p>
+
+    <p><b>Q:</b> <code>pytest</code> khud files kaise dhoondhta hai — mujhe discover command nahi likhna?<br>
+    <b style="color:var(--green)">A:</b> pytest current directory se neeche <code>test_*.py</code> ya <code>*_test.py</code> naam ki files dhoondhta hai aur unke andar <code>test_</code> prefix wale functions/classes collect karta hai. Isliye naming convention follow karna zaroori hai — wahi discovery ki key hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:48%">Code / Situation</th><th>Answer</th></tr>
+      <tr><td>File ka naam <code>shop_tests.py</code> hai, function <code>test_total()</code></td><td>Chal jayega — <code>*_test.py</code> bhi valid naming hai</td></tr>
+      <tr><td>File ka naam <code>check_shop.py</code> hai</td><td>Pytest collect nahi karega — naming convention toot gayi</td></tr>
+      <tr><td><code>def test_cart(cart):</code> likha par koi <code>cart</code> fixture nahi</td><td><code>fixture 'cart' not found</code> error</td></tr>
+      <tr><td><code>assert add(2, 2) == 5</code> pytest mein fail</td><td>Report mein <code>assert 4 == 5</code> ki poori values ke saath dikhega</td></tr>
+      <tr><td>Parametrize mein 3 rows, ek row fail</td><td>3 tests count honge — 2 PASSED, 1 FAILED, naam mein row ka data</td></tr>
+      <tr><td><code>pytest -k "leap"</code></td><td>Sirf naam mein 'leap' wale tests chalenge, baaki skip (deselected)</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min — bina help ke)</h2>
+
+  <div class="card">
+    <h3>Theory + Practical — Total 10 marks</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:42%">Question</th><th>Model Answer</th><th style="width:10%">Marks</th></tr>
+      <tr><td>1</td><td>pytest mein test function kaisa likhte hain?</td><td>Plain function, naam <code>test_</code> se start, andar <code>assert</code> statements — class ki zaroorat nahi.</td><td>2</td></tr>
+      <tr><td>2</td><td>Fixture kya hai?</td><td><code>@pytest.fixture</code> wala function jo test data/objects banata hai; jo test usse maange (parameter mein naam), usko fresh copy milti hai.</td><td>2</td></tr>
+      <tr><td>3</td><td><code>@pytest.mark.parametrize</code> ka faida?</td><td>Ek test function kai data rows pe chalta hai — har row alag test banti hai, duplicate code nahi likhna padta.</td><td>2</td></tr>
+      <tr><td>4</td><td><code>pytest -x</code> kya karta hai?</td><td>Pehli failure aate hi run rok deta hai.</td><td>2</td></tr>
+      <tr><td>5</td><td>Practical: <code>is_prime(n)</code> ke liye parametrize test likho — 4 rows (2, 1, 9, 13).</td><td><code>@pytest.mark.parametrize("n, expected", [(2, True), (1, False), (9, False), (13, True)])</code> + <code>assert is_prime(n) == expected</code></td><td>2</td></tr>
+    </table>
+    <p class="sub">Passing marks: 6/10. Jo Q5 mein parametrize ka syntax na likh paaye, usko Demo 4 ka code copy karke khud ke data daalne do — likhte hue hi pattern samajh aata hai.</p>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+
+  <div class="card">
+    <ol>
+      <li>Kal ke unittest homework wale <code>string_utils</code> tests ko pytest style mein <b>rewrite</b> karo — dono outputs compare karke likho ki pytest version kitni lines chhota hai.</li>
+      <li>Ek <code>Temperature</code> class lo (celsius ↔ fahrenheit conversion) — fixture se ek object do, aur 3 tests us fixture ka use karke likho.</li>
+      <li><code>grade(marks)</code> function ke liye parametrize test banao — kam se kam 5 rows (90→A, 75→B, 60→C, 40→D, 20→F type rules khud define karo).</li>
+      <li><code>pytest -k</code> aur <code>pytest -x</code> dono flags apne tests pe chala ke dono outputs note karo.</li>
+      <li><b>Bonus:</b> <code>pytest.raises</code> ke saath exception ka <b>message</b> bhi check karo (<code>as excinfo</code> + <code>str(excinfo.value)</code>) — ek test mein value aur message dono verify karo.</li>
+    </ol>
+    <p class="sub">Submission: sab test files ek folder <code>homework_day67/</code> mein, aur ek <code>README.txt</code> jisme <code>pytest -v</code> ka final output paste ho — "N passed" wali line zaroori hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solution Hint (Q3 — Teacher Reference)</h3>
+    <pre class="src"># grades.py
+def grade(marks):
+    if marks &gt;= 90: return "A"
+    if marks &gt;= 75: return "B"
+    if marks &gt;= 60: return "C"
+    if marks &gt;= 40: return "D"
+    return "F"
+
+# test_grades.py
+import pytest
+from grades import grade
+
+@pytest.mark.parametrize("marks, expected", [
+    (90, "A"),
+    (75, "B"),
+    (60, "C"),
+    (40, "D"),
+    (20, "F"),
+])
+def test_grade_boundaries(marks, expected):
+    assert grade(marks) == expected</pre>
+    <p>👉 Yaad dilwao: boundary values hi rows mein rakho (90, 75, 60, 40) — yahi real bugs paida karte hain. <code>pytest test_grades.py -v</code> mein 5 alag tests dikhenge.</p>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>pytest install kiya aur bina class ke pehla test chalaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Fail hue test ka assert introspection diff padha samajh ke</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Fixture likha aur <code>-s</code> se uska double-run confirm kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Parametrize se ek test ko 4+ data rows pe chalaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span><code>pytest.raises</code> se exception test likha</span></label>
+    <label><input type="checkbox" data-id="c6"><span><code>-k</code> aur <code>-x</code> flags khud try kiye</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> unittest aur pytest ko kabhi "purana vs naya" mat bolo — bolo "formal exam vs smart assistant". Dono valid hain; job interviews mein unittest bhi puchte hain.</div>
+  <div class="tip"><b>2.</b> Demo 2 ka string diff project ke screen pe zoom karke dikhao — ye pytest ka selling point hai, students khud compare karenge kal ke unittest report se.</div>
+  <div class="tip"><b>3.</b> Fixture ka naam test function ke parameter se <b>exactly</b> match hona chahiye — ye typo sabse common bug hai, jaan-boojh ke galat naam likh ke error dikhao.</div>
+  <div class="tip"><b>4.</b> Parametrize table ko whiteboard pe bhi banao (input, expected) — students ko pattern-based thinking aayegi jo DSA days mein kaam aayegi.</div>
+  <div class="tip"><b>5.</b> Kal ke unittest tests ko aaj pytest se chala ke dikhao (<code>pytest</code> khud TestCase classes pakad leta hai) — migration ka darr khatam ho jaata hai aur dono frameworks ka respect banta hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day66.html"><span class="dir">← PREV</span>Day 66: unittest — Test Cases, Assertions, Test Discovery</a>
+    <a href="day68.html"><span class="dir">NEXT →</span>Day 68: Mocking &amp; Patching — Testing External Dependencies</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 67 of 90 • Phase 13: Testing, Debugging &amp; Quality • Kal tests ko network se azaad karenge 🧯</footer>
+</div>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d67-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 27 — Hosting — GitHub Pages, Netlify, Vercel | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day27.html">Day 27</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 27 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 27</div>
+    <h1>Hosting — GitHub Pages, Netlify, Vercel</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20–35 min</span>
+      <span class="chip">🧑‍🎓 Intermediate (Git push done)</span>
+      <span class="chip">🎯 Portfolio aur projects ko live URL pe dikhana</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: push done — ab "aur kya?"</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Hosting, domain, deployment — full picture</td><td>Board + Discussion</td></tr>
+    <tr><td>25–45 min</td><td>GitHub Pages se portfolio live karna</td><td>Live demo</td></tr>
+    <tr><td>45–60 min</td><td>Deploy pe tootne wali cheezein — paths, 404, cache</td><td>Live debugging</td></tr>
+    <tr><td>60–75 min</td><td>Netlify drag &amp; drop + Vercel overview</td><td>Live demo</td></tr>
+    <tr><td>75–85 min</td><td>Custom domain + HTTPS basics</td><td>Discussion</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Kal ka setup aaj kaam aayega 🔗</h3>
+    <div class="speak">"Kal tumne code GitHub pe push kiya tha — camera roll online chala gaya tha. Aaj wo camera roll se duniya ko dikhayenge. Abhi tak tumhara portfolio sirf tumhare laptop pe chalta tha — file kholo, dikhega. Dosti wale ko bhejo toh wo kya karega? Folder download karega? Nahi — asli developer ka kaam internet pe chalne wali website banata hai. Aaj hum yahi karenge — aur sabse mazedaar baat: bilkul free."</div>
+    <p><b>Recap poocho:</b> <code>git push</code> ke baad code kahan rehta hai? (Answer: GitHub ke servers pe.) Bas wahi servers ab humein <b>serve</b> karenge — isliye isko <b>hosting</b> kehte hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Hosting — Dukaan Analogy 🏪</h3>
+    <div class="speak">"Socho tumne ghar pe achaar banaye — lajawab. Lekin jab tak dukaan nahi kholte, koi kharid nahi sakta. Tumhara laptop = tumhara ghar ka rasoi (sirf tum kha sakte ho). Hosting = <b>dukaan</b> jo 24 ghante, 365 din khuli rehti hai. Domain = <b>dukaan ka pata</b> — rahulsharma.dev. Aur deployment = achaar ke dabbe dukaan tak pahunchane ka poora process. Har baar naya achaar banaye, dukaan mein rakhna padta hai — wahi re-deployment hai."</div>
+    <ul>
+      <li><b>Hosting</b> — computer (server) jo hamesha on rehta hai aur tumhari files deta hai</li>
+      <li><b>Domain</b> — website ka naam/pata (<code>mysite.netlify.app</code> ya <code>rahul.dev</code>)</li>
+      <li><b>Deploy</b> — files ko server pe daalna; <b>re-deploy</b> — naye version daalna</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Static hosting kya hai — Photocopier Analogy 📄</h3>
+    <div class="speak">"Abhi tak humne jo banaya — HTML, CSS, JS — ye sab <b>static files</b> hain. Server ka kaam bas ek hai: jo file maangi gayi, wahi copy bhej do — jaise photocopier. Koi calculation server pe nahi hoti, sab kuch browser mein hota hai. Isliye static hosting free milti hai — photocopier chalana sasta hai. Jab aage backend seekhoge (server pe code chalana), tab paise wali hosting chahiye hoti hai. Abhi ke liye free ka khazana hai."</div>
+    <p>👉 Rule: agar project sirf HTML/CSS/JS hai → GitHub Pages, Netlify, Vercel teeno free.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: GitHub Pages — Sabse pehla, sabse seedha 🎯</h3>
+    <div class="speak">"GitHub Pages matlab: 'GitHub bhai, mere is repo ki website bana do.' Settings mein ek toggle on karo, aur GitHub tumhare files ko <code>username.github.io/repo-name</code> address pe chala deta hai. Koi account nahi banana, koi card nahi — kyunki code wahi pe already hai. Iska limitation: sirf static sites, aur ek account pe limited private repos. Beginners ke liye perfect pehla station."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Netlify aur Vercel — Courier Service Analogy 📦</h3>
+    <div class="speak">"Netlify aur Vercel ko <b>courier company</b> samjho. Tum unhe bolo — 'mera GitHub repo ye hai' — aur wo har push pe khud jaake naya version utha ke internet pe chala dete hain. Tumne kal seekha tha push karna — aaj se push karte hi website apne aap update ho jaayegi. Isse <b>continuous deployment</b> bolte hain. Ye dono GitHub Pages se zyada power dete hain: custom domains aasaan, forms, redirects, aur jab backend aayega toh wahi platforms kaam aayenge."</div>
+    <p>👉 Freelance/projects dono ke liye Netlify + Vercel industry standard hain — abhi se inpe haath baitha lo.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Deploy pe kya tootta hai — Inspector Analogy 🔍</h3>
+    <div class="speak">"Yahan sab beginners girta hain. Laptop pe sab chal raha tha, deploy karte hi 404, tooté images, blank page. Kyun? Kyunki laptop tumhara ghar hai — tumhe har cheez pata hai. Internet pe tumhara code ek <b>ajnabi inspector</b> ke haath mein hai jo sirf wahi dekhega jo tumne bheja. File ka naam <code>Style.css</code> likha hai aur file <code>style.css</code> hai? Laptop pe chalega, server pe nahi. Relative path galat? Laptop pe folder se chal gaya, live pe 404. Isliye deploy ke baad hamesha apni site <b>khud visit karo</b> — jaise customer ban ke."</div>
+    <div class="warn">⚠️ Live pe har broken cheez ka pehla suspect: <b>file path aur file name ka case</b>. 90% beginner deploy bugs yahi hote hain.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: HTTPS — Tiffin ka seal 🛡️</h3>
+    <div class="speak">"Browser address bar mein taala 🔒 dikh raha hai? Wo <b>HTTPS</b> hai — matlab tum aur server ke beech ka data sealed tiffin jaise hai, beech mein koi khol nahi sakta. Achhi baat: GitHub Pages, Netlify, Vercel sab ye seal <b>khud</b> laga dete hain, free. Purane zamane mein ye paise leta tha. Ab bas itna yaad rakho: HTTP wali site pe browser warning dikhata hai — aur modern APIs (jaise fetch kisi secure API se) HTTPS site se hi kaam karte hain."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 8: Custom domain — Apna pata kharidna 🏷️</h3>
+    <div class="speak">"<code>rahul-portfolio.netlify.app</code> achha hai, lekin <code>rahulsharma.dev</code> usse ek level upar hai — jaise gali ka dukaan aur apni board wali dukaan. Domain ek saal ke liye kharidte hain (₹500–₹1500 approx) — Namecheap, GoDaddy, Cloudflare se. Kharidne ke baad bas ek kaam: domain ke DNS settings mein hosting company ke naam servers point karo, aur hosting panel mein domain add karo. Baaki sab — HTTPS, redirect — platform khud karta hai. Aaj sirf concept yaad rakho, kharidna abhi zaroori nahi."</div>
+    <p>👉 Domain ka naam short, pronounceable aur spelling-se-safe ho — <code>rahul-dev-portfolio-2026.netlify.app</code> resume pe kaun likhega?</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+
+  <div class="card">
+    <h3>A. Deployment Flow (board pe aise banao)</h3>
+    <pre class="src">  Tumhara laptop          GitHub repo            Hosting server          User ka phone
+  (code edit karo)  --push--&gt;  (source of truth)  --auto deploy--&gt;  (files serve)  &lt;--visit--  (browser)
+
+  git push  ──&gt;  Netlify/Vercel detect karta hai  ──&gt;  build + publish  ──&gt;  naya version LIVE
+
+  Ek hi line ka sach: push karo = website update</pre>
+  </div>
+
+  <div class="card">
+    <h3>B. Teen Platforms — Comparison Table</h3>
+    <table>
+      <tr><th>Platform</th><th>Setup</th><th>URL milega</th><th>Best for</th></tr>
+      <tr><td><b>GitHub Pages</b></td><td>Settings mein toggle</td><td><code>user.github.io/repo</code></td><td>Static portfolio, pehli site</td></tr>
+      <tr><td><b>Netlify</b></td><td>Drag &amp; drop ya GitHub connect</td><td><code>name.netlify.app</code></td><td>Quick deploys, forms, redirects</td></tr>
+      <tr><td><b>Vercel</b></td><td>GitHub connect / CLI</td><td><code>name.vercel.app</code></td><td>Modern frameworks, aage React ke liye</td></tr>
+    </table>
+    <p>👉 Teenon free tier mein HTTPS, custom domain aur auto-deploy dete hain. Ek chuno, use karo — baaki kabhi bhi switch ho sakte ho.</p>
+  </div>
+
+  <div class="card">
+    <h3>C. Pre-Deploy Checklist (har deploy se pehle)</h3>
+    <ol>
+      <li>Sab file names <b>lowercase</b> hain? (<code>Style.css</code> ❌, <code>style.css</code> ✅)</li>
+      <li>Paths <b>relative</b> hain? (<code>./style.css</code> ✅, <code>C:/Users/me/style.css</code> ❌)</li>
+      <li>Console khol ke dekha? Red errors zero?</li>
+      <li><code>index.html</code> folder ke root mein hai? (Home page ka default naam yahi hai)</li>
+      <li>Mobile size pe ek baar khud check kiya?</li>
+    </ol>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein karo — Day 25 ka portfolio repo use hoga:</p>
+
+  <div class="card"><h3>Demo 1 – GitHub Pages On Karna (5 clicks)</h3>
+    <pre class="src"># Pehle confirm karo code GitHub pe hai:
+git log --oneline</pre>
+    <div class="out">4c5d6e7 (HEAD -&gt; main, origin/main) Revert navbar color change
+9f8e7d2 Change navbar color to dark theme
+a1b2c3d Add portfolio hero and about sections</div>
+    <p><b>Website pe steps:</b> Repo kholo → <b>Settings</b> → left mein <b>Pages</b> → "Branch" mein <code>main</code> select karo → <b>Save</b>.</p>
+    <div class="out">GitHub Pages is now live at:
+https://rahul-dev.github.io/portfolio/
+
+(First deploy mein 1–2 minute lagte hain — refresh karte raho)</div>
+    <div class="speak">"Bas. Tumhari website ab poore internet pe hai. Apne phone pe ye URL kholo — yahi moment students kabhi nahi bhoolte."</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Path Bug (live todna aur theek karna)</h3>
+    <pre class="src">&lt;!-- index.html — GALAT version --&gt;
+&lt;link rel="stylesheet" href="C:/Users/rahul/portfolio/style.css"&gt;
+&lt;img src="C:/Users/rahul/portfolio/images/profile.jpg" alt="Rahul"&gt;
+
+&lt;!-- SAHI version — relative paths --&gt;
+&lt;link rel="stylesheet" href="./style.css"&gt;
+&lt;img src="./images/profile.jpg" alt="Rahul"&gt;</pre>
+    <div class="out">Laptop pe: dono versions chalte hain (file wahi pe hai)
+Live pe galat version:
+  DevTools Console →
+  GET https://rahul-dev.github.io/portfolio/C:/Users/rahul/portfolio/style.css net::ERR_FILE_NOT_FOUND
+  (page bina CSS ke — sirf kaala text)
+
+Live pe sahi version: poora styled page ✔️</div>
+    <div class="warn">⚠️ Ye demo jaan boojh ke pehle galat version ke saath karo. Students ko khud console mein red error dikhao — "file not found" padhna seekhna debugging ki pehli seekh hai.</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Case-Sensitivity Bug (server strict hai)</h3>
+    <pre class="src">&lt;!-- index.html --&gt;
+&lt;script src="./App.js"&gt;&lt;/script&gt;
+
+# repo mein file ka naam: app.js
+git add .
+git commit -m "Fix script path case"
+git push</pre>
+    <div class="out">Laptop pe (Windows/Mac): chal gaya — unka file system case ignore karta hai
+Live pe (Linux server):
+  GET .../portfolio/App.js → 404 (Not Found)
+  Fix ke baad: page loads, script runs ✔️</div>
+    <p>👉 Rule yaad dilao: web hosting <b>Linux</b> pe chalti hai — wahan <code>App.js</code> aur <code>app.js</code> <b>do alag files</b> hain. Sab kuch lowercase rakhna aadat banao.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Netlify: Drag &amp; Drop Deploy</h3>
+    <pre class="src"># 1. app.netlify.com → login with GitHub
+# 2. "Add new site" → "Deploy manually"
+# 3. portfolio folder ko browser mein drag karo
+# 4. Site settings → "Change site name" → rahul-portfolio</pre>
+    <div class="out">Production: rahul-portfolio.netlify.app
+Deploy log:
+  Deploying
+  ✔ Uploading 6 files
+  ✔ Finished uploading 6 assets
+  ✔ Deploy is live!
+(29 seconds total)</div>
+    <p>👉 Drag &amp; drop se bhi push ke saath connect kar sakte ho: "Import from GitHub" → repo select → har <code>git push</code> pe auto re-deploy. Ab tak ka best feeling: push karo, 30 second mein site live update.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – 404 Page + Redirects (Netlify)</h3>
+    <pre class="src">&lt;!-- 404.html — repo root mein --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="hi"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Page Not Found | Rahul Dev&lt;/title&gt;
+  &lt;link rel="stylesheet" href="./style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;404 — Ye page mila hi nahi 🤷&lt;/h1&gt;
+  &lt;p&gt;Lagta hai galat address pe aa gaye.&lt;/p&gt;
+  &lt;a href="./index.html"&gt;← Wapas home pe jao&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+# _redirects file (Netlify ke liye, repo root mein):
+/old-resume    /index.html    301</pre>
+    <div class="out">Visit: rahul-portfolio.netlify.app/kuch-bhi-galat
+→ 404.html render hota hai: "404 — Ye page mila hi nahi 🤷"
+
+Visit: rahul-portfolio.netlify.app/old-resume
+→ automatically /index.html pe redirect ✔️</div>
+    <div class="tip">🍬 <code>index.html</code> special naam hai — folder ke root mein hona chahiye kyunki <code>/</code> pe server usse dhoondhta hai. <code>home.html</code> rakhoge toh root URL pe blank milega.</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Vercel: GitHub Connect (CLI wala flavour)</h3>
+    <pre class="src">npm install -g vercel
+vercel login
+# Output: &gt; Success! Email verification complete for rahul@example.com
+
+cd portfolio
+vercel
+# Output:
+# ? Set up and deploy "~/portfolio"? [Y/n] y
+# ? Which scope? rahul-dev
+# ? Link to existing project? [y/N] n
+# ? Project name? portfolio
+# - Deploying... done
+# Production: https://portfolio-rahul-dev.vercel.app</pre>
+    <p>👉 Vercel ka asli magic GitHub connect ke baad hai: har <code>git push</code> pe naya deploy, aur har <b>pull request</b> pe ek preview URL — jisse team change dekh sakti hai merge se pehle. Ye concept Day 29 React ke saath roz use hoga.</p>
+  </div>
+
+  <div class="card"><h3>Demo 7 – Mobile Check: Viewport Meta Missing</h3>
+    <pre class="src">&lt;!-- GALAT — viewport meta nahi hai --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="hi"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Portfolio&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt; ... &lt;/body&gt;
+&lt;/html&gt;
+
+&lt;!-- SAHI --&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</pre>
+    <div class="out">Viewport ke bina (phone pe):
+  page desktop jaisa hi render hota hai, phir zoom-out hota hai
+  → text chhota, pinch-zoom karna padta hai 😖
+
+Viewport ke saath:
+  width=device-width → layout phone ki width pe fit
+  → text readable, Day 10 ka responsive design kaam karta hai ✔️</div>
+    <p>👉 Deploy ke baad <b>phone pe</b> khud check karna pre-deploy checklist ka hissa hai — desktop pe sab sahi dikhta hai, mobile pe yahi bug pakda jaata hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Hosting aur domain mein kya farak?</td><td>Hosting = server jahan files rehti hain (dukaan), domain = uska address (pata)</td></tr>
+      <tr><td>2</td><td>Static site kya hai?</td><td>Jisme server sirf files bhejta hai, saari processing browser mein hoti hai</td></tr>
+      <tr><td>3</td><td>Deploy ke baad changes nahi dikh rahe — kya karoge?</td><td>Hard refresh (Ctrl+Shift+R) — browser cache purani version dikha raha hota hai</td></tr>
+      <tr><td>4</td><td>HTTPS kya hai aur kaun deta hai?</td><td>Encrypted connection (taala 🔒) — GitHub Pages/Netlify/Vercel sab free de dete hain</td></tr>
+      <tr><td>5</td><td><code>index.html</code> itna important kyun?</td><td>Root URL (<code>/</code>) pe server default roop se yahi file dhoondhta hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Debug the Deploy (real situations)</h3>
+    <table>
+      <tr><th style="width:45%">Symptom</th><th>Most likely cause</th></tr>
+      <tr><td>Live site pe sirf plain text, koi design nahi</td><td>CSS ka path galat ya file name ka case galat — console dekho</td></tr>
+      <tr><td>Images toot kar dikh rahi hain (broken icon)</td><td>Image ka relative path galat — folder structure check karo</td></tr>
+      <tr><td>Root URL pe "404 not found"</td><td><code>index.html</code> root mein nahi hai ya naam galat hai</td></tr>
+      <tr><td>Kal wala version dikh raha hai, naya nahi</td><td>Browser cache — hard refresh karo, ya push hua hi nahi — <code>git status</code> dekho</td></tr>
+      <tr><td>Netlify pe "Page not found" har route pe</td><td><code>_redirects</code> file missing (ya SPA ke liye rewrite rule chahiye)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the URL / Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Situation</th><th>Answer</th></tr>
+      <tr><td>GitHub user <code>priya-codes</code>, repo <code>my-site</code>, Pages on</td><td><code>priya-codes.github.io/my-site</code></td></tr>
+      <tr><td>Netlify site renamed to <code>priya-web</code></td><td><code>priya-web.netlify.app</code></td></tr>
+      <tr><td>Browser mein <code>mysite.com</code> kholo (koi file naam nahi)</td><td>Server <code>index.html</code> serve karega</td></tr>
+      <tr><td>Live site pe <code>Style.css</code> link, file <code>style.css</code></td><td>404 — CSS load nahi hoga (case mismatch)</td></tr>
+      <tr><td>Push kiya, site pe purana version</td><td>Browser cache — hard refresh (Ctrl+Shift+R)</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+
+  <div class="card">
+    <h3>Quick Fire — 5 Questions, 10 Marks</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:40%">Question</th><th>Answer</th><th style="width:12%">Marks</th></tr>
+      <tr><td>1</td><td>Hosting, domain, deployment — ek line mein define karo</td><td>Hosting = server jahan site rehti hai; domain = address; deployment = files wahan pahunchane ka process</td><td>2</td></tr>
+      <tr><td>2</td><td>GitHub Pages ka URL pattern batao</td><td><code>username.github.io/repo-name</code></td><td>2</td></tr>
+      <tr><td>3</td><td>Live pe CSS load nahi hui — pehle kya check karoge?</td><td>Console mein file-not-found error + CSS file ka path aur case</td><td>2</td></tr>
+      <tr><td>4</td><td>Continuous deployment ka matlab?</td><td>Git push karte hi hosting platform apne aap naya version live kar deta hai</td><td>2</td></tr>
+      <tr><td>5</td><td>Do platforms ke naam jahan free static hosting milti hai</td><td>GitHub Pages, Netlify (ya Vercel) — koi bhi do</td><td>2</td></tr>
+    </table>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+
+  <div class="card">
+    <ol>
+      <li>Apna Day 25 portfolio <b>GitHub Pages</b> pe live karo aur URL kisi ek dost ko bhejo ki wo mobile pe khole.</li>
+      <li>Wahi portfolio <b>Netlify</b> pe bhi deploy karo aur site ka naam apne naam wala set karo (<code>rahul-portfolio.netlify.app</code> style).</li>
+      <li>Ek custom <code>404.html</code> page banao — style.css use karte hue — aur dono platforms pe test karo.</li>
+      <li>Jaan boojh ke ek case-bug create karo (file <code>App.js</code>, link <code>app.js</code>) aur console ka screenshot lo — phir fix karo.</li>
+      <li><b>Bonus:</b> Apni Day 15 quiz app ko bhi Netlify pe deploy karo, aur portfolio ke projects section mein uska live link add karke re-deploy karo — portfolio se quiz tak clickable link.</li>
+    </ol>
+  </div>
+  <div class="tip">🍬 Homework karte waqt har platform ka URL apne <code>README.md</code> mein likh do — "Live: ..." — recruiters ko dikhane ke liye ye sabse asli proof hai.</div>
+
+  <div class="card">
+    <h3>Homework Solution (Bonus — Teacher Reference)</h3>
+    <pre class="src">&lt;!-- portfolio ke projects section mein quiz ka live link --&gt;
+&lt;section class="projects"&gt;
+  &lt;h2&gt;Mere Projects&lt;/h2&gt;
+  &lt;article class="card"&gt;
+    &lt;h3&gt;Interactive Quiz App&lt;/h3&gt;
+    &lt;p&gt;Day 15 mein banaya — 5 sawaal, score, restart button.&lt;/p&gt;
+    &lt;a href="https://rahul-quiz.netlify.app" target="_blank"&gt;Live Demo ↗&lt;/a&gt;
+    &lt;a href="https://github.com/rahul-dev/quiz-app"&gt;Source Code ↗&lt;/a&gt;
+  &lt;/article&gt;
+&lt;/section&gt;
+
+# phir deploy:
+git add index.html
+git commit -m "Add quiz app live link to projects section"
+git push
+# Netlify auto-deploy: ~30 sec mein live</pre>
+    <p>👉 <code>target="_blank"</code> se link nayi tab mein khulta hai — portfolio pe visitor bhi bina chale jaata, quiz bhi khulta hai. Dono kaam ek saath.</p>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Hosting/domain/deploy ka concept samjha aur note banaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Portfolio GitHub Pages pe live kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Path bug aur case bug dono khud debug kiye</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Netlify pe drag &amp; drop deploy kiya aur site rename ki</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Custom 404 page banaya aur test kiya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Vercel connect karke auto-deploy dekha</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Live hone ka moment celebrate karwao — phone nikalwa ke apni hi site kholwao. Ye emotional anchor poore course ka sabse yaadgar moment hota hai.</div>
+  <div class="tip"><b>2.</b> Debugging demos ulta chalao — pehle tooto hua dikhao, phir theek karo. "Kaam karta hua" se "kaise tootta hai" zyada seekh deta hai.</div>
+  <div class="tip"><b>3.</b> Students ghadi bhar deploy result ka wait karte ghabra jaate hain — pehle hi bolo: "first deploy 1–2 minute leta hai, refresh karte raho, panic nahi."</div>
+  <div class="tip"><b>4.</b> Case-sensitivity wala point India mein especially zaroori hai — Windows users ko kabhi pata nahi chalta ki unka code sirf unke laptop pe chalta hai. Ye demo skip mat karna.</div>
+  <div class="tip"><b>5.</b> Custom domain abhi mat kharidwao — bas concept batao. Paise wala step Day 30 ke career discussion mein aayega.</div>
+
+  <h2 class="sec">🎓 Aakhri Baat</h2>
+  <div class="speak">"Aaj se tum 'website banane wale' se 'website publish karne wale' ban gaye. Ye chhota sa farak bahut bada hai — kyunki duniya sirf wahi dekhti hai jo live hai. Tumhara ab ek URL hai jo resume mein ja sakta hai, LinkedIn pe lag sakta hai, interview mein dikha sakte ho. Kal hum is workflow ko modern banayenge — Tailwind CSS ke saath, jahan styling classes mein likhi jaati hai. Wahan tak pahunchne ke liye aaj ki hosting foundation wahi base hai. Push karo, live dekho, repeat. 🚀"</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day26.html"><span class="dir">← PREV</span>Day 26: Git &amp; GitHub for Web Developers</a>
+    <a href="day28.html"><span class="dir">NEXT →</span>Day 28: Tailwind CSS Introduction — Utility-First Workflow</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d27-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

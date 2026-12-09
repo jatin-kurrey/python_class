@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 18 — Collections — HashMap, HashSet aur Map Interface | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day18.html">Day 18</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 18 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 18</div>
+    <h1>Collections — HashMap, HashSet aur Map Interface 🔑</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍💻 Intermediate</span>
+      <span class="chip">🎯 Key-value data master karna</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap List + Map ki zaroorat kyu?</td><td>Discussion</td></tr>
+    <tr><td>10–15 min</td><td>Map vs Collection — Map alag kyu hai?</td><td>Board diagram</td></tr>
+    <tr><td>15–35 min</td><td>HashMap — put, get, containsKey, remove</td><td>Live coding</td></tr>
+    <tr><td>35–50 min</td><td>Map pe loop — keySet, values, entrySet</td><td>Board + Code</td></tr>
+    <tr><td>50–65 min</td><td>HashSet — duplicates ka khel</td><td>Live coding</td></tr>
+    <tr><td>65–80 min</td><td>Real program: word frequency counter</td><td>Student practice</td></tr>
+    <tr><td>80–85 min</td><td>Student Test</td><td>Written test</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Map ki zaroorat — Dictionary Analogy 📖</h3>
+    <div class="speak">"Socho tumhe English-Hindi dictionary chahiye. List mein tum likhte: index 0 pe 'apple', index 1 pe 'aam'... par koi dictionary aise nahi chalti! Dictionary mein hum <b>shabd se meaning</b> dhoondte hain. Map wahi dictionary hai — har value ke saath uski <b>key</b> judi hoti hai. Key do, value turant milegi. Index yaad rakhne ki zaroorat hi nahi."</div>
+    <p>Real examples pooch ke nikalwao: roll number → student, Aadhaar number → naam, word → meaning, product ID → price. Har jagah "se kya" ka jodi hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Map, Collection family ka member kyu nahi? 🧩</h3>
+    <div class="speak">"Ye interview ka classic sawal hai. Collection family mein har cheez <b>ek-ek element</b> rakhti hai. Map <b>jodi (pair)</b> rakhta hai — key aur value. Ek element vs do elements ka jodi — isliye Map ka alag hierarchy hai. Map bhi java.util mein hi hai, par Collection interface extend nahi karta."</div>
+    <p>Board pe do alag trees banao: Collection → List/Set, aur alag se Map → HashMap. Do parivaar, ek hi ghar (java.util package).</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: HashMap — Locker Room Analogy 🔐</h3>
+    <div class="speak">"Gym ka locker room socho. Har locker ka ek number hai, andar bag hai. Tum number (key) batao, bag (value) mil jayega — bina saare lockers khole. <code>put(key, value)</code> = bag locker mein rakho. <code>get(key)</code> = number se bag nikalo. Ek number pe sirf ek bag — dobara wahi number use kiya to purana bag replace ho jayega."</div>
+    <p><b>Replace wala point emphasize karo</b> — Demo 1 mein dikhao: <code>put("Rahul", 88)</code> ne purani value 85 ko uda diya. Map mein <b>duplicate keys kabhi nahi</b>, values duplicate ho sakti hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Map pe loop — Teen Raaste 🛤️</h3>
+    <div class="speak">"Map pe seedha for-each nahi chalta kyunki Map mein 'elements' ek cheez nahi, jodi hai. Teen tarike hain: <b>keySet()</b> — sirf keys ki list, phir har key se value nikalo. <b>values()</b> — sirf values. Aur <b>entrySet()</b> — poori jodi ek saath, ye sabse professional tarika hai."</div>
+    <p>EntrySet ko "waiter jo plate aur glass dono ek saath laata hai" bolo — ek hi visit mein key aur value dono mil jaate hain, dobara get() call karne ki zaroorat nahi.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: HashSet — Duplicate Gate Analogy 🚪</h3>
+    <div class="speak">"Event ke gate pe guard khada hai: jo naam list mein pehle se hai, wo andar nahi jayega — chupchap wapas bhej diya jayega. HashSet wahi guard hai. <code>add()</code> call karo: pehli baar <code>true</code> milega (entry mili), dobara same value do to <code>false</code> (entry denied). Isliye HashSet duplicates ka ilaaj hai — aur kal homework wale duplicate problem ka asli solution yahi hai!"</div>
+    <p>Day 17 ke homework se connect karo — duplicates hatane ke liye humne loop + contains() likha tha. HashSet mein ek line ka kaam. Ye "wow" connect zaroor karo.</p>
+    <div class="tip">🍬 HashSet order guarantee nahi karta — output mein elements kisi bhi order mein aa sakte hain. Print karke dikhao aur bolo "dekha, order alag hai — Set ki guarantee sirf uniqueness hai, order nahi".</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: HashMap ki Speed — Magic ya Math? ⚡</h3>
+    <div class="speak">"HashMap itna fast kaise hai? Andar ek <b>hash function</b> hota hai — key ka ek maths se number nikalta hai, aur wahi number usko kis bucket mein rakhna hai ye tay karta hai. Jaise library mein book ka code hota hai — code dekho, seedha wahi shelf. Isliye get() aur put() almost <b>O(1)</b> — constant time. Detail agle DSA classes mein, aaj bas itna: HashMap = fast lookup ka king."</div>
+    <div class="warn">⚠️ HashMap mein <code>null</code> key ek baar allowed hai, par interview mein bolna hai ki "HashMap is not thread-safe; Hashtable is the older synchronized version" — ye bhi bata dena.</div>
+  </div>
+
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Map:</b> An object that stores data as key-value pairs; each key is unique, values may repeat.</li>
+      <li><b>HashMap:</b> A hash-table based implementation of Map — fast lookup using hashing.</li>
+      <li><b>Set:</b> A collection that stores unique elements only — no duplicates.</li>
+      <li><b>HashSet:</b> A hash-table based implementation of Set.</li>
+      <li><b>Hashing:</b> Converting a key into a number (hash code) that decides its storage bucket.</li>
+      <li><b>Entry:</b> Map ki ek key-value jodi — <code>Map.Entry&lt;K, V&gt;</code>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. HashMap Methods Table</h3>
+    <table>
+      <tr><th>Method</th><th>Kya karta hai</th><th>Example</th></tr>
+      <tr><td><code>put(k, v)</code></td><td>Key-value jodi add / existing key overwrite</td><td><code>map.put("Rahul", 85)</code></td></tr>
+      <tr><td><code>get(k)</code></td><td>Key se value nikalta hai</td><td><code>map.get("Rahul")</code></td></tr>
+      <tr><td><code>containsKey(k)</code></td><td>Key hai ya nahi (boolean)</td><td><code>map.containsKey("Rahul")</code></td></tr>
+      <tr><td><code>containsValue(v)</code></td><td>Value hai ya nahi (boolean)</td><td><code>map.containsValue(85)</code></td></tr>
+      <tr><td><code>remove(k)</code></td><td>Key ki poori jodi hatata hai</td><td><code>map.remove("Rahul")</code></td></tr>
+      <tr><td><code>size()</code></td><td>Jodiyon ki ginti</td><td><code>map.size()</code></td></tr>
+      <tr><td><code>keySet()</code></td><td>Saari keys ka Set</td><td><code>map.keySet()</code></td></tr>
+      <tr><td><code>values()</code></td><td>Saari values ka Collection</td><td><code>map.values()</code></td></tr>
+      <tr><td><code>entrySet()</code></td><td>Saari jodiyon ka Set</td><td><code>map.entrySet()</code></td></tr>
+      <tr><td><code>getOrDefault(k, def)</code></td><td>Key na ho to default value</td><td><code>map.getOrDefault("X", 0)</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. List vs Set vs Map — Kab Kya Use Karein</h3>
+    <table>
+      <tr><th>Need</th><th>Use karo</th><th>Example</th></tr>
+      <tr><td>Order mein list, duplicates theek hain</td><td><code>ArrayList</code></td><td>Students ki attendance list</td></tr>
+      <tr><td>Sirf unique values chahiye</td><td><code>HashSet</code></td><td>Unique email IDs, voter list</td></tr>
+      <tr><td>Key se value dhoondhna hai</td><td><code>HashMap</code></td><td>Roll number → marks, word → meaning</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Syntax Cheat Sheet</h3>
+    <pre class="src">import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+
+HashMap&lt;String, Integer&gt; map = new HashMap&lt;&gt;();
+HashSet&lt;String&gt; set = new HashSet&lt;&gt;();
+
+for (String key : map.keySet()) { }                          // keys se
+for (Map.Entry&lt;String, Integer&gt; e : map.entrySet()) {        // jodi se
+    e.getKey();   e.getValue();
+}
+map.put(k, map.getOrDefault(k, 0) + 1);                      // counting idiom</pre>
+  </div>
+
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — har demo compile karke dikhao:</p>
+
+  <div class="card"><h3>Demo 1 – HashMap Basics: put, get, containsKey, Overwrite</h3>
+    <pre class="src">import java.util.HashMap;
+
+public class MarksMap {
+    public static void main(String[] args) {
+        HashMap&lt;String, Integer&gt; marks = new HashMap&lt;&gt;();
+        marks.put("Rahul", 85);
+        marks.put("Priya", 92);
+        marks.put("Amit", 78);
+        System.out.println("Map: " + marks);
+        System.out.println("Priya ke marks: " + marks.get("Priya"));
+        System.out.println("Rahul hai? " + marks.containsKey("Rahul"));
+        marks.put("Rahul", 88);   // same key = overwrite
+        System.out.println("Updated: " + marks);
+        System.out.println("Size: " + marks.size());
+    }
+}</pre>
+    <div class="out">Map: {Rahul=85, Priya=92, Amit=78}<br>Priya ke marks: 92<br>Rahul hai? true<br>Updated: {Rahul=88, Priya=92, Amit=78}<br>Size: 3</div>
+    <p><b>Rok ke dikhao:</b> size 3 hi raha jab Rahul ki value badli — kyunki key overwrite hui, nayi entry nahi bani. Ye HashMap ka sabse important rule hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Map pe Loop: keySet aur entrySet</h3>
+    <pre class="src">import java.util.HashMap;
+import java.util.Map;
+
+public class CapitalsMap {
+    public static void main(String[] args) {
+        HashMap&lt;String, String&gt; capital = new HashMap&lt;&gt;();
+        capital.put("India", "New Delhi");
+        capital.put("Japan", "Tokyo");
+        capital.put("France", "Paris");
+        for (String country : capital.keySet()) {
+            System.out.println(country + " -&gt; " + capital.get(country));
+        }
+        for (Map.Entry&lt;String, String&gt; e : capital.entrySet()) {
+            System.out.println(e.getKey() + " ka capital: " + e.getValue());
+        }
+    }
+}</pre>
+    <div class="out">Japan -&gt; Tokyo<br>France -&gt; Paris<br>India -&gt; New Delhi<br>Japan ka capital: Tokyo<br>France ka capital: Paris<br>India ka capital: New Delhi</div>
+    <p><b>Yaad dilao:</b> Output ka order India-Japan-France jaisa dalne wala nahi hai — HashMap apne hash buckets ke hisaab se iterate karta hai. Order chahiye to <code>LinkedHashMap</code> ya <code>TreeMap</code> use hota hai (mention kar do, detail baad mein).</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – HashSet: Duplicate Gate</h3>
+    <pre class="src">import java.util.HashSet;
+
+public class EmailGate {
+    public static void main(String[] args) {
+        HashSet&lt;String&gt; emails = new HashSet&lt;&gt;();
+        System.out.println("Add a: " + emails.add("a@gmail.com"));
+        System.out.println("Add b: " + emails.add("b@gmail.com"));
+        System.out.println("Add a again: " + emails.add("a@gmail.com"));
+        System.out.println("Size: " + emails.size());
+        System.out.println("b@gmail.com hai? " + emails.contains("b@gmail.com"));
+        emails.remove("b@gmail.com");
+        System.out.println("Ab bhi a hai? " + emails.contains("a@gmail.com"));
+    }
+}</pre>
+    <div class="out">Add a: true<br>Add b: true<br>Add a again: false<br>Size: 2<br>b@gmail.com hai? true<br>Ab bhi a hai? true</div>
+    <p><b>WOW point:</b> teen add() calls, par size sirf 2. Teeji add ne <code>false</code> return kiya — guard ne entry rok di. Ye Day 17 ke duplicate-removal homework ka asli one-line solution hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Word Frequency Counter (aaj ka WOW moment) 🤯</h3>
+    <pre class="src">import java.util.HashMap;
+
+public class WordCount {
+    public static void main(String[] args) {
+        String sentence = "java is fun and java is powerful";
+        String[] words = sentence.split(" ");
+        HashMap&lt;String, Integer&gt; count = new HashMap&lt;&gt;();
+        for (String w : words) {
+            if (count.containsKey(w)) {
+                count.put(w, count.get(w) + 1);
+            } else {
+                count.put(w, 1);
+            }
+        }
+        System.out.println(count);
+    }
+}</pre>
+    <div class="out">{java=2, powerful=1, and=1, is=2, fun=1}</div>
+    <p><b>Samjhao:</b> ye pattern har jagah chalta hai — vote counting, inventory, likes counting. <code>containsKey</code> se pehle check, phir increment. Ek line ka shortcut bhi hai: <code>count.put(w, count.getOrDefault(w, 0) + 1);</code> — ye board pe zaroor likho.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Grade Calculator with Map</h3>
+    <pre class="src">import java.util.HashMap;
+
+public class GradeCard {
+    public static void main(String[] args) {
+        HashMap&lt;String, Integer&gt; marks = new HashMap&lt;&gt;();
+        marks.put("Rahul", 85);
+        marks.put("Priya", 92);
+        marks.put("Amit", 41);
+        for (String name : marks.keySet()) {
+            int m = marks.get(name);
+            String grade = (m &gt;= 90) ? "A" : (m &gt;= 75) ? "B" : (m &gt;= 40) ? "C" : "F";
+            System.out.println(name + " -&gt; " + m + " -&gt; Grade " + grade);
+        }
+    }
+}</pre>
+    <div class="out">Rahul -&gt; 85 -&gt; Grade B<br>Priya -&gt; 92 -&gt; Grade A<br>Amit -&gt; 41 -&gt; Grade C</div>
+    <div class="tip">🍬 Ye poora Day 4 (conditionals) + Day 17 (collections) + Day 18 (map) ka combo hai — students ko bolo ki kitne din ka gyan ek program mein jod gaya.</div>
+  </div>
+
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Map duplicates keys allow karta hai?</td><td>Nahi — same key dobara put() karne pe purani value overwrite hoti hai</td></tr>
+      <tr><td>2</td><td>Map Collection interface extend karta hai?</td><td>Nahi — Map ki alag hierarchy hai</td></tr>
+      <tr><td>3</td><td>HashMap mein order guaranteed hai?</td><td>Nahi — iteration order keys ke hash pe depend karta hai</td></tr>
+      <tr><td>4</td><td>HashSet.add() ka return type kya hai?</td><td>boolean — true agar add hua, false agar pehle se tha</td></tr>
+      <tr><td>5</td><td>keySet, values, entrySet mein kya farak?</td><td>keySet = sirf keys, values = sirf values, entrySet = poori jodi</td></tr>
+      <tr><td>6</td><td>Non-existing key pe get() kya deta hai?</td><td><code>null</code> (exception nahi)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:50%">Code</th><th>Answer</th></tr>
+      <tr><td><code>map.put("a", 1); map.put("a", 2); map.size();</code></td><td><code>1</code> — key overwrite hui</td></tr>
+      <tr><td><code>map.get("missing")</code></td><td><code>null</code></td></tr>
+      <tr><td><code>set.add("x"); set.add("x"); set.size();</code></td><td><code>1</code></td></tr>
+      <tr><td><code>map.getOrDefault("missing", 0)</code></td><td><code>0</code></td></tr>
+      <tr><td><code>map.remove("a")</code> ke baad <code>map.containsKey("a")</code></td><td><code>false</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>HashMap&lt;int, String&gt; m;</code></td><td>Wrapper class — <code>HashMap&lt;Integer, String&gt;</code></td></tr>
+      <tr><td><code>map.get("x").length()</code> jab "x" na ho</td><td>NullPointerException — pehle <code>containsKey</code> ya <code>getOrDefault</code> use karo</td></tr>
+      <tr><td><code>for (String k : map)</code></td><td>Map directly iterable nahi — <code>map.keySet()</code> ya <code>entrySet()</code> lagao</td></tr>
+      <tr><td><code>Map.Entry</code> ke liye import na hona</td><td><code>import java.util.Map;</code> add karo</td></tr>
+    </table>
+  </div>
+
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 18 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a Map?</td><td>An object that stores key-value pairs, where keys are unique and values can be duplicated.</td></tr>
+      <tr><td>2</td><td>Why doesn't Map extend Collection?</td><td>Collection stores single elements; Map stores pairs (key + value), so it has its own hierarchy.</td></tr>
+      <tr><td>3</td><td>How does HashMap achieve fast lookup?</td><td>It uses hashing — the key's hash code decides the bucket, so get/put take nearly constant time.</td></tr>
+      <tr><td>4</td><td>HashSet kya guarantee deta hai?</td><td>Uniqueness — no duplicate elements; order ki guarantee nahi deta.</td></tr>
+      <tr><td>5</td><td>entrySet() ka fayda kya hai?</td><td>Ek hi iteration mein key aur value dono milte hain — extra get() call nahi lagta.</td></tr>
+      <tr><td>6</td><td>getOrDefault kab use karte hain?</td><td>Jab key missing hone pe default value chahiye — counting loops mein bahut common.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Question — Solution</h3>
+    <pre class="src">import java.util.HashMap;
+import java.util.Scanner;
+
+public class PhoneBook {
+    public static void main(String[] args) {
+        HashMap&lt;String, String&gt; phone = new HashMap&lt;&gt;();
+        phone.put("Amit", "9876543210");
+        phone.put("Priya", "9123456780");
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Kiska number chahiye? ");
+        String name = sc.nextLine();
+        if (phone.containsKey(name)) {
+            System.out.println(name + " ka number: " + phone.get(name));
+        } else {
+            System.out.println(name + " phonebook mein nahi hai.");
+        }
+    }
+}</pre>
+    <p>Input <code>Priya</code> → Output: <code>Priya ka number: 9123456780</code></p>
+  </div>
+
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>5 students ke roll number (key) aur naam (value) ka HashMap banao — kisi ek roll number se naam nikalo.</li>
+      <li>Ek HashSet mein apne 5 favourite movies daalo aur ek duplicate add karke return value print karo.</li>
+      <li>HashMap se ek <b>inventory</b> banao: item → quantity. Ek item ki quantity badhao aur poora map print karo.</li>
+      <li>Ek sentence lo aur batao usme kitne <b>unique words</b> hain (HashSet ka use karo).</li>
+      <li><b>Bonus (challenging):</b> Character frequency counter likho — "hello" ka output <code>{e=1, h=1, l=2, o=1}</code> jaisa ho. Hint: <code>charAt()</code> aur <code>getOrDefault()</code>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">// Bonus: Character frequency
+import java.util.HashMap;
+
+public class CharCount {
+    public static void main(String[] args) {
+        String word = "hello";
+        HashMap&lt;Character, Integer&gt; count = new HashMap&lt;&gt;();
+        for (int i = 0; i &lt; word.length(); i++) {
+            char ch = word.charAt(i);
+            count.put(ch, count.getOrDefault(ch, 0) + 1);
+        }
+        System.out.println(count);
+    }
+}</pre>
+    <div class="out">{e=1, h=1, l=2, o=1}</div>
+    <p>Yaad dilao: order hash pe depend karta hai, har student ke machine pe same dikhe — ye hi guarantee nahi hai. Ginti sahi honi chahiye, order nahi.</p>
+  </div>
+
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>HashMap ka put/get/containsKey demo khud likha</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Overwrite wala rule demo karke samjhaya (same key)</span></label>
+    <label><input type="checkbox" data-id="c3"><span>keySet, values aur entrySet — teeno loop karwaye</span></label>
+    <label><input type="checkbox" data-id="c4"><span>HashSet ke duplicate gate ka demo karwaya (true/false return)</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Word frequency counter class mein banwaya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>getOrDefault() ka shortcut board pe likhwaya</span></label>
+
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day17.html"><span class="dir">← PREV</span>Day 17: Collections — ArrayList, LinkedList</a>
+    <a href="day19.html"><span class="dir">NEXT →</span>Day 19: Generics Introduction</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d18-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 57 — collections Module — Counter, defaultdict, deque, namedtuple | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day57.html">Day 57</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 57 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 57</div>
+    <h1>collections Module — Counter, defaultdict, deque, namedtuple 🧰</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🧑‍💻 Advanced</span>
+      <span class="chip">🎯 4 ready-made containers, real problems</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Standard library kya hai + collections ka intro</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td><code>Counter</code> — counting, most_common, arithmetic</td><td>Live coding</td></tr>
+    <tr><td>25–40 min</td><td><code>defaultdict</code> — grouping without KeyError</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td><code>deque</code> — queue operations, rotate, maxlen</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td><code>namedtuple</code> — readable records</td><td>Board + Code</td></tr>
+    <tr><td>70–85 min</td><td>Mini task: word frequency + voting system</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Standard library — free toolbox 🧰</h3>
+    <div class="speak">"Python install karte hi tumhare paas ek toolbox aa jata hai — batteries included. <code>collections</code> us toolbox ka ek drawer hai jisme <b>special containers</b> hain. Tumne ab tak list, dict, set, tuple use kiye — ye chaaron kaam karte hain, par kuch problems ke liye unme jhanjhat hai. Collections ke containers wo jhanjhat khatam karte hain."</div>
+    <p><b>Ek line mein har tool:</b> <code>Counter</code> = ginne wala, <code>defaultdict</code> = khud default banane wala dict, <code>deque</code> = dono taraf se fast line, <code>namedtuple</code> = naam wale tuple fields.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Counter — Mohalla election wala 🗳️</h3>
+    <div class="speak">"Socho mohalle mein voting hai aur tumhare paas ek diary hai. Har vote aate hi tum naam ke aage tally lagate ho. Bas — ye hi <code>Counter</code> hai. Tum dict banate, <code>if name in counts</code> check karte, phir badhate — Counter ye teen steps ek line mein karta hai. Aur <code>most_common()</code> toh result sheet bhi de deta hai."</div>
+    <p><b>Board pe purana tareeka likho:</b></p>
+    <pre class="src">counts = {}
+for word in words:
+    if word in counts:
+        counts[word] += 1
+    else:
+        counts[word] = 1</pre>
+    <p>👉 Phir likho: <code>counts = Counter(words)</code> — done. Ye "wow" moment hai.</p>
+    <div class="tip">💡 Missing key pe Counter <code>0</code> deta hai, KeyError nahi — interview favourite detail.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: defaultdict — receptionist jo khud room banata hai 🏨</h3>
+    <div class="speak">"Hotel reception socho. Guest aata hai 'Amit' — agar Amit ka kamra book nahi hai toh normal dict bolta hai: 'KeyError! Aisa koi guest nahi.' defaultdict wala receptionist bolta hai: 'Koi baat nahi, main abhi ek khali kamra bana deta hoon, aap baith jao.' Matlab missing key pe wo <b>factory se naya value bana</b> deta hai."</div>
+    <p><code>defaultdict(list)</code> = har nayi key ke liye khali list. <code>defaultdict(int)</code> = har nayi key ke liye <code>0</code>. Grouping problems (students by class, words by length, edges by node) isse 2 line mein ho jati hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: deque — dono taraf khulne wali line 🚪</h3>
+    <div class="speak">"List ek aisi railgadi hai jisse sirf aage se bogey jod sakte ho — peeche se jodne pe poori train aage khiskani padti hai. <code>list.pop(0)</code> bhi aisa hi hai: pehla element nikalo toh baaki sab ek-ek jagah aage khisak te hain — O(n) kaam. <code>deque</code> (pronounce: 'deck') dono taraf se khulne wali dibba hai — <code>appendleft</code>, <code>popleft</code> sab O(1). Queue, sliding window, BFS — sab yahi chahte hain."</div>
+    <p><b>Bonus:</b> <code>maxlen</code> do toh deque <b>khud purani entries feink</b> deta hai — perfect for "last N requests" jaise logs.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: namedtuple — ID card wala tuple 🪪</h3>
+    <div class="speak">"Plain tuple mein <code>p[0]</code>, <code>p[1]</code> likhte ho — do din baad khud ko poochoge: ye 0 kya tha, x tha ya y? <code>namedtuple</code> tuple ko <b>ID card</b> de deta hai — har field ka naam. <code>p.x</code>, <code>p.y</code> likho. Memory mein wahi lightweight tuple hai, par code readable ho gaya. Dataclass ka purana, halka bhai samjho."</div>
+    <p><b>Use kab karein:</b> jab chhota, immutable record chahiye — Point, Color, Transaction row, API response ka chhota hissa.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Import Line (ek hi kaafi)</h3>
+    <pre class="src">from collections import Counter, defaultdict, deque, namedtuple</pre>
+    <p>Ye chaaron standard library ke hain — koi pip install nahi chahiye.</p>
+  </div>
+
+  <div class="card">
+    <h3>B. Four Tools Cheat Sheet</h3>
+    <table>
+      <tr><th>Tool</th><th>Kya hai</th><th>Classic use case</th></tr>
+      <tr><td><code>Counter</code></td><td>Dict subclass jo elements ginta hai</td><td>Word frequency, votes, most_common</td></tr>
+      <tr><td><code>defaultdict</code></td><td>Dict jo missing key pe default banata hai</td><td>Grouping: name → marks list</td></tr>
+      <tr><td><code>deque</code></td><td>Doubly-ended queue, dono taraf O(1)</td><td>Queue, BFS, sliding window, last-N log</td></tr>
+      <tr><td><code>namedtuple</code></td><td>Tuple with named fields</td><td>Point, Color, chhote records</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. list vs deque Performance (Board Diagram)</h3>
+    <table>
+      <tr><th>Operation</th><th>list</th><th>deque</th></tr>
+      <tr><td>End pe add/remove (<code>append</code>/<code>pop</code>)</td><td>O(1)</td><td>O(1)</td></tr>
+      <tr><td>Start pe add/remove (<code>insert(0)</code>/<code>pop(0)</code>)</td><td>O(n) — sab elements khisak te hain</td><td>O(1) — <code>appendleft</code>/<code>popleft</code></td></tr>
+      <tr><td>Beech mein access (<code>x[500]</code>)</td><td>O(1)</td><td>O(n) — yahan list jeet-ti hai</td></tr>
+    </table>
+    <p>Rule yaad rakho: <b>queue behavior chahiye toh deque, random access chahiye toh list.</b></p>
+  </div>
+
+  <div class="card">
+    <h3>E. Kab Kaunsa Tool — Decision Guide</h3>
+    <ol>
+      <li>"Kitni baar aaya?" ya "top K elements?" → <b>Counter</b></li>
+      <li>"Ek key ke andar list/dict/set jodna hai" (grouping) → <b>defaultdict</b></li>
+      <li>"Dono taraf se add/remove" ya "last N items" → <b>deque</b></li>
+      <li>"Chhota, naam-wala, immutable record" → <b>namedtuple</b></li>
+      <li>Inme se kuch bhi nahi → plain <code>list</code> / <code>dict</code> / <code>set</code> hi theek hai</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>D. namedtuple Quick Syntax</h3>
+    <pre class="src">Point = namedtuple("Point", ["x", "y"])
+p = Point(3, 4)
+p.x            # field by name
+p._fields      # ('x', 'y')
+p._replace(y=10)   # naya Point (original immutable rehta hai)
+p._asdict()    # {'x': 3, 'y': 4}</pre>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — outputs real hain:</p>
+
+  <div class="card"><h3>Demo 1 – Counter: voting app</h3>
+    <pre class="src">from collections import Counter
+
+votes = "pizza burger pasta pizza burger pizza"
+counts = Counter(votes.split())
+print(counts)
+print(counts.most_common(2))
+print(counts["pizza"])
+print(counts["dosa"])    # missing key — kya hoga?</pre>
+    <div class="out">Counter({'pizza': 3, 'burger': 2, 'pasta': 1})<br>[('pizza', 3), ('burger', 2)]<br>3<br>0</div>
+    <p>👉 Normal dict pe <code>counts["dosa"]</code> <b>KeyError</b> deta; Counter <code>0</code> deta hai. <code>most_common(2)</code> top-2 result sheet hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Counter arithmetic: do din ki sales</h3>
+    <pre class="src">from collections import Counter
+
+mon = Counter({"tea": 3, "coffee": 2})
+tue = Counter({"tea": 1, "coffee": 4, "juice": 2})
+
+total = mon + tue
+print(total)
+diff = tue - mon          # Tuesday mein Monday se zyada kya bikaa?
+print(diff)
+print(list(total.elements()))</pre>
+    <div class="out">Counter({'coffee': 6, 'tea': 4, 'juice': 2})<br>Counter({'coffee': 2, 'juice': 2})<br>['tea', 'tea', 'tea', 'tea', 'coffee', 'coffee', 'coffee', 'coffee', 'coffee', 'coffee', 'juice', 'juice']</div>
+    <p>👉 Counters jod-saghat ho sakte hain — <code>+</code> totals, <code>-</code> sirf positive differences rakhta hai. <code>elements()</code> har item ko uski count jitni baar deta hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – defaultdict: grouping</h3>
+    <pre class="src">from collections import defaultdict
+
+students = [("Amit", 85), ("Priya", 92), ("Amit", 78),
+            ("Neha", 88), ("Priya", 95)]
+
+marks = defaultdict(list)
+for name, mark in students:
+    marks[name].append(mark)
+
+print(dict(marks))
+print(marks["Rahul"])    # missing key — kya hoga?</pre>
+    <div class="out">{'Amit': [85, 78], 'Priya': [92, 95], 'Neha': [88]}<br>[]</div>
+    <p>👉 <code>marks["Rahul"].append(...)</code> likhne pe normal dict crash ho jata — defaultdict ne khud khali list bana di. Yaad rakho: ye access <b>nayi key bana deta hai</b>, isliye sirf jab yahi chahiye tab use karo.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – deque: ticket line</h3>
+    <pre class="src">from collections import deque
+
+line = deque(["Amit", "Priya", "Neha"], maxlen=5)
+line.append("Rahul")        # peeche khada
+line.appendleft("VIP")      # aage ghusa (VIP hai 😄)
+print(line)
+
+line.pop()                  # peeche se nikala
+line.popleft()              # aage se nikala
+print(line)
+
+line.rotate(1)              # sab ek kadam aage
+print(line)</pre>
+    <div class="out">deque(['VIP', 'Amit', 'Priya', 'Neha', 'Rahul'], maxlen=5)<br>deque(['Amit', 'Priya', 'Neha'], maxlen=5)<br>deque(['Neha', 'Amit', 'Priya'], maxlen=5)</div>
+    <p>👉 Dono taraf se add/remove O(1). <code>rotate(1)</code> ne aakhri bande ko aage daal diya. <code>maxlen=5</code> hota toh 6th element aane pe sabse purana khud nikal jata.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – namedtuple: Point record</h3>
+    <pre class="src">from collections import namedtuple
+
+Point = namedtuple("Point", ["x", "y"])
+p = Point(3, 4)
+
+print(p.x + p.y)        # field by naam
+print(p)                # readable print
+print(p._fields)
+q = p._replace(y=10)    # naya Point banta hai
+print(q)
+print(p._asdict())</pre>
+    <div class="out">7<br>Point(x=3, y=4)<br>('x', 'y')<br>Point(x=3, y=10)<br>{'x': 3, 'y': 4}</div>
+    <p>👉 <code>p</code> wahi hi raha — namedtuple immutable hai, <code>_replace</code> naya banata hai. Print output khud documentation jaisa hai: <code>Point(x=3, y=4)</code>.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Counter missing key pe kya deta hai?</td><td><code>0</code> — KeyError nahi aata</td></tr>
+      <tr><td>2</td><td>defaultdict aur normal dict mein core difference?</td><td>Missing key pe defaultdict factory se default value banata hai; normal dict KeyError deta hai</td></tr>
+      <tr><td>3</td><td><code>list.pop(0)</code> slow kyu hai?</td><td>Pehla element hatane pe baaki sab elements aage shift hote hain — O(n)</td></tr>
+      <tr><td>4</td><td>deque <code>maxlen</code> ka fayda?</td><td>Fixed size — nayi entries aane pe purani khud drop ho jati hain (last-N pattern)</td></tr>
+      <tr><td>5</td><td>namedtuple ko list se compare karke kyu likha?</td><td>Fields naam se access hote hain — readable; aur immutable, hashable bhi ho sakta hai</td></tr>
+      <tr><td>6</td><td><code>Counter(a) - Counter(b)</code> mein negative counts?</td><td>Nahi — subtraction sirf positive results rakhta hai, baaki keys gayab</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:50%">Code</th><th>Answer</th></tr>
+      <tr><td><code>Counter("aabbc")</code></td><td><code>Counter({'a': 2, 'b': 2, 'c': 1})</code></td></tr>
+      <tr><td><code>Counter("aabbc").most_common(1)</code></td><td><code>[('a', 2)]</code></td></tr>
+      <tr><td><code>d = defaultdict(int)</code> → <code>d["x"] += 1</code> → <code>d["x"]</code></td><td><code>1</code> (pehle auto 0, phir +1)</td></tr>
+      <tr><td><code>deque([1,2,3])</code> → <code>rotate(-1)</code></td><td><code>deque([2, 3, 1])</code> (ulta ghoomta hai)</td></tr>
+      <tr><td><code>p = Point(1, 2)</code> → <code>p[0]</code></td><td><code>1</code> — tuple indexing abhi bhi chalti hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error / Output</h3>
+    <table>
+      <tr><th style="width:48%">Code</th><th>Error / Explanation</th></tr>
+      <tr><td><code>c = Counter()</code> → <code>c["x"]</code></td><td><code>0</code> — error nahi, missing key ka count zero hota hai</td></tr>
+      <tr><td><code>lst = [1,2,3]</code> → <code>lst.pop(0)</code> baar-baar</td><td>Sahi chalta hai par slow — O(n) shift; queue ke liye <code>deque</code> use karo</td></tr>
+      <tr><td><code>d = defaultdict(list)</code> → <code>"x" in d</code></td><td><code>False</code> — <code>in</code> check key nahi banata; sirf <code>d["x"]</code> access banata hai</td></tr>
+      <tr><td><code>p = Point(3, 4)</code> → <code>p.y = 10</code></td><td><code>AttributeError</code> — namedtuple immutable hai; <code>p._replace(y=10)</code> use karo</td></tr>
+      <tr><td><code>dq = deque([1,2,3], maxlen=3)</code> → <code>dq.append(4)</code></td><td><code>deque([2, 3, 4])</code> — 1 khud drop hua, error nahi aaya</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 57 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:38%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>Counter kya hai aur kis problem ke liye hai?</td><td>Dict subclass jo iterable ke elements ki count rakhta hai — frequency/most-common problems ke liye.</td></tr>
+      <tr><td>2</td><td>defaultdict(list) ka matlab?</td><td>Missing key access pe automatically khali list ban jati hai — grouping code 2 line ho jata hai.</td></tr>
+      <tr><td>3</td><td>deque kis operation mein list se fast hai?</td><td>Start (left) side pe add/remove — O(1) vs list ka O(n) shift.</td></tr>
+      <tr><td>4</td><td>namedtuple ki 2 advantages?</td><td>Fields naam se access hote hain (readable) aur object immutable lightweight record banta hai.</td></tr>
+      <tr><td>5</td><td>Kab plain dict hi use karna chahiye defaultdict ki jagah?</td><td>Jab missing key ka hona hi error/bug ho — defaultdict missing keys ko chhupa deta hai, jo kabhi debug mushkil bana sakta hai.</td></tr>
+    </table>
+    <p><b>Marks: 5 × 2 = 10</b></p>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek paragraph string lo aur <code>Counter</code> se top 3 frequent words print karo (case-insensitive).</li>
+      <li><code>defaultdict</code> se words ko unki <b>length</b> ke hisaab se group karo: <code>{4: ['python', 'code'], ...}</code> jaisa dict.</li>
+      <li><code>deque(maxlen=3)</code> banao aur 1 se 6 tak numbers append karo — final state predict karke phir verify karo.</li>
+      <li><code>namedtuple</code> <code>Student</code> banao (name, roll, marks) — 3 students banao, unhe marks se sort karke print karo.</li>
+      <li>Do din ki sales ke Counters bana ke <code>+</code> aur <code>-</code> se total aur growth nikalo.</li>
+      <li><b>Bonus:</b> <code>deque</code> se palindrome checker likho — <code>popleft()</code> aur <code>pop()</code> se dono taraf se compare karo.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Top 3 words
+from collections import Counter
+text = "Python is fun and python is powerful and python is easy"
+words = [w.lower() for w in text.split()]
+print(Counter(words).most_common(3))
+# [('python', 3), ('is', 3), ('and', 2)]
+
+# 2. Group by length
+from collections import defaultdict
+words = ["python", "code", "loop", "list", "dict", "fun"]
+groups = defaultdict(list)
+for w in words:
+    groups[len(w)].append(w)
+print(dict(groups))
+# {6: ['python'], 4: ['code', 'loop', 'list', 'dict'], 3: ['fun']}
+
+# 3. maxlen deque
+from collections import deque
+d = deque(maxlen=3)
+for i in range(1, 7):
+    d.append(i)
+print(d)   # deque([4, 5, 6], maxlen=3) — 1,2,3 drop ho gaye
+
+# 4. namedtuple Student
+from collections import namedtuple
+Student = namedtuple("Student", ["name", "roll", "marks"])
+kids = [Student("Amit", 1, 85), Student("Priya", 2, 92),
+        Student("Neha", 3, 88)]
+for s in sorted(kids, key=lambda s: s.marks, reverse=True):
+    print(s)
+# Student(name='Priya', roll=2, marks=92)
+# Student(name='Neha', roll=3, marks=88)
+# Student(name='Amit', roll=1, marks=85)
+
+# 5. Counter arithmetic
+from collections import Counter
+sat = Counter({"idli": 5, "dosa": 3})
+sun = Counter({"idli": 2, "dosa": 4, "vada": 3})
+print(sat + sun)   # Counter({'dosa': 7, 'idli': 7, 'vada': 3})
+print(sun - sat)   # Counter({'dosa': 1, 'vada': 3})
+
+# 6. Bonus palindrome
+from collections import deque
+def is_palindrome(text):
+    d = deque(text.lower())
+    while len(d) > 1:
+        if d.popleft() != d.pop():
+            return False
+    return True
+print(is_palindrome("malayalam"))   # True
+print(is_palindrome("python"))      # False</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span><code>Counter</code> se word-frequency demo khud chalaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span><code>most_common()</code> aur Counter arithmetic try kiye</span></label>
+    <label><input type="checkbox" data-id="c3"><span><code>defaultdict</code> se grouping task khud likha</span></label>
+    <label><input type="checkbox" data-id="c4"><span><code>deque</code> ke appendleft/popleft/rotate demo kiye</span></label>
+    <label><input type="checkbox" data-id="c5"><span><code>namedtuple</code> se ek record class banayi</span></label>
+    <label><input type="checkbox" data-id="c6"><span>list vs deque performance table notebook mein likha</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Har tool ke liye pehle "purana tareeka" (dict + if) board pe likho, phir ek-line solution — contrast hi lesson ka hero hai.</div>
+  <div class="tip"><b>2.</b> Counter ka missing-key-returns-0 behavior student se khud discover karwao: "dosa ka count poocha, kya hoga?" — sab KeyError expect karenge.</div>
+  <div class="tip"><b>3.</b> deque ko haath se demo karo — bench pe 5 students line mein, aage/peeche se add-remove. 2 minute lagta hai, concept hamesha ke liye set ho jata hai.</div>
+  <div class="tip"><b>4.</b> defaultdict ka side-effect (<code>d["x"]</code> access se key ban jati hai) zaroor warn karo — ye real code mein subtle bugs banata hai.</div>
+  <div class="tip"><b>5.</b> namedtuple ko dataclass se relate karo (Day 51-55 OOP phase yaad dilao) — "chhota immutable record chahiye toh namedtuple, behavior chahiye toh class."</div>
+  <div class="tip"><b>6.</b> Homework ka palindrome bonus BFS Day 82 ka warm-up hai — isko skip mat karwana.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day56.html"><span class="dir">← PREV</span>Day 56: Memory Management aur GC</a>
+    <a href="day58.html"><span class="dir">NEXT →</span>Day 58: Time Complexity aur Big-O</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d57-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

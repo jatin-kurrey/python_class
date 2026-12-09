@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 79 — Stacks &amp; Queues — Implementation + Classic Problems | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day79.html">Day 79</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 79 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 79</div>
+    <h1>Stacks &amp; Queues — Implementation + Classic Problems</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧠 Advanced (DSA Phase 1)</span>
+      <span class="chip">🎯 LIFO/FIFO + balanced brackets + queue via stacks</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: hashing patterns + aaj ke 2 naye structures</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Stack — LIFO, list se implementation</td><td>Board + Code</td></tr>
+    <tr><td>25–40 min</td><td>Classic problem: balanced brackets</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>Queue — FIFO, collections.deque se</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td>Queue using two stacks + next greater element</td><td>Board + Code</td></tr>
+    <tr><td>70–85 min</td><td>Real-world simulations + Test</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Stack — Bartan ka Thela 🍽️</h3>
+    <div class="speak">"Ghar mein saaf bartan ek upar ek rakhe hain. Jo plate sabse aakhri mein rakhi, wahi sabse pehle uthayi jaayegi. Yehi <b>LIFO</b> hai — Last In, First Out. Upar se rakho (push), upar se uthao (pop). Beech ka plate nikaalna? Bartan gir jayenge — isliye stack sirf ek hi side se kaam karta hai."</div>
+    <p>Real examples: browser ka back button, Ctrl+Z undo, recursion ka call stack, brackets matching.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Queue — Ticket Counter ki Line 🎫</h3>
+    <div class="speak">"Railway counter pe line lagti hai. Jo sabse pehle aaya, uska ticket sabse pehle — <b>FIFO</b>, First In, First Out. Koi bich se ghusa toh sab gussa honge — aur yehi rule code mein bhi hai: peeche se entry (enqueue), aage se exit (dequeue)."</div>
+    <p>Real examples: printer queue, task scheduling, message queues, BFS (Day 82 mein graphs pe).</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Stack Python mein — list hi kaafi hai 🐍</h3>
+    <div class="speak">"Achhi khabri: Python ki list already ek perfect stack hai. <code>append()</code> = push, <code>pop()</code> = pop, <code>list[-1]</code> = peek. Sab O(1). Class banate hain discipline ke liye — taaki koi galti se beech se na nikaale."</div>
+    <div class="warn">⚠️ Stack ke liye <code>list.pop(0)</code> kabhi mat karna — wo queue jaisa behave karta hai par O(n) hai. Queue ke liye <code>collections.deque</code> use karo, <code>popleft()</code> O(1) hai. (Day 76 mein pop(0) ki complexity dekh chuke hain!)</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Balanced Brackets — Stack ka Star Problem ⭐</h3>
+    <div class="speak">"Bracket matching stack ka signature problem hai. Logic socho jaise plates: opening bracket aaye toh plate rakho (push). Closing aaye toh upar wali plate uthao (pop) aur check karo — kya yehi jodi thi? End mein thela khaali hona chahiye. Agar khaali hone se pehle closing aa gayi, ya end mein plates bachi — bracket galat hai."</div>
+    <p>Yeh problem har coding interview mein top 5 mein aati hai — students ko live trace karwao.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Queue using Two Stacks — Puzzle 🧩</h3>
+    <div class="speak">"Ab ek dimaagi sawaal: do bartan-thelon se line kaise banayein? Pehle stack mein daalo — ab order ulta hai. Doosre stack mein ultha daalo — order phir seedha ho gaya! Do baar ulta = seedha. Interview mein yeh classic puzzle poochte hain sirf aapki sochne ki style dekhne ke liye."</div>
+    <p>Amortized O(1) hota hai — har element max do baar move karta hai, chahe ek-ek dequeue mein poora transfer lage.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Next Greater Element — Stack ka doosra roop 🔭</h3>
+    <div class="speak">"Har number ke liye poochna hai — 'mere baad aane wala pehla bada number kaun?' Trick: stack mein unka intezaar rakho jinka abhi tak koi bada number nahi mila. Naya bada number aaya toh sab intezaar khatam — unka jawab yehi hai. Jo end tak intezaar karte rahe, unka jawab −1."</div>
+    <p>Yeh "monotonic stack" pattern hai — advanced lekin aaj seed aisa simple version karenge jo interview mein kaam aaye.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Kab kya use karein? 🧭</h3>
+    <div class="speak">"Simple rule yaad rakho: jo kaam <b>ulte order</b> mein wapas aata hai (undo, back, matching) — stack. Jo kaam <b>aane ke order</b> mein process hota hai (line, tickets, tasks) — queue. Confusion ho toh real life ka example socho — bartan ya line."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Stack vs Queue — Ek Page Summary</h3>
+    <table>
+      <tr><th></th><th>Stack 🍽️</th><th>Queue 🎫</th></tr>
+      <tr><td>Rule</td><td>LIFO — Last In, First Out</td><td>FIFO — First In, First Out</td></tr>
+      <tr><td>Insert</td><td>push (top pe)</td><td>enqueue (peeche)</td></tr>
+      <tr><td>Remove</td><td>pop (top se)</td><td>dequeue (aage se)</td></tr>
+      <tr><td>Python tool</td><td><code>list</code> (append/pop)</td><td><code>collections.deque</code> (append/popleft)</td></tr>
+      <tr><td>Real life</td><td>Bartan, undo, back button</td><td>Line, printer, task scheduler</td></tr>
+      <tr><td>Operations</td><td>Sab O(1)</td><td>Sab O(1) (deque se)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>B. Stack Operations ki Definition</h3>
+    <ol>
+      <li><b>push(x):</b> element ko top pe rakha — O(1)</li>
+      <li><b>pop():</b> top ka element nikala aur diya — O(1)</li>
+      <li><b>peek():</b> top dekha, nikala nahi — O(1)</li>
+      <li><b>is_empty():</b> stack khaali hai kya — O(1)</li>
+      <li><b>size():</b> kitne elements hain — O(1)</li>
+    </ol>
+    <div class="warn">⚠️ Empty stack se pop() karne pe <code>IndexError</code> aata hai — apni class mein isko handle karna seekho (return None ya exception).</div>
+  </div>
+
+  <div class="card">
+    <h3>C. Balanced Brackets ka Trace (Board Diagram)</h3>
+    <pre class="src">expr = "{[()]}"
+
+ch={  → stack: ['{']
+ch=[  → stack: ['{', '[']
+ch=(  → stack: ['{', '[', '(']
+ch=)  → pop '(' ✔ jodi sahi → stack: ['{', '[']
+ch=]  → pop '[' ✔ jodi sahi → stack: ['{']
+ch=}  → pop '{' ✔ jodi sahi → stack: []
+End:  stack khaali → BALANCED ✔</pre>
+    <p>Failing case "{[(]}": ch=] aaya, top par ( hai — jodi galat → False turant.</p>
+  </div>
+
+  <div class="card">
+    <h3>D. Queue using Two Stacks ka Idea</h3>
+    <pre class="src">inbox: [10, 20, 30]        (enqueue yahan)
+dequeue maango → outbox khaali
+transfer: inbox.pop() × 3 → outbox: [30, 20, 10]
+outbox.pop() → 10 ✔ FIFO order mila!</pre>
+    <p>Har element zyada se zyada 2 baar move karta hai → amortized O(1) per operation.</p>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Stack Class from Scratch</h3>
+    <pre class="src">class Stack:
+    def __init__(self):
+        self.items = []
+    def push(self, item):
+        self.items.append(item)
+    def pop(self):
+        if self.is_empty():
+            return None
+        return self.items.pop()
+    def peek(self):
+        return self.items[-1] if not self.is_empty() else None
+    def is_empty(self):
+        return len(self.items) == 0
+    def size(self):
+        return len(self.items)
+
+s = Stack()
+s.push("A"); s.push("B"); s.push("C")
+print(s.peek())
+print(s.pop())
+print(s.pop())
+print(s.size())</pre>
+    <div class="out">C<br>C<br>B<br>1</div>
+    <p>Peek ne C dikhaya (nikala nahi), phir pop ne C nikala, phir B. Size 1 bacha — sirf A. LIFO ka live proof.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Balanced Brackets (Classic) ⭐</h3>
+    <pre class="src">def is_balanced(expr):
+    pairs = {')': '(', ']': '[', '}': '{'}
+    stack = []
+    for ch in expr:
+        if ch in "([{":
+            stack.append(ch)
+        elif ch in ")]}":
+            if not stack or stack[-1] != pairs[ch]:
+                return False
+            stack.pop()
+    return not stack
+
+print(is_balanced("{[()]}"))
+print(is_balanced("{[(])}"))
+print(is_balanced("((()))"))</pre>
+    <div class="out">True<br>False<br>True</div>
+    <p>Board wale trace ko code se match karwao. Dhyaan do: <code>not stack</code> check pehle — empty stack pe pop crash ho sakta tha. Aur end mein <code>return not stack</code> — plates bachi toh bhi unbalanced.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Stack in Real Life: Undo History</h3>
+    <pre class="src">history = []
+history.append("page 1")     # visit
+history.append("page 2")
+history.append("page 3")
+
+print("Undo:", history.pop())    # back button
+print("Undo:", history.pop())
+print("Current:", history[-1])</pre>
+    <div class="out">Undo: page 3<br>Undo: page 2<br>Current: page 1</div>
+    <p>Browser ka back button bilkul yehi karta hai. Ctrl+Z bhi — har undo top se ek action wapas leta hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Queue with collections.deque</h3>
+    <pre class="src">from collections import deque
+
+queue = deque()
+queue.append("Ali")       # peeche se entry
+queue.append("Priya")
+queue.append("Rohan")
+
+print(queue.popleft())    # aage se exit
+print(queue.popleft())
+print(list(queue))</pre>
+    <div class="out">Ali<br>Priya<br>['Rohan']</div>
+    <p>Ali sabse pehle aaya, sabse pehle serve hua — FIFO. <code>deque</code> dono sides se O(1) kaam karta hai, isliye queue ka standard Python tool hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Queue using Two Stacks (Interview Puzzle) 🧩</h3>
+    <pre class="src">class QueueTwoStacks:
+    def __init__(self):
+        self.inbox = []
+        self.outbox = []
+    def enqueue(self, x):
+        self.inbox.append(x)
+    def dequeue(self):
+        if not self.outbox:
+            while self.inbox:
+                self.outbox.append(self.inbox.pop())
+        if not self.outbox:
+            return None
+        return self.outbox.pop()
+
+q = QueueTwoStacks()
+q.enqueue(10); q.enqueue(20); q.enqueue(30)
+print(q.dequeue())
+q.enqueue(40)
+print(q.dequeue())
+print(q.dequeue())</pre>
+    <div class="out">10<br>20<br>30</div>
+    <p>10 pehle aaya tha, 10 pehle nikla — FIFO stackon se bhi mil gaya. Jab tak outbox mein kuch hai, naya transfer nahi hota — isi se amortized O(1) banta hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Next Greater Element (Monotonic Stack Preview)</h3>
+    <pre class="src">def next_greater(nums):
+    result = [-1] * len(nums)
+    stack = []                      # indexes ka stack
+    for i, num in enumerate(nums):
+        while stack and nums[stack[-1]] &lt; num:
+            result[stack.pop()] = num
+        stack.append(i)
+    return result
+
+print(next_greater([4, 5, 2, 25]))</pre>
+    <div class="out">[5, 25, 25, -1]</div>
+    <p>4 ka next greater 5, 5 ka 25, 2 ka 25, 25 ka koi nahi (−1). Brute force O(n²) hota — stack se ek pass mein O(n). Yehi pattern "stock span" aur "daily temperatures" mein bhi chalta hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Stack aur queue mein ek hi farak kya hai?</td><td>Removal ka side — stack top se (LIFO), queue aage se (FIFO)</td></tr>
+      <tr><td>2</td><td>Queue ke liye list kyun nahi, deque kyun?</td><td><code>list.pop(0)</code> O(n) hai (sab shift hote hain), <code>deque.popleft()</code> O(1)</td></tr>
+      <tr><td>3</td><td>peek aur pop mein kya farak?</td><td>peek sirf dekhta hai, pop dekh ke nikal bhi deta hai</td></tr>
+      <tr><td>4</td><td>Balanced brackets mein stack kyun zaroori?</td><td>Latest open bracket ko pehle close hona hai — LIFO order</td></tr>
+      <tr><td>5</td><td>Two stacks se queue mein "amortized O(1)" ka matlab?</td><td>Ek-ek operation kabhi O(n) lag sakta hai, par n operations total O(n) — average O(1)</td></tr>
+      <tr><td>6</td><td>Recursion ka connection stack se kya hai?</td><td>Function calls ek internal call stack pe push/pop hote hain — Day 46 yaad hai?</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:55%">Code</th><th>Answer</th></tr>
+      <tr><td>push 1, 2, 3 → pop, pop → kya aaya (order)?</td><td>3, 2</td></tr>
+      <tr><td>enqueue 1, 2, 3 → dequeue, dequeue → kya aaya?</td><td>1, 2</td></tr>
+      <tr><td><code>is_balanced("()()")</code></td><td><code>True</code></td></tr>
+      <tr><td><code>is_balanced("(()")</code></td><td><code>False</code> — end tak stack khaali nahi hua</td></tr>
+      <tr><td><code>is_balanced(")(")</code></td><td><code>False</code> — closing aaya par stack khaali tha</td></tr>
+      <tr><td><code>next_greater([2, 1, 3])</code></td><td><code>[3, 3, -1]</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Trace the Stack</h3>
+    <table>
+      <tr><th style="width:50%">Input</th><th>Stack ka safar</th></tr>
+      <tr><td><code>"{[()]}"</code></td><td>{ → {[ → {[( → {[ → { → [] → True</td></tr>
+      <tr><td><code>"([)]"</code></td><td>( → ([ → ] aaya, top ( hai → False</td></tr>
+      <tr><td><code>"((()))"</code></td><td>( ( ( → ) ) ) → khaali → True</td></tr>
+      <tr><td><code>""</code> (empty string)</td><td>Stack kabhi nahi bhara → True (khaali balanced hai!)</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 79 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a stack?</td><td>A LIFO structure — the last pushed element is popped first. Operations: push, pop, peek — all O(1).</td></tr>
+      <tr><td>2</td><td>What is a queue?</td><td>A FIFO structure — the first enqueued element is dequeued first. Operations: enqueue, dequeue — O(1) with deque.</td></tr>
+      <tr><td>3</td><td>Why deque over list for queues?</td><td>list.pop(0) shifts all n elements (O(n)); deque.popleft() is O(1).</td></tr>
+      <tr><td>4</td><td>How does the balanced-brackets algorithm work?</td><td>Push opening brackets; on closing, pop and verify the pair; balanced iff every pair matched and the stack ends empty.</td></tr>
+      <tr><td>5</td><td>How can two stacks make a queue?</td><td>Push into inbox; on dequeue, if outbox is empty, transfer everything (reversing order) and pop from outbox.</td></tr>
+      <tr><td>6</td><td>Name two real-world uses of each.</td><td>Stack: undo, browser back. Queue: printer jobs, task scheduling / BFS.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: String reverse using stack
+def reverse_string(s):
+    stack = []
+    for ch in s:
+        stack.append(ch)
+    result = ""
+    while stack:
+        result += stack.pop()
+    return result
+
+print(reverse_string("python"))    # nohtyp
+
+# Q2: Decimal to binary using stack
+def to_binary(n):
+    if n == 0:
+        return "0"
+    stack = []
+    while n &gt; 0:
+        stack.append(str(n % 2))
+        n = n // 2
+    return "".join(reversed(stack))
+
+print(to_binary(13))    # 1101
+
+# Q3: Min Stack — push/pop/peek + get_min, sab O(1)
+class MinStack:
+    def __init__(self):
+        self.main = []
+        self.mins = []
+    def push(self, x):
+        self.main.append(x)
+        if not self.mins or x &lt;= self.mins[-1]:
+            self.mins.append(x)
+    def pop(self):
+        if not self.main:
+            return None
+        top = self.main.pop()
+        if top == self.mins[-1]:
+            self.mins.pop()
+        return top
+    def get_min(self):
+        return self.mins[-1] if self.mins else None
+
+ms = MinStack()
+ms.push(5); ms.push(2); ms.push(8); ms.push(1)
+print(ms.get_min())    # 1
+ms.pop()
+print(ms.get_min())    # 2
+
+# Q4: Hot potato — circle mein ball, har k pass ke baad eliminate
+def hot_potato(names, passes):
+    queue = deque(names)
+    while len(queue) &gt; 1:
+        for _ in range(passes):
+            queue.append(queue.popleft())
+        print("Eliminated:", queue.popleft())
+    return queue[0]
+
+print("Winner:", hot_potato(["A", "B", "C", "D", "E"], 3))</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li><code>is_balanced()</code> ko extend karo — brackets ke saath ab normal characters bhi ho sakte hain: <code>"print(a[1])"</code> → True.</li>
+      <li>Browser history class banao — <code>visit(url)</code>, <code>back()</code>, <code>forward()</code> — do stacks se (ek backtrack ke liye, ek forward ke liye).</li>
+      <li>Printer queue simulate karo — 5 jobs enqueue karo, har print pe "Printing job X" print karo, end mein remaining dikhao.</li>
+      <li>Stack ka reverse bhi karke dikhao: <code>StackUsingQueues</code> likho — do deques se LIFO behavior implement karo.</li>
+      <li><b>Bonus:</b> Daily Temperatures — har din ke liye kitne din baad garmi badhi (monotonic stack, LeetCode 739). Next greater element ka pattern hi hai.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Brackets with other characters
+def is_balanced_v2(expr):
+    pairs = {')': '(', ']': '[', '}': '{'}
+    stack = []
+    for ch in expr:
+        if ch in "([{":
+            stack.append(ch)
+        elif ch in ")]}":
+            if not stack or stack[-1] != pairs[ch]:
+                return False
+            stack.pop()
+    return not stack
+
+print(is_balanced_v2("print(a[1])"))     # True
+print(is_balanced_v2("f(x, [g(y)])"))    # True
+
+# 2. Browser history with two stacks
+class BrowserHistory:
+    def __init__(self, homepage):
+        self.back_stack = []
+        self.forward_stack = []
+        self.current = homepage
+    def visit(self, url):
+        self.back_stack.append(self.current)
+        self.forward_stack.clear()
+        self.current = url
+    def back(self):
+        if not self.back_stack:
+            return self.current
+        self.forward_stack.append(self.current)
+        self.current = self.back_stack.pop()
+        return self.current
+    def forward(self):
+        if not self.forward_stack:
+            return self.current
+        self.back_stack.append(self.current)
+        self.current = self.forward_stack.pop()
+        return self.current
+
+h = BrowserHistory("home")
+h.visit("google"); h.visit("wiki")
+print(h.back())      # google
+print(h.back())      # home
+print(h.forward())   # google
+
+# 3. Printer queue
+from collections import deque
+
+jobs = deque(["job1", "job2", "job3", "job4", "job5"])
+while jobs:
+    print("Printing", jobs.popleft())
+print("Remaining:", list(jobs))
+
+# 4. Stack using two queues
+class StackUsingQueues:
+    def __init__(self):
+        self.q1 = deque()
+        self.q2 = deque()
+    def push(self, x):
+        self.q2.append(x)
+        while self.q1:
+            self.q2.append(self.q1.popleft())
+        self.q1, self.q2 = self.q2, self.q1
+    def pop(self):
+        return self.q1.popleft() if self.q1 else None
+
+sq = StackUsingQueues()
+sq.push(1); sq.push(2); sq.push(3)
+print(sq.pop(), sq.pop())    # 3 2 — LIFO!
+
+# 5. Bonus: Daily Temperatures
+def daily_temperatures(temps):
+    result = [0] * len(temps)
+    stack = []                  # indexes of waiting days
+    for i, t in enumerate(temps):
+        while stack and temps[stack[-1]] &lt; t:
+            j = stack.pop()
+            result[j] = i - j
+        stack.append(i)
+    return result
+
+print(daily_temperatures([73, 74, 75, 71, 69, 72, 76, 73]))
+# [1, 1, 4, 2, 1, 1, 0, 0]</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>LIFO vs FIFO — bartan aur line analogies se samjhaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Stack class banwayi aur peek/pop ka farak dikhaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Balanced brackets ka board trace + code match karwaya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>deque se queue demo + list.pop(0) wali galti batayi</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Two stacks → queue puzzle aur next greater element karwaye</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student Test liya aur homework assign kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Balanced brackets pe kam se kam 5 minute ka trace karwao — haath se stack ki state likhwana zaroori hai, warna code samajh aata hai par soch nahi aata.</div>
+  <div class="tip"><b>2.</b> <code>is_balanced(")(")</code> wala edge case zaroor poocho — "closing pehle aaya toh?" Yehi cheez interview mein differentiate karti hai.</div>
+  <div class="tip"><b>3.</b> Two stacks wala puzzle ko pehle blind poocho — "stack se queue banani hai, kya karoge?" 2 minute sochne do, phir solution. Jo khud sochta hai wo kabhi nahi bhoolta.</div>
+  <div class="tip"><b>4.</b> Day 76 ka <code>pop(0)</code> wala lesson yahan connect karo — ab students khud kahenge "list se queue nahi banani!" — spiral learning ka moment.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day78.html"><span class="dir">← PREV</span>Day 78: Hashing — Dictionaries &amp; Sets for Problem Solving</a>
+    <a href="day80.html"><span class="dir">NEXT →</span>Day 80: Linked Lists — Singly, Doubly, Common Interview Problems</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 79 of 90 • Kal Linked Lists — train ke bogie 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d79-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

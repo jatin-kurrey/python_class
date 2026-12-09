@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 50 — Decorators with Arguments + Real-World Patterns (timing, logging, auth) | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day50.html">Day 50</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 50 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 50</div>
+    <h1>Decorators with Arguments + Real-World Patterns (timing, logging, auth)</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 25 min</span>
+      <span class="chip">🧠 Advanced Track — Phase 9 Finale</span>
+      <span class="chip">🎯 3-layer pattern + timing + logging + auth</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–8 min</td><td>Day 49 recap — universal skeleton wapas dekho</td><td>Discussion</td></tr>
+    <tr><td>8–25 min</td><td>Decorator with arguments — 3-layer tiffin 🍱</td><td>Board + Live coding</td></tr>
+    <tr><td>25–40 min</td><td>Pattern 1: Timing decorator (<code>time.perf_counter</code>)</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>Pattern 2: Logging decorator (args ke saath)</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td>Pattern 3: Auth check decorator (real app style)</td><td>Live coding</td></tr>
+    <tr><td>70–80 min</td><td>Bonus: Stacking decorators + retry pattern</td><td>Live coding</td></tr>
+    <tr><td>Last 5 min</td><td>Test + Homework + Phase 9 wrap-up</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Decorator with Arguments — 3-Layer Tiffin Analogy 🍱</h3>
+    <div class="speak">"Kal tak hamare decorator ek <b>fixed</b> the — jo behavior tha, wahi sabko milta tha. Par agar bolna ho 'ye function <b>3 baar</b> chalao' ya 'sirf <b>admin</b> ko allow karo'? Matlab decorator ko bhi settings deni hain. Tab ek aur layer add hoti hai — jaise ghar ki 3-layer tiffin: sabse bahar wali layer <b>settings</b> leti hai (times=3), beech wali layer <b>function</b> leti hai, aur sabse andar wali layer asli kaam karti hai. <b>Teen baar call hoti hai — teeno alag kaam karte hain.</b>"</div>
+    <p>Board pe skeleton: <code>repeat(times)</code> → <code>decorator(func)</code> → <code>wrapper(*args)</code>. Teen <code>def</code>, teen <code>return</code>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: @repeat(times=3) ka Asli Matlab 🔍</h3>
+    <div class="speak">"<code>@repeat(times=3)</code> dekh ke lagta hai decorator ko directly arguments mile. Par nahi — Python pehle <code>repeat(times=3)</code> <b>chalata hai</b>, jo ek decorator wapas deta hai, aur wahi decorator function pe lagta hai. Matlab: <code>cheer = repeat(times=3)(cheer)</code>. Do brackets — pehla bracket settings deta hai, doosra function ko pakadta hai."</div>
+    <div class="warn">⚠️ Ye double-call confusion sabse common hai. Board pe likho: <code>@repeat(times=3)</code> = <code>cheer = repeat(times=3)(cheer)</code> — do calling steps, ek line mein.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Pattern 1 — Timing: Stopwatch Wala Dost ⏱️</h3>
+    <div class="speak">"Socho tumhara ek dost hai jo har kaam pe stopwatch chalata hai — 'tune 4 minute mein chai banayi, 2 minute mein kapde pehne...' Programm mein yahi dost <b>timing decorator</b> hai. Function ke pehle clock shuru, function ke baad clock roko, farq print karo. Original function ko iska khabar tak nahi hoti — aur humein pata chal gaya kaam kitna slow hai."</div>
+    <p><code>time.perf_counter()</code> use karo — ye sabse accurate timer hai. Ek baar call karke <code>start</code> mein rakho, kaam ke baad dobara call karke farq nikalo.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Pattern 2 — Logging: Security Camera 📹</h3>
+    <div class="speak">"Shop mein CCTV hota hai — kaun aaya, kya liya, kab gaya — sab record. Logging decorator wahi CCTV hai: function kaunse arguments ke saath aaya, kya return kiya — sab print. Aur kyunki hum <code>*args, **kwargs</code> use karte hain, camera <b>har</b> function pe lag sakta hai. Debugging mein ye pattern roz kaam aayega — jab production mein kuch toote, toh logs hi tumhare witnesses honge."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Pattern 3 — Auth: Club ka Bouncer 🚪</h3>
+    <div class="speak">"Club ke bahar bouncer khada hota hai — pehle ID check, phir andar jaane do. Auth decorator wahi bouncer hai: function ke <b>andar jaane se pehle</b> check — login hai ya nahi? Login nahi? Seedha bahar — 'Access denied'. Asli function kabhi chala hi nahi. Aur sabse sundar baat — check ka code <b>ek hi jagah</b> likha, aur 50 functions pe laga sakte ho."</div>
+    <p>Ye pattern FastAPI, Django, Flask — sab frameworks ka core hai. Aaj jo likhenge, industry roz likhti hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Stacking — Do Case Ek Saath? 🎁🎁</h3>
+    <div class="speak">"Phone pe ek case ke upar doosra grip? Ho sakta hai! Python mein ek function ke upar do decorators laga sakte hain — <code>@add_star</code> upar, <code>@make_upper</code> neeche. Rule yaad rakho: <b>neeche wala pehle chalta hai</b>, upar wala uske result pe kaam karta hai — jaise kapde: pehle shirt, uske upar jacket."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Decorator with Arguments:</b> A function that takes settings first and returns the actual decorator; usage needs three nested function layers.</li>
+      <li><b>Timing Decorator:</b> A wrapper that measures execution time using <code>time.perf_counter()</code> before and after the wrapped call.</li>
+      <li><b>Logging Decorator:</b> A wrapper that records the function name, arguments, and return value of every call.</li>
+      <li><b>Auth Decorator:</b> A wrapper that checks a permission condition before running the wrapped function; denies access otherwise.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. 3-Layer Skeleton (ratlo — interview mein direct likhwate hain)</h3>
+    <pre class="src">import functools
+
+def decorator_with_args(arg1, arg2):        # Layer 1: settings
+    def decorator(func):                     # Layer 2: function
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):        # Layer 3: kaam
+            result = func(*args, **kwargs)
+            return result
+        return wrapper
+    return decorator</pre>
+    <p>Teen <code>def</code> — teen <code>return</code> — har layer apne andar wali ko wapas deta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>C. Simple vs With-Arguments — Side by Side</h3>
+    <table>
+      <tr><th>Simple Decorator (Day 49)</th><th>With Arguments (Aaj)</th></tr>
+      <tr><td><code>@make_bold</code></td><td><code>@repeat(times=3)</code></td></tr>
+      <tr><td>2 layers: decorator + wrapper</td><td>3 layers: settings + decorator + wrapper</td></tr>
+      <tr><td><code>func = make_bold(func)</code></td><td><code>func = repeat(times=3)(func)</code></td></tr>
+      <tr><td>Behavior sabke liye same</td><td>Behavior settings se badalta hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Stacking Order Diagram</h3>
+    <pre class="src">@add_note          ← jacket (baad mein lagta hai, bahar dikhta hai)
+@make_upper        ← shirt (pehle chalta hai, andar)
+def greeting(): ...
+
+greeting() = add_note(make_upper(greeting))()
+Output: note: GOOD MORNING</pre>
+    <p><b>Neeche wala pehle.</b> Upar wala result pe kaam karta hai.</p>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — file: <code>day50.py</code></p>
+
+  <div class="card"><h3>Demo 1 – repeat(times=3): 3-Layer Tiffin 🍱</h3>
+    <pre class="src">import functools
+
+def repeat(times):                          # Layer 1 — settings
+    def decorator(func):                    # Layer 2 — function
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):       # Layer 3 — kaam
+            for _ in range(times):
+                result = func(*args, **kwargs)
+            return result
+        return wrapper
+    return decorator
+
+@repeat(times=3)
+def cheer(team):
+    print(f"Go {team}!")
+    return f"{team} cheered"
+
+print(cheer("India"))</pre>
+    <div class="out">Go India!<br>Go India!<br>Go India!<br>India cheered</div>
+    <p>Class se poocho: "agar <code>times=5</code> likha toh kitni baar chalega?" — settings badli, decorator ka code nahi.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Timing Decorator: Stopwatch ⏱️</h3>
+    <pre class="src">import time, functools
+
+def timer(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        start = time.perf_counter()
+        result = func(*args, **kwargs)
+        end = time.perf_counter()
+        print(f"{func.__name__} took {end - start:.4f} seconds")
+        return result
+    return wrapper
+
+@timer
+def slow_sum():
+    total = 0
+    for i in range(1, 1000001):
+        total += i
+    return total
+
+@timer
+def lazy():
+    time.sleep(1)
+    return "ho gaya"
+
+print(slow_sum())
+print(lazy())</pre>
+    <div class="out">slow_sum took 0.0157 seconds<br>500000500000<br>lazy took 1.0050 seconds<br>ho gaya</div>
+    <p><b>Note:</b> timing ki value har machine pe thodi alag hogi — ye normal hai. Par <code>lazy</code> ~1 second dikhayega kyunki <code>sleep(1)</code> hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Logging Decorator: CCTV 📹</h3>
+    <pre class="src">import functools
+
+def log_activity(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        print(f"[LOG] {func.__name__} shuru — args: {args}")
+        result = func(*args, **kwargs)
+        print(f"[LOG] {func.__name__} khatam — result: {result}")
+        return result
+    return wrapper
+
+@log_activity
+def deliver_pizza(flavour, quantity=1):
+    return f"{quantity} x {flavour} pizza delivered"
+
+print(deliver_pizza("Margherita", quantity=2))</pre>
+    <div class="out">[LOG] deliver_pizza shuru — args: ('Margherita',)<br>[LOG] deliver_pizza khatam — result: 2 x Margherita pizza delivered<br>2 x Margherita pizza delivered</div>
+    <p>Keyword argument (<code>quantity=2</code>) <code>kwargs</code> mein gaya — isliye args mein sirf flavour dikha. Chaaho toh kwargs bhi print karwa ke dikhao.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Auth Decorator: Bouncer 🚪</h3>
+    <pre class="src">import functools
+
+current_user = {"name": None}          # abhi koi login nahi
+
+def requires_login(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        if not current_user["name"]:
+            print("Access denied! Pehle login karo.")
+            return None                # function ko chalne hi nahi diya
+        return func(*args, **kwargs)
+    return wrapper
+
+@requires_login
+def view_balance():
+    print("Balance: Rs. 50,000")
+    return 50000
+
+view_balance()                          # pehle — denied
+current_user["name"] = "Priya"          # login ho gayi
+view_balance()                          # ab — allowed</pre>
+    <div class="out">Access denied! Pehle login karo.<br>Balance: Rs. 50,000</div>
+    <div class="speak">"Dekha? Pehli call mein function ka code <b>ek line bhi nahi chala</b> — bouncer ne pehle hi rok diya. Aur login ke baad seedha andar."</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Retry Decorator: Ziddi Delivery Boy 🛵</h3>
+    <pre class="src">import functools
+
+def retry(times):
+    def decorator(func):
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):
+            for attempt in range(1, times + 1):
+                try:
+                    return func(*args, **kwargs)
+                except Exception as e:
+                    print(f"Attempt {attempt} fail: {e}")
+            print("Sab attempts fail ho gaye")
+        return wrapper
+    return decorator
+
+calls = {"n": 0}
+
+@retry(times=3)
+def flaky_api():
+    calls["n"] += 1
+    if calls["n"] &lt; 3:
+        raise ConnectionError("network timeout")
+    return {"status": 200, "data": "ok"}
+
+print(flaky_api())</pre>
+    <div class="out">Attempt 1 fail: network timeout<br>Attempt 2 fail: network timeout<br>{'status': 200, 'data': 'ok'}</div>
+    <p>Real-world APIs aise hi flaky hote hain — production code mein retry decorator har jagah milega. Try/except Day 16 mein padha tha — wahi aaj kaam aa gaya!</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Stacking: Do Decorator Ek Saath 🎁🎁</h3>
+    <pre class="src">import functools
+
+def make_upper(func):
+    @functools.wraps(func)
+    def wrapper():
+        return func().upper()
+    return wrapper
+
+def add_note(func):
+    @functools.wraps(func)
+    def wrapper():
+        return "note: " + func()
+    return wrapper
+
+@add_note           # jacket — baad mein chalta hai
+@make_upper         # shirt — pehle chalta hai
+def greeting():
+    return "good morning"
+
+print(greeting())</pre>
+    <div class="out">note: GOOD MORNING</div>
+    <p>Ab order badal ke chalao — <code>@make_upper</code> upar, <code>@add_note</code> neeche. Students se pehle <b>predict</b> karwao, phir run karo: <code>NOTE: GOOD MORNING</code> — prefix bhi uppercase ho gaya! Neeche wala pehle chalta hai, upar wala uske poore result pe kaam karta hai. Order matter karta hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Decorator with arguments mein kitni layers?</td><td>Teen — settings layer, decorator layer, wrapper layer</td></tr>
+      <tr><td>2</td><td><code>@repeat(times=3)</code> ka expansion?</td><td><code>cheer = repeat(times=3)(cheer)</code> — pehle settings call, phir decorator call</td></tr>
+      <tr><td>3</td><td>Timing decorator ka core idea?</td><td><code>perf_counter()</code> se start-end ka farq nikalna, function ke pehle-baad</td></tr>
+      <tr><td>4</td><td>Auth decorator mein function kab chalta hai?</td><td>Sirf jab check pass ho — fail hone pe seedha <code>return None</code> (ya error)</td></tr>
+      <tr><td>5</td><td>Stacking mein kaunsa decorator pehle chalega?</td><td>Sabse <b>neeche</b> wala pehle, upar wala uske result pe</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>@repeat(times=2)</code> wala <code>cheer("India")</code></td><td>"Go India!" <b>2</b> baar, phir return</td></tr>
+      <tr><td>Demo 2: <code>lazy()</code> ka time approx?</td><td>~1.0 second (<code>sleep(1)</code> ki wajah se)</td></tr>
+      <tr><td>Auth: login ke <b>baad</b> <code>view_balance()</code></td><td>Balance print hota hai — bouncer ne pass kiya</td></tr>
+      <tr><td>Demo 6 ka order ulta kar do (<code>@make_upper</code> upar)</td><td><code>NOTE: GOOD MORNING</code> — prefix bhi uppercase, kyunki neeche wala pehle chalta hai</td></tr>
+      <tr><td>Retry: teeno attempts fail ho jayein?</td><td>"Sab attempts fail ho gaye" print hota hai, <code>None</code> return</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Bug</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Bug / Fix</th></tr>
+      <tr><td><code>@repeat</code> likha, <code>@repeat(times=3)</code> nahi</td><td><code>func</code> settings ki jagah chala jayega — teeno layers ka chain tootega</td></tr>
+      <tr><td>3-layer mein koi ek <code>return</code> missing</td><td>Chain toot jata hai — har layer ko apna andar wala return karna hai</td></tr>
+      <tr><td>Auth wrapper mein check ke baad <code>func()</code> likha (bina args)</td><td>Arguments wale functions pe <code>TypeError</code> — <code>func(*args, **kwargs)</code></td></tr>
+      <tr><td>Timing mein <code>start</code> <b>baad</b> mein measure kiya</td><td>Start hamesha function call se <b>pehle</b> — warna time galat aayega</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 50 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory + Output — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>Decorator with arguments ke 3 layers likho</td><td><code>def deco_args(settings)</code> → <code>def decorator(func)</code> → <code>def wrapper(*args, **kwargs)</code>, har layer apna return karti hai</td></tr>
+      <tr><td>2</td><td>Timing decorator kaise kaam karta hai?</td><td>Function call se pehle aur baad <code>time.perf_counter()</code> call karke difference print karta hai</td></tr>
+      <tr><td>3</td><td>Logging decorator kya record karta hai?</td><td>Function ka naam, arguments (<code>*args, **kwargs</code>) aur return value</td></tr>
+      <tr><td>4</td><td>Auth fail hone pe kya hota hai?</td><td>Wrapped function call hi nahi hota — wrapper "Access denied" print karke <code>None</code> return karta hai</td></tr>
+      <tr><td>5</td><td>Stacking ka rule?</td><td>Neeche wala decorator pehle apply/chalta hai; upar wala uske result pe kaam karta hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Question — Solution</h3>
+    <p><b>Q:</b> Decorator with arguments likho jo function ka result <b>n baar print</b> kare (repeat ka variant) — par return sirf ek baar.</p>
+    <pre class="src">import functools
+
+def print_n(n):
+    def decorator(func):
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):
+            result = func(*args, **kwargs)
+            for _ in range(n):
+                print(result)
+            return result
+        return wrapper
+    return decorator
+
+@print_n(3)
+def slogan():
+    return "Padhai karo, code likho!"
+
+slogan()</pre>
+    <div class="out">Padhai karo, code likho!<br>Padhai karo, code likho!<br>Padhai karo, code likho!</div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li><code>timer</code> decorator ko <b>arguments</b> do: <code>@timer(unit="ms")</code> — milliseconds mein dikhaye, aur <code>unit="s"</code> pe seconds.</li>
+      <li><code>log_activity</code> ko upgrade karo: kwargs bhi print ho, aur result <b>dict</b> ho toh keys bhi print ho.</li>
+      <li><code>requires_role("admin")</code> decorator likho — <code>current_user</code> dict mein <code>"role"</code> key ho aur match na kare toh "Access denied: admin only" print kare.</li>
+      <li>Stacking practice: apne <code>timer</code> aur <code>log_activity</code> dono ek function pe lagao — dono orders mein chala ke output ka farq likho.</li>
+      <li><b>Bonus (challenging):</b> <code>rate_limit(max_calls)</code> decorator likho — function din bhar mein sirf <code>max_calls</code> baar chale, uske baad "Limit reached!" print ho. Hint: closure counter + with-arguments pattern. Ye API rate limiting ka asli concept hai!</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">import time, functools
+
+# 1. timer with unit argument
+def timer(unit="s"):
+    def decorator(func):
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):
+            start = time.perf_counter()
+            result = func(*args, **kwargs)
+            taken = time.perf_counter() - start
+            if unit == "ms":
+                taken = taken * 1000
+            print(f"{func.__name__} took {taken:.2f} {unit}")
+            return result
+        return wrapper
+    return decorator
+
+@timer(unit="ms")
+def quick():
+    return sum(range(1000))
+quick()     # quick took 0.01 ms (value machine pe alag hogi)
+
+# 2. logging with kwargs
+def log_activity(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        print(f"[LOG] {func.__name__} args={args} kwargs={kwargs}")
+        result = func(*args, **kwargs)
+        if isinstance(result, dict):
+            print(f"[LOG] result keys: {list(result.keys())}")
+        print(f"[LOG] result: {result}")
+        return result
+    return wrapper
+
+# 3. requires_role
+current_user = {"name": None, "role": None}
+
+def requires_role(role):
+    def decorator(func):
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):
+            if current_user["role"] != role:
+                print(f"Access denied: {role} only")
+                return None
+            return func(*args, **kwargs)
+        return wrapper
+    return decorator
+
+@requires_role("admin")
+def delete_user(username):
+    print(f"{username} deleted")
+    return True
+
+delete_user("spammer")            # Access denied: admin only
+current_user["role"] = "admin"
+delete_user("spammer")            # spammer deleted
+
+# 4. Stacking — dono order try karo, log/timing ka sequence dekho
+
+# 5. Bonus: rate_limit
+def rate_limit(max_calls):
+    def decorator(func):
+        calls = {"n": 0}
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):
+            if calls["n"] &gt;= max_calls:
+                print("Limit reached!")
+                return None
+            calls["n"] += 1
+            return func(*args, **kwargs)
+        return wrapper
+    return decorator
+
+@rate_limit(max_calls=3)
+def send_otp():
+    return "OTP bheja gaya"
+
+for _ in range(5):
+    print(send_otp())
+# OTP bheja gaya (3 baar) → phir Limit reached! (2 baar)</pre>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>3-layer tiffin analogy se decorator-with-args samjhaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>@repeat(times=3) = repeat(times=3)(cheer) expansion likhwaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Timing + Logging dono patterns live chalaye</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Auth bouncer pattern (access denied + allowed) dikhaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Retry + stacking demos chalaye</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student test + homework diya + Phase 9 wrap-up kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Aaj ka 3-layer skeleton (Board B) poore 90-day course ka sabse reused pattern hoga — sabse likhwao, aur bol do "ye likhna aaj se tumhara superpower hai."</div>
+  <div class="tip"><b>2.</b> Timing demo mein students se apne purane programs time karwao — Day 46 ka <code>fib(30)</code> yaad dila ke uspe <code>@timer</code> lagwao. Purana concept + naya concept = double learning.</div>
+  <div class="tip"><b>3.</b> Auth pattern ko framework ka teaser bana do — "FastAPI mein <code>@app.get</code> bhi aisa hi decorator hai; aaj jo samjha wo production framework ka engine hai."</div>
+  <div class="tip"><b>4.</b> Demo 6 ka order-swap prediction students se <b>khud</b> karwao — galat predict karne pe hi stacking ka rule dimag mein fit ho jata hai.</div>
+  <div class="tip"><b>5.</b> Phase 9 khatam — aakhri 5 minute mein poora trail board pe draw karo: first-class → closures → lambda → decorators → decorators with args. Ek chain dikhegi, aur Day 51 se OOP ki nayi kahani shuru hogi.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day49.html"><span class="dir">← PREV</span>Day 49: Decorators — Function Wrappers, @syntax, functools.wraps</a>
+    <a href="day51.html"><span class="dir">NEXT →</span>Day 51: Class vs Instance Attributes, classmethod &amp; staticmethod</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 50 of 90 • Phase 9 complete! Kal "OOP Mastery" bolna 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d50-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

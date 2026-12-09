@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 35 — Visualization: Matplotlib &amp; Seaborn  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day35.html">Day 35</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 35 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 35</div>
+    <h1>Visualization — Matplotlib &amp; Seaborn 📊</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20–30 min</span>
+      <span class="chip">🧠 Level: Pandas done (Day 33–34)</span>
+      <span class="chip">🎯 line, bar, scatter, hist, countplot, boxplot, heatmap</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Visualization kyu? + Install</td><td>Discussion</td></tr>
+    <tr><td>10–30 min</td><td>Line Plot + full anatomy (title, labels, legend, grid)</td><td>Live coding</td></tr>
+    <tr><td>30–45 min</td><td>Bar Chart + Scatter Plot</td><td>Live coding</td></tr>
+    <tr><td>45–55 min</td><td>Histogram + Subplots</td><td>Live coding</td></tr>
+    <tr><td>55–75 min</td><td>Seaborn: countplot, boxplot, heatmap</td><td>Live coding</td></tr>
+    <tr><td>75–100 min</td><td>Programs: Marks Chart, Sales Bar, Monthly Trend</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <div class="warn">⚠️ Aaj ke liye do nayi libraries chahiye. Terminal mein run karo: <code>pip install numpy pandas matplotlib seaborn</code>. Jupyter/VS Code mein chart window ya inline graph dikhega — dikhe nahi toh <code>plt.show()</code> likha hai? Check karo!</div>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Visualization kyu? 👀</h3>
+    <div class="speak">"Kal humne numbers dekhe — 330000, 160000... Inhe padh ke pattern dhoondhna padta hai. Par chart ek second mein dikha deta hai — <b>kaun bada hai, trend kahan ja raha hai</b>. Ek picture, hazaar rows ke barabar! Boss ke liye report bhejoge toh table nahi, chart bhejoge."</div>
+    <p><b>Do tools:</b> <b>Matplotlib</b> — drawing ke har feature ka control (father of charts). <b>Seaborn</b> — Matplotlib ke upar bani, sundar + kam code wali statistics charts.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Matplotlib ka Anatomy — Har Chart ka Structure 🦴</h3>
+    <div class="speak">"Har chart 3 cheezein zaroor leta hai — <b>kya plot karna hai</b> (plot/bar/scatter/hist), <b>naam-pata</b> (title, xlabel, ylabel), aur end mein <code>plt.show()</code> — 'ab dikhao!'. <code>show()</code> bhool jao toh chart aayega hi nahi — sabse common galti!"</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Chart Type kaise chune? 🤔</h3>
+    <div class="speak">"Ye sawaal sabse pehle aata hai — simple rule yaad rakho: <b>time ke saath badlav</b> → line. <b>categories ki tulna</b> → bar. <b>do cheezon ka rishta</b> → scatter. <b>values ka batwaran</b> → histogram. <b>counts ginna</b> → countplot (seaborn). <b>spread dekhna</b> → boxplot."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Seaborn — Chhota Code, Bada Style 🎨</h3>
+    <div class="speak">"Matplotlib mein har cheez khud karni padti thi. Seaborn bole — 'sirf data do, styling hum karenge'. Aur sabse badi baat — Seaborn <b>DataFrame seedha kha jata hai</b>: <code>data=df</code> aur column ke naam. Isliye pandas ke saath perfect jodi hai."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Data Visualization:</b> Presenting data graphically to identify patterns, trends and outliers quickly.</li>
+      <li><b>Matplotlib:</b> Python's basic plotting library for creating static charts (line, bar, scatter, histogram).</li>
+      <li><b>Seaborn:</b> A library built on Matplotlib providing attractive statistical charts with less code.</li>
+      <li><b>Histogram:</b> A chart showing how values are distributed across ranges (bins).</li>
+      <li><b>Boxplot:</b> A chart showing median, quartiles and outliers of data in one view.</li>
+      <li><b>Heatmap:</b> A grid chart where values are shown as colors (e.g., correlation matrix).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Chart Chooser Table (board pe bada banao)</h3>
+    <table>
+      <tr><th>Sawal</th><th>Chart</th><th>Command</th></tr>
+      <tr><td>Time ke saath kya hua? (trend)</td><td>Line</td><td><code>plt.plot(x, y)</code></td></tr>
+      <tr><td>Categories mein kaun aage?</td><td>Bar</td><td><code>plt.bar(x, y)</code></td></tr>
+      <tr><td>Do variables ka rishta?</td><td>Scatter</td><td><code>plt.scatter(x, y)</code></td></tr>
+      <tr><td>Values kaise bati hui hain?</td><td>Histogram</td><td><code>plt.hist(data, bins=)</code></td></tr>
+      <tr><td>Har category kitni baar?</td><td>Countplot</td><td><code>sns.countplot(x=, data=)</code></td></tr>
+      <tr><td>Data ka spread + outliers?</td><td>Boxplot</td><td><code>sns.boxplot(x=, y=, data=)</code></td></tr>
+      <tr><td>Rishton ka poora naksha?</td><td>Heatmap</td><td><code>sns.heatmap(corr, annot=True)</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Chart Anatomy — Ek Standard Template</h3>
+    <pre class="src">import matplotlib.pyplot as plt
+
+plt.plot(x, y, marker="o", color="green", label="Sales")  # 1. chart
+plt.title("Monthly Sales Trend")                           # 2. heading
+plt.xlabel("Month")                                        # 3. x ka naam
+plt.ylabel("Revenue (Rs)")                                 # 4. y ka naam
+plt.legend()                                               # 5. label dikhao
+plt.grid(True)                                             # 6. jaali
+plt.show()                                                 # 7. DIKHAO!</pre>
+    <p>📌 <b>bins</b> = histogram mein kitne dabbey. <b>marker="o"</b> = har point pe gol circle. <b>label + legend</b> = jab ek se zyada lines hon.</p>
+  </div>
+
+  <div class="card">
+    <h3>D. Seaborn Toolkit</h3>
+    <table>
+      <tr><th>Function</th><th>Input</th><th>Use</th></tr>
+      <tr><td><code>sns.countplot(x="city", data=df)</code></td><td>Ek text column</td><td>Har value kitni baar</td></tr>
+      <tr><td><code>sns.boxplot(x="product", y="revenue", data=df)</code></td><td>Text + number column</td><td>Group-wise spread</td></tr>
+      <tr><td><code>sns.heatmap(df[cols].corr(), annot=True)</code></td><td>Correlation table</td><td>Rishton ka rang naksha</td></tr>
+      <tr><td><code>sns.set_style("whitegrid")</code></td><td>—</td><td>Background style</td></tr>
+    </table>
+    <div class="tip">🍬 <b>corr() ka reading rule:</b> +1 = seedha rishta (jaise padha toh marks bade), 0 = koi rishta nahi, −1 = ulta rishta (jaise TV time vs marks 😄).</div>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Har demo ke baad chart window dikhega — usse point karke samjhao:</p>
+
+  <div class="card"><h3>Demo 1 – Line Plot (Full Anatomy)</h3>
+    <pre class="src">import matplotlib.pyplot as plt
+
+months = ["Jan", "Feb", "Mar", "Apr"]
+sales = [150000, 200000, 135000, 140000]
+
+plt.plot(months, sales, marker="o", color="green", label="Sales")
+plt.title("Monthly Sales Trend")
+plt.xlabel("Month")
+plt.ylabel("Revenue (Rs)")
+plt.legend()
+plt.grid(True)
+plt.show()</pre>
+    <div class="out">📊 Chart window: Green line, har mahine pe circle marker. Feb se Mar mein girawat (200k → 135k) ekdum dikhti hai — table mein dhundna padta tha!</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Bar Chart (Comparison)</h3>
+    <pre class="src">products = ["Laptop", "Phone", "Tablet"]
+revenue = [330000, 160000, 135000]
+
+plt.bar(products, revenue, color=["#1f77b4", "#ff7f0e", "#2ca02c"])
+plt.title("Revenue by Product")
+plt.xlabel("Product")
+plt.ylabel("Revenue (Rs)")
+plt.show()</pre>
+    <div class="out">📊 Chart window: 3 lambi patli bars — Laptop ki bar sabse unchi. Comparison ab turant samajh aata hai.</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Scatter Plot (Rishta Dekho)</h3>
+    <pre class="src">hours = [2, 3, 5, 1, 4, 6, 3, 5]
+marks = [45, 55, 75, 35, 65, 85, 50, 80]
+
+plt.scatter(hours, marks, color="tomato")
+plt.title("Study Hours vs Marks")
+plt.xlabel("Study Hours")
+plt.ylabel("Marks")
+plt.grid(True)
+plt.show()</pre>
+    <div class="out">📊 Chart window: Points left-neeche se right-upar jaate hue — matlab jitne ghante padhai, utne marks. Ye hi to <b>positive relationship</b> hai!</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Histogram (Batwaran)</h3>
+    <pre class="src">import numpy as np
+
+marks = np.random.randint(20, 101, 200)   # 200 students ke random marks
+plt.hist(marks, bins=8, color="skyblue", edgecolor="black")
+plt.title("Marks Distribution (200 Students)")
+plt.xlabel("Marks Range")
+plt.ylabel("Number of Students")
+plt.show()</pre>
+    <div class="out">📊 Chart window: 8 dabbey (bins). Har dabbe ki height = us range mein kitne students. Dekho — 20–35 marks wale alag se chhue hue dikhte hain 😄</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Subplots (Ek Window, Do Charts)</h3>
+    <pre class="src">plt.subplot(1, 2, 1)              # 1 row, 2 columns, pehla
+plt.bar(products, revenue, color="teal")
+plt.title("Product Revenue")
+
+plt.subplot(1, 2, 2)              # 1 row, 2 columns, dusra
+plt.plot(months, sales, marker="o", color="purple")
+plt.title("Monthly Trend")
+
+plt.tight_layout()                # overlap theek karo
+plt.show()</pre>
+    <div class="out">📊 Chart window: Ek hi window mein side-by-side do charts — left bar, right line. Dashboard ka feel aa gaya!</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Seaborn: countplot</h3>
+    <pre class="src">import seaborn as sns
+import pandas as pd
+
+df = pd.DataFrame({
+    "city": ["Delhi", "Mumbai", "Delhi", "Pune", "Delhi",
+             "Mumbai", "Delhi", "Pune", "Delhi", "Mumbai", "Pune", "Delhi"]
+})
+sns.countplot(x="city", data=df, color="coral")
+plt.title("Orders per City")
+plt.xlabel("City")
+plt.ylabel("Order Count")
+plt.show()</pre>
+    <div class="out">📊 Chart window: Delhi = 6, Mumbai = 3, Pune = 2 ki bars. value_counts ka <b>chart version</b> — bina ek bhi count likhe!</div>
+  </div>
+
+  <div class="card"><h3>Demo 7 – Seaborn: boxplot</h3>
+    <pre class="src">df = pd.DataFrame({
+    "product": ["Laptop", "Laptop", "Laptop", "Laptop", "Laptop",
+                "Phone", "Phone", "Phone", "Phone", "Phone",
+                "Tablet", "Tablet"],
+    "revenue": [55000, 55000, 110000, 55000, 55000,
+                40000, 40000, 20000, 60000, 40000,
+                45000, 30000]
+})
+sns.boxplot(x="product", y="revenue", data=df)
+plt.title("Revenue Spread by Product")
+plt.show()</pre>
+    <div class="out">📊 Chart window: Har product ka ek dabba — beech ki line = median, dabbey = aadha data, bahar ke points = outliers. Laptop mein 110000 wala point upar jhank raha hai — <b>outlier</b> (wo bada 2-laptop order!).</div>
+  </div>
+
+  <div class="card"><h3>Demo 8 – Seaborn: heatmap (Correlation)</h3>
+    <pre class="src">data = pd.DataFrame({
+    "hours": [2, 3, 5, 1, 4, 6, 3, 5],
+    "marks": [45, 55, 75, 35, 65, 85, 50, 80]
+})
+corr = data.corr()          # correlation table
+print(corr)
+
+sns.heatmap(corr, annot=True, cmap="coolwarm")
+plt.title("Correlation Heatmap")
+plt.show()</pre>
+    <pre class="out">          hours     marks
+hours         1.0       0.95
+marks         0.95      1.0</pre>
+    <div class="out">📊 Chart window: 2x2 grid — diagonal hamesha 1.0 (khud ka rishta). hours–marks cell mein 0.95 gaad red/lal rang = bahut strong positive rishta!</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Concept check</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td><code>plt.show()</code> kyu zaroori hai?</td><td>Iske bina chart screen pe render nahi hota</td></tr>
+      <tr><td>2</td><td>Line vs Bar — kab kaunsa?</td><td>Time/trend → Line; categories ki comparison → Bar</td></tr>
+      <tr><td>3</td><td>Histogram aur Bar chart same nahi hain?</td><td>Nahi — histogram <b>ranges (bins)</b> mein distribution dikhata hai, bar categories compare karta hai</td></tr>
+      <tr><td>4</td><td><code>legend()</code> kab chahiye?</td><td>Jab ek chart mein <b>ek se zyada</b> lines/series hon</td></tr>
+      <tr><td>5</td><td>Boxplot mein outliers kaise dikhte hain?</td><td>Dabbe se bahar alag points</td></tr>
+      <tr><td>6</td><td>Heatmap mein diagonal 1.0 kyu?</td><td>Har column ka khud ke saath correlation perfect hota hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:52%">Code</th><th>Answer</th></tr>
+      <tr><td><code>plt.scatter([1,2,3],[5,10,15])</code></td><td>3 points, seedhi badhti line jaisa pattern</td></tr>
+      <tr><td><code>plt.hist([1,1,1,5,5,9], bins=3)</code></td><td>Pehle dabbe mein 3, doosre mein 2, teesre mein 1</td></tr>
+      <tr><td><code>sns.countplot</code> vs <code>value_counts()</code></td><td>Wahi data — ek chart, ek numbers</td></tr>
+      <tr><td><code>plt.subplot(2, 1, 2)</code></td><td>2 rows × 1 column ka <b>dusra</b> (neeche wala) slot</td></tr>
+      <tr><td>corr = −0.8 ka matlab?</td><td>Strong ulta rishta — ek badhe toh doosra ghatta hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:48%">Code</th><th>Error / Fix</th></tr>
+      <tr><td>Plot banaya, par kuch nahi dikha</td><td><code>plt.show()</code> likhna bhool gaye</td></tr>
+      <tr><td><code>plt.bar("product", "revenue")</code></td><td>Lists/DataFrames chahiye — strings nahi: <code>plt.bar(products, revenue)</code></td></tr>
+      <tr><td><code>sns.boxplot(x="product", y="revenue")</code></td><td><code>data=df</code> dena bhool gaye — Seaborn ko DataFrame batana zaroori</td></tr>
+      <tr><td>Do subplot banaye, upar wale pe neeche wala chhap gaya</td><td>Doosre subplot se pehle <code>plt.tight_layout()</code> — spacing auto-theek</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 35 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>Why visualize data?</td><td>To identify patterns, trends and outliers quickly, which tables hide.</td></tr>
+      <tr><td>2</td><td>Matplotlib vs Seaborn?</td><td>Matplotlib = base library with full control; Seaborn = built on it, attractive statistical charts with less code, works directly with DataFrames.</td></tr>
+      <tr><td>3</td><td>When do you use a histogram?</td><td>To see how numeric values are distributed across ranges (bins).</td></tr>
+      <tr><td>4</td><td>What does a boxplot show?</td><td>Median, quartiles, spread and outliers of data.</td></tr>
+      <tr><td>5</td><td>What is a correlation heatmap?</td><td>A colored grid showing correlation values between numeric columns (−1 to +1).</td></tr>
+      <tr><td>6</td><td>Name the 4 anatomy commands.</td><td>title(), xlabel(), ylabel(), legend() (+ grid for looks, show() to render).</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Question — Solution (4 students marks chart)</h3>
+    <pre class="src">import matplotlib.pyplot as plt
+
+names = ["Amit", "Priya", "Rahul", "Sneha"]
+marks = [85, 92, 78, 88]
+
+plt.bar(names, marks, color="green")
+plt.title("Student Marks")
+plt.xlabel("Student")
+plt.ylabel("Marks (out of 100)")
+plt.show()</pre>
+    <div class="out">📊 Chart window: Priya ki sabse unchi bar (92), Rahul ki sabse nichi (78)</div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Apne 5 subject ke marks ka <b>bar chart</b> banao (title, labels, grid ke saath).</li>
+      <li>Apni last 6 months ki pocket money ka <b>line chart</b> banao — marker ke saath.</li>
+      <li>100 random dice rolls ka <b>histogram</b> (bins=6) banao — kya 6 dabbey barabar hain? Kyu?</li>
+      <li>Day 34 wale <code>sales.csv</code> ka <b>city-wise revenue bar chart</b> banao (groupby ke saath).</li>
+      <li>2 subplots (1 row, 2 columns): left mein product revenue bar, right mein monthly trend line.</li>
+      <li><b>Bonus:</b> sales.csv pe <code>sns.boxplot(x="product", y="revenue")</code> — aur 2 lines mein likho kis product mein outlier hai.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">import matplotlib.pyplot as plt
+import seaborn as sns
+import pandas as pd
+import numpy as np
+
+# 3. Dice histogram
+rolls = np.random.randint(1, 7, 100)
+plt.hist(rolls, bins=6, color="orange", edgecolor="black")
+plt.show()
+# 100 rolls mein dabbey lagbhag barabar — sample chhota hai,
+# 10000 rolls pe aur bhi samantar (1/6 each) aayega
+
+# 4. City-wise revenue from CSV
+df = pd.read_csv("sales.csv").dropna()
+df["revenue"] = df["quantity"] * df["price"]
+city_rev = df.groupby("city")["revenue"].sum()
+plt.bar(city_rev.index, city_rev.values, color="steelblue")
+plt.title("City-wise Revenue")
+plt.show()
+
+# 5. Subplots
+plt.subplot(1, 2, 1)
+plt.bar(city_rev.index, city_rev.values)
+plt.title("City Revenue")
+plt.subplot(1, 2, 2)
+months = ["Jan", "Feb", "Mar", "Apr"]
+sales = [150000, 200000, 135000, 140000]
+plt.plot(months, sales, marker="o")
+plt.title("Monthly Trend")
+plt.tight_layout()
+plt.show()
+
+# 6. Bonus boxplot
+sns.boxplot(x="product", y="revenue", data=df)
+plt.show()
+# Laptop mein outlier — 110000 wala double order</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>pip install matplotlib seaborn</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Line plot + full anatomy</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Bar chart</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Scatter plot</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Histogram + bins</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Subplots + tight_layout</span></label>
+    <label><input type="checkbox" data-id="c7"><span>Seaborn countplot</span></label>
+    <label><input type="checkbox" data-id="c8"><span>Seaborn boxplot</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Seaborn heatmap + corr()</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Marks / Sales / Monthly Programs</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Student Test + Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Har chart banane se <b>pehle</b> poocho — "kaunsa chart loge aur kyu?" — chart chooser table ko internalize karwao.</div>
+  <div class="tip"><b>2.</b> Demo 1 ka anatomy 7 lines likhwao har student se — jaise aarti hoti hai, waise har chart se pehle. Title-label-show kabhi miss nahi hoga.</div>
+  <div class="tip"><b>3.</b> Scatter wale demo mein apne class ka data use karo (padhai ke ghante vs marks) — students khud ko chart mein dhundenge. Engagement 100x!</div>
+  <div class="tip"><b>4.</b> Boxplot samjhana mushkil hai — sirf "median line, dabba, bahar wale points = outliers" itna hi bolo, quartiles ki gehraai baad mein.</div>
+  <div class="tip"><b>5.</b> Kal mini project hai — aaj ke teen programs (marks, sales, trend) wahi kal bade project ke charts banenge. Remind karo!</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day34.html"><span class="dir">← PREV</span>Day 34: Pandas Advanced (Cleaning, groupby, merge)</a>
+    <a href="day36.html"><span class="dir">NEXT →</span>Day 36: Data Analysis Mini Project 🏆</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 35 of 45 • Kal poora project — analyst banne ka din 🔥</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d35-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

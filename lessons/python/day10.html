@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 10 — *args, **kwargs &amp; Flexible Functions  | PyHero</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day10.html">Day 10</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 10 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 10</div>
+    <h1>*args, **kwargs &amp; Flexible Functions 🎒</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Day 9 completion zaroori</span>
+      <span class="chip">🎯 *args + **kwargs + keyword args + traps + 2 programs</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: def, return, default params</td><td>Rapid fire QA</td></tr>
+    <tr><td>10–25 min</td><td><code>*args</code> — jitne bhi positional arguments</td><td>Board + Code</td></tr>
+    <tr><td>25–40 min</td><td><code>**kwargs</code> — named arguments ka dabba</td><td>Live coding</td></tr>
+    <tr><td>40–50 min</td><td>Keyword + keyword-only arguments</td><td>Live coding</td></tr>
+    <tr><td>50–65 min</td><td>Mutable default argument trap 😈</td><td>WOW demo</td></tr>
+    <tr><td>65–80 min</td><td>Functions as objects + unpacking <code>*</code>/<code>**</code></td><td>Board + Code</td></tr>
+    <tr><td>80–90 min</td><td>Programs: Flexible Sum + Profile Builder</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Problem se shuru karo — fixed parameters 😤</h3>
+    <div class="speak">"Kal wale <code>add(a, b)</code> mein sirf do number jod sakte the. Agar dost bole 'do ka sum', 'paanch ka sum', 'sau ka sum' — har baar function badloge? Nahi. Aaj seekhenge function ko <b>flexible</b> banana — jitne arguments aaye, sab khush."</div>
+    <pre class="src">def add(a, b):
+    return a + b
+
+print(add(2, 3))     # 5 ✅
+print(add(1, 2, 3))  # ❌ TypeError: takes 2 arguments but 3 given</pre>
+    <p>Yahi problem aaj ke topic ka <b>kya hai</b> hai — isko dikha ke hi shuru karo.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: *args — Shopping Bag Analogy 🛍️</h3>
+    <div class="speak">"Jaise mall mein shopping bag de dete hain — jitna saman uthaya, sab bag mein chala jata hai. <code>*args</code> bhi wahi bag hai: jo bhi extra positional arguments aaye, Python unhe <b>tuple</b> bana ke <code>args</code> naam ke variable mein daal deta hai. Star ka matlab: 'bag khol ke bhar do'."</div>
+    <p><b>Kaise samjhana hai:</b> Pehle bina star ke dikhao ki <code>args</code> ek normal naam hai — star sirf Python ka signal hai. Phir loop se tuple ke items print karwao. naam <code>args</code> fix nahi hai — <code>*numbers</code> bhi chalega — <b>star zaroori hai, naam nahi</b>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: **kwargs — Named Dabba Analogy 🏷️</h3>
+    <div class="speak">"Shopping bag mein kya daala, yaad nahi rehta. Isliye courier wale har packet pe <b>label</b> lagate hain. <code>**kwargs</code> labelled packets ka dabba hai — jo bhi <code>naam=value</code> wale arguments aaye, Python unhe <b>dictionary</b> bana ke <code>kwargs</code> mein rakhta hai. Do star = label ke saath saman."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Mutable Default Argument Trap 😈 (Aaj ka WOW moment)</h3>
+    <div class="speak">"Ye Python ka sabse famous trap hai — bade bade programmers phaste hain. Default value <code>[]</code> sirf ek baar banti hai, function define hote waqt. Har call <b>usi purane list</b> pe kaam karti hai — jaise hostel ka shared fridge: sab usi mein daalte rehte hain, naya fridge nahi aata!"</div>
+    <p>Ye demo <b>khud student se karwao</b> — pehle predict karwao, phir run karo:</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Functions as Objects 👑</h3>
+    <div class="speak">"Python mein function bhi ek <b>object</b> hai — jaise string, list. Isko variable mein rakh sakte ho, list mein rakh sakte ho, dusre function ko de sakte ho — bina brackets ke! Brackets lagane pe call hota hai, bina brackets ke function ka <b>naam/address</b> jata hai. Ye cheez Day 11 ke map/filter ki foundation hai."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>*args:</b> Collects extra positional arguments into a <b>tuple</b>.</li>
+      <li><b>**kwargs:</b> Collects extra keyword arguments into a <b>dictionary</b>.</li>
+      <li><b>Keyword argument:</b> Argument passed as <code>name=value</code> — order ki parwah nahi.</li>
+      <li><b>Keyword-only argument:</b> A parameter after <code>*</code> that can only be passed by name.</li>
+      <li><b>Mutable default trap:</b> A mutable default (list/dict) is created once and shared across all calls.</li>
+      <li><b>First-class function:</b> A function that can be stored in variables, passed as an argument, and returned.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Parameter Order Rule (yaad rakhne wala order)</h3>
+    <table>
+      <tr><th style="width:10%">Order</th><th>Type</th><th>Example</th></tr>
+      <tr><td>1</td><td>Normal parameters</td><td><code>def f(a, b)</code></td></tr>
+      <tr><td>2</td><td>Default parameters</td><td><code>def f(a, b=5)</code></td></tr>
+      <tr><td>3</td><td><code>*args</code></td><td><code>def f(a, *args)</code></td></tr>
+      <tr><td>4</td><td>Keyword-only parameters</td><td><code>def f(a, *, key)</code></td></tr>
+      <tr><td>5</td><td><code>**kwargs</code> — hamesha sabse last</td><td><code>def f(a, *args, key=0, **kwargs)</code></td></tr>
+    </table>
+    <div class="tip">🍬 Yaad rakhne ka funda: <b>"pehle normal, phir default, phir bag (*args), phir labelled bag (**kwargs)"</b>.</div>
+  </div>
+
+  <div class="card">
+    <h3>C. *args vs **kwargs Table</h3>
+    <table>
+      <tr><th></th><th><code>*args</code></th><th><code>**kwargs</code></th></tr>
+      <tr><td>Kya collect karta hai?</td><td>Positional arguments</td><td>Keyword arguments</td></tr>
+      <tr><td>Kis dabbe mein?</td><td><b>tuple</b></td><td><b>dict</b></td></tr>
+      <tr><td>Kaise access?</td><td><code>args[0]</code>, <code>for x in args</code></td><td><code>kwargs["key"]</code>, <code>.items()</code>, <code>.keys()</code></td></tr>
+      <tr><td>Call example</td><td><code>f(1, 2, 3)</code></td><td><code>f(name="Aman", age=21)</code></td></tr>
+      <tr><td>Star/naam?</td><td>Star zaroori, naam optional</td><td>Do star zaroori, naam optional</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Unpacking (ulta kaam) — Board Note</h3>
+    <p>Definition mein star <b>pack</b> karta hai; call mein star <b>unpack</b> karta hai:</p>
+    <pre class="src">nums = [1, 2, 3]
+print(*nums)              # 1 2 3   (list khol di)
+add(*nums)                # add(1, 2, 3) jaisa
+
+data = {"name": "Aman", "age": 21}
+show(**data)              # show(name="Aman", age=21) jaisa</pre>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – *args basic</h3>
+    <pre class="src">def show(*args):
+    print(args, type(args))
+
+show(1, 2, 3)
+show("a", "b")</pre>
+    <div class="out">(1, 2, 3) &lt;class 'tuple'&gt;<br>('a', 'b') &lt;class 'tuple'&gt;</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – *args ko loop se use karna</h3>
+    <pre class="src">def greeting_all(*names):
+    for name in names:
+        print("Hello", name)
+
+greeting_all("Aman", "Riya", "Kabir")</pre>
+    <div class="out">Hello Aman<br>Hello Riya<br>Hello Kabir</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – **kwargs basic</h3>
+    <pre class="src">def show(**kwargs):
+    print(kwargs, type(kwargs))
+
+show(name="Aman", age=21, city="Delhi")</pre>
+    <div class="out">{'name': 'Aman', 'age': 21, 'city': 'Delhi'} &lt;class 'dict'&gt;</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Sab kuch ek saath (order rule)</h3>
+    <pre class="src">def report(roll, *marks, grade="B", **extra):
+    print("Roll:", roll)
+    print("Marks:", marks)
+    print("Grade:", grade)
+    print("Extra:", extra)
+
+report(101, 80, 90, 85, grade="A", name="Aman")</pre>
+    <div class="out">Roll: 101<br>Marks: (80, 90, 85)<br>Grade: A<br>Extra: {'name': 'Aman'}</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Keyword-only argument (star ke baad wala)</h3>
+    <pre class="src">def order(item, *, urgent=False):
+    msg = item + " ordered"
+    if urgent:
+        msg = msg + " (URGENT!)"
+    print(msg)
+
+order("Pizza")               # ✅
+order("Medicine", urgent=True)   # ✅ naam se hi dena padega
+order("Pizza", True)         # ❌ TypeError</pre>
+    <div class="speak">"Star ke baad wale parameters ko <b>naam se hi</b> dena padta hai — jaise exam form mein 'emergency contact' mandatory label ke saath hota hai, position se nahi chalta."</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Mutable Default Trap 😈 (WOW)</h3>
+    <pre class="src">def add_item(item, cart=[]):    # ❌ TRAP
+    cart.append(item)
+    return cart
+
+print(add_item("milk"))
+print(add_item("eggs"))
+print(add_item("bread"))</pre>
+    <div class="out">['milk']<br>['milk', 'eggs']<br>['milk', 'eggs', 'bread']</div>
+    <p>Poocho: "Har call mein nayi list kyu nahi bani?" 🤯 — Kyunki default list <b>ek hi baar</b> banti hai, define hote waqt.</p>
+  </div>
+
+  <div class="card"><h3>Demo 7 – Trap ka Fix ✅ (None wala pattern)</h3>
+    <pre class="src">def add_item(item, cart=None):
+    if cart is None:
+        cart = []            # har call pe nayi list
+    cart.append(item)
+    return cart
+
+print(add_item("milk"))
+print(add_item("eggs"))</pre>
+    <div class="out">['milk']<br>['eggs']</div>
+    <div class="warn">⚠️ Golden rule: default value mein mutable (list/dict/set) kabhi mat likho — <code>None</code> likho aur andar banao.</div>
+  </div>
+
+  <div class="card"><h3>Demo 8 – Functions as Objects</h3>
+    <pre class="src">def shout(text):
+    return text.upper()
+
+def whisper(text):
+    return text.lower()
+
+speak = shout            # brackets NAHI — function ka naam copy hua
+print(speak("hello"))    # HELLO
+
+def talk(func, msg):     # function ko argument ke roop mein bhejna
+    print(func(msg))
+
+talk(shout, "Hi")        # HI
+talk(whisper, "Hi")      # hi</pre>
+    <div class="out">HELLO<br>HI<br>hi</div>
+  </div>
+
+  <div class="card"><h3>Demo 9 – Unpacking: * aur ** call mein</h3>
+    <pre class="src">def add(a, b, c):
+    return a + b + c
+
+nums = [10, 20, 30]
+print(add(*nums))            # add(10, 20, 30)
+
+info = {"a": 1, "b": 2, "c": 3}
+print(add(**info))           # add(a=1, b=2, c=3)</pre>
+    <div class="out">60<br>6</div>
+  </div>
+
+  <div class="card"><h3>Program 1: Flexible Sum</h3>
+    <pre class="src">def flexible_sum(*args, start=0):
+    """Jitne bhi numbers do, sabka sum + start."""
+    total = start
+    for n in args:
+        total = total + n
+    return total
+
+print(flexible_sum(1, 2, 3))
+print(flexible_sum(1, 2, 3, 4, 5))
+print(flexible_sum(10, 20, start=100))
+print(flexible_sum())</pre>
+    <div class="out">6<br>15<br>130<br>0</div>
+  </div>
+
+  <div class="card"><h3>Program 2: Profile Builder</h3>
+    <pre class="src">def build_profile(first, last, **info):
+    """Naam + jitni bhi extra details, ek dict banao."""
+    profile = {"name": first + " " + last}
+    for key, value in info.items():
+        profile[key] = value
+    return profile
+
+p = build_profile("Aman", "Verma", age=21, city="Delhi", skill="Python")
+for key, value in p.items():
+    print(key, ":", value)</pre>
+    <div class="out">name : Aman Verma<br>age : 21<br>city : Delhi<br>skill : Python</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>*args kis data structure mein arguments collect karta hai?</td><td><b>Tuple</b></td></tr>
+      <tr><td>2</td><td>**kwargs kis data structure mein?</td><td><b>Dictionary</b></td></tr>
+      <tr><td>3</td><td><code>args</code> naam fix hai?</td><td>Nahi — star zaroori hai, naam kuch bhi ho sakta hai</td></tr>
+      <tr><td>4</td><td>**kwargs kahan rakhte hain parameter list mein?</td><td>Sabse last mein</td></tr>
+      <tr><td>5</td><td>Mutable default trap ka fix kya hai?</td><td>Default <code>None</code> rakho, andar check karke nayi list banao</td></tr>
+      <tr><td>6</td><td><code>speak = shout</code> mein brackets kyu nahi?</td><td>Brackets = call; bina brackets = function ko object ki tarah assign karna</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:58%">Code</th><th>Answer</th></tr>
+      <tr><td><code>def f(*args): return args</code> → <code>print(f(1, 2))</code></td><td><code>(1, 2)</code></td></tr>
+      <tr><td><code>def f(**kw): return kw</code> → <code>print(f(x=1))</code></td><td><code>{'x': 1}</code></td></tr>
+      <tr><td><code>print(*[1, 2, 3])</code></td><td><code>1 2 3</code> (unpacking)</td></tr>
+      <tr><td><code>def f(a, b=2): return a + b</code> → <code>print(f(10))</code></td><td><code>12</code></td></tr>
+      <tr><td><code>def f(a, *, b): return a + b</code> → <code>print(f(1, b=2))</code></td><td><code>3</code> — b naam se hi</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>def f(**kwargs, *args):</code></td><td>Order galat — <code>def f(*args, **kwargs):</code> (**kwargs last)</td></tr>
+      <tr><td><code>def f(a=1, b):</code></td><td>Default pehle aa gaya — <code>def f(b, a=1):</code></td></tr>
+      <tr><td><code>def f(*args): print(args[5])</code> with <code>f(1,2)</code></td><td>IndexError — tuple mein sirf 2 items hain</td></tr>
+      <tr><td><code>def f(item, lst=[]): lst.append(item)</code></td><td>Mutable default trap — <code>lst=None</code> + andar <code>if lst is None: lst = []</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 10 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is *args?</td><td>A parameter that collects extra positional arguments into a tuple.</td></tr>
+      <tr><td>2</td><td>What is **kwargs?</td><td>A parameter that collects extra keyword arguments into a dictionary.</td></tr>
+      <tr><td>3</td><td>Correct order of parameters?</td><td>Normal → default → *args → keyword-only (after *) → **kwargs.</td></tr>
+      <tr><td>4</td><td>What is the mutable default argument problem?</td><td>A mutable default value is created once and shared across calls, so changes persist between calls.</td></tr>
+      <tr><td>5</td><td>How do you fix the mutable default trap?</td><td>Use None as default, then create a new list inside: <code>if lst is None: lst = []</code>.</td></tr>
+      <tr><td>6</td><td>What is a keyword-only argument?</td><td>A parameter written after * that must be passed by name, never by position.</td></tr>
+      <tr><td>7</td><td>What does "functions are objects" mean?</td><td>Functions can be assigned to variables, stored in collections, and passed as arguments like any value.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: Sab numbers ka product
+def product(*args):
+    result = 1
+    for n in args:
+        result = result * n
+    return result
+print(product(2, 3, 4))          # 24
+
+# Q2: Student info printer (kwargs)
+def student_info(**kwargs):
+    for key, value in kwargs.items():
+        print(key, "=", value)
+student_info(name="Riya", marks=92)
+
+# Q3: Safe list append (None pattern)
+def append_many(*items, lst=None):
+    if lst is None:
+        lst = []
+    for it in items:
+        lst.append(it)
+    return lst
+print(append_many(1, 2, 3))      # [1, 2, 3]
+
+# Q4: Function ko list mein rakhna
+def square(x): return x * x
+def cube(x): return x * x * x
+funcs = [square, cube]
+print(funcs[0](5), funcs[1](5))  # 25 125</pre>
+    <div class="out">24<br>name = Riya<br>marks = 92<br>[1, 2, 3]<br>25 125</div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li><code>maximum(*args)</code> likho — kitne bhi numbers, sabse bada return kare (bina <code>max()</code> use kiye).</li>
+      <li><code>make_pizza(size, *toppings)</code> — "12-inch pizza with X, Y, Z" print kare.</li>
+      <li><code>describe_pet(animal, **info)</code> — pet ki details dict se print kare.</li>
+      <li><code>join_words(*words, sep=" ")</code> — keyword-only <code>sep</code> se words jodo.</li>
+      <li>Mutable trap wala function khud likho (galat version), output predict karo, phir fix karo.</li>
+      <li><b>Bonus:</b> Ek function likho jo dusre function ko argument le — <code>apply(func, n)</code>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Maximum without max()
+def maximum(*args):
+    biggest = args[0]
+    for n in args:
+        if n &gt; biggest:
+            biggest = n
+    return biggest
+print(maximum(4, 19, 7))         # 19
+
+# 2. Pizza
+def make_pizza(size, *toppings):
+    print(size, "- inch pizza with", end=" ")
+    for t in toppings:
+        print(t, end=" ")
+    print()
+make_pizza(12, "cheese", "onion")   # 12 - inch pizza with cheese onion
+
+# 3. Pet
+def describe_pet(animal, **info):
+    print(animal.upper(), ":")
+    for key, value in info.items():
+        print(" ", key, "->", value)
+describe_pet("dog", name="Moti", age=3)
+
+# 4. Join words
+def join_words(*words, sep=" "):
+    result = ""
+    for i, w in enumerate(words):
+        if i &gt; 0:
+            result = result + sep
+        result = result + w
+    return result
+print(join_words("PyHero", "is", "fun"))          # PyHero is fun
+print(join_words("a", "b", "c", sep="-"))           # a-b-c
+
+# 5. Trap predict + fix — trap version gives
+# ['x'], ['x','y'], ['x','y','z']  (shared list!)
+# Fix: None pattern (Demo 7 jaisa)
+
+# Bonus: apply
+def apply(func, n):
+    return func(n)
+def double(x): return x * 2
+print(apply(double, 7))          # 14</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Fixed-parameter problem + *args</span></label>
+    <label><input type="checkbox" data-id="c2"><span>*args = tuple (loop demo)</span></label>
+    <label><input type="checkbox" data-id="c3"><span>**kwargs = dict</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Parameter order rule + mix demo</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Keyword-only arguments</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Mutable default trap + None fix</span></label>
+    <label><input type="checkbox" data-id="c7"><span>Functions as objects</span></label>
+    <label><input type="checkbox" data-id="c8"><span>Unpacking * / ** in calls</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Program: Flexible Sum</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Program: Profile Builder</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Student Test</span></label>
+    <label><input type="checkbox" data-id="c12"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Mutable trap demo <b>pehle predict karwao</b> — 90% galat predict karenge, phir surprise zyada yaad rahega. "Shared fridge" wali line repeat karte raho.</div>
+  <div class="tip"><b>2.</b> *args/**kwargs likhte waqt board pe <b>order rule</b> hamesha dikhaao — interview mein poocha jata hai.</div>
+  <div class="tip"><b>3.</b> "Star pack karta hai, star unpack karta hai" — same symbol, ulta kaam. Dono direction ke demos zaroor karo, warna Day 11 mein map/filter confuse karega.</div>
+  <div class="tip"><b>4.</b> Functions-as-objects demo mein <code>speak = shout</code> ke baad poocho: "agar <code>speak = shout()</code> likh dete toh kya hota?" — jawab: call ho jata, return value None assign hoti.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day9.html"><span class="dir">← PREV</span>Day 9: Functions, Parameters, Return, Scope</a>
+    <a href="day11.html"><span class="dir">NEXT →</span>Day 11: Lambda, map(), filter(), reduce()</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 10 of 45 • Kal poochna: "*args ka type kya hai?" 🔥</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d10-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

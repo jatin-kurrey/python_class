@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 21 — Lambda Expressions aur Stream API | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day21.html">Day 21</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 21 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 21</div>
+    <h1>Lambda Expressions aur Stream API</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🚀 Advanced — Phase 5</span>
+      <span class="chip">🎯 Lambda + Functional Interface + filter/map/reduce</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Lambda kya hai? Anonymous inner class ki problem</td><td>Discussion + Waiter analogy</td></tr>
+    <tr><td>10–25 min</td><td>Lambda Syntax — 3 forms + Functional Interface</td><td>Board + Live coding</td></tr>
+    <tr><td>25–35 min</td><td>Built-in interfaces: Predicate, Function, Consumer, Supplier</td><td>Board table</td></tr>
+    <tr><td>35–50 min</td><td>Stream API — kya hai, kaise kaam karta hai</td><td>Discussion + Conveyor belt analogy</td></tr>
+    <tr><td>50–65 min</td><td>filter(), map(), sorted(), forEach(), collect()</td><td>Live coding</td></tr>
+    <tr><td>65–75 min</td><td>reduce() + Method Reference (<code>::</code>)</td><td>Live coding</td></tr>
+    <tr><td>75–80 min</td><td>Old loop vs Stream comparison</td><td>Discussion</td></tr>
+    <tr><td>Last 5 min</td><td>Test + Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+  <div class="card">
+    <h3>Step 1: Lambda se pehle — problem kya thi?</h3>
+    <div class="speak">"Socho tum ek restaurant mein waiter ko bolte ho: 'jo customer window seat pe baithe ho, usko paani do'. Tum poora paragraph nahi bolte — chhoti si instruction dete ho. Java 8 se pehle aisi chhoti instructions dene ke liye bhi humein poora class likhna padta tha — interface, implements, method... lambi kahani. Lambda us chhoti instruction ko ek line mein dene ka tarika hai."</div>
+    <p>Old tarike mein ek chhoti si sorting rule likhne ke liye poora <code>Comparator</code> class bana padta tha — 5-6 lines. Lambda mein wahi kaam <b>ek line</b> mein ho jata hai. Aaj hum dono tarike side-by-side dekhenge.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Lambda Syntax — arrow ka matlab</h3>
+    <div class="speak">"Lambda ka structure yaad rakho: <b>(input) → output</b>. Left side mein jo cheez aati hai, right side mein kya karna hai. Jaise maths mein f(x) = x + 5 likhte ho — wahi cheez hai! Java ne maths wale function ko code mein le aaya."</div>
+    <ul>
+      <li>Poora form: <code>(int a, int b) -&gt; { return a + b; }</code></li>
+      <li>Types chhupao: <code>(a, b) -&gt; { return a + b; }</code></li>
+      <li>Ek line + return chhupao: <code>(a, b) -&gt; a + b</code> ✅ (sabse common)</li>
+      <li>Ek parameter ho toh bracket bhi hat sakta hai: <code>x -&gt; x * x</code></li>
+    </ul>
+    <div class="warn">⚠️ Ek line wale lambda mein <code>return</code> aur <code>{ }</code> dono nahi likhte — ya dono likho, ya dono hatao. Sirf <code>(a, b) -&gt; return a + b;</code> likha toh compile error.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Functional Interface — lambda ka contract</h3>
+    <div class="speak">"Lambda kabhi akele exist nahi karta — usko ek <b>target type</b> chahiye. Socho lambda ek pluggable charger hai, aur functional interface wo socket hai. Socket pe <b>sirf ek pin</b> honi chahiye — matlab interface mein <b>sirf ek abstract method</b> honi chahiye. Tabhi Java samajh pata hai ki ye lambda kis method ko fill karega."</div>
+    <p>Isi liye <code>@FunctionalInterface</code> annotation hoti hai — agar galti se do abstract methods likh diye toh compiler turant error dega. Interface mein jo method pehle se <code>public abstract</code> hota hai, usko likhne ki zaroorat nahi.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Java ke 4 ready-made sockets</h3>
+    <div class="speak">"Har baar apna interface banane ki zaroorat nahi — Java ne 4 common sockets pehle se bana ke rakhe hain. Yaad rakhne ka trick: <b>P-F-C-S</b> — Test karta hai, Transform karta hai, Khata hai (consume), Deta hai (supply)."</div>
+    <ul>
+      <li><code>Predicate&lt;T&gt;</code> — input le, <b>true/false</b> de → <code>t -&gt; t % 2 == 0</code></li>
+      <li><code>Function&lt;T,R&gt;</code> — input le, <b>kuch aur</b> de → <code>s -&gt; s.length()</code></li>
+      <li><code>Consumer&lt;T&gt;</code> — input le, <b>kuch karta hai</b>, kuch return nahi → <code>s -&gt; System.out.println(s)</code></li>
+      <li><code>Supplier&lt;T&gt;</code> — kuch nahi leta, bas <b>deta hai</b> → <code>() -&gt; new ArrayList&lt;&gt;()</code></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Stream API — conveyor belt analogy 🏭</h3>
+    <div class="speak">"List ek godown hai — usme saara saman pada hai. Stream ek <b>conveyor belt</b> hai: godown se saman belt pe aata hai, ek-ek station se guzarta hai (filter, map, sort), aur end mein packing station (collect) pe box hota hai. Godown (original list) <b>change nahi hota</b> — belt pe jo mila wahi process hua."</div>
+    <ul>
+      <li><b>Source</b>: <code>list.stream()</code> — belt chalu hui</li>
+      <li><b>Intermediate ops</b>: <code>filter</code>, <code>map</code>, <code>sorted</code>, <code>limit</code> — belt chalti rehti hai, har op nayi stream deta hai</li>
+      <li><b>Terminal op</b>: <code>forEach</code>, <code>collect</code>, <code>count</code>, <code>reduce</code> — yahan belt rukti hai, result milta hai</li>
+    </ul>
+    <div class="warn">⚠️ Terminal operation ke bina stream pe kuch bhi nahi chalta — sirf <code>list.stream().filter(...)</code> likh ke chhod doge toh output mein kuch nahi aayega. Belt ko rokna zaroori hai!</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: reduce() — packing ka final weight 🧮</h3>
+    <div class="speak">"filter aur map har element ko <b>alag-alag</b> process karte hain. reduce sab elements ko <b>ek cheez mein</b> mila deta hai — jaise 5 alag packets ka total weight nikalna. Pehla packet initial value (0) ke saath judta hai, phir uska result agle packet ke saath... aakhri mein ek hi number bachta hai."</div>
+    <p><code>reduce(0, (a, b) -&gt; a + b)</code> — yahan <code>a</code> ab tak ka running total hai, <code>b</code> agla element. Sum, max, min, count — sab isi pattern se bante hain.</p>
+    <div class="tip">🍬 <b>Method reference shortcut:</b> <code>(a, b) -&gt; a + b</code> ki jagah sum ke liye <code>Integer::sum</code> likh sakte ho, aur <code>x -&gt; System.out.println(x)</code> ki jagah <code>System.out::println</code>. Ye "method ka naam seedha do" wala shortcut hai — jab lambda sirf ek hi method ko call kar raha ho.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>A. Lambda Syntax Forms (3 levels)</h3>
+    <pre class="src">// 1. Full form
+(int a, int b) -&gt; { return a + b; }
+// 2. Types infer ho jaate hain
+(a, b) -&gt; { return a + b; }
+// 3. Ek expression — return aur braces gayab
+(a, b) -&gt; a + b</pre>
+    <p>Ek parameter: <code>x -&gt; x * x</code> &nbsp;•&nbsp; Zero parameter: <code>() -&gt; 42</code></p>
+  </div>
+
+  <div class="card">
+    <h3>B. 4 Built-in Functional Interfaces</h3>
+    <table>
+      <tr><th>Interface</th><th>Method</th><th>Input → Output</th><th>Example</th></tr>
+      <tr><td><code>Predicate&lt;T&gt;</code></td><td><code>test(T t)</code></td><td>T → boolean</td><td><code>n -&gt; n &gt; 18</code></td></tr>
+      <tr><td><code>Function&lt;T,R&gt;</code></td><td><code>apply(T t)</code></td><td>T → R</td><td><code>s -&gt; s.length()</code></td></tr>
+      <tr><td><code>Consumer&lt;T&gt;</code></td><td><code>accept(T t)</code></td><td>T → nothing</td><td><code>s -&gt; System.out.println(s)</code></td></tr>
+      <tr><td><code>Supplier&lt;T&gt;</code></td><td><code>get()</code></td><td>nothing → T</td><td><code>() -&gt; "Hello"</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Stream Pipeline Diagram (board pe draw karo)</h3>
+    <pre class="src">[ List / Set / Array ]        (SOURCE — godown)
+        |
+   .stream()                  (belt chalu)
+        |
+   .filter(...)               (station 1: kaun aage jayega?)
+        |
+   .map(...)                  (station 2: har item badlo)
+        |
+   .sorted(...)               (station 3: order mein lagao)
+        |
+   .collect(Collectors.toList())   (PACKING — final box)</pre>
+    <p>Yaad rakho: <b>Intermediate ops lazy</b> hain — terminal op call hone tak kuch execute nahi hota. Original list kabhi modify nahi hoti.</p>
+  </div>
+
+  <div class="card">
+    <h3>D. Common Stream Operations Table</h3>
+    <table>
+      <tr><th>Operation</th><th>Type</th><th>Kya karta hai</th><th>Example</th></tr>
+      <tr><td><code>filter(Predicate)</code></td><td>Intermediate</td><td>Condition pass karne wale rakhta hai</td><td><code>.filter(n -&gt; n % 2 == 0)</code></td></tr>
+      <tr><td><code>map(Function)</code></td><td>Intermediate</td><td>Har element ko transform karta hai</td><td><code>.map(String::toUpperCase)</code></td></tr>
+      <tr><td><code>sorted()</code></td><td>Intermediate</td><td>Order mein lagata hai</td><td><code>.sorted()</code> / <code>.sorted(Comparator.reverseOrder())</code></td></tr>
+      <tr><td><code>distinct()</code></td><td>Intermediate</td><td>Duplicates hata deta hai</td><td><code>.distinct()</code></td></tr>
+      <tr><td><code>limit(n)</code></td><td>Intermediate</td><td>Pehle n elements</td><td><code>.limit(3)</code></td></tr>
+      <tr><td><code>forEach(Consumer)</code></td><td>Terminal</td><td>Har element pe action</td><td><code>.forEach(System.out::println)</code></td></tr>
+      <tr><td><code>collect(...)</code></td><td>Terminal</td><td>Result ko List/Set mein pack karta hai</td><td><code>.collect(Collectors.toList())</code></td></tr>
+      <tr><td><code>count()</code></td><td>Terminal</td><td>Elements ginti</td><td><code>.count()</code> → long</td></tr>
+      <tr><td><code>reduce(identity, op)</code></td><td>Terminal</td><td>Sabko ek value mein milata hai</td><td><code>.reduce(0, Integer::sum)</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — har demo ka file name alag rakho:</p>
+  <div class="card"><h3>Demo 1 – Lambda vs Anonymous Class (same kaam, side-by-side)</h3>
+    <p>File: <code>Lambda1.java</code> — pehle purana tareeka dikhao, phir lambda. Dono ka output same hoga, lines alag.</p>
+    <pre class="src">import java.util.*;
+
+public class Lambda1 {
+    public static void main(String[] args) {
+        // OLD WAY: anonymous inner class (6 lines)
+        List&lt;String&gt; list1 = new ArrayList&lt;&gt;(Arrays.asList("Rohan", "Amit", "Zoya", "Kiran"));
+        Collections.sort(list1, new Comparator&lt;String&gt;() {
+            public int compare(String a, String b) {
+                return a.compareTo(b);
+            }
+        });
+        System.out.println("Old way : " + list1);
+
+        // NEW WAY: lambda (1 line)
+        List&lt;String&gt; list2 = new ArrayList&lt;&gt;(Arrays.asList("Rohan", "Amit", "Zoya", "Kiran"));
+        Collections.sort(list2, (a, b) -&gt; a.compareTo(b));
+        System.out.println("Lambda  : " + list2);
+    }
+}</pre>
+    <div class="out">Old way : [Amit, Kiran, Rohan, Zoya]<br>Lambda  : [Amit, Kiran, Rohan, Zoya]</div>
+    <p>👉 Output bilkul same — sirf code <b>6 lines se 1 line</b> ho gaya. Yahi lambda ka selling point hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Apna Functional Interface + Built-in Interfaces</h3>
+    <p>File: <code>Lambda2.java</code> — ek hi interface, teen alag behavior plug karo.</p>
+    <pre class="src">interface Calculator {
+    int operate(int a, int b);   // sirf EK abstract method = functional interface
+}
+
+public class Lambda2 {
+    public static void main(String[] args) {
+        Calculator add      = (a, b) -&gt; a + b;
+        Calculator multiply = (a, b) -&gt; a * b;
+        Calculator subtract = (a, b) -&gt; a - b;
+
+        System.out.println("10 + 5 = " + add.operate(10, 5));
+        System.out.println("10 * 5 = " + multiply.operate(10, 5));
+        System.out.println("10 - 5 = " + subtract.operate(10, 5));
+
+        // Java ke ready-made interfaces
+        java.util.function.Predicate&lt;Integer&gt; isEven = n -&gt; n % 2 == 0;
+        java.util.function.Function&lt;String, Integer&gt; length = s -&gt; s.length();
+        System.out.println("isEven(8)    = " + isEven.test(8));
+        System.out.println("len(PyHero)  = " + length.apply("PyHero"));
+    }
+}</pre>
+    <div class="out">10 + 5 = 15<br>10 * 5 = 50<br>10 - 5 = 5<br>isEven(8)    = true<br>len(PyHero)  = 6</div>
+    <p>👉 Ek hi <code>Calculator</code> type, teen alag lambda — behavior plug karne jaisa feel aata hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Stream: filter, distinct, sorted, map, forEach</h3>
+    <p>File: <code>Stream1.java</code> — conveyor belt ke pehle teen stations.</p>
+    <pre class="src">import java.util.*;
+import java.util.stream.*;
+
+public class Stream1 {
+    public static void main(String[] args) {
+        List&lt;Integer&gt; nums = Arrays.asList(10, 5, 8, 20, 3, 15, 8);
+
+        System.out.println("Original : " + nums);
+
+        List&lt;Integer&gt; evens = nums.stream()
+                                  .filter(n -&gt; n % 2 == 0)
+                                  .collect(Collectors.toList());
+        System.out.println("Even     : " + evens);
+
+        List&lt;Integer&gt; sorted = nums.stream()
+                                   .distinct()
+                                   .sorted()
+                                   .collect(Collectors.toList());
+        System.out.println("Sorted   : " + sorted);
+
+        System.out.print("Squares  : ");
+        nums.stream()
+            .map(n -&gt; n * n)
+            .forEach(n -&gt; System.out.print(n + " "));
+        System.out.println();
+
+        // Proof: original list change NAHI hui
+        System.out.println("After    : " + nums);
+    }
+}</pre>
+    <div class="out">Original : [10, 5, 8, 20, 3, 15, 8]<br>Even     : [10, 8, 20, 8]<br>Sorted   : [3, 5, 8, 10, 15, 20]<br>Squares  : 100 25 64 400 9 225 64 <br>After    : [10, 5, 8, 20, 3, 15, 8]</div>
+    <p>👉 Last line important hai — original list <b>bilkul wahi hai</b>. Stream copy pe kaam karta hai, original pe nahi.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Stream with Objects: Students filter + map</h3>
+    <p>File: <code>Stream2.java</code> — real-world jaisa example: students, marks, pass/fail.</p>
+    <pre class="src">import java.util.*;
+import java.util.stream.*;
+
+public class Stream2 {
+    static class Student {
+        String name; int marks;
+        Student(String name, int marks) { this.name = name; this.marks = marks; }
+        String getName()  { return name; }
+        int getMarks()    { return marks; }
+    }
+
+    public static void main(String[] args) {
+        List&lt;Student&gt; students = Arrays.asList(
+            new Student("Aarav", 82),
+            new Student("Diya", 45),
+            new Student("Kabir", 91),
+            new Student("Meera", 67),
+            new Student("Rohan", 38)
+        );
+
+        // Pass hone wale students ke naam
+        List&lt;String&gt; passed = students.stream()
+                                      .filter(s -&gt; s.getMarks() &gt;= 40)
+                                      .map(Student::getName)
+                                      .collect(Collectors.toList());
+        System.out.println("Passed : " + passed);
+
+        // Fail count
+        long failed = students.stream()
+                              .filter(s -&gt; s.getMarks() &lt; 40)
+                              .count();
+        System.out.println("Failed : " + failed + " student(s)");
+
+        // Topper: marks ke hisaab se descending sort, pehla element
+        Student topper = students.stream()
+            .sorted(Comparator.comparingInt(Student::getMarks).reversed())
+            .findFirst()
+            .get();
+        System.out.println("Topper : " + topper.getName() + " (" + topper.getMarks() + ")");
+    }
+}</pre>
+    <div class="out">Passed : [Aarav, Diya, Kabir, Meera]<br>Failed : 1 student(s)<br>Topper : Kabir (91)</div>
+    <p>👉 <code>filter</code> objects chhunta hai, <code>map(Student::getName)</code> objects ko <b>naam (String)</b> mein badal deta hai. Ye filter→map combo interviews mein sabse zyada poocha jata hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – reduce() + Method Reference vs Old Loop</h3>
+    <p>File: <code>Stream3.java</code> — sab elements ko ek value mein milana.</p>
+    <pre class="src">import java.util.*;
+import java.util.stream.*;
+
+public class Stream3 {
+    public static void main(String[] args) {
+        List&lt;Integer&gt; nums = Arrays.asList(4, 9, 2, 7, 5);
+
+        System.out.println("Numbers : " + nums);
+
+        // reduce: running total (a) + agla element (b)
+        int sum = nums.stream().reduce(0, (a, b) -&gt; a + b);
+        int max = nums.stream().reduce(0, (a, b) -&gt; a &gt; b ? a : b);
+        System.out.println("Sum     : " + sum);
+        System.out.println("Max     : " + max);
+
+        // Method reference shortcut — same sum
+        int sum2 = nums.stream().mapToInt(Integer::intValue).sum();
+        System.out.println("Sum (2) : " + sum2);
+
+        // Old loop — same result, zyada lines
+        int loopSum = 0;
+        for (int n : nums) {
+            loopSum += n;
+        }
+        System.out.println("Loop sum: " + loopSum);
+    }
+}</pre>
+    <div class="out">Numbers : [4, 9, 2, 7, 5]<br>Sum     : 27<br>Max     : 9<br>Sum (2) : 27<br>Loop sum: 27</div>
+    <p>👉 <code>reduce</code> ka trace board pe karo: 0+4=4 → 4+9=13 → 13+2=15 → 15+7=22 → 22+5=<b>27</b>. Running total ka khel hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Lambda expression kya hai?</td><td>Anonymous function — bina naam ka chhota code block jo kisi functional interface ko implement karta hai</td></tr>
+      <tr><td>2</td><td>Functional interface mein kitne abstract methods ho sakte hain?</td><td><b>Sirf ek</b> — isliye lambda ko pata hota hai kis method ko fill karna hai</td></tr>
+      <tr><td>3</td><td>Stream use karne ke baad original list change hoti hai?</td><td>Nahi — stream original data ki copy/belt pe kaam karta hai, source untouched rehta hai</td></tr>
+      <tr><td>4</td><td>filter() aur map() mein difference?</td><td>filter elements ko <b>chunta</b> hai (count same ya kam), map elements ko <b>transform</b> karta hai (har element badal jata hai)</td></tr>
+      <tr><td>5</td><td>Intermediate vs terminal operation?</td><td>Intermediate (filter/map/sorted) nayi stream deti hai aur lazy hoti hai; terminal (forEach/collect/reduce) pipeline ko chalati hai aur stream khatam karti hai</td></tr>
+      <tr><td>6</td><td><code>System.out::println</code> kya hai?</td><td>Method reference — lambda ka shortcut jab lambda sirf ek hi method ko call kar raha ho</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>() -&gt; 42</code></td><td>Valid Supplier lambda — kuch nahi leta, 42 deta hai</td></tr>
+      <tr><td><code>x -&gt; { return x * 2; }</code> vs <code>x -&gt; x * 2</code></td><td>Dono valid aur same — pehla full form, dusra expression form</td></tr>
+      <tr><td><code>(a, b) -&gt; return a + b;</code></td><td>❌ Compile error — expression form mein <code>return</code> allowed nahi</td></tr>
+      <tr><td><code>list.stream().filter(n -&gt; n &gt; 0);</code> (koi terminal nahi)</td><td>Kuch output nahi — intermediate ops lazy hain, terminal op zaroori hai</td></tr>
+      <tr><td><code>Stream.of(1,2,3).map(n -&gt; n * 10).forEach(System.out::println)</code></td><td><code>10</code>, <code>20</code>, <code>30</code> (har ek alag line pe)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td>Interface mein <code>int calc(int a);</code> aur <code>int calc2(int a);</code> dono, aur lambda assign</td><td>Do abstract methods = functional interface nahi → lambda assign error. Ek method rakho ya <code>default</code> bana do</td></tr>
+      <tr><td><code>.map(s -&gt; s.length())</code> jab <code>s</code> <code>Integer</code> hai</td><td>Integer pe <code>length()</code> nahi hota — type mismatch. Sahi type ka lambda likho</td></tr>
+      <tr><td><code>.filter(n -&gt; n % 2 = 0)</code></td><td><code>=</code> assignment hai, <code>==</code> comparison — lambda body mein <code>==</code> likho</td></tr>
+      <tr><td><code>.collect(Collectors.toList())</code> missing import</td><td><code>import java.util.stream.*;</code> add karo</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <div class="card">
+    <h3>Quick Test — 5 marks (2 min theory + 3 min code)</h3>
+    <table>
+      <tr><th style="width:8%">Q</th><th style="width:52%">Question</th><th>Marks</th></tr>
+      <tr><td>1</td><td>Lambda expression ka basic syntax likho (ek parameter, uska square return karta hai).</td><td>1</td></tr>
+      <tr><td>2</td><td>Functional interface kya hai? Ek example ka naam batao.</td><td>1</td></tr>
+      <tr><td>3</td><td>Stream pipeline ke 3 parts kya hain (source → ? → ?)?</td><td>1</td></tr>
+      <tr><td>4</td><td>Code likho: list of numbers se stream se sirf odd numbers ki nayi list banao.</td><td>2</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Model Answers (Teacher Reference)</h3>
+    <ol>
+      <li><code>x -&gt; x * x</code></li>
+      <li>Interface jisme <b>sirf ek abstract method</b> ho — lambda ka target type. Example: <code>Comparator</code>, <code>Predicate</code>, <code>Runnable</code>.</li>
+      <li>Source → Intermediate operations → Terminal operation.</li>
+      <li>
+        <pre class="src">List&lt;Integer&gt; odds = nums.stream()
+                         .filter(n -&gt; n % 2 != 0)
+                         .collect(Collectors.toList());</pre>
+      </li>
+    </ol>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>Ek list of city names se stream se <b>sirf wo names nikalo jo 'A' se start hote hain</b> — result nayi list mein collect karo.</li>
+      <li>List of integers ka <b>average</b> stream se nikalo (sum reduce se, phir count se divide).</li>
+      <li>List of numbers ko stream se <b>descending order</b> mein sort karke print karo.</li>
+      <li>Ek <code>StringChecker</code> functional interface khud banao (method: <code>boolean check(String s)</code>) aur lambdas se implement karo — "length &gt; 5" aur "starts with P".</li>
+      <li>List of words ko stream se <b>uppercase</b> karke ek comma-separated single string mein jodo (reduce use karo).</li>
+      <li><b>Bonus:</b> Ek list of prices se stream se <b>sabse badi price</b> aur <b>sabse chhoti price</b> dono reduce se nikalo, aur output mein dono dikhao.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">import java.util.*;
+import java.util.stream.*;
+
+public class Day21Homework {
+    interface StringChecker { boolean check(String s); }
+
+    public static void main(String[] args) {
+        List&lt;String&gt; cities = Arrays.asList("Agra", "Mumbai", "Amritsar", "Delhi", "Ajmer");
+
+        // 1. 'A' se start hone wale cities
+        List&lt;String&gt; aCities = cities.stream()
+                                     .filter(c -&gt; c.startsWith("A"))
+                                     .collect(Collectors.toList());
+        System.out.println("A-cities: " + aCities);   // [Agra, Amritsar, Ajmer]
+
+        // 2. Average
+        List&lt;Integer&gt; nums = Arrays.asList(10, 20, 30, 40);
+        int sum = nums.stream().reduce(0, Integer::sum);
+        double avg = (double) sum / nums.stream().count();
+        System.out.println("Average: " + avg);        // 25.0
+
+        // 3. Descending sort
+        nums.stream().sorted(Comparator.reverseOrder())
+            .forEach(n -&gt; System.out.print(n + " ")); // 40 30 20 10
+        System.out.println();
+
+        // 4. Apna functional interface
+        StringChecker longWord = s -&gt; s.length() &gt; 5;
+        StringChecker pStart   = s -&gt; s.startsWith("P");
+        System.out.println(longWord.check("PyHero")); // true
+        System.out.println(pStart.check("Java"));     // false
+
+        // 5. Words -> uppercase -> comma string
+        List&lt;String&gt; words = Arrays.asList("java", "stream", "lambda");
+        String joined = words.stream()
+                             .map(String::toUpperCase)
+                             .reduce((a, b) -&gt; a + "," + b)
+                             .orElse("");
+        System.out.println(joined);                    // JAVA,STREAM,LAMBDA
+
+        // 6. Bonus: max + min
+        List&lt;Integer&gt; prices = Arrays.asList(250, 90, 480, 130);
+        int max = prices.stream().reduce(0, (a, b) -&gt; a &gt; b ? a : b);
+        int min = prices.stream().reduce(Integer.MAX_VALUE, (a, b) -&gt; a &lt; b ? a : b);
+        System.out.println("Max: " + max + ", Min: " + min);  // Max: 480, Min: 90
+    }
+}</pre>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Lambda vs anonymous class dono demos chalaye aur compare karwaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Functional interface ka rule (sirf 1 abstract method) board pe likhwaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Predicate, Function, Consumer, Supplier — 4 built-in interfaces samjhaye</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Stream pipeline diagram (source → filter → map → collect) banwaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>filter/map/reduce ke saare demos run karwaya aur reduce ka trace board pe kiya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student test + homework de diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Demo 1 mein anonymous class pehle dikhao — students ko lambi lines dekhne do, phir lambda dikha ke "wahi kaam, ek line" bolo. Contrast hi concept ko bechta hai.</div>
+  <div class="tip"><b>2.</b> Conveyor belt wala analogy haath se draw karo — boxes belt pe, ek "reject" station (filter), ek "paint" station (map), end mein packing (collect). Students ko diagram yaad rehta hai.</div>
+  <div class="tip"><b>3.</b> "Terminal op hatake dekho" wala experiment zaroor karwao — koi output nahi aayega. Lazy evaluation tabhi samajh aata hai jab khud dekho.</div>
+  <div class="tip"><b>4.</b> Interview line zaroor bolna: "Stream ek tool nahi, ek <b>thinking style</b> hai — <b>kya</b> karna hai batao, <b>kaise</b> karna hai stream decide karta hai." Ye declarative vs imperative ka seed hai.</div>
+  <div class="tip"><b>5.</b> reduce ka trace step-by-step board pe likho (0+4=4, 4+9=13...) — running total ka pattern clear ho jayega, phir max/min khud bana lenge.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day20.html"><span class="dir">← PREV</span>Day 20: File I/O — Reading aur Writing Files</a>
+    <a href="day22.html"><span class="dir">NEXT →</span>Day 22: Multithreading Basics</a>
+  </div>
+
+  <footer>☕ PyHero • Day 21 of 30 • Advanced Java shuru — kal "threads" bolna 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d21-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

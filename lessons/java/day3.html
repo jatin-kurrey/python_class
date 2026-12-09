@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 3 — Operators aur User Input (Scanner) | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day3.html">Day 3</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 3 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 3</div>
+    <h1>Operators aur User Input (Scanner)</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20–30 min</span>
+      <span class="chip">🧑‍🎓 Beginner</span>
+      <span class="chip">🎯 Arithmetic + Scanner se interactive programs</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap Day 2 (casting + types) — rapid fire</td><td>Discussion</td></tr>
+    <tr><td>10–30 min</td><td>Arithmetic operators + int division ka twist</td><td>Board + Code</td></tr>
+    <tr><td>30–45 min</td><td>Assignment operators (+=, -=) aur unary (++/--)</td><td>Live coding</td></tr>
+    <tr><td>45–60 min</td><td>Comparison + logical operators</td><td>Board table</td></tr>
+    <tr><td>60–80 min</td><td>Scanner — user se input lena (nextLine, nextInt, nextDouble)</td><td>Live coding</td></tr>
+    <tr><td>80–85 min</td><td>Mini calculator program banwana</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+  <div class="card">
+    <h3>Step 1: Operators — Calculator ke Buttons 🔢</h3>
+    <div class="speak">"Operators wo buttons hain jo calculator pe hote hain — plus, minus, guna, bhaag. Java mein inhi buttons ke peeche asli math chhupa hai. Aaj hum calculator ke saare buttons dabana seekhenge, aur ek twist bhi dekhenge jo Python walon ko hairaan kar deta hai."</div>
+    <ul>
+      <li><b>Arithmetic:</b> <code>+ - * / %</code> — jodna, ghatana, guna, bhaag, bacha hua hissa</li>
+      <li><b>Assignment:</b> <code>= += -= *= /=</code> — value rakhna aur update karna</li>
+      <li><b>Comparison:</b> <code>== != &gt; &lt; &gt;= &lt;=</code> — tulna karna, jawab true/false</li>
+      <li><b>Logical:</b> <code>&amp;&amp; || !</code> — conditions ko jodna (Day 4 ka base)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: int division ka Twist — Aaj ka WOW moment 🤯</h3>
+    <div class="speak">"Dhyan se dekho: <code>10 / 3</code> ka jawab Java mein <b>3</b> aata hai, 3.33 nahi! Kyu? Kyunki dono numbers <code>int</code> hain, toh Java ne socha 'answer bhi int hi chahiye hoga' aur decimal kaat diya. Ye <b>integer division</b> hai. Decimal chahiye toh kisi ek number ko <code>double</code> banao — <code>10.0 / 3</code> ya <code>(double) 10 / 3</code>."</div>
+    <p>👉 Ye Python se aaye students ko sabse zyada surprise deta hai — wahan <code>/</code> hamesha float deta tha. Java mein <b>types decide karte hain result ka type</b>.</p>
+    <div class="tip">🍬 <b>Toffee example dobara:</b> 10 toffee, 3 bachche — <code>10 / 3 = 3</code> (har bachche ko 3), <code>10 % 3 = 1</code> (1 toffee bachi). Dono operators ka ek hi story mein use — perfect pairing.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: % (Modulus) — Sirf Remainder Nahi, Superpower Hai 💪</h3>
+    <div class="speak">"Modulus ko log remainder ke liye jaante hain, lekin asli duniya mein ye superhero hai. Number <b>even hai ya odd</b>? <code>n % 2</code> dekho — 0 aaya toh even. Number <b>5 se divisible</b> hai? <code>n % 5 == 0</code>. Time calculate karna — 135 minutes = kitne ghante? <code>135 / 60 = 2</code> ghante, <code>135 % 60 = 15</code> minute."</div>
+    <p>👉 Day 4 mein conditionals ke saath even/odd checker banayenge — aaj foundation set karo.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: ++ aur -- — Counter Analogy 🏃</h3>
+    <div class="speak">"<code>x++</code> matlab 'x mein ek aur badhao' — jaise cricket scoreboard pe har run ke baad ek number badhta hai. <code>x--</code> matlab ek kam karo. Aur <code>x += 5</code> matlab 'x mein 5 jodo' — shortcut hai <code>x = x + 5</code> ka."</div>
+    <p><b>Post vs Pre ka basic idea:</b> <code>a = x++</code> pehle value <b>de do, phir badhao</b>; <code>a = ++x</code> pehle <b>badhao, phir de do</b>. Aaj sirf itna batao — detail Day 5 ke loops mein aayegi jab counter chalenge.</p>
+    <div class="warn">⚠️ <code>==</code> aur <code>=</code> ka farq pehle din se pakka karwao. <code>=</code> value <b>rakhna</b> hai, <code>==</code> value <b>compare karna</b> hai. Ye confusion Day 4 ke if statements mein sabse common bug banega.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Scanner — Dukaan ke Counter pe Baat Karna 🛎️</h3>
+    <div class="speak">"Ab tak humara program ek <b>kanjoos dukaandaar</b> tha — kuch nahi poochta, sab kuch khud se maan leta tha. Aaj hum usse <b>counter pe baat karna</b> sikhayenge. <code>Scanner</code> wo counter bell hai — customer (user) jo bolega, dukaandaar (program) wo sunega aur uske hisaab se kaam karega."</div>
+    <p><b>Teen step process board pe likho:</b></p>
+    <ol>
+      <li><code>import java.util.Scanner;</code> — bell ko dukaan mein le aao (class ke upar)</li>
+      <li><code>Scanner sc = new Scanner(System.in);</code> — bell install karo (main ke andar, ek baar)</li>
+      <li><code>int age = sc.nextInt();</code> — customer se suno aur uska jawab variable mein rakho</li>
+    </ol>
+    <p>👉 <code>System.in</code> ka matlab: "keyboard se aane wala data". <code>System.out</code> screen tha, <code>System.in</code> keyboard hai — dono ek hi <code>System</code> family ke.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Scanner ke Methods — Har Cheez ki Apni Sunne wali Kaan 👂</h3>
+    <div class="speak">"Scanner ek smart manager hai — numbers ke liye alag kaan, poore sentence ke liye alag kaan. Jo cheez maangni hai, usi type ka method use karo."</div>
+    <table>
+      <tr><th>Method</th><th>Kya sunta hai</th><th>Kab use karo</th></tr>
+      <tr><td><code>nextInt()</code></td><td>Ek whole number</td><td>Age, marks, quantity</td></tr>
+      <tr><td><code>nextDouble()</code></td><td>Ek decimal number</td><td>Price, percentage</td></tr>
+      <tr><td><code>next()</code></td><td>Ek word (space tak)</td><td>First name, city (single word)</td></tr>
+      <tr><td><code>nextLine()</code></td><td>Poori line (enter tak)</td><td>Full name, address</td></tr>
+    </table>
+    <div class="warn">⚠️ <b>nextLine trap:</b> <code>nextInt()</code> ke baad seedha <code>nextLine()</code> lagaya toh wo <b>khaali line padh leta hai</b> — Enter key ka bacha hua residue. Fix: ek extra <code>sc.nextLine();</code> laga do pehle. Ye trap aaj dikhao, Day 7 (Strings) pe phir yaad dilao.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Pehla Interactive Program — Calculator 🧮</h3>
+    <div class="speak">"Chalo ab sab kuch jod ke humara pehla asli program banate hain — jo user se do numbers le aur unka hisaab karke de. Ye program ab tak ke saare concepts use karta hai: variables (Day 2), operators (aaj), aur input (abhi)."</div>
+    <pre class="src">import java.util.Scanner;
+
+public class MiniCalc {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Pehla number: ");
+        int a = sc.nextInt();
+        System.out.print("Dusra number: ");
+        int b = sc.nextInt();
+        System.out.println("Sum: " + (a + b));
+        System.out.println("Difference: " + (a - b));
+        System.out.println("Product: " + (a * b));
+    }
+}</pre>
+    <div class="tip">💡 <code>"Sum: " + (a + b)</code> mein brackets ka role dobara dikhao — Day 2 wala <code>"Age: " + age + 1</code> wala lesson yahan kaam aata hai.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>A. Arithmetic Operators Table</h3>
+    <table>
+      <tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Output</th></tr>
+      <tr><td><code>+</code></td><td>Addition</td><td><code>10 + 3</code></td><td><code>13</code></td></tr>
+      <tr><td><code>-</code></td><td>Subtraction</td><td><code>10 - 3</code></td><td><code>7</code></td></tr>
+      <tr><td><code>*</code></td><td>Multiplication</td><td><code>10 * 3</code></td><td><code>30</code></td></tr>
+      <tr><td><code>/</code></td><td>Division</td><td><code>10 / 3</code></td><td><code>3</code> (int division!)</td></tr>
+      <tr><td><code>/</code></td><td>Division (decimal)</td><td><code>10.0 / 3</code></td><td><code>3.3333333333333335</code></td></tr>
+      <tr><td><code>%</code></td><td>Modulus (remainder)</td><td><code>10 % 3</code></td><td><code>1</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>B. Assignment &amp; Unary Operators</h3>
+    <table>
+      <tr><th>Operator</th><th>Example</th><th>Same as</th><th>Result (x = 10)</th></tr>
+      <tr><td><code>=</code></td><td><code>x = 5</code></td><td>—</td><td>5 store hota hai</td></tr>
+      <tr><td><code>+=</code></td><td><code>x += 5</code></td><td><code>x = x + 5</code></td><td>15</td></tr>
+      <tr><td><code>-=</code></td><td><code>x -= 5</code></td><td><code>x = x - 5</code></td><td>5</td></tr>
+      <tr><td><code>*=</code></td><td><code>x *= 5</code></td><td><code>x = x * 5</code></td><td>50</td></tr>
+      <tr><td><code>++</code></td><td><code>x++</code></td><td><code>x = x + 1</code></td><td>11</td></tr>
+      <tr><td><code>--</code></td><td><code>x--</code></td><td><code>x = x - 1</code></td><td>9</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Comparison Operators (jawab hamesha boolean)</h3>
+    <table>
+      <tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr>
+      <tr><td><code>==</code></td><td>Barabar hai?</td><td><code>5 == 5</code></td><td><code>true</code></td></tr>
+      <tr><td><code>!=</code></td><td>Barabar nahi hai?</td><td><code>5 != 3</code></td><td><code>true</code></td></tr>
+      <tr><td><code>&gt;</code></td><td>Bada hai?</td><td><code>5 &gt; 3</code></td><td><code>true</code></td></tr>
+      <tr><td><code>&lt;</code></td><td>Chhota hai?</td><td><code>5 &lt; 3</code></td><td><code>false</code></td></tr>
+      <tr><td><code>&gt;=</code></td><td>Bada ya barabar?</td><td><code>5 &gt;= 5</code></td><td><code>true</code></td></tr>
+      <tr><td><code>&lt;=</code></td><td>Chhota ya barabar?</td><td><code>5 &lt;= 3</code></td><td><code>false</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Logical Operators (Day 4 ka preview)</h3>
+    <table>
+      <tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr>
+      <tr><td><code>&amp;&amp;</code></td><td>AND — dono true hon</td><td><code>(5 &gt; 3) &amp;&amp; (2 &gt; 1)</code></td><td><code>true</code></td></tr>
+      <tr><td><code>||</code></td><td>OR — koi ek true ho</td><td><code>(5 &lt; 3) || (2 &gt; 1)</code></td><td><code>true</code></td></tr>
+      <tr><td><code>!</code></td><td>NOT — ulta kar do</td><td><code>!(5 &gt; 3)</code></td><td><code>false</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>E. Scanner Checklist (3 steps)</h3>
+    <pre class="src">import java.util.Scanner;          // 1. class ke upar
+
+public class Demo {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);  // 2. object banao
+        int n = sc.nextInt();                 // 3. input lo
+    }
+}</pre>
+    <p>Methods: <code>nextInt()</code>, <code>nextDouble()</code>, <code>next()</code> (ek word), <code>nextLine()</code> (poori line).</p>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+  <div class="card"><h3>Demo 1 – Basic Arithmetic</h3>
+    <pre class="src">public class ArithDemo {
+    public static void main(String[] args) {
+        int a = 10;
+        int b = 3;
+        System.out.println(a + b);
+        System.out.println(a - b);
+        System.out.println(a * b);
+        System.out.println(a / b);
+        System.out.println(a % b);
+    }
+}</pre>
+    <div class="out">13<br>7<br>30<br>3<br>1</div>
+    <p>👉 <code>10 / 3 = 3</code> pe ruko — poocho "3.33 kyu nahi?" Phir twist samjhao.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Integer Division Fix (casting se)</h3>
+    <pre class="src">public class DivisionFix {
+    public static void main(String[] args) {
+        System.out.println(10 / 3);          // int / int = int
+        System.out.println(10.0 / 3);        // ek double = decimal answer
+        System.out.println((double) 10 / 3); // casting se bhi
+    }
+}</pre>
+    <div class="out">3<br>3.3333333333333335<br>3.3333333333333335</div>
+    <p>👉 Rule: <b>ek bhi operand double hua toh poora calculation double mein hoga.</b></p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Assignment Shortcuts</h3>
+    <pre class="src">public class AssignDemo {
+    public static void main(String[] args) {
+        int score = 100;
+        score += 50;   // 150
+        System.out.println(score);
+        score -= 30;   // 120
+        System.out.println(score);
+        score *= 2;    // 240
+        System.out.println(score);
+        score++;       // 241
+        System.out.println(score);
+    }
+}</pre>
+    <div class="out">150<br>120<br>240<br>241</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Comparison Operators</h3>
+    <pre class="src">public class CompareDemo {
+    public static void main(String[] args) {
+        int x = 7;
+        int y = 4;
+        System.out.println(x &gt; y);
+        System.out.println(x == y);
+        System.out.println(x != y);
+        System.out.println(x &lt;= y);
+    }
+}</pre>
+    <div class="out">true<br>false<br>true<br>false</div>
+    <p>👉 Jawab hamesha <code>true</code>/<code>false</code> — boolean. Ye Day 4 ke if statements ka fuel hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Scanner: User se Input</h3>
+    <pre class="src">import java.util.Scanner;
+
+public class Greet {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Apna naam batao: ");
+        String name = sc.next();
+        System.out.println("Namaste, " + name + "!");
+    }
+}</pre>
+    <div class="out">Apna naam batao: Rahul<br>Namaste, Rahul!</div>
+    <p>👉 <code>print</code> (no ln) use kiya prompt ke liye — input usi line pe aata hai, professional look.</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Scanner: Numbers ke saath</h3>
+    <pre class="src">import java.util.Scanner;
+
+public class AgeInput {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Age: ");
+        int age = sc.nextInt();
+        System.out.print("Percentage: ");
+        double pct = sc.nextDouble();
+        System.out.println("Age: " + age);
+        System.out.println("Percentage: " + pct);
+    }
+}</pre>
+    <div class="out">Age: 20<br>Percentage: 87.5<br>Age: 20<br>Percentage: 87.5</div>
+  </div>
+
+  <div class="card"><h3>Demo 7 – Mini Calculator (poora program)</h3>
+    <pre class="src">import java.util.Scanner;
+
+public class MiniCalc {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Pehla number: ");
+        double a = sc.nextDouble();
+        System.out.print("Dusra number: ");
+        double b = sc.nextDouble();
+        System.out.println("Sum: " + (a + b));
+        System.out.println("Difference: " + (a - b));
+        System.out.println("Product: " + (a * b));
+        System.out.println("Division: " + (a / b));
+    }
+}</pre>
+    <div class="out">Pehla number: 10<br>Dusra number: 3<br>Sum: 13.0<br>Difference: 7.0<br>Product: 30.0<br>Division: 3.3333333333333335</div>
+    <p>👉 <code>double</code> liya isliye division sahi aaya — Demo 2 ka lesson apply hua.</p>
+  </div>
+
+  <div class="card"><h3>Demo 8 – Minutes to Hours (% ka real use)</h3>
+    <pre class="src">import java.util.Scanner;
+
+public class TimeSplit {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Total minutes: ");
+        int total = sc.nextInt();
+        int hours = total / 60;
+        int mins = total % 60;
+        System.out.println(hours + " hours " + mins + " minutes");
+    }
+}</pre>
+    <div class="out">Total minutes: 135<br>2 hours 15 minutes</div>
+    <p>👉 <code>/</code> aur <code>%</code> ki jodi real life mein — movie ka runtime, exam ka time, sab isi se split hota hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td><code>10 / 3</code> aur <code>10.0 / 3</code> mein kya farq?</td><td>Pehla <code>3</code> (int division), dusra <code>3.33...</code> (ek operand double toh result double)</td></tr>
+      <tr><td>2</td><td><code>%</code> operator se even/odd kaise check karenge?</td><td><code>n % 2 == 0</code> → even, warna odd</td></tr>
+      <tr><td>3</td><td><code>=</code> aur <code>==</code> mein kya farq?</td><td><code>=</code> assignment (value rakhna), <code>==</code> comparison (compare karna)</td></tr>
+      <tr><td>4</td><td>Scanner use karne ke 3 steps kya hain?</td><td>import → object banao (<code>new Scanner(System.in)</code>) → method se input lo</td></tr>
+      <tr><td>5</td><td>Full name lene ke liye kaunsa method?</td><td><code>nextLine()</code> — <code>next()</code> sirf ek word leta hai</td></tr>
+      <tr><td>6</td><td><code>x += 5</code> ka lamba form?</td><td><code>x = x + 5</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>System.out.println(7 % 2);</code></td><td><code>1</code></td></tr>
+      <tr><td><code>System.out.println(2 + 3 * 4);</code></td><td><code>14</code> — BODMAS: pehle guna</td></tr>
+      <tr><td><code>System.out.println((2 + 3) * 4);</code></td><td><code>20</code> — brackets pehle</td></tr>
+      <tr><td><code>int x = 5; System.out.println(x++);</code></td><td><code>5</code> — pehle print, phir badha (post-increment)</td></tr>
+      <tr><td><code>System.out.println(10 / 2.0);</code></td><td><code>5.0</code></td></tr>
+      <tr><td><code>System.out.println("5" + 5);</code></td><td><code>55</code> — String ke saath + concatenation karta hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>int x = sc.nextInt();</code> — import nahi likha</td><td><code>cannot find symbol: class Scanner</code> — <code>import java.util.Scanner;</code> add karo</td></tr>
+      <tr><td><code>Scanner sc = Scanner(System.in);</code></td><td><code>new</code> keyword missing — <code>new Scanner(System.in)</code></td></tr>
+      <tr><td><code>if (x = 5)</code></td><td>Assignment vs comparison — <code>==</code> use karo (Day 4 pe detail)</td></tr>
+      <tr><td><code>int avg = total / count;</code> — avg galat aa raha</td><td>Int division — <code>(double) total / count</code> use karo</td></tr>
+      <tr><td><code>System.out.println("Sum: " + a + b);</code></td><td>Numbers chipak rahe hain — brackets: <code>"Sum: " + (a + b)</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is an operator?</td><td>A symbol that performs an operation on one or more values (operands), e.g. +, -, %.</td></tr>
+      <tr><td>2</td><td>What does % operator do?</td><td>Returns the remainder after division, e.g. <code>10 % 3 = 1</code>. Used for even/odd checks, divisibility, time splitting.</td></tr>
+      <tr><td>3</td><td>Why does 10/3 give 3 in Java?</td><td>Both operands are int, so Java performs integer division and truncates the decimal part.</td></tr>
+      <tr><td>4</td><td>What is the Scanner class?</td><td>A class in <code>java.util</code> used to read input from the keyboard (System.in).</td></tr>
+      <tr><td>5</td><td>Difference between next() and nextLine()?</td><td><code>next()</code> reads a single word (stops at space); <code>nextLine()</code> reads the entire line including spaces.</td></tr>
+      <tr><td>6</td><td>Difference between = and ==?</td><td><code>=</code> assigns a value; <code>==</code> compares two values and returns boolean.</td></tr>
+      <tr><td>7</td><td>What is x++ ?</td><td>Post-increment — use the current value of x, then increase it by 1.</td></tr>
+      <tr><td>8</td><td>Operator precedence ka basic rule?</td><td>* / % ka precedence + - se zyada hai; brackets sabse pehle; same level left-to-right.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">import java.util.Scanner;
+
+// Q1: User se naam aur age lekar greeting
+public class Greet {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String name = sc.next();
+        int age = sc.nextInt();
+        System.out.println("Hello " + name + ", you are " + age + " years old");
+    }
+}
+
+// Q2: Do numbers ka sum, Scanner se
+public class SumInput {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        System.out.println("Sum: " + (a + b));
+    }
+}
+
+// Q3: Even ya odd (preview of Day 4 logic)
+public class EvenOdd {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        System.out.println(n % 2 == 0);   // true = even
+    }
+}
+
+// Q4: Seconds ko hours/minutes/seconds mein todo
+public class TimeSplit {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int total = sc.nextInt();
+        int hours = total / 3600;
+        int mins = (total % 3600) / 60;
+        int secs = total % 60;
+        System.out.println(hours + ":" + mins + ":" + secs);
+    }
+}</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>Scanner se user ka <b>naam, age aur city</b> lo aur ek greeting line print karo.</li>
+      <li>Ek <b>mini calculator</b> likho — do numbers input lo, sum, difference, product, division print karo.</li>
+      <li>Ek program likho jo <b>total seconds</b> input le aur hours : minutes : seconds mein print kare (3600 se bada number test karo).</li>
+      <li>Assignment shortcuts ka program likho: ek variable pe <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>++</code> sab apply karke har step ka output print karo.</li>
+      <li>Notebook mein arithmetic operators ki poori table banao — example aur output ke saath.</li>
+      <li><b>Bonus:</b> Ek program likho jo 3 subjects ke marks input le aur <b>percentage</b> print kare — dhyan raho int division trap se bachna hai!</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Arithmetic operators ki table copy ki aur har operator ka example chalaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Int division ka twist (10/3 = 3) khud demo kiya aur fix kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Scanner ke 3 steps (import, object, method) bina dekhe likhe</span></label>
+    <label><input type="checkbox" data-id="c4"><span>nextInt aur nextDouble dono se input lekar program chalaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Mini calculator program khud likha aur 2 test cases se verify kiya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Seconds-to-time program (% ka use) khud banaya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Int division ka twist pehle student se karwao — "10/3 ka jawab batao" — 3.33 bolega, phir code chalao. Surprise se concept chipak jaata hai.</div>
+  <div class="tip"><b>2.</b> Scanner ka import step sabse zyada bhoolte hain — jaan boojh ke import hata ke compile karwao, error padhwao, phir fix karwao.</div>
+  <div class="tip"><b>3.</b> <code>=</code> vs <code>==</code> aaj se hi drill karwao — Day 4 mein if ke andar ye galti sabse common hogi. Abhi se "assignment ek barabar, comparison do barabar" bolwao.</div>
+  <div class="tip"><b>4.</b> Calculator program ko apna "pehla real product" bana ke feel karwao — jo program user se baat karta hai, wahi programming ka asli maza hai.</div>
+  <div class="tip"><b>5.</b> nextLine trap aaj sirf dikhao, deep mat jao — Day 7 pe Strings ke saath dobara aayega. Abhi ke liye "extra sc.nextLine() laga do" ka fix kaafi hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day2.html"><span class="dir">← PREV</span>Day 2: Variables, Data Types aur Type Casting</a>
+    <a href="day4.html"><span class="dir">NEXT →</span>Day 4: Conditional Statements — if, else, switch</a>
+  </div>
+
+  <footer>☕ PyHero • Day 3 of 30 • Kal "Java Day 4" bolna 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d3-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

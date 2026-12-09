@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 17 — Standard Library Tour  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day17.html">Day 17</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 17 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 17</div>
+    <h1>Standard Library Tour — math, random, datetime &amp; os 🧰</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Beginner+</span>
+      <span class="chip">🎯 math + random + datetime + os + sys</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Standard library kya hai? "Batteries included"</td><td>Discussion</td></tr>
+    <tr><td>10–20 min</td><td><code>math</code> module</td><td>Live coding</td></tr>
+    <tr><td>20–30 min</td><td><code>random</code> module</td><td>Live coding</td></tr>
+    <tr><td>30–45 min</td><td><code>datetime</code> + <code>strftime</code> + <code>timedelta</code></td><td>Board + Code</td></tr>
+    <tr><td>45–50 min</td><td><code>time.sleep()</code></td><td>Live coding</td></tr>
+    <tr><td>50–60 min</td><td><code>os</code> module (listdir, join, makedirs)</td><td>Live coding</td></tr>
+    <tr><td>60–70 min</td><td><code>sys.argv</code></td><td>Live coding</td></tr>
+    <tr><td>70–85 min</td><td>Dice Game + Age Calculator + Folder Organizer</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Standard library kya hai? 🧰</h3>
+    <div class="speak">"Python ke saath ek <b>free toolbox</b> aata hai — sair (screwdriver), chabi (wrench), hammer — sab pehle se bhara hua. Square root nikaalna hai? Dice ghumana hai? Date hisaab karna hai? Folder dekhna hai? Sab kuch bina kuch install kiye mil jata hai. Isi ko <b>standard library</b> bolte hain — Python ka slogan hi hai 'batteries included'."</div>
+    <p><b>Yaad rakho:</b> Ye sab <b>built-in</b> hain — pip ki zaroorat nahi. Sirf <code>import</code> karo aur chalao.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: math — Chusta Hua Calculator 🧮</h3>
+    <div class="speak">"<code>math</code> ek chusta calculator hai jo pehle se Python ke jeb mein rakha hai. <code>sqrt</code> square root, <code>pi</code> wahi 3.14159... wala, <code>ceil</code> upar ki taraf round, <code>floor</code> neeche ki taraf round. Ceil matlab 'chhat tak uthao', floor matlab 'zameen tak girao'."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: random — Classroom Ka Teacher Teacher 🎲</h3>
+    <div class="speak">"Jab teacher naatak (drill) ke liye random naam uchalti hai — 'Ye wala!' — wo <code>random.choice</code> hai. Dice ghumana <code>random.randint(1, 6)</code>. Cards ko milana <code>random.shuffle</code>. Python mein sab hai — aur ek bhi number apni marzi ka nahi, sab 'random'."</div>
+    <div class="tip">🍬 <code>randint(1, 6)</code> mein <b>1 aur 6 dono</b> included hain — ye exam ka favourite point hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: datetime — Date Ka Hisaab Kitaab 📅</h3>
+    <div class="speak">"School mein jab tum padhte ho 'kal se padhna shuru karunga' — wo <code>timedelta</code> hai: dates ke beech ghanta, din, hafte ka farak. <code>strftime</code> date ko apne hisaab se <b>format</b> karta hai — jaise handwriting badalna: '16/11/2026' ya '16-11-26' ya 'Monday'."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: time.sleep() — Chota Break ☕</h3>
+    <div class="speak">"<code>time.sleep(3)</code> bolta hai — '3 second ruk ja, phir agla kaam kar'. Jaise exam mein teacher kehti hai '5 minute ka break' — program wahin ruk jata hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: os — Computer Ka Chabi (key) 🔑</h3>
+    <div class="speak">"<code>os</code> module Python ko operating system se baat karvata hai — folder ke andar kya hai (<code>listdir</code>), naya folder banao (<code>makedirs</code>), file ka sahi path banao (<code>path.join</code>). Jaise school ke peon se poochna 'is class ke darwaze ke peeche kya hai?'"</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: sys.argv — Terminal Se Baat 💬</h3>
+    <div class="speak">"Jab tum program ko terminal se chalate ho — <code>python demo.py Rahul 20</code> — toh <code>sys.argv</code> un words ko list mein pakad leta hai. Pehla argument script ka naam, baaki tumhara data. Ab program ko chalate waqt hi input de sakte ho!"</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Standard Library:</b> The collection of pre-installed modules that come with Python.</li>
+      <li><b>math:</b> Module for mathematical functions like sqrt, ceil, floor and the constant pi.</li>
+      <li><b>random:</b> Module for random numbers — randint, choice, shuffle.</li>
+      <li><b>datetime:</b> Module for working with dates and times.</li>
+      <li><b>timedelta:</b> An object representing a duration (difference between two dates/times).</li>
+      <li><b>os:</b> Module for interacting with the operating system — files, folders, paths.</li>
+      <li><b>sys.argv:</b> A list containing the command-line arguments; argv[0] is the script name.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. math Functions Table</h3>
+    <table>
+      <tr><th>Function</th><th>Kya karta hai</th><th>Example</th><th>Output</th></tr>
+      <tr><td><code>math.sqrt(x)</code></td><td>Square root</td><td><code>math.sqrt(49)</code></td><td><code>7.0</code></td></tr>
+      <tr><td><code>math.pi</code></td><td>Pi constant</td><td><code>math.pi</code></td><td><code>3.141592653589793</code></td></tr>
+      <tr><td><code>math.ceil(x)</code></td><td>Upar round (chhat)</td><td><code>math.ceil(4.1)</code></td><td><code>5</code></td></tr>
+      <tr><td><code>math.floor(x)</code></td><td>Neeche round (zameen)</td><td><code>math.floor(4.9)</code></td><td><code>4</code></td></tr>
+      <tr><td><code>math.pow(a, b)</code></td><td>Power (float deta hai)</td><td><code>math.pow(2, 5)</code></td><td><code>32.0</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. random Functions Table</h3>
+    <table>
+      <tr><th>Function</th><th>Kya karta hai</th><th>Example</th></tr>
+      <tr><td><code>random.randint(a, b)</code></td><td>a se b tak koi number (dono included!)</td><td><code>random.randint(1, 6)</code></td></tr>
+      <tr><td><code>random.choice(list)</code></td><td>List mein se ek item</td><td><code>random.choice(["H", "T"])</code></td></tr>
+      <tr><td><code>random.shuffle(list)</code></td><td>List ko mila deta hai (in-place)</td><td><code>random.shuffle(cards)</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. strftime Codes Table (date ko format karna)</h3>
+    <table>
+      <tr><th>Code</th><th>Matlab</th><th>Example (16 Nov 2026, 2:30 PM)</th></tr>
+      <tr><td><code>%d</code></td><td>Day (01–31)</td><td><code>16</code></td></tr>
+      <tr><td><code>%m</code></td><td>Month (01–12)</td><td><code>11</code></td></tr>
+      <tr><td><code>%Y</code></td><td>4-digit year</td><td><code>2026</code></td></tr>
+      <tr><td><code>%y</code></td><td>2-digit year</td><td><code>26</code></td></tr>
+      <tr><td><code>%I</code> / <code>%H</code></td><td>Hour (12h / 24h)</td><td><code>02</code> / <code>14</code></td></tr>
+      <tr><td><code>%M</code> / <code>%S</code></td><td>Minute / Second</td><td><code>30</code> / <code>05</code></td></tr>
+      <tr><td><code>%p</code></td><td>AM / PM</td><td><code>PM</code></td></tr>
+      <tr><td><code>%A</code> / <code>%B</code></td><td>Weekday / Month ka naam</td><td><code>Monday</code> / <code>November</code></td></tr>
+    </table>
+    <div class="warn">⚠️ Sabse bada trap: <code>%m</code> = <b>month</b>, <code>%M</code> = <b>minute</b>. Capital chhota ka dhyan rakho!</div>
+  </div>
+
+  <div class="card">
+    <h3>E. os / sys Functions Table</h3>
+    <table>
+      <tr><th>Function</th><th>Kya karta hai</th></tr>
+      <tr><td><code>os.listdir()</code></td><td>Folder ki saari files/folders ki list</td></tr>
+      <tr><td><code>os.path.join("a", "b")</code></td><td>File ka sahi path banata hai (OS ke hisaab se)</td></tr>
+      <tr><td><code>os.makedirs("folder")</code></td><td>Naya folder banata hai</td></tr>
+      <tr><td><code>os.path.splitext("a.txt")</code></td><td>Naam aur extension alag karta hai</td></tr>
+      <tr><td><code>time.sleep(sec)</code></td><td>Program ko itna time rukwata hai</td></tr>
+      <tr><td><code>sys.argv</code></td><td>Terminal se diye gaye arguments ki list</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – math module 🧮</h3>
+    <pre class="src">import math
+
+print(math.sqrt(49))
+print(math.pi)
+print(math.ceil(4.1))
+print(math.floor(4.9))
+print(math.pow(2, 5))</pre>
+    <div class="out">7.0<br>3.141592653589793<br>5<br>4<br>32.0</div>
+    <div class="speak">"ceil hamesha UPAR jata hai (4.1 → 5), floor hamesha NEECHE (4.9 → 4). Ye dono ka farak exam mein aata hai."</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – random module 🎲</h3>
+    <pre class="src">import random
+
+print(random.randint(1, 6))
+print(random.choice(["Heads", "Tails"]))
+
+nums = [1, 2, 3, 4, 5]
+random.shuffle(nums)
+print(nums)</pre>
+    <div class="out">4<br>Heads<br>[3, 1, 5, 2, 4]</div>
+    <p>(Random hai — har run pe alag aayega. 3 baar run karwa ke dikhao.)</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – datetime: date aur datetime 📅</h3>
+    <pre class="src">from datetime import date, datetime
+
+today = date.today()
+print(today)
+
+now = datetime.now()
+print(now)</pre>
+    <div class="out">2026-11-16<br>2026-11-16 14:30:05.123456</div>
+    <div class="tip">🍬 <code>date</code> sirf din deta hai, <code>datetime</code> din + ghanta + minute + second.</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – strftime: date ko sundar banana ✨</h3>
+    <pre class="src">from datetime import datetime
+
+now = datetime.now()
+print(now.strftime("%d/%m/%Y"))
+print(now.strftime("%d-%m-%Y"))
+print(now.strftime("%I:%M %p"))
+print(now.strftime("%A"))</pre>
+    <div class="out">16/11/2026<br>16-11-2026<br>02:30 PM<br>Monday</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – timedelta: dates ka farak ⏳</h3>
+    <pre class="src">from datetime import date, timedelta
+
+today = date.today()
+tomorrow = today + timedelta(days=1)
+next_week = today + timedelta(weeks=1)
+
+print(tomorrow)
+print(next_week)</pre>
+    <div class="out">2026-11-17<br>2026-11-23</div>
+    <div class="speak">"timedelta date ko aage-peeche khiskata hai — jaise calendar pe ungli ghumana. Minus lagao toh peechhe bhi ja sakta hai."</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – time.sleep(): ruk jaa re ☕</h3>
+    <pre class="src">import time
+
+print("3 second mein shuru hoga...")
+time.sleep(3)
+print("GO! 🚀")</pre>
+    <div class="out">3 second mein shuru hoga...<br>(3 second ka wait...)<br>GO! 🚀</div>
+  </div>
+
+  <div class="card"><h3>Demo 7 – os module: folders se baat 🔑</h3>
+    <pre class="src">import os
+
+print(os.listdir())    # current folder ki files
+
+path = os.path.join("notes", "day1.txt")
+print(path)
+
+os.makedirs("backup", exist_ok=True)
+print("backup folder ready ✅")</pre>
+    <div class="out">['day17.py', 'notes.txt', 'backup']<br>notes/day1.txt<br>backup folder ready ✅</div>
+    <p>(listdir ka order har baar alag ho sakta hai.)</p>
+    <div class="tip">🍬 <code>path.join</code> ka fayda: Windows pe backslash <code>\</code>, Mac/Linux pe forward slash <code>/</code> — ye khud sambhal leta hai. Hard-code mat karo!</div>
+  </div>
+
+  <div class="card"><h3>Demo 8 – sys.argv: terminal se input 💬</h3>
+    <pre class="src">import sys
+
+print("Script ka naam:", sys.argv[0])
+print("Arguments:", sys.argv[1:])</pre>
+    <p>Terminal pe: <code>python demo.py Rahul 20</code></p>
+    <div class="out">Script ka naam: demo.py<br>Arguments: ['Rahul', '20']</div>
+    <div class="warn">⚠️ argv ki saari values <b>strings</b> hoti hain — number chahiye toh <code>int(sys.argv[1])</code> karo. Aur index pehle se check karo, warna IndexError!</div>
+  </div>
+
+  <div class="card"><h3>Program 1: DICE GAME — Best of 3 🎲</h3>
+    <pre class="src">import random
+
+print("🎲 DICE GAME - Best of 3 🎲")
+p1 = 0
+p2 = 0
+
+for round_no in range(1, 4):
+    d1 = random.randint(1, 6)
+    d2 = random.randint(1, 6)
+    print("\nRound", round_no, ": Player =", d1, ", Computer =", d2)
+    if d1 &gt; d2:
+        p1 += 1
+        print("Player jeeta! 🎉")
+    elif d2 &gt; d1:
+        p2 += 1
+        print("Computer jeeta! 🤖")
+    else:
+        print("Tie! 🤝")
+
+print("\nFinal Score -&gt; Player:", p1, "| Computer:", p2)
+if p1 &gt; p2:
+    print("🏆 PLAYER WINS THE MATCH!")
+elif p2 &gt; p1:
+    print("🏆 COMPUTER WINS THE MATCH!")
+else:
+    print("Match tie ho gaya!")</pre>
+    <div class="out">🎲 DICE GAME - Best of 3 🎲<br><br>Round 1 : Player = 5 , Computer = 3<br>Player jeeta! 🎉<br><br>Round 2 : Player = 2 , Computer = 6<br>Computer jeeta! 🤖<br><br>Round 3 : Player = 6 , Computer = 1<br>Player jeeta! 🎉<br><br>Final Score -&gt; Player: 2 | Computer: 1<br>🏆 PLAYER WINS THE MATCH!</div>
+  </div>
+
+  <div class="card"><h3>Program 2: AGE CALCULATOR 🎂</h3>
+    <pre class="src">from datetime import date
+
+print("🎂 AGE CALCULATOR 🎂")
+birth_year = int(input("Birth year (e.g. 2008): "))
+birth_month = int(input("Birth month (1-12): "))
+birth_day = int(input("Birth day (1-31): "))
+
+today = date.today()
+birth = date(birth_year, birth_month, birth_day)
+
+days = (today - birth).days
+years = days // 365
+months = (days % 365) // 30
+
+print("Aap lagbhag", years, "saal", months, "mahine ke ho 🎈")
+print("Total days:", days)</pre>
+    <div class="out">🎂 AGE CALCULATOR 🎂<br>Birth year (e.g. 2008): 2008<br>Birth month (1-12): 6<br>Birth day (1-31): 15<br>Aap lagbhag 18 saal 5 mahine ke ho 🎈<br>Total days: 6728</div>
+    <div class="speak">"(today - birth).days — do dates ka minus karke total din nikal aate hain. // se saal, % se bacha hua hissa — Day 1 wale operators aaj kaam aa gaye!"</div>
+  </div>
+
+  <div class="card"><h3>Program 3: FOLDER ORGANIZER 🗂️</h3>
+    <p>(Pehle <code>messy_folder</code> banao aur usme photo.jpg, notes.pdf, song.mp3, readme.txt daal do.)</p>
+    <pre class="src">import os
+
+folder = "messy_folder"
+print("Files mili:", os.listdir(folder))
+
+for file in os.listdir(folder):
+    name, ext = os.path.splitext(file)
+    if ext == "":            # ye folder hai, skip karo
+        continue
+    ext_folder = os.path.join(folder, ext[1:].upper() + "_FILES")
+    os.makedirs(ext_folder, exist_ok=True)
+    os.rename(os.path.join(folder, file),
+              os.path.join(ext_folder, file))
+    print("Moved:", file, "-&gt;", ext_folder)
+
+print("\nOrganize ho gaya! Ab structure:")
+print(os.listdir(folder))</pre>
+    <div class="out">Files mili: ['photo.jpg', 'notes.pdf', 'song.mp3', 'readme.txt']<br>Moved: photo.jpg -&gt; messy_folder/JPG_FILES<br>Moved: notes.pdf -&gt; messy_folder/PDF_FILES<br>Moved: song.mp3 -&gt; messy_folder/MP3_FILES<br>Moved: readme.txt -&gt; messy_folder/TXT_FILES<br><br>Organize ho gaya! Ab structure:<br>['MP3_FILES', 'JPG_FILES', 'PDF_FILES', 'TXT_FILES']</div>
+    <p>(listdir ka order har computer pe alag ho sakta hai.)</p>
+    <div class="warn">⚠️ <code>ext[1:]</code> kyu? Kyunki extension mein dot chalta hai — ".jpg" se dot hatana padta hai. Aur same naam ki file pehle se ho toh <code>os.rename</code> error dega — tab shutil ka use hota hai.</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Standard library kya hai?</td><td>Python ke saath pre-installed aane wale modules</td></tr>
+      <tr><td>2</td><td>ceil aur floor ka farak?</td><td>ceil upar round karta hai, floor neeche</td></tr>
+      <tr><td>3</td><td><code>randint(1, 6)</code> mein 6 aayega ya nahi?</td><td>Haan — dono ends included hain</td></tr>
+      <tr><td>4</td><td>strftime kya karta hai?</td><td>Date/time ko format string ke hisaab se text banata hai</td></tr>
+      <tr><td>5</td><td>timedelta kya hai?</td><td>Dates/time ke beech ka farak (duration)</td></tr>
+      <tr><td>6</td><td>os.path.join kyu use karte hain?</td><td>Path khud banata hai, har OS ke hisaab se sahi</td></tr>
+      <tr><td>7</td><td><code>sys.argv[0]</code> mein kya hota hai?</td><td>Script ka naam — asli arguments argv[1:] mein hote hain</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>print(math.sqrt(81))</code></td><td><code>9.0</code> (float aata hai, 9 nahi)</td></tr>
+      <tr><td><code>print(math.ceil(7.0))</code></td><td><code>7</code> (already poora number hai)</td></tr>
+      <tr><td><code>print(math.floor(-3.2))</code></td><td><code>-4</code> (neeche matlab aur chhota!)</td></tr>
+      <tr><td><code>print(random.choice("abc"))</code></td><td><code>a</code>, <code>b</code> ya <code>c</code> — ek character (string bhi sequence hai)</td></tr>
+      <tr><td><code>print(date(2026, 1, 1) + timedelta(days=31))</code></td><td><code>2026-02-01</code></td></tr>
+      <tr><td><code>print(os.path.join("folder", "a.txt"))</code> (Mac/Linux)</td><td><code>folder/a.txt</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>print(sqrt(16))</code> — bina import</td><td><code>NameError</code> — <code>import math</code> karo, phir <code>math.sqrt(16)</code></td></tr>
+      <tr><td><code>from math import pi</code> phir <code>print(math.pi)</code></td><td><code>NameError</code> — <code>print(pi)</code> likho (math. nahi)</td></tr>
+      <tr><td><code>random.randint(6, 1)</code></td><td><code>ValueError</code> — chhota number pehle likho: <code>randint(1, 6)</code></td></tr>
+      <tr><td><code>date(2026, 13, 5)</code></td><td><code>ValueError: month must be in 1..12</code></td></tr>
+      <tr><td><code>now.strftime("%M/%Y")</code> — month chahiye tha</td><td><code>%M</code> minute hai — month ke liye <code>%m</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 17 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is the standard library?</td><td>The collection of pre-installed modules that come with Python.</td></tr>
+      <tr><td>2</td><td>Name four math module members.</td><td>sqrt, pi, ceil, floor, pow (koi bhi 4).</td></tr>
+      <tr><td>3</td><td>Name three random module functions.</td><td>randint, choice, shuffle.</td></tr>
+      <tr><td>4</td><td>What does strftime do?</td><td>Formats a date/time object into a string using format codes like %d, %m, %Y.</td></tr>
+      <tr><td>5</td><td>What is timedelta?</td><td>An object representing a duration, used to add/subtract time from dates.</td></tr>
+      <tr><td>6</td><td>What does time.sleep(2) do?</td><td>Pauses the program for 2 seconds.</td></tr>
+      <tr><td>7</td><td>Name three os module functions.</td><td>listdir, path.join, makedirs, splitext, rename (koi bhi 3).</td></tr>
+      <tr><td>8</td><td>What is in sys.argv?</td><td>A list of command-line arguments; argv[0] is the script name, argv[1:] are the user arguments.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: 25 ka square root + 7.6 ka ceil aur floor
+import math
+print(math.sqrt(25))     # 5.0
+print(math.ceil(7.6))    # 8
+print(math.floor(7.6))   # 7
+
+# Q2: Coin toss 5 baar
+import random
+for i in range(5):
+    print(random.choice(["Heads", "Tails"]))
+
+# Q3: Aaj ki date "Day-Month-Year" format mein
+from datetime import datetime
+print(datetime.now().strftime("%d-%m-%Y"))
+
+# Q4: Aaj se 10 din baad ki date
+from datetime import date, timedelta
+print(date.today() + timedelta(days=10))
+
+# Q5: Program 5 second ruk ke "Done" bole
+import time
+time.sleep(5)
+print("Done")</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li><b>Guess the Number game</b> — computer 1–50 mein number soche, user guess kare, program "bada socho / chhota socho" bole, sahi hua toh jeet.</li>
+      <li><b>Exam countdown</b> — exam ki date dalo, program bataye kitne din bache hain (<code>timedelta</code>).</li>
+      <li><b>File counter</b> — kisi folder mein kis extension ki kitni files hain, count karke dikhao (<code>os</code>).</li>
+      <li><b>Countdown timer</b> — user se n lo, 1 se n tak har second ek number print ho (<code>time.sleep</code>).</li>
+      <li><b>Bonus:</b> Digital clock — har second current time print hota rahe (<code>strftime</code> + <code>sleep</code>, Ctrl+C se roko).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Guess the Number
+import random
+secret = random.randint(1, 50)
+while True:
+    guess = int(input("Guess (1-50): "))
+    if guess &lt; secret:
+        print("Thoda bada socho 👆")
+    elif guess &gt; secret:
+        print("Thoda chhota socho 👇")
+    else:
+        print("🎉 Sahi pakda!")
+        break
+
+# 2. Exam countdown
+from datetime import date
+exam = date(2026, 12, 20)
+today = date.today()
+print("Exam mein bache din:", (exam - today).days)
+
+# 3. File counter
+import os
+folder = "messy_folder"
+count = {}
+for file in os.listdir(folder):
+    name, ext = os.path.splitext(file)
+    if ext:
+        count[ext] = count.get(ext, 0) + 1
+print(count)   # sample: {'jpg': 1, 'pdf': 1}
+
+# 4. Countdown timer
+import time
+n = int(input("Countdown from? "))
+for i in range(n, 0, -1):
+    print(i, "...")
+    time.sleep(1)
+print("⏰ Time up!")
+
+# 5. Bonus: Digital clock
+import time
+from datetime import datetime
+while True:
+    print(datetime.now().strftime("%d-%m-%Y %I:%M:%S %p"))
+    time.sleep(1)</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Standard Library Concept</span></label>
+    <label><input type="checkbox" data-id="c2"><span>math Module (sqrt, ceil, floor, pi)</span></label>
+    <label><input type="checkbox" data-id="c3"><span>random Module (randint, choice, shuffle)</span></label>
+    <label><input type="checkbox" data-id="c4"><span>date + datetime Basics</span></label>
+    <label><input type="checkbox" data-id="c5"><span>strftime Format Codes</span></label>
+    <label><input type="checkbox" data-id="c6"><span>timedelta</span></label>
+    <label><input type="checkbox" data-id="c7"><span>time.sleep()</span></label>
+    <label><input type="checkbox" data-id="c8"><span>os Module (listdir, join, makedirs)</span></label>
+    <label><input type="checkbox" data-id="c9"><span>sys.argv</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Dice Game Program</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Age Calculator Program</span></label>
+    <label><input type="checkbox" data-id="c12"><span>Folder Organizer Program</span></label>
+    <label><input type="checkbox" data-id="c13"><span>Student Test + Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> random wale demos 3 baar run karwao — students ko ye dekhna zaroori hai ki har run pe output badalta hai, tab "random" pakda jayega.</div>
+  <div class="tip"><b>2.</b> %m vs %M ka trap board pe bada likho — ye chhota sa dot capital letter poora program bigad deta hai.</div>
+  <div class="tip"><b>3.</b> math.floor(-3.2) = -4 wala negative example zaroor karwao — "neeche matlab chhota" bolne se hi samajh aata hai.</div>
+  <div class="tip"><b>4.</b> Folder organizer class ka highlight hai — apne computer pe messy folder banake live organize karo, taaliyan bajegi.</div>
+  <div class="tip"><b>5.</b> Har module ka naam bolo toh student "use kaam" bole — game ye khelo: "random?" → "dice!", "datetime?" → "age calculator!".</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day16.html"><span class="dir">← PREV</span>Day 16: Modules &amp; Packages</a>
+    <a href="day18.html"><span class="dir">NEXT →</span>Day 18</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 17 of 45 • Python ka poora toolbox ab tumhare paas hai — khelti raho 🧰</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d17-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

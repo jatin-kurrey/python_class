@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 47 — Lambda Functions, map(), filter(), reduce() | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day47.html">Day 47</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 47 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 47</div>
+    <h1>Lambda Functions, map(), filter(), reduce()</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🧠 Advanced Track — Phase 9</span>
+      <span class="chip">🎯 Anonymous functions + functional toolkit</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recursion recap (Day 46) + aaj ka roadmap</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Lambda — anonymous one-line functions</td><td>Board + Live coding</td></tr>
+    <tr><td>25–40 min</td><td><code>map()</code> — har item pe kaam</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td><code>filter()</code> — chhan-chaan (sieve)</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td><code>reduce()</code> — sab ko ek value mein morrna</td><td>Live coding</td></tr>
+    <tr><td>70–80 min</td><td>Real combo: <code>sorted(key=lambda)</code>, max, data cleaning</td><td>Live coding</td></tr>
+    <tr><td>Last 5 min</td><td>Test + Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Lambda — Chai Tapri ka One-Line Order ☕</h3>
+    <div class="speak">"Restaurant mein baith ke menu padhte ho, order slip bharate ho — ye <code>def</code> wali function hai: naam dete ho, poora process likhte ho. Aur chai tapri pe? Bas bol do — 'ek kadak, doodh kam.' Naam nahi, form nahi, kaam turant. <b>Lambda wahi tapri wali order hai</b> — bina naam ki, ek line ki, turant use hone wali function."</div>
+    <p>Syntax board pe: <code>lambda inputs: expression</code></p>
+    <ul>
+      <li><code>lambda</code> keyword → phir inputs → colon → <b>ek expression</b> (statement nahi!)</li>
+      <li>Naam hota hi nahi — isliye <b>anonymous function</b> kehte hain</li>
+      <li>Return automatic — expression ka result khud wapas chala jata hai</li>
+    </ul>
+    <div class="warn">⚠️ Lambda mein <code>if</code>, <code>while</code>, <code>return</code> jaise statements nahi likh sakte — sirf <b>ek expression</b>. Zyada kaam hai toh normal <code>def</code> hi likho.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: map() — Assembly Line ki Machine 🏭</h3>
+    <div class="speak">"Socho factory ki conveyor belt. Ek side se raw material jaata hai, beech mein ek machine har piece pe same kaam karti hai, doosri side se finished pieces nikalte hain. <code>map(function, list)</code> bilkul yahi hai — har item ko function ki machine se guzaro, naya list lo. <b>Items badal jaate hain, count nahi.</b>"</div>
+    <p><code>map(lambda x: x*x, [1,2,3,4,5])</code> → belt pe 1 gaya, 1 wapas aaya; 2 gaya, 4 wapas aaya...</p>
+    <div class="tip">💡 <code>map()</code> ek <b>map object</b> deta hai (lazy hai — turant kaam nahi karta). Dekhane ke liye <code>list(...)</code> mein daalo. Ye batao warna students confuse honge jab screen pe <code>&lt;map object ...&gt;</code> dikhega.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: filter() — Chhanna / Sieve 🫗</h3>
+    <div class="speak">"Chai banate waqt chhanni se patti alag hoti hai — jo pass kare wo niche gire, jo na kare wo ruk jaye. <code>filter(function, list)</code> wahi chhanni hai: har item pe function chalta hai, jawab <b>True</b> aaya toh item <b>pass</b>, <b>False</b> aaya toh <b>bahar</b>. Items ki value nahi badalti — bas <b>kaun bachega, kaun kata</b>, ye decide hota hai."</div>
+    <p>Map vs Filter ka farq board pe do columns mein likho: <b>map = badalta hai</b>, <b>filter = chunta hai</b>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: reduce() — Cricket Scorekeeper 🏏</h3>
+    <div class="speak">"Scorekeeper kaise kaam karta hai? Pehle do overs ka total rakhta hai, phir us total mein agla over jodta hai, phir us naye total mein agla... End mein <b>ek hi number</b> bachta hai. <code>reduce(function, list)</code> bilkul yahi hai — do-do items ko uthao, unhe ek value mein moro, phir us value ko agle item ke saath dobara moro... jab tak ek hi jawab na bache."</div>
+    <p>Board pe trace karo: <code>reduce(add, [1,2,3,4,5])</code> → <code>(1+2)=3</code> → <code>(3+3)=6</code> → <code>(6+4)=10</code> → <code>(10+5)=15</code>.</p>
+    <div class="warn">⚠️ <code>reduce()</code> built-in nahi hai — <code>from functools import reduce</code> likhna <b>zaroori</b> hai. Ye import bhoolna sabse common mistake hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Real Combo — sorted() ke saath lambda 🏆</h3>
+    <div class="speak">"Ab tak lambda akele thoda boring laga hoga. Asli magic tab hota hai jab koi function <b>lambda ko apne andar use karta hai</b> — jaise <code>sorted(students, key=lambda s: s[1])</code>. Yahan tum keh rahe ho: 'sorting karo, par compare karne ke liye har item ka <b>ye hissa</b> dekho.' Lambda ek <b>chhota rule-card</b> hai jo tum doosre function ko de dete ho."</div>
+    <p>Ye pattern interviews aur real projects mein har jagah milega — <code>key=lambda</code> ko aaj pakka karwao.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Lambda Function:</b> A small anonymous one-line function defined with the <code>lambda</code> keyword; it takes inputs and returns the value of a single expression.</li>
+      <li><b>map():</b> Applies a given function to every item of an iterable and returns a map object of the results.</li>
+      <li><b>filter():</b> Keeps only those items of an iterable for which the given function returns True.</li>
+      <li><b>reduce():</b> Combines all items of an iterable into a single value by applying the function pairwise from left to right (lives in <code>functools</code>).</li>
+      <li><b>Iterable:</b> Koi bhi cheez jispe loop chal sakta hai — list, tuple, string, range — teeno functions iterable lete hain.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Syntax Cheat Sheet</h3>
+    <pre class="src">square = lambda x: x * x                    # ek input
+add = lambda a, b: a + b                    # do inputs
+map(function, iterable)      → list() laga ke dekho
+filter(function, iterable)   → function True/False de
+reduce(function, iterable[, initializer])   # functools se import</pre>
+  </div>
+
+  <div class="card">
+    <h3>C. map vs filter vs reduce — Comparison Table</h3>
+    <table>
+      <tr><th>Function</th><th>Kya karta hai</th><th>Input → Output size</th><th>Example</th></tr>
+      <tr><td><code>map()</code></td><td>Har item ko <b>badalta</b> hai</td><td>n → n</td><td>[1,2,3] → [10,20,30]</td></tr>
+      <tr><td><code>filter()</code></td><td>Items <b>chunta</b> hai</td><td>n → ≤ n</td><td>[1,2,3,4] → [2,4]</td></tr>
+      <tr><td><code>reduce()</code></td><td>Sab ko <b>ek value</b> mein morrta hai</td><td>n → 1</td><td>[1,2,3] → 6</td></tr>
+    </table>
+    <p>Yaad rakhne ki trick: <b>map = Modify, filter = Choose, reduce = Collapse.</b></p>
+  </div>
+
+  <div class="card">
+    <h3>D. reduce() ka Trace Diagram</h3>
+    <pre class="src">reduce(add, [1, 2, 3, 4, 5])
+
+step 1:  1 + 2        = 3
+step 2:  3 + 3        = 6      (pichla result aage aaya)
+step 3:  6 + 4        = 10
+step 4: 10 + 5        = 15     ← final answer</pre>
+    <p>Pichla result hamesha <b>pehla argument</b> banta hai, naya item <b>doosra</b>.</p>
+    <p>Agar list khaali ho aur initializer na do, toh <code>reduce</code> error deta hai — <code>reduce(lambda a,b: a+b, [])</code> → <code>TypeError</code>. Safe side ke liye hamesha initializer soch lo.</p>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — file: <code>day47.py</code></p>
+
+  <div class="card"><h3>Demo 1 – Lambda vs def (same kaam, do style)</h3>
+    <pre class="src">def square_def(x):
+    return x * x
+
+square_lambda = lambda x: x * x
+
+print(square_def(7))
+print(square_lambda(7))
+print((lambda a, b: a + b)(10, 20))   # turant call bhi kar sakte hain</pre>
+    <div class="out">49<br>49<br>30</div>
+    <p>Dono ka output same — farq sirf style ka. Lambda un jagahon ke liye hai jahan poora <code>def</code> likhna bhaari padta hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – map(): Conveyor Belt 🏭</h3>
+    <pre class="src">nums = [1, 2, 3, 4, 5]
+
+squares = list(map(lambda x: x * x, nums))
+print(squares)
+
+# map sirf numbers ke liye nahi — types bhi badal sakta hai
+print(list(map(str, [1, 2, 3])))</pre>
+    <div class="out">[1, 4, 9, 16, 25]<br>['1', '2', '3']</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – filter(): Chhanni 🫗</h3>
+    <pre class="src">nums = [1, 2, 3, 4, 5]
+
+evens = list(filter(lambda x: x % 2 == 0, nums))
+print(evens)
+
+words = ["python", "lambda", "map", "hi"]
+long_words = list(filter(lambda w: len(w) &gt; 2, words))
+print(long_words)</pre>
+    <div class="out">[2, 4]<br>['python', 'lambda', 'map']</div>
+    <p><code>"hi"</code> kata kyunki uski length 2 hai — condition <code>len(w) &gt; 2</code> False hui.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – reduce(): Scorekeeper 🏏</h3>
+    <pre class="src">from functools import reduce
+
+nums = [1, 2, 3, 4, 5]
+
+total = reduce(lambda a, b: a + b, nums)
+print(total)
+
+product = reduce(lambda a, b: a * b, [1, 2, 3, 4, 5])
+print(product)
+
+# initializer: shuruat 100 se hogi
+print(reduce(lambda a, b: a + b, nums, 100))</pre>
+    <div class="out">15<br>120<br>115</div>
+    <p>Trace board pe karo (Board Work D): 3 → 6 → 10 → 15. Initializer wale case mein: 100+1=101 → 102 → 105 → 110 → 115.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Real Combo: Students Ranking 🏆</h3>
+    <pre class="src">students = [("Rahul", 82), ("Priya", 91), ("Aman", 76), ("Sneha", 91)]
+
+# marks ke hisaab se descending sort
+ranking = sorted(students, key=lambda s: s[1], reverse=True)
+print(ranking)
+
+# sabse zyada marks wala student
+print(max(students, key=lambda s: s[1]))
+
+# 80+ waale naam (filter + comprehension combo)
+toppers = [name for name, m in students if m &gt;= 80]
+print(toppers)</pre>
+    <div class="out">[('Priya', 91), ('Sneha', 91), ('Rahul', 82), ('Aman', 76)]<br>('Priya', 91)<br>['Rahul', 'Priya', 'Sneha']</div>
+    <p>Priya pehle aayi Sneha se — dono 91 par, Python original order maintain karta hai (stable sort).</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Mini Real-World: GST Calculator 💰</h3>
+    <pre class="src">prices = [199, 450, 89, 1250]
+
+with_gst = list(map(lambda p: round(p * 1.18, 2), prices))
+print(with_gst)
+
+total_bill = reduce(lambda a, b: a + b, with_gst)
+print("Total bill:", round(total_bill, 2))</pre>
+    <div class="out">[234.82, 531.0, 105.02, 1475.0]<br>Total bill: 2345.84</div>
+    <p>Ek line mein: map se GST lagaya, reduce se total nikala — functional programming ka asli swaad.</p>
+  </div>
+
+  <div class="card"><h3>Demo 7 – Do Lists Ek Saath + Lambda mein Conditional 🎓</h3>
+    <pre class="src">hindi = [78, 85, 62, 91]
+maths = [80, 70, 95, 66]
+
+# do lists ko pair karke jodna — map dono ko saath chalata hai
+combined = list(map(lambda h, m: h + m, hindi, maths))
+print("Total marks:", combined)
+
+# lambda ke andar conditional expression (ternary)
+marks = [45, 72, 88, 60]
+result = list(map(lambda m: "Pass" if m &gt;= 50 else "Fail", marks))
+print(result)</pre>
+    <div class="out">Total marks: [158, 155, 157, 157]<br>['Fail', 'Pass', 'Pass', 'Pass']</div>
+    <p><code>map</code> do iterables le sakta hai — har step pe ek-ek item dono se aata hai. Aur <code>"A if condition else B"</code> lambda ke andar if/else ka legal roop hai — ye pattern yaad rakho.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Lambda ko naam kyu nahi dete?</td><td>Wo turant use hone ke liye hota hai — mostly doosre function ko argument ban ke; naam ki zaroorat hi nahi</td></tr>
+      <tr><td>2</td><td>map aur filter mein core farq?</td><td>map har item ko <b>badalta</b> hai, filter items ko <b>chunta</b> hai — values filter mein same rehti hain</td></tr>
+      <tr><td>3</td><td>reduce import kyu karna padta hai?</td><td>Wo Python 3 mein <code>functools</code> module mein shift ho gaya, built-in nahi raha</td></tr>
+      <tr><td>4</td><td>map ka direct print kyu nahi hota?</td><td>Wo map object (lazy iterator) deta hai — <code>list()</code> se materialize karna padta hai</td></tr>
+      <tr><td>5</td><td>Lambda mein 2 line ka logic kaise likhein?</td><td>Nahi likh sakte — 2+ lines chahiye toh normal <code>def</code> use karo</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>(lambda x: x + 5)(10)</code></td><td><code>15</code></td></tr>
+      <tr><td><code>list(map(lambda x: x * 0, [1,2,3]))</code></td><td><code>[0, 0, 0]</code></td></tr>
+      <tr><td><code>list(filter(lambda x: x &gt; 100, [5, 200, 300]))</code></td><td><code>[200, 300]</code></td></tr>
+      <tr><td><code>reduce(lambda a, b: a * b, [2, 3, 4])</code></td><td><code>24</code></td></tr>
+      <tr><td><code>max([3, 9, 2], key=lambda x: -x)</code></td><td><code>3</code> (negate karke min ko max bana diya!)</td></tr>
+      <tr><td><code>list(filter(None, [0, 5, "", 7, None, "hi"]))</code></td><td><code>[5, 7, 'hi']</code> — function na do toh sirf truthy items bache</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Bug</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Bug / Fix</th></tr>
+      <tr><td><code>lambda x: return x * 2</code></td><td>Lambda mein <code>return</code> nahi likhte — expression khud return hota hai</td></tr>
+      <tr><td><code>print(map(lambda x: x*2, nums))</code></td><td>Map object print hoga — <code>list(map(...))</code> karo</td></tr>
+      <tr><td><code>reduce(lambda a, b: a+b, nums)</code> bina import</td><td><code>NameError</code> — <code>from functools import reduce</code> add karo</td></tr>
+      <tr><td><code>filter(lambda x: x * 2, nums)</code></td><td>Filter ko True/False chahiye; <code>x*2</code> har non-zero pe True — logic galat</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 47 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory + Output — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>Lambda function kya hai?</td><td>An anonymous, one-line function defined with <code>lambda</code> that returns the value of a single expression.</td></tr>
+      <tr><td>2</td><td>map() kya karta hai?</td><td>Applies a function to every item of an iterable and returns the transformed results.</td></tr>
+      <tr><td>3</td><td>filter() kya karta hai?</td><td>Keeps only the items for which the function returns True.</td></tr>
+      <tr><td>4</td><td><code>reduce(lambda a,b: a+b, [1,2,3,4])</code> ka trace likho</td><td>(1+2)=3 → (3+3)=6 → (6+4)=10 → answer <b>10</b></td></tr>
+      <tr><td>5</td><td><code>key=lambda</code> kis liye use hota hai?</td><td>sorted()/max()/min() ko batane ke liye ki comparison kis value pe karni hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Question — Solution</h3>
+    <p><b>Q:</b> Names ki list se sirf un naam ka <b>uppercase version</b> nikalo jo 4 letters se lambe hain — map aur filter dono use karo.</p>
+    <pre class="src">names = ["Ram", "Sita", "Arjun", "Ki", "Krishna"]
+
+result = list(map(str.upper, filter(lambda n: len(n) &gt;= 4, names)))
+print(result)</pre>
+    <div class="out">['SITA', 'ARJUN', 'KRISHNA']</div>
+    <p>Pehle chhanna, phir badlaav — dono ke order ka farq output pe nahi padta yahan, par filter pehle rakhna efficient hai.</p>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li><code>map()</code> se ek list ke sab temperatures ko <b>Celsius → Fahrenheit</b> convert karo: formula <code>(c * 9/5) + 32</code>.</li>
+      <li><code>filter()</code> se 1 se 50 tak mein se sirf <b>3 se divisible</b> numbers nikalo.</li>
+      <li><code>reduce()</code> se list mein <b>sabse bada number</b> nikalo — bina <code>max()</code> ke, sirf lambda se.</li>
+      <li>Products ki list <code>[("pen", 20), ("bag", 900), ("book", 350)]</code> ko <code>sorted(key=lambda)</code> se <b>price ke hisaab se</b> sort karo.</li>
+      <li><b>Bonus (challenging):</b> Ek line ka pipeline likho: strings ki list mein se sirf vowels-containing lambe naam lo, unhe capitalize karo, aur reduce se sab ko ek comma-separated string mein jodo. Hint: <code>", ".join()</code> reduce ki jagah chalega, par reduce se karne ki koshish karo!</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Celsius to Fahrenheit
+celsius = [0, 25, 37, 100]
+fahrenheit = list(map(lambda c: (c * 9/5) + 32, celsius))
+print(fahrenheit)          # [32.0, 77.0, 98.6, 212.0]
+
+# 2. 3 se divisible
+div3 = list(filter(lambda x: x % 3 == 0, range(1, 51)))
+print(div3)                # [3, 6, 9, ..., 48]
+
+# 3. Max via reduce
+nums = [14, 87, 5, 63, 29]
+biggest = reduce(lambda a, b: a if a &gt; b else b, nums)
+print(biggest)             # 87
+
+# 4. Sort by price
+products = [("pen", 20), ("bag", 900), ("book", 350)]
+print(sorted(products, key=lambda p: p[1]))
+# [('pen', 20), ('book', 350), ('bag', 900)]
+
+# 5. Bonus pipeline
+words = ["py", "hero", "python", "lambda", "map", "reduce"]
+result = reduce(
+    lambda a, b: a + ", " + b,
+    map(str.capitalize, filter(lambda w: len(w) &gt; 3, words))
+)
+print(result)              # Hero, Python, Lambda, Reduce</pre>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Lambda syntax aur tapri analogy class ko samjhaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>map() demo chalaya aur map object ka point clear kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>filter() demo chalaya (evens + long words)</span></label>
+    <label><input type="checkbox" data-id="c4"><span>reduce() ka trace board pe banaya aur functools import dikhaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>sorted(key=lambda) real combo demo chalaya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student test + homework de diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Har demo pehle <b>loop wale version</b> se karwao, phir functional version dikhao — "5 lines vs 1 line" ka contrast hi is lesson ka wow moment hai.</div>
+  <div class="tip"><b>2.</b> Map/Filter/Reduce ki trick line (<b>Modify, Choose, Collapse</b>) sabse aakhri mein yaad dilao — interview mein bhi yahi poocha jata hai.</div>
+  <div class="tip"><b>3.</b> Lambda ko har jagah force mat karwao — jahan logic 2+ lines ka ho wahan <code>def</code> hi sahi hai. "Kab lambda, kab def" ye judgment aaj develop hona chahiye.</div>
+  <div class="tip"><b>4.</b> Demo 5 mein stable sort wala point (Priya pehle Sneha se) chhupana mat — interview level detail hai aur students ko surprise achha lagta hai.</div>
+  <div class="tip"><b>5.</b> Kal Day 48 mein yahi lambda/closure connection deep hoga — aaj ant mein bol do: "lambda actually ek function object hai — kal dekhenge Python functions ko objects kaise maanta hai."</div>
+  <div class="tip"><b>6.</b> <code>list(map(...))</code> wali aadat turant bana do — pehli baar <code>&lt;map object ...&gt;</code> dekh ke jo "sir code kharab hai?" wala panic aata hai, wo pehle hi khatam kar do.</div>
+  <div class="tip"><b>7.</b> Board pe teeno functions ke input/output arrows alag rang se draw karo (map = badalne wala arrow, filter = chhalni, reduce = spiral) — visual memory exam mein kaam aati hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day46.html"><span class="dir">← PREV</span>Day 46: Recursion Mastery</a>
+    <a href="day48.html"><span class="dir">NEXT →</span>Day 48: Closures, First-Class Functions &amp; scope (LEGB)</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 47 of 90 • Kal "functions ke andar functions" bolna 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d47-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

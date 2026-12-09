@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 12 — Constructors, Destructors aur Initializer Lists | PyHero C++</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=cpp">C++ Course</a>
+  <a class="link active" href="day12.html">Day 12</a>
+  <span class="spacer"></span>
+  <span class="pill">C++ • Day 12 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 12</div>
+    <h1>Constructors, Destructors aur Initializer Lists</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🧑‍🎓 Intermediate (Phase 3 — OOP in C++)</span>
+      <span class="chip">🎯 Object lifecycle — janm se vida tak</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap Day 11 — class, object, private/public</td><td>Rapid fire Q&amp;A</td></tr>
+    <tr><td>10–25 min</td><td>Constructor kya hai — kal ki problem (garbage values)</td><td>Board + Demo</td></tr>
+    <tr><td>25–40 min</td><td>Default vs Parameterized constructor + overloading</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>Destructor — object ki vida, block scope demo</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td>Initializer list — const member ka rule</td><td>Board + Code</td></tr>
+    <tr><td>70–85 min</td><td>Destruction order (LIFO) + Mini program: Timer class</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Kal ki problem se shuru karo 🐛</h3>
+    <div class="speak">"Kal humne <code>Student s1;</code> banaya aur phir <code>s1.name = "Rahul"</code> likha. Lekin agar bhool gaye set karna? <code>name</code> mein <b>kachra (garbage value)</b> hoga. Naya phone kharido toh wo khaali nahi aata — pehli baar on karte hi setup chalta hai. Object ka bhi wahi setup chahiye — usi ka naam hai <b>constructor</b>."</div>
+    <p>👉 Pehle student ko problem dikhaao (garbage value print karwao), phir solution do. Problem pehle, naam baad mein — yaad rakhna aasaan.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Constructor — Naye Phone ka Pehla Setup 📱</h3>
+    <div class="speak">"Constructor ek special function hai jo <b>object banate hi khud-ba-khud</b> chal jaata hai. Tumhe call nahi karna padta — jaise naya phone pehli baar on karo toh welcome screen khud aati hai. Uske 3 niyam: (1) naam <b>class ke naam ke barabar</b>, (2) <b>return type nahi</b> — void bhi nahi, (3) object banate hi automatic call."</div>
+    <ul>
+      <li><code>Student()</code> — default constructor: koi argument nahi</li>
+      <li><code>Student(string n, int a)</code> — parameterized: values ke saath janm</li>
+      <li>Ek class mein <b>multiple constructors</b> allowed — overloading (Day 6 ka concept yahan wapas aaya)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Destructor — Check-Out Time 🏨</h3>
+    <div class="speak">"Hotel mein check-in constructor hai, toh <b>check-out destructor</b> hai. Room chhodte waqt safai hoti hai — saaman nikalna, bijli band karna. Program mein destructor wo kaam karta hai jo object jaate-jaate karna chahiye: file band karna, memory chhodna, connection todna. Niyam: class ke naam ke aage <b>tilde <code>~</code></b>, ek hi destructor hota hai, arguments nahi hote."</div>
+    <p>👉 Destructor <b>khud-ba-khud</b> chalta hai jab object ka scope khatam hota hai — tumhe call nahi karna. C++ ka promise: "jo banaya, uski safai main karwaunga."</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Scope ke Saath khelo — WOW moment 🤯</h3>
+    <div class="speak">"Ab magic dekho: ek object ko <b>chhote block <code>{ }</code></b> ke andar banao. Block khatam hote hi destructor chal jaayega — poori class se pehle! Isse samajh aata hai ki destructor <code>main()</code> ke end ka intezaar nahi karta, wo <b>apne object ke scope</b> se juda hai."</div>
+    <p>Demo 2 isi pe hai — class mein live chalao, output ka order sabko padhwao. Ye order hi aaj ka wow moment hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Initializer List — Delivery Form pe Naam Pehle se 📦</h3>
+    <div class="speak">"Constructor ke body mein assign karna = pehle khaali dabba aata hai, phir tum saman daalte ho. Initializer list = delivery form pe naam <b>pehle se bhara hua</b> — dabba bante hi saman andar. Syntax: constructor ke arguments ke baad <b>colon</b>, phir <code>member(value)</code> ki list."</div>
+    <p><code>Car(string b, int s) : brand(b), speed(s) { }</code> — body khaali bhi chal sakta hai!</p>
+    <div class="warn">⚠️ Ek member aisa hai jo <b>sirf</b> initializer list se set hota hai — <code>const</code> member. Body mein assign karna compile error hai, kyunki const ki value baad mein nahi badal sakte. Ye aaj ka most-important rule hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Destruction Order — LIFO 🥞</h3>
+    <div class="speak">"Teen boxes banaye — 1, 2, 3. Kaun pehle toota? <b>3, phir 2, phir 1.</b> Jaise plates ka stack — jo last mein rakhi, wo pehle uthti hai (LIFO). C++ objects ko stack pe rakhta hai, isliye destruction ulta order mein hota hai. Board pe ye order likhwana zaroori — interview mein seedha poocha jaata hai."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Constructor:</b> A special member function that runs automatically when an object is created; it has the same name as the class and no return type.</li>
+      <li><b>Destructor:</b> A special member function that runs automatically when an object is destroyed; name = <code>~ClassName</code>, no parameters, only one per class.</li>
+      <li><b>Initializer List:</b> Syntax to initialize members directly at object creation, written after the constructor's parameter list with a colon.</li>
+      <li><b>Default Constructor:</b> A constructor that takes no arguments.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Constructor vs Destructor Table</h3>
+    <table>
+      <tr><th>Point</th><th>Constructor</th><th>Destructor</th></tr>
+      <tr><td>Naam</td><td>Class ke naam jaisa</td><td><code>~</code> + class naam</td></tr>
+      <tr><td>Arguments</td><td>Ho sakte hain (overloading allowed)</td><td>Kabhi nahi</td></tr>
+      <tr><td>Kitne ho sakte hain</td><td>Ek se zyada</td><td>Sirf ek</td></tr>
+      <tr><td>Kab chalta hai</td><td>Object bante hi</td><td>Scope khatam hote hi</td></tr>
+      <tr><td>Order (multiple objects)</td><td>Creation order (1, 2, 3)</td><td>Ulta (3, 2, 1)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Initializer List Syntax + Rules</h3>
+    <pre class="src">ClassName(args) : member1(val1), member2(val2) {
+    // body — zaroori ho tabhi kaam yahan karo
+}</pre>
+    <ul>
+      <li><code>const</code> members aur references — <b>sirf</b> initializer list se initialize hote hain</li>
+      <li>Initialize karna ≠ assign karna: initialize = janm ke waqt value, assign = janm ke <b>baad</b> value badalna</li>
+      <li>Initializer list thoda fast hota hai — value seedha janm pe milti hai</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>D. Object Lifecycle (board diagram — arrow flow)</h3>
+    <pre class="src">[ Object bana ] --&gt; [ Constructor chala ] --&gt; [ Kaam (member functions) ]
+                                                        |
+[ Memory free ] &lt;-- [ Destructor chala ] &lt;-- [ Scope khatam ]</pre>
+    <p>👉 Yaad rakho: constructor aur destructor dono <b>automatic</b> hain — tum inhe normally call nahi karte.</p>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — har demo ke output asli hain:</p>
+
+  <div class="card"><h3>Demo 1 – Default + Parameterized Constructor</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Student {
+public:
+    string name;
+    int age;
+
+    Student() {                     // default constructor
+        name = "Unknown";
+        age = 0;
+        cout &lt;&lt; "Default constructor chala!" &lt;&lt; endl;
+    }
+
+    Student(string n, int a) {      // parameterized constructor
+        name = n;
+        age = a;
+        cout &lt;&lt; "Parameterized constructor chala!" &lt;&lt; endl;
+    }
+
+    void show() {
+        cout &lt;&lt; name &lt;&lt; " (" &lt;&lt; age &lt;&lt; ")" &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Student s1;                     // koi argument nahi -&gt; default
+    Student s2("Rahul", 20);        // arguments -&gt; parameterized
+    s1.show();
+    s2.show();
+    return 0;
+}</pre>
+    <div class="out">Default constructor chala!
+Parameterized constructor chala!
+Unknown (0)
+Rahul (20)</div>
+    <p>👉 Dekho — <code>show()</code> call karne se <b>pehle hi</b> constructors chal chuke. Janm pe setup, ye C++ ki guarantee hai. Compiler decide karta hai kaunsa constructor chale — arguments dekho ke.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Destructor + Block Scope (aaj ka WOW)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+class Logger {
+public:
+    Logger()  { cout &lt;&lt; "Logger: connection khula" &lt;&lt; endl; }
+    ~Logger() { cout &lt;&lt; "Logger: connection band kiya" &lt;&lt; endl; }
+};
+
+int main() {
+    cout &lt;&lt; "main() shuru" &lt;&lt; endl;
+    {
+        Logger log;                 // inner block ke andar object
+        cout &lt;&lt; "block ke andar kaam ho raha hai" &lt;&lt; endl;
+    }                               // yahan destructor chal gaya!
+    cout &lt;&lt; "main() khatam" &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">main() shuru
+Logger: connection khula
+block ke andar kaam ho raha hai
+Logger: connection band kiya
+main() khatam</div>
+    <p>👉 "connection band kiya" <code>main() khatam</code> se <b>pehle</b> aaya — destructor block ke closing brace pe chala, poore program ke end pe nahi. Student se poocho: "agar <code>{ }</code> hata dein toh output kaisa hoga?" — khud predict karwao.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Initializer List + const Member</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Car {
+private:
+    string brand;
+    int speed;
+    const int wheels;               // const member
+
+public:
+    // initializer list: colon ke baad seedha values
+    Car(string b, int s) : brand(b), speed(s), wheels(4) {
+        cout &lt;&lt; "Car ready: " &lt;&lt; brand &lt;&lt; endl;
+    }
+
+    void show() {
+        cout &lt;&lt; brand &lt;&lt; " | speed " &lt;&lt; speed
+             &lt;&lt; " | wheels " &lt;&lt; wheels &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Car c("Swift", 120);
+    c.show();
+    return 0;
+}</pre>
+    <div class="out">Car ready: Swift
+Swift | speed 120 | wheels 4</div>
+    <p>👉 <code>wheels</code> const hai — iski value janm pe hi mili. Agar tum body mein <code>wheels = 4;</code> likho toh error: <b>assignment of read-only member</b>. Const ko initializer list ke alawa koi raasta nahi.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Destruction Order: LIFO (plates ka stack)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+class Box {
+private:
+    int id;
+public:
+    Box(int i) : id(i) {
+        cout &lt;&lt; "Box " &lt;&lt; id &lt;&lt; " bana" &lt;&lt; endl;
+    }
+    ~Box() {
+        cout &lt;&lt; "Box " &lt;&lt; id &lt;&lt; " gaya" &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Box b1(1);
+    Box b2(2);
+    Box b3(3);
+    cout &lt;&lt; "sab boxes ready" &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Box 1 bana
+Box 2 bana
+Box 3 bana
+sab boxes ready
+Box 3 gaya
+Box 2 gaya
+Box 1 gaya</div>
+    <p>👉 Banne ka order 1→2→3, jaane ka order 3→2→1. Jo last mein bana, wo pehle gaya — stack jaisa LIFO. Isliye ek doosre pe depend karne wale objects mein order ka dhyaan rakhna padta hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Mini Program: Timer (real-world destructor)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+class Timer {
+private:
+    string task;
+public:
+    Timer(string t) : task(t) {
+        cout &lt;&lt; "[START] " &lt;&lt; task &lt;&lt; endl;
+    }
+    ~Timer() {
+        cout &lt;&lt; "[DONE ] " &lt;&lt; task &lt;&lt; endl;
+    }
+};
+
+void makeChai() {
+    Timer t("Chai ban rahi hai");   // function entry pe START
+    cout &lt;&lt; "  ...paani garam ho raha hai..." &lt;&lt; endl;
+}                                   // function exit pe DONE
+
+int main() {
+    makeChai();
+    makeChai();
+    cout &lt;&lt; "Kaam poora" &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">[START] Chai ban rahi hai
+  ...paani garam ho raha hai...
+[DONE ] Chai ban rahi hai
+[START] Chai ban rahi hai
+  ...paani garam ho raha hai...
+[DONE ] Chai ban rahi hai
+Kaam poora</div>
+    <p>👉 Ye pattern ka naam hai <b>RAII</b> — resource ki safai destructor pe khud-ba-khud. Har function entry/exit pe timer apne aap chala — bina ek bhi manual call ke. Aisi hi tarah files aur memory manage hoti hai Day 16-17 mein.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Constructor ko manually call karna padta hai?</td><td>Nahi — object banate hi automatic chalta hai</td></tr>
+      <tr><td>2</td><td>Constructor ka return type kya hota hai?</td><td>Koi nahi — void bhi nahi likhte</td></tr>
+      <tr><td>3</td><td>Ek class mein kitne destructor ho sakte hain?</td><td>Sirf ek — arguments bhi nahi hote, overloading possible nahi</td></tr>
+      <tr><td>4</td><td><code>const</code> member kaise initialize hota hai?</td><td>Sirf initializer list se</td></tr>
+      <tr><td>5</td><td>Do objects banaye — destruction ka order?</td><td>Ulta (LIFO) — jo last mein bana wo pehle destroy</td></tr>
+      <tr><td>6</td><td>Initialize aur assign mein kya farq?</td><td>Initialize = janm pe value; assign = janm ke baad value badalna</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>Student s2("Rahul", 20);</code> — kaunsa constructor?</td><td>Parameterized wala (arguments match)</td></tr>
+      <tr><td><code>Student s1;</code> — kya print hoga agar default mein print likha hai?</td><td>Default constructor ka message turant</td></tr>
+      <tr><td>Block ke andar object, block ke bahar print — destructor kab?</td><td>Block ke <code>}</code> pe — print se pehle</td></tr>
+      <tr><td><code>~Box()</code> mein argument daal diya?</td><td>Error — destructor ke arguments nahi hote</td></tr>
+      <tr><td><code>Car c;</code> jab sirf parameterized constructor likha hai</td><td>Error — default constructor ab khud nahi banega</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>void Student() { }</code> class ke andar</td><td>Constructor pe return type nahi likhte — <code>Student() { }</code></td></tr>
+      <tr><td><code>wheels = 4;</code> constructor body mein (const member)</td><td>Initializer list use karo: <code>: wheels(4)</code></td></tr>
+      <tr><td><code>Student s2;</code> jab sirf <code>Student(string, int)</code> likha hai</td><td>Default constructor banao ya arguments do</td></tr>
+      <tr><td>Do destructors likhe — <code>~A()</code> aur <code>~A(int)</code></td><td>Ek hi destructor allowed hai</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 12 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a constructor?</td><td>A special member function with the same name as the class, no return type, which runs automatically when an object is created.</td></tr>
+      <tr><td>2</td><td>What is a destructor?</td><td>A special member function <code>~ClassName</code> that runs automatically when the object's scope ends.</td></tr>
+      <tr><td>3</td><td>Why initializer list?</td><td>To initialize members at birth, and it is the only way to initialize const members and references.</td></tr>
+      <tr><td>4</td><td>Can constructors be overloaded?</td><td>Yes — multiple constructors with different parameter lists; compiler picks by arguments.</td></tr>
+      <tr><td>5</td><td>Destruction order of 3 objects?</td><td>Reverse of creation order (LIFO).</td></tr>
+      <tr><td>6</td><td>When does the destructor run for a block-scoped object?</td><td>Immediately when the block's closing brace is crossed.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">// Q1: Lamp class — on/off message constructor/destructor se
+#include &lt;iostream&gt;
+using namespace std;
+
+class Lamp {
+public:
+    Lamp()  { cout &lt;&lt; "Lamp ON" &lt;&lt; endl; }
+    ~Lamp() { cout &lt;&lt; "Lamp OFF" &lt;&lt; endl; }
+};
+
+int main() {
+    cout &lt;&lt; "Room enter" &lt;&lt; endl;
+    {
+        Lamp l;
+    }
+    cout &lt;&lt; "Room exit" &lt;&lt; endl;
+    return 0;
+}
+// Output:
+// Room enter
+// Lamp ON
+// Lamp OFF
+// Room exit
+
+// Q2: Book class — parameterized constructor + initializer list
+class Book {
+private:
+    string title;
+    const double price;
+public:
+    Book(string t, double p) : title(t), price(p) {}
+    void show() { cout &lt;&lt; title &lt;&lt; " Rs. " &lt;&lt; price &lt;&lt; endl; }
+};</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li><b>Counter</b> class banao — constructor "Object bana" print kare, destructor "Object gaya" print kare; <code>main()</code> mein 3 objects bana ke output ka order likho.</li>
+      <li><b>Fan</b> class — parameterized constructor speed leta hai; <code>show()</code> speed dikhaye; initializer list use karo.</li>
+      <li><b>Account</b> class — <code>const int accNo</code> initializer list se set ho; deposit/withdraw methods (Day 11 wale rules ke saath).</li>
+      <li>Ek function likho jo ke andar <b>Logger</b> object banaye — function do baar call karo aur output ka order note karo.</li>
+      <li><b>Bonus:</b> <b>Playlist</b> class — constructor "Playlist shuru", destructor "Playlist band"; uske andar 2 <b>Song</b> objects member ho. Poore destruction order (LIFO) predict karke likho, phir run karke verify karo.</li>
+    </ol>
+    <div class="tip">🍬 Bonus mein member objects ka order bhi matter karta hai — members apne declaration order mein bante hain, initializer list ke likhne ke order mein nahi. Ye twist class mein batao toh sab hairan ho jaayenge.</div>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">// 1. Counter — expected order: bana, bana, bana, gaya, gaya, gaya
+class Counter {
+public:
+    Counter()  { cout &lt;&lt; "Object bana" &lt;&lt; endl; }
+    ~Counter() { cout &lt;&lt; "Object gaya" &lt;&lt; endl; }
+};
+
+// 2. Fan — initializer list
+class Fan {
+private:
+    int speed;
+public:
+    Fan(int s) : speed(s) {}
+    void show() { cout &lt;&lt; "Speed: " &lt;&lt; speed &lt;&lt; endl; }
+};
+
+// 3. Account — const accNo
+class Account {
+private:
+    const int accNo;
+    double balance;
+public:
+    Account(int no) : accNo(no), balance(0) {}
+    void deposit(double amt)  { if (amt &gt; 0) balance += amt; }
+    void show() { cout &lt;&lt; "Acc " &lt;&lt; accNo &lt;&lt; ": Rs. " &lt;&lt; balance &lt;&lt; endl; }
+};
+
+// 5. Bonus — Playlist ke andar 2 Song
+class Song {
+public:
+    Song(string n) { cout &lt;&lt; "Song: " &lt;&lt; n &lt;&lt; endl; }
+    ~Song()        { cout &lt;&lt; "Song khatam" &lt;&lt; endl; }
+};
+
+class Playlist {
+private:
+    Song first;     // declaration order hi construction order hai
+    Song second;
+public:
+    Playlist() : first("Tum Hi Ho"), second("Kesariya") {
+        cout &lt;&lt; "Playlist shuru" &lt;&lt; endl;
+    }
+    ~Playlist() { cout &lt;&lt; "Playlist band" &lt;&lt; endl; }
+};
+// Order: Song: Tum Hi Ho, Song: Kesariya, Playlist shuru
+// ... phir ulta: Playlist band, Song khatam, Song khatam</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Default aur parameterized constructor dono likhe</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Block scope wala destructor demo run karke output order samjha</span></label>
+    <label><input type="checkbox" data-id="c3"><span>const member sirf initializer list se set kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>LIFO destruction order khud predict karke verify kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Timer class ka RAII pattern khud likha</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Constructor mein return type likhne ka error khud dekha</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Garbage value wali problem pehle dikhao, constructor baad mein — problem pehle aane se concept ki zaroorat samajh aati hai.</div>
+  <div class="tip"><b>2.</b> Demo 2 ke block wale braces ko board pe bada bana ke likho — destructor ka scope se judna aaj hi dibbe mein jaana chahiye.</div>
+  <div class="tip"><b>3.</b> LIFO order ko plates ke stack se act karwao — ek student se 3 plates (copy ke sheets) rakhwao aur ulta uthwao. 10 second ka act, hamesha yaad rehta hai.</div>
+  <div class="tip"><b>4.</b> Initializer list ki typing style fixed karwao — colon, space, har member <code>name(value)</code>, comma. Consistent style se const-member errors kam hote hain.</div>
+  <div class="tip"><b>5.</b> "Agar sirf parameterized constructor hai toh default object nahi banega" — ye edge case board pe likh do; interview mein iska sawaal common hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day11.html"><span class="dir">← PREV</span>Day 11: Classes aur Objects — Access Specifiers</a>
+    <a href="day13.html"><span class="dir">NEXT →</span>Day 13: Inheritance aur protected</a>
+  </div>
+
+  <footer>🚀 PyHero • Day 12 of 30 • Kal families milti hain — inheritance aur protected ka khel</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-cpp-d12-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

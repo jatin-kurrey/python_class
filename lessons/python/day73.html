@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 73 — Web Scraping — requests + BeautifulSoup, Ethics &amp; robots.txt | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day73.html">Day 73</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 73 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 73</div>
+    <h1>Web Scraping — requests + BeautifulSoup, Ethics &amp; robots.txt 🕸️</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍💻 Intermediate</span>
+      <span class="chip">🎯 Web page se data nikaalo — sahi tareeke se</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Web page asli mein kya hai? HTML source</td><td>Discussion</td></tr>
+    <tr><td>10–20 min</td><td>Setup + <code>requests.get()</code> + status codes</td><td>Live coding</td></tr>
+    <tr><td>20–35 min</td><td>BeautifulSoup — soup object, find, find_all</td><td>Live coding</td></tr>
+    <tr><td>35–50 min</td><td>CSS selectors + attributes nikaalna</td><td>Board + Code</td></tr>
+    <tr><td>50–65 min</td><td>Ethics, robots.txt, rate limiting</td><td>Discussion + Code</td></tr>
+    <tr><td>65–85 min</td><td>Mini project: News headline scraper</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Test + Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Browser mein page kaise aata hai? 🌐</h3>
+    <div class="speak">"Jab tum browser mein URL type karte ho, browser ek <b>request</b> bhejta hai server ko, aur server jawab mein <b>HTML code</b> bhejta hai. Browser us HTML ko sundar page mein badal deta hai. Web scraping ka funda simple hai — hum wahi HTML Python se mangwate hain aur browser ki jagah <b>khud code se padhte hain</b>."</div>
+    <p><b>Demo karo:</b> kisi bhi page pe right-click → "View Page Source". Jo dikhega, wahi hamara kachha maal hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: requests — Duniya ka Postman 📬</h3>
+    <div class="speak">"<code>requests</code> library hamara <b>postman</b> hai. Tum address (URL) dete ho, postman server tak jaata hai, jawab leke aata hai. Jawab ke saath ek <b>status code</b> hota hai — 200 matlab 'sab theek, le lo', 404 matlab 'aisi koi cheez yahan nahi hai', 403 matlab 'andar aane se mana kiya gaya hai'."</div>
+    <ul>
+      <li><code>r = requests.get(url)</code> — request bhejo</li>
+      <li><code>r.status_code</code> — 200/404/403...</li>
+      <li><code>r.text</code> — HTML ka poora text</li>
+      <li><code>r.raise_for_status()</code> — galat code aaye toh error uthao</li>
+    </ul>
+    <div class="tip">💡 Install: <code>pip install requests beautifulsoup4</code> — ye dono external libraries hain, built-in nahi.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: BeautifulSoup — Soup se Sabzi Nikalne ki Chalni 🥣</h3>
+    <div class="speak">"HTML ek <b>soup</b> hai — usme tags, text, attributes sab ghol ke raha hai. <b>BeautifulSoup</b> naam hi isi se aaya hai — ye ek <b>chalni</b> hai jisse tum soup mein se sirf apni pasand ki sabzi nikal sakte ho: 'sirf saare h2 tags do', 'sirf class article wale div do'."</div>
+    <p>Do steps: <b>(1)</b> <code>soup = BeautifulSoup(r.text, "html.parser")</code> — soup banao. <b>(2)</b> chalni chalao — <code>find()</code>, <code>find_all()</code>, <code>select()</code>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: find vs find_all — Ek vs Sab 🔍</h3>
+    <div class="speak">"<code>find()</code> <b>pehla mila</b> wapas karta hai — ek single tag. <code>find_all()</code> <b>saare mila</b> ki list deta hai. Yaad rakhne ka trick: find = 'ek dhoondo', find_all = 'sab dhoondo'. find kuch na mile toh <b>None</b> deta hai, find_all khaali <b>list</b> — isliye find ke baad None check karna aadat banao."</div>
+    <pre class="src">soup.find("h1")                        # pehla h1
+soup.find_all("p")                     # saare p tags
+soup.find_all("div", class_="article") # class filter ke saath
+soup.find("a")["href"]                 # tag ka attribute
+tag.get_text()                         # tag ke andar ka text</pre>
+    <div class="warn">⚠️ <code>class_</code> — underscore zaroori hai! <code>class</code> Python ka keyword hai, isliye bs4 ne <code>class_</code> naam rakha.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Ethics — Scraping karna Legal hai, Chori nahi 🤝</h3>
+    <div class="speak">"Web scraping ek <b>gadaa (shovel)</b> hai — usse bagicha khodo ya kisi ka pipeline — tool pe depend nahi karta, <b>istemaal</b> pe karta hai. Rules yaad rakho:"</div>
+    <ul>
+      <li><b>robots.txt padho:</b> har site bataati hai kya allowed hai — <code>site.com/robots.txt</code></li>
+      <li><b>Terms of Service padho:</b> kuch sites scraping explicitly ban karti hain</li>
+      <li><b>Rate limit:</b> ek second mein 100 requests = server pe attack. <code>time.sleep(1)</code> lagao</li>
+      <li><b>Personal use / research ok,</b> data bechna ya copy-paste content chhapna nahi</li>
+      <li><b>Official API hai toh scraping mat karo</b> — API hamesha better hai (kal Day 74 iska hai)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: robots.txt — Website ka Board pe Likha Notice 📋</h3>
+    <div class="speak">"robots.txt ek <b>dukaan ke darwaze pe likha notice board</b> hai — 'staff only', 'photography allowed'. Python ka <code>urllib.robotparser</code> is notice ko padh ke batata hai: is URL ko fetch kar sakte ho ya nahi. Ethical scraper ye check <b>sabse pehle</b> karta hai."</div>
+    <pre class="src">User-agent: *
+Disallow: /admin/
+Disallow: /private/</pre>
+    <p>Matlab: sab bots ke liye <code>/admin/</code> aur <code>/private/</code> off-limits hai.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Web Scraping:</b> Automatically extracting data from web pages' HTML using a program.</li>
+      <li><b>HTTP Status Code:</b> A number sent by the server describing the result — 200 OK, 404 Not Found, 403 Forbidden.</li>
+      <li><b>BeautifulSoup:</b> A Python library that parses HTML/XML and lets you search and extract tags easily.</li>
+      <li><b>robots.txt:</b> A file at a website's root that tells crawlers which paths they may or may not fetch.</li>
+      <li><b>Rate Limiting:</b> Adding delays between requests so the server is not overloaded.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Scraping Workflow (board diagram)</h3>
+    <pre class="src">1. robots.txt CHECK ──► allowed? ──no──► mat karo / API dhundo
+                            │yes
+                            ▼
+2. requests.get(url)  ──► r.status_code == 200?
+                            │yes
+                            ▼
+3. BeautifulSoup(r.text) ──► soup object
+                            │
+                            ▼
+4. find / find_all / select ──► data nikaalo
+                            │
+                            ▼
+5. time.sleep() + CSV/JSON mein save (Day 71-72 ka kaam!)</pre>
+  </div>
+
+  <div class="card">
+    <h3>C. Status Codes Table + bs4 Cheat Sheet</h3>
+    <table>
+      <tr><th>Code</th><th>Matlab</th><th>Kya karein</th></tr>
+      <tr><td><code>200</code></td><td>OK — sab theek</td><td>aage badho</td></tr>
+      <tr><td><code>301/302</code></td><td>Redirect</td><td>requests khud follow karta hai</td></tr>
+      <tr><td><code>403</code></td><td>Forbidden</td><td>site ne mana kiya — respect karo</td></tr>
+      <tr><td><code>404</code></td><td>Not Found</td><td>URL check karo</td></tr>
+      <tr><td><code>429</code></td><td>Too Many Requests</td><td>sleep badhao</td></tr>
+      <tr><td><code>500</code></td><td>Server Error</td><td>site ki galti — thodi der baad try</td></tr>
+    </table>
+    <pre class="src">soup.find("tag")                  # pehla match ya None
+soup.find_all("tag", class_="x")  # saare matches ki list
+soup.select("div.article h2")     # CSS selector
+tag.get_text()                    # andar ka text
+tag["href"]                       # attribute value</pre>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Pehle chhote HTML pe seekho, phir asli page pe jao:</p>
+
+  <div class="card"><h3>Demo 1 – BeautifulSoup Basics (mini HTML pe)</h3>
+    <pre class="src">from bs4 import BeautifulSoup
+
+html = """
+&lt;html&gt;&lt;body&gt;
+  &lt;h1 class="title"&gt;PyHero News&lt;/h1&gt;
+  &lt;div class="article"&gt;
+    &lt;h2&gt;Python 3.14 Released&lt;/h2&gt;
+    &lt;a href="https://python.org"&gt;Official site&lt;/a&gt;
+  &lt;/div&gt;
+  &lt;div class="article"&gt;
+    &lt;h2&gt;SQLite Turns 25&lt;/h2&gt;
+    &lt;a href="https://sqlite.org"&gt;SQLite home&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/body&gt;&lt;/html&gt;
+"""
+
+soup = BeautifulSoup(html, "html.parser")
+print(soup.h1.text)
+
+for art in soup.find_all("div", class_="article"):
+    print(art.find("h2").text, "|", art.find("a")["href"])</pre>
+    <div class="out">PyHero News<br>Python 3.14 Released | https://python.org<br>SQLite Turns 25 | https://sqlite.org</div>
+    <p><b>Note:</b> <code>soup.h1</code> shortcut hai <code>soup.find("h1")</code> ke liye. Class filter se dono articles ek saath mile.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Asli Page: requests + Parse</h3>
+    <pre class="src">import requests
+from bs4 import BeautifulSoup
+
+r = requests.get("https://www.python.org/", timeout=10)
+print("Status:", r.status_code)
+
+soup = BeautifulSoup(r.text, "html.parser")
+print("Title:", soup.title.get_text())
+print("Total links:", len(soup.find_all("a")))</pre>
+    <div class="out">Status: 200<br>Title: Welcome to Python.org<br>Total links: 216</div>
+    <div class="tip">💡 <code>timeout=10</code> hamesha lagao — warna site slow ho toh program hamesha ke liye atak sakta hai.</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – News Headlines Nikaalo (real scraper) 📰</h3>
+    <pre class="src">import requests
+from bs4 import BeautifulSoup
+
+r = requests.get("https://www.python.org/", timeout=10)
+soup = BeautifulSoup(r.text, "html.parser")
+
+news = soup.select("div.medium-widget li a")
+print("News items found:", len(news))
+for a in news[:3]:
+    print("-", a.get_text(strip=True))</pre>
+    <div class="out">News items found: 5<br>- PSF Grants Program Funding Round: May 1 - September 30, 2027<br>- Python is for Everyone: Grab PyCharm Pro for 30% off!<br>- Announcing the PSF Security Roadmap for Python and PyPI</div>
+    <p><b>Note:</b> headlines time ke saath badlti hain — structure wahi rahega, content naya hoga. <code>select()</code> CSS selectors leta hai — browser ke Inspect tool mein selector test karke yahan laao.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – robots.txt Check (ethical scraper) 🤝</h3>
+    <pre class="src">import requests
+from urllib.robotparser import RobotFileParser
+
+rp = RobotFileParser()
+robots = requests.get("https://www.python.org/robots.txt", timeout=10)
+rp.parse(robots.text.splitlines())
+
+print("Can fetch /:", rp.can_fetch("*", "https://www.python.org/"))
+print("Can fetch /admin/:", rp.can_fetch("*", "https://www.python.org/admin/"))</pre>
+    <div class="out">robots status: 200<br>Can fetch /: True<br>Can fetch /admin/: True</div>
+    <div class="warn">⚠️ python.org ki robots.txt permissive hai, lekin har site aisi nahi. <code>can_fetch</code> False de toh scraping <b>nahi</b> karni — chahe technically possible ho.</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Error Handling + Rate Limiting (production style)</h3>
+    <pre class="src">import time
+import requests
+
+urls = [
+    "https://example.com",
+    "https://example.com/this-page-does-not-exist",
+]
+
+for url in urls:
+    try:
+        r = requests.get(url, timeout=10)
+        r.raise_for_status()
+        print(url, "-> OK", r.status_code)
+    except requests.exceptions.HTTPError as e:
+        print(url, "-> FAILED:", e)
+    time.sleep(1)   # server ko saans lene do</pre>
+    <div class="out">https://example.com -&gt; OK 200<br>https://example.com/this-page-does-not-exist -&gt; FAILED: 404 Client Error: Not Found for url: https://example.com/this-page-does-not-exist</div>
+    <div class="speak">"Ye pattern yaad kar lo — try/except + raise_for_status + sleep. Isi se <b>responsible scraper</b> banta hai jo crash nahi hota aur kisi ko nuksan nahi pahunchata."</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Scraping legal hai ya illegal?</td><td>Tool neutral hai — public data + robots.txt follow + ToS respect = ok; login-wala/private data churana galat</td></tr>
+      <tr><td>2</td><td>find() vs find_all()?</td><td>find pehla match (ya None), find_all saare matches ki list (ya [])</td></tr>
+      <tr><td>3</td><td>class_ mein underscore kyu?</td><td><code>class</code> Python keyword hai — bs4 ne <code>class_</code> naam diya</td></tr>
+      <tr><td>4</td><td>404 aur 403 ka fark?</td><td>404 = page exist nahi karta; 403 = exist karta hai par access mana hai</td></tr>
+      <tr><td>5</td><td>JavaScript se bana content kyu nahi dikhta?</td><td>requests sirf HTML laata hai, JS nahi chalata — aise pages ke liye selenium/jaise tools chahiye</td></tr>
+      <tr><td>6</td><td>API hai toh scrape kyu na karein?</td><td>API structured data deta hai, stable rehta hai, officially allowed hai — scraping fragile hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>soup.find("h1")</code> jab h1 page mein nahi</td><td><code>None</code> — error nahi</td></tr>
+      <tr><td><code>soup.find_all("p")</code> jab koi p nahi</td><td><code>[]</code> — khaali list</td></tr>
+      <tr><td><code>soup.find("a")["href"]</code> jab a mein href nahi</td><td><code>KeyError</code> — <code>tag.get("href")</code> safer hai, None deta hai</td></tr>
+      <tr><td><code>requests.get("http://...")</code> bina timeout ke</td><td>Slow server pe program infinite hang kar sakta hai</td></tr>
+      <tr><td><code>len(soup.find_all("a"))</code></td><td>Page ke total links ki ginti</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>soup.find("h1").text</code> — h1 nahi mila</td><td><code>AttributeError: 'NoneType'</code> — pehle <code>if tag:</code> check karo</td></tr>
+      <tr><td><code>soup.find_all("div", class="article")</code></td><td>SyntaxError — <code>class_</code> likho underscore ke saath</td></tr>
+      <tr><td><code>bs4</code> import pe <code>ModuleNotFoundError</code></td><td><code>pip install beautifulsoup4</code> (package naam bs4 nahi!)</td></tr>
+      <tr><td>1000 requests loop mein bina sleep</td><td>429 / IP ban — <code>time.sleep()</code> lagao, rate limit respect karo</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 73 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is web scraping?</td><td>Automatically extracting data from web pages' HTML using a program instead of a browser.</td></tr>
+      <tr><td>2</td><td>What does status code 404 mean?</td><td>Not Found — the requested URL does not exist on the server.</td></tr>
+      <tr><td>3</td><td>What is robots.txt?</td><td>A file at a site's root telling crawlers which paths are allowed or disallowed.</td></tr>
+      <tr><td>4</td><td>Difference between find() and find_all()?</td><td>find() returns the first matching tag or None; find_all() returns a list of all matches.</td></tr>
+      <tr><td>5</td><td>Why add time.sleep() between requests?</td><td>Rate limiting — to avoid overloading the server and getting blocked.</td></tr>
+      <tr><td>6</td><td>Name three ethical rules of scraping.</td><td>Check robots.txt, follow Terms of Service, rate-limit requests (and prefer official APIs).</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: example.com ka title print karo
+import requests
+from bs4 import BeautifulSoup
+
+r = requests.get("https://example.com", timeout=10)
+soup = BeautifulSoup(r.text, "html.parser")
+print(soup.title.get_text())          # Example Domain
+
+# Q2: Page ke saare h2 aur h3 headings print karo
+for h in soup.find_all(["h2", "h3"]):
+    print(h.get_text())
+
+# Q3: Saare links ka href nikaalo (duplicate ho toh bhi)
+for a in soup.find_all("a"):
+    href = a.get("href")
+    if href:
+        print(href)
+
+# Q4: raise_for_status() se 404 pakdo
+try:
+    r = requests.get("https://example.com/nope", timeout=10)
+    r.raise_for_status()
+except requests.exceptions.HTTPError as e:
+    print("Caught:", e)</pre>
+    <div class="out">Example Domain<br>(headings/links page ke hisaab se)<br>Caught: 404 Client Error: Not Found for url: https://example.com/nope</div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li><b>example.com</b> ka title, saare paragraphs aur pehla link extract karke print karo.</li>
+      <li>Ek function <code>get_title(url)</code> likho jo page ka title return kare aur 404 pe "Not Found" print kare (try/except ke saath).</li>
+      <li><b>python.org</b> se news headlines nikaal kar ek <b>headlines.json</b> file mein save karo (Day 72 ka json module use hoga!).</li>
+      <li>Kisi bhi site ka <code>robots.txt</code> padho aur usme likhe 2 Disallow rules report karo.</li>
+      <li><b>Bonus (challenging):</b> Ek "mini crawler" likho — ek page ke saare same-domain links collect karo, har ek pe robots.txt check karke sirf allowed URLs print karo, aur har request ke beech <code>time.sleep(1)</code> rakho.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Hints (Teacher Reference)</h3>
+    <pre class="src"># Q1 ka core:
+soup = BeautifulSoup(requests.get("https://example.com", timeout=10).text,
+                     "html.parser")
+print(soup.title.get_text())
+for p in soup.find_all("p"):
+    print(p.get_text())
+
+# Q3 ka save step:
+headlines = [a.get_text(strip=True) for a in news]
+import json
+with open("headlines.json", "w") as f:
+    json.dump(headlines, f, indent=2)
+
+# Bonus ka same-domain check:
+from urllib.parse import urlparse
+if urlparse(href).netloc == "example.com":
+    ...  # same domain</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>requests.get + status code concept samjha</span></label>
+    <label><input type="checkbox" data-id="c2"><span>BeautifulSoup se find/find_all chalaye (mini HTML pe)</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Asli page se title aur links extract kiye</span></label>
+    <label><input type="checkbox" data-id="c4"><span>robots.txt check karne ka code likha</span></label>
+    <label><input type="checkbox" data-id="c5"><span>try/except + raise_for_status + sleep wala pattern likha</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Scraping ethics ke 3 rules bina dekhe bole</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Browser ka Inspect tool zaroor dikhao — "Elements tab mein wahi tags hain jo hum code se nikaal rahe hain" — connection turant ban jata hai.</div>
+  <div class="tip"><b>2.</b> Ethics ko boring lecture mat banao — poocho "agar tumhari site koi second mein 500 baar khol raha ho toh kaisa lagega?" — empathy se samjhaao.</div>
+  <div class="tip"><b>3.</b> NoneType error sabse zyada aayega — isko feature banao: "find ne None diya matlab page mein wo tag hai hi nahi, selector galat hai."</div>
+  <div class="tip"><b>4.</b> Selector galat hone pe students blame site ko karte hain — sikhao ki page badalta rehta hai, scraper ko maintain karna padta hai.</div>
+  <div class="tip"><b>5.</b> Kal REST APIs hain — bolo: "jo kaam aaj scraping se kar rahe hain, kal API se zyada saaf tareeke se karenge."</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day72.html"><span class="dir">← PREV</span>Day 72: CSV, JSON aur Data Pipelines</a>
+    <a href="day74.html"><span class="dir">NEXT →</span>Day 74: REST APIs — Consuming, Auth, Pagination</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 73 of 90 • Kal "Bro Python Day 74" bolna 🔥</footer>
+</div>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d73-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

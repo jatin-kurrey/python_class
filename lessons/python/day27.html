@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 27 — Regular Expressions (re Module)  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day27.html">Day 27</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 27 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 27</div>
+    <h1>Regular Expressions — <code>re</code> Module 🔎</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Intermediate</span>
+      <span class="chip">🎯 Patterns + Email/Phone/Password validation</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Regex kya hai? <code>re</code> module import</td><td>Discussion</td></tr>
+    <tr><td>10–20 min</td><td><code>match</code> vs <code>search</code> vs <code>findall</code></td><td>Live coding</td></tr>
+    <tr><td>20–30 min</td><td>Character classes (<code>\d \w \s</code>)</td><td>Board + Code</td></tr>
+    <tr><td>30–40 min</td><td>Quantifiers (<code>* + ? {n,m}</code>)</td><td>Board + Code</td></tr>
+    <tr><td>40–50 min</td><td>Groups + Anchors (<code>^ $ \b</code>)</td><td>Live coding</td></tr>
+    <tr><td>50–65 min</td><td>Email + Phone validation</td><td>Live coding</td></tr>
+    <tr><td>65–80 min</td><td>Numbers extract + Password strength</td><td>Practice</td></tr>
+    <tr><td>80–85 min</td><td>Test + Homework</td><td>Student practice</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Regex kya hai? — Text ka metal detector 🧲</h3>
+    <div class="speak">"Socho lakhon words ka dher hai aur tumhe sirf phone numbers chahiye. Ctrl+F se nahi hoga — kyunki number har baar alag hai. Regex ek <b>pattern</b> hai: 'jahan bhi 10 digits lagataar milein, mujhe pakdo.' Ye text ka metal detector hai — pattern ke matching cheezein beep beep nikal aati hain."</div>
+    <p>Python mein built-in module: <code>import re</code> — koi install nahi chahiye.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: match vs search vs findall — teen bhai 👬</h3>
+    <ul>
+      <li><code>re.match()</code> → sirf <b>shuruaat</b> se check karta hai (start pe pattern nahi → None)</li>
+      <li><code>re.search()</code> → poora text <b>chunkaanta</b> hai, pehla match lauta hai</li>
+      <li><code>re.findall()</code> → <b>saare matches</b> ki list deta hai</li>
+    </ul>
+    <div class="speak">"match = darwaze pe hi check karta hai. search = ghar ke har kamre mein dhoondhta hai. findall = ghar ke har cheez ka hisaab likhta hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Character Classes — shorthands 🔤</h3>
+    <div class="speak">"<code>\d</code> = digit (0–9). <code>\w</code> = word character (letters, digits, underscore). <code>\s</code> = space/space jaisa. Uppercase wale (D, W, S) = <b>ulte</b> — jo wo nahi hai. Aur <code>.</code> = koi bhi ek character."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Quantifiers — kitni baar? 🔢</h3>
+    <div class="speak">"<code>*</code> = zero ya zyada. <code>+</code> = ek ya zyada. <code>?</code> = hai bhi toh theek, nahi bhi toh theek. <code>{2,4}</code> = kam se kam 2, zyada se zyada 4 baar. Jaise chai mein cheeni: <code>+</code> = zaroori daalna, <code>?</code> = optional."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Anchors aur Groups 📍</h3>
+    <ul>
+      <li><code>^</code> → line ki <b>shuruaat</b> pe hona chahiye</li>
+      <li><code>$</code> → line ke <b>ant</b> pe hona chahiye</li>
+      <li><code>\b</code> → poora <b>word boundary</b> (cat, catalog mein se sirf cat)</li>
+      <li><code>(...)</code> → group — hisson ko alag pakadna</li>
+    </ul>
+    <div class="speak">"^ aur $ kaddu (goalpost) hain — pattern unke beech khelna hai. Group = form mein alag-alag columns bharne jaisa — naam ek column, number ek column."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Raw string r"" — aadat banao ⚠️</h3>
+    <p>Pattern hamesha <code>r"\d+"</code> likho, <code>"\\d+"</code> nahi. Raw string mein Python backslash ko pattern ka hissa samajhta hai, escape character nahi.</p>
+    <div class="warn">⚠️ Bina r ke pattern kabhi kabhi kaam bhi kar jaata hai — isliye galti pakdi nahi jaati. Per compulsion r"" likhwao.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Regular Expression (regex):</b> A sequence of characters that defines a search pattern for text.</li>
+      <li><b>re module:</b> Python's built-in module for working with regular expressions.</li>
+      <li><b>Character Class:</b> A shorthand that matches a set of characters (e.g. <code>\d</code> matches any digit).</li>
+      <li><b>Quantifier:</b> A symbol that specifies how many times the previous element should repeat (e.g. <code>+</code>).</li>
+      <li><b>Group:</b> A part of pattern in parentheses whose matched text can be extracted separately.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Character Classes Table</h3>
+    <table>
+      <tr><th>Pattern</th><th>Matches</th><th>Example</th></tr>
+      <tr><td><code>\d</code></td><td>Digit (0–9)</td><td><code>9</code></td></tr>
+      <tr><td><code>\D</code></td><td>Non-digit</td><td><code>a</code>, <code>@</code></td></tr>
+      <tr><td><code>\w</code></td><td>Word char (a-z, A-Z, 0-9, _)</td><td><code>R</code>, <code>7</code>, <code>_</code></td></tr>
+      <tr><td><code>\W</code></td><td>Non-word char</td><td><code>@</code>, space</td></tr>
+      <tr><td><code>\s</code></td><td>Whitespace</td><td>space, tab</td></tr>
+      <tr><td><code>\S</code></td><td>Non-whitespace</td><td><code>a</code>, <code>9</code></td></tr>
+      <tr><td><code>.</code></td><td>Koi bhi ek character (newline chhod ke)</td><td><code>a.c</code> → abc, axc</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Quantifiers + Anchors Table</h3>
+    <table>
+      <tr><th>Symbol</th><th>Matlab</th><th>Example</th></tr>
+      <tr><td><code>*</code></td><td>0 ya zyada baar</td><td><code>ab*</code> → a, ab, abb</td></tr>
+      <tr><td><code>+</code></td><td>1 ya zyada baar</td><td><code>\d+</code> → 7, 42, 900</td></tr>
+      <tr><td><code>?</code></td><td>0 ya 1 baar (optional)</td><td><code>colou?r</code> → color, colour</td></tr>
+      <tr><td><code>{n}</code></td><td>exactly n baar</td><td><code>\d{3}</code> → 3 digits</td></tr>
+      <tr><td><code>{n,m}</code></td><td>n se m baar</td><td><code>\d{2,4}</code></td></tr>
+      <tr><td><code>^</code></td><td>Shuruaat anchor</td><td><code>^cat</code></td></tr>
+      <tr><td><code>$</code></td><td>Ant anchor</td><td><code>cat$</code></td></tr>
+      <tr><td><code>\b</code></td><td>Word boundary</td><td><code>\bcat\b</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. re Functions Table</h3>
+    <table>
+      <tr><th>Function</th><th>Kya deta hai</th></tr>
+      <tr><td><code>re.match(p, s)</code></td><td>Match object (ya None) — sirf start se</td></tr>
+      <tr><td><code>re.search(p, s)</code></td><td>Pehla match (ya None) — kahin bhi</td></tr>
+      <tr><td><code>re.findall(p, s)</code></td><td>Saare matches ki list</td></tr>
+      <tr><td><code>re.sub(p, new, s)</code></td><td>Replace kiya hua string</td></tr>
+      <tr><td><code>re.split(p, s)</code></td><td>Pattern pe todi hui list</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Pehla search</h3>
+    <pre class="src">import re
+
+text = "Meri car red hai"
+print(re.search("car", text))</pre>
+    <div class="out">&lt;re.Match object; span=(5, 8), match='car'&gt;</div>
+    <p>Match object ko <code>.group()</code> se pakdo:</p>
+    <pre class="src">m = re.search("car", text)
+print(m.group())   # car</pre>
+    <div class="out">car</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – match vs search vs findall</h3>
+    <pre class="src">import re
+
+print(re.match("Py", "PyHero"))
+print(re.match("Course", "PyHero"))
+print(re.search("Course", "PyHero"))
+print(re.findall("a", "banana"))</pre>
+    <div class="out">&lt;re.Match object; span=(0, 2), match='Py'&gt;<br>None<br>&lt;re.Match object; span=(2, 8), match='Course'&gt;<br>['a', 'a', 'a']</div>
+    <div class="speak">"match ne shuruaat se hi check kiya — 'Course' start pe nahi tha toh None. search ne dhundh liya. findall ne teeno 'a' pakde."</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Character Classes</h3>
+    <pre class="src">import re
+
+text = "abc 12 xy 9"
+print(re.findall(r"\d", text))    # har digit alag
+print(re.findall(r"\d+", text))   # poore number
+print(re.findall(r"\w+", "Hi Rahul_01!"))</pre>
+    <div class="out">['1', '2', '9']<br>['12', '9']<br>['Hi', 'Rahul_01']</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Quantifiers</h3>
+    <pre class="src">import re
+
+print(re.findall(r"colou?r", "color colour"))
+print(re.findall(r"a{2,3}", "aa aaa aaaa"))
+print(re.findall(r"a.c", "abc a c axc"))</pre>
+    <div class="out">['color', 'colour']<br>['aa', 'aaa', 'aaa']<br>['abc', 'a c', 'axc']</div>
+    <div class="speak">"Teekhi nazar walo ke liye: <code>a.c</code> ne 'a c' bhi pakda — kyunki dot <b>space</b> bhi match karta hai! Dot = koi bhi ek character."</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Anchors</h3>
+    <pre class="src">import re
+
+print(re.findall(r"^cat", "cat catalog"))      # sirf start pe
+print(re.findall(r"cat$", "tomcat cat"))       # sirf end pe
+print(re.findall(r"\bcat\b", "cat catalog tomcat"))</pre>
+    <div class="out">['cat']<br>['cat']<br>['cat']</div>
+    <p><b>Samjhao:</b> catalog aur tomcat mein "cat" <i>andar</i> hai — <code>\b...\b</code> ne sirf akele khade "cat" ko pakda.</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Groups</h3>
+    <pre class="src">import re
+
+m = re.search(r"(\d{2})-(\d{4})", "Roll: 12-3456")
+print(m.group(0))   # pura match
+print(m.group(1))   # pehla group
+print(m.group(2))   # doosra group</pre>
+    <div class="out">12-3456<br>12<br>3456</div>
+  </div>
+
+  <div class="card"><h3>Demo 7 – sub aur split</h3>
+    <pre class="src">import re
+
+print(re.sub(r"\d", "X", "Mera number 9876543210 hai"))
+print(re.split(r"[,\s]+", "apple,banana  mango,grape"))</pre>
+    <div class="out">Mera number XXXXXXXXXX hai<br>['apple', 'banana', 'mango', 'grape']</div>
+  </div>
+
+  <div class="card"><h3>Program 1: Email Validation ✅</h3>
+    <pre class="src">import re
+
+def is_valid_email(email):
+    pattern = r"^[\w.]+@[\w]+\.\w{2,}$"
+    return bool(re.match(pattern, email))
+
+print(is_valid_email("rahul@gmail.com"))
+print(is_valid_email("rahul@@gmail.com"))
+print(is_valid_email("rahul@gmail"))</pre>
+    <div class="out">True<br>False<br>False</div>
+    <div class="speak">"Pehchaano: <code>^[\w.]+</code> naam, phir @, phir domain, phir dot, phir 2+ letters ka TLD, aur <code>$</code> — yahin khatam. Teen anchors/sections ka khel."</div>
+  </div>
+
+  <div class="card"><h3>Program 2: Indian Phone Validation</h3>
+    <pre class="src">import re
+
+def is_valid_phone(phone):
+    pattern = r"^[6-9]\d{9}$"
+    return bool(re.match(pattern, phone))
+
+print(is_valid_phone("9876543210"))
+print(is_valid_phone("1234567890"))
+print(is_valid_phone("987654321"))</pre>
+    <div class="out">True<br>False<br>False</div>
+    <p><b>Samjhao:</b> pehla digit 6–9, phir exactly 9 digits → total 10. Shuru mein 1 se wale numbers fail ho gaye.</p>
+  </div>
+
+  <div class="card"><h3>Program 3: Text Se Numbers Nikalna</h3>
+    <pre class="src">import re
+
+story = "Ravi ne 2 apple aur 15 mango kharide, total 245 rupaye"
+nums = re.findall(r"\d+", story)
+print(nums)
+print([int(n) for n in nums])</pre>
+    <div class="out">['2', '15', '245']<br>[2, 15, 245]</div>
+    <div class="tip">🍬 findall hamesha <b>strings</b> deta hai — maths se pehle int() lagao.</div>
+  </div>
+
+  <div class="card"><h3>Program 4: Password Strength Check</h3>
+    <pre class="src">import re
+
+def check_password(pw):
+    if len(pw) &lt; 8:
+        return "Weak: 8 characters chahiye"
+    if not re.search(r"[A-Z]", pw):
+        return "Weak: Capital letter missing"
+    if not re.search(r"\d", pw):
+        return "Weak: Number missing"
+    if not re.search(r"[!@#$%]", pw):
+        return "Weak: Special character missing"
+    return "Strong password ✅"
+
+print(check_password("hello123"))
+print(check_password("Hello1234"))
+print(check_password("Hello@123"))</pre>
+    <div class="out">Weak: Capital letter missing<br>Weak: Special character missing<br>Strong password ✅</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>match aur search mein fark?</td><td>match sirf start se, search poore text mein</td></tr>
+      <tr><td>2</td><td><code>\d+</code> aur <code>\d</code> mein fark?</td><td><code>\d+</code> lagataar poora number, <code>\d</code> ek-ek digit</td></tr>
+      <tr><td>3</td><td><code>^</code> aur <code>$</code> ka kya kaam?</td><td>Shuruaat aur ant anchor karna</td></tr>
+      <tr><td>4</td><td>Pattern r"" mein kyu likhte hain?</td><td>Backslash escape na ho, pattern ka hissa rahe</td></tr>
+      <tr><td>5</td><td><code>\b</code> kya hai?</td><td>Word boundary — poore word ke aage-peeche ki deewar</td></tr>
+      <tr><td>6</td><td>findall ints kyu nahi deta?</td><td>Wo matches ki string list deta hai — int() khud lagao</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:52%">Code</th><th>Answer</th></tr>
+      <tr><td><code>re.findall(r"\d", "A1B2")</code></td><td><code>['1', '2']</code></td></tr>
+      <tr><td><code>re.findall(r"\d{2}", "1 22 333")</code></td><td><code>['22', '33']</code> (333 mein pehle 2 pakde)</td></tr>
+      <tr><td><code>re.search(r"\d+$", "roll 45")</code> → <code>.group()</code></td><td><code>45</code></td></tr>
+      <tr><td><code>re.sub(r"\s+", " ", "too   many    spaces")</code></td><td><code>too many spaces</code></td></tr>
+      <tr><td><code>bool(re.match(r"a", "bat"))</code></td><td><code>False</code> — start pe 'a' nahi hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>re.findall("\d+", text)</code></td><td>Escape warning aa sakti hai — Fix: <code>r"\d+"</code></td></tr>
+      <tr><td>Email pattern bina <code>^</code> aur <code>$</code> ke</td><td>Galat email bhi pass ho jaata (pattern beech se match). Fix: dono anchors lagao</td></tr>
+      <tr><td><code>re.findall(r"\d+")[0] + 5</code></td><td>str + int → TypeError. Fix: <code>int(...)</code> conversion</td></tr>
+      <tr><td><code>re.match(r"^[a-z]$", "abc")</code></td><td>Ek hi character allowed hai. Fix: <code>^[a-z]+$</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 27 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a regular expression?</td><td>A sequence of characters that defines a search pattern for text.</td></tr>
+      <tr><td>2</td><td>Difference: match vs search?</td><td><code>match</code> checks only at the beginning; <code>search</code> scans the whole string for the first match.</td></tr>
+      <tr><td>3</td><td>What does \w match?</td><td>Any word character: letters, digits and underscore.</td></tr>
+      <tr><td>4</td><td>Meaning of <code>+</code> and <code>?</code>?</td><td><code>+</code> = one or more times; <code>?</code> = zero or one time (optional).</td></tr>
+      <tr><td>5</td><td>What do ^ and $ do?</td><td><code>^</code> anchors the pattern to the start; <code>$</code> anchors it to the end.</td></tr>
+      <tr><td>6</td><td>What does re.sub() do?</td><td>Replaces every pattern match with the given new text.</td></tr>
+      <tr><td>7</td><td>Why use raw strings for patterns?</td><td>So backslashes like <code>\d</code> are treated as pattern characters, not escape sequences.</td></tr>
+      <tr><td>8</td><td>What is a group in regex?</td><td>A parenthesised part of the pattern whose matched text can be extracted separately using <code>group(n)</code>.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">import re
+
+# Q1: Sentence se saare capital words
+text = "Rahul aur Priya Delhi gaye"
+print(re.findall(r"\b[A-Z]\w+", text))   # ['Rahul', 'Priya', 'Delhi']
+
+# Q2: Multiple spaces ko ek space karo
+s = "Python    is    fun"
+print(re.sub(r"\s+", " ", s))            # Python is fun
+
+# Q3: Price extract karo
+s = "Milk 55, Bread 35, Eggs 90"
+prices = [int(p) for p in re.findall(r"\d+", s)]
+print(sum(prices))                       # 180
+
+# Q4: Zip code validate (6 digits)
+def is_valid_zip(z):
+    return bool(re.match(r"^\d{6}$", z))
+print(is_valid_zip("110001"))            # True
+print(is_valid_zip("1100"))              # False
+
+# Q5: Word replace with pattern
+s = "cat catalog tomcat"
+print(re.sub(r"\bcat\b", "dog", s))      # dog catalog tomcat</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek string se saare <b>vowels se shuru hone wale words</b> nikalo (regex se).</li>
+      <li>Validation likho: <b>username</b> — sirf letters, digits, underscore; 5–15 characters.</li>
+      <li>Text mein <b>dates (dd-mm-yyyy)</b> dhoondo aur saal alag karke print karo (group se).</li>
+      <li><code>re.sub</code> se sabhi numbers ko <b>#</b> se mask karo: "PIN 110001" → "PIN ######".</li>
+      <li>Password checker upgrade karo: special character <b>aur</b> lowercase dono check hon (full: capital + digit + special + lowercase + 8+ length).</li>
+      <li><b>Bonus:</b> <code>re.IGNORECASE</code> flag use karke "YES/yes/Yes" teeno ko pakdo.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">import re
+
+# 1. Vowel-start words
+text = "apple mango ice orange umbrella banana"
+print(re.findall(r"\b[aeiou]\w+", text))
+# ['apple', 'ice', 'orange', 'umbrella']
+
+# 2. Username validation
+def is_valid_username(u):
+    return bool(re.match(r"^\w{5,15}$", u))
+print(is_valid_username("rahul_01"))   # True
+print(is_valid_username("ab"))         # False
+
+# 3. Dates + saal group se
+s = "Batch 1: 12-05-2024, Batch 2: 03-11-2025"
+for m in re.finditer(r"\d{2}-\d{2}-(\d{4})", s):
+    print("Date:", m.group(0), "| Year:", m.group(1))
+# Year: 2024 / Year: 2025
+
+# 4. Numbers mask
+s = "PIN 110001, Code 42"
+print(re.sub(r"\d", "#", s))   # PIN ######, Code ##
+
+# 5. Full password check
+def check_password(pw):
+    if (len(pw) &gt;= 8 and re.search(r"[A-Z]", pw)
+            and re.search(r"[a-z]", pw)
+            and re.search(r"\d", pw)
+            and re.search(r"[!@#$%]", pw)):
+        return "Strong ✅"
+    return "Weak ❌"
+
+# 6. IGNORECASE
+print(re.findall(r"yes", "YES yes Yes", re.IGNORECASE))
+# ['YES', 'yes', 'Yes']</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Regex kya hai + re import</span></label>
+    <label><input type="checkbox" data-id="c2"><span>match / search / findall</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Character classes (\d \w \s)</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Quantifiers (* + ? {n,m})</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Anchors (^ $ \b)</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Groups</span></label>
+    <label><input type="checkbox" data-id="c7"><span>sub aur split</span></label>
+    <label><input type="checkbox" data-id="c8"><span>Raw string r"" ki aadat</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Email validation program</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Phone validation program</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Password strength program</span></label>
+    <label><input type="checkbox" data-id="c12"><span>Student Test</span></label>
+    <label><input type="checkbox" data-id="c13"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Regex ek din mein master nahi hota — aaj sirf 6 cheezein pakki karao: \d, \w, \s, +, *, anchors. Baaki practice se aayega.</div>
+  <div class="tip"><b>2.</b> Demo 4 mein "a.c ne space ko kyu pakda" wala moment zaroor karao — dot ka confusion aaj hi tootna chahiye.</div>
+  <div class="tip"><b>3.</b> Validation programs mein pattern ko piece by piece board pe kholo — ek saath mat likho, students dar jaate hain.</div>
+  <div class="tip"><b>4.</b> regex101.com demo ke baad batao — ghar pe pattern test karne ke liye best free tool hai.</div>
+  <div class="tip"><b>5.</b> findall strings deta hai ye bhoolna sabse common galti hai — Exam favourite trap.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day26.html"><span class="dir">← PREV</span>Day 26: Decorators &amp; Closures</a>
+    <a href="day28.html"><span class="dir">NEXT →</span>Day 28: Multithreading &amp; Multiprocessing</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 27 of 45 • Ab text bhi aapke pattern pe naachega 🔥</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d27-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

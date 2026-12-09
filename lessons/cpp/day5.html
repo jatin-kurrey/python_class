@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 5 — Loops — for, while, do-while + Patterns | PyHero C++</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=cpp">C++ Course</a>
+  <a class="link active" href="day5.html">Day 5</a>
+  <span class="spacer"></span>
+  <span class="pill">C++ • Day 5 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 5</div>
+    <h1>Loops — for, while, do-while + Patterns</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 35 min</span>
+      <span class="chip">🧑‍🎓 Beginner</span>
+      <span class="chip">🎯 Repeat karne wala code + star patterns</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Loop kyu chahiye? Copy-paste problem</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td><code>for</code> loop — 3 parts ka anatomy</td><td>Live coding</td></tr>
+    <tr><td>25–38 min</td><td><code>while</code> loop + multiplication table</td><td>Live coding</td></tr>
+    <tr><td>38–50 min</td><td><code>do-while</code> — "ek baar to chalega"</td><td>Live demo</td></tr>
+    <tr><td>50–62 min</td><td><code>break</code> aur <code>continue</code></td><td>Live demo</td></tr>
+    <tr><td>62–80 min</td><td>Nested loops + Star patterns</td><td>Board + Code</td></tr>
+    <tr><td>80–90 min</td><td>Practice + Test</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+  
+  <div class="card">
+    <h3>Step 1: Loop Kyu? — Copy-Paste Wali Bimari</h3>
+    <div class="speak">"Bolo — 1 se 100 tak numbers print karne hain. <code>cout</code> ki 100 lines likhoge? Aur kal boss bole '1 se 1000 tak karo' — phir? Yahi problem solve karti hai <b>loop</b>: ek hi code likho, computer use <b>baar-baar</b> chalayega. Programmer ki asli shakti yahi hai — <b>kaam ek baar likho, chalao hazaar baar</b>."</div>
+    <p>👉 Board pe 100 lines ka "copy-paste code" dikhao (3 lines likh ke ... lagao) — students khud bolege "ye toh pagalpan hai". Wahi moment chahiye.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: for Loop — Stadium Ke Chakkar</h3>
+    <div class="speak">"Socho stadium mein tumhe <b>5 chakkar</b> lagane hain. Ek coach khada hai jo counter chala raha: '<b>chakkar 1 se shuru karo (init)</b> → '<b>5 tak pahunch gaye? (condition)</b>' → nahi → chakkar poora karo → '<b>count badhao (update)</b>' → dobara check. for loop ke teen parts yahi teen kaam karte hain."</div>
+    <pre class="src">for (int i = 1; i &lt;= 5; i++) {
+    // ye block 5 baar chalega
+}</pre>
+    <ul>
+      <li><b>init</b> (<code>int i = 1</code>) → ek hi baar, shuru mein</li>
+      <li><b>condition</b> (<code>i &lt;= 5</code>) → har chakkar se pehle check</li>
+      <li><b>update</b> (<code>i++</code>) → har chakkar ke baad</li>
+    </ul>
+    <div class="tip">💡 <code>i</code> ka naam "iteration/counter" se aaya hai — convention hai, i, j, k loop counters ke liye.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: while Loop — Pressure Cooker Ki Seeti</h3>
+    <div class="speak">"Pressure cooker pe ek hi rule hai: '<b>jab tak seeti na baje, gas band mat karo</b>'. Condition pehle check hoti hai, kaam baad mein — aur ye chalta rehta hai jab tak condition true hai. <code>while (gasOn) { wait(); }</code> — bas."</div>
+    <p><b>for vs while ka farak:</b> jab <b>count pata hai</b> (5 chakkar, 10 table) → <code>for</code>. Jab <b>count nahi pata</b>, bas condition pata hai (user se sahi input milega jab tak retry) → <code>while</code>.</p>
+    <div class="warn">⚠️ <b>Infinite loop ki warning:</b> while mein update (<code>i++</code>) bhool gaye toh condition kabhi false nahi hogi — program kabhi rukega nahi. Live dikhao aur Ctrl+C se rokna sikhao!</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: do-while — Jalebi Wale Ka Taste</h3>
+    <div class="speak">"Jalebi wale se poochoge 'khana achha hai?' — wo pehle <b>ek bite khilayega, phir poochega</b>. Pehle kaam, phir condition check — ye <code>do-while</code> hai. Iski guarantee: <b>block kam se kam ek baar to chalega hi</b>, chahe condition pehli baar hi false ho."</div>
+    <p>👉 Menu-driven programs ( ATM ka "phir se koi aur kaam?") do-while ka asli ghar hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: break aur continue — Emergency Exit vs Skip</h3>
+    <div class="speak">"<code>break</code> = <b>emergency exit</b> — loop wahin khatam, seedha bahar. <code>continue</code> = '<b>ye wala round skip karo, agla shuru karo</b>' — jaise gym mein ek exercise tabiyat theek na ho toh skip karke agle pe chale jao. Loop band nahi hota, sirf wo iteration chhooti hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Nested Loops — Ghadi Ki Suiyan</h3>
+    <div class="speak">"Socho ghadi: <b>ghanta wali sui ek baar aage badhti hai, aur us ek ghante mein minute wali sui 60 chakkar</b> maar leti hai. Yahi nested loop hai — <b>baahar wala loop ek baar chale, andar wala uske har round mein poora chalta hai</b>. Pattern printing isi pe bana hai."</div>
+    <p>👉 Triangle pattern ka mantra board pe: <b>baahar wala loop = rows, andar wala loop = us row ke columns/stars</b>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Loop Variable Ki Umar</h3>
+    <div class="speak">"<code>for (int i = ...)</code> mein <code>i</code> sirf us loop ke andar zinda hai — loop khatam, <code>i</code> khatam. Isko <b>scope</b> kehte hain. Bahar use kiya toh compiler bolega 'i kaun hai?'"</div>
+  </div>
+
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+  
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Loop:</b> A control structure that repeats a block of code multiple times.</li>
+      <li><b>for loop:</b> Used when the number of iterations is known; has init, condition, and update parts.</li>
+      <li><b>while loop:</b> Repeats as long as the condition remains true; condition checked before each iteration.</li>
+      <li><b>do-while loop:</b> Executes the block first, checks the condition after — runs at least once.</li>
+      <li><b>break:</b> Immediately exits the loop.</li>
+      <li><b>continue:</b> Skips the rest of the current iteration and moves to the next one.</li>
+      <li><b>Nested Loop:</b> A loop inside another loop; inner loop completes all its rounds for every single round of the outer loop.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Teen Loops Ek Nazar Mein</h3>
+    <table>
+      <tr><th>Loop</th><th>Condition check</th><th>Kab use karein</th></tr>
+      <tr><td><code>for</code></td><td>Pehle</td><td>Count pata hai (1 se 100, 10 rows)</td></tr>
+      <tr><td><code>while</code></td><td>Pehle</td><td>Count nahi pata, condition pata hai</td></tr>
+      <tr><td><code>do-while</code></td><td>Baad mein</td><td>Kam se kam ek baar chalana hai (menu)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. for Loop Ka Execution Order (Board pe arrow diagram)</h3>
+    <pre class="src">for (init; condition; update) {
+    body;
+}
+// Order: init → condition check → body → update → condition → body → ...</pre>
+    <p>init <b>sirf ek baar</b>, condition har round se pehle, update har round ke baad.</p>
+  </div>
+
+  <div class="card">
+    <h3>D. Pattern Table (Rows × Stars)</h3>
+    <table>
+      <tr><th>Row (i)</th><th>Stars (j = 1 to i)</th></tr>
+      <tr><td>1</td><td>1 star</td></tr>
+      <tr><td>2</td><td>2 stars</td></tr>
+      <tr><td>3</td><td>3 stars</td></tr>
+      <tr><td>4</td><td>4 stars</td></tr>
+    </table>
+    <p>👉 Rule: andar wala loop <code>j &lt;= i</code> chalao — row number jitne stars.</p>
+  </div>
+
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+  
+  <div class="card"><h3>Demo 1 – Pehla for Loop (1 se 5)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    for (int i = 1; i &lt;= 5; i++) {
+        cout &lt;&lt; i &lt;&lt; " ";
+    }
+    cout &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">1 2 3 4 5</div>
+    <p>👉 Live mein <code>i &lt;= 5</code> ko <code>i &lt;= 8</code> karke dikhao — ek character badla, output badal gaya. Loop ki power.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – 1 se 100 Tak Ka Sum (Gauss ka jawab)</h3>
+    <pre class="src">int sum = 0;
+for (int i = 1; i &lt;= 100; i++) {
+    sum += i;
+}
+cout &lt;&lt; "Sum: " &lt;&lt; sum &lt;&lt; endl;</pre>
+    <div class="out">Sum: 5050</div>
+    <div class="speak">"Kahani: mathematician Gauss ko school mein ye punishment mila — 1 se 100 tak jod. Usne seconds mein 5050 bata diya — trick se. Hum programmer hain, humara trick loop hai. Computer ko 5050 jodne mein microseconds lagte hain."</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – while Loop: Multiplication Table</h3>
+    <pre class="src">int n = 7;
+int i = 1;
+while (i &lt;= 10) {
+    cout &lt;&lt; n &lt;&lt; " x " &lt;&lt; i &lt;&lt; " = " &lt;&lt; n * i &lt;&lt; endl;
+    i++;
+}</pre>
+    <div class="out">7 x 1 = 7<br>7 x 2 = 14<br>7 x 3 = 21<br>7 x 4 = 28<br>7 x 5 = 35<br>7 x 6 = 42<br>7 x 7 = 49<br>7 x 8 = 56<br>7 x 9 = 63<br>7 x 10 = 70</div>
+    <div class="warn">⚠️ <code>i++</code> hata ke chalao — screen pe numbers hi chhapte jayenge. "Ye hai infinite loop — Ctrl+C dabao!" Ye 10 second ka demo sabse yaadgaar hota hai.</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – do-while: Ek Baar To Chalega</h3>
+    <pre class="src">int n = 100;
+do {
+    cout &lt;&lt; "Ye ek baar to chalega!" &lt;&lt; endl;
+} while (n &lt; 10);   // 100 &lt; 10 false — phir bhi ek baar chala</pre>
+    <div class="out">Ye ek baar to chalega!</div>
+    <p><b>Compare karo:</b> same condition <code>while (n &lt; 10)</code> pe seedha while loop <b>kuch bhi print nahi</b> karta. Yahi do-while ka signature hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – break vs continue</h3>
+    <pre class="src">for (int i = 1; i &lt;= 10; i++) {
+    if (i == 5) continue;   // 5 ko skip karo
+    if (i == 8) break;      // 8 pe loop khatam
+    cout &lt;&lt; i &lt;&lt; " ";
+}
+cout &lt;&lt; endl;</pre>
+    <div class="out">1 2 3 4 6 7</div>
+    <div class="speak">"5 aaya → continue ne us round ko skip kiya. 8 aaya → break ne poora loop band kar diya. Exit aur skip — dono ka farak ab saaf hai."</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Star Triangle (nested loop ka WOW)</h3>
+    <pre class="src">for (int i = 1; i &lt;= 4; i++) {      // rows
+    for (int j = 1; j &lt;= i; j++) {  // us row ke stars
+        cout &lt;&lt; "* ";
+    }
+    cout &lt;&lt; endl;   // row khatam → nayi line
+}</pre>
+    <div class="out">*<br>* *<br>* * *<br>* * * *</div>
+    <p>👉 Slow motion mein chalao: i=1 pe andar wala loop 1 baar, i=2 pe 2 baar... "baahar wala row ginta hai, andar wala stars."</p>
+  </div>
+
+  <div class="card"><h3>Demo 7 – Number Patterns (do variations)</h3>
+    <pre class="src">// Pattern A: row number repeat
+for (int i = 1; i &lt;= 3; i++) {
+    for (int j = 1; j &lt;= i; j++) {
+        cout &lt;&lt; i &lt;&lt; " ";
+    }
+    cout &lt;&lt; endl;
+}
+
+// Pattern B: 1 se i tak counting
+for (int i = 1; i &lt;= 3; i++) {
+    for (int j = 1; j &lt;= i; j++) {
+        cout &lt;&lt; j &lt;&lt; " ";
+    }
+    cout &lt;&lt; endl;
+}</pre>
+    <div class="out">1<br>2 2<br>3 3 3<br><br>1<br>1 2<br>1 2 3</div>
+    <p><b>Point out:</b> sirf <code>i</code> ko <code>j</code> se badla — pehle pattern row number print karta hai, dusra column number. Ek character, poora naya pattern!</p>
+  </div>
+
+  <div class="card"><h3>Program 1: User Table (input + loop ka combo)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cout &lt;&lt; "Enter number: ";
+    cin &gt;&gt; n;
+    for (int i = 1; i &lt;= 10; i++) {
+        cout &lt;&lt; n &lt;&lt; " x " &lt;&lt; i &lt;&lt; " = " &lt;&lt; n * i &lt;&lt; endl;
+    }
+    return 0;
+}</pre>
+    <div class="out">Enter number: 9<br>9 x 1 = 9<br>9 x 2 = 18<br>9 x 3 = 27<br>9 x 4 = 36<br>9 x 5 = 45<br>9 x 6 = 54<br>9 x 7 = 63<br>9 x 8 = 72<br>9 x 9 = 81<br>9 x 10 = 90</div>
+  </div>
+
+  <div class="card"><h3>Program 2: Even Numbers + Unka Sum</h3>
+    <pre class="src">int sum = 0;
+for (int i = 2; i &lt;= 20; i += 2) {
+    cout &lt;&lt; i &lt;&lt; " ";
+    sum += i;
+}
+cout &lt;&lt; endl;
+cout &lt;&lt; "Sum of evens: " &lt;&lt; sum &lt;&lt; endl;</pre>
+    <div class="out">2 4 6 8 10 12 14 16 18 20<br>Sum of evens: 110</div>
+    <p><b>Point out:</b> <code>i += 2</code> — update part sirf +1 ka nahi, jo chahiye wo ho sakta hai. Day 3 ka shorthand yahan kaam aa gaya!</p>
+  </div>
+
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+  
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>for ke teen parts kaunse hain aur kab chalte hain?</td><td>init (ek baar), condition (har round se pehle), update (har round ke baad)</td></tr>
+      <tr><td>2</td><td>while aur do-while mein basic farak?</td><td>do-while kam se kam ek baar chalta hai; while pehle check karta hai</td></tr>
+      <tr><td>3</td><td>break aur continue ka farak?</td><td>break poora loop khatam karta hai; continue sirf current round skip</td></tr>
+      <tr><td>4</td><td>Nested loop mein kaunsa pehle poora chalta hai?</td><td>Andar wala — baahar wale ke har ek round mein</td></tr>
+      <tr><td>5</td><td>Infinite loop kaise bachta hai?</td><td>Update (i++) likhna na bhoolo; condition kabhi false na ho toh Ctrl+C</td></tr>
+      <tr><td>6</td><td>for ke andar banaya i bahar kyu nahi dikhta?</td><td>Scope — loop ke andar declare hua, wahi khatam</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>for (int i = 0; i &lt; 3; i++) cout &lt;&lt; i;</code></td><td><code>012</code> (0 se start hota dekho!)</td></tr>
+      <tr><td><code>int i = 5; while (i &gt; 0) { cout &lt;&lt; i &lt;&lt; " "; i--; }</code></td><td><code>5 4 3 2 1</code></td></tr>
+      <tr><td><code>for (int i = 1; i &lt;= 10; i += 3) cout &lt;&lt; i &lt;&lt; " ";</code></td><td><code>1 4 7 10</code></td></tr>
+      <tr><td><code>int n = 0; do { cout &lt;&lt; "X"; } while (n &gt; 0);</code></td><td><code>X</code> (ek baar guaranteed)</td></tr>
+      <tr><td><code>for (int i = 1; i &lt;= 5; i++) { if (i == 3) break; cout &lt;&lt; i; }</code></td><td><code>12</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>while (i &lt;= 5) { cout &lt;&lt; i; }</code></td><td>i declare nahi hua aur update nahi hota — infinite loop</td></tr>
+      <tr><td><code>for (int i = 1; i &lt;= 5; i--)</code></td><td>Update galat direction — infinite loop; <code>i++</code> chahiye</td></tr>
+      <tr><td><code>for (int i = 1; i &lt;= 5; i++); { cout &lt;&lt; i; }</code></td><td>for ke baad ka <code>;</code> loop ko khaali kar deta hai; aur i scope se bahar</td></tr>
+      <tr><td><code>do { ... } while (n &lt; 10)</code> (no ;)</td><td>do-while ke end pe <b>semicolon zaroori</b> hai</td></tr>
+    </table>
+  </div>
+
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 5 (Class End, Bina Help Ke)</h2>
+  
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a loop?</td><td>A control structure that repeats a block of code multiple times.</td></tr>
+      <tr><td>2</td><td>Write the three parts of a for loop.</td><td>Initialization (runs once), condition (checked before each iteration), update (runs after each iteration).</td></tr>
+      <tr><td>3</td><td>When do we prefer while over for?</td><td>When the number of iterations is not known in advance and depends on a condition.</td></tr>
+      <tr><td>4</td><td>Special property of do-while?</td><td>Its body executes at least once because the condition is checked after the block.</td></tr>
+      <tr><td>5</td><td>Difference between break and continue?</td><td>break exits the loop entirely; continue skips only the current iteration.</td></tr>
+      <tr><td>6</td><td>How many times does the inner loop run in a nested loop?</td><td>For every single iteration of the outer loop, the inner loop runs completely.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">// Q1: Factorial of n (5! = 120)
+#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n;
+    cout &lt;&lt; "Enter number: ";
+    cin &gt;&gt; n;
+    long long fact = 1;
+    for (int i = 1; i &lt;= n; i++) {
+        fact *= i;
+    }
+    cout &lt;&lt; "Factorial: " &lt;&lt; fact &lt;&lt; endl;
+    return 0;
+}
+// Input 5 → Factorial: 120
+
+// Q2: Reverse counting 10 se 1
+for (int i = 10; i &gt;= 1; i--) {
+    cout &lt;&lt; i &lt;&lt; " ";
+}
+// Output: 10 9 8 7 6 5 4 3 2 1
+
+// Q3: Inverted star triangle (5 rows, ulta)
+for (int i = 5; i &gt;= 1; i--) {
+    for (int j = 1; j &lt;= i; j++) {
+        cout &lt;&lt; "* ";
+    }
+    cout &lt;&lt; endl;
+}
+// Output:
+// * * * * *
+// * * * *
+// * * *
+// * *
+// *
+
+// Q4: Number palindrome check teaser (121)
+int n = 121, rev = 0, temp = n;
+while (temp &gt; 0) {
+    rev = rev * 10 + temp % 10;
+    temp /= 10;
+}
+cout &lt;&lt; (rev == n ? "Palindrome" : "Not palindrome") &lt;&lt; endl;
+// Output: Palindrome</pre>
+  </div>
+
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+  
+  <div class="card">
+    <ol>
+      <li>User se <b>n</b> lo aur 1 se n tak <b>even numbers ka sum</b> print karo.</li>
+      <li><b>Countdown program:</b> while loop se 10 se 1 tak ulta gino, phir "Lift off!" print karo.</li>
+      <li><b>Full star square:</b> 4 rows × 4 stars ka square pattern banao (nested loop).</li>
+      <li><b>Right-angled number triangle</b> user ke n tak: n=4 ho toh 1 / 1 2 / 1 2 3 / 1 2 3 4.</li>
+      <li>Ek <b>menu program do-while se</b> banao: user se number lo, uska square print karo, phir poocho "1 = continue, 0 = exit" — jab tak user 1 dale.</li>
+      <li><b>Bonus:</b> <b>Pyramid pattern</b> banao (spaces + stars): n=4 ho toh last row mein 7 stars, upar center mein. Hint: pehle spaces ka loop, phir stars ka loop.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">// 3. Star square
+#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    for (int i = 1; i &lt;= 4; i++) {
+        for (int j = 1; j &lt;= 4; j++) {
+            cout &lt;&lt; "* ";
+        }
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}
+// Output:
+// * * * *
+// * * * *
+// * * * *
+// * * * *
+
+// 5. Menu with do-while
+#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n, choice;
+    do {
+        cout &lt;&lt; "Enter number: ";
+        cin &gt;&gt; n;
+        cout &lt;&lt; "Square: " &lt;&lt; n * n &lt;&lt; endl;
+        cout &lt;&lt; "Continue? (1=Yes, 0=No): ";
+        cin &gt;&gt; choice;
+    } while (choice == 1);
+    cout &lt;&lt; "Bye!" &lt;&lt; endl;
+    return 0;
+}
+// Input: 5 → Square: 25 → 1 → 7 → Square: 49 → 0 → Bye!
+
+// Bonus: Pyramid
+#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n = 4;
+    for (int i = 1; i &lt;= n; i++) {
+        for (int s = 1; s &lt;= n - i; s++) cout &lt;&lt; "  ";  // spaces
+        for (int j = 1; j &lt;= 2 * i - 1; j++) cout &lt;&lt; "* ";  // stars
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}
+// Output:
+//       *
+//     * * *
+//   * * * * *
+// * * * * * * *</pre>
+    <div class="tip">💡 Pyramid mein 2×i−1 formula poora naya lagta hai — isko magic mat bolo. Board pe 1, 3, 5, 7 likho aur bolo "dekho har row mein 2 badh rahe hain — formula wahin se nikla."</div>
+  </div>
+
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>for loop ke teen parts khud likhe aur samjhe</span></label>
+    <label><input type="checkbox" data-id="c2"><span>while loop se multiplication table banaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>do-while ka "ek baar to chalega" demo dekha</span></label>
+    <label><input type="checkbox" data-id="c4"><span>break aur continue ka farak demo se samjha</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Star triangle pattern khud banaya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>1 se 100 tak ka sum (5050) khud nikala</span></label>
+  </div>
+
+  
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Infinite loop jaan boojh ke karwao aur Ctrl+C sikhao — dar se nahi, experience se infinite loop samajh aata hai.</div>
+  <div class="tip"><b>2.</b> Star pattern slow motion mein chalao — i aur j ki current values har step pe board pe update karo. Pattern printing ka confidence isi se banta hai.</div>
+  <div class="tip"><b>3.</b> Gauss ki 5050 wali kahani sunao — maths aur programming ka connection students ko motivate karta hai.</div>
+  <div class="tip"><b>4.</b> for vs while ka decision rule (count pata hai ya nahi) exam mein bhi aata hai — board pe chhod do.</div>
+  <div class="tip"><b>5.</b> Ye Phase 1 ka aakhri din hai — agle phase mein Functions aa rahe hain. Homework ke patterns revision mein dobara karwao, ye DSA ka foundation hai.</div>
+
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day4.html"><span class="dir">← PREV</span>Day 4: Conditionals — if, else, switch</a>
+    <a class="disabled" href="day5.html"><span class="dir">NEXT →</span>Course complete 🎓</a>
+  </div>
+
+  <footer>🚀 PyHero • Day 5 of 30 • Phase 1 complete — agla phase: Functions aur Arrays</footer>
+</div>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-cpp-d5-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

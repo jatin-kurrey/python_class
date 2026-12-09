@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 26 — Git &amp; GitHub for Web Developers | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day26.html">Day 26</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 26 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 26</div>
+    <h1>Git &amp; GitHub for Web Developers</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20–35 min</span>
+      <span class="chip">🧑‍🎓 Intermediate (Phase 5 complete)</span>
+      <span class="chip">🎯 Version control + apna pehla GitHub repo</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Version control kya hai? Real problem se start</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Git install + <code>git config</code> + repo banana</td><td>Live setup</td></tr>
+    <tr><td>25–45 min</td><td>add → commit → log cycle (Day 25 portfolio pe)</td><td>Live coding</td></tr>
+    <tr><td>45–55 min</td><td><code>.gitignore</code> — kya upload nahi karna</td><td>Board + Code</td></tr>
+    <tr><td>55–75 min</td><td>GitHub account + <code>push</code> + README</td><td>Live demo</td></tr>
+    <tr><td>75–85 min</td><td>Branch basics + <code>clone</code> doosre machine se</td><td>Demo + practice</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+  <div class="card">
+    <h3>Step 1: Problem se shuru karo — "final_final_v2_REAL.css" 😅</h3>
+    <div class="speak">"Poocho class se: 'Portfolio banate waqt jab ek change ne sab bigaad diya, toh kya kiya tha?' Sab hasenge — kyunki sab ne kabhi na kabhi <code>index-old.html</code>, <code>index-final.html</code>, <code>index-final-2.html</code> banaya hai. Git isi problem ka permanent solution hai. Wo ek <b>time machine</b> hai jo tumhare project ki har saved state yaad rakhta hai — aur kisi bhi purani state pe wapas le jaa sakta hai."</div>
+    <p><b>Board pe likho:</b> Version control = har change ka record + kisi bhi point pe wapas jaana + kaun kya badla, wo dikhna.</p>
+    <p>👉 Ye sirf "backup" nahi hai — backup sirf tab kaam aata hai jab file <b>delete</b> ho. Git tab bhi kaam aata hai jab file <b>hai lekin bigad gayi</b> hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Git vs GitHub — Camera vs YouTube 🎥</h3>
+    <div class="speak">"Sabse pehla confusion yahi hota hai — Git aur GitHub same nahi hain. Git ek <b>camera</b> hai jo tumhare laptop pe chalta hai — snapshots leta hai, offline bhi. GitHub ek <b>website</b> hai — jaise camera ki photos YouTube pe daal dete hain, waise Git ke snapshots GitHub pe upload karte hain. Camera ke bina upload nahi hoga, aur upload ka matlab camera zaroori nahi — dono alag tools hain jo saath me kaam karte hain."</div>
+    <ul>
+      <li><b>Git</b> — ek software, laptop pe install hota hai, offline chalta hai</li>
+      <li><b>GitHub</b> — website, repos online store karti hai, team collaboration karti hai</li>
+      <li>Competitors bhi hain: GitLab, Bitbucket — sab Git hi samajhte hain</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Setup — Pehli baar identity batana 🪪</h3>
+    <div class="speak">"Git pehli baar poochta hai — 'tu kaun hai?' Kyunki har snapshot pe wo naam record karta hai ki ye change kisne kiya. Isliye ek baar <code>git config</code> se apna naam aur email set karo — jaise bank account khulte waqt KYC karna. Ek baar kar liya, hamesha ke liye set."</div>
+    <ul>
+      <li>Install: <b>git-scm.com</b> se (Windows pe Git Bash bhi aa jaata hai)</li>
+      <li>Check: <code>git --version</code></li>
+      <li>GitHub account: <b>github.com</b> — professional username rakhwao (<code>rahul-dev</code> ✔️, <code>coolboy123</code> ❌)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: add → commit — Photo lene se pehle pose 📸</h3>
+    <div class="speak">"Git ka cycle do step ka hai. <code>git add</code> matlab <b>pose banana</b> — kaun si files is photo mein aayengi, ye select karna. <code>git commit</code> matlab <b>photo click hona</b> — us waqt ka poora snapshot save. Aur har photo ke saath ek <b>caption</b> likhna padta hai — commit message. 'changes' mat likhwana — 'navbar mobile pe fix kiya' likhwao. 6 mahine baad yahi caption tumhe bachayega."</div>
+    <p><b>Analogy deep karo:</b> <code>git add .</code> = "sab kuch frame mein lo", <code>git add style.css</code> = "sirf ye file lo". Staging area = <b>frame</b> jisme pose ho raha hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: push — Photo gallery se social media tak 📤</h3>
+    <div class="speak">"Commit hone tak sab kuch tumhare laptop pe hai — camera roll bhara hua. Ab <code>git push</code> se wo sab GitHub pe chala jaata hai. Ab tumhara project duniya ke liye dikhta hai, kisi bhi computer se access ho sakta hai, aur laptop gir gaya toh bhi kaam safe hai. Interview mein sabse pehle yahi maangte hain — 'GitHub link do'."</div>
+    <p>👉 Recruiters GitHub profile dekhte hain: green squares (activity), clean repos, achhe README. Ye tumhara <b>public coding CV</b> hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Branch — Parallel Universe Analogy 🌿</h3>
+    <div class="speak">"Socho tumhari story ki ek main copy hai jo perfect hai. Ek naya chapter likhna hai — risky idea. Tum main copy ko haath nahi lagaoge — ek <b>photocopy</b> banaoge, uspe likhoge, aur agar achha bana toh main copy mein merge kar doge, warna photocopy phenk doge. Branch wahi photocopy hai. <code>main</code> branch hamesha working rakho, experiments branches pe karo."</div>
+    <div class="tip">🍬 Real companies mein rule hai: <code>main</code> pe seedha commit kabhi nahi — har feature apni branch pe, phir code review ke baad merge.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: .gitignore — Ghar mein sab kuch bahar nahi bhejte 🚫</h3>
+    <div class="speak">"Jab dost ke ghar jaate ho, poori almari nahi le jaate — sirf jo zaroori hai wo. <code>.gitignore</code> ek list hai jo Git ko bolti hai — 'in files pe dhyan mat do, ye upload mat karo.' Node modules, API keys, OS ki temp files — ye sab public repo pe jaana disaster hai. Ek API key leak ho gayi toh bots minute bhar mein use kar lenge."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 8: Roz ka Workflow — Dishwasher Analogy 🍽️</h3>
+    <div class="speak">"Git ka roz ka routine bilkul dishwasher jaise hai — khaana banane ke baad turant bartan rakho, raat bhar nahi rakhna. Code likhne ke baad turant <code>status → add → commit → push</code>. Chhote-chhote commits rakho — 'navbar fix', 'form validation add' — ek mahine ka kaam ek commit mein daaloge toh history padhna namumkin ho jaayegi. Chhote commits = chhote undo steps."</div>
+    <p><b>Golden rule board pe likhwao:</b> Kaam poora hone pe commit, din khatam hone pe push.</p>
+    <p>👉 Doosri machine se kaam karna ho (college lab, dost ka laptop): <code>git clone &lt;repo-url&gt;</code> — poora project history ke saath aa jaata hai. Aur jo GitHub pe naya hai wo laptop pe laane ke liye: <code>git pull</code>.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>A. Git Lifecycle Diagram (board pe aise banao)</h3>
+    <pre class="src">  Working Directory        Staging Area           Repository            GitHub
+  (tumhara folder)    --add--&gt;  (frame)    --commit--&gt; (camera roll) --push--&gt; (online)
+
+  edit karo      git add .        git commit -m "msg"        git push
+  (untracked/modified)   (staged)              (saved snapshot)     (backup online)
+
+  Wapas laane ke liye: git pull  (GitHub --&gt; laptop)</pre>
+  </div>
+
+  <div class="card">
+    <h3>B. Roz Wale Commands (yehi 6 command yaad rakhna)</h3>
+    <table>
+      <tr><th>Command</th><th>Kya karta hai</th><th>Kab use karo</th></tr>
+      <tr><td><code>git init</code></td><td>Folder ko Git repo banata hai</td><td>Project shuru karte waqt — sirf ek baar</td></tr>
+      <tr><td><code>git status</code></td><td>Batata hai kya badla hai</td><td>Har add/commit se <b>pehle</b></td></tr>
+      <tr><td><code>git add .</code></td><td>Changes ko stage karta hai</td><td>Jab sahi files change hui hain</td></tr>
+      <tr><td><code>git commit -m "msg"</code></td><td>Snapshot save karta hai</td><td>Ek logical kaam complete hone pe</td></tr>
+      <tr><td><code>git push</code></td><td>GitHub pe bhejta hai</td><td>Commit ke baad</td></tr>
+      <tr><td><code>git log --oneline</code></td><td>Commit history dikhata hai</td><td>Kuch samajh na aaye toh</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Commit Message Rules + .gitignore Starter</h3>
+    <ol>
+      <li>Present tense, imperative style: <code>"Add contact form"</code> — <code>"Added"</code> nahi</li>
+      <li>50 characters ke andar — ek line, ek kaam</li>
+      <li>"changes", "fix", "update" jaise empty words kabhi nahi</li>
+    </ol>
+    <pre class="src"># .gitignore — webdev projects ke liye starter
+node_modules/
+.env
+.DS_Store
+*.log
+.vscode/</pre>
+    <div class="warn">⚠️ <code>.env</code> (API keys) ignore karna <b>pehle din se</b> aadat bana lo. Ek baar push ho gayi key toh use GitHub se hatana mushkil hai — history mein reh jaati hai.</div>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein terminal mein run karo — Day 25 wale portfolio folder pe:</p>
+
+  <div class="card"><h3>Demo 1 – Setup + Repo Banana (sirf ek baar)</h3>
+    <pre class="src">git --version
+
+git config --global user.name "Rahul Sharma"
+git config --global user.email "rahul@example.com"
+
+cd portfolio
+git init</pre>
+    <div class="out">git version 2.44.0
+
+Initialized empty Git repository in /home/rahul/portfolio/.git/</div>
+    <p>👉 <code>.git</code> naam ka <b>chhupa folder</b> ban jaata hai — yahi poora time machine ka engine hai. Isse delete mat karna.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Pehla Commit (status → add → commit)</h3>
+    <pre class="src">git status
+
+git add .
+git status
+
+git commit -m "Add portfolio hero and about sections"</pre>
+    <div class="out">Untracked files:
+  index.html
+  style.css
+
+Changes to be committed:
+  new file:   index.html
+  new file:   style.css
+
+[main (root-commit) a1b2c3d] Add portfolio hero and about sections
+ 2 files changed, 84 insertions(+)</div>
+    <p>👉 Untracked = Git nahi jaanta. Staged = pose ban gaya. Committed = photo save.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Doosra Commit + History Dekhna</h3>
+    <pre class="src"># style.css mein nav ka color badla
+git add style.css
+git commit -m "Change navbar color to dark theme"
+
+git log --oneline</pre>
+    <div class="out">[main 9f8e7d2] Change navbar color to dark theme
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+9f8e7d2 (HEAD -&gt; main) Change navbar color to dark theme
+a1b2c3d Add portfolio hero and about sections</div>
+    <div class="speak">"Dekho — do photo ho gayi. <code>HEAD</code> ka matlab: 'abhi tum yahan khade ho.' Ye history tumhari portfolio ki film hai — har frame ek commit."</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Time Machine Chalao (purane commit pe wapas)</h3>
+    <pre class="src"># Oops — navbar change ne layout bigaad diya!
+git checkout 9f8e7d2 -- style.css
+git commit -m "Revert navbar color change"
+
+git log --oneline</pre>
+    <div class="out">[main 4c5d6e7] Revert navbar color change
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+4c5d6e7 (HEAD -&gt; main) Revert navbar color change
+9f8e7d2 Change navbar color to dark theme
+a1b2c3d Add portfolio hero and about sections</div>
+    <p>👉 History delete nahi hoti — ek <b>naya commit</b> banta hai jo purana change undo karta hai. Ye safe undo hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – GitHub pe Push + README</h3>
+    <pre class="src"># GitHub pe pehle repo banao (website se), phir:
+git remote add origin https://github.com/rahul-dev/portfolio.git
+git branch -M main
+git push -u origin main
+
+echo "# My Portfolio — HTML/CSS/JS projects" &gt; README.md
+git add README.md
+git commit -m "Add README with project description"
+git push</pre>
+    <div class="out">Enumerating objects: 5, done.
+Writing objects: 100% (5/5), done.
+Branch 'main' set up to track remote branch 'main' from 'origin'.
+
+[main 5d6e7f8] Add README with project description
+ 1 file changed, 1 insertion(+)</div>
+    <div class="warn">⚠️ Pehli baar push pe GitHub browser mein login maangega — ye normal hai. aur <code>-u</code> flag sirf pehli baar lagta hai, baad mein sirf <code>git push</code>.</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Branch Banana aur Merge Karna</h3>
+    <pre class="src">git branch dark-mode
+git branch
+
+git checkout dark-mode
+# ...style.css mein dark colors ka kaam karo, commit karo...
+git checkout main
+git merge dark-mode</pre>
+    <div class="out">  dark-mode
+* main
+
+Switched to branch 'dark-mode'
+Switched to branch 'main'
+Updating a1b2c3d..7g8h9i0
+Fast-forward
+ style.css | 12 ++++++++----</div>
+    <div class="tip">🍬 Shortcut: <code>git checkout -b new-branch</code> ek hi command mein branch banata hai aur uspe le jaata hai.</div>
+  </div>
+
+  <div class="card"><h3>Demo 7 – Doosri Machine se Clone (college lab scenario)</h3>
+    <pre class="src">cd ~/Desktop
+git clone https://github.com/rahul-dev/portfolio.git
+
+cd portfolio
+git log --oneline</pre>
+    <div class="out">Cloning into 'portfolio'...
+remote: Enumerating objects: 12, done.
+Receiving objects: 100% (12/12), done.
+
+4c5d6e7 (HEAD -&gt; main) Revert navbar color change
+9f8e7d2 Change navbar color to dark theme
+a1b2c3d Add portfolio hero and about sections</div>
+    <p>👉 Dekho — naye laptop pe pura project <b>aur poori history</b> aa gayi. Ab yahan edit karo, commit karo, push karo — aur ghar wale laptop pe <code>git pull</code> se sab sync.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Git aur GitHub mein kya farak hai?</td><td>Git laptop pe chalne wala tool hai (local), GitHub us code ko online store karne ki website hai</td></tr>
+      <tr><td>2</td><td><code>git add</code> aur <code>git commit</code> mein kya difference?</td><td>add changes ko stage (select) karta hai, commit unka permanent snapshot banata hai</td></tr>
+      <tr><td>3</td><td><code>git init</code> kitni baar chalana chahiye?</td><td>Sirf ek baar — project shuru pe. Dobara chalane se kuch nahi bigadta, lekin zaroorat bhi nahi</td></tr>
+      <tr><td>4</td><td><code>.git</code> folder delete kar diya toh kya hoga?</td><td>Poora history (time machine) chali jaayegi — files wahi rahengi lekin purane commits gaye</td></tr>
+      <tr><td>5</td><td>Commit message "changes" kyu galat hai?</td><td>Kaam ka kya badla, ye batata hi nahi — history padhne bekaar ho jaati hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error / Situation Match</h3>
+    <table>
+      <tr><th style="width:45%">Situation</th><th>Solution</th></tr>
+      <tr><td><code>git commit</code> chalaya, editor khul gaya, kuch samajh nahi aa raha</td><td>Editor mein message likh ke save karo, ya <code>git commit -m "msg"</code> use karo</td></tr>
+      <tr><td><code>git push</code> pe error: <code>rejected — remote contains work</code></td><td>Pehle <code>git pull</code> karo (GitHub pe kuch naya hai), phir push</td></tr>
+      <tr><td>Galti se <code>.env</code> commit ho gayi</td><td><code>.gitignore</code> mein add karo + teacher se poochho (history rewrite advanced topic hai)</td></tr>
+      <tr><td><code>git status</code> sab kuch dikhata hai jo change nahi hua</td><td><code>.gitignore</code> mein un files/folders ko add karo</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <div class="card">
+    <h3>Quick Fire — 5 Questions, 10 Marks</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:40%">Question</th><th>Answer</th><th style="width:12%">Marks</th></tr>
+      <tr><td>1</td><td>Version control kya hai?</td><td>Project ke har change ka record rakhne ka system — jisse kisi bhi purani state pe wapas jaa sake</td><td>2</td></tr>
+      <tr><td>2</td><td>Commit message mein kya likhna chahiye?</td><td>Short, clear description of <b>kyun/kya</b> change kiya — present tense, imperative</td><td>2</td></tr>
+      <tr><td>3</td><td>add → commit → push ka order batao</td><td>add (stage) → commit (snapshot) → push (GitHub pe bhejo)</td><td>2</td></tr>
+      <tr><td>4</td><td>Branch kya hai aur kyu use karte hain?</td><td>Code ki parallel copy — experiments safe karte hain, main branch ko todte nahi</td><td>2</td></tr>
+      <tr><td>5</td><td>3 files ko <code>.gitignore</code> mein daalo (webdev context)</td><td><code>node_modules/</code>, <code>.env</code>, <code>.DS_Store</code> (ya <code>*.log</code>)</td><td>2</td></tr>
+    </table>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>Apne Day 25 portfolio folder pe <code>git init</code> karo aur pehla commit karo — message meaningful ho.</li>
+      <li>GitHub pe naya public repo banao (<code>portfolio</code> naam se) aur poora code push karo.</li>
+      <li>Ek <code>README.md</code> likho — project kya hai, kaise chalana hai, kaunsi technologies use hui.</li>
+      <li><code>.gitignore</code> banao aur usme kam se kam 3 entries daalo.</li>
+      <li><b>Bonus:</b> <code>feature-navbar</code> naam ki branch banao, uspe ek chhota change karo (jaise nav mein hover effect), commit karo, phir <code>main</code> pe merge karo — poora process screenshots ke saath note karo.</li>
+    </ol>
+  </div>
+  <div class="tip">🍬 Homework karte waqt har command ka screenshot lo — Day 30 ke final project mein yahi flow roz chalega, aaj ki notes wahan kaam aayengi.</div>
+
+  <div class="card">
+    <h3>Homework Solution (Bonus — Teacher Reference)</h3>
+    <pre class="src"># Bonus: branch bana ke merge karna — poora flow
+git checkout -b feature-navbar
+# Output: Switched to a new branch 'feature-navbar'
+
+# style.css mein hover effect add karo:
+# nav a:hover { color: #38bdf8; }
+git add style.css
+git commit -m "Add hover effect to navbar links"
+
+git checkout main
+git merge feature-navbar
+# Output: Updating 4c5d6e7..8a9b0c1
+#  Fast-forward
+#  style.css | 4 ++++
+
+git branch -d feature-navbar
+# Output: Deleted branch feature-navbar (was 8a9b0c1).
+git push</pre>
+    <p>👉 <code>-d</code> flag merge hui branch ko clean delete karta hai — agar merge nahi hua hota toh Git rok deta (safety).</p>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Git install + <code>git config</code> se naam/email set kiye</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Portfolio pe <code>git init</code> + pehla commit kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span><code>git log --oneline</code> se apni history khud dekhi</span></label>
+    <label><input type="checkbox" data-id="c4"><span>GitHub repo banaya aur <code>push</code> kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span><code>README.md</code> aur <code>.gitignore</code> add kiye</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Branch bana ke merge karke dikhaya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Git pehli baar darata hai — "mera code delete ho jayega" ka darr. Pehle 10 minute mein ek dummy folder pe <code>init → add → commit → log</code> karwao, portfolio pe nahi. Darr wahan hi toot jaata hai.</div>
+  <div class="tip"><b>2.</b> <code>git status</code> ko aadat banao — har command se pehle. "Status dekh ke hi aage badho" — ye ek line students ko galtiyon se bachati hai.</div>
+  <div class="tip"><b>3.</b> Commit messages pe strict raho. "changes" likha toh wapas bhejo. Ye discipline 6 mahine baad unke liye gold hoga.</div>
+  <div class="tip"><b>4.</b> Push pe login wala popup confusion karta hai — pehle hi bata do: "browser khulega, login karo, wapas terminal aa jao. Ye sirf ek baar hota hai."</div>
+  <div class="tip"><b>5.</b> Merge conflict aaj jaan boojh ke mat karwao — next class pe host karte waqt naturally aayega. Aaj bas branch ka concept pakka karo.</div>
+
+  <h2 class="sec">🎓 Aakhri Baat</h2>
+  <div class="speak">"Aaj se tumhara code ab sirf tumhare laptop pe nahi hai — wo duniya ke sabse bade code library mein hai. Har commit ek safety net hai, har push ek backup, aur tumhara GitHub profile ek resume jo roz khud update hota hai. 25 din tumne banana seekha — aaj se seekhna shuru hua ki professional log kaise banate hain. Kal iska reward milega: tumhara portfolio live hoga, poora internet pe. 🌱"</div>
+  <!-- ADVICE -->
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day25.html"><span class="dir">← PREV</span>Day 25: Portfolio Website — Complete Build</a>
+    <a href="day27.html"><span class="dir">NEXT →</span>Day 27: Hosting — GitHub Pages, Netlify, Vercel</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d26-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

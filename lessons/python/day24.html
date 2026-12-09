@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 24 — OOP Mini Project: Bank Management System  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day24.html">Day 24</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 24 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 24</div>
+    <h1>OOP Mini Project — Bank Management System 🏦</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🧑‍🎓 OOP Capstone (D18–D23 sab ek saath)</span>
+      <span class="chip">🎯 CLI menu • accounts • exceptions • history</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#brief">📋 Project Brief</a>
+    <a href="#concepts">🧩 Concept Map</a>
+    <a href="#code">💻 Pura Project Code</a>
+    <a href="#run">▶️ Sample Run</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#homework">🏠 Homework + Extensions</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap race: D18–D23 ek line mein</td><td>Quiz</td></tr>
+    <tr><td>10–20 min</td><td>Project brief + new concept: custom Exception</td><td>Discussion</td></tr>
+    <tr><td>20–35 min</td><td>Part 1–2: InsufficientBalanceError + Account base class</td><td>Live coding</td></tr>
+    <tr><td>35–50 min</td><td>Part 3: SavingsAccount, CurrentAccount</td><td>Live coding</td></tr>
+    <tr><td>50–70 min</td><td>Part 4: Menu loop + sample run</td><td>Live coding</td></tr>
+    <tr><td>70–85 min</td><td>Student ko khud run karwana + modify karwana</td><td>Practice</td></tr>
+    <tr><td>Last 5 min</td><td>Extensions + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. BRIEF -->
+  <h2 class="sec" id="brief">2️⃣ Project Brief — Kya Banana Hai?</h2>
+
+  <div class="card">
+    <h3>PyBank — CLI Bank Management System 🏦</h3>
+    <p>Terminal pe chalne wala bank: user apna naam aur account type deta hai, phir menu se deposit, withdraw, balance aur transaction history use karta hai.</p>
+    <div class="speak">"6 din humne OOP ke tools kamaye — aaj hum unse ek chalta-firta product banayenge. Ye project interview mein bhi dikhaoge aur apne dost ko bhi dikhaoge — 'ye bana hai mera!'"</div>
+    <ul>
+      <li><b>Account</b> — abstract base class (contract: har account ka type hona hi chahiye)</li>
+      <li><b>SavingsAccount / CurrentAccount</b> — child classes</li>
+      <li><b>InsufficientBalanceError</b> — apni custom error (paise se zyada nikala toh)</li>
+      <li><b>Transaction history</b> — har deposit/withdraw ka record</li>
+      <li><b>Menu loop</b> — jab tak user Exit na bo, bank chalta rahega</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Aaj ka naya concept: Custom Exception 🚨</h3>
+    <div class="speak">"Exception bhi ek class hoti hai! <code>Exception</code> ko inherit karke apni khud ki error ban sakti hai. Jahan rule toote, wahan <code>raise</code> se error ko uchhal do — aur jahan usko pakadna hai, wahan <code>try-except</code> se. Python ki TypeError/ValueError bhi aise hi classes hain — aaj hum apni bana rahe hain."</div>
+    <pre class="src">class InsufficientBalanceError(Exception):
+    pass
+
+raise InsufficientBalanceError("Paise kam hai!")   # error uthao
+# pakadne ke liye:
+try:
+    acc.withdraw(99999)
+except InsufficientBalanceError as e:
+    print("RUKO!", e)</pre>
+    <div class="tip">🍬 <code>as e</code> se error ka message <code>e</code> mein aa jaata hai — wahi print karte hain.</div>
+  </div>
+
+  <!-- 3. CONCEPT MAP -->
+  <h2 class="sec" id="concepts">3️⃣ Concept Map — Kis Din Ka Gyaan Kahan Laga? 🧩</h2>
+  <table>
+    <tr><th>Kis din seekha</th><th>Project mein kahan use hua</th></tr>
+    <tr><td><b>Day 18:</b> class, object, __init__, self</td><td>Account, SavingsAccount, CurrentAccount banane aur objects create karne mein</td></tr>
+    <tr><td><b>Day 19:</b> class attribute</td><td><code>acc_counter</code> — account number auto-generate (1001, 1002...)</td></tr>
+    <tr><td><b>Day 20:</b> private + @property</td><td><code>__balance</code> koi direct chheen nahi sakta; padhne ko <code>balance</code> property</td></tr>
+    <tr><td><b>Day 21:</b> inheritance + super()</td><td><code>SavingsAccount(Account)</code>, <code>CurrentAccount(Account)</code></td></tr>
+    <tr><td><b>Day 22:</b> polymorphism</td><td>same naam <code>account_type()</code>, har child ka apna jawab</td></tr>
+    <tr><td><b>Day 23:</b> abstraction</td><td><code>Account(ABC)</code> + <code>@abstractmethod account_type()</code> — contract</td></tr>
+    <tr><td><b>Aaj naya:</b> custom exception</td><td><code>InsufficientBalanceError</code> — galat withdrawal pe clean error</td></tr>
+  </table>
+
+  <!-- 4. CODE -->
+  <h2 class="sec" id="code">4️⃣ Pura Project Code (bank.py) 💻</h2>
+  <p class="sub">Chaaro parts ko ek hi file <code>bank.py</code> mein upar-neeche jodna hai. Order matters — import sabse upar!</p>
+
+  <div class="card"><h3>Part 1 — Custom Exception + imports</h3>
+    <pre class="src">from abc import ABC, abstractmethod
+
+# ---------- Custom Exception ----------
+class InsufficientBalanceError(Exception):
+    pass</pre>
+    <p><b>Kya ho raha hai:</b> <code>Exception</code> se inherit karke apni error class bani. Body khaali — naam hi kaafi hai, message raise karte waqt dete hain.</p>
+  </div>
+
+  <div class="card"><h3>Part 2 — Account base class (abstract)</h3>
+    <pre class="src"># ---------- Base Account (abstract — Day 23) ----------
+class Account(ABC):
+    acc_counter = 1000              # class attribute — Day 19
+
+    def __init__(self, owner, balance=0):
+        Account.acc_counter = Account.acc_counter + 1
+        self.acc_no = Account.acc_counter
+        self.owner = owner
+        self.__balance = balance    # private — Day 20
+        self.history = []           # (type, amount, balance)
+
+    @property
+    def balance(self):              # getter — Day 20
+        return self.__balance
+
+    def _change_balance(self, amount):   # protected helper — andar hi
+        self.__balance = self.__balance + amount
+
+    def deposit(self, amount):
+        if amount &lt;= 0:
+            print("Invalid amount!")
+            return
+        self._change_balance(amount)
+        self.history.append(("DEPOSIT", amount, self.balance))
+        print("Deposited Rs." + str(amount) + ". New balance: Rs." + str(self.balance))
+
+    def withdraw(self, amount):
+        if amount &lt;= 0:
+            print("Invalid amount!")
+            return
+        if amount > self.balance:
+            raise InsufficientBalanceError("Balance Rs." + str(self.balance) + " hai, Rs." + str(amount) + " nahi nikal sakte!")
+        self._change_balance(-amount)
+        self.history.append(("WITHDRAW", amount, self.balance))
+        print("Withdrawn Rs." + str(amount) + ". New balance: Rs." + str(self.balance))
+
+    def show_history(self):
+        print("History of", self.owner, "(A/c " + str(self.acc_no) + "):")
+        for t_type, amount, bal in self.history:
+            print("  " + t_type + ": Rs." + str(amount) + " -> Balance Rs." + str(bal))
+
+    @abstractmethod
+    def account_type(self):         # contract — Day 23
+        pass</pre>
+    <div class="speak">"Dhyan do — balance <b>private</b> hai, isliye usse badalne ke liye ek <b>protected helper</b> <code>_change_balance()</code> rakha hai. Deposit aur withdraw dono iske through hi badalte hain. Ye hi to encapsulation hai — ek hi darwaza, sab rules wahi se check."</div>
+  </div>
+
+  <div class="card"><h3>Part 3 — Child accounts (inheritance — Day 21)</h3>
+    <pre class="src"># ---------- Child Accounts ----------
+class SavingsAccount(Account):
+    min_balance = 500
+
+    def account_type(self):
+        return "Savings"
+
+    def show_info(self):
+        print("Savings A/c - min balance Rs." + str(self.min_balance) + " rakhna hota hai")
+
+class CurrentAccount(Account):
+    def account_type(self):
+        return "Current"
+
+    def show_info(self):
+        print("Current A/c - business ke liye best")</pre>
+    <p><b>Kya ho raha hai:</b> dono children ne abstract contract <code>account_type()</code> pura kiya — ab inke objects ban sakte hain. <code>Account()</code> ka object aaj bhi nahi banega — wo idea hai, naksha hai.</p>
+  </div>
+
+  <div class="card"><h3>Part 4 — Menu loop (Day 8 wali while True + match jaisa if-elif)</h3>
+    <pre class="src"># ---------- Menu Loop ----------
+def main():
+    print("===== PyBank Management System =====")
+    name = input("Apna naam likho: ")
+    acc_type = input("Account type (savings/current): ").lower()
+
+    if acc_type == "savings":
+        acc = SavingsAccount(name)
+    else:
+        acc = CurrentAccount(name)
+
+    print("Welcome", acc.owner + "! A/c " + str(acc.acc_no), "ban gaya -", acc.account_type())
+
+    while True:
+        print()
+        print("----- MENU -----")
+        print("1. Deposit")
+        print("2. Withdraw")
+        print("3. Balance")
+        print("4. History")
+        print("5. Exit")
+        choice = input("Choice (1-5): ")
+
+        if choice == "1":
+            amt = int(input("Kitna jama karna hai? Rs."))
+            acc.deposit(amt)
+        elif choice == "2":
+            amt = int(input("Kitna nikalna hai? Rs."))
+            try:
+                acc.withdraw(amt)
+            except InsufficientBalanceError as e:
+                print("RUKO!", e)
+        elif choice == "3":
+            print("Balance:", acc.balance)
+        elif choice == "4":
+            acc.show_history()
+        elif choice == "5":
+            print("Dhanyavaad! Phir aayiega.")
+            break
+        else:
+            print("Galat choice!")
+
+main()</pre>
+    <div class="warn">⚠️ <code>try-except</code> sirf withdraw ke around hai — kyunki sirf wahan InsufficientBalanceError <b>raise</b> hota hai. Deposit se error nahi uthta.</div>
+  </div>
+
+  <!-- 5. SAMPLE RUN -->
+  <h2 class="sec" id="run">5️⃣ Sample Run (exact output) ▶️</h2>
+  <p class="sub">User ne ye diya: naam <b>Rahul</b>, type <b>savings</b>, phir choices: 1 (Rs.5000), 2 (Rs.2000), 2 (Rs.99999), 3, 4, 5.</p>
+
+  <div class="card"><h3>Terminal ka poora transcript</h3>
+    <div class="out">===== PyBank Management System =====<br>Apna naam likho: Rahul<br>Account type (savings/current): savings<br>Welcome Rahul! A/c 1001 ban gaya - Savings<br><br>----- MENU -----<br>1. Deposit<br>2. Withdraw<br>3. Balance<br>4. History<br>5. Exit<br>Choice (1-5): 1<br>Kitna jama karna hai? Rs.5000<br>Deposited Rs.5000. New balance: Rs.5000<br><br>----- MENU -----<br>1. Deposit<br>2. Withdraw<br>3. Balance<br>4. History<br>5. Exit<br>Choice (1-5): 2<br>Kitna nikalna hai? Rs.2000<br>Withdrawn Rs.2000. New balance: Rs.3000<br><br>----- MENU -----<br>1. Deposit<br>2. Withdraw<br>3. Balance<br>4. History<br>5. Exit<br>Choice (1-5): 2<br>Kitna nikalna hai? Rs.99999<br>RUKO! Balance Rs.3000 hai, Rs.99999 nahi nikal sakte!<br><br>----- MENU -----<br>1. Deposit<br>2. Withdraw<br>3. Balance<br>4. History<br>5. Exit<br>Choice (1-5): 3<br>Balance: 3000<br><br>----- MENU -----<br>1. Deposit<br>2. Withdraw<br>3. Balance<br>4. History<br>5. Exit<br>Choice (1-5): 4<br>History of Rahul (A/c 1001):<br>&nbsp;&nbsp;DEPOSIT: Rs.5000 -&gt; Balance Rs.5000<br>&nbsp;&nbsp;WITHDRAW: Rs.2000 -&gt; Balance Rs.3000<br><br>----- MENU -----<br>1. Deposit<br>2. Withdraw<br>3. Balance<br>4. History<br>5. Exit<br>Choice (1-5): 5<br>Dhanyavaad! Phir aayiega.</div>
+  </div>
+
+  <!-- 6. QUESTIONS -->
+  <h2 class="sec" id="questions">6️⃣ Class Mein Poochne Wale Questions ❓</h2>
+
+  <div class="card">
+    <h3>🎯 Predict the Output / Behaviour</h3>
+    <table>
+      <tr><th style="width:48%">Kya hoga agar...</th><th>Answer</th></tr>
+      <tr><td>Do accounts banaye (Rahul, Priya) — dono ka acc_no?</td><td><code>1001</code> aur <code>1002</code> — acc_counter class attribute har __init__ pe badhta hai</td></tr>
+      <tr><td>Koi <code>acc.__balance = 0</code> likh de (menu ke bahar)</td><td>Kuch nahi hota — naya public attribute ban gaya, asli private balance safe. <code>acc.balance</code> wahi purana</td></tr>
+      <tr><td><code>Account("Test")</code> chalaya</td><td><b>TypeError: Can't instantiate abstract class Account</b> — abstract hai</td></tr>
+      <tr><td>Deposit mein <code>-500</code> diya</td><td><code>Invalid amount!</code> — validation ne rok diya, history mein kuch nahi gaya</td></tr>
+      <tr><td>Choice <code>7</code> dabaya</td><td><code>Galat choice!</code> — loop phir se menu dikhata hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error / Debug Corner</h3>
+    <table>
+      <tr><th style="width:48%">Situation</th><th>Problem / Fix</th></tr>
+      <tr><td><code>print(acc.__balance)</code> menu se bahar likha</td><td><b>AttributeError</b> — private hai. Fix: <code>print(acc.balance)</code> (property)</td></tr>
+      <tr><td><code>acc.withdraw(500)</code> likha par try-except nahi lagaya aur balance kam hai</td><td>Exception uchhal ke program crash — traceback dikhega. Fix: try-except se pakdo</td></tr>
+      <tr><td><code>SavingsAccount</code> mein <code>account_type()</code> likhna bhool gaye</td><td><b>TypeError</b> object banate waqt — abstract contract adhoora. Implement karo</td></tr>
+      <tr><td><code>while True</code> ke andar <code>break</code> nahi likha Exit pe</td><td>Infinite loop — Exit ke baad bhi menu aata rahega</td></tr>
+    </table>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework + Extension Ideas 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li><b>Savings rule:</b> <code>SavingsAccount</code> mein <code>withdraw()</code> override karo — withdrawal ke baad balance 500 se neeche jaane hi na de (lekin poore paise se zyada nikalne pe <b>InsufficientBalanceError hi raise ho</b>).</li>
+      <li><b>Overdraft:</b> <code>CurrentAccount</code> mein <code>withdraw()</code> override karo — balance khatam hone ke baad bhi Rs.10,000 tak "overdraft" pe nikalne de.</li>
+      <li><b>Interest:</b> <code>SavingsAccount</code> mein <code>add_interest()</code> method — balance pe 5% interest jodo aur history mein ("INTEREST") record karo.</li>
+      <li><b>Multiple accounts:</b> Bank ek list mein accounts rakhe, menu se account number daal ke account switch karne ka option (choice 6).</li>
+      <li><b>Bonus:</b> Exit hone se pehle poori history ek file mein likh do (open + write).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Extension Solutions (Teacher Reference — Q1 se Q3)</h3>
+    <pre class="src"># Q1: Savings — min balance rule (order of checks dekho!)
+class SavingsAccount(Account):
+    min_balance = 500
+
+    def account_type(self):
+        return "Savings"
+
+    def withdraw(self, amount):
+        if amount &lt;= 0:
+            print("Invalid amount!")
+            return
+        if amount > self.balance:
+            raise InsufficientBalanceError("Balance Rs." + str(self.balance) + " hai, Rs." + str(amount) + " nahi nikal sakte!")
+        if self.balance - amount &lt; self.min_balance:
+            print("Savings rule: min Rs." + str(self.min_balance) + " rakhna zaroori hai!")
+            return
+        super().withdraw(amount)
+
+# Test: balance 1000 -> withdraw(600) => rule message
+#       balance 1000 -> withdraw(999) => rule message (999 bhi chal jata par 1 bachta, min 500 toota)
+#       balance 1000 -> withdraw(2000) => InsufficientBalanceError!
+
+# Q2: Current — overdraft
+class CurrentAccount(Account):
+    overdraft_limit = 10000
+
+    def account_type(self):
+        return "Current"
+
+    def withdraw(self, amount):
+        if amount &lt;= 0:
+            print("Invalid amount!")
+            return
+        if amount > self.balance + self.overdraft_limit:
+            print("Overdraft limit cross! Max: Rs." + str(self.balance + self.overdraft_limit))
+            return
+        self._change_balance(-amount)
+        self.history.append(("WITHDRAW", amount, self.balance))
+        print("Withdrawn Rs." + str(amount) + ". New balance: Rs." + str(self.balance))
+
+# Q3: Interest
+class SavingsAccount(Account):      # (Q1 wale saath jodna)
+    def add_interest(self):
+        interest = self.balance * 5 // 100
+        self._change_balance(interest)
+        self.history.append(("INTEREST", interest, self.balance))
+        print("Interest added: Rs." + str(interest))</pre>
+    <div class="tip">🍬 Q1 mein check ka <b>order</b> dekho — pehle "paise hai bhi ya nahi" (error), phir "min balance ka rule". Ulta karte toh 2000 nikalne pe galat message aata.</div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Recap quiz D18–D23</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Project brief samjhaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Custom Exception concept</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Part 1–2: Error + Account base</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Part 3: Child accounts</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Part 4: Menu loop</span></label>
+    <label><input type="checkbox" data-id="c7"><span>Sample run match kiya</span></label>
+    <label><input type="checkbox" data-id="c8"><span>Student ne khud run kiya</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Predict/Debug practice</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Extensions bataye</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Code ko chaaro parts mein likhwao — poori file ek saath copy karwane se seekhna zero hota hai. Har part ke baad chhota run karo.</div>
+  <div class="tip"><b>2.</b> Concept map wali table sabse pehle dikhao — 6 din ka safar ek nazar mein. Confidence aur revision dono ho jaate hain.</div>
+  <div class="tip"><b>3.</b> RUKO! wala error khud student se karwao — apni bani hui exception pakadna aaj ka WOW moment hai.</div>
+  <div class="tip"><b>4.</b> acc_counter ka 1001 print hona chhupa khazana hai — poocho "1001 kahan se aaya?" — Day 19 wala class attribute yaad dilao.</div>
+  <div class="tip"><b>5.</b> Extension ideas ko project ke liye GitHub ka tagda README point banao — "kal isme file handling jodenge" bol kar agla day hook karo.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day23.html"><span class="dir">← PREV</span>Day 23: Abstraction</a>
+    <a href="day25.html"><span class="dir">NEXT →</span>Day 25: Iterators &amp; Generators</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 24 of 45 • 6 din ka OOP safar — aaj bank chal padega 🏦🔥</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d24-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 1 — Introduction to Python &amp; Programming Basics  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day1.html">Day 1</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 1 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 1</div>
+    <h1>Introduction to Python &amp; Programming Basics 🐍</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Beginner (zero se)</span>
+      <span class="chip">🎯 First program + Variables + Input/Output</span>
+    </div>
+    <img src="../../assets/day1-cover.png" alt="Day 1 Cover" style="width:100%;max-width:760px;border-radius:16px;border:1px solid var(--border);margin:18px auto 6px;display:block;">
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>What is Programming? What is Python?</td><td>Discussion</td></tr>
+    <tr><td>10–20 min</td><td>Python Setup + <code>day1.py</code> file</td><td>Live setup</td></tr>
+    <tr><td>20–30 min</td><td><code>print()</code> + Comments</td><td>Live coding</td></tr>
+    <tr><td>30–45 min</td><td>Variables + Data Types</td><td>Board + Code</td></tr>
+    <tr><td>45–60 min</td><td><code>input()</code> + Type Conversion</td><td>Live coding</td></tr>
+    <tr><td>60–70 min</td><td>Arithmetic Operators</td><td>Board + Code</td></tr>
+    <tr><td>70–85 min</td><td>Practical Programs + Test</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Programming kya hai? 🤖</h3>
+    <div class="speak">"Socho tumhare paas ek robot hai. Wo sirf wahi karega jo tum usse bologe — lekin uski language mein bolna padega. Computer bhi bilkul aisa hai. Usse kaam karwane ke liye <b>step-by-step instructions</b> dene padte hain. Instructions likhne ka process hi <b>programming</b> hai."</div>
+    <p><b>Chai banane ka example do:</b> 1) Paani uthao → 2) Gas on karo → 3) Paani garam hone tak wait karo → 4) Chai patti daalo.</p>
+    <p>👉 Computer ko bhi har chhota step batana padta hai. Computer <b>khud se kuch nahi sochta</b> — ye line zaroor bolna.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Python kya hai? 🐍</h3>
+    <div class="speak">"Jaise India mein log Hindi se baat karte hain, waise hum computer se Python se baat karte hain. Python ek language hai — aur duniya ki sabse aasan languages mein se ek."</div>
+    <p><b>High-level ka matlab:</b> Human jaisi (English jaisi) language — machine ki complicated details Python khud handle karta hai.</p>
+    <p><b>Where is Python used?</b> AI, ML, Data Science, Web Development (YouTube/Instagram ke peeche bhi Python hai), Automation, Games, Cybersecurity.</p>
+    <p><b>Poochne wala question:</b> Python ka use AI mein kyu hota hai?<br>
+    <b style="color:var(--green)">Answer:</b> Python has powerful libraries like NumPy, Pandas, TensorFlow and PyTorch that make AI and data processing easier.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Setup ⚙️</h3>
+    <ul>
+      <li>Python installed nahi hai → <b>python.org</b> se install karo</li>
+      <li>Editor → <b>Visual Studio Code</b></li>
+      <li>Nayi file banao: <code>day1.py</code> → <b>Python file ka extension .py hota hai</b></li>
+    </ul>
+    <div class="warn">⚠️ Windows pe install karte waqt <b>"Add Python to PATH"</b> checkbox zaroor tick karwana.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: print() — Speaker Analogy 🔊</h3>
+    <div class="speak">"print() ek speaker hai. Jo bhi doge, screen pe bol dega."</div>
+    <ul>
+      <li>Text <b>quotes mein</b> kyu? → "Kyunki Python ko batana padta hai ki ye ek <b>message</b> hai, koi variable nahi."</li>
+      <li><b>Case-sensitive</b> hai → <code>print</code> ✔️, <code>Print</code> ❌ (live demo karo error dikhake)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Variables — Dabba Analogy 📦</h3>
+    <div class="speak">"Variable ek <b>labelled dabba</b> hai jisme hum data rakhte hain. Jaise school bag mein ek pocket pencil ke liye, ek tiffin ke liye — waise memory mein alag-alag jagah alag-alag data ke liye."</div>
+    <p><b>Zaroori demo karo</b> — value badalna:</p>
+    <pre class="src">age = 20
+print(age)   # 20
+age = 21
+print(age)   # 21</pre>
+    <div class="speak">"Dabba wahi hai, andar ka saman badal gaya." ← Ye demo student ko yaad rahega.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: input() — Sawaal Poochna ❓</h3>
+    <div class="speak">"print() se computer bolta hai. input() se computer <b>sawal poochta hai</b>. Jaise teacher question poochti hain aur student jawab deti hai — waise program user se data mangta hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Type Conversion — Aaj ka WOW moment 🤯</h3>
+    <p>Ye khud mat batao, student se karwao:</p>
+    <pre class="src">a = input("Enter first number: ")
+b = input("Enter second number: ")
+print(a + b)</pre>
+    <p>Input <code>10</code> aur <code>20</code> do → Output: <b>1020</b> 😱 Phir poocho: "Maine to 10 + 20 karwaya tha, 30 kyu nahi aaya?"</p>
+    <div class="speak">"input() se jo bhi aata hai, wo <b>string (text)</b> hota hai. "10" aur 10 same nahi hain. Do text jodne pe wo <b>juda (concatenate)</b> hote hain. Number banana hai toh int() se <b>convert</b> karna padega — jaise dollar ko rupee mein badalte hain."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 8: Operators — Daily life se</h3>
+    <ul>
+      <li><code>+</code> jodna, <code>-</code> ghatana, <code>*</code> guna, <code>/</code> bhaag</li>
+      <li><code>//</code> → "<b>poore poore kitne baar gaya?</b>" (quotient)</li>
+      <li><code>%</code> → "<b>bacha hua hissa kya hai?</b>" (remainder)</li>
+      <li><code>**</code> → power</li>
+    </ul>
+    <div class="tip">🍬 <b>Board example:</b> 10 toffee, 3 bachche. Har bachche ko <b>10 // 3 = 3</b> toffees milti hain, aur <b>10 % 3 = 1</b> toffee bach jati hai.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Programming:</b> The process of giving instructions to a computer to perform a particular task.</li>
+      <li><b>Python:</b> A high-level, interpreted, general-purpose programming language.</li>
+      <li><b>Variable:</b> A named memory location used to store data.</li>
+      <li><b>Data Type:</b> The type of data that a variable can store.</li>
+      <li><b>Comment:</b> A line in code which the Python interpreter ignores, used to explain code.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Variable Naming Rules (5 Rules)</h3>
+    <ol>
+      <li>Variable name <b>letter ya underscore</b> se start hona chahiye</li>
+      <li><b>Number se start nahi</b> kar sakte</li>
+      <li><b>Spaces allowed nahi</b> hain</li>
+      <li><b>Special characters allowed nahi</b> hain (except <code>_</code>)</li>
+      <li><b>Python keywords</b> variable name nahi ban sakte (<code>if</code>, <code>for</code>, <code>print</code>, etc.)</li>
+    </ol>
+    <p>✅ Valid: <code>name</code>, <code>student_age</code>, <code>_age</code> &nbsp;&nbsp; ❌ Invalid: <code>2name</code>, <code>student age</code>, <code>my-name</code></p>
+  </div>
+
+  <div class="card">
+    <h3>C. Data Types Table</h3>
+    <table>
+      <tr><th>Data Type</th><th>Meaning</th><th>Example</th></tr>
+      <tr><td><code>int</code></td><td>Integer numbers</td><td><code>10</code>, <code>20</code></td></tr>
+      <tr><td><code>float</code></td><td>Decimal numbers</td><td><code>10.5</code></td></tr>
+      <tr><td><code>str</code></td><td>Text</td><td><code>"Hello"</code></td></tr>
+      <tr><td><code>bool</code></td><td>True or False</td><td><code>True</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Operators Table</h3>
+    <table>
+      <tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Output</th></tr>
+      <tr><td><code>+</code></td><td>Addition</td><td><code>10 + 5</code></td><td><code>15</code></td></tr>
+      <tr><td><code>-</code></td><td>Subtraction</td><td><code>10 - 5</code></td><td><code>5</code></td></tr>
+      <tr><td><code>*</code></td><td>Multiplication</td><td><code>10 * 5</code></td><td><code>50</code></td></tr>
+      <tr><td><code>/</code></td><td>Division</td><td><code>10 / 5</code></td><td><code>2.0</code></td></tr>
+      <tr><td><code>//</code></td><td>Floor Division</td><td><code>10 // 3</code></td><td><code>3</code></td></tr>
+      <tr><td><code>%</code></td><td>Modulus</td><td><code>10 % 3</code></td><td><code>1</code></td></tr>
+      <tr><td><code>**</code></td><td>Power</td><td><code>2 ** 3</code></td><td><code>8</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>E. Type Conversion Table + Important Syntax</h3>
+    <table>
+      <tr><th>Function</th><th>Work</th></tr>
+      <tr><td><code>int()</code></td><td>Converts into integer</td></tr>
+      <tr><td><code>float()</code></td><td>Converts into decimal</td></tr>
+      <tr><td><code>str()</code></td><td>Converts into string</td></tr>
+      <tr><td><code>bool()</code></td><td>Converts into boolean</td></tr>
+    </table>
+    <pre class="src">print("message")              # output dikhata hai
+name = input("question: ")    # user se input leta hai (string)
+int(x), float(x), str(x)      # type conversion</pre>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – First Program</h3>
+    <pre class="src">print("Hello World")</pre>
+    <div class="out">Hello World</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – print() variations</h3>
+    <pre class="src">print("My Name is Rahul")
+print(100)
+print(10 + 20)
+print("Python", "Programming")</pre>
+    <div class="out">My Name is Rahul<br>100<br>30<br>Python Programming</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Case Sensitivity Error (jaan boojh ke karwao)</h3>
+    <pre class="src">Print("Hello")   # ❌ NameError</pre>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Comment</h3>
+    <pre class="src"># This is a comment
+print("Hello")</pre>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Variables</h3>
+    <pre class="src">name = "Rahul"
+age = 20
+marks = 85.5
+print(name)
+print(age)
+print(marks)</pre>
+    <div class="out">Rahul<br>20<br>85.5</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – type() function</h3>
+    <pre class="src">name = "Rahul"
+age = 20
+height = 5.8
+is_student = True
+print(type(name))       # &lt;class 'str'&gt;
+print(type(age))        # &lt;class 'int'&gt;
+print(type(height))     # &lt;class 'float'&gt;
+print(type(is_student)) # &lt;class 'bool'&gt;</pre>
+  </div>
+
+  <div class="card"><h3>Demo 7 – input()</h3>
+    <pre class="src">name = input("Enter your name: ")
+print("Hello", name)</pre>
+  </div>
+
+  <div class="card"><h3>Demo 8 – String Concatenation Problem (wow moment) 🤯</h3>
+    <pre class="src">a = input("Enter first number: ")
+b = input("Enter second number: ")
+print(a + b)    # 10, 20 → 1020 ❌</pre>
+  </div>
+
+  <div class="card"><h3>Demo 9 – Fix with int()</h3>
+    <pre class="src">a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+print(a + b)    # 30 ✅</pre>
+  </div>
+
+  <div class="card"><h3>Demo 10 – All Operators</h3>
+    <pre class="src">a = 10
+b = 3
+print(a + b)   # 13
+print(a - b)   # 7
+print(a * b)   # 30
+print(a / b)   # 3.333...
+print(a // b)  # 3
+print(a % b)   # 1
+print(a ** b)  # 1000</pre>
+  </div>
+
+  <div class="card"><h3>Program 1: Personal Information</h3>
+    <pre class="src">name = input("Enter your name: ")
+age = input("Enter your age: ")
+city = input("Enter your city: ")
+print("Name:", name)
+print("Age:", age)
+print("City:", city)</pre>
+  </div>
+
+  <div class="card"><h3>Program 2: Addition of Two Numbers</h3>
+    <pre class="src">a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+sum = a + b
+print("Addition:", sum)</pre>
+  </div>
+
+  <div class="card"><h3>Program 3: Area of Rectangle</h3>
+    <pre class="src">length = float(input("Enter length: "))
+breadth = float(input("Enter breadth: "))
+area = length * breadth
+print("Area:", area)</pre>
+  </div>
+
+  <div class="card"><h3>Program 4: Simple Calculator</h3>
+    <pre class="src">a = float(input("Enter first number: "))
+b = float(input("Enter second number: "))
+print("Addition:", a + b)
+print("Subtraction:", a - b)
+print("Multiplication:", a * b)
+print("Division:", a / b)</pre>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Python case-sensitive hai? Proof kya hai?</td><td>Haan — <code>print</code> chalta hai, <code>Print</code> error deta hai</td></tr>
+      <tr><td>2</td><td>"10" aur 10 mein kya difference hai?</td><td>Pehla string hai, dusra integer</td></tr>
+      <tr><td>3</td><td>input() se aayi value ka type kya hota hai?</td><td>Hamesha <code>str</code> (string)</td></tr>
+      <tr><td>4</td><td>// aur / mein kya difference?</td><td>/ decimal division deta hai, // poora hissa (floor)</td></tr>
+      <tr><td>5</td><td>% ka use kya hai?</td><td>Remainder (bache hue hisse) nikalne ke liye</td></tr>
+      <tr><td>6</td><td>2name = "Rahul" kyu galat hai?</td><td>Variable number se start nahi ho sakta</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>print("5" + "5")</code></td><td><code>55</code></td></tr>
+      <tr><td><code>print(10 / 2)</code></td><td><code>5.0</code></td></tr>
+      <tr><td><code>print(2 ** 3)</code></td><td><code>8</code></td></tr>
+      <tr><td><code>x = 5</code> → <code>print("x")</code></td><td><code>x</code> (quotes ho toh variable ki value nahi!)</td></tr>
+      <tr><td><code>name = "Rahul"</code> → <code>print("Hello", name)</code></td><td><code>Hello Rahul</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>Print("Hello")</code></td><td>Capital P → <code>print</code> hona chahiye</td></tr>
+      <tr><td><code>2name = "Rahul"</code></td><td>Number se start nahi kar sakte</td></tr>
+      <tr><td><code>print("Hello)</code></td><td>Closing quote missing</td></tr>
+      <tr><td><code>age = input(...)</code> → <code>print(age + 1)</code></td><td>string + int → TypeError. Fix: <code>age = int(input(...))</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 1 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is Python?</td><td>Python is a high-level, interpreted, general-purpose programming language.</td></tr>
+      <tr><td>2</td><td>What is programming?</td><td>The process of giving instructions to a computer to perform a particular task.</td></tr>
+      <tr><td>3</td><td>What is a variable?</td><td>A named memory location used to store data.</td></tr>
+      <tr><td>4</td><td>Explain four basic data types.</td><td><code>int</code> (whole numbers like 10), <code>float</code> (decimals like 10.5), <code>str</code> (text like "Hello"), <code>bool</code> (True/False).</td></tr>
+      <tr><td>5</td><td>What is the use of print()?</td><td>It displays output on the screen.</td></tr>
+      <tr><td>6</td><td>What is the use of input()?</td><td>It takes input from the user; it always returns a string.</td></tr>
+      <tr><td>7</td><td>What is type conversion?</td><td>Converting one data type into another using int(), float(), str().</td></tr>
+      <tr><td>8</td><td>Why is Python called high-level?</td><td>Because its syntax is English-like and human-readable; it hides machine-level details.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: Name, age, college
+name = input("Enter name: ")
+age = int(input("Enter age: "))
+college = input("Enter college: ")
+print("Name:", name)
+print("Age:", age)
+print("College:", college)
+
+# Q2: Sum of two numbers
+a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+print("Sum:", a + b)
+
+# Q3: Rectangle area
+length = float(input("Enter length: "))
+width = float(input("Enter width: "))
+print("Area:", length * width)
+
+# Q4: Square of a number
+n = int(input("Enter number: "))
+print(n ** 2)
+
+# Q5: Average of three numbers
+a = float(input("Enter first number: "))
+b = float(input("Enter second number: "))
+c = float(input("Enter third number: "))
+print("Average:", (a + b + c) / 3)</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Write a Python program to calculate the <b>area of a circle</b>.</li>
+      <li>Write a program to convert <b>Celsius into Fahrenheit</b>.</li>
+      <li>Write a program to calculate <b>simple interest</b>.</li>
+      <li>Write a program to <b>swap two variables</b>.</li>
+      <li>Write a program to calculate <b>total marks and percentage of five subjects</b>.</li>
+      <li><b>Bonus:</b> User se name aur birth year input lo aur <b>approximate age</b> calculate karo.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Area of circle
+r = float(input("Enter radius: "))
+area = 3.14 * r ** 2
+print("Area of circle:", area)
+
+# 2. Celsius to Fahrenheit
+c = float(input("Enter temperature in Celsius: "))
+f = (c * 9/5) + 32
+print("Fahrenheit:", f)
+
+# 3. Simple interest
+p = float(input("Enter principal: "))
+r = float(input("Enter rate: "))
+t = float(input("Enter time (years): "))
+si = (p * r * t) / 100
+print("Simple Interest:", si)
+
+# 4. Swap two variables (dono tarike)
+a = 10
+b = 20
+a, b = b, a        # Python way
+print("a =", a, "b =", b)
+# ya temp variable se:
+# temp = a; a = b; b = temp
+
+# 5. Total marks & percentage
+m1 = float(input("Marks in subject 1: "))
+m2 = float(input("Marks in subject 2: "))
+m3 = float(input("Marks in subject 3: "))
+m4 = float(input("Marks in subject 4: "))
+m5 = float(input("Marks in subject 5: "))
+total = m1 + m2 + m3 + m4 + m5
+percentage = total / 5
+print("Total:", total)
+print("Percentage:", percentage)
+
+# Bonus: Approximate age
+name = input("Enter your name: ")
+birth_year = int(input("Enter your birth year: "))
+age = 2026 - birth_year
+print(name, ", your age is approximately", age, "years")</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Introduction to Programming</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Introduction to Python</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Python Setup</span></label>
+    <label><input type="checkbox" data-id="c4"><span>print() Function</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Comments</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Variables</span></label>
+    <label><input type="checkbox" data-id="c7"><span>Data Types</span></label>
+    <label><input type="checkbox" data-id="c8"><span>input() Function</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Type Conversion</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Arithmetic Operators</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Practical Programs</span></label>
+    <label><input type="checkbox" data-id="c12"><span>Student Test</span></label>
+    <label><input type="checkbox" data-id="c13"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Har concept ke baad "kya hoga agar..." poocho — jaise "agar variable ka naam age ki jagah Age likha toh?"</div>
+  <div class="tip"><b>2.</b> 1020 wala demo khud student se karwao — wo khud confused hoga, phir solution do. Ye memory mein sabse zyada time tikta hai.</div>
+  <div class="tip"><b>3.</b> Error jaan boojh ke dikhao — beginners ko errors se darr lagta hai. Error se kuch nahi bigadta, error padhna seekhna hai.</div>
+  <div class="tip"><b>4.</b> Student se code explain karwao, sirf likhwana nahi — "ye line kya kar rahi hai" ka jawab na de paye toh concept clear nahi.</div>
+  <div class="tip"><b>5.</b> Operator table mein / ka output <b>2.0</b> aata hai, 2 nahi — ye exam mein kaam aayegi.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="../../index.html"><span class="dir">← BACK</span>🏠 Home / Roadmap</a>
+    <a href="day2.html"><span class="dir">NEXT →</span>Day 2: Conditional Statements</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 1 of 45 • Kal "Bro Python Day 2" bolna 🔥</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d1-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

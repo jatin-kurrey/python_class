@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 41 — GUI with Tkinter  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day41.html">Day 41</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 41 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 41</div>
+    <h1>GUI with Tkinter 🖱️</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 25 min</span>
+      <span class="chip">🧑‍💻 Level: Functions wale bachhe</span>
+      <span class="chip">🎯 Mini Calculator App (step-by-step)</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#program">🚀 Main Program</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>GUI vs CLI — windows kyu mazedaar hain</td><td>Discussion</td></tr>
+    <tr><td>10–20 min</td><td>Pehli Tk window (Tk, title, mainloop)</td><td>Live coding</td></tr>
+    <tr><td>20–35 min</td><td>Label + Button + Entry, pack()</td><td>Live coding</td></tr>
+    <tr><td>35–50 min</td><td>grid() layout + pack vs grid</td><td>Board + Code</td></tr>
+    <tr><td>50–65 min</td><td>Events: command, bind, messagebox</td><td>Live coding</td></tr>
+    <tr><td>65–85 min</td><td>Program: Mini Calculator step-by-step</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: GUI kya hai? 🖱️</h3>
+    <div class="speak">"Aaj tak tumne black screen (terminal) pe program chalaya — isko <b>CLI</b> bolte hain. Aaj hum <b>GUI</b> banayenge — Graphical User Interface: button, text box, window. Jaise WhatsApp kholte hi window aati hai, waisa hi tumhara app khulega. <b>Tkinter Python ke andar built-in hai — pip install ki zaroorat nahi!</b>"</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Window ka Jeevan — Rasoi Analogy 🍲</h3>
+    <div class="speak">"GUI program ek rasoi hai. <code>Tk()</code> = rasoi khadi karna (window). <code>Label/Button/Entry</code> = chulha, bartan, ingredients rakha. <code>pack()/grid()</code> = sab cheezein shelf pe kahan rakhni hai. <code>mainloop()</code> = gas on — ab tak khana taiyaar hota rahega jab tak band na karo. <b>mainloop bhoole toh window turant band ho jayegi!</b>"</div>
+    <pre class="src">import tkinter as tk
+
+root = tk.Tk()
+root.title("Mera Pehla App")
+root.geometry("300x200")   # width x height
+root.mainloop()            # hamesha last line!</pre>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Widgets — Window ke Khiladi 🧩</h3>
+    <div class="speak">"Widget matlab window ka har chhota piece. <b>Label</b> = likha hua text (jaise wall pe board). <b>Entry</b> = khaali dabba jisme user type kare. <b>Button</b> = dabaane wala switch. Har widget pehle banao, phir pack/grid se window pe chipkao — dono step zaroori hain."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Events — Button Dabaane Pe Kya Ho? 🔔</h3>
+    <div class="speak">"Event matlab 'kuch hua!'. Button pe click, Enter dabana, mouse hilana — sab events. Tum Python se kehte ho: <b>ye event hua toh ye function chalao</b>. Button ke saath <code>command=</code>, keyboard ke liye <code>bind()</code>."</div>
+    <div class="warn">⚠️ Sabse common galti: <code>command=calculate()</code> likhna (brackets ke saath) — function turant chal jayega aur button khaali rahega! Brackets <b>nahi</b> likhne hain: <code>command=calculate</code></div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>GUI:</b> Graphical User Interface — window, buttons, text boxes wala interface.</li>
+      <li><b>Widget:</b> GUI ka koi bhi element (Label, Button, Entry...).</li>
+      <li><b>Event:</b> User ki koi action (click, key press) jispe program react kare.</li>
+      <li><b>mainloop:</b> Loop jo window ko chalu rakhta hai aur events sunta rehta hai.</li>
+      <li><b>pack/grid:</b> Layout managers — widgets ko window mein kahan rakhna hai.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Widgets Cheatsheet</h3>
+    <table>
+      <tr><th>Widget</th><th>Kaam</th><th>Example</th></tr>
+      <tr><td><code>tk.Label</code></td><td>Text dikhana</td><td><code>tk.Label(root, text="Hello")</code></td></tr>
+      <tr><td><code>tk.Entry</code></td><td>User se ek line input</td><td><code>tk.Entry(root)</code> → <code>.get()</code></td></tr>
+      <tr><td><code>tk.Button</code></td><td>Clickable button</td><td><code>tk.Button(root, text="Go", command=f)</code></td></tr>
+      <tr><td><code>tk.OptionMenu</code></td><td>Dropdown list</td><td><code>tk.OptionMenu(root, var, "+", "-")</code></td></tr>
+      <tr><td><code>messagebox</code></td><td>Pop-up window</td><td><code>messagebox.showinfo("Hi", "Hello")</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. pack vs grid + Events</h3>
+    <table>
+      <tr><th>Layout</th><th>Kaise rakhta hai</th><th>Kab use kare</th></tr>
+      <tr><td><code>.pack()</code></td><td>Ek ke neeche ek (top→bottom)</td><td>Simple apps</td></tr>
+      <tr><td><code>.grid()</code></td><td>Row/column wale table mein</td><td>Calculator jaisa layout</td></tr>
+    </table>
+    <pre class="src">btn.pack(pady=5)                      # upar-neeche gap ke saath
+lbl.grid(row=0, column=0)             # 0,0 wale khaane mein
+btn.bind("&lt;Return&gt;", function_name)   # Enter dabaane pe chalega
+# ⚠️ bind mein function ke PEECHE brackets nahi aate (event pass hota hai)</pre>
+    <div class="tip">🍬 <code>.get()</code> se Entry ka text milta hai (string!) — number chahiye toh <code>float(entry.get())</code> — Day 1 wala conversion yad hai na!</div>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Koi install nahi — tkinter built-in hai! (Mac/Linux pe kabhi-kabhi <code>python3-tk</code> extra chahiye hota hai)</p>
+
+  <div class="card"><h3>Demo 1 – Pehli Window</h3>
+    <pre class="src">import tkinter as tk
+
+root = tk.Tk()
+root.title("PyHero App")
+root.geometry("300x180")
+root.mainloop()</pre>
+    <div class="out">(300x180 ki khaali window khulti hai, title "PyHero App")</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Label + Button + pack</h3>
+    <pre class="src">import tkinter as tk
+
+def hello():
+    print("Button daba diya!")
+
+root = tk.Tk()
+root.title("Demo 2")
+
+tk.Label(root, text="Namaste! 🙏", font=("Arial", 14)).pack(pady=10)
+tk.Button(root, text="Dabao mujhe", command=hello).pack()
+
+root.mainloop()</pre>
+    <div class="out">(Window + button. Click pe terminal mein)<br>Button daba diya!</div>
+    <div class="tip">🍬 Ye line zaroor dikhao: <code>command=hello</code> — bina brackets! Brackets lagane par function ek baar turant chal jata hai aur button kaam nahi karta.</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Entry se input lena</h3>
+    <pre class="src">import tkinter as tk
+from tkinter import messagebox
+
+def greet():
+    name = entry.get()
+    if name == "":
+        messagebox.showwarning("Khaali hai!", "Pehle naam likho!")
+    else:
+        messagebox.showinfo("Welcome", f"Namaste, {name}! 🎉")
+
+root = tk.Tk()
+root.title("Naam Bolo")
+
+entry = tk.Entry(root)
+entry.pack(pady=8)
+tk.Button(root, text="Greet karo", command=greet).pack()
+
+root.mainloop()</pre>
+    <div class="out">(Entry mein "Rahul" likh ke button dabaya → pop-up)<br>Namaste, Rahul! 🎉</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – grid() + bind() events</h3>
+    <pre class="src">import tkinter as tk
+
+def on_enter(event):          # bind wale function ko event milta hai
+    print("Enter daba diya, value =", entry.get())
+
+root = tk.Tk()
+root.title("Grid Demo")
+
+tk.Label(root, text="Naam:").grid(row=0, column=0, padx=5, pady=5)
+entry = tk.Entry(root)
+entry.grid(row=0, column=1)
+
+entry.bind("&lt;Return&gt;", on_enter)   # Enter key ka event
+root.mainloop()</pre>
+    <div class="out">(Entry mein kuch likh ke Enter → terminal mein)<br>Enter daba diya, value = Priya</div>
+  </div>
+
+  <!-- 5. MAIN PROGRAM -->
+  <h2 class="sec" id="program">5️⃣ Main Program: Mini Calculator (Step-by-Step) 🚀</h2>
+
+  <div class="card">
+    <h3>Step 1 — Window + do Entry + result Label</h3>
+    <pre class="src">import tkinter as tk
+
+root = tk.Tk()
+root.title("Mini Calculator")
+root.geometry("320x260")
+
+tk.Label(root, text="Pehla number:").pack()
+entry1 = tk.Entry(root)
+entry1.pack()
+
+tk.Label(root, text="Dusra number:").pack()
+entry2 = tk.Entry(root)
+entry2.pack()
+
+label_result = tk.Label(root, text="Answer: -", font=("Arial", 13, "bold"))
+label_result.pack(pady=10)
+
+root.mainloop()</pre>
+  </div>
+
+  <div class="card">
+    <h3>Step 2 — Calculate function + Button + dropdown</h3>
+    <pre class="src">import tkinter as tk
+from tkinter import messagebox
+
+def calculate():
+    try:
+        a = float(entry1.get())
+        b = float(entry2.get())
+        op = op_var.get()
+        if op == "+":
+            result = a + b
+        elif op == "-":
+            result = a - b
+        elif op == "*":
+            result = a * b
+        else:
+            if b == 0:
+                messagebox.showwarning("Ruk ja!", "Zero se divide nahi hota!")
+                return
+            result = a / b
+        label_result.config(text=f"Answer: {result}")
+    except ValueError:
+        messagebox.showerror("Error", "Sirf numbers likho!")
+
+root = tk.Tk()
+root.title("Mini Calculator")
+root.geometry("320x280")
+
+tk.Label(root, text="Pehla number:").pack()
+entry1 = tk.Entry(root)
+entry1.pack()
+
+tk.Label(root, text="Dusra number:").pack()
+entry2 = tk.Entry(root)
+entry2.pack()
+
+op_var = tk.StringVar(value="+")
+tk.OptionMenu(root, op_var, "+", "-", "*", "/").pack(pady=6)
+
+tk.Button(root, text="Calculate", command=calculate).pack(pady=6)
+
+label_result = tk.Label(root, text="Answer: -", font=("Arial", 13, "bold"))
+label_result.pack(pady=10)
+
+root.mainloop()</pre>
+    <div class="out">(12 aur 3 likha, op "/" chuna, Calculate dabaya → label badal gaya)<br>Answer: 4.0</div>
+    <div class="tip">🍬 Step 3 (ghar pe): Enter key bhi chala le — <code>root.bind("&lt;Return&gt;", lambda event: calculate())</code> — bind wale function ko event aata hai, isliye lambda se wrap karte hain.</div>
+  </div>
+
+  <!-- 6. QUESTIONS -->
+  <h2 class="sec" id="questions">6️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Concept Check (jawab ke saath)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>GUI aur CLI mein kya fark?</td><td>GUI = window/buttons; CLI = terminal mein text ke through</td></tr>
+      <tr><td>2</td><td>mainloop() kya karta hai?</td><td>Window ko chalu rakhta hai aur events ko sunta rehta hai — last line hota hai</td></tr>
+      <tr><td>3</td><td><code>command=hello</code> vs <code>command=hello()</code>?</td><td>Bina brackets = click pe chalega; brackets ke saath = abhi turant chal gaya, button khaali</td></tr>
+      <tr><td>4</td><td>Entry se value kaise nikalte hain?</td><td><code>entry.get()</code> — hamesha string milti hai, convert karo</td></tr>
+      <tr><td>5</td><td>pack vs grid?</td><td>pack ek ke neeche ek; grid row/column table mein</td></tr>
+      <tr><td>6</td><td>bind() aur command mein fark?</td><td>command button ke liye; bind kisi bhi event (key, mouse) ke liye, aur function ko event argument milta hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:52%">Code</th><th>Answer</th></tr>
+      <tr><td><code>root.mainloop()</code> nahi likha</td><td>Window turant band / dikh hi nahi rahi</td></tr>
+      <tr><td>Entry khaali hai, <code>float(entry.get())</code> chalaya</td><td><code>ValueError</code> — isliye try/except + messagebox</td></tr>
+      <tr><td><code>tk.Label(root, "Hi")</code> (bina text=)</td><td>Error / galat jagah argument — <code>text="Hi"</code> likho</td></tr>
+      <tr><td><code>messagebox.showinfo("a", "b")</code></td><td>Pop-up: title "a", message "b"</td></tr>
+      <tr><td>Ek widget pe <code>pack()</code> bhi nahi kiya</td><td>Widget bana par window pe <b>dikhega nahi</b></td></tr>
+    </table>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Calculator mein <b>% (percentage)</b> aur <b>** (power)</b> operations jodo.</li>
+      <li>Ek <b>"Namaskar App"</b> banao: naam + city Entry lo, button pe pop-up mein "Namaste, Rahul from Jaipur!" dikhao.</li>
+      <li>Counter app: ek Label aur do buttons — "+" se number badhe, "−" se ghatne lage.</li>
+      <li>Calculator mein <b>history Label</b> jodo jo pichla calculation dikhae ("12 / 3 = 4.0").</li>
+      <li><b>Bonus:</b> grid() se asli calculator layout banao — 3x3 buttons (1–9) wala.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference)</h3>
+    <pre class="src"># 1. Extra operations (calculate ke elif chain mein jodo)
+elif op == "%":
+    result = a % b
+elif op == "**":
+    result = a ** 2
+
+# 2. Namaskar App
+def namaskar():
+    messagebox.showinfo("Namaskar",
+        f"Namaste, {e1.get()} from {e2.get()}!")
+tk.Button(root, text="Bhejo", command=namaskar).pack()
+
+# 3. Counter
+count = 0
+def up():
+    global count
+    count += 1
+    lbl.config(text=str(count))
+def down():
+    global count
+    count -= 1
+    lbl.config(text=str(count))
+tk.Button(root, text="+", command=up).pack()
+lbl = tk.Label(root, text="0", font=("Arial", 16))
+lbl.pack()
+tk.Button(root, text="-", command=down).pack()
+
+# 4. History label
+history_lbl = tk.Label(root, text="")
+history_lbl.pack()
+# calculate() ke andar result dikhane se pehle:
+history_lbl.config(text=f"{a} {op} {b} = {result}")
+
+# 5. Bonus: grid buttons ( skeleton )
+for i in range(3):
+    for j in range(3):
+        tk.Button(root, text=str(i * 3 + j + 1), width=5)\
+          .grid(row=i, column=j)</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>GUI vs CLI</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Pehli Tk window + mainloop</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Label, Button, Entry</span></label>
+    <label><input type="checkbox" data-id="c4"><span>pack() aur grid()</span></label>
+    <label><input type="checkbox" data-id="c5"><span>command= (bina brackets!) 🔑</span></label>
+    <label><input type="checkbox" data-id="c6"><span>bind() events</span></label>
+    <label><input type="checkbox" data-id="c7"><span>messagebox popups</span></label>
+    <label><input type="checkbox" data-id="c8"><span>try/except se input validation</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Program: Mini Calculator</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Concept Check Questions</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> <code>command=hello()</code> wali galti har class mein hoti hai — jaan boojh ke karwao, button dabao, kuch na ho, phir fix karwao. Ye aaj ka sabse bada lesson hai.</div>
+  <div class="tip"><b>2.</b> Calculator ko step-by-step hi banwao — pehle window, phir entry, phir button. Poora code ek saath copy karne se seekh nahi hoti.</div>
+  <div class="tip"><b>3.</b> Entry mein "abc" likhwa ke ValueError dikhao — GUI mein bhi error handling wahi hoti hai jo terminal mein seekhi thi.</div>
+  <div class="tip"><b>4.</b> grid() samjhane ke liye copy pe 2x3 table banao — row, column likh ke dikhao, students ko coordinates turant samajh aayenge.</div>
+  <div class="tip"><b>5.</b> Day 40 se jodo: ab tumhare paas GUI (aaj) + database (kal) dono hai — dono jod ke asli app banane ko ready ho. Isko agle week ka teaser bol do!</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day40.html"><span class="dir">← PREV</span>Day 40: Databases with sqlite3</a>
+    <a href="day42.html"><span class="dir">NEXT →</span>Day 42: Automation — os, shutil &amp; openpyxl</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 41 of 45 • GUI wali feeling alag hai na? 🔥</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d41-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 56 — Memory Management, Garbage Collection aur mutability internals | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day56.html">Day 56</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 56 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 56</div>
+    <h1>Memory Management, Garbage Collection aur mutability internals 🧠</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🧑‍💻 Advanced (Phase 11 start)</span>
+      <span class="chip">🎯 id(), refcounting, gc, mutable defaults</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Python memory model — sab kuch object hai</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Variables = labels, <code>id()</code> aur <code>is</code></td><td>Live coding</td></tr>
+    <tr><td>25–40 min</td><td>Reference counting + <code>sys.getrefcount()</code></td><td>Board + Code</td></tr>
+    <tr><td>40–55 min</td><td>Garbage collection + circular references</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td>Mutability internals — aliasing, copies, deepcopy</td><td>Live coding</td></tr>
+    <tr><td>70–85 min</td><td>Mutable default argument bug + practice</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Python mein memory kaun sambhalta hai? 🧠</h3>
+    <div class="speak">"C aur C++ mein programmer khud memory maangta hai (malloc) aur khud wapas deta hai (free). Bhool gaya toh memory leak. Python mein ek manager hai jo ye sab khud karta hai — tum sirf business logic socho, memory Python dekh lega. Aaj hum us manager ke andar jhaankenge."</div>
+    <p><b>Key point:</b> Python mein har value — int, string, list, function — ek <b>object</b> hai, aur har object memory mein ek jagah rakha jata hai. Wo jagah ka address <code>id()</code> se dekh sakte ho.</p>
+    <p>👉 Ye day interview prep ke liye gold hai — "How does Python manage memory?" ek classic question hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Variables dabbe nahi, label hain 🏷️</h3>
+    <div class="speak">"Day 1 pe maine tumhe variable ko 'dabba' bola tha. Aaj sach batata hoon: Python mein variable dabba nahi, <b>nametag</b> hai. Memory mein object banta hai, aur naam us object pe chipka diya jata hai. Ek object pe do nametag bhi chipak sakte hain — bilkul ek laptop pe do stickers."</div>
+    <p><b>Iska matlab:</b> <code>b = a</code> karne se copy nahi banti — <b>usi object pe dusra label</b> lagta hai. Isko <b>aliasing</b> kehte hain.</p>
+    <p>👉 <code>is</code> operator poochta hai: "kya dono naam <b>ek hi object</b> pe lage hain?" aur <code>==</code> poochta hai: "kya dono ke andar ka data <b>barabar</b> hai?"</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Reference counting — object kab tak zinda hai? 🔢</h3>
+    <div class="speak">"Har object ke saath Python ek counter rakhta hai — <b>kitne naam usse point kar rahe hain</b>. Jaise hostel room ka register: jitne log room mein hain, utne entries. Jab aakhri banda bhi nikal jata hai (refcount zero), room khali karke saaf kar deta hai — object destroy."</div>
+    <ul>
+      <li><code>x = [1, 2, 3]</code> → list ka refcount 1 (sirf <code>x</code>)</li>
+      <li><code>y = x</code> → refcount 2 (ab <code>x</code> aur <code>y</code> dono)</li>
+      <li><code>del y</code> → refcount wapas 1</li>
+    </ul>
+    <p>👉 <code>del</code> object ko delete nahi karta — sirf <b>naam hata</b> deta hai. Object tab jata hai jab uska aakhri reference chala jaye.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Garbage collection — refcount ka blind spot ♻️</h3>
+    <div class="speak">"Refcount perfect lagta hai na? Ek problem hai: do objects <b>ek dusre ko pakde</b> hue hain toh dono ke refcount kabhi zero nahi honge, chahe duniya ka koi bhi unhe use na kare. Jaise do log ek dusre ka haath pakad ke swimming pool mein doobe hue hain — bahar se koi unhe jaanta hi nahi, par count 1-1 chal raha hai. Isko <b>circular reference</b> kehte hain."</div>
+    <p><b>Solution:</b> Python ka <code>gc</code> (garbage collector) module time-time ye "orphan cycles" dhoondhta hai aur saaf karta hai. <code>gc.collect()</code> manually bhi chala sakte ho.</p>
+    <div class="tip">💡 Real apps mein refcount se 90%+ objects turant saaf ho jate hain; gc sirf cycles ke liye hai. Isliye Python ka memory usage predictable hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Mutability internals — kaun badalta hai, kaun nahi? 🔀</h3>
+    <div class="speak">"Mutable object = jiska andar ka content badal sakta hai (list, dict, set). Immutable = jo ek baar bana toh fix (int, str, tuple). Ab danger point: agar do naam ek hi mutable object pe lage hain, toh ek naam se badla kiya toh <b>dono ko dikhega</b> — kyunki object toh ek hi hai!"</div>
+    <p><b>Copy ke levels:</b></p>
+    <ul>
+      <li><code>b = a</code> → koi copy nahi, sirf naya label (fastest, dangerous)</li>
+      <li><code>b = a[:]</code> ya <code>a.copy()</code> → <b>shallow copy</b> — outer list nayi, andar ke elements wahi shared</li>
+      <li><code>copy.deepcopy(a)</code> → <b>poori copy</b> — andar tak sab naya</li>
+    </ul>
+    <div class="speak">"Shallow copy ko ek photocopy jaisa samjho jo sirf file ke cover page ki hai — andar ke pages original se jude hain. Deepcopy poori file ki photocopy hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Mutable default argument — Python ka sabse famous trap 🪤</h3>
+    <div class="speak">"Ye bug maine khud industry mein dekha hai, isliye dhyan se dekho. Function definition ek hi baar banti hai, toh default <code>[]</code> bhi <b>ek hi baar bana</b> — aur har call mein wahi list reuse hoti hai. Default value function ka permanent samaan hai, har call ka naya gift nahi."</div>
+    <p><b>Fix:</b> default ko <code>None</code> rakho aur andar nayi list banao:</p>
+    <pre class="src">def add_item(item, cart=None):
+    if cart is None:
+        cart = []
+    cart.append(item)
+    return cart</pre>
+    <div class="warn">⚠️ Interview mein ye question pakka aata hai: "Why are mutable default arguments dangerous?" — answer: default object function definition ke time ek hi baar banta hai aur calls ke beech share hota hai.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Object:</b> Memory mein rakha hua har value — number, string, list, function, sab.</li>
+      <li><b>Reference:</b> Kisi object se ishara karne wala naam ya container entry.</li>
+      <li><b>Reference Count:</b> Kitne references ek object ko point kar rahe hain.</li>
+      <li><b>Garbage Collection:</b> Unreachable objects ko memory se hataane ka automatic process.</li>
+      <li><b>Aliasing:</b> Ek hi object ko do ya zyada naam se refer karna.</li>
+      <li><b>Mutability:</b> Object banne ke baad uske content ko badalne ki capability.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Mutable vs Immutable Table</h3>
+    <table>
+      <tr><th>Category</th><th>Types</th><th>Content change?</th></tr>
+      <tr><td>Mutable</td><td><code>list</code>, <code>dict</code>, <code>set</code>, user-defined classes</td><td>Haan — <code>a.append(1)</code> object ke andar badalta hai, <code>id()</code> same rehta hai</td></tr>
+      <tr><td>Immutable</td><td><code>int</code>, <code>float</code>, <code>str</code>, <code>tuple</code>, <code>bool</code>, <code>frozenset</code></td><td>Nahi — "change" karne pe <b>naya object</b> banta hai</td></tr>
+    </table>
+    <p>Board pe ye diagram banao:</p>
+    <pre class="src">x = "hi"          x ──▶ "hi" (object, id: 100)
+x = x + "!"       x ──▶ "hi!" (NAYA object, id: 200)  ← "hi" ab orphan
+
+nums = [1, 2]     nums ──▶ [1, 2] (object, id: 300)
+nums.append(3)    nums ──▶ [1, 2, 3] (WAHI object, id: 300)</pre>
+  </div>
+
+  <div class="card">
+    <h3>C. Copy Levels Table</h3>
+    <table>
+      <tr><th>Code</th><th>Kya banta hai</th><th>Nested changes dikhte hain?</th></tr>
+      <tr><td><code>b = a</code></td><td>Sirf naya label (alias)</td><td>Haan — dono side</td></tr>
+      <tr><td><code>b = a[:]</code></td><td>Shallow copy</td><td>Outer level nahi, inner level haan</td></tr>
+      <tr><td><code>b = copy.deepcopy(a)</code></td><td>Deep copy</td><td>Nahi — poori tarah independent</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — outputs real hain:</p>
+
+  <div class="card"><h3>Demo 1 – <code>is</code> vs <code>==</code> aur aliasing</h3>
+    <pre class="src">a = [1, 2, 3]
+b = [1, 2, 3]      # naya object, same content
+c = a              # sirf dusra label
+
+print(a == b)      # content barabar?
+print(a is b)      # ek hi object?
+print(a is c)      # ek hi object?
+
+b.append(4)        # b ke through badla
+print(a)           # a ko bhi dikhega!
+print(id(a) == id(b), id(a) == id(c))</pre>
+    <div class="out">True<br>False<br>True<br>[1, 2, 3, 4]<br>False True</div>
+    <p>👉 <code>==</code> content check karta hai, <code>is</code> identity. <code>b.append(4)</code> ke baad <code>a</code> badal gaya — kyunki <code>a</code> aur <code>b</code> ek hi object ke do naam hain.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Reference counting with <code>sys.getrefcount()</code></h3>
+    <pre class="src">import sys
+
+x = [1, 2, 3]
+print(sys.getrefcount(x))
+y = x
+print(sys.getrefcount(x))
+del y
+print(sys.getrefcount(x))</pre>
+    <div class="out">2<br>3<br>2</div>
+    <p>👉 Ek extra count isliye dikhta hai kyunki <code>getrefcount()</code> ko argument pass karte waqt temporarily ek aur reference banta hai. Pattern yaad rakho: <b>label joda → count badha, <code>del</code> kiya → count ghata</b>.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Circular reference + <code>gc.collect()</code></h3>
+    <pre class="src">import gc
+
+class Node:
+    def __init__(self):
+        self.partner = None
+
+gc.collect()               # pehle saaf karo
+a = Node()
+b = Node()
+a.partner = b              # a → b
+b.partner = a              # b → a  (cycle ban gaya!)
+del a, b                   # dono naam hata diye
+print(gc.collect())        # kitne objects saaf hue?</pre>
+    <div class="out">2</div>
+    <p>👉 <code>del</code> ke baad koi bhi naam <code>a</code> ya <code>b</code> ko point nahi karta, par dono nodes ek dusre ko point karte hain — refcount 1-1 atka hua. <code>gc.collect()</code> ne dono orphan nodes pakde aur <b>2</b> return kiya (kitne objects collect hue).</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Mutable default argument bug 🪤</h3>
+    <pre class="src">def add_item(item, cart=[]):
+    cart.append(item)
+    return cart
+
+print(add_item("milk"))
+print(add_item("eggs"))
+print(add_item("bread"))</pre>
+    <div class="out">['milk']<br>['milk', 'eggs']<br>['milk', 'eggs', 'bread']</div>
+    <p>👉 Har call mein <b>nayi khali list</b> expect ki thi, par teeno calls ek hi list share kar rahi hain — jo function definition ke time bani thi. Shopping cart pichli calls ka samaan yaad rakhta hai!</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Shallow copy vs deep copy</h3>
+    <pre class="src">import copy
+
+a = [[1, 2], [3, 4]]
+b = a              # alias
+c = a[:]           # shallow copy
+d = copy.deepcopy(a)   # deep copy
+
+a[0].append(99)    # andar wali list badli
+print(b)
+print(c)
+print(d)</pre>
+    <div class="out">[[1, 2, 99], [3, 4]]<br>[[1, 2, 99], [3, 4]]<br>[[1, 2], [3, 4]]</div>
+    <p>👉 <code>b</code> aur <code>c</code> dono ne 99 dikha diya — shallow copy ke andar wali lists abhi bhi <b>original ki hain</b>. Sirf <code>deepcopy</code> bacha, kyunki usne andar tak ki nayi copies banayi.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td><code>del x</code> kya karta hai?</td><td>Object delete nahi karta — sirf naam hata deta hai; object tab jata hai jab refcount zero ho</td></tr>
+      <tr><td>2</td><td><code>==</code> aur <code>is</code> mein difference?</td><td><code>==</code> value compare karta hai, <code>is</code> identity (same object) check karta hai</td></tr>
+      <tr><td>3</td><td>Value comparison ke liye <code>is</code> kyu nahi use karna chahiye?</td><td>Kyunki CPython chhote ints/strings reuse karta hai — result implementation detail hai, unreliable</td></tr>
+      <tr><td>4</td><td>Circular reference kya hai?</td><td>Do objects ek dusre ko reference karein — refcount kabhi zero nahi hota, gc module inhe saaf karta hai</td></tr>
+      <tr><td>5</td><td>Shallow aur deep copy mein difference?</td><td>Shallow sirf outer container copy karta hai; deep andar ke nested objects ki bhi copies banata hai</td></tr>
+      <tr><td>6</td><td>Mutable default argument ka fix kya hai?</td><td>Default <code>None</code> rakho aur function ke andar <code>if x is None: x = []</code> se naya banao</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>a = [1]</code> → <code>b = a</code> → <code>a.append(2)</code> → <code>print(b)</code></td><td><code>[1, 2]</code> (aliasing)</td></tr>
+      <tr><td><code>s = "hi"</code> → <code>s += "!"</code> → <code>id(s)</code> same?</td><td>Nahi — strings immutable hain, naya object banta hai</td></tr>
+      <tr><td><code>print([] is [])</code></td><td><code>False</code> — har <code>[]</code> naya object</td></tr>
+      <tr><td><code>print(1 == True)</code></td><td><code>True</code> (aur <code>1 is 1</code> bhi True, par value check ke liye <code>==</code> hi likho)</td></tr>
+      <tr><td>Function jiska default <code>{}</code> hai, 3 baar call kiya → keys?</td><td>Teeno calls ek hi dict mein jayengi (shared default)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error / Output</h3>
+    <table>
+      <tr><th style="width:48%">Code</th><th>Error / Explanation</th></tr>
+      <tr><td><code>a = [1]</code> → <code>b = a</code> → <code>b.append(2)</code> → <code>print(a)</code></td><td><code>[1, 2]</code> — bug nahi, aliasing; ek hi object ke do naam</td></tr>
+      <tr><td><code>x = 5</code> → <code>del x</code> → <code>print(x)</code></td><td><code>NameError</code> — naam hata diya, ab koi label exist nahi karta</td></tr>
+      <tr><td><code>def f(items=[])</code> ... <code>f(); f()</code></td><td>Mutable default shared hota hai — fix: default <code>None</code></td></tr>
+      <tr><td><code>print(a is b)</code> jab <code>a = "hello"</code>, <code>b = "hel" + "lo"</code></td><td>Value same hai par <code>is</code> value check ke liye hai nahi — hamesha <code>==</code> use karo</td></tr>
+      <tr><td><code>c = a[:]</code> nested list pe, phir <code>a[0].append(x)</code></td><td><code>c</code> mein bhi change dikhega — shallow copy inner objects share karta hai</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 56 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:38%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>Python mein memory manage kaun karta hai?</td><td>Python interpreter — private heap pe objects rakhta hai, refcounting + garbage collector se memory free karta hai. Programmer ko manual free nahi karna padta.</td></tr>
+      <tr><td>2</td><td>Reference counting kaise kaam karta hai?</td><td>Har object ek count rakhta hai ki kitne references usse point kar rahe hain; count zero hote hi object turant destroy ho jata hai.</td></tr>
+      <tr><td>3</td><td>Refcounting ki ek limitation kya hai?</td><td>Circular references — ek dusre ko point karne wale objects ke counts kabhi zero nahi hote; unhe gc module handle karta hai.</td></tr>
+      <tr><td>4</td><td>Mutability ka aliasing pe kya asar hota hai?</td><td>Mutable object ke multiple aliases mein se kisi ek se change kiya toh sab aliases ko wahi change dikhta hai, kyunki object ek hi hai.</td></tr>
+      <tr><td>5</td><td><code>a[:]</code> aur <code>copy.deepcopy(a)</code> mein kab fark feel hoga?</td><td>Jab <code>a</code> ke andar nested mutable objects (lists of lists) hon aur unme change kiya jaye — shallow copy mein wo shared rehte hain, deep copy mein nahi.</td></tr>
+    </table>
+    <p><b>Marks: 5 × 2 = 10</b></p>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek program likho jo <code>id()</code> se prove kare ki <code>b = a</code> (list) ke baad <code>a is b</code> <code>True</code> hai, par <code>b = a[:]</code> ke baad <code>False</code>.</li>
+      <li><code>sys.getrefcount()</code> use karke ek demo likho jisme refcount 1 → 3 → 1 ho jaye (do references jodo, phir hatao).</li>
+      <li>Mutable default bug wala <code>add_item</code> function ko <code>None</code>-default pattern se fix karke likho aur teen calls ka output dikhao.</li>
+      <li>Ek nested list banao, uski shallow aur deep copy lo, original ke andar change karo, aur teeno lists print karke fark dikhao.</li>
+      <li><code>gc</code> module se ek circular reference banao, <code>del</code> karo, aur <code>gc.collect()</code> ka return value print karo.</li>
+      <li><b>Bonus:</b> <code>gc.get_stats()</code> ya <code>gc.get_count()</code> explore karo aur ek chhota paragraph likho ki gc generations kya hain (Google karo — self-study practice).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Identity proof
+a = [1, 2, 3]
+b = a
+print(a is b)        # True - same object
+b = a[:]
+print(a is b)        # False - naya object
+
+# 2. Refcount demo
+import sys
+x = [10, 20]
+print(sys.getrefcount(x))   # 2
+p = x
+q = x
+print(sys.getrefcount(x))   # 4
+del p, q
+print(sys.getrefcount(x))   # 2
+
+# 3. Fixed add_item
+def add_item(item, cart=None):
+    if cart is None:
+        cart = []
+    cart.append(item)
+    return cart
+print(add_item("milk"))    # ['milk']
+print(add_item("eggs"))    # ['eggs']
+print(add_item("bread"))   # ['bread']
+
+# 4. Shallow vs deep
+import copy
+orig = [[1, 2], [3, 4]]
+sh = orig[:]
+dp = copy.deepcopy(orig)
+orig[0].append(99)
+print(orig)   # [[1, 2, 99], [3, 4]]
+print(sh)     # [[1, 2, 99], [3, 4]]
+print(dp)     # [[1, 2], [3, 4]]
+
+# 5. gc cycle
+import gc
+class Node:
+    def __init__(self):
+        self.partner = None
+a = Node()
+b = Node()
+a.partner = b
+b.partner = a
+del a, b
+print(gc.collect())   # 2 (ya us run mein jitne collect hue)</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Variables-as-labels concept samjha aur <code>id()</code> demo khud chalaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span><code>is</code> vs <code>==</code> ka difference apne shabdon mein likha</span></label>
+    <label><input type="checkbox" data-id="c3"><span><code>sys.getrefcount()</code> ka refcount demo chalaya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Circular reference bana ke <code>gc.collect()</code> ka output dekha</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Shallow vs deep copy ka fark apne code mein verify kiya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Mutable default argument bug fix kiya (None pattern)</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Aliasing wala demo (Demo 1) do baar karwao — pehle bina explanation, phir explanation ke saath. "Shock pehle, samajh baad mein" — ye memory mein tikta hai.</div>
+  <div class="tip"><b>2.</b> Mutable default bug ko student se khud predict karwao: "is function ko 3 baar call karne pe kya hoga?" — galat predict karega, phir real output dikhao.</div>
+  <div class="tip"><b>3.</b> <code>getrefcount</code> ka +1 wala detail skip mat karo — curious students wahi poochte hain, aur ye "Python internals ko dar nahi lagta" wala confidence deta hai.</div>
+  <div class="tip"><b>4.</b> Interview angle zaroor batao: ye 5 topics (refcount, gc, GIL ka naam, mutability, deepcopy) Python interviews ke top questions hain.</div>
+  <div class="tip"><b>5.</b> Kal <code>collections</code> module aayega — aaj ke mutable/immutable concepts wahan dict internals samajhne mein kaam aayenge, isliye aaj ki foundation strong rakho.</div>
+  <div class="tip"><b>6.</b> Agar koi student pooche "tuples immutable hain toh <code>t = ([1],)</code> mein list kyu badal rahi hai?" — answer: tuple ki slots fix hain, unme rakha mutable object apne aap badal sakta hai. Ye bonus discussion hai, sabko force mat karo.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day55.html"><span class="dir">← PREV</span>Day 55: Abstract Base Classes aur Shape Hierarchy</a>
+    <a href="day57.html"><span class="dir">NEXT →</span>Day 57: collections Module</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d56-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

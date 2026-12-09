@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 13 — Indexes aur Query Performance (EXPLAIN) | PyHero SQL</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=sql">SQL Course</a>
+  <a class="link active" href="day13.html">Day 13</a>
+  <span class="spacer"></span>
+  <span class="pill">SQL • Day 13 of 20</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 13</div>
+    <h1>Indexes aur Query Performance (EXPLAIN) ⚡</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🚀 Advanced — Phase 3</span>
+      <span class="chip">🎯 Index banao + EXPLAIN se query audit karo</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: CTE + recursion, aaj ka topic — speed</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Index kya hai — kitab ke index page wali analogy</td><td>Board + Analogy</td></tr>
+    <tr><td>25–40 min</td><td><code>CREATE INDEX</code>, <code>SHOW INDEX</code>, <code>DROP INDEX</code></td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td><code>EXPLAIN</code> — type, key, rows padhna seekhna</td><td>Live coding</td></tr>
+    <tr><td>55–65 min</td><td>Before/after — index lagane se EXPLAIN ka badalna</td><td>Live compare</td></tr>
+    <tr><td>65–75 min</td><td>Kab index kaam NAHI karta (mistakes)</td><td>Board + Demo</td></tr>
+    <tr><td>75–80 min</td><td>Composite index + EXPLAIN ANALYZE</td><td>Live coding</td></tr>
+    <tr><td>Last 5 min</td><td>Test + Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- SECTIONS -->
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-sql-d13-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

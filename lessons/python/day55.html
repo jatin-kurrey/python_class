@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 55 — Abstract Base Classes, Interfaces aur Mini Project: Shape Hierarchy | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day55.html">Day 55</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 55 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 55 — PHASE 10: OOP MASTERY FINALE</div>
+    <h1>Abstract Base Classes, Interfaces aur Mini Project: Shape Hierarchy</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 25 min</span>
+      <span class="chip">🧠 Advanced</span>
+      <span class="chip">🎯 ABC + @abstractmethod + complete mini project</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap Week (Day 51–54) + aaj ka problem: "bhoolne wale programmer"</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>ABC ka concept + <code>ABC</code> class + <code>@abstractmethod</code></td><td>Board + Live demo</td></tr>
+    <tr><td>25–40 min</td><td>Abstract class mein normal methods bhi (template pattern)</td><td>Live coding</td></tr>
+    <tr><td>40–50 min</td><td>Interfaces ka idea — Python mein "protocol" ke roop mein</td><td>Discussion</td></tr>
+    <tr><td>50–80 min</td><td><b>MINI PROJECT:</b> Shape Hierarchy — ABC, Circle, Rectangle, Square, polymorphism</td><td>Project build (step by step)</td></tr>
+    <tr><td>80–85 min</td><td>Student Test</td><td>Written test</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Phase 10 complete celebration</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Problem se shuru karo — Bhoolne Wale Programmer 😅</h3>
+    <div class="speak">"Socho ek team hai. Tumne likha: 'har shape class mein <code>area()</code> method hona chahiye'. Lekin tumhari team ka ek programmer <code>Triangle</code> class likh raha hai aur <code>area()</code> likhna <b>bhool gaya</b>. Code chalega, koi error nahi aayega — aur jab app mein triangle ka area maanga jayega, tab crash hoga. Aisa bug sabse mehnga hota hai kyunki wo dikh hi nahi raha tha. <b>Abstract Base Class</b> isi problem ka solution hai — ye Python ko bolta hai: 'mere bachchon mein ye methods hona HI chahiye, warna object banna hi nahi chahiye.'"</div>
+    <p>Ye pehle bina ABC ke dikhao (Demo 1) — sab kuch "chalta hua bug" — phir ABC lagao. Impact tabhi samajh aayega.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: ABC — Franchise Agreement 📜</h3>
+    <div class="speak">"McDonald's ka franchise lene se pehle ek <b>agreement</b> sign karte ho: ye rules compulsory hain — ye uniform, ye menu items, ye process. Rules follow nahi kiye toh franchise nahi milega. <b>ABC = agreement</b>. <b>Subclass = franchise owner</b>. <code>@abstractmethod</code> = agreement ke compulsory rules. Aur ek baat — agreement khud koi dukaan nahi hota! ABC ka object <b>kabhi nahi</b> ban sakta — kyunki uske paas toh sirf rules hain, kaam nahi."</div>
+    <ul>
+      <li><code>from abc import ABC, abstractmethod</code> — import yaad rakho</li>
+      <li>Class <code>ABC</code> se inherit kare: <code>class Shape(ABC):</code></li>
+      <li>Rule wale method ke upar <code>@abstractmethod</code> lagao, body mein <code>pass</code> (ya docstring)</li>
+      <li>Rule implement kiye bina subclass ka object banega hi nahi — error turant, line pe, bug baad mein nahi</li>
+    </ul>
+    <div class="tip">🍬 Ye hi "fail fast" principle hai: galti wahi pakdo jahan hui, aage jaake nahi.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Abstract Class mein Normal Methods bhi — Agreement + Training 🏫</h3>
+    <div class="speak">"Franchise agreement mein rules bhi hote hain AUR training bhi milti hai — 'yeh kaise karna hai'. ABC mein bhi: <code>@abstractmethod</code> rules hain (bachche khud likhenge), lekin normal methods bhi daal sakte ho jo <b>ready-made kaam</b> dete hain. Jaise humne <code>describe()</code> diya jo har shape ke liye same format mein report banata hai — andar bachchon ke <code>area()</code> aur <code>perimeter()</code> use karta hai. Isko design world mein <b>Template Method pattern</b> bolte hain."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Interface kya hai — Python ka Style 🤝</h3>
+    <div class="speak">"Java mein <code>interface</code> naam ka keyword hai — sirf rules, koi implementation nahi. Python mein aisa koi keyword nahi. Python mein <b>interface</b> ka kaam ABC karta hai (sirf abstract methods wala ABC = interface), aur <b>duck typing</b> bhi karta hai: 'agar cheez duck jaisi dikhti hai — swim karti hai, quack karti hai — toh wo duck hai.' Matlab Python object ke <b>type</b> se nahi, uske <b>kaam</b> se pehchaan banata hai."</div>
+    <ul>
+      <li>Formal interface chahiye → sirf <code>@abstractmethod</code> wali ABC banao</li>
+      <li>Loose style → duck typing: jo bhi <code>send(msg)</code> karta hai, wo notifier hai</li>
+      <li>Interview line: "Python mein interfaces ABCs aur protocols (duck typing) se bante hain."</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Mini Project — Shape Hierarchy ka Blueprint 📐</h3>
+    <p>Board pe ye hierarchy banao, phir Demo 4 mein step-by-step banao:</p>
+    <pre class="src"># Shape (ABC)                    &lt;- agreement: area(), perimeter()
+# ├── Circle                     &lt;- apna formula
+# ├── Rectangle                  &lt;- apna formula
+# │   └── Square(Rectangle)      &lt;- special case: width == height
+# └── (kal: Triangle bhi jud sakta hai — bina purana code chhue)</pre>
+    <p>Highlight karo: <code>Square</code> Rectangle ka special case hai (Is-A!), aur naya shape add karna <b>purana code todne ke bina</b> hota hai — yahi OOP ka asli fayda hai. Phase 10 ka ye finale project hai — sab kuch ek saath: ABC + inheritance + polymorphism + <code>super()</code> + dunder <code>__str__</code>.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Abstract Base Class (ABC):</b> A class that cannot be instantiated and is designed to be inherited, defining required methods its subclasses must implement.</li>
+      <li><b>Abstract method:</b> A method declared with <code>@abstractmethod</code> that has no (or only a default) implementation and must be overridden in a concrete subclass.</li>
+      <li><b>Concrete class:</b> A class that implements all abstract methods and CAN be instantiated.</li>
+      <li><b>Interface:</b> A contract of methods a class must provide — in Python, expressed via ABCs or duck typing.</li>
+      <li><b>Polymorphism:</b> Same method call, different behaviour depending on the object's class — e.g., <code>shape.area()</code> on different shapes.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. ABC Syntax (board pe exact likhwao)</h3>
+    <pre class="src">from abc import ABC, abstractmethod
+
+class Shape(ABC):                # ABC se inherit — zaroori!
+    @abstractmethod
+    def area(self): pass         # rule: naam + return
+
+    @abstractmethod
+    def perimeter(self): pass
+
+class Circle(Shape):             # concrete class
+    def area(self): ...          # rule follow — warna error
+    def perimeter(self): ...</pre>
+    <p>Teen cheezein tick karo: (1) <code>ABC</code> import aur inherit, (2) <code>@abstractmethod</code> decorator, (3) subclass mein implementation — warna <code>TypeError</code> object banate hi.</p>
+  </div>
+
+  <div class="card">
+    <h3>C. Normal Class vs ABC — Kab Kya</h3>
+    <table>
+      <tr><th>Situation</th><th>Choice</th></tr>
+      <tr><td>Base class ka object banna meaningful hai</td><td>Normal class</td></tr>
+      <tr><td>Base class sirf blueprint hai, object nahi banna chahiye</td><td>ABC</td></tr>
+      <tr><td>Bachchon mein koi method miss ho toh turant error chahiye</td><td>ABC + @abstractmethod</td></tr>
+      <tr><td>Sirf "isme ye method hona chahiye" ka loose contract</td><td>Duck typing / protocol</td></tr>
+      <tr><td>Shared ready-made code bhi dena hai + rules bhi</td><td>ABC with normal + abstract methods</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Bina ABC: chalta hua bug (pehle problem dikhao)</h3>
+    <pre class="src">class Shape:                    # normal class — koi contract nahi
+    pass
+
+class Circle(Shape):
+    def __init__(self, r):
+        self.r = r
+    def area(self):
+        return 3.14159 * self.r ** 2
+
+class Triangle(Shape):          # programmer ne area() likhna bhool gaya
+    def __init__(self, base, height):
+        self.base = base
+        self.height = height
+
+shapes = [Circle(7), Triangle(3, 4)]
+for s in shapes:
+    print(s.area())     # Circle chalega... Triangle pe blast!</pre>
+    <div class="out">153.93791<br><span style="color:var(--red)">AttributeError: 'Triangle' object has no attribute 'area'</span></div>
+    <p><b>Explain:</b> Error loop ke <b>andar</b> aaya — yaani bug production tak pahunch gaya. ABC ye error ko class likhte waqt hi le aata hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – ABC: abstract class ka object ban hi nahi sakta</h3>
+    <pre class="src">from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+
+s = Shape()     # ❌ rules ke saath dukaan nahi khulti</pre>
+    <div class="out"><span style="color:var(--red)">TypeError: Can't instantiate abstract class Shape without an implementation for abstract method 'area'</span><br>(Python 3.12+; purane versions mein: "with abstract method area")</div>
+    <p><b>Explain:</b> Ye python 3.12 ka message hai — purane version mein wording thodi alag hoti hai, matlab same. Point ye hai: Python ne object banane se PEHLE hi rok diya.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Incomplete subclass: ek rule miss = object nahi banega</h3>
+    <pre class="src">from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+
+    @abstractmethod
+    def perimeter(self):
+        pass
+
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+    def area(self):                 # ye likha...
+        return self.side ** 2
+    # ...par perimeter() bhool gaye!
+
+sq = Square(4)      # ❌ ek rule adhoora</pre>
+    <div class="out"><span style="color:var(--red)">TypeError: Can't instantiate abstract class Square without an implementation for abstract method 'perimeter'</span></div>
+    <p><b>Explain:</b> Error message ne exact bata diya kaunsa method missing hai. Bhoolne wale programmer ko ab mistake turant dikhegi — line pe, nahi production mein.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – MINI PROJECT: Shape Hierarchy (complete build)</h3>
+    <pre class="src">from abc import ABC, abstractmethod
+import math
+
+class Shape(ABC):                       # AGREEMENT
+    def __init__(self, name):
+        self.name = name
+
+    @abstractmethod
+    def area(self):                     # RULE 1
+        pass
+
+    @abstractmethod
+    def perimeter(self):                # RULE 2
+        pass
+
+    def describe(self):                 # TRAINING (shared code)
+        return f"{self.name}: area={self.area():.2f}, perimeter={self.perimeter():.2f}"
+
+class Circle(Shape):                    # concrete shape 1
+    def __init__(self, r):
+        super().__init__("Circle")
+        self.r = r
+
+    def area(self):
+        return math.pi * self.r ** 2
+
+    def perimeter(self):
+        return 2 * math.pi * self.r
+
+class Rectangle(Shape):                 # concrete shape 2
+    def __init__(self, w, h):
+        super().__init__("Rectangle")
+        self.w = w
+        self.h = h
+
+    def area(self):
+        return self.w * self.h
+
+    def perimeter(self):
+        return 2 * (self.w + self.h)
+
+class Square(Rectangle):                # Square IS-A Rectangle
+    def __init__(self, side):
+        super().__init__(side, side)    # rules reuse!
+        self.name = "Square"
+
+shapes = [Circle(7), Rectangle(4, 5), Square(3)]
+for s in shapes:
+    print(s.describe())                 # POLYMORPHISM
+
+total = sum(s.area() for s in shapes)
+print(f"Total area: {total:.2f}")
+
+print(isinstance(shapes[2], Rectangle))
+print(issubclass(Circle, Shape))</pre>
+    <div class="out">Circle: area=153.94, perimeter=43.98<br>Rectangle: area=20.00, perimeter=18.00<br>Square: area=9.00, perimeter=12.00<br>Total area: 182.94<br>True<br>True</div>
+    <p><b>Explain:</b> Ek hi loop, teen alag shapes, har ek ka apna formula — yahi polymorphism hai. <code>describe()</code> abstract class ka gift hai (har shape ko free mein mila). <code>Square</code> ne <code>Rectangle</code> ka constructor reuse kiya. Aur naya shape (Triangle) add karna ho toh bas ek nayi class — purana code ek character nahi badlega.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – ABC + duck typing ka combo: Payment system</h3>
+    <pre class="src">from abc import ABC, abstractmethod
+
+class PaymentMethod(ABC):
+    @abstractmethod
+    def pay(self, amount):
+        pass
+
+class UPI(PaymentMethod):
+    def pay(self, amount):
+        return f"Rs.{amount} UPI se paid"
+
+class Card(PaymentMethod):
+    def pay(self, amount):
+        return f"Rs.{amount} card se paid"
+
+class COD:                              # ABC se inherit NAHI kiya!
+    def pay(self, amount):
+        return f"Rs.{amount} delivery pe cash"
+
+def checkout(method):                   # duck typing — type nahi poocha
+    print(method.pay(499))
+
+for m in [UPI(), Card(), COD()]:
+    checkout(m)
+
+print(isinstance(COD(), PaymentMethod))   # False — phir bhi kaam kiya!</pre>
+    <div class="out">Rs.499 UPI se paid<br>Rs.499 card se paid<br>Rs.499 delivery pe cash<br>False</div>
+    <p><b>Explain:</b> <code>checkout()</code> ne koi type check nahi kiya — bas <code>pay()</code> call kiya aur sabne kaam kar diya (duck typing). ABC un classes ke liye hai jahan <b>strict contract</b> chahiye (apni team ki classes), duck typing tab jab bas "method hona chahiye" (third-party ya loose code).</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <p><b>Q:</b> Sir, ABC ka object kyu nahi ban sakta? Error kyu aata hai?<br>
+    <b style="color:var(--green)">A:</b> Kyunki ABC ke paas sirf <b>rules</b> hain, actual kaam nahi. <code>Shape().area()</code> call karte toh kya hota — koi formula hi nahi hai! Python is adhoore object ko banane hi nahi deta. Rules sirf bachchon ke liye hain jo unhe implement karengi.</p>
+
+    <p><b>Q:</b> Kya abstract method ki body mein kuch bhi nahi likh sakte, sirf <code>pass</code>?<br>
+    <b style="color:var(--green)">A:</b> Likha ja sakta hai — aur kabhi-kabhi likha jata hai. Abstract method ki body <code>super().area()</code> ke through bachchon ke liye default behaviour de sakti hai. Par default case mein <code>pass</code> ya sirf docstring likhte hain — matlab "ye kaam bachcha karega".</p>
+
+    <p><b>Q:</b> Interface aur abstract class mein exactly kya farak hai?<br>
+    <b style="color:var(--green)">A:</b> Pure interface = sirf abstract methods (koi state, koi implementation nahi). Abstract class = rules + shared ready-made code + attributes dono ho sakte hain. Java mein ye do alag keywords hain; Python mein dono ABC se bante hain — farak sirf itna ki kitne normal methods diye.</p>
+
+    <p><b>Q:</b> <code>isinstance()</code> aur <code>issubclass()</code> mein difference?<br>
+    <b style="color:var(--green)">A:</b> <code>isinstance(obj, Shape)</code> — object check karta hai (kya ye Shape ka instance hai). <code>issubclass(Circle, Shape)</code> — class check karta hai (kya Circle, Shape ki child hai). Project mein dono use hue — pehla loop mein objects pe, dusra class-level verification ke liye.</p>
+
+    <p><b>Q:</b> <code> Square(Rectangle)</code> theek hai ya Square ko bhi Shape se hi inherit karna chahiye tha?<br>
+    <b style="color:var(--green)">A:</b> <code>Square(Rectangle)</code> mathematically sahi hai — square sach mein ek special rectangle hai (Is-A), aur isse area/perimeter code free mein mila. Lekin interview mein note karo: agar Rectangle mutable hai (width alag badal sake), toh Square ka "sab sides equal" rule toot sakta hai — aise edge cases pe composition ya careful design sochte hain. Day 54 ka Is-A test yahan bhi lagta hai!</p>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test — Day 55 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Total: 10 marks</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:40%">Question</th><th style="width:10%">Marks</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>Abstract Base Class kya hai?</td><td>2</td><td>Aisi class jo instantiate nahi ho sakti aur apni subclasses ke liye required methods ka contract define karti hai.</td></tr>
+      <tr><td>2</td><td>ABC banane ke liye kaunsa import aur kaunsa inheritance chahiye?</td><td>2</td><td><code>from abc import ABC, abstractmethod</code> aur class ko <code>ABC</code> se inherit karna: <code>class Shape(ABC):</code></td></tr>
+      <tr><td>3</td><td>Subclass ek abstract method implement na kare toh kab error aayega?</td><td>2</td><td>Object banate hi — <code>TypeError: Can't instantiate abstract class...</code> (method call pe nahi).</td></tr>
+      <tr><td>4</td><td>Polymorphism ko Shape project ke context mein ek line mein samjhao.</td><td>2</td><td>Ek hi <code>s.area()</code> call — Circle, Rectangle, Square sab apna-apna formula chalate hain.</td></tr>
+      <tr><td>5</td><td>Python mein "interface" kaise banta hai (2 tarike)?</td><td>2</td><td>(1) Sirf abstract methods wali ABC, (2) duck typing/protocol — jo method provide karta hai wahi kaam karta hai.</td></tr>
+    </table>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Shape hierarchy mein <code>Triangle</code> class add karo (<code>base</code>, <code>height</code>, <code>side1</code>, <code>side2</code>, <code>side3</code>) — <code>area()</code> mein <code>0.5 * base * height</code> aur <code>perimeter()</code> mein teeno sides ka sum. Triangle ko list mein add karke project dobara chalao.</li>
+      <li>Ek <code>Employee(ABC)</code> banao jisme abstract method <code>calculate_salary()</code> ho aur normal method <code>describe()</code> ho. <code>FullTimeEmployee</code> (fixed salary) aur <code>PartTimeEmployee</code> (hours * rate) banake teeno ka output print karo.</li>
+      <li>Ek pure interface banao: <code>Repository(ABC)</code> jisme <code>add(item)</code>, <code>get(id)</code>, <code>remove(id)</code> abstract ho. <code>InMemoryRepository</code> banake teeno methods test karo (dict use kar sakte ho).</li>
+      <li>Shape hierarchy mein ek <code>total_perimeter(shapes)</code> function likho jo shapes ki list leke sab ke perimeters ka sum de — bina kisi shape ka type check kiye (polymorphism se hi kaam ho).</li>
+      <li><b>Bonus (challenging):</b> Shape hierarchy mein <code>__repr__</code> aur <code>__eq__</code> add karo — <code>__eq__</code> do shapes ko tab equal bole jab unka naam aur area same ho. <code>Circle(7) == Circle(7)</code> test karke <code>True</code> dikhao, aur <code>Circle(7) == Rectangle(4, 5)</code> pe <code>False</code>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># NOTE: Solutions 1 aur 4 Demo 4 (Shape project) ke code ke saath chalte hain.
+# Neeche poora self-contained version hai — copy karke seedha run karo.
+from abc import ABC, abstractmethod
+import math
+
+class Shape(ABC):
+    def __init__(self, name):
+        self.name = name
+    @abstractmethod
+    def area(self):
+        pass
+    @abstractmethod
+    def perimeter(self):
+        pass
+    def describe(self):
+        return f"{self.name}: area={self.area():.2f}, perimeter={self.perimeter():.2f}"
+class Circle(Shape):
+    def __init__(self, r):
+        super().__init__("Circle")
+        self.r = r
+    def area(self):
+        return math.pi * self.r ** 2
+    def perimeter(self):
+        return 2 * math.pi * self.r
+class Rectangle(Shape):
+    def __init__(self, w, h):
+        super().__init__("Rectangle")
+        self.w = w
+        self.h = h
+    def area(self):
+        return self.w * self.h
+    def perimeter(self):
+        return 2 * (self.w + self.h)
+# 1. Triangle add kiya
+class Triangle(Shape):
+    def __init__(self, base, height, s1, s2, s3):
+        super().__init__("Triangle")
+        self.base = base
+        self.height = height
+        self.s1, self.s2, self.s3 = s1, s2, s3
+    def area(self):
+        return 0.5 * self.base * self.height
+    def perimeter(self):
+        return self.s1 + self.s2 + self.s3
+t = Triangle(6, 4, 5, 5, 6)
+print(t.describe())   # Triangle: area=12.00, perimeter=16.00
+
+# 4. total_perimeter — polymorphism only
+def total_perimeter(shapes):
+    return sum(s.perimeter() for s in shapes)
+print(f"{total_perimeter([Circle(7), Rectangle(4, 5)]):.2f}")   # 61.98
+
+# 2. Employee ABC
+class Employee(ABC):
+    def __init__(self, name):
+        self.name = name
+    @abstractmethod
+    def calculate_salary(self):
+        pass
+    def describe(self):
+        return f"{self.name} earns Rs.{self.calculate_salary()}"
+class FullTimeEmployee(Employee):
+    def __init__(self, name, monthly):
+        super().__init__(name)
+        self.monthly = monthly
+    def calculate_salary(self):
+        return self.monthly
+class PartTimeEmployee(Employee):
+    def __init__(self, name, hours, rate):
+        super().__init__(name)
+        self.hours = hours
+        self.rate = rate
+    def calculate_salary(self):
+        return self.hours * self.rate
+for e in [FullTimeEmployee("Aarav", 50000),
+          PartTimeEmployee("Diya", 80, 300)]:
+    print(e.describe())
+# Aarav earns Rs.50000
+# Diya earns Rs.24000
+
+# 3. Repository interface
+class Repository(ABC):
+    @abstractmethod
+    def add(self, item):
+        pass
+    @abstractmethod
+    def get(self, item_id):
+        pass
+    @abstractmethod
+    def remove(self, item_id):
+        pass
+class InMemoryRepository(Repository):
+    def __init__(self):
+        self._data = {}
+    def add(self, item):
+        self._data[item["id"]] = item
+    def get(self, item_id):
+        return self._data.get(item_id)
+    def remove(self, item_id):
+        return self._data.pop(item_id, None)
+repo = InMemoryRepository()
+repo.add({"id": 1, "name": "Pen"})
+print(repo.get(1))        # {'id': 1, 'name': 'Pen'}
+print(repo.remove(1))     # {'id': 1, 'name': 'Pen'}
+
+# 5. Bonus: __repr__ + __eq__ wali Shape (self-contained version)
+class EqShape(ABC):
+    def __init__(self, name):
+        self.name = name
+    @abstractmethod
+    def area(self):
+        pass
+    def __repr__(self):
+        return f"{self.__class__.__name__}(area={self.area():.2f})"
+    def __eq__(self, other):
+        return self.name == other.name and self.area() == other.area()
+class Circle3(EqShape):
+    def __init__(self, r):
+        super().__init__("Circle")
+        self.r = r
+    def area(self):
+        return math.pi * self.r ** 2
+class Rectangle3(EqShape):
+    def __init__(self, w, h):
+        super().__init__("Rectangle")
+        self.w = w
+        self.h = h
+    def area(self):
+        return self.w * self.h
+print(repr(Circle3(7)))                 # Circle(area=153.94)
+print(Circle3(7) == Circle3(7))         # True
+print(Circle3(7) == Rectangle3(4, 5))   # False</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Bina ABC wala "chalta hua bug" khud run karke dekha (Demo 1)</span></label>
+    <label><input type="checkbox" data-id="c2"><span>ABC + @abstractmethod syntax board pe likh ke yaad kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Abstract class ka object banane pe error aur incomplete subclass ka error dono dekhe</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Shape Hierarchy mini project complete khud likha aur chalaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Polymorphism loop mein describe() ka magic samjha</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student Test 8+ marks pe clear kiya — Phase 10 complete!</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day54.html"><span class="dir">← PREV</span>Day 54: Composition vs Inheritance</a>
+    <a href="day56.html"><span class="dir">NEXT →</span>Day 56: Memory Management, Garbage Collection aur Mutability</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 55 of 90 • Phase 10 (OOP Mastery) COMPLETE — ab internals mein ghusenge 🔥</footer>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d55-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 20 — File I/O — Reading aur Writing Files | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day20.html">Day 20</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 20 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 20</div>
+    <h1>File I/O — Reading aur Writing Files 📁</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍💻 Intermediate</span>
+      <span class="chip">🎯 Data permanent save karna</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Data kahan jata hai program band hone pe?</td><td>Discussion</td></tr>
+    <tr><td>10–20 min</td><td>File I/O ka naksha — Writer vs Reader</td><td>Board diagram</td></tr>
+    <tr><td>20–35 min</td><td>FileWriter se file likhna</td><td>Live coding</td></tr>
+    <tr><td>35–50 min</td><td>FileReader + BufferedReader se padhna</td><td>Live coding</td></tr>
+    <tr><td>50–65 min</td><td>try-with-resources — modern tariqa</td><td>Board + Code</td></tr>
+    <tr><td>65–80 min</td><td>Append mode + Scanner se file padhna</td><td>Live coding</td></tr>
+    <tr><td>80–85 min</td><td>Student Test</td><td>Written test</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Data kahan mar jata hai? RAM vs Disk 🧊</h3>
+    <div class="speak">"Ek sawal se class shuru karo: 'tumhara program band hone pe variables ka kya hota hai?' Jawab: sab gaya — RAM to bijli ki tarah hai, switch off karo to sab khatam. RAM jaisa <b>thali ka khana</b> hai — khate hi khatam. File jaisa <b>achar ka barni</b> hai — saal bhar tikti hai. Aaj hum seekhenge apna data barni mein daalna (write) aur nikalna (read)."</div>
+    <p>Connect karo Day 26-27 ke projects se: banking app ka balance, library ki books — sab files mein hi save honge. Isliye ye class har project ka foundation hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Naksha — Writer aur Reader ke Do Parivaar 🗺️</h3>
+    <div class="speak">"File I/O ke do kaam hain: likhna aur padhna. Likhne ke liye <b>Writer</b> parivaar — FileWriter, BufferedWriter. Padhne ke liye <b>Reader</b> parivaar — FileReader, BufferedReader. Naam yaad rakhne ka trick: jis kaam ka naam uska class, jaise 'Writer' likhne wala. Dono java.io package mein rehte hain."</div>
+    <p>Board pe do arrows banao: Program → FileWriter → file (data bahar jaa raha hai) aur file → FileReader → Program (data andar aa raha hai). Direction samajh aana sabse zaroori hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: FileWriter — Pen Analogy 🖊️</h3>
+    <div class="speak">"FileWriter tumhara pen hai. <code>new FileWriter("notes.txt")</code> = pen uthao (aur agar kagaz nahi hai to naya kagaz khud ban jata hai!). <code>write()</code> = likho. <code>close()</code> = pen cap band karo — ye step sabse zaroori hai, cap band nahi ki to likha hua buffer mein ruk jata hai aur kagaz pe nahi lagta."</div>
+    <div class="warn">⚠️ <code>close()</code> bhulna #1 beginner mistake hai. File khulne ke baad close karna <b>compulsory</b> hai — warna data adhura reh sakta hai aur system resources pakde rehte hain. Isi problem ka modern solution aage try-with-resources hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: BufferedReader — Bucket vs Chammach Analogy 🪣</h3>
+    <div class="speak">"FileReader ek-ek <b>character chammach se</b> uthata hai — bahut slow. BufferedReader uske upar ek <b>bucket</b> laga deta hai: ek baar mein poora bucket paani (characters) andar le aata hai, phir tum bucket se aaram se bhar-te bhar-te padhte ho. Isliye har real project mein FileReader akele nahi, BufferedReader ke andar wrap karke use karte hain. readLine() ek poori line deta hai — sabse convenient."</div>
+    <p><b>Wrapper pattern dikhao:</b> <code>new BufferedReader(new FileReader("notes.txt"))</code> — ye Day 12 wale "constructor mein object pass karna" wale concept ka hi roop hai. Students ko connect karwao.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: try-with-resources — Automatic Close 🚪</h3>
+    <div class="speak">"Day 16 wali yaad hai? FileReader <b>checked exception</b> phenkta hai — IOException. To try-catch to lagega hi. Aur close() bhi karna tha. Do alag tension! Java 7 ne ek jhola de diya: <code>try (FileWriter w = ...)</code> — try ke bracket ke andar jo resource banaya, wo <b>block khatam hote hi khud band ho jata hai</b>, finally likhne ki bhi zaroorat nahi. Gatekeeper apne aap darwaza band kar deta hai."</div>
+    <p>Board pe purana aur naya tarika side-by-side likho — students ko dikhana zaroori hai ki dono same kaam karte hain, naya wala kam lines ka hai.</p>
+    <div class="tip">🍬 Interview line: "try-with-resources works with any class implementing AutoCloseable." FileWriter, BufferedReader, Scanner — sab AutoCloseable hain.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Append vs Overwrite — Bhoolne ka Yaad Rakhne ka Khel 🧠</h3>
+    <div class="speak">"Sabse khatarnak chupchaap bug yahi hai: <code>new FileWriter("file.txt")</code> likha to <b>purani file udd gayi</b> — overwrite! Data bachana hai to doosra argument <code>true</code> do: <code>new FileWriter("file.txt", true)</code> — ab naya content aage judta hai (append). Yaad rakhne ka funda: <b>'true' matlab 'purana data true mein bacha lo'</b>."</div>
+    <p>Live dikhao: pehle bina true ke likho, file kholo — sirf nayi lines. Phir true ke saath — dono lines. Ye 30-second experiment poora concept pakka kar deta hai.</p>
+    <div class="warn">⚠️ File ka path relative hota hai — project folder ke hisaab se. File na mile to FileNotFoundException (IOException ka baccha) aayega — Day 16 ka gyan yahan phir kaam aayega.</div>
+  </div>
+
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>File I/O:</b> Input/Output — program aur file ke beech data ka aana-jana.</li>
+      <li><b>Writer:</b> Character data likhne wali classes ka parivaar (FileWriter, BufferedWriter).</li>
+      <li><b>Reader:</b> Character data padhne wali classes ka parivaar (FileReader, BufferedReader).</li>
+      <li><b>Buffer:</b> Temporary memory jahan data jama hokar ek saath process hota hai — speed badhati hai.</li>
+      <li><b>IOException:</b> Checked exception — file operations ke saath handle karna compulsory hai.</li>
+      <li><b>try-with-resources:</b> Resource ko try ke bracket mein declare karna — block ke end pe auto-close.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. File I/O Classes Table</h3>
+    <table>
+      <tr><th>Class</th><th>Kaam</th><th>Kab use karein</th></tr>
+      <tr><td><code>FileWriter</code></td><td>File mein characters likhna</td><td>Chhoti files, simple writes</td></tr>
+      <tr><td><code>BufferedWriter</code></td><td>Buffer ke saath fast writing</td><td>Badi files, zyada lines</td></tr>
+      <tr><td><code>FileReader</code></td><td>File se characters padhna</td><td>Character-by-character kaam</td></tr>
+      <tr><td><code>BufferedReader</code></td><td>Line-by-line fast reading</td><td>Sabse common reading tarika</td></tr>
+      <tr><td><code>Scanner</code></td><td>File ko tokens/lines mein padhna</td><td>Numbers parse karna, simple reading</td></tr>
+      <tr><td><code>File</code></td><td>File ka metadata — exist, size, name</td><td>File ki jaanch pehle karna</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Purana vs Modern Tarika (side-by-side)</h3>
+    <pre class="src">// PURANA TARIKA — close() manually
+FileWriter w = new FileWriter("a.txt");
+w.write("hello");
+w.close();                      // bhulna mana hai!
+
+// MODERN TARIKA — try-with-resources
+try (FileWriter w = new FileWriter("a.txt")) {
+    w.write("hello");
+}                               // auto-close, IOException bhi handled</pre>
+    <p>👉 Rule aaj se: <b>files ke liye hamesha try-with-resources</b> — kam code, zero leak.</p>
+  </div>
+
+  <div class="card">
+    <h3>D. Syntax Cheat Sheet</h3>
+    <pre class="src">import java.io.FileWriter;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+
+FileWriter w = new FileWriter("f.txt");        // overwrite mode
+FileWriter w = new FileWriter("f.txt", true);  // append mode
+w.write("text\n");  w.close();
+
+BufferedReader r = new BufferedReader(new FileReader("f.txt"));
+String line;
+while ((line = r.readLine()) != null) { }      // null = file khatam
+r.close();
+
+File f = new File("f.txt");
+f.exists();  f.length();  f.getName();</pre>
+  </div>
+
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — har demo compile karke dikhao:</p>
+
+  <div class="card"><h3>Demo 1 – FileWriter se File Likhna</h3>
+    <pre class="src">import java.io.FileWriter;
+import java.io.IOException;
+
+public class WriteDemo {
+    public static void main(String[] args) {
+        try {
+            FileWriter writer = new FileWriter("notes.txt");
+            writer.write("PyHero Java Day 20\n");
+            writer.write("File I/O seekh rahe hain!\n");
+            writer.close();
+            System.out.println("File likh di gayi.");
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}</pre>
+    <div class="out">File likh di gayi.</div>
+    <p><b>Uske baad project folder kholwao</b> — students khud notes.txt dekhenge aur uske andar dono lines. Ye "file sach mein ban gayi" wala moment sabse satisfying hai. <code>\n</code> yaad dilao — new line ka escape character.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – BufferedReader se File Padhna</h3>
+    <pre class="src">import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+
+public class ReadDemo {
+    public static void main(String[] args) {
+        try {
+            BufferedReader reader = new BufferedReader(new FileReader("notes.txt"));
+            String line;
+            int lineNo = 1;
+            while ((line = reader.readLine()) != null) {
+                System.out.println(lineNo + ": " + line);
+                lineNo++;
+            }
+            reader.close();
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}</pre>
+    <div class="out">1: PyHero Java Day 20<br>2: File I/O seekh rahe hain!</div>
+    <p><b>While loop ki shart samjhao:</b> <code>readLine()</code> har call pe agli line deta hai; file khatam hone pe <code>null</code> — aur null hi loop ka brake hai. Ye pattern ratta nahi, samajh — har Java project mein yahi dikhega.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – try-with-resources (aaj ka WOW moment) 🤯</h3>
+    <pre class="src">import java.io.FileWriter;
+import java.io.IOException;
+
+public class AutoCloseDemo {
+    public static void main(String[] args) {
+        try (FileWriter writer = new FileWriter("diary.txt")) {
+            writer.write("Day 20: try-with-resources use karo.\n");
+            System.out.println("Likha, aur file auto-close ho gayi.");
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}</pre>
+    <div class="out">Likha, aur file auto-close ho gayi.</div>
+    <p><b>Compare karo Demo 1 se:</b> close() ki line gayab — try ke bracket ne wo kaam kar diya. Exception aaye ya na aaye, close hoga hi. Day 16 ka finally ab built-in ho gaya.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Append Mode: Purana Data Bachao</h3>
+    <pre class="src">import java.io.FileWriter;
+import java.io.IOException;
+
+public class AppendDemo {
+    public static void main(String[] args) {
+        try {
+            FileWriter append = new FileWriter("diary.txt", true);
+            append.write("Day 21: Lambda aane wala hai...\n");
+            append.close();
+            System.out.println("Append ho gaya.");
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}</pre>
+    <div class="out">Append ho gaya.</div>
+    <p><b>Ab diary.txt padho</b> (Demo 2 ka code "diary.txt" pe chala kar) — dono lines dikhengi:</p>
+    <div class="out">Day 20: try-with-resources use karo.<br>Day 21: Lambda aane wala hai...</div>
+    <div class="warn">⚠️ Ye bhi live dikhao: <code>true</code> hata kar phir likho — diary.txt mein sirf nayi line bachegi. Overwrite ka nuksan aankhon se dekha to kabhi nahi bhoolenge.</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Scanner se File Analysis</h3>
+    <pre class="src">import java.io.File;
+import java.io.IOException;
+import java.util.Scanner;
+
+public class FileStats {
+    public static void main(String[] args) {
+        try {
+            File file = new File("notes.txt");
+            Scanner sc = new Scanner(file);
+            int lines = 0, words = 0;
+            while (sc.hasNextLine()) {
+                String line = sc.nextLine();
+                lines++;
+                words += line.split(" ").length;
+            }
+            sc.close();
+            System.out.println("Lines: " + lines);
+            System.out.println("Words: " + words);
+        } catch (IOException e) {
+            System.out.println("File nahi mili: " + e.getMessage());
+        }
+    }
+}</pre>
+    <div class="out">Lines: 2<br>Words: 9</div>
+    <p><b>Connect karo:</b> Day 3 ka Scanner (keyboard se), Day 18 ka split(), Day 16 ka try-catch — teeno ek program mein. File na mile to IOException catch hota hai, wahi FileNotFound deta hai.</p>
+  </div>
+
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>FileWriter aur FileReader ka kaam?</td><td>FileWriter likhta hai, FileReader padhta hai</td></tr>
+      <tr><td>2</td><td>IOException checked hai ya unchecked?</td><td>Checked — handle karna ya throws declare karna compulsory</td></tr>
+      <tr><td>3</td><td>readLine() file ke end pe kya return karta hai?</td><td><code>null</code> — isliye while loop ki shart banti hai</td></tr>
+      <tr><td>4</td><td>FileWriter mein true ka matlab?</td><td>Append mode — purana data bachta hai, naya content judta hai</td></tr>
+      <tr><td>5</td><td>BufferedReader fast kyu hai?</td><td>Buffer mein ek saath bada chunk padh leta hai — har character ke liye disk nahi jata</td></tr>
+      <tr><td>6</td><td>try-with-resources kya free karta hai?</td><td>Auto-close — finally aur manual close() dono ki zaroorat khatam</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:50%">Code</th><th>Answer</th></tr>
+      <tr><td><code>new FileWriter("old.txt")</code> jab old.txt pehle se full ho</td><td>File overwrite — purana data gaya!</td></tr>
+      <tr><td>Khali file pe <code>readLine()</code></td><td><code>null</code> — loop kabhi chalega hi nahi</td></tr>
+      <tr><td><code>new File("x.txt").exists()</code> jab file na ho</td><td><code>false</code></td></tr>
+      <tr><td>FileWriter bina close() ke program band</td><td>Data adhura reh sakta hai — buffer flush nahi hua</td></tr>
+      <tr><td>"a b c".split(" ").length</td><td><code>3</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td>FileWriter use kiya, try-catch nahi lagaya</td><td><code>unreported exception IOException</code> — try-catch ya <code>throws IOException</code></td></tr>
+      <tr><td><code>import java.io.File writer;</code></td><td>Import galat likha — <code>import java.io.FileWriter;</code></td></tr>
+      <tr><td>BufferedReader banaya, close() kabhi nahi kiya</td><td>Resource leak — try-with-resources use karo</td></tr>
+      <tr><td><code>new FileWriter("log.txt")</code> roz purani log uda raha hai</td><td>Append chahiye — <code>new FileWriter("log.txt", true)</code></td></tr>
+    </table>
+  </div>
+
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 20 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>Why is file I/O needed?</td><td>Variables live in RAM and vanish when the program ends; files store data permanently on disk.</td></tr>
+      <tr><td>2</td><td>Why is IOException checked?</td><td>Files can fail for reasons outside the program's control — missing file, no permission — so the compiler forces handling.</td></tr>
+      <tr><td>3</td><td>What does BufferedReader add over FileReader?</td><td>Buffering — it reads a large chunk into memory at once, so reading is much faster, and gives readLine().</td></tr>
+      <tr><td>4</td><td>What is try-with-resources?</td><td>A try block that declares resources in brackets; they are closed automatically when the block ends.</td></tr>
+      <tr><td>5</td><td>Overwrite vs append?</td><td>Default FileWriter overwrites the whole file; FileWriter(file, true) appends new data after existing data.</td></tr>
+      <tr><td>6</td><td>When does readLine() return null?</td><td>When the end of the file is reached.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Question — Solution</h3>
+    <pre class="src">import java.io.FileWriter;
+import java.io.IOException;
+import java.util.Scanner;
+
+public class SaveName {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Apna naam likho: ");
+        String name = sc.nextLine();
+        try (FileWriter writer = new FileWriter("students.txt", true)) {
+            writer.write(name + "\n");
+            System.out.println("Naam file mein save ho gaya.");
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}</pre>
+    <p>Input <code>Priya</code> → Output: <code>Naam file mein save ho gaya.</code> — aur students.txt mein ek nayi line. Append mode hai, isliye har run pe naam judta jayega.</p>
+  </div>
+
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Apni top-3 favourite movies ek file mein likho, phir file padh kar numbered list ke roop mein print karo.</li>
+      <li>Ek numbers.txt file mein 5 numbers likho (program se), phir dusre program se unka <b>total</b> nikalo.</li>
+      <li>try-with-resources use karke ek diary app banao — har run pe nayi line <b>append</b> hoti rahe.</li>
+      <li>Ek file mein student names hain — program likho jo har naam ke aage "Hello, " laga kar print kare.</li>
+      <li><b>Bonus (challenging):</b> Ek file mein sentences hain — program likho jo total lines, total words aur sabse lambi line return kare. (Demo 5 ka extension.)</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">// Bonus: File statistics
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+
+public class FileReport {
+    public static void main(String[] args) {
+        try (BufferedReader reader = new BufferedReader(new FileReader("notes.txt"))) {
+            int lines = 0, words = 0;
+            String longest = "";
+            String line;
+            while ((line = reader.readLine()) != null) {
+                lines++;
+                words += line.split(" ").length;
+                if (line.length() &gt; longest.length()) {
+                    longest = line;
+                }
+            }
+            System.out.println("Lines: " + lines);
+            System.out.println("Words: " + words);
+            System.out.println("Longest line: " + longest);
+        } catch (IOException e) {
+            System.out.println("File nahi mili: " + e.getMessage());
+        }
+    }
+}</pre>
+    <div class="out">Lines: 2<br>Words: 9<br>Longest line: File I/O seekh rahe hain!</div>
+    <p>Note: notes.txt wahi use ki jo Demo 1 ne banayi thi — pehle wo demo chalana hoga, warna file nahi milegi. Ye dependency khud dikhana achha teaching moment hai.</p>
+  </div>
+
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>FileWriter se file likh kar folder mein file dikhayi</span></label>
+    <label><input type="checkbox" data-id="c2"><span>BufferedReader + readLine() while loop ka pattern likhwaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>close() bhulne ka nuksan samjhaya (buffer flush)</span></label>
+    <label><input type="checkbox" data-id="c4"><span>try-with-resources se wahi kaam dobara karwaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Append vs overwrite dono modes live dikhaye</span></label>
+    <label><input type="checkbox" data-id="c6"><span>File stats program (lines/words) banwaya</span></label>
+
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day19.html"><span class="dir">← PREV</span>Day 19: Generics Introduction</a>
+    <a href="day21.html"><span class="dir">NEXT →</span>Day 21: Lambda Expressions aur Stream API</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d20-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

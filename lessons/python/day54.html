@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 54 — Composition vs Inheritance — Correct Design Decisions | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day54.html">Day 54</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 54 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 54 — PHASE 10: OOP MASTERY</div>
+    <h1>Composition vs Inheritance — Correct Design Decisions</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🧠 Intermediate → Advanced</span>
+      <span class="chip">🎯 Is-A vs Has-A + design mistakes avoid karna</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: inheritance Day 24 se — kya milta hai, kya risk hai</td><td>Discussion</td></tr>
+    <tr><td>10–20 min</td><td>Is-A vs Has-A test — ek sawal jo design decide karta hai</td><td>Board</td></tr>
+    <tr><td>20–35 min</td><td>Inheritance kab sahi hai (Animal/Dog)</td><td>Live coding</td></tr>
+    <tr><td>35–55 min</td><td>Composition (Car Has-A Engine) + flexibility ka demo</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td>Galti ka case study: Stack ko list se inherit karwaya</td><td>Error case study</td></tr>
+    <tr><td>70–80 min</td><td>Practice: Library + Book composition</td><td>Student practice</td></tr>
+    <tr><td>80–85 min</td><td>Student Test</td><td>Written test</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Ek Sawal Jo Sab Decide Karta Hai — "Is-A" ya "Has-A"? 🤔</h3>
+    <div class="speak">"Nayi class banane se pehle bas ek sentence bolo: 'X, ek tarah ka Y hai' ya 'X ke paas Y hai'. <b>Dog ek tarah ka Animal hai</b> — Is-A — inheritance sahi hai. <b>Car ke paas Engine hai</b> — Has-A — composition sahi hai. Ye ek sentence 90% design decisions sahi kar deta hai. Interview mein bhi yahi poocha jata hai."</div>
+    <p>Class se 5 quick examples karwao, haath uthwa ke:</p>
+    <ul>
+      <li>Car ... Engine? → Has-A (composition)</li>
+      <li>Car ... Vehicle? → Is-A (inheritance)</li>
+      <li>Phone ... Camera? → Has-A</li>
+      <li>Manager ... Employee? → Is-A</li>
+      <li>Library ... Book? → Has-A</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Inheritance kab SAHI hai — Family Analogy 👪</h3>
+    <div class="speak">"Inheritance family jaisa hai — beta papa ki property, values, surname inherit karta hai, aur apni kuch cheezein add karta hai. Sahi inheritance tab hai jab <b>beta sach mein wahi category ka ho</b>. Dog sach mein Animal hai — Animal ka har kaam Dog ko suit karta hai (khaana, sona), Dog bas apna bark add karta hai. Ye clean Is-A hai — inheritance yahan bilkul theek hai."</div>
+    <p>Yaad dilao: <code>super().__init__()</code> se parent ka setup bhi hota hai, aur <code>isinstance(dog, Animal)</code> <code>True</code> aata hai — yahi Is-A ka proof hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Composition — Hire Karo, Inherit Mat Karo 🧩</h3>
+    <div class="speak">"Composition socho ek <b>team banane</b> jaisa hai. Tumhare paas ek Engine expert hai (Engine class). Car banate waqt tum Engine expert ko <b>team mein hire</b> karte ho — uske skills use karte ho, lekin Car khud Engine nahi ban jati. Aur best baat? Kal engine badalna ho toh naya expert hire kar lo — team ka baaki kaam nahi tootta. Yahi flexibility inheritance mein nahi milti."</div>
+    <ul>
+      <li>Composition = class ke andar dusri class ka object rakhna (<code>self.engine = Engine()</code>)</li>
+      <li>Car Engine ke methods ko apne methods se <b>delegate</b> karti hai — "engine se pooch lo"</li>
+      <li>Runtime pe part badal sakte ho — PetrolEngine ki jagah ElectricEngine</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Inheritance ka Zehreela Trap — Jab Contract Tootta 🚨</h3>
+    <div class="speak">"Ab sabse important baat. Inheritance ka matlab hai: 'main parent ka HAR contract follow karunga'. Lekin agar hume sirf <b>kuch</b> cheezein chahiye — jaise Stack ko sirf list ka append/pop chahiye — toh poora list inherit karna khatra hai. Kyun? Kyunki list ke paas <code>insert()</code>, <code>reverse()</code>, <code>sort()</code> bhi hai — jo Stack ke rules todte hain! Stack mein toh sirf top se hi kuch nikal sakta hai (LIFO). Inherit kiya toh galat use karne ka darwaza khula chhod diya."</div>
+    <div class="warn">⚠️ Ye famous principle hai — <b>"Favor composition over inheritance"</b>. Matlab inheritance default choice nahi hai; jab tak Is-A clear na ho, composition chuno.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Design Decision ka Flowchart 🗺️</h3>
+    <p>Board pe ye simple flow banao:</p>
+    <ol>
+      <li>"X ek tarah ka Y hai" bol sakte ho, aur X har Y ka kaam kar sakta hai? → <b>Inheritance</b></li>
+      <li>"X ke paas/andar Y hai", ya X sirf Y ke <b>kuch</b> features chahiye? → <b>Composition</b></li>
+      <li>Part ko runtime pe badalna hai (Petrol ↔ Electric)? → <b>Composition</b> (almost always)</li>
+      <li>Parent ke saare methods child ko suit karte hain? Nahi? → <b>Composition</b></li>
+    </ol>
+    <div class="tip">🍬 <b>Ek line ka summary:</b> Inheritance = "main usi ka type hoon". Composition = "main usko use karta hoon". Use karna hamesha safer hai.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Inheritance:</b> Creating a new class from an existing class so that the child gets the parent's attributes and methods ("Is-A" relationship).</li>
+      <li><b>Composition:</b> Building a class by holding objects of other classes as attributes and delegating work to them ("Has-A" relationship).</li>
+      <li><b>Delegation:</b> A class method passing the work to its component object's method (e.g., <code>Car.start()</code> calls <code>self.engine.start()</code>).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Comparison Table (board ka center piece)</h3>
+    <table>
+      <tr><th>Point</th><th>Inheritance</th><th>Composition</th></tr>
+      <tr><td>Relationship</td><td>Is-A</td><td>Has-A</td></tr>
+      <tr><td>Code reuse</td><td>Parent se sab mil jata hai (chahiye ya na chahiye)</td><td>Sirf jo chahiye, wo delegate karke</td></tr>
+      <tr><td>Flexibility</td><td>Compile-time pe fix — parent badalna mushkil</td><td>Runtime pe part badal sakte ho</td></tr>
+      <tr><td>Coupling</td><td>Child parent pe tightly depend</td><td>Loose coupling — parts independent</td></tr>
+      <tr><td>Risk</td><td>Parent ka change child ko toad sakta hai</td><td>Thoda zyada boilerplate (delegation likhna)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Is-A / Has-A Practice Table (class se fill karwao)</h3>
+    <table>
+      <tr><th>Pair</th><th>Relationship</th><th>Design</th></tr>
+      <tr><td>Dog → Animal</td><td>Is-A</td><td>Inheritance</td></tr>
+      <tr><td>Car → Engine</td><td>Has-A</td><td>Composition</td></tr>
+      <tr><td>Square → Shape</td><td>Is-A</td><td>Inheritance</td></tr>
+      <tr><td>House → Room</td><td>Has-A</td><td>Composition</td></tr>
+      <tr><td>SavingsAccount → Account</td><td>Is-A</td><td>Inheritance</td></tr>
+      <tr><td>Report → PDFGenerator</td><td>Has-A</td><td>Composition</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Inheritance jab SAHI hai (clean Is-A)</h3>
+    <pre class="src">class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def eat(self):
+        return f"{self.name} khaana kha raha hai"
+
+class Dog(Animal):                 # Dog IS-A Animal
+    def bark(self):
+        return f"{self.name}: Bhow Bhow!"
+
+d = Dog("Sheru")
+print(d.eat())                     # parent ka kaam
+print(d.bark())                    # apna naya kaam
+print(isinstance(d, Animal))       # Is-A ka proof</pre>
+    <div class="out">Sheru khaana kha raha hai<br>Sheru: Bhow Bhow!<br>True</div>
+    <p><b>Explain:</b> Animal ke har method Dog pe suit karte hain, Dog ne bas apna behaviour add kiya. Ye inheritance ka ideal use hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Composition: Car HAS-A Engine</h3>
+    <pre class="src">class Engine:
+    def start(self):
+        return "Engine start — Vroom!"
+
+class Car:
+    def __init__(self, brand):
+        self.brand = brand
+        self.engine = Engine()        # Car HAS-A Engine
+
+    def start(self):
+        # delegation: apna kaam engine se karwaya
+        return f"{self.brand}: " + self.engine.start()
+
+c = Car("Tesla")
+print(c.start())
+print(isinstance(c, Engine))          # Car Engine NAHI hai</pre>
+    <div class="out">Tesla: Engine start — Vroom!<br>False</div>
+    <p><b>Explain:</b> <code>isinstance</code> <code>False</code> aaya — Car Engine ka type nahi hai, bas use hold karti hai. Yahi Is-A aur Has-A ka code-level proof hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Composition ki SUPERPOWER: part runtime pe badlo</h3>
+    <pre class="src">class PetrolEngine:
+    def start(self):
+        return "Petrol engine start"
+
+class ElectricEngine:
+    def start(self):
+        return "Battery se silent start"
+
+class Car:
+    def __init__(self, brand, engine):
+        self.brand = brand
+        self.engine = engine          # bahar se diya hua part
+
+    def start(self):
+        return f"{self.brand}: " + self.engine.start()
+
+c1 = Car("Swift", PetrolEngine())
+c2 = Car("Nexon EV", ElectricEngine())
+print(c1.start())
+print(c2.start())
+
+c1.engine = ElectricEngine()          # retrofit! petrol se electric
+print(c1.start())</pre>
+    <div class="out">Swift: Petrol engine start<br>Nexon EV: Battery se silent start<br>Swift: Battery se silent start</div>
+    <p><b>Explain:</b> Car ki class code ek baar likhi, engines unlimited. Inheritance mein ye impossible tha — har engine type ke liye alag class banani padti (PetrolCar, ElectricCar, CNGCar... explosion!). Isi ko design mein "composition over inheritance" kehte hain.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Inheritance ka GALAT use: Stack ko list se banaya</h3>
+    <pre class="src">class MyStack(list):              # ❌ Stack IS-A list? Nahi!
+    def push(self, item):
+        self.append(item)
+
+s = MyStack()
+s.push(1)
+s.push(2)
+print(s)
+
+s.insert(0, 99)     # list ka method — Stack ke LIFO rule ko toda!
+print(s)
+
+s.sort()            # aur ye bhi available hai — Stack mein sort kahan?
+print(s)</pre>
+    <div class="out">[1, 2]<br>[99, 1, 2]<br>[1, 2, 99]</div>
+    <p><b>Explain:</b> Stack ka contract hai: sirf push (top pe) aur pop (top se). Inherit karne se list ke saare methods leak ho gaye — user galti se stack ko corrupt kar sakta hai. "Thoda code reuse chahiye" inheritance ka reason nahi hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Sahi design: Stack HAS-A list (composition)</h3>
+    <pre class="src">class Stack:
+    def __init__(self):
+        self._items = []            # Stack HAS-A list (private)
+
+    def push(self, item):
+        self._items.append(item)    # delegation
+
+    def pop(self):
+        return self._items.pop()
+
+    def __len__(self):              # Day 53 ka dunder bhi yaad hai na!
+        return len(self._items)
+
+s = Stack()
+s.push(1)
+s.push(2)
+print(len(s))
+print(s.pop())
+print(s.pop())
+# s.insert(0, 99)  # ❌ ye method exist hi nahi karta — contract safe!</pre>
+    <div class="out">2<br>2<br>1</div>
+    <p><b>Explain:</b> Composition ne Stack ka contract lock kar diya — LIFO rule todna impossible ho gaya. Aur kal list se <code>deque</code> pe shift karna ho toh sirf class ke andar ki line badlegi, baaki code safe.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <p><b>Q:</b> Sir, phir inheritance ka use hi kyu karte hain? Composition toh better lagta hai.<br>
+    <b style="color:var(--green)">A:</b> Inheritance tab shining hota hai jab Is-A sach mein true ho aur polymorphism chahiye — ek hi list mein Dog, Cat, Bird rakh ke sab pe <code>speak()</code> call karna. Frameworks (jaise Django ke views) inheritance se plugin structure banate hain. Galat use karna problem hai, inheritance khud nahi.</p>
+
+    <p><b>Q:</b> Composition mein har method likhna padta hai (delegation) — ye extra kaam nahi?<br>
+    <b style="color:var(--green)">A:</b> Thoda boilerplate hota hai, haan. Lekin ye extra lines hi tumhara safety wall hai — bahar wala code sirf unhi methods ko chhoo sakta hai jo tumne expose kiye. Control > lines of code.</p>
+
+    <p><b>Q:</b> Kya composition aur inheritance saath use ho sakte hain?<br>
+    <b style="color:var(--green)">A:</b> Bilkul — real projects mein dono saath hote hain. <code>RacingCar(Vehicle)</code> inheritance se bana, lekin uske andar <code>self.engine = TurboEngine()</code> composition se. Rule yaad rakho: relationships pehle decide karo, tools baad mein.</p>
+
+    <p><b>Q:</b> Multiple inheritance ka kya scene hai? Ek class do parents se?<br>
+    <b style="color:var(--green)">A:</b> Python allow karta hai (<code>class C(A, B)</code>) aur MRO (Method Resolution Order) se decide hota hai kaunsa method milega — lekin ye advanced aur risky hai. Isi liye community recommendation hai: multiple inheritance sirf <b>mixins</b> ke liye, warna composition. Aage ke projects mein jab zaroorat hogi tab detail karenge.</p>
+
+    <p><b>Q:</b> <code>_items</code> mein underscore kyu lagaya Stack mein?<br>
+    <b style="color:var(--green)">A:</b> Day 52 wali convention yaad karo — <code>_items</code> matlab "andar ki cheez, bahar se mat chhoo". Composition mein component object aksar protected hota hai, kyunki bahar se usse seedha manipulate karna hi to wo contract todta hai jise humne bachaya.</p>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test — Day 54 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Total: 10 marks</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:40%">Question</th><th style="width:10%">Marks</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>Inheritance aur composition ka ek-ek line mein matlab?</td><td>2</td><td>Inheritance: child class parent se attributes/methods leti hai (Is-A). Composition: ek class dusri class ke object ko attribute rakhti hai (Has-A).</td></tr>
+      <tr><td>2</td><td>"Report has a PDFGenerator" — kaunsa design use karoge?</td><td>2</td><td>Composition — Report ke andar PDFGenerator ka object attribute banega.</td></tr>
+      <tr><td>3</td><td>Stack ko list se inherit karna kyu galat tha?</td><td>2</td><td>List ke saare methods (insert, sort, reverse) leak ho jate hain jo Stack ke LIFO contract todte hain.</td></tr>
+      <tr><td>4</td><td>Delegation ka matlab ek example se likho.</td><td>2</td><td>Class ka method kaam component object ko de dena — jaise <code>Car.start()</code> ke andar <code>self.engine.start()</code> call karna.</td></tr>
+      <tr><td>5</td><td>Composition ki sabse badi advantage kya hai?</td><td>2</td><td>Runtime pe part badal sakte ho (flexibility) aur loose coupling rehti hai — ek part ka change baaki ko nahi toadta.</td></tr>
+    </table>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Do pairs ka design decision likho (Is-A ya Has-A?) aur uske hisaab se code likho: <code>Laptop → Battery</code>, <code>Manager → Employee</code>.</li>
+      <li>Ek <code>Library</code> class banao (composition) jo <code>Book</code> objects ki list rakhe, jisme <code>add_book()</code>, <code>total_books()</code> aur <code>find(title)</code> ho.</li>
+      <li>Demo 3 jaisa <code>Notification</code> system banao: <code>EmailNotifier</code> aur <code>SMSNotifier</code> classes (dono mein <code>send(msg)</code>), aur ek <code>Order</code> class jo constructor mein notifier le — <code>order.confirm()</code> notification bheje.</li>
+      <li>Galat design ka example khud banao: ek <code>Vehicle</code> class aur usse inherit karke <code>Car</code> — phir ek aisa method Vehicle mein add karo jo Car pe suit nahi karta (jaise <code>fly()</code>), aur comment mein likho ki isse composition se kaise fix hoga.</li>
+      <li><b>Bonus (challenging):</b> Ek <code>Computer</code> class banao jisme <code>Processor</code>, <code>RAM</code>, <code>Storage</code> — teeno component classes composition se ho. Har component ka apna <code>specs()</code> method ho, aur <code>Computer.specs()</code> teeno ka output jod kar ek string de. Ek component (RAM) ko runtime pe upgrade karke dikhao.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Design decisions
+# Laptop → Battery : Has-A → composition
+class Battery:
+    def __init__(self, capacity):
+        self.capacity = capacity
+
+class Laptop:
+    def __init__(self, brand, capacity):
+        self.brand = brand
+        self.battery = Battery(capacity)
+
+# Manager → Employee : Is-A → inheritance
+class Employee:
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+
+class Manager(Employee):
+    def __init__(self, name, salary, team_size):
+        super().__init__(name, salary)
+        self.team_size = team_size
+
+# 2. Library composition
+class Book:
+    def __init__(self, title):
+        self.title = title
+
+class Library:
+    def __init__(self):
+        self.books = []
+
+    def add_book(self, title):
+        self.books.append(Book(title))
+
+    def total_books(self):
+        return len(self.books)
+
+    def find(self, title):
+        for b in self.books:
+            if b.title == title:
+                return b.title + " mili!"
+        return "Nahi mili"
+
+lib = Library()
+lib.add_book("Python Basics")
+lib.add_book("OOP Pro")
+print(lib.total_books())      # 2
+print(lib.find("OOP Pro"))    # OOP Pro mili!
+
+# 3. Notification system
+class EmailNotifier:
+    def send(self, msg):
+        return "EMAIL: " + msg
+
+class SMSNotifier:
+    def send(self, msg):
+        return "SMS: " + msg
+
+class Order:
+    def __init__(self, order_id, notifier):
+        self.order_id = order_id
+        self.notifier = notifier
+
+    def confirm(self):
+        return self.notifier.send(f"Order #{self.order_id} confirmed!")
+
+o1 = Order(101, EmailNotifier())
+o2 = Order(102, SMSNotifier())
+print(o1.confirm())   # EMAIL: Order #101 confirmed!
+print(o2.confirm())   # SMS: Order #102 confirmed!
+
+# 4. Galat design ka example
+class Vehicle:
+    def drive(self):
+        return "Chal raha hai"
+
+    def fly(self):        # ❌ Car ke liye suit nahi karta!
+        return "Ud raha hai"
+
+class Car(Vehicle):
+    pass
+
+c = Car()
+print(c.fly())    # "Ud raha hai" — Car ud sakti hai?! Design bug.
+# Fix: fly() ko Vehicle se hatao, ek alag FlyingMachine
+# composition se banado — sirf wahi classes ke paas ho jo ud sakti hain.
+
+# 5. Bonus: Computer
+class Processor:
+    def __init__(self, model):
+        self.model = model
+
+    def specs(self):
+        return "CPU: " + self.model
+
+class RAM:
+    def __init__(self, gb):
+        self.gb = gb
+
+    def specs(self):
+        return f"RAM: {self.gb}GB"
+
+class Storage:
+    def __init__(self, ssd):
+        self.ssd = ssd
+
+    def specs(self):
+        return f"Storage: {self.ssd}GB SSD"
+
+class Computer:
+    def __init__(self, cpu, ram, storage):
+        self.cpu = cpu
+        self.ram = ram
+        self.storage = storage
+
+    def specs(self):
+        return self.cpu.specs() + " | " + self.ram.specs() + " | " + self.storage.specs()
+
+pc = Computer(Processor("i7"), RAM(16), Storage(512))
+print(pc.specs())
+pc.ram = RAM(32)          # runtime upgrade!
+print(pc.specs())
+# CPU: i7 | RAM: 16GB | Storage: 512GB SSD
+# CPU: i7 | RAM: 32GB | Storage: 512GB SSD</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Is-A vs Has-A test 5 examples ke saath khud apply kiya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Clean inheritance example (Dog/Animal) khud likha</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Composition + delegation wali Car class khud likhi</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Engine runtime pe swap karke flexibility ka demo dekha</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Stack/list ka galat inheritance case study samjha aur composition se fix kiya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student Test 8+ marks pe clear kiya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day53.html"><span class="dir">← PREV</span>Day 53: Dunder/Magic Methods — Operator Overloading</a>
+    <a href="day55.html"><span class="dir">NEXT →</span>Day 55: Abstract Base Classes + Shape Hierarchy Project</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 54 of 90 • Favor composition over inheritance — ye line ab tumhara mantra hai 🔥</footer>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d54-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

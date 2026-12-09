@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 16 — Exception Handling — try, catch, finally, throw | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day16.html">Day 16</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 16 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 16</div>
+    <h1>Exception Handling — try, catch, finally, throw 🛡️</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍💻 Intermediate</span>
+      <span class="chip">🎯 Program kabhi crash na ho</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Exception kya hai? Crash live dikhao</td><td>Live demo + Discussion</td></tr>
+    <tr><td>10–25 min</td><td>try-catch block — error ko pakadna</td><td>Board + Live coding</td></tr>
+    <tr><td>25–40 min</td><td>Multiple catch blocks aur exception hierarchy</td><td>Board + Code</td></tr>
+    <tr><td>40–50 min</td><td>finally block — hamesha chalne wala code</td><td>Live coding</td></tr>
+    <tr><td>50–65 min</td><td>throw aur throws — khud exception phenkna</td><td>Live coding</td></tr>
+    <tr><td>65–80 min</td><td>Custom Exception class banana</td><td>Student practice</td></tr>
+    <tr><td>80–85 min</td><td>Student Test</td><td>Written test</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Exception kya hota hai? Crash live dikhao 🚨</h3>
+    <div class="speak">"Socho tum bike chala rahe ho aur road ke beech ek gaddha aa gaya. Bike gir gayi — program crash. Exception wahi gaddha hai: runtime pe achanak aane wali problem jo normal flow ko tod deti hai. Aaj hum seekhenge ki gaddha bharne ka nahi, <b>helmet pehen ne</b> ka — matlab crash hone pe program girna nahi chahiye, sambhal jaye."</div>
+    <p><b>Pehle crash dikhao, phir fix karo</b> — ye order important hai. Neeche wala Demo 1 run karo: program beech mein hi mar jata hai, last line kabhi print nahi hoti.</p>
+    <div class="warn">⚠️ Students ko ye clear karo: <b>Exception ≠ Error in code logic</b>. Syntax galat ho to compile hi nahi hota. Exception wo hota hai jo <b>compile ho kar runtime pe</b> phatta hai — divide by zero, file na milna, array ki limit cross karna.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: try-catch — Helmet Analogy 🪖</h3>
+    <div class="speak">"try block matlab: 'ye risky kaam karne ki koshish karo'. catch block matlab: 'agar gir gaye, to yeh sambhalo'. Bina helmet ke accident = program crash. Helmet (try-catch) pehna to accident hota bhi hai, to sirf chot lagti hai — program zinda rehta hai aur aage chalta hai."</div>
+    <p><b>Board pe flow likho:</b></p>
+    <pre class="src">try {
+    // risky code — jahan exception aa sakta hai
+} catch (ExceptionType e) {
+    // exception aaya to ye chalega
+}
+// try-catch ke BAAKI code — hamesha chalta hai</pre>
+    <p>👉 Sabse zaroori baat: exception catch hone ke baad <b>program wahi se aage badhta hai jahan se crash hua tha</b> — poora program nahi marta.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Multiple catch — Alag Alag Bimari, Alag Alag Doctor 🩺</h3>
+    <div class="speak">"Ek hi try block se alag-alag problems nikal sakti hain. Number galat format mein ho to NumberFormatException, number zero se divide karo to ArithmeticException. Jaise ek hospital mein alag-alag specialists hote hain — eye specialist, bone specialist — waise ek try ke neeche kai catch blocks rakh sakte ho. Har catch apni specific problem pakadta hai."</div>
+    <p><b>Rule yaad karwao:</b> catch blocks ka order — <b>specific pehle, general baad mein</b>. <code>catch (Exception e)</code> sabse upar likh doge to neeche wale catch kabhi tak nahi pahunchenge, aur compiler error dega: <i>"exception has already been caught"</i>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: finally — Fuse Box Analogy 💡</h3>
+    <div class="speak">"Ghar ka fuse box socho: short circuit ho ya na ho, jab bhi electrician kaam khatam karta hai, main switch OFF karta hi hai. finally block wahi main switch hai — chahe exception aaye, na aaye, chahe catch ho jaye ya na ho, <b>finally hamesha chalega</b>. Isliye cleanup ka kaam — file band karna, database connection band karna — hamesha finally mein rakhte hain."</div>
+    <p><b>Ek sawal class se poocho:</b> "Agar catch block mein <code>return</code> kar diya, to finally chalega ya nahi?" — Jawab: <b>haan, finally phir bhi chalega</b>. Ye interview ka favourite question hai.</p>
+    <div class="tip">🍬 Sirf ek case hai jab finally nahi chalta: <code>System.exit(0)</code> — poora JVM hi band ho gaya.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: throw aur throws — Referee Analogy 🏁</h3>
+    <div class="speak">"Cricket mein umpire jab galat ball dekhta hai, to khud 'No ball!' chillata hai. <b>throw</b> = programmer khud apne code se exception phenkna — 'ye data galat hai, main isse reject karta hoon'. Aur <b>throws</b> = function ke signature pe warning board — 'is function mein checked exception aa sakta hai, caller tayyar rehna'."</div>
+    <p><b>Spelling pe dhyan dilao (common confusion):</b></p>
+    <ul>
+      <li><code>throw new ArithmeticException(...)</code> — ek <b>object</b> phenko, line ke andar</li>
+      <li><code>void check() throws IOException</code> — method declaration pe <b>declare</b> karo</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Checked vs Unchecked + Custom Exception 🎫</h3>
+    <div class="speak">"Do tarah ke exceptions hain. <b>Unchecked</b> (RuntimeException ke bacche) — jaise speed me bina helmet: police rok nahi rahi, par giroge to chot to lagegi. Compiler force nahi karta. <b>Checked</b> — jaise flight ke liye ticket: bina ticket (try-catch ya throws ke) compiler entry hi nahi dega. File handling aur SQL aise checked exceptions hain."</div>
+    <p>Phir custom exception banwao — <code>class InvalidMarksException extends Exception</code>. Yaad dilao: apni class banane ke liye <b>extends Exception</b> (checked) ya <b>extends RuntimeException</b> (unchecked) karna hota hai, aur message super() ko pass karte hain.</p>
+    <div class="tip">🍬 Interview one-liner: "Exception ek event hai jo program ke normal flow ko disturb karta hai; Exception class ka har object iska witness hai."</div>
+  </div>
+
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Exception:</b> An abnormal event that occurs during program execution and disturbs its normal flow.</li>
+      <li><b>Exception Handling:</b> The mechanism of catching and managing runtime exceptions so the program does not terminate abruptly.</li>
+      <li><b>try block:</b> The block that contains code which may throw an exception.</li>
+      <li><b>catch block:</b> The block that handles a particular type of exception.</li>
+      <li><b>finally block:</b> The block that always executes, whether an exception occurred or not — used for cleanup.</li>
+      <li><b>throw:</b> Keyword used to explicitly throw an exception object from code.</li>
+      <li><b>throws:</b> Keyword used in a method declaration to declare exceptions that the method may throw.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Exception Hierarchy (board pe tree banao)</h3>
+    <pre class="src">Object
+ └── Throwable
+      ├── Error            (JVM-level: OutOfMemoryError — handle nahi karte)
+      └── Exception
+           ├── IOException, SQLException      → CHECKED (compile time check)
+           └── RuntimeException
+                ├── ArithmeticException        → UNCHECKED
+                ├── NullPointerException
+                ├── ArrayIndexOutOfBoundsException
+                └── NumberFormatException</pre>
+    <p>✅ Yaad rakhne ka formula: <b>RuntimeException ke family = unchecked, baaki Exception = checked, Error = ignore.</b></p>
+  </div>
+
+  <div class="card">
+    <h3>C. Common Exceptions Table</h3>
+    <table>
+      <tr><th>Exception</th><th>Kab aata hai</th><th>Example</th></tr>
+      <tr><td><code>ArithmeticException</code></td><td>Integer zero se divide</td><td><code>10 / 0</code></td></tr>
+      <tr><td><code>NullPointerException</code></td><td>null object pe method call</td><td><code>String s = null; s.length()</code></td></tr>
+      <tr><td><code>ArrayIndexOutOfBoundsException</code></td><td>Array ki limit cross</td><td><code>arr[5]</code> jab length 3 ho</td></tr>
+      <tr><td><code>NumberFormatException</code></td><td>Galat string ko number banana</td><td><code>Integer.parseInt("abc")</code></td></tr>
+      <tr><td><code>ClassCastException</code></td><td>Galat type cast</td><td>Object mein Integer, String mein cast</td></tr>
+      <tr><td><code>FileNotFoundException</code></td><td>File exist nahi karti</td><td><code>new FileReader("xyz.txt")</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Syntax Cheat Sheet</h3>
+    <pre class="src">try { } catch (Type e) { }                    // basic
+try { } catch (A e) { } catch (B e) { }        // multiple catch
+try { } catch (A | B e) { }                    // multi-catch (Java 7+)
+try { } finally { }                            // finally only
+try { } catch (e) { } finally { }              // full form
+throw new SomeException("message");            // explicit throw
+void m() throws IOException { }                // declare throws</pre>
+  </div>
+
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — har demo compile karke dikhao:</p>
+
+  <div class="card"><h3>Demo 1 – Bina try-catch: Program Crash (jaan boojh ke karwao)</h3>
+    <pre class="src">public class CrashDemo {
+    public static void main(String[] args) {
+        int[] marks = {90, 85, 70};
+        System.out.println("Program start...");
+        System.out.println(marks[5]);   // gaddha! length 3 hai, index 5 nahi
+        System.out.println("Program end...");   // ye kabhi nahi chalega
+    }
+}</pre>
+    <div class="out">Program start...<br>Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 3<br>&nbsp;&nbsp;&nbsp;&nbsp;at CrashDemo.main(CrashDemo.java:5)</div>
+    <p>👉 Point out karo: <b>"Program end..." print nahi hua</b> — exception aate hi program wahi mar gaya. Ab isi program ko helmet pehnaate hain.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – try-catch se Sambhalna</h3>
+    <pre class="src">public class SafeDemo {
+    public static void main(String[] args) {
+        try {
+            int a = 10, b = 0;
+            int result = a / b;   // yahan exception aayega
+            System.out.println("Result: " + result);
+        } catch (ArithmeticException e) {
+            System.out.println("Error pakda gaya: " + e.getMessage());
+        }
+        System.out.println("Program end - crash nahi hua!");
+    }
+}</pre>
+    <div class="out">Error pakda gaya: / by zero<br>Program end - crash nahi hua!</div>
+    <p><b>Samjhao:</b> <code>a / b</code> ki line pe exception utha, to uske baad ki try lines skip ho gayi, seedha catch chala. Aur sabse neeche wali line bhi chal gayi — program zinda.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Multiple catch + finally</h3>
+    <pre class="src">public class MultiCatchDemo {
+    public static void main(String[] args) {
+        try {
+            String input = "abc";
+            int n = Integer.parseInt(input);   // "abc" number nahi hai
+            System.out.println("Number: " + n);
+        } catch (NumberFormatException e) {
+            System.out.println("Number nahi hai: " + e.getMessage());
+        } catch (Exception e) {
+            System.out.println("General error: " + e.getMessage());
+        } finally {
+            System.out.println("Finally hamesha chalta hai.");
+        }
+    }
+}</pre>
+    <div class="out">Number nahi hai: For input string: "abc"<br>Finally hamesha chalta hai.</div>
+    <p><b>Live experiment karo:</b> <code>input</code> ko <code>"42"</code> kar do → ab NumberFormatException nahi aayega, "Number: 42" print hoga, par <b>finally phir bhi chalega</b>. Ye experiment students ko yaad rehta hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – throw: Khud Exception Phenkna</h3>
+    <pre class="src">public class ThrowDemo {
+    static void validateAge(int age) {
+        if (age &lt; 18) {
+            throw new IllegalArgumentException("Age 18 se kam hai: " + age);
+        }
+        System.out.println("Vote allowed, age = " + age);
+    }
+
+    public static void main(String[] args) {
+        try {
+            validateAge(15);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Caught: " + e.getMessage());
+        }
+        validateAge(21);
+    }
+}</pre>
+    <div class="out">Caught: Age 18 se kam hai: 15<br>Vote allowed, age = 21</div>
+    <p><b>Samjhao:</b> <code>throw</code> ne exception "phenka", aur usse pakadne ke liye caller ne try-catch lagaya. Real projects mein validation isi tarah hoti hai — galat data aaye to turant reject.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Custom Exception Class (aaj ka WOW moment) 🤯</h3>
+    <pre class="src">class InvalidMarksException extends Exception {
+    public InvalidMarksException(String message) {
+        super(message);   // Exception class ko message de diya
+    }
+}
+
+public class CustomDemo {
+    static void checkMarks(int marks) throws InvalidMarksException {
+        if (marks &lt; 0 || marks &gt; 100) {
+            throw new InvalidMarksException("Marks 0-100 ke beech hone chahiye, mile: " + marks);
+        }
+        System.out.println("Marks valid hain: " + marks);
+    }
+
+    public static void main(String[] args) {
+        try {
+            checkMarks(85);
+            checkMarks(150);
+        } catch (InvalidMarksException e) {
+            System.out.println("Custom Exception: " + e.getMessage());
+        }
+    }
+}</pre>
+    <div class="out">Marks valid hain: 85<br>Custom Exception: Marks 0-100 ke beech hone chahiye, mile: 150</div>
+    <div class="tip">🍬 <code>throws InvalidMarksException</code> declare karna zaroori tha kyunki humne <b>Exception</b> (checked) extend kiya. Agar <b>RuntimeException</b> extend karte to declare karne ki zaroorat nahi hoti.</div>
+  </div>
+
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Exception aane pe program ka kya hota hai?</td><td>Bina handling ke program usi line pe terminate ho jata hai</td></tr>
+      <tr><td>2</td><td>try block ke baad catch na lagaye to?</td><td>Compile error nahi, par exception handle nahi hoga — program crash karega</td></tr>
+      <tr><td>3</td><td>finally kab nahi chalta?</td><td><code>System.exit()</code> ya JVM crash hone pe</td></tr>
+      <tr><td>4</td><td>throw aur throws mein difference?</td><td>throw ek exception object phenkta hai; throws method pe exceptions declare karta hai</td></tr>
+      <tr><td>5</td><td>ArithmeticException checked hai ya unchecked?</td><td>Unchecked — RuntimeException ka baccha hai</td></tr>
+      <tr><td>6</td><td>Custom exception kaise banate hain?</td><td><code>extends Exception</code> (checked) ya <code>extends RuntimeException</code> (unchecked)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>System.out.println(10 / 0);</code></td><td><code>ArithmeticException: / by zero</code></td></tr>
+      <tr><td><code>String s = null; s.length();</code></td><td><code>NullPointerException</code></td></tr>
+      <tr><td><code>Integer.parseInt("12a");</code></td><td><code>NumberFormatException: For input string: "12a"</code></td></tr>
+      <tr><td>try mein <code>return</code> hai, finally bhi hai — finally chalega?</td><td>Haan, return se pehle finally chalta hai</td></tr>
+      <tr><td><code>catch (Exception e)</code> pehle aur <code>catch (ArithmeticException e)</code> baad mein — chalega?</td><td>Compile error — specific catch unreachable hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>catch (Exception e) { } catch (IOException e) { }</code></td><td>Order ulta karo — IOException pehle</td></tr>
+      <tr><td><code>throw IllegalArgumentException("bad");</code></td><td><code>new</code> missing — <code>throw new IllegalArgumentException("bad")</code></td></tr>
+      <tr><td><code>throw new Exception("x");</code> bina try/throws ke</td><td>Checked exception — try-catch wrap karo ya method pe <code>throws Exception</code> likho</td></tr>
+      <tr><td><code>finally { return 5; }</code></td><td>finally mein return avoid karo — try/catch ka result chhup jata hai</td></tr>
+    </table>
+  </div>
+
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 16 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is an exception?</td><td>An abnormal event that occurs at runtime and disturbs the normal flow of the program.</td></tr>
+      <tr><td>2</td><td>Explain try, catch, finally.</td><td>try holds risky code; catch handles a thrown exception; finally always executes for cleanup work.</td></tr>
+      <tr><td>3</td><td>throw vs throws?</td><td>throw is used inside a method to explicitly throw one exception object; throws is used in the method signature to declare possible exceptions.</td></tr>
+      <tr><td>4</td><td>Checked vs unchecked exception?</td><td>Checked exceptions are verified at compile time (IOException) and must be handled or declared; unchecked (RuntimeException family) are not checked by the compiler.</td></tr>
+      <tr><td>5</td><td>Can we have try without catch?</td><td>Yes — try-finally is valid. But try alone (without catch or finally) is a compile error.</td></tr>
+      <tr><td>6</td><td>Does finally run if catch has return?</td><td>Yes — finally executes before the method actually returns.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Question — Solution</h3>
+    <pre class="src">import java.util.Scanner;
+
+public class SafeDivision {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        try {
+            System.out.print("Pehla number: ");
+            int a = sc.nextInt();
+            System.out.print("Dusra number: ");
+            int b = sc.nextInt();
+            System.out.println("Result: " + (a / b));
+        } catch (ArithmeticException e) {
+            System.out.println("Zero se divide nahi kar sakte!");
+        } finally {
+            System.out.println("Calculation try complete.");
+        }
+    }
+}</pre>
+    <p>Input <code>10</code>, <code>0</code> → Output: <code>Zero se divide nahi kar sakte!</code> + <code>Calculation try complete.</code></p>
+  </div>
+
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Write a program that reads two numbers and divides them — handle <b>ArithmeticException</b> aur <b>NumberFormatException</b> dono alag-alag catch blocks se.</li>
+      <li>Ek array of 5 elements banao aur user se index input lo — <b>ArrayIndexOutOfBoundsException</b> handle karo.</li>
+      <li>Aise program mein finally ka use dikhao jo exception aaye ya na aaye, "Program finished" print kare.</li>
+      <li><code>throw</code> use karke ek method likho jo negative amount deposit karne pe exception phenke.</li>
+      <li><b>Bonus (challenging):</b> Apna custom exception <code>InsufficientBalanceException</code> banao — bank withdrawal mein balance kam ho to ye exception throw ho aur catch ho kar friendly message dikhe.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">// Bonus: InsufficientBalanceException
+class InsufficientBalanceException extends Exception {
+    public InsufficientBalanceException(String message) {
+        super(message);
+    }
+}
+
+public class BankDemo {
+    static void withdraw(int balance, int amount) throws InsufficientBalanceException {
+        if (amount &gt; balance) {
+            throw new InsufficientBalanceException(
+                "Balance kam hai! Balance: " + balance + ", mange: " + amount);
+        }
+        System.out.println("Withdraw ho gaya, bacha balance: " + (balance - amount));
+    }
+
+    public static void main(String[] args) {
+        try {
+            withdraw(1000, 500);
+            withdraw(500, 2000);
+        } catch (InsufficientBalanceException e) {
+            System.out.println("Sorry: " + e.getMessage());
+        }
+    }
+}</pre>
+    <div class="out">Withdraw ho gaya, bacha balance: 500<br>Sorry: Balance kam hai! Balance: 500, mange: 2000</div>
+  </div>
+
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Crash demo live dikhaya (bina try-catch)</span></label>
+    <label><input type="checkbox" data-id="c2"><span>try-catch ka demo khud likh kar chalaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Multiple catch blocks ka order samjha (specific pehle)</span></label>
+    <label><input type="checkbox" data-id="c4"><span>finally block ka experiment karwaya (return wala sawal)</span></label>
+    <label><input type="checkbox" data-id="c5"><span>throw aur throws ka difference board pe likhwaya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Custom Exception class ka demo banwaya</span></label>
+
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day15.html"><span class="dir">← PREV</span>Day 15: Packages, Imports aur Mini Project</a>
+    <a href="day17.html"><span class="dir">NEXT →</span>Day 17: Collections — ArrayList, LinkedList</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d16-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

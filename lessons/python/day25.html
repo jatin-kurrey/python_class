@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 25 — Iterators &amp; Generators  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day25.html">Day 25</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 25 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 25</div>
+    <h1>Iterators &amp; Generators 🔁</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Intermediate (loops aane chahiye)</span>
+      <span class="chip">🎯 Iteration protocol + yield + Memory saving</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Iterable vs Iterator — kya aur kyu?</td><td>Discussion</td></tr>
+    <tr><td>10–20 min</td><td><code>iter()</code>, <code>next()</code> + StopIteration</td><td>Live coding</td></tr>
+    <tr><td>20–30 min</td><td>for loop ke peeche ka sach</td><td>Board + Code</td></tr>
+    <tr><td>30–45 min</td><td>Custom iterator class (<code>__iter__</code> / <code>__next__</code>)</td><td>Live coding</td></tr>
+    <tr><td>45–60 min</td><td>Generators with <code>yield</code></td><td>Live coding</td></tr>
+    <tr><td>60–70 min</td><td>Generator expressions + Memory comparison</td><td>Board + Code</td></tr>
+    <tr><td>70–85 min</td><td>Fibonacci + Infinite generator + Test</td><td>Practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Iterable vs Iterator — Tiffin Analogy 🍱</h3>
+    <div class="speak">"Iterable wo hai jisme se cheezein nikal sakte ho — list, tuple, string. Iterator wo <b>waiter</b> hai jo ek-ek item nikaal ke plate mein deta hai. List pura tiffin hai — usme se khaana khud nahi nikalta. Waiter (iterator) yaad rakhta hai ki kis plate tak pahunch chuka hai."</div>
+    <ul>
+      <li><b>Iterable:</b> jispe <code>for</code> loop chal sakta hai (iske paas <code>__iter__</code> hai) — list, tuple, str, dict</li>
+      <li><b>Iterator:</b> jispe <code>next()</code> chal sakta hai (iske paas <code>__iter__</code> <b>aur</b> <code>__next__</code> hai)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: iter() aur next() 🎛️</h3>
+    <div class="speak">"iter() waiter ko bulata hai, next() usse 'agla item do' bolta hai. Samaan khatam hone pe Python <b>StopIteration</b> phenkta hai — ye error nahi, ek <b>signal</b> hai: 'sahab, sabba khatam!'"</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: for loop ke peeche ka sach 🕵️</h3>
+    <div class="speak">"for loop jaadu nahi karta. Wo andar se khud <code>iter()</code> call karta hai, phir baar-baar <code>next()</code>, aur StopIteration aate hi ruk jaata hai. Aaj hum uska curtain uthayenge."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Apna Iterator — Class se 🔧</h3>
+    <div class="speak">"Sirf do jaadu ke mantras yaad rakho: <code>__iter__</code> kehta hai 'main iterator bano', <code>__next__</code> agla item deta hai aur apni position khud yaad rakhta hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Generators — yield ka checkpoint ⏸️</h3>
+    <div class="speak">"Generator ek special function hai jo <code>return</code> nahi, <code>yield</code> karta hai. yield = <b>save-point</b>. Jaise game mein checkpoint pe save hota hai — function wahin ruk jaata hai, agli baar next() bolo toh wahin se aage badhta hai. Pura data memory mein nahi rakhta — <b>on-demand</b> banata hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Generator Expression — bracket ka kamaal 🤏</h3>
+    <p><code>[x*x for x in nums]</code> → pura list ban jaata hai. Wahi cheez <b>round brackets</b> mein → <code>(x*x for x in nums)</code> → generator! Kuch bhi abhi nahi banta, sirf plan ban jaata hai.</p>
+    <div class="speak">"List comprehension = abhi 100 rotiyan banalo. Generator expression = jab khaane wala aaye, tab ek roti banao. Bhookh jitni hai, utni hi roti."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Iterable:</b> An object capable of returning its members one at a time (e.g. list, tuple, string).</li>
+      <li><b>Iterator:</b> An object that represents a stream of data; it has a <code>__next__()</code> method and remembers its position.</li>
+      <li><b>Iteration Protocol:</b> Call <code>__iter__()</code> to get an iterator, call <code>__next__()</code> for each item, receive <code>StopIteration</code> when done.</li>
+      <li><b>Generator:</b> A function that uses <code>yield</code> to return values one at a time, pausing between each call.</li>
+      <li><b>Generator Expression:</b> <code>(expression for item in iterable)</code> — the lazy version of a list comprehension.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Iteration Protocol Table</h3>
+    <table>
+      <tr><th>Tool</th><th>Kaam</th></tr>
+      <tr><td><code>iter(obj)</code></td><td>Iterable se iterator banata hai</td></tr>
+      <tr><td><code>next(it)</code></td><td>Iterator se agla item deta hai</td></tr>
+      <tr><td><code>StopIteration</code></td><td>"Samaan khatam" ka signal</td></tr>
+      <tr><td><code>__iter__</code></td><td>Object ko <b>iterable</b> banata hai</td></tr>
+      <tr><td><code>__next__</code></td><td>Object ko <b>iterator</b> banata hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. List vs Generator — sabse important table</h3>
+    <table>
+      <tr><th>Feature</th><th>List</th><th>Generator</th></tr>
+      <tr><td>Memory</td><td>Saara data ek saath</td><td>Ek time pe ek item</td></tr>
+      <tr><td>Banane ki speed</td><td>Slow (sab pehle se banta hai)</td><td>Instant (sirf plan banta hai)</td></tr>
+      <tr><td>Reuse</td><td>Baar-baar loop kar sakte ho</td><td>Ek hi baar (exhaust ho jaata hai)</td></tr>
+      <tr><td>Indexing</td><td><code>lst[0]</code> ✔️</td><td><code>gen[0]</code> ❌</td></tr>
+      <tr><td>Best for</td><td>Chhota data, reuse</td><td>Bada data / ek hi pass mein kaam</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. yield vs return</h3>
+    <table>
+      <tr><th>return</th><th>yield</th></tr>
+      <tr><td>Function turant <b>khatam</b></td><td>Function <b>pause</b> hota hai</td></tr>
+      <tr><td>Ek hi value</td><td>Kai values, ek-ek karke</td></tr>
+      <tr><td>State bhool jaata hai</td><td>State (variables) yaad rehti hai</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – iter() aur next()</h3>
+    <pre class="src">nums = [10, 20, 30]
+it = iter(nums)        # list se iterator bana
+print(next(it))        # 10
+print(next(it))        # 20
+print(next(it))        # 30</pre>
+    <div class="out">10<br>20<br>30</div>
+    <div class="warn">⚠️ Ek aur <code>next(it)</code> chalao → <b>StopIteration</b> exception aayega. Ye crash nahi, protocol ka signal hai.</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – for loop andar se aise chalta hai</h3>
+    <pre class="src">nums = [10, 20, 30]
+it = iter(nums)
+while True:
+    try:
+        num = next(it)      # agla item maango
+        print(num)
+    except StopIteration:   # khatam? ruk jao
+        break</pre>
+    <div class="out">10<br>20<br>30</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Custom Iterator Class: Countdown</h3>
+    <pre class="src">class Countdown:
+    def __init__(self, start):
+        self.start = start
+
+    def __iter__(self):
+        return self            # khud hi iterator hai
+
+    def __next__(self):
+        if self.start &lt;= 0:
+            raise StopIteration
+        self.start -= 1
+        return self.start + 1
+
+for n in Countdown(3):
+    print(n)</pre>
+    <div class="out">3<br>2<br>1</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Generator: same kaam 5 line mein</h3>
+    <pre class="src">def countdown(n):
+    while n &gt; 0:
+        yield n
+        n -= 1
+
+gen = countdown(3)
+print(next(gen))   # 3
+print(next(gen))   # 2
+print(next(gen))   # 1</pre>
+    <div class="out">3<br>2<br>1</div>
+    <div class="speak">"Dekha? Poora iterator class likhe bina, sirf <code>yield</code> se kaam ho gaya. Har next() pe function wahi se resume hota hai jahan usne yield kiya tha."</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Fibonacci Generator</h3>
+    <pre class="src">def fibonacci(limit):
+    a, b = 0, 1
+    while a &lt;= limit:
+        yield a
+        a, b = b, a + b
+
+for f in fibonacci(10):
+    print(f, end=" ")</pre>
+    <div class="out">0 1 1 2 3 5 8</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Generator Expression</h3>
+    <pre class="src">squares_list = [x * x for x in range(5)]   # list
+print(squares_list)
+
+gen = (x * x for x in range(5))            # generator
+print(next(gen))    # 0
+print(sum(gen))     # bache hue: 1+4+9+16</pre>
+    <div class="out">[0, 1, 4, 9, 16]<br>0<br>30</div>
+  </div>
+
+  <div class="card"><h3>Demo 7 – Memory Comparison (aaj ka WOW moment) 🤯</h3>
+    <pre class="src">import sys
+
+lst = [x for x in range(1000)]
+gen = (x for x in range(1000))
+
+print("List memory      :", sys.getsizeof(lst), "bytes")
+print("Generator memory :", sys.getsizeof(gen), "bytes")</pre>
+    <div class="out">List memory      : 8856 bytes<br>Generator memory : 200 bytes</div>
+    <div class="tip">🍬 Exact numbers Python version pe thoda badalte hain — <b>ratio</b> dekho: 1000 items ke liye generator ~200 bytes, list ~44x zyada! Ab range(10,00,00,000) socho — list impossible, generator still 200 bytes.</div>
+  </div>
+
+  <div class="card"><h3>Demo 8 – Infinite Generator</h3>
+    <pre class="src">def natural_numbers():
+    n = 1
+    while True:
+        yield n
+        n += 1
+
+for num in natural_numbers():
+    if num &gt; 5:
+        break            # break zaroori warna loop kabhi nahi rukega
+    print(num, end=" ")</pre>
+    <div class="out">1 2 3 4 5</div>
+  </div>
+
+  <div class="card"><h3>Program 1: Even Numbers Generator</h3>
+    <pre class="src">def even_numbers(limit):
+    for n in range(1, limit + 1):
+        if n % 2 == 0:
+            yield n
+
+for e in even_numbers(10):
+    print(e, end=" ")</pre>
+    <div class="out">2 4 6 8 10</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>List iterable hai ya iterator?</td><td>Iterable — <code>iter(list)</code> karne pe iterator banta hai</td></tr>
+      <tr><td>2</td><td>StopIteration kab aata hai?</td><td>Jab iterator ke paas aur items nahi bache</td></tr>
+      <tr><td>3</td><td>yield aur return mein kya fark?</td><td><code>return</code> function khatam karta hai, <code>yield</code> pause karta hai</td></tr>
+      <tr><td>4</td><td>Generator ko dobara loop kar sakte?</td><td>Nahi — ek baar exhaust hone ke baad wo khali ho jaata hai</td></tr>
+      <tr><td>5</td><td>Generator expression ka syntax?</td><td><code>(x*x for x in nums)</code> — round brackets</td></tr>
+      <tr><td>6</td><td>Generator memory kyu bachata hai?</td><td>Values on-demand banti hain, ek saath store nahi hoti</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:52%">Code</th><th>Answer</th></tr>
+      <tr><td><code>gen = (x for x in [1, 2, 3])</code><br><code>print(sum(gen))</code> → <code>print(sum(gen))</code></td><td><code>6</code> phir <code>0</code> (dusri baar generator khali hai!)</td></tr>
+      <tr><td><code>gen = (x * 2 for x in range(3))</code> → <code>print(next(gen))</code></td><td><code>0</code></td></tr>
+      <tr><td><code>print(list(countdown(3)))</code> (Demo 4 wala countdown)</td><td><code>[3, 2, 1]</code></td></tr>
+      <tr><td><code>print([x for x in range(3)])</code></td><td><code>[0, 1, 2]</code></td></tr>
+      <tr><td><code>def g(): return 5</code> → <code>for x in g():</code></td><td><code>TypeError</code> — int iterable nahi (yield nahi tha)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>gen = (x for x in range(3))</code> → <code>print(gen[0])</code></td><td>TypeError: generator subscriptable nahi. Fix: <code>list(gen)[0]</code> ya <code>next(gen)</code></td></tr>
+      <tr><td><code>print(next([1, 2, 3]))</code></td><td>List iterator nahi hai. Fix: <code>next(iter([1, 2, 3]))</code></td></tr>
+      <tr><td>Infinite generator ke saath <code>for</code> mein break nahi</td><td>Loop kabhi khatam nahi hoga — break/lagao limit</td></tr>
+      <tr><td>Class mein <code>__next__</code> likha, <code>__iter__</code> bhool gaye</td><td><code>for</code> loop fail hoga — dono methods zaroori hain</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 25 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is an iterable?</td><td>An object whose members can be returned one at a time, e.g. list, tuple, string.</td></tr>
+      <tr><td>2</td><td>What is an iterator?</td><td>An object with a <code>__next__()</code> method that returns items one by one and remembers its position.</td></tr>
+      <tr><td>3</td><td>What does iter() do?</td><td>It converts an iterable into an iterator.</td></tr>
+      <tr><td>4</td><td>What is StopIteration?</td><td>The exception raised by an iterator when there are no more items.</td></tr>
+      <tr><td>5</td><td>What is a generator?</td><td>A function that uses <code>yield</code> to produce a sequence of values lazily, one at a time.</td></tr>
+      <tr><td>6</td><td>yield vs return?</td><td><code>return</code> ends the function; <code>yield</code> pauses it and resumes on the next <code>next()</code> call.</td></tr>
+      <tr><td>7</td><td>Why do generators save memory?</td><td>They produce values on demand instead of storing the whole sequence in memory.</td></tr>
+      <tr><td>8</td><td>What is a generator expression?</td><td><code>(expression for item in iterable)</code> — a lazily evaluated list comprehension.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: 1 se n tak ke even numbers
+def even_numbers(limit):
+    for n in range(1, limit + 1):
+        if n % 2 == 0:
+            yield n
+print(list(even_numbers(10)))   # [2, 4, 6, 8, 10]
+
+# Q2: Countdown + Lift off
+def launch(n):
+    while n &gt; 0:
+        yield n
+        n -= 1
+    yield "Lift off!"
+for x in launch(3):
+    print(x)
+
+# Q3: Pehle 5 fibonacci numbers
+def fibonacci(limit):
+    a, b = 0, 1
+    while a &lt;= limit:
+        yield a
+        a, b = b, a + b
+print(list(fibonacci(5)))       # [0, 1, 1, 2, 3, 5]
+
+# Q4: Sum of squares via generator expression
+total = sum(x * x for x in range(1, 6))
+print(total)                    # 55
+
+# Q5: CountUp iterator class
+class CountUp:
+    def __init__(self, upto):
+        self.n = 1
+        self.upto = upto
+    def __iter__(self):
+        return self
+    def __next__(self):
+        if self.n &gt; self.upto:
+            raise StopIteration
+        self.n += 1
+        return self.n - 1
+for i in CountUp(3):
+    print(i)                    # 1, 2, 3</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Generator <b>squares_upto(n)</b> — 1 se n tak ke perfect squares yield karo.</li>
+      <li>Generator <b>vowel_hunter(text)</b> — text ke vowels ek-ek karke yield karo.</li>
+      <li>Iterator class <b>Table(num)</b> — table 10 se 1 tak ulta yield kare (<code>num*10, num*9, ...</code>).</li>
+      <li>Infinite generator <b>power_of_two()</b> — 2 ki powers; loop mein break lagao 512 ke baad.</li>
+      <li>Generator <b>launch(n)</b> — n se 1 countdown, end mein <code>"Lift off!"</code>.</li>
+      <li><b>Bonus:</b> Notebook mein likho — 10 lakh numbers ki list vs generator, kaunsa kyu use karoge? (2 lines)</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. squares_upto
+def squares_upto(n):
+    for i in range(1, n + 1):
+        yield i * i
+print(list(squares_upto(5)))    # [1, 4, 9, 16, 25]
+
+# 2. vowel_hunter
+def vowel_hunter(text):
+    for ch in text:
+        if ch.lower() in "aeiou":
+            yield ch
+print(list(vowel_hunter("generator")))  # ['e', 'e', 'a', 'o']
+
+# 3. Table class (ulta)
+class Table:
+    def __init__(self, num):
+        self.num = num
+        self.i = 10
+    def __iter__(self):
+        return self
+    def __next__(self):
+        if self.i == 0:
+            raise StopIteration
+        self.i -= 1
+        return self.num * (self.i + 1)
+for t in Table(7):
+    print(t, end=" ")           # 70 63 56 49 42 35 28 21 14 7
+
+# 4. power_of_two
+def power_of_two():
+    p = 1
+    while True:
+        yield p
+        p *= 2
+for val in power_of_two():
+    if val &gt; 512:
+        break
+    print(val, end=" ")         # 1 2 4 8 16 32 64 128 256 512
+
+# 5. launch
+def launch(n):
+    while n &gt; 0:
+        yield n
+        n -= 1
+    yield "Lift off!"
+print(list(launch(3)))          # [3, 2, 1, 'Lift off!']</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Iterable vs Iterator (tiffin analogy)</span></label>
+    <label><input type="checkbox" data-id="c2"><span>iter() aur next()</span></label>
+    <label><input type="checkbox" data-id="c3"><span>StopIteration signal</span></label>
+    <label><input type="checkbox" data-id="c4"><span>for loop behind the scenes</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Custom iterator class (__iter__/__next__)</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Generators with yield</span></label>
+    <label><input type="checkbox" data-id="c7"><span>next() on generator (checkpoint concept)</span></label>
+    <label><input type="checkbox" data-id="c8"><span>Generator expressions</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Memory comparison demo (8856 vs 200)</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Infinite generators + break</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Countdown + Fibonacci generators</span></label>
+    <label><input type="checkbox" data-id="c12"><span>Student Test</span></label>
+    <label><input type="checkbox" data-id="c13"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Demo 7 (memory comparison) aaj ka hero moment hai — numbers loudly bolo. "8856 vs 200 — ek hi kaam, 44 guna farak!"</div>
+  <div class="tip"><b>2.</b> Exhausted generator ka demo (sum do baar) zaroor karwao — 90% students ye galti real projects mein karte hain.</div>
+  <div class="tip"><b>3.</b> yield ko game ka save-point bolo — student turant relate karega. "Function wahin se resume hota hai."</div>
+  <div class="tip"><b>4.</b> Confusion common hai: "iterator bhi iterable hai, par har iterable iterator nahi." Board pe ek line likhwa do.</div>
+  <div class="tip"><b>5.</b> Infinite generator live mat chalao bina break ke — demo hang ho gaya toh class hassegi, aap nahi 😅</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day24.html"><span class="dir">← PREV</span>Day 24</a>
+    <a href="day26.html"><span class="dir">NEXT →</span>Day 26: Decorators &amp; Closures</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 25 of 45 • Ab list ke bajaye generator ghumaao 🔁🔥</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d25-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

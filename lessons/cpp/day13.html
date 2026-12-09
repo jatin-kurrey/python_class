@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 13 — Inheritance aur protected | PyHero C++</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=cpp">C++ Course</a>
+  <a class="link active" href="day13.html">Day 13</a>
+  <span class="spacer"></span>
+  <span class="pill">C++ • Day 13 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 13</div>
+    <h1>Inheritance aur protected</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🧑‍🎓 Intermediate (Phase 3 — OOP in C++)</span>
+      <span class="chip">🎯 Parent-child classes + teeno access levels ka khel</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap Day 12 — constructor/destructor lifecycle</td><td>Rapid fire Q&amp;A</td></tr>
+    <tr><td>10–25 min</td><td>Inheritance kya hai — family analogy, Is-A relationship</td><td>Board + Discussion</td></tr>
+    <tr><td>25–40 min</td><td><code>: public</code> syntax + inherited members ka use</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>private vs protected — diary vs family group</td><td>Board + Demo</td></tr>
+    <tr><td>55–70 min</td><td>Constructor order — parent pehle, child baad mein</td><td>Live coding</td></tr>
+    <tr><td>70–85 min</td><td>Parent constructor ko values dena + Multi-level family</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Property ka batwara — family se samjhao 👨‍👩‍👦</h3>
+    <div class="speak">"Beta jo papa ke paas hai, use bina mehnat use kar sakta hai — ghar, gaadi, zameen. Ye hai <b>inheritance</b>: child class parent class ki cheezein <b>udhaar nahi, apni tarah</b> use karti hai. Code mein: jo members parent mein likhe hain, child ko dobara likhne ki zaroorat nahi — wo automatically mil jaate hain."</div>
+    <p><b>Is-A test batao:</b> "Dog <b>is an</b> Animal" ✔️ — toh <code>class Dog : public Animal</code> sahi hai. "Car <b>is an</b> Engine"? ❌ — car ke paas engine <b>hai</b> (has-a), wo engine nahi hai. Is-A ho tabhi inheritance, warna Day 54 wala composition concept (yahan sirf mention karo).</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Syntax — Ek Colon Se Rishta : 🖋️</h3>
+    <div class="speak">"<code>class Dog : public Animal</code> — padhne ka tarika: 'Dog class, <b>publicly</b> Animal se inherit karti hai.' Colon ka matlab — 'isse'. <code>public</code> inheritance mein parent ke public members child ke liye public rehte hain. Abhi hum <code>public</code> inheritance hi karenge — 95% real code isi mein hota hai."</div>
+    <p>Child ke paas ab do tarah ke members hain: <b>inherited</b> (parent se aaye) aur <b>apne</b> (khud ke). Dono ko dot se use kar sakte ho.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: private vs protected — Diary vs Family WhatsApp Group 📵</h3>
+    <div class="speak">"Kal humne private ko almari bola tha. Aaj ek level aur kholte hain. <b>private = personal diary</b> — ghar ke member (child class) ko bhi nahi dikhti. <b>protected = family WhatsApp group</b> — bahar ke log (main(), duniya) nahi dekh sakte, lekin family ke andar (child class) sab dekh sakte hai. <b>public = newspaper ad</b> — koi bhi padh sakta hai."</div>
+    <p>👉 Inheritance ka asli use tab hai jab parent apne bachche ko kuch <b>andar ka</b> access de — tab <code>protected</code> kaam aata hai. Sirf isliye bana hai ye specifier.</p>
+    <div class="tip">🍬 Interview line: "protected = private for the world, public for the family." Ye ek line poora concept bikti hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Constructor Order — Papa Pehle, Beta Baad Mein 🏗️</h3>
+    <div class="speak">"Ghar banate waqt pehle <b>neev (foundation)</b> banti hai, phir deewarein. Parent class = neev, child class = deewarein. Isliye parent ka constructor <b>pehle</b> chalta hai, child ka baad mein. Aur vida ke waqt ulta — child pehle jaata hai, parent last mein. Neev last mein nahi ja sakti!"</div>
+    <p>Demo 3 mein ye order number ke saath dikhaenge — 1, 2, 3, 4. Student se pehle predict karwao, phir run karo.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Parent ko Values Dena — Initializer List ka Asli Kaam 📦</h3>
+    <div class="speak">"Day 12 mein initializer list se members set kiye the. Aaj uska <b>asli boss-level use</b>: parent constructor ko values dena. <code>Student(string n, int r) : Person(n)</code> — matlab 'pehle Person ko naam de do, phir main apna kaam karunga.' Parent ka default constructor nahi hai toh ye <b>zaroori</b> ho jaata hai."</div>
+    <p>Ye Day 12 ka concept directly aaj kaam aayega — students ko ye connection highlight karo, "kal ka kaam aaj bik raha hai."</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Multi-Level Inheritance — Dada-Papa-Beta 🧬</h3>
+    <div class="speak">"Inheritance sirf ek level ki nahi hoti. <code>Person</code> → <code>Student</code> → <code>Graduate</code>. Har level apne parent ka sab kuch paata hai — property har generation mein aage badhti hai. Lekin yaad rakho: har class sirf <b>apne turant parent</b> se seedha judti hai."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Inheritance:</b> The mechanism by which a child (derived) class acquires the members of a parent (base) class.</li>
+      <li><b>Base/Parent class:</b> The class whose members are inherited.</li>
+      <li><b>Derived/Child class:</b> The class that inherits from the base class.</li>
+      <li><b>protected:</b> Access level — accessible inside the class and in child classes, but not from outside.</li>
+      <li><b>Is-A relationship:</b> The test that justifies inheritance ("Dog is an Animal").</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Access Levels — Family Edition (ye table exam ka gold hai)</h3>
+    <table>
+      <tr><th>Specifier</th><th>Analogy</th><th>Class ke andar</th><th>Child class</th><th>Bahar (main)</th></tr>
+      <tr><td><code>private</code></td><td>Personal diary 📔</td><td>✅</td><td>❌</td><td>❌</td></tr>
+      <tr><td><code>protected</code></td><td>Family WhatsApp group 👨‍👩‍👦</td><td>✅</td><td>✅</td><td>❌</td></tr>
+      <tr><td><code>public</code></td><td>Newspaper ad 📰</td><td>✅</td><td>✅</td><td>✅</td></tr>
+    </table>
+    <p>👉 Yaad rakho: private member <b>inherit toh hota hai</b> (memory mein aata hai), bas child <b>use naam se touch nahi kar sakta</b> — ye subtlety bolna zaroori hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>C. Constructor/Destructor Order (diagram)</h3>
+    <pre class="src">Banate waqt:   Parent constructor --&gt; Child constructor
+Vidate waqt:   Child destructor  --&gt; Parent destructor
+
+[ neev pehle, deewar baad ]     [ todna ulta: deewar pehle, neev last ]</pre>
+    <p>👉 Parent constructor ko arguments dene ka tarika:</p>
+    <pre class="src">Child(args) : Parent(parentArgs) {
+    // child ka apna kaam
+}</pre>
+  </div>
+
+  <div class="card">
+    <h3>D. Inheritance Syntax + Levels</h3>
+    <pre class="src">class Child : public Parent { ... };        // single level
+class GrandChild : public Child { ... };    // multi-level</pre>
+    <ul>
+      <li>Child mein parent ke public + protected members direct use hote hain</li>
+      <li>Child naya member/function add kar sakta hai — <b>extension</b></li>
+      <li>Is-A test fail ho toh inheritance mat karo — Day 54 mein composition ka poora logic aayega</li>
+    </ul>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — har demo ke output asli hain:</p>
+
+  <div class="card"><h3>Demo 1 – Pehli Inheritance: Animal → Dog</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Animal {                  // parent / base class
+public:
+    string name;
+
+    void eat() {
+        cout &lt;&lt; name &lt;&lt; " khana kha raha hai" &lt;&lt; endl;
+    }
+};
+
+class Dog : public Animal {     // child / derived class
+public:
+    void bark() {
+        cout &lt;&lt; name &lt;&lt; " bol raha hai: Bhau bhau!" &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Dog d;
+    d.name = "Sheru";           // parent ka member — inherit ho gaya
+    d.eat();                    // parent ka method
+    d.bark();                   // child ka apna method
+    return 0;
+}</pre>
+    <div class="out">Sheru khana kha raha hai
+Sheru bol raha hai: Bhau bhau!</div>
+    <p>👉 <code>bark()</code> ke andar <code>name</code> kahin declare nahi hua — phir bhi chala. Kyunki <code>Dog</code> ne <code>Animal</code> se inherit kiya. Ek line ka colon, poora code reuse.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – private vs protected vs public (family group test)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+class Parent {
+private:
+    int diary = 100;        // child ko bhi nahi dikhega
+
+protected:
+    int familyFund = 500;   // family ke andar sabko dikhega
+
+public:
+    int publicCash = 50;    // duniya dekh sakti hai
+};
+
+class Child : public Parent {
+public:
+    void peek() {
+        // cout &lt;&lt; diary;      // ❌ private — diary child ko nahi milti
+        cout &lt;&lt; "Family fund: " &lt;&lt; familyFund &lt;&lt; endl;   // ✅ protected
+        cout &lt;&lt; "Public cash: " &lt;&lt; publicCash &lt;&lt; endl;   // ✅ public
+    }
+};
+
+int main() {
+    Child c;
+    c.peek();
+    // cout &lt;&lt; c.familyFund;   // ❌ bahar se protected bhi band
+    cout &lt;&lt; "Bahar se: " &lt;&lt; c.publicCash &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Family fund: 500
+Public cash: 50
+Bahar se: 50</div>
+    <p>👉 Do commented lines hain — dono ko uncomment karke error dikhao. Pehla: child bhi private nahi chhoo sakta. Doosra: bahar wala protected nahi chhoo sakta. Yahi teeno levels ka poora khel hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Constructor Order: Neev Pehle 🏗️</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+class Vehicle {
+public:
+    Vehicle()  { cout &lt;&lt; "1. Vehicle ka constructor" &lt;&lt; endl; }
+    ~Vehicle() { cout &lt;&lt; "4. Vehicle ka destructor" &lt;&lt; endl; }
+};
+
+class Car : public Vehicle {
+public:
+    Car()  { cout &lt;&lt; "2. Car ka constructor" &lt;&lt; endl; }
+    ~Car() { cout &lt;&lt; "3. Car ka destructor" &lt;&lt; endl; }
+};
+
+int main() {
+    Car c;
+    cout &lt;&lt; "Car chal rahi hai" &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">1. Vehicle ka constructor
+2. Car ka constructor
+Car chal rahi hai
+3. Car ka destructor
+4. Vehicle ka destructor</div>
+    <p>👉 Student se pehle poocho: "1 se 4 tak order batao." Jo sahi bole usko class ka star bolo. Neev pehle banti hai, last mein jaati hai — har inheritance mein ye rule.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Parent Constructor ko Values Dena</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Person {
+protected:
+    string name;
+public:
+    Person(string n) : name(n) {
+        cout &lt;&lt; "Person constructor: " &lt;&lt; name &lt;&lt; endl;
+    }
+};
+
+class Student : public Person {
+protected:
+    int rollNo;
+public:
+    // parent ko value pass — initializer list ka boss-level use
+    Student(string n, int r) : Person(n), rollNo(r) {
+        cout &lt;&lt; "Student constructor: roll " &lt;&lt; rollNo &lt;&lt; endl;
+    }
+    void show() {
+        cout &lt;&lt; name &lt;&lt; " (Roll " &lt;&lt; rollNo &lt;&lt; ")" &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Student s("Priya", 42);
+    s.show();
+    return 0;
+}</pre>
+    <div class="out">Person constructor: Priya
+Student constructor: roll 42
+Priya (Roll 42)</div>
+    <p>👉 <code>Person(n)</code> ne <code>name</code> set kiya — <code>Student</code> ne dobara nahi kiya. Har class apna kaam karti hai, parent ki zimmedari parent pe. Abhi <code>name</code> protected hai isliye <code>show()</code> padh paya.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Multi-Level: Person → Student → Graduate</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Person {
+protected:
+    string name;
+public:
+    Person(string n) : name(n) {}
+};
+
+class Student : public Person {
+protected:
+    int rollNo;
+public:
+    Student(string n, int r) : Person(n), rollNo(r) {}
+};
+
+class Graduate : public Student {
+private:
+    string degree;
+public:
+    Graduate(string n, int r, string d)
+        : Student(n, r), degree(d) {}
+
+    void show() {
+        // dada (name) aur papa (rollNo) dono protected the — mile
+        cout &lt;&lt; name &lt;&lt; " | Roll " &lt;&lt; rollNo
+             &lt;&lt; " | " &lt;&lt; degree &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Graduate g("Amit", 7, "B.Tech CSE");
+    g.show();
+    return 0;
+}</pre>
+    <div class="out">Amit | Roll 7 | B.Tech CSE</div>
+    <p>👉 <code>Graduate</code> ne <code>name</code> aur <code>rollNo</code> dono use kiye — ek apne parent se, ek apke dada se. Property teen generation tak pahunchi. Ye chain interview mein "multi-level inheritance" ke naam se poochi jaati hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Inheritance ka fayda kya hai?</td><td>Code reuse — parent ka kaam child ko free mein milta hai</td></tr>
+      <tr><td>2</td><td>protected aur private mein kya farq?</td><td>protected child class mein dikhta hai, private nahi; dono bahar se band</td></tr>
+      <tr><td>3</td><td>Constructor kaunsa pehle chalta hai?</td><td>Parent (base) ka pehle, child ka baad mein</td></tr>
+      <tr><td>4</td><td>Destructor kaunsa pehle chalta hai?</td><td>Child ka pehle, parent ka last mein (construction ka ulta)</td></tr>
+      <tr><td>5</td><td>"Car is an Engine" — sahi inheritance hai?</td><td>Nahi — Car ke paas engine hai (has-a), inheritance sirf Is-A pe</td></tr>
+      <tr><td>6</td><td>Kya private member child ko inherit hota hai?</td><td>Memory mein aata hai, lekin child usse naam se access nahi kar sakta</td></tr>
+      <tr><td>7</td><td>Parent ko values kaise dete hain?</td><td>Child ke initializer list se: <code>Child(x) : Parent(x)</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>Dog d; d.eat();</code> (eat parent mein)</td><td>Chalega — inherited method</td></tr>
+      <tr><td>Child mein <code>cout &lt;&lt; diary;</code> (diary private)</td><td>Compile error</td></tr>
+      <tr><td><code>main()</code> mein <code>cout &lt;&lt; c.familyFund;</code></td><td>Compile error — protected bahar se band</td></tr>
+      <tr><td><code>Student s("Priya", 42);</code> — kitne constructor messages?</td><td>Do — pehle Person, phir Student</td></tr>
+      <tr><td>GrandChild banaya — kitne constructors chale?</td><td>Teen — Person, Student, Graduate (order mein)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>class Dog : Animal { };</code></td><td>Access specifier likhna (mostly) zaroori: <code>: public Animal</code></td></tr>
+      <tr><td>Child mein parent ke private member ko print karna</td><td>Parent mein protected karo ya public getter do</td></tr>
+      <tr><td><code>Student(string n, int r) { name = n; }</code> (parent ke paas sirf parameterized constructor)</td><td>Initializer list se parent ko call karo: <code>: Person(n)</code></td></tr>
+      <tr><td>Child ke constructor mein parent ko call karna body ke andar</td><td>Parent constructor initializer list se hi hota hai, body mein nahi</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 13 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is inheritance?</td><td>Mechanism by which a derived class acquires the members of its base class.</td></tr>
+      <tr><td>2</td><td>Why protected exists?</td><td>To give child classes internal access while keeping the outside world out.</td></tr>
+      <tr><td>3</td><td>Construction vs destruction order?</td><td>Construction: base first, derived second. Destruction: reverse.</td></tr>
+      <tr><td>4</td><td>How to pass values to base constructor?</td><td>Via the derived class's initializer list: <code>Derived(a) : Base(a)</code>.</td></tr>
+      <tr><td>5</td><td>Is-A vs Has-A?</td><td>Is-A justifies inheritance (Dog is an Animal); Has-A means composition (Car has an Engine).</td></tr>
+      <tr><td>6</td><td>What is multi-level inheritance?</td><td>A chain: GrandChild → Child → Parent; each level inherits from its immediate parent.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">// Q1: Shape (protected side) -> Square (child) — area compute
+#include &lt;iostream&gt;
+using namespace std;
+
+class Shape {
+protected:
+    int side;
+public:
+    Shape(int s) : side(s) {}
+};
+
+class Square : public Shape {
+public:
+    Square(int s) : Shape(s) {}
+    int area() { return side * side; }    // protected side direct mila
+};
+
+int main() {
+    Square sq(6);
+    cout &lt;&lt; "Area = " &lt;&lt; sq.area() &lt;&lt; endl;
+    return 0;
+}
+// Output: Area = 36
+
+// Q2: Employee -> Manager — bonus calculation
+class Employee {
+protected:
+    string name;
+    double salary;
+public:
+    Employee(string n, double s) : name(n), salary(s) {}
+};
+
+class Manager : public Employee {
+public:
+    Manager(string n, double s) : Employee(n, s) {}
+    double totalPay() { return salary + salary * 0.20; }  // 20% bonus
+};</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li><b>Shape → Circle</b>: <code>Shape</code> mein protected <code>radius</code> (constructor se), <code>Circle</code> mein <code>area()</code> aur <code>circumference()</code>.</li>
+      <li><b>Employee → Manager</b>: Manager ko 20% bonus — <code>totalPay()</code> method child mein, salary protected parent mein.</li>
+      <li>Constructor order ka experiment: teen-level chain banao (A → B → C) aur har constructor/destructor mein numbering print karo. Output predict karke likho, phir verify karo.</li>
+      <li><b>BankAccount → SavingsAccount</b>: parent mein protected <code>balance</code>, child mein <code>addInterest(double rate)</code> — balance badhaye aur naya balance dikhaye.</li>
+      <li>Ek program likho jisme <b>jaan boojh ke 2 errors</b> hon — ek private access, ek protected outside access — aur har error ka compiler message notebook mein likho.</li>
+      <li><b>Bonus:</b> <b>Vehicle → Car, Bike</b> — dono children parent ka <code>fuel</code> use karein, lekin apna-apna <code>mileage()</code> output dein. Parent mein sirf common cheezein rakho — ye "design decision" soch ke likho.</li>
+    </ol>
+    <div class="tip">🍬 Task 5 ka matlab: errors padhna seekhna. Jo student error message khud padh leta hai, wo agle 17 din khud chal sakega.</div>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">// 4. SavingsAccount
+class BankAccount {
+protected:
+    double balance;
+public:
+    BankAccount(double b) : balance(b) {}
+};
+
+class SavingsAccount : public BankAccount {
+public:
+    SavingsAccount(double b) : BankAccount(b) {}
+    void addInterest(double rate) {
+        balance += balance * rate / 100;
+        cout &lt;&lt; "Naya balance: " &lt;&lt; balance &lt;&lt; endl;
+    }
+};
+// SavingsAccount sa(10000); sa.addInterest(5);
+// Output: Naya balance: 10500
+
+// 6. Bonus — Vehicle family
+class Vehicle {
+protected:
+    double fuel;    // litres
+public:
+    Vehicle(double f) : fuel(f) {}
+};
+
+class Car : public Vehicle {
+public:
+    Car(double f) : Vehicle(f) {}
+    void mileage() {
+        cout &lt;&lt; "Car: " &lt;&lt; fuel * 15 &lt;&lt; " km possible" &lt;&lt; endl;
+    }
+};
+
+class Bike : public Vehicle {
+public:
+    Bike(double f) : Vehicle(f) {}
+    void mileage() {
+        cout &lt;&lt; "Bike: " &lt;&lt; fuel * 40 &lt;&lt; " km possible" &lt;&lt; endl;
+    }
+};
+// Car c(10);  c.mileage();   // Car: 150 km possible
+// Bike b(10); b.mileage();   // Bike: 400 km possible</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Is-A test samjha — Dog is an Animal, Car is NOT an Engine</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Animal → Dog wali pehli inheritance khud likhi</span></label>
+    <label><input type="checkbox" data-id="c3"><span>private vs protected dono errors khud dekhe (uncomment karke)</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Constructor order (parent first) predict karke verify kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Parent constructor ko initializer list se values di</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Multi-level chain (Person → Student → Graduate) run ki</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Family analogy ko poora stretch karo — diary, WhatsApp group, newspaper. Teeno access levels ek hi story mein fit ho jaate hain aur kahani chheeti nahi jaati.</div>
+  <div class="tip"><b>2.</b> Demo 3 ka order pehle <b>guess karwao</b>, phir run karo — galat guess bhi seekhne mein best hai, kyunki sahi answer shock value rakhta hai.</div>
+  <div class="tip"><b>3.</b> "private inherit hota hai par touch nahi hota" — ye line ek baar khud bolo, ek baar student se bulwao. Ye subtlety hi topper banati hai.</div>
+  <div class="tip"><b>4.</b> Is-A test ko har inheritance pe lagwao aadat — agle 2 din polymorphism aur abstract classes mein wahi test design decide karega.</div>
+  <div class="tip"><b>5.</b> Day 12 ka initializer list aaj boss-level use hua — students ko ye continuity highlight karo: "har din ka kaam agle din bikta hai."</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day12.html"><span class="dir">← PREV</span>Day 12: Constructors, Destructors aur Initializer Lists</a>
+    <a href="day14.html"><span class="dir">NEXT →</span>Day 14: Polymorphism — virtual Functions, Abstract Classes</a>
+  </div>
+
+  <footer>🚀 PyHero • Day 13 of 30 • Kal OOP ka boss level — ek awaaz, anek roop (polymorphism)</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-cpp-d13-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

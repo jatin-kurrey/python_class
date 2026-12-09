@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 18 — Fetch API, JSON aur Network Requests | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day18.html">Day 18</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 18 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 18</div>
+    <h1>Fetch API, JSON aur Network Requests</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 25–40 min</span>
+      <span class="chip">🧑‍🎓 Intermediate (Day 17 array methods zaroori)</span>
+      <span class="chip">🎯 Internet se live data laana — real app ka pehla kadam</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>HTTP request kya hota hai — browser aur server ki baat-cheet</td><td>Discussion + Diagram</td></tr>
+    <tr><td>10–25 min</td><td>JSON — format, <code>JSON.stringify()</code>, <code>JSON.parse()</code></td><td>Live coding</td></tr>
+    <tr><td>25–45 min</td><td><code>fetch()</code> + Promises — <code>.then()</code> chain</td><td>Live coding</td></tr>
+    <tr><td>45–60 min</td><td><code>async/await</code> — clean style</td><td>Board + Code</td></tr>
+    <tr><td>60–75 min</td><td>Error handling — <code>res.ok</code>, <code>try/catch</code></td><td>Live coding</td></tr>
+    <tr><td>75–85 min</td><td>Real API demo + data ko DOM mein dikhana</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: HTTP Request — Restaurant Analogy 🍽️</h3>
+    <div class="speak">"Chalo samjhte hain internet ka sabse common kaam. Socho restaurant: tum (browser) waiter ko order dete ho, waiter kitchen (server) tak le jaata hai, kitchen khana banata hai, waiter wapas laake deta hai. <b>HTTP request</b> wahi order slip hai, <b>response</b> wahi plate hai. URL = kis restaurant mein order kiya, method (GET/POST) = kya maanga — sirf dekhna hai ya kuch naya banwana hai."</div>
+    <p>Board pe simple diagram banwao: <b>Browser → request → Server → response → Browser</b>. Ye teen box aur do arrow aaj ke poore lesson ka naksha hai.</p>
+    <p><b>Poochne wala question:</b> Jab Google.com khulta hai toh ek hi request jaati hai kya?<br>
+    <b style="color:var(--green)">Answer:</b> Nahi — HTML ke liye ek, phir CSS, images, fonts ke liye alag-alag requests. Ek page = kai requests.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: JSON — Shipping Box Analogy 📦</h3>
+    <div class="speak">"Server se data aata hai toh wo kis format mein aata hai? <b>JSON</b> — JavaScript Object Notation. Ye ek <b>shipping box</b> hai: koi bhi data — student list, weather, product — iske andar pack hota hai aur har language use khol sakti hai. Dikhne mein humare JS object jaisa hi hai, bas do farak: keys hamesha <b>double quotes</b> mein, aur functions/nahi ho sakte — sirf data."</div>
+    <p>Do functions yaad karwao — ye exam favourite hai:</p>
+    <ul>
+      <li><code>JSON.stringify(obj)</code> → object ko <b>string</b> banao (box mein pack karna)</li>
+      <li><code>JSON.parse(text)</code> → string ko <b>object</b> banao (box kholna)</li>
+    </ul>
+    <div class="warn">⚠️ JSON mein single quotes, trailing comma, ya comment — teeno galat hain. Ye teen galtiyan JSON parse error ki 90% wajah hain.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: fetch() — Order Karo, Wait Karo ⏳</h3>
+    <div class="speak">"<code>fetch()</code> ek request bhejta hai — lekin turant data nahi deta, wo ek <b>Promise</b> deta hai. Promise kya hai? Jaise Zomato pe order karne pe turant khana nahi milta — pehle 'order confirmed' ka slip milta hai, phir notification aata hai 'deliver ho gaya'. <code>.then()</code> wahi notification hai: 'jab data aa jaye, tab ye karo.' Isliye fetch ke aage humesha <code>.then()</code> ya <code>await</code> lagta hai."</div>
+    <p><b>Zaroori baat:</b> fetch ka pehla response <b>data nahi</b> hota — wo sirf "delivery report" hoti hai (status, headers). Asli data <code>res.json()</code> se nikalta hai, jo khud ek aur Promise hai. Isliye do steps:</p>
+    <pre class="src">fetch(url)              // step 1: response aata hai
+  .then(res =&gt; res.json()) // step 2: body ko JSON mein padho
+  .then(data =&gt; console.log(data));</pre>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: async/await — Waiter ki Politeness 🙋</h3>
+    <div class="speak">"<code>.then()</code> chain lambi ho jaati hai toh padhna mushkil. <code>async/await</code> same kaam ko aise likhta hai jaise hum bolte hain: 'data ko <b>laao</b>, jab tak na aaye <b>wait karo</b>, phir aage badho.' Function ke aage <code>async</code> likho, jahan rukna hai wahan <code>await</code> — bas. Kaam bilkul same, bas padhne mein normal kahani jaisa lagta hai."</div>
+    <p>Dono styles ek hi demo mein dikhao (Demo 4) — output same, code alag. Students ko khud choose karne do ki unhe kaunsa pasand hai — dono industry mein chalte hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Errors — Courier Bounce Hona 📵</h3>
+    <div class="speak">"Courier kab kab bounce hota hai? Galat address, koi ghar pe nahi, ya packet kharab. Fetch bhi aise hi fail hota hai — teen alag-alag tarah se. Pehla: network hi nahi (wifi off) — <code>catch</code> pakad lega. Doosra: server ne '404 Not Found' bheja — ye catch <b>nahi</b> pakadta! Teesra: JSON hi kharab hai — <code>res.json()</code> fail hoga. Isliye <code>res.ok</code> check karna <b>compulsory</b> hai."</div>
+    <div class="warn">⚠️ Ye sabse bada conceptual trap hai: <b>404 bhi "successful" fetch hai!</b> Promise resolve hota hai, sirf status code kharab hota hai. Bina <code>res.ok</code> check ke students ko lagta hai unka error handling complete hai — hota nahi.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Loading State — UI ka manners 🪑</h3>
+    <div class="speak">"Ek baat socho — jab tum restaurant mein order karte ho aur khana 15 minute late aata hai, bina kisi bataye — bura lagta hai na? App bhi aisi hi hai. Jab tak fetch chal raha hai, user ko <b>kuch toh dikhna chahiye</b>: 'Loading...' text, spinner, ya skeleton. Data aate hi loading hatao, result dikhao. Error aaye toh friendly message. Ye teen states — <b>loading, success, error</b> — har fetch UI ka hissa hote hain."</div>
+    <p>Board pe teen states likhwao aur har state ke liye UI bolo:</p>
+    <ul>
+      <li><b>Loading:</b> "Fetching data..." — button disable kar do, double-click se double request na jaaye</li>
+      <li><b>Success:</b> list/content render karo, loading hatao</li>
+      <li><b>Error:</b> red message, retry button ka option</li>
+    </ul>
+    <div class="tip">🍬 Ye concept Day 19 (state) aur Day 24 (Weather App) ka seed hai — aaj hi bolo: "state manage karna hi asli web development hai."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>HTTP:</b> The protocol (set of rules) using which browsers and servers exchange request and response.</li>
+      <li><b>API:</b> Application Programming Interface — a way for two programs to talk to each other.</li>
+      <li><b>JSON:</b> JavaScript Object Notation — a text format for exchanging data; keys in double quotes.</li>
+      <li><b>Promise:</b> An object representing a value that will be available in the future.</li>
+      <li><b>fetch():</b> Browser's built-in function to make HTTP requests; returns a Promise.</li>
+      <li><b>Status Code:</b> Number telling the result — 200 OK, 404 Not Found, 500 Server Error.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Status Codes Table</h3>
+    <table>
+      <tr><th>Code</th><th>Meaning</th><th>Hinglish</th></tr>
+      <tr><td><code>200</code></td><td>OK</td><td>Sab badhiya — data mil gaya</td></tr>
+      <tr><td><code>201</code></td><td>Created</td><td>Naya data ban gaya (POST ke baad)</td></tr>
+      <tr><td><code>404</code></td><td>Not Found</td><td>Ye address pe kuch nahi hai</td></tr>
+      <tr><td><code>401</code></td><td>Unauthorized</td><td>Login/key ke bina entry nahi</td></tr>
+      <tr><td><code>500</code></td><td>Server Error</td><td>Server ke andar kuch toota</td></tr>
+    </table>
+    <p>👉 Yaad rakhne ka trick: <b>4xx = tumhari galti</b> (request galat), <b>5xx = server ki galti</b>.</p>
+  </div>
+
+  <div class="card">
+    <h3>C. Fetch Blueprint (yaad karne wala pattern)</h3>
+    <pre class="src">async function getData() {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    // data ka use karo
+  } catch (err) {
+    console.error("Fetch failed:", err.message);
+  }
+}</pre>
+    <p>👉 Ye 8-line pattern aage har project mein use hoga — isse "standard fetch template" bol kar ratwao, samjhao.</p>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein browser console pe run karo (file:// pe nahi — Live Server ya kisi server se):</p>
+
+  <div class="card"><h3>Demo 1 – JSON pack aur unpack</h3>
+    <pre class="src">const student = { name: "Aman", marks: [82, 95], passed: true };
+
+// object → string (bhejne ke liye)
+const packed = JSON.stringify(student);
+console.log(packed);
+console.log(typeof packed);
+
+// string → object (padhne ke liye)
+const unpacked = JSON.parse(packed);
+console.log(unpacked.name, unpacked.marks[1]);</pre>
+    <div class="out">{"name":"Aman","marks":[82,95],"passed":true}<br>string<br>Aman 95</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – JSON galat hai toh crash (jaan boojh ke)</h3>
+    <pre class="src">const bad = "{ name: 'Aman' }";  // single quotes — JSON galat
+try {
+  JSON.parse(bad);
+} catch (e) {
+  console.log("Parse error:", e.message.slice(0, 40));
+}</pre>
+    <div class="out">Parse error: Unexpected token 'n', "{ name: 'Aman' }" is not valid JSON</div>
+    <p>👉 Ye demo sirf ek baat sikhaata hai: JSON strict hai. Double quotes, no comments, no trailing commas.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – fetch() with .then() — pehla network request</h3>
+    <pre class="src">fetch("https://jsonplaceholder.typicode.com/users/1")
+  .then(res =&gt; {
+    console.log("Status:", res.status);
+    return res.json();
+  })
+  .then(data =&gt; console.log(`${data.name} — ${data.email}`))
+  .catch(err =&gt; console.log("Network fail:", err.message));</pre>
+    <div class="out">Status: 200<br>Leanne Graham — Sincere@april.biz</div>
+    <p>👉 jsonplaceholder ek <b>fake API</b> hai — practice ke liye bani hai, free, koi key nahi chahiye. Students ko isi pe practice karwao.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Same kaam: .then() vs async/await</h3>
+    <pre class="src">// Style 1: .then() chain
+function getUserThen() {
+  fetch("https://jsonplaceholder.typicode.com/users/2")
+    .then(res =&gt; res.json())
+    .then(data =&gt; console.log("then:", data.name));
+}
+
+// Style 2: async/await — same result
+async function getUserAwait() {
+  const res = await fetch("https://jsonplaceholder.typicode.com/users/2");
+  const data = await res.json();
+  console.log("await:", data.name);
+}
+
+getUserThen();
+getUserAwait();</pre>
+    <div class="out">then: Ervin Howell<br>await: Ervin Howell</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Error handling: 404 aur network dono</h3>
+    <pre class="src">async function safeFetch(url) {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    console.log("Failed:", err.message);
+    return null;
+  }
+}
+
+// 404 — res.ok false hoga
+safeFetch("https://jsonplaceholder.typicode.com/users/9999");
+
+// galat domain — network level fail
+safeFetch("https://nahi-hai-ye-domain-xyz.com/data");</pre>
+    <div class="out">Failed: HTTP 404<br>Failed: Failed to fetch</div>
+    <p>👉 Do alag failures, do alag messages — pehla humne throw kiya, doosra browser ne. Dono <code>catch</code> mein pahunch gaye.</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – API data ko DOM mein dikhana (mini project start)</h3>
+    <pre class="src">&lt;ul id="user-list"&gt;&lt;/ul&gt;
+
+&lt;script&gt;
+async function loadUsers() {
+  const res = await fetch("https://jsonplaceholder.typicode.com/users");
+  const users = await res.json();
+
+  const list = document.getElementById("user-list");
+  users.slice(0, 5).forEach(u =&gt; {
+    const li = document.createElement("li");
+    li.textContent = `${u.name} (${u.company.name})`;
+    list.appendChild(li);
+  });
+}
+loadUsers();
+&lt;/script&gt;</pre>
+    <div class="out">• Leanne Graham (Romaguera-Cronas)<br>• Ervin Howell (Wisozk Group)<br>• Clementine Bauch (Keebler LLC)<br>• Patricia Lebsack (Johns Group)<br>• Chelsey Dietrich (Keebler LLC)</div>
+    <div class="tip">🍬 Yahan Day 14 (DOM) + Day 17 (array methods) + aaj ka fetch — teeno milte hain. Students ko ye connection clearly bolo: "ab tum full pipeline likh rahe ho."</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>fetch() turant data kyu nahi deta?</td><td>Network request time leti hai — isliye Promise deta hai jo future mein complete hota hai</td></tr>
+      <tr><td>2</td><td><code>res.json()</code> kya karta hai?</td><td>Response body ka JSON text parse karke JS object banata hai (ye bhi Promise deta hai)</td></tr>
+      <tr><td>3</td><td>404 aaye toh catch chalta hai kya?</td><td>Nahi — 404 bhi successful fetch hai; <code>res.ok</code> / <code>res.status</code> se khud check karna padta hai</td></tr>
+      <tr><td>4</td><td>JSON.stringify aur parse ka kaam?</td><td>stringify = object → string; parse = string → object</td></tr>
+      <tr><td>5</td><td><code>await</code> kis function ke andar hi chal sakta hai?</td><td>Jis function ke aage <code>async</code> likha ho</td></tr>
+      <tr><td>6</td><td>GET aur POST mein farak?</td><td>GET = data lena; POST = data bhejna/banana</td></tr>
+      <tr><td>7</td><td>Response ka status code kahan milta hai?</td><td><code>res.status</code> mein — 200 OK, 404 Not Found, 500 Server Error</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>JSON.stringify({a: 1})</code></td><td><code>'{"a":1}'</code> — string</td></tr>
+      <tr><td><code>JSON.parse('{"x":2}').x</code></td><td><code>2</code></td></tr>
+      <tr><td><code>typeof fetch("...")</code></td><td><code>object</code> — Promise bhi object hi hai</td></tr>
+      <tr><td>fetch ke baad seedha <code>data.name</code> (bina res.json)</td><td><code>undefined</code> — body parse hi nahi hui</td></tr>
+      <tr><td>async function ka return value</td><td>Hamesha ek Promise</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>const data = fetch(url); data.name</code></td><td>fetch Promise deta hai — <code>await</code> ya <code>.then()</code> chahiye</td></tr>
+      <tr><td><code>await fetch(url)</code> normal function ke andar</td><td><code>await</code> sirf <code>async</code> function mein chalta hai</td></tr>
+      <tr><td><code>JSON.parse("{age: 20}")</code></td><td>Key bina quotes ke JSON mein galat — <code>'{"age": 20}'</code></td></tr>
+      <tr><td><code>res.json()</code> do baar call karna</td><td>Body ek hi baar padh sakte ho — dusri call error degi</td></tr>
+      <tr><td><code>catch</code> likha hai par <code>res.ok</code> check nahi</td><td>404/500 catch mein nahi aayenge — <code>if (!res.ok) throw ...</code> add karo</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 18 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Quick Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:38%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>fetch + await se ek user laane ka pura code likho.</td><td><code>const res = await fetch(url); const data = await res.json();</code></td></tr>
+      <tr><td>2</td><td>JSON string se object banane ka function?</td><td><code>JSON.parse(text)</code></td></tr>
+      <tr><td>3</td><td>404 aur 500 mein kya farak?</td><td>404 = client ki galti (resource nahi mila); 500 = server ki galti</td></tr>
+      <tr><td>4</td><td>Network fail ko kaun pakadta hai?</td><td><code>try/catch</code> ka <code>catch</code> block</td></tr>
+      <tr><td>5</td><td>fetch ke response mein pehle kya check karna chahiye?</td><td><code>res.ok</code> ya <code>res.status</code> — phir hi <code>res.json()</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Question — Solution</h3>
+    <pre class="src">// Q: posts ka pehla title fetch karke console pe likho, error handle karo
+async function firstPostTitle() {
+  try {
+    const res = await fetch("https://jsonplaceholder.typicode.com/posts/1");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const post = await res.json();
+    console.log("Title:", post.title);
+  } catch (err) {
+    console.log("Failed:", err.message);
+  }
+}
+firstPostTitle();
+// Output: Title: sunt aut facere repellat provident occaecati excepturi...</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek object (apna naam, 3 hobbies, ek nested address object) banao, usse JSON string mein convert karo, wapas parse karke do properties print karo.</li>
+      <li>jsonplaceholder se <code>/users</code> fetch karke sab users ke naam console mein print karo — error handling ke saath.</li>
+      <li>Ussi data se <code>map()</code> + <code>filter()</code> use karke sirf wo users dikhao jinke website ka naam "biz" pe khatam hota hai.</li>
+      <li>Ek HTML page banao jisme button ho — click pe users ki list DOM mein load ho (Day 14 + 18 combo).</li>
+      <li><b>Bonus:</b> Ek <code>getWithTimeout(url)</code> function likho jo 5 second se zyada rukne pe "Timeout!" message dikhaye — <code>Promise.race</code> try karo (Google karna allowed hai, samajh ke likhna zaroori).</li>
+      <li><b>Bonus 2:</b> Homework 4 wale page mein loading state add karo — button click pe "Loading..." text, data aane pe list. Error aaye toh "Kuch galat ho gaya" red mein.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Bonus Hint (Teacher Reference)</h3>
+    <pre class="src">async function getWithTimeout(url) {
+  const timeout = new Promise((_, reject) =&gt;
+    setTimeout(() =&gt; reject(new Error("Timeout!")), 5000));
+  try {
+    const res = await Promise.race([fetch(url), timeout]);
+    return await res.json();
+  } catch (err) {
+    console.log(err.message);
+    return null;
+  }
+}</pre>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>HTTP request-response diagram board pe banaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>JSON.stringify aur parse dono demo kiye</span></label>
+    <label><input type="checkbox" data-id="c3"><span>fetch + .then() chain se real API se data laya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Same request async/await se likhi</span></label>
+    <label><input type="checkbox" data-id="c5"><span>404 aur network error dono handle karke dikhaye</span></label>
+    <label><input type="checkbox" data-id="c6"><span>API data ko DOM list mein render kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Network tab dikhao — DevTools kholo, Network tab, ek page reload karo. Students khud dekhenge ki ek page ke liye 30+ requests jaati hain. Ye 2 minute ka demo poore "HTTP" topic ko concrete kar deta hai.</div>
+  <div class="tip"><b>2.</b> Promise ko sirf itna samjhao jitna aaj chahiye — "future ka value". Poora Promise theory (resolve/reject internals) abhi mat kholo, confusion hoga.</div>
+  <div class="tip"><b>3.</b> 404-catch wala trap jaan boojh ke karwao: pehle bina <code>res.ok</code> check ke 404 URL fetch karwao — console kuch nahi dikhayega. Phir check add karwao. Ye "silent failure" dekh kar hi students samajhte hain.</div>
+  <div class="tip"><b>4.</b> Demo 6 (DOM render) zaroor chalao — yahi aaj ka climax hai. Agar time kam pade toh Demo 4 (then vs await) skip kar sakte ho, ye nahi.</div>
+  <div class="tip"><b>5.</b> Students ko yaad dilao: fetch file:// se nahi chalega — Live Server ya kisi hosting se page chalana hoga. "CORS error" aaye toh ghabrana nahi, wo aage samjhaenge.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day17.html"><span class="dir">← PREV</span>Day 17: Array Methods — map, filter, reduce</a>
+    <a href="day19.html"><span class="dir">NEXT →</span>Day 19: localStorage aur State Management</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d18-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

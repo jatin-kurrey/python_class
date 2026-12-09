@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 1 — Databases Introduction + MySQL Setup | PyHero SQL</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=sql">SQL Course</a>
+  <a class="link active" href="day1.html">Day 1</a>
+  <span class="spacer"></span>
+  <span class="pill">SQL • Day 1 of 20</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 1</div>
+    <h1>Databases Introduction + MySQL Setup 🗄️</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Beginner (zero se)</span>
+      <span class="chip">🎯 Database banao, table banao, pehli query chalao</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Data kahan rehta hai? Files vs Database</td><td>Discussion</td></tr>
+    <tr><td>10–20 min</td><td>RDBMS, Table, Row, Column — Excel analogy</td><td>Board + Discussion</td></tr>
+    <tr><td>20–30 min</td><td>MySQL Install + Workbench check</td><td>Live setup</td></tr>
+    <tr><td>30–40 min</td><td><code>CREATE DATABASE</code>, <code>SHOW DATABASES</code>, <code>USE</code></td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td><code>CREATE TABLE</code> + Data Types (INT, VARCHAR, DATE, DECIMAL)</td><td>Board + Code</td></tr>
+    <tr><td>55–70 min</td><td><code>INSERT</code>, <code>SELECT</code>, <code>DESCRIBE</code>, <code>DROP</code></td><td>Live coding</td></tr>
+    <tr><td>70–85 min</td><td>SQL Command Categories + Test</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+  <!--SC-->
+
+  <div class="card">
+    <h3>Step 1: Data kahan rehta hai? 🤔</h3>
+    <div class="speak">"Socho tumhari mummy ki recipe ki purani copy hai — aaj copy pe ketchum… matlab ketchup ke daag hain, ek page phad gaya hai, aur do log ek saath usme likh rahe hain. Abhi theek hai. Par agar Zomato jaise app ke 10 crore users ka data aisi copy pe hota, toh duniya bhar ka kachra ho jata. Data ko sambhalne ke liye ek <b>systematic jagah</b> chahiye — wahi hai <b>database</b>."</div>
+    <p><b>Excel analogy do:</b> Excel file = ek cabinet. Ek sheet = ek table. Har row = ek record. Har column = ek property. Database bhi yahi karta hai — par <b>crores of rows</b> handle kar sakta hai, <b>do log ek saath</b> likh sakte hain, aur <b>security</b> ke saath.</p>
+    <p>👉 Files (.txt, .csv) mein data tab tak theek hai jab tak data chhota aur single-user hai. Jaise hi data bada, shared, aur searchable hota hai — database chahiye.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: DBMS aur RDBMS kya hai? 🏦</h3>
+    <div class="speak">"DBMS ek <b>bank manager</b> hai — tum data deposit karoge, withdraw karoge, wo sab handle karega. RDBMS wo manager hai jo sab kuch <b>tables</b> mein rakhna pasand karta hai — aur do tables ko ek <b>rishtey (relation)</b> se jod sakta hai. Jaise school mein students ki table alag hai aur teachers ki alag, par class teacher ka naam dono se juda hai."</div>
+    <p><b>Key point:</b> MySQL, PostgreSQL, Oracle, SQL Server — sab RDBMS hain. Hum <b>MySQL</b> use karenge kyunki free hai, industry mein widely used hai, aur interview mein sabse zyada poocha jata hai.</p>
+    <div class="tip">💡 Ye zaroor bolo: <b>SQL ek language hai, MySQL ek software hai.</b> Jaise English ek language hai aur Duolingo usse sikhane wala app. Students aksar dono ko same samajh lete hain.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Setup ⚙️ (5 min, patience se)</h3>
+    <ul>
+      <li><b>MySQL Community Server</b> → <b>dev.mysql.com/downloads</b> se install karo (installer "Server only" ya "Developer Default" choose karo)</li>
+      <li>Install ke time <b>root password</b> set hota hai — <b>yaad rakhna</b>, ye sabse common problem hai</li>
+      <li><b>MySQL Workbench</b> (GUI) install karo — ya terminal mein <code>mysql -u root -p</code> se client chalao</li>
+      <li>Verification: Workbench mein <code>SELECT VERSION();</code> chalao — version dikhna chahiye</li>
+    </ul>
+    <div class="warn">⚠️ <b>Error 1045 "Access denied"</b> sabse pehla rukawat hai — matlab password galat hai. Windows pe "Add MySQL to PATH" bhi tick karwana, warna terminal se <code>mysql</code> nahi chalega.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Database = Godown Analogy 🏬</h3>
+    <div class="speak">"Database ek <b>bada godown</b> hai. Us godown ke andar alag-alag <b>almirah</b> hote hain — wahi tables hain. Har almirah mein <b>drawers</b> hain — wahi rows hain. Har drawer mein cheezein <b>labelled dabboon</b> mein rakhi hain — wahi columns hain. Pehle godown banate hain, phir almirah, phir cheezein rakhte hain — bas yahi order hai: CREATE DATABASE → CREATE TABLE → INSERT."</div>
+    <p>👉 Isliye query ka order yaad rakwao: pehle <b>container</b>, phir <b>content</b>. Godown khali ho toh almirah nahi rakh sakte — MySQL mein bina <code>USE</code> kiye table nahi bana sakte.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Table ki Anatomy — School Register 📓</h3>
+    <div class="speak">"Table ko school ki attendance register se compare karo. Register ka naam = table ka naam. Har column ka heading = column name. Har ek student ki poori line = ek row (record). Aur register ke neeche jo rule likha hai — 'roll number repeat nahi hoga' — wahi <b>PRIMARY KEY</b> hai."</div>
+    <p>Board pe ye table banao aur har hisse ka naam poocho:</p>
+    <table>
+      <tr><th>roll_no</th><th>name</th><th>class</th><th>marks</th></tr>
+      <tr><td>1</td><td>Aarav</td><td>10-A</td><td>88</td></tr>
+      <tr><td>2</td><td>Priya</td><td>10-B</td><td>92</td></tr>
+    </table>
+    <p><b>Poocho:</b> "Isme kya column hai? Kya row hai? Kya record hai?" — jawab sun lo, phir aage badho.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Data Types — Dabbe ka size chunna 📦</h3>
+    <div class="speak">"Data type choose karna jaise koi cheez laane ke liye <b>dabba chunna</b> hai. Sui laani hai toh chhota dabba, fridge laana hai toh bada. Chhota data bade dabbe mein rakhoge toh memory waste, aur bada data chhote dabbe mein rakhoge toh cheez tootegi — matlab error ya data cut."</div>
+    <ul>
+      <li><code>INT</code> → poora number (roll no, age, quantity)</li>
+      <li><code>VARCHAR(50)</code> → variable-length text (name, city) — bracket mein <b>max length</b></li>
+      <li><code>DATE</code> → sirf date ('2026-01-15' format)</li>
+      <li><code>DECIMAL(6,2)</code> → paise wale numbers (price) — 6 total digits, 2 decimal ke baad</li>
+    </ul>
+    <div class="warn">⚠️ Price ke liye FLOAT/DOUBLE mat lo — rounding error aata hai. Money ke liye hamesha <b>DECIMAL</b>. Ye interview favourite hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: SQL Commands ke 5 Parivaar 👨‍👩‍👧‍👦</h3>
+    <p>Board pe ye classification likhwao — poora course isi map pe chalta hai:</p>
+    <table>
+      <tr><th>Category</th><th>Full Form</th><th>Commands</th><th>One line</th></tr>
+      <tr><td>DDL</td><td>Data Definition</td><td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code></td><td>Structure banana/todna</td></tr>
+      <tr><td>DML</td><td>Data Manipulation</td><td><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></td><td>Data ke andar ka kaam</td></tr>
+      <tr><td>DQL</td><td>Data Query</td><td><code>SELECT</code></td><td>Data padhna</td></tr>
+      <tr><td>DCL</td><td>Data Control</td><td><code>GRANT</code>, <code>REVOKE</code></td><td>Permission dena/lena</td></tr>
+      <tr><td>TCL</td><td>Transaction Control</td><td><code>COMMIT</code>, <code>ROLLBACK</code></td><td>Save ya undo</td></tr>
+    </table>
+    <div class="speak">"Yaad rakhne ki trick: <b>DDL = Dukaan ka Dhancha</b> (structure), <b>DML = Dukaan ka Maal</b> (data), <b>DQL = Dekh lo Query</b>, <b>DCL = Chabi khud ki (permission)</b>, <b>TCL = Transaction</b>."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 8: Pehli Query ka WOW moment 🤯</h3>
+    <p>Ye sequence khud student se karwao — har step pe poocho "ab kya hoga?"</p>
+    <pre class="src">CREATE DATABASE school;
+SHOW DATABASES;
+USE school;
+CREATE TABLE students (roll_no INT, name VARCHAR(50), marks INT);
+INSERT INTO students VALUES (1, 'Aarav', 88);
+SELECT * FROM students;</pre>
+    <p>Jab <code>SELECT</code> se Aarav screen pe aayega, wahi Python ke <code>Hello World</code> jaisa moment hai. Phir poocho: "Agar main <code>USE school;</code> bhool gaya toh kya hoga?" — error dikhao, samjhao.</p>
+    <div class="tip">🍬 <b>Semicolon ka rule:</b> Har SQL statement <code>;</code> pe khatam hota hai — jaise Hindi sentence <b>।</b> (purna viram) pe khatam hota hai. Bhoola toh MySQL aage wait karta rahega.</div>
+  </div>
+
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <!--BW-->
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Data:</b> Raw facts and figures jo apne aap mein koi meaning nahi rakhte.</li>
+      <li><b>Database:</b> An organised collection of related data stored electronically for easy access, management and updating.</li>
+      <li><b>DBMS:</b> Software that lets users create, store, manage and retrieve data from databases.</li>
+      <li><b>RDBMS:</b> A DBMS that stores data in tables (rows and columns) and supports relationships between tables.</li>
+      <li><b>Table:</b> A collection of related data organised in rows (records) and columns (fields).</li>
+      <li><b>Primary Key:</b> A column that uniquely identifies each row in a table; it cannot be NULL or duplicate.</li>
+      <li><b>SQL:</b> Structured Query Language — the standard language used to communicate with relational databases.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. File vs Database (Comparison Table)</h3>
+    <table>
+      <tr><th>Point</th><th>File System (.txt/.csv)</th><th>Database (RDBMS)</th></tr>
+      <tr><td>Data size</td><td>Small data only</td><td>Millions of rows easily</td></tr>
+      <tr><td>Duplicate data</td><td>Bohot hota hai</td><td>Normalization se kam</td></tr>
+      <tr><td>Multi-user</td><td>Conflict hota hai</td><td>Concurrent access supported</td></tr>
+      <tr><td>Search speed</td><td>Slow (poori file padhni padti hai)</td><td>Fast (indexes)</td></tr>
+      <tr><td>Security</td><td>File-level only</td><td>User/column/row-level</td></tr>
+      <tr><td>Relationships</td><td>Nahi hote</td><td>Foreign keys se bante hain</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Common Data Types Table</h3>
+    <table>
+      <tr><th>Data Type</th><th>Use</th><th>Example</th></tr>
+      <tr><td><code>INT</code></td><td>Whole numbers</td><td><code>25</code>, <code>1000</code></td></tr>
+      <tr><td><code>DECIMAL(6,2)</code></td><td>Exact decimal (money)</td><td><code>4999.99</code></td></tr>
+      <tr><td><code>VARCHAR(n)</code></td><td>Variable text, max n chars</td><td><code>'Aarav'</code></td></tr>
+      <tr><td><code>CHAR(n)</code></td><td>Fixed-length text</td><td><code>'M'</code> (gender code)</td></tr>
+      <tr><td><code>DATE</code></td><td>Date only</td><td><code>'2026-01-15'</code></td></tr>
+      <tr><td><code>DATETIME</code></td><td>Date + time</td><td><code>'2026-01-15 09:30:00'</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Basic Syntax (Board pe likhwao)</h3>
+    <pre class="src">CREATE DATABASE db_name;                       -- godown banao
+SHOW DATABASES;                                -- saare godown dekho
+USE db_name;                                   -- us godown mein jao
+CREATE TABLE tname (col1 TYPE, col2 TYPE);     -- almirah banao
+INSERT INTO tname VALUES (v1, v2);             -- cheez rakho
+SELECT * FROM tname;                           -- sab dekho
+DESCRIBE tname;                                -- structure dekho
+DROP TABLE tname;                              -- almirah todo (careful!)</pre>
+    <div class="tip">🍬 <b>Yaad rakhne ki trick:</b> SQL case-insensitive hai keywords ke liye — <code>select</code> aur <code>SELECT</code> same hai. Par convention: keywords <b>UPPERCASE</b>, table/column names lowercase. Professional code aise hi dikhta hai.</div>
+  </div>
+
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <!--DM-->
+
+  <div class="card"><h3>Demo 1 – Database banao aur dekho</h3>
+    <pre class="src">CREATE DATABASE school;
+SHOW DATABASES;</pre>
+    <div class="out">Query OK, 1 row affected (0.02 sec)<br><br>+--------------------+<br>| Database           |<br>+--------------------+<br>| information_schema |<br>| mysql              |<br>| performance_schema |<br>| school             |<br>| sys                |<br>+--------------------+<br>5 rows in set (0.00 sec)</div>
+    <p>Samjhao: <code>information_schema</code>, <code>mysql</code>, <code>performance_schema</code>, <code>sys</code> MySQL ke apne system databases hain — inko delete nahi karna. Humara naya <code>school</code> list mein aa gaya.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Table banao aur structure check karo</h3>
+    <pre class="src">USE school;
+
+CREATE TABLE students (
+  id INT,
+  name VARCHAR(50),
+  city VARCHAR(30),
+  marks INT
+);
+
+DESCRIBE students;</pre>
+    <div class="out">Query OK, 0 rows affected (0.01 sec)<br><br>+-------+-------------+------+-----+---------+-------+<br>| Field | Type        | Null | Key | Default | Extra |<br>+-------+-------------+------+-----+---------+-------+<br>| id    | int         | YES  |     | NULL    |       |<br>| name  | varchar(50) | YES  |     | NULL    |       |<br>| city  | varchar(30) | YES  |     | NULL    |       |<br>| marks | int         | YES  |     | NULL    |       |<br>+-------+-------------+------+-----+---------+-------+<br>4 rows in set (0.00 sec)</div>
+    <p><b>DESCRIBE</b> table ka X-ray hai — columns, unke types, aur rules dikhata hai. Data nahi, <b>structure</b> dikhata hai — ye difference clear karwao.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Data insert karo (INSERT)</h3>
+    <pre class="src">INSERT INTO students VALUES
+  (1, 'Aarav',   'Delhi',   88),
+  (2, 'Priya',   'Mumbai',  92),
+  (3, 'Rohan',   'Delhi',   75),
+  (4, 'Sneha',   'Pune',    91),
+  (5, 'Kabir',   'Jaipur',  64);
+
+SELECT * FROM students;</pre>
+    <div class="out">Query OK, 5 rows affected (0.01 sec)<br>Records: 5  Duplicates: 0  Warnings: 0<br><br>+----+-------+--------+-------+<br>| id | name  | city   | marks |<br>+----+-------+--------+-------+<br>|  1 | Aarav | Delhi  |    88 |<br>|  2 | Priya | Mumbai |    92 |<br>|  3 | Rohan | Delhi  |    75 |<br>|  4 | Sneha | Pune   |    91 |<br>|  5 | Kabir | Jaipur |    64 |<br>+----+-------+--------+-------+<br>5 rows in set (0.00 sec)</div>
+    <p>Ye wahi 5-row dataset hai jo aage ke saare days (Day 2 se Day 5) mein use hoga — isliye abhi sahi se insert karwao. Text hamesha <b>single quotes</b> mein, numbers bina quotes ke.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Error dikhao aur fix karo (jaan boojh ke)</h3>
+    <pre class="src">-- Galti 1: table pehle, database baad mein
+INSERT INTO students VALUES (6, 'Meera', 'Goa', 79);  -- USE school chala?
+
+-- Galti 2: bada data chhote column mein
+INSERT INTO students VALUES (6, 'Chandrashekhar Venkataraman', 'Goa', 79);</pre>
+    <div class="out">ERROR 1046 (3D000): No database selected<br><br>ERROR 1406 (22001): Data too long for column 'name' at row 1</div>
+    <div class="warn">⚠️ Ye demo sabse important hai. Beginner ko errors se darr nahi, <b>reading</b> aani chahiye. Dono errors padhwao line by line — error code, message, aur fix.</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – DROP ka power (aur khatra)</h3>
+    <pre class="src">CREATE TABLE temp_test (x INT);
+SHOW TABLES;
+DROP TABLE temp_test;
+SHOW TABLES;</pre>
+    <div class="out">Query OK, 0 rows affected (0.01 sec)<br><br>+------------------+<br>| Tables_in_school |<br>+------------------+<br>| students         |<br>| temp_test        |<br>+------------------+<br>2 rows in set (0.00 sec)<br><br>Query OK, 0 rows affected (0.01 sec)<br><br>+------------------+<br>| Tables_in_school |<br>+------------------+<br>| students         |<br>+------------------+<br>1 row in set (0.00 sec)</div>
+    <div class="tip">🍬 <b>Warning jaisi advice:</b> <code>DROP</code> undo nahi hota (bina backup ke). Production mein DROP se pehle hamesha confirm poochte hain. Isi liye Day 15 mein Transactions padhenge.</div>
+  </div>
+
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <!--QS-->
+
+  <div class="card">
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Answer</th></tr>
+      <tr><td>1</td><td>SQL aur MySQL mein kya difference hai?</td><td><b>SQL</b> ek language hai (query likhne ki), <b>MySQL</b> ek RDBMS software hai jo us language ko samajhta hai. English vs Duolingo.</td></tr>
+      <tr><td>2</td><td>Excel bhi toh rows/columns rakhta hai, database kyu?</td><td>Excel chhote data, single user, aur slow search ke liye hai. Database <b>crores of rows</b>, <b>multi-user access</b>, <b>security</b>, aur <b>fast indexed search</b> deta hai.</td></tr>
+      <tr><td>3</td><td><code>DESCRIBE</code> aur <code>SELECT</code> mein kya farak hai?</td><td><code>DESCRIBE</code> table ka <b>structure</b> dikhata hai (columns/types), <code>SELECT</code> table ka <b>data</b> dikhata hai (rows).</td></tr>
+      <tr><td>4</td><td><code>DROP</code> aur <code>DELETE</code> mein kya difference hai?</td><td><code>DELETE</code> rows hatata hai (DML), structure bacha rehta hai. <code>DROP</code> poora table — structure ke saath — hata deta hai (DDL).</td></tr>
+      <tr><td>5</td><td>VARCHAR(50) mein 50 ka matlab kya hai?</td><td>Maximum 50 characters store ho sakte hain. Usse lambi value aayi toh <b>Error 1406: Data too long</b>.</td></tr>
+      <tr><td>6</td><td>Semicolon lagana zaroori hai kya?</td><td>Haan — har statement <code>;</code> pe khatam hoti hai. Bina semicolon ke MySQL sirf <code>-&gt;</code> prompt dikhata rehta hai aur wait karta hai.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Command</th><th>Result</th></tr>
+      <tr><td><code>show databases;</code> (lowercase mein)</td><td>Chal jayega — SQL keywords case-insensitive hain</td></tr>
+      <tr><td><code>SELECT * FROM Students;</code> (capital S)</td><td>Error on Linux servers — table names case-sensitive hote hain wahan</td></tr>
+      <tr><td><code>INSERT INTO students VALUES (7, 'Ria', 'Goa');</code></td><td>Error 1136 — 4 columns hain, sirf 3 values diye</td></tr>
+      <tr><td><code>SELECT * FROM students</code> (semicolon ke bina)</td><td>MySQL <code>-&gt;</code> dikhata rahega — statement complete nahi hui</td></tr>
+      <tr><td><code>SELECT * FROM students WHERE city = "Delhi";</code></td><td>MySQL mein chal jayega (double quotes accept), par standard SQL mein single quotes hi likho</td></tr>
+    </table>
+  </div>
+
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <!--TS-->
+
+  <div class="card">
+    <h3>Quick Fire — Total 10 marks (2 min each)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:12%">Marks</th><th style="width:38%">Answer</th></tr>
+      <tr><td>1</td><td>SQL aur MySQL mein difference likho.</td><td>2</td><td>SQL = language, MySQL = RDBMS software</td></tr>
+      <tr><td>2</td><td><code>CREATE TABLE</code> kis category (DDL/DML/DQL) mein aata hai?</td><td>2</td><td>DDL (Data Definition Language)</td></tr>
+      <tr><td>3</td><td>Price column ke liye kaunsa data type lena chahiye aur kyu?</td><td>2</td><td><code>DECIMAL</code> — exact rounding, money ke liye safe</td></tr>
+      <tr><td>4</td><td>Table ka structure dekhne ka command kya hai?</td><td>2</td><td><code>DESCRIBE table_name;</code></td></tr>
+      <tr><td>5</td><td>"No database selected" error ka matlab aur fix batao.</td><td>2</td><td>Koi <code>USE db;</code> nahi chalaya — pehle USE karo</td></tr>
+    </table>
+    <div class="tip">🍬 8+ marks = aaj ka concept pakka. Kam marks wale ko Demo 2 aur 4 dobara karwao.</div>
+  </div>
+
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <!--HW-->
+
+  <div class="card">
+    <ol>
+      <li>Apne naam ka database banao (<code>CREATE DATABASE</code>) aur <code>SHOW DATABASES</code> ka output screenshot lo.</li>
+      <li><code>library</code> naam ka database banao aur usme <code>books</code> table banao: <b>book_id INT</b>, <b>title VARCHAR(100)</b>, <b>author VARCHAR(50)</b>, <b>price DECIMAL(8,2)</b>. <code>DESCRIBE</code> ka output likho.</li>
+      <li><code>books</code> table mein apni 5 pasandeeda kitabein <code>INSERT</code> karo aur <code>SELECT * FROM books;</code> chalao.</li>
+      <li><code>DESCRIBE</code> aur <code>SELECT</code> dono ka output side-by-side likh kar ek line mein difference likho.</li>
+      <li>Jaan boojh ke ye error generate karo aur screenshot lo: kisi ek value ko column ki max length se bada likho. Error code bhi likho.</li>
+      <li><b>Bonus:</b> <code>employees</code> table banao jisme <b>salary DECIMAL(10,2)</b> aur <b>joining_date DATE</b> ho. Ek row insert karo — date ko <code>'2026-03-01'</code> format mein. Socho: salary FLOAT kyu nahi leni chahiye?</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">-- 2. Library database + books table
+CREATE DATABASE library;
+USE library;
+CREATE TABLE books (
+  book_id INT,
+  title   VARCHAR(100),
+  author  VARCHAR(50),
+  price   DECIMAL(8,2)
+);
+DESCRIBE books;
+
+-- 3. Insert 5 books
+INSERT INTO books VALUES
+  (1, 'The Guide', 'R.K. Narayan', 299.00),
+  (2, 'Godan',     'Premchand',    199.50),
+  (3, 'Wings of Fire', 'A.P.J. Abdul Kalam', 350.00),
+  (4, 'Malgudi Days', 'R.K. Narayan', 249.00),
+  (5, 'Gitanjali', 'Rabindranath Tagore', 180.00);
+SELECT * FROM books;
+
+-- 6. Bonus: employees
+CREATE TABLE employees (
+  emp_id       INT,
+  emp_name     VARCHAR(50),
+  salary       DECIMAL(10,2),
+  joining_date DATE
+);
+INSERT INTO employees VALUES (1, 'Neha', 55000.00, '2026-03-01');
+-- Salary FLOAT kyu nahi? FLOAT approximate store karta hai —
+-- 0.1 jaise values round ho sakti hain. Money ke liye DECIMAL exact hai.</pre>
+  </div>
+
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <!--CL-->
+    <label><input type="checkbox" data-id="c1"><span>MySQL install kiya aur root password yaad rakha</span></label>
+    <label><input type="checkbox" data-id="c2"><span>CREATE DATABASE + USE command khud chalaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>students table bana kar DESCRIBE se structure dekha</span></label>
+    <label><input type="checkbox" data-id="c4"><span>5 rows INSERT ki aur SELECT * ka output dekha</span></label>
+    <label><input type="checkbox" data-id="c5"><span>"Data too long" error khud generate kar ke fix kiya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>DDL/DML/DQL/DCL/TCL ka chart copy mein banaya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Setup wale din sabse zyada time lagta hai — weak laptops ke liye pehle se bolo ki Workbench skip karke terminal use karein, ya online sandbox (sqliteonline/db-fiddle) backup rakho.</div>
+  <div class="tip"><b>2.</b> Har query student khud type kare — copy-paste bilkul nahi. Typing se muscle memory banti hai aur semicolon miss hone ka error khud dikhta hai.</div>
+  <div class="tip"><b>3.</b> Error demo (Demo 4) pe sab ko ek-ek error padhwao loudly — "error code kya hai, message kya keh raha hai". Errors se darr hatana Day 1 ka asli goal hai.</div>
+  <div class="tip"><b>4.</b> Godown/almirah analogy board pe sketch karo — SQL ke 20 days tak wahi sketch wapas aayega (JOIN = do godown jodna, GROUP BY = almirah ke shelves).</div>
+  <div class="tip"><b>5.</b> 5-row dataset (Demo 3) sab ke paas same hona chahiye — aage ke har day ke outputs isi pe depend karte hain. Kisi ka data alag hua toh class ke outputs match nahi karenge.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <!--PG-->
+    <a class="disabled" href="day1.html"><span class="dir">← PREV</span>Course start</a>
+    <a href="day2.html"><span class="dir">NEXT →</span>Day 2: SELECT, WHERE, Operators</a>
+  </div>
+
+  <footer>PyHero SQL • Day 1 of 20 • Kal "SELECT, WHERE" se shuru hoga 🔥</footer>
+</div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-sql-d1-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

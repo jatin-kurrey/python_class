@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 31 — NumPy Basics  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day31.html">Day 31</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 31 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 31</div>
+    <h1>NumPy Basics — Arrays &amp; Vectorized Operations 🚀</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧠 Level: Core Python done → Data Science shuru</span>
+      <span class="chip">🎯 np.array + slicing + vector ops</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Lists ki revision + NumPy kyu chahiye?</td><td>Discussion</td></tr>
+    <tr><td>10–20 min</td><td><code>pip install numpy</code> + <code>import numpy as np</code></td><td>Live setup</td></tr>
+    <tr><td>20–35 min</td><td><code>np.array</code>, <code>dtype</code>, <code>shape</code>, <code>ndim</code></td><td>Live coding</td></tr>
+    <tr><td>35–50 min</td><td>Indexing &amp; Slicing (1D + 2D)</td><td>Board + Code</td></tr>
+    <tr><td>50–65 min</td><td><code>arange</code>, <code>linspace</code>, <code>zeros</code>, <code>ones</code>, <code>full</code></td><td>Live coding</td></tr>
+    <tr><td>65–80 min</td><td>Vectorized Operations + Speed Test</td><td>Live coding</td></tr>
+    <tr><td>80–95 min</td><td>Programs: Marks Array, Temperature Conversion</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <div class="warn">⚠️ <b>Aaj se Library Phase shuru!</b> Sabse pehle terminal/cmd mein run karwao:<br>
+  <code>pip install numpy pandas matplotlib seaborn</code> — ek hi line, saari aane wali libraries abhi install. Internet on rakho.</div>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: NumPy kya hai? 🤖</h3>
+    <div class="speak">"NumPy = <b>Numerical Python</b>. Socho tumhe 10 lakh students ke marks ka average nikalna hai. List se karoge toh loop likho, ek-ek element uthao, jodo... NumPy mein likho <code>arr.mean()</code> — bas. NumPy bade data pe <b>fast maths</b> ke liye bana hai. Python ki duniya mein data ka engine yahi hai."</div>
+    <p><b>Kahan use hota hai:</b> Data Science, Machine Learning, Image Processing (har photo = numbers ka array), Scientific Research.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Install &amp; Import ⚙️</h3>
+    <pre class="src">pip install numpy          # terminal/cmd mein — EK BAAR
+import numpy as np         # har .py file ke top pe</pre>
+    <p><code>as np</code> ka matlab: "numpy ko ab np ke naam se bulaunga" — duniya bhar ke programmers aisa hi karte hain. Isliye har jagah <code>np</code> likhenge.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: np.array — List se Array 🚂</h3>
+    <div class="speak">"List ek general dabba tha — kuch bhi rakh sakte the. NumPy array ek <b>train</b> hai — sab dabbe same size ke, sab passengers <b>same type</b> ke (sab int ya sab float). Isi discipline se NumPy itni fast maths karta hai."</div>
+    <pre class="src">import numpy as np
+
+a = np.array([10, 20, 30, 40, 50])
+print(a)</pre>
+    <div class="out">[10 20 30 40 50]</div>
+    <p>👉 Output mein <b>commas nahi</b> hain — ye ab list nahi, array hai. <code>type(a)</code> karke dikhao: <code>numpy.ndarray</code>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: dtype, shape, ndim — Array ka Aadhaar Card 🪪</h3>
+    <div class="speak">"Har array ke 3 ID cards hote hain — <b>dtype</b> (andar ka saman kis type ka hai), <b>shape</b> (kitni rows, kitne columns), <b>ndim</b> (kitne dimensions — rassi, chata, ya building?)."</div>
+    <ul>
+      <li><code>ndim = 1</code> → line (rassi) &nbsp;•&nbsp; <code>ndim = 2</code> → table (chata) &nbsp;•&nbsp; <code>ndim = 3</code> → building (floors)</li>
+      <li><b>dtype ek hi hota hai</b> poore array ka — ye sabse bada difference hai list se.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Indexing &amp; Slicing — List jaisa hi, bas 2D mein do numbers 🎯</h3>
+    <div class="speak">"1D array bilkul list jaisa hai — <code>a[0]</code>, <code>a[-1]</code>, <code>a[1:4]</code> sab waise hi. 2D array = Excel sheet. Ek cell maangna hai toh <b>row, column</b> dono batao: <code>b[1, 2]</code> — matlab row 1, column 2. Counting hamesha <b>0</b> se!"</div>
+    <p>✅ <code>b[1, 2]</code> (recommended) chalta hai, <code>b[1][2]</code> bhi chalta hai — par pehla style pythonic hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Ready-made Arrays — Factory Se 🏭</h3>
+    <div class="speak">"Roz array banane ke liye mehnat kyu? NumPy ki factory mein ready-made molds hain: <code>arange</code> (counting machine), <code>linspace</code> (ruler ke marks), <code>zeros/ones</code> (khali dabbaje bharte hue), <code>full</code> (ek hi cheez se poora dabba)."</div>
+    <div class="tip">🍬 <b>arange vs linspace ka exam question:</b> <code>arange(1, 11)</code> mein <b>11 exclude</b> hota hai, <code>linspace(0, 1, 5)</code> mein <b>dono ends included</b> hote hain — 0 aur 1 dono aate hain.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Vectorized Operations — Aaj ka WOW moment 🤯</h3>
+    <div class="speak">"List mein 5 numbers ka double karna tha toh loop likha: <code>for x in marks: ...</code> NumPy mein bas likho <code>marks * 2</code> — poore array pe <b>ek saath</b> operation! Na loop, na index. Ye hai <b>vectorization</b> — NumPy khud har element pe kaam kar deta hai."</div>
+    <p><b>Live karwao:</b> loop wala code aur <code>arr * 2</code> side-by-side — students ka reaction dekho. 😎</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 8: Speed Test — Naam ki Kamaai 🏎️</h3>
+    <p>Neeche Demo 8 mein 10 lakh elements pe list vs array ka race karwao. Array 10–50x fast niklega. Poochna: "Kyu? Kyunki NumPy C language mein likha hai aur fixed-type memory use karta hai — list har element ke liye poora Python object uthati hai."</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>NumPy:</b> A Python library for fast numerical computations using multi-dimensional arrays.</li>
+      <li><b>Array (ndarray):</b> A container that stores elements of the <b>same data type</b> in fixed-size multi-dimensional structure.</li>
+      <li><b>dtype:</b> The data type of the elements stored in an array (int32, int64, float64, etc.).</li>
+      <li><b>shape:</b> The size of the array in each dimension, e.g. <code>(2, 3)</code> = 2 rows, 3 columns.</li>
+      <li><b>ndim:</b> The number of dimensions (axes) of an array.</li>
+      <li><b>Vectorized operation:</b> Applying an operation to the whole array at once, without writing a loop.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Array Attributes Table</h3>
+    <table>
+      <tr><th>Attribute</th><th>Kya batata hai</th><th>Example</th></tr>
+      <tr><td><code>a.dtype</code></td><td>Elements ka data type</td><td><code>int64</code>, <code>float64</code></td></tr>
+      <tr><td><code>a.shape</code></td><td>(rows, columns)</td><td><code>(2, 3)</code></td></tr>
+      <tr><td><code>a.ndim</code></td><td>Kitne dimensions</td><td><code>1</code>, <code>2</code>, <code>3</code></td></tr>
+      <tr><td><code>a.size</code></td><td>Total elements (rows × cols)</td><td><code>6</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Array Creation Functions Table</h3>
+    <table>
+      <tr><th>Function</th><th>Kya karta hai</th><th>Example</th><th>Output</th></tr>
+      <tr><td><code>np.array([1,2,3])</code></td><td>List se array</td><td>—</td><td><code>[1 2 3]</code></td></tr>
+      <tr><td><code>np.arange(1, 11)</code></td><td>1 se 10 counting (end exclude)</td><td><code>np.arange(1, 6)</code></td><td><code>[1 2 3 4 5]</code></td></tr>
+      <tr><td><code>np.arange(2, 11, 2)</code></td><td>Step ke saath</td><td>—</td><td><code>[ 2  4  6  8 10]</code></td></tr>
+      <tr><td><code>np.linspace(0, 1, 5)</code></td><td>0–1 ke beech 5 <b>equal</b> points (ends included)</td><td>—</td><td><code>[0.  0.25 0.5 0.75 1.]</code></td></tr>
+      <tr><td><code>np.zeros(3)</code></td><td>Sab zeros (float)</td><td>—</td><td><code>[0. 0. 0.]</code></td></tr>
+      <tr><td><code>np.ones((2, 3))</code></td><td>Sab ones, 2×3</td><td>—</td><td><code>[[1. 1. 1.] [1. 1. 1.]]</code></td></tr>
+      <tr><td><code>np.full((2, 2), 9)</code></td><td>Sab 9, 2×2</td><td>—</td><td><code>[[9 9] [9 9]]</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Operators on Arrays (Element-wise!)</h3>
+    <table>
+      <tr><th>Code</th><th>Matlab</th><th>Output (a = [1 2 3])</th></tr>
+      <tr><td><code>a + 10</code></td><td>Har element + 10</td><td><code>[11 12 13]</code></td></tr>
+      <tr><td><code>a * 2</code></td><td>Har element × 2</td><td><code>[2 4 6]</code></td></tr>
+      <tr><td><code>a ** 2</code></td><td>Har element ka square</td><td><code>[1 4 9]</code></td></tr>
+      <tr><td><code>a / 2</code></td><td>Har element ÷ 2 (float ban jata hai)</td><td><code>[0.5 1.  1.5]</code></td></tr>
+    </table>
+    <div class="warn">⚠️ List mein <code>[1,2,3] * 2</code> = list <b>repeat</b> hoti hai (<code>[1,2,3,1,2,3]</code>). Array mein <b>gunisha (multiply) har element ka</b> hota hai. Ye difference exam ka favourite hai!</div>
+  </div>
+
+  <div class="card">
+    <h3>E. List vs NumPy Array</h3>
+    <table>
+      <tr><th>Feature</th><th>List</th><th>NumPy Array</th></tr>
+      <tr><td>Data types</td><td>Mixed allowed</td><td><b>Sab same type</b></td></tr>
+      <tr><td>Speed</td><td>Slow (bade data pe)</td><td>Bahut fast (10–50x)</td></tr>
+      <tr><td>Maths</td><td>Loop likhna padta hai</td><td>Direct <code>a * 2</code></td></tr>
+      <tr><td>Memory</td><td>Zyada</td><td>Kam (compact)</td></tr>
+      <tr><td>Use</td><td>General programming</td><td>Data Science / ML</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Pehla Array</h3>
+    <pre class="src">import numpy as np
+
+a = np.array([10, 20, 30, 40, 50])
+print(a)
+print(type(a))</pre>
+    <div class="out">[10 20 30 40 50]<br>&lt;class 'numpy.ndarray'&gt;</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Attributes (Aadhaar Card)</h3>
+    <pre class="src">b = np.array([[1, 2, 3],
+              [4, 5, 6]])
+print(b)
+print("dtype:", b.dtype)
+print("shape:", b.shape)
+print("ndim :", b.ndim)
+print("size :", b.size)</pre>
+    <pre class="out">[[1 2 3]
+ [4 5 6]]
+dtype: int64
+shape: (2, 3)
+ndim : 2
+size : 6</pre>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Indexing</h3>
+    <pre class="src">a = np.array([10, 20, 30, 40, 50])
+print(a[0])     # pehla element
+print(a[-1])    # aakhri element
+
+b = np.array([[1, 2, 3],
+              [4, 5, 6]])
+print(b[1, 2])  # row 1, column 2</pre>
+    <div class="out">10<br>50<br>6</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Slicing (1D + 2D)</h3>
+    <pre class="src">a = np.array([10, 20, 30, 40, 50])
+print(a[1:4])   # index 1,2,3
+print(a[:3])    # shuruar se
+print(a[::2])   # alternate
+
+b = np.array([[1, 2, 3],
+              [4, 5, 6]])
+print(b[0])      # poori row 0
+print(b[:, 1])   # sab rows, column 1
+print(b[1, :2])  # row 1, column 0–1</pre>
+    <pre class="out">[20 30 40]
+[10 20 30]
+[10 30 50]
+[1 2 3]
+[2 5]
+[4 5]</pre>
+  </div>
+
+  <div class="card"><h3>Demo 5 – arange &amp; linspace</h3>
+    <pre class="src">print(np.arange(1, 11))      # 11 EXCLUDE
+print(np.arange(2, 21, 2))   # step 2
+print(np.linspace(0, 1, 5))  # ends INCLUDED</pre>
+    <pre class="out">[ 1  2  3  4  5  6  7  8  9 10]
+[ 2  4  6  8 10 12 14 16 18 20]
+[0.   0.25 0.5  0.75 1.  ]</pre>
+  </div>
+
+  <div class="card"><h3>Demo 6 – zeros, ones, full</h3>
+    <pre class="src">print(np.zeros(4))
+print(np.ones((2, 3)))
+print(np.full((2, 2), 9))</pre>
+    <pre class="out">[0. 0. 0. 0.]
+[[1. 1. 1.]
+ [1. 1. 1.]]
+[[9 9]
+ [9 9]]</pre>
+    <p>👉 <code>zeros/ones</code> hamesha <b>float</b> banate hain — isliye <code>0.</code> dikh raha hai. Int chahiye toh <code>np.zeros(4, dtype=int)</code>.</p>
+  </div>
+
+  <div class="card"><h3>Demo 7 – Vectorized Operations 🤯</h3>
+    <pre class="src">a = np.array([1, 2, 3, 4, 5])
+print(a + 10)
+print(a * 2)
+print(a - 1)
+print(a / 2)
+print(a ** 2)
+
+b = np.array([10, 20, 30, 40, 50])
+print(a + b)   # array + array → element-wise</pre>
+    <pre class="out">[11 12 13 14 15]
+[ 2  4  6  8 10]
+[0 1 2 3 4]
+[0.5 1.  1.5 2.  2.5]
+[ 1  4  9 16 25]
+[11 22 33 44 55]</pre>
+  </div>
+
+  <div class="card"><h3>Demo 8 – Speed Test (List vs Array)</h3>
+    <pre class="src">import numpy as np
+import time
+
+n = 1_000_000
+python_list = list(range(n))
+arr = np.arange(n)
+
+start = time.time()
+doubled = [x * 2 for x in python_list]
+t1 = time.time() - start
+
+start = time.time()
+doubled = arr * 2
+t2 = time.time() - start
+
+print("List  time :", round(t1, 5), "seconds")
+print("Array time :", round(t2, 5), "seconds")</pre>
+    <div class="out">List  time : 0.06234 seconds<br>Array time : 0.00211 seconds</div>
+    <p>📌 (Numbers machine pe depend karte hain — ratio dekhna hai, roughly 20–30x fast.)</p>
+  </div>
+
+  <div class="card"><h3>Program 1: Marks Array Operations</h3>
+    <pre class="src">import numpy as np
+
+marks = np.array([78, 85, 90, 65, 92, 88, 75, 60])
+print("Marks    :", marks)
+print("Total    :", marks.sum())
+print("Average  :", marks.mean())
+print("Highest  :", marks.max())
+print("Lowest   :", marks.min())
+print("80+ wale :", marks[marks >= 80])</pre>
+    <pre class="out">Marks    : [78 85 90 65 92 88 75 60]
+Total    : 633
+Average  : 79.125
+Highest  : 92
+Lowest   : 60
+80+ wale : [85 90 92 88]</pre>
+    <p>📌 Aakhri line <b>boolean masking</b> hai — "condition pass karne wale hi dikhao". Iska full khel kal Day 32 mein.</p>
+  </div>
+
+  <div class="card"><h3>Program 2: Temperature Conversion Array</h3>
+    <pre class="src">import numpy as np
+
+celsius = np.array([0, 10, 20, 30, 40, 45])
+fahrenheit = celsius * 9 / 5 + 32
+
+print("Celsius    :", celsius)
+print("Fahrenheit :", fahrenheit)</pre>
+    <pre class="out">Celsius    : [ 0 10 20 30 40 45]
+Fahrenheit : [ 32.  50.  68.  86. 104. 113.]</pre>
+    <div class="speak">"Dekha? Ek line mein <b>6 temperatures convert</b> ho gaye — na loop, na function. Day 1 ke homework mein ye same kaam loop se kiya tha — aaj vector se. Data Science ka asli maza yahi hai."</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>List aur NumPy array mein sabse bada difference?</td><td>Array mein <b>same dtype</b> hota hai + vectorized operations + speed</td></tr>
+      <tr><td>2</td><td><code>a.shape</code> kya batata hai?</td><td>Kitni rows, kitne columns — <code>(2, 3)</code> = 2 rows, 3 columns</td></tr>
+      <tr><td>3</td><td><code>arange(1, 11)</code> mein 11 aata hai ya nahi?</td><td>Nahi — end value <b>exclude</b> hoti hai (1 se 10 tak)</td></tr>
+      <tr><td>4</td><td><code>linspace</code> aur <code>arange</code> mein farak?</td><td>linspace mein <b>kitne points</b> chahiye batate hain (ends included); arange mein <b>step</b> (end excluded)</td></tr>
+      <tr><td>5</td><td><code>np.zeros(3)</code> ka output <code>[0. 0. 0.]</code> kyu? 0 kyu nahi?</td><td>zeros/ones default <b>float</b> dtype banate hain</td></tr>
+      <tr><td>6</td><td><code>b[:, 1]</code> ka matlab?</td><td>Sab rows, column 1 — poora column</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:52%">Code</th><th>Answer</th></tr>
+      <tr><td><code>np.arange(1, 6)</code></td><td><code>[1 2 3 4 5]</code></td></tr>
+      <tr><td><code>a = np.array([1,2,3])</code> → <code>print(a * 2)</code></td><td><code>[2 4 6]</code> (list hoti toh repeat hoti!)</td></tr>
+      <tr><td><code>print(np.zeros(3))</code></td><td><code>[0. 0. 0.]</code></td></tr>
+      <tr><td><code>a = np.array([10,20,30])</code> → <code>print(a[1:])</code></td><td><code>[20 30]</code></td></tr>
+      <tr><td><code>np.array([[1,2],[3,4]]).shape</code></td><td><code>(2, 2)</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>import numpy</code> → <code>np.array([1,2])</code></td><td><code>np</code> defined nahi → <code>import numpy as np</code> karo</td></tr>
+      <tr><td><code>a = np.array([1,2,3])</code> → <code>a[3]</code></td><td>IndexError — valid indices 0,1,2 hain</td></tr>
+      <tr><td><code>np.arange(1, 10, 0)</code></td><td>Step 0 nahi ho sakta → ValueError</td></tr>
+      <tr><td><code>np.array([1,2,3]) + np.array([1,2])</code></td><td>Broadcasting fail → ValueError (rules kal Day 32 mein)</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 31 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is NumPy?</td><td>A Python library for fast numerical computation using multi-dimensional arrays.</td></tr>
+      <tr><td>2</td><td>What is an ndarray?</td><td>A container storing elements of the same data type in a fixed-size multi-dimensional structure.</td></tr>
+      <tr><td>3</td><td>What do dtype, shape and ndim tell?</td><td>dtype → element data type; shape → (rows, columns); ndim → number of dimensions.</td></tr>
+      <tr><td>4</td><td>Difference between arange and linspace?</td><td>arange uses step size and excludes the end; linspace takes number of points and includes both ends.</td></tr>
+      <tr><td>5</td><td>What is a vectorized operation?</td><td>Applying an operation to a whole array at once without writing a loop, e.g. <code>a * 2</code>.</td></tr>
+      <tr><td>6</td><td>Why is NumPy faster than lists?</td><td>It is written in C, uses fixed data types and compact memory, so operations run on raw numbers.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: 1 se 10 tak array ka sum aur mean
+a = np.arange(1, 11)
+print(a.sum(), a.mean())          # 55 5.5
+
+# Q2: 2x4 array banao values 1 se 8
+m = np.arange(1, 9).reshape(2, 4)
+print(m)
+
+# Q3: Last 3 elements slice karo
+a = np.array([5, 10, 15, 20, 25, 30])
+print(a[-3:])                     # [20 25 30]
+
+# Q4: Prices array pe 18% GST add karo
+prices = np.array([100, 250, 999])
+print(prices * 1.18)              # [ 118.   295.  1178.82]</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li><code>arange</code> se 1 se 50 tak numbers ka <b>squares array</b> banao.</li>
+      <li>10 se 100 tak <b>5 ke multiples</b> ka array banao.</li>
+      <li><code>ones((2, 4))</code> banao aur usme se <b>7 multiply</b> karke full-style array lo. Phir same result <code>full</code> se banao.</li>
+      <li>Fahrenheit array <code>[32, 50, 68, 86, 104]</code> ko <b>Celsius mein convert</b> karo (C = (F − 32) × 5/9).</li>
+      <li>Price array pe <b>10% discount + 18% GST</b> lagao — final price array print karo.</li>
+      <li><b>Bonus:</b> 1 se 10,00,000 tak ka sum list se aur array se dono tarike se nikalo, <code>time</code> se compare karo.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">import numpy as np
+
+# 1. Squares 1 to 50
+sq = np.arange(1, 51) ** 2
+print(sq)
+
+# 2. Multiples of 5
+print(np.arange(10, 101, 5))
+
+# 3. ones * 7 vs full
+print(np.ones((2, 4)) * 7)
+print(np.full((2, 4), 7))
+
+# 4. F to C
+f = np.array([32, 50, 68, 86, 104])
+c = (f - 32) * 5 / 9
+print(c)                          # [ 0. 10. 20. 30. 40.]
+
+# 5. Discount + GST
+price = np.array([1000, 2500, 4000])
+final = price * 0.9 * 1.18
+print(final)                      # [1062. 2655. 4248.]
+
+# 6. Bonus: speed of sum
+import time
+lst = list(range(1_000_000))
+arr = np.arange(1_000_000)
+
+t = time.time(); s1 = sum(lst); t1 = time.time() - t
+t = time.time(); s2 = arr.sum(); t2 = time.time() - t
+print("List :", round(t1, 5), "Array:", round(t2, 5))</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>pip install numpy (saari libraries)</span></label>
+    <label><input type="checkbox" data-id="c2"><span>import numpy as np</span></label>
+    <label><input type="checkbox" data-id="c3"><span>np.array + type check</span></label>
+    <label><input type="checkbox" data-id="c4"><span>dtype, shape, ndim, size</span></label>
+    <label><input type="checkbox" data-id="c5"><span>1D + 2D Indexing</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Slicing (rows, columns)</span></label>
+    <label><input type="checkbox" data-id="c7"><span>arange vs linspace</span></label>
+    <label><input type="checkbox" data-id="c8"><span>zeros, ones, full</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Vectorized Operations</span></label>
+    <label><input type="checkbox" data-id="c10"><span>List vs Array Speed Test</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Marks Array Program</span></label>
+    <label><input type="checkbox" data-id="c12"><span>Temperature Conversion Program</span></label>
+    <label><input type="checkbox" data-id="c13"><span>Student Test + Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Har jagah compare karo list se — "ye list mein kaise hota?" — tabhi students ko NumPy ki value samajh aayegi.</div>
+  <div class="tip"><b>2.</b> <code>[1,2,3] * 2</code> ka list vs array output side-by-side board pe likho — repeat vs multiply confusion sabse common hai.</div>
+  <div class="tip"><b>3.</b> 2D array banate waqt <b>row, column</b> ka order haath se dikha ke sikhao — b[1, 2] = pehle neeche, phir side.</div>
+  <div class="tip"><b>4.</b> Speed test ka number student ke machine pe alag hoga — "ratio dekho, exact number nahi" ye clearly bolo.</div>
+  <div class="tip"><b>5.</b> Aaj masking (marks &gt;= 80 wali line) sirf preview karo — "kal iska poora khel dekhenge" bolo. Curiosity banao.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day30.html"><span class="dir">← PREV</span>Day 30 — Previous Lesson</a>
+    <a href="day32.html"><span class="dir">NEXT →</span>Day 32: NumPy Advanced (Broadcasting, Masking, Random)</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 31 of 45 • Kal broadcasting ka magic dekho 🔥</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d31-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

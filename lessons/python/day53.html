@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 53 — Dunder/Magic Methods — __str__, __len__, __add__, Operator Overloading | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day53.html">Day 53</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 53 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 53 — PHASE 10: OOP MASTERY</div>
+    <h1>Dunder/Magic Methods — __str__, __len__, __add__, Operator Overloading</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🧠 Intermediate</span>
+      <span class="chip">🎯 Apne objects ko Python ki built-ins ke saath kaam karwana</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Dunder kya hai? <code>__init__</code> bhi ek dunder hai — link karo</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td><code>__str__</code> vs <code>__repr__</code> — print aur debugging</td><td>Live coding</td></tr>
+    <tr><td>25–35 min</td><td><code>__len__</code> — apna object len() ke liye ready banana</td><td>Live coding</td></tr>
+    <tr><td>35–55 min</td><td>Operator Overloading: <code>__add__</code>, <code>__eq__</code>, <code>__lt__</code></td><td>Board + Live coding</td></tr>
+    <tr><td>55–70 min</td><td><code>__getitem__</code> — object ko indexing/loop ready banana</td><td>Live coding</td></tr>
+    <tr><td>70–80 min</td><td>Practice: Money class complete karo</td><td>Student practice</td></tr>
+    <tr><td>80–85 min</td><td>Student Test</td><td>Written test</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Dunder kya hai — Secret Handshake 🤝</h3>
+    <div class="speak">"Python ke built-in tools — <code>print()</code>, <code>len()</code>, <code>+</code>, <code>==</code>, <code>for</code> loop — ye sab har object se baat karte hain ek <b>secret handshake</b> se. Har handshake ka ek naam hai, double underscore mein likha hua: <code>__str__</code>, <code>__len__</code>, <code>__add__</code>. Double underscore ko bolte hain <b>dunder</b> (double-underscore ka short form). Jab tum apni class mein ye handshake define kar dete ho, toh Python ke built-in tools tumhare object ke saath bhi kaam karne lagte hain!"</div>
+    <p>Hook banane ke liye poochho: "<code>len("hello")</code> chalta hai, <code>len(student_object)</code> kyu nahi chalta?" Student sochega — wahi aaj solve hoga. Aur yaad dilao: <code>__init__</code> jo Day 21 se likh rahe ho, wo bhi ek dunder method hai — tum dunder pehle se use kar rahe ho!</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: __str__ vs __repr__ — Do Alag Audience 🎭</h3>
+    <div class="speak">"Ek hi shop, do alag boards. Bahar wala board <b>customer ke liye</b> — sundar, aasan (yahi <code>__str__</code> hai, <code>print()</code> isse padhta hai). Andar wala board <b>manager ke liye</b> — technical, exact details ke saath (yahi <code>__repr__</code> hai, debugger aur console isse dikhate hain)."</div>
+    <ul>
+      <li><code>__str__</code> → <code>print(obj)</code> aur <code>str(obj)</code> ke liye — human-readable</li>
+      <li><code>__repr__</code> → console, debugger, list ke andar dikhne wali value — developer-readable, ideally wo line jo object dobara bana de</li>
+      <li>Sirf ek likha hai toh dono jagah wahi chalega — isliye <code>__repr__</code> hamesha likhna best practice hai</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: __len__ — Dukaan ki Ginati 📦</h3>
+    <div class="speak">"Dukaan pe poochte ho 'kitna saman hai?' — dukaandar gin ke batata hai. <code>__len__</code> tumhare object ka dukaandar hai: jab koi <code>len(obj)</code> bolta hai, Python object se poochta hai 'tumhara <code>__len__</code> kya kehta hai?' Playlist ke liye songs ki ginti, cart ke liye items ki ginti."</div>
+    <p>Zaroori point: <code>__len__</code> hamesha <b>integer return</b> kare. String return karo ge toh <code>TypeError</code> aayega — ye live dikhana achha hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Operator Overloading — + ka Asli Matlab ➕</h3>
+    <div class="speak">"Socho: <code>5 + 3</code> mein <code>+</code> numbers jodta hai, <code>"hello" + "world"</code> mein strings jodta hai, <code>[1] + [2]</code> mein lists jodti hain. Ek hi symbol, teen alag kaam! Matlab <code>+</code> khud bhi har type se poochta hai: 'tumhara <code>__add__</code> kya kehta hai?' Jab hum apni class mein <code>__add__</code> likhte hain, toh hum <code>+</code> ko apne object ke matlab sikhate hain — isi ko <b>operator overloading</b> bolte hain."</div>
+    <ul>
+      <li><code>a + b</code> → Python actually <code>a.__add__(b)</code> chalata hai</li>
+      <li><code>a == b</code> → <code>a.__eq__(b)</code></li>
+      <li><code>a &lt; b</code> → <code>a.__lt__(b)</code> (less than)</li>
+      <li>Return value khud naya object ho sakta hai — <code>Money + Money = Money</code></li>
+    </ul>
+    <div class="tip">🍬 <b>Board pe ye mapping likhwao:</b> <code>+</code> → <code>__add__</code>, <code>-</code> → <code>__sub__</code>, <code>*</code> → <code>__mul__</code>, <code>==</code> → <code>__eq__</code>, <code>&lt;</code> → <code>__lt__</code>, <code>&gt;</code> → <code>__gt__</code>.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: __getitem__ — Object ko Loop-Ready Banana 🔁</h3>
+    <div class="speak">"<code>for day in week:</code> chalana hai jaise list pe chalta hai? Sirf <code>__getitem__</code> likh do. Python itna smart hai ki agar object pe <code>__getitem__</code> mila, toh wo <code>for</code> loop ke liye index 0, 1, 2... maangta jata hai. Ek method likha aur object <b>iterable</b> ban gaya!"</div>
+    <p>Yahan "Python magic" ka asli matlab batao: ye koi jaadu nahi, sirf ek <b>protocol</b> hai — Python specific naam dhundhta hai aur milne pe specific kaam karta hai. Frameworks (Django, FastAPI) isi protocol system pe bane hain.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Dunder method:</b> A method whose name starts and ends with double underscores (like <code>__str__</code>), which Python calls automatically to power built-in behaviour.</li>
+      <li><b>Operator overloading:</b> Defining what an operator (+, ==, &lt;, etc.) means for objects of our own class, by writing the corresponding dunder method.</li>
+      <li><b><code>__str__</code>:</b> Returns the human-readable string form, used by <code>print()</code> and <code>str()</code>.</li>
+      <li><b><code>__repr__</code>:</b> Returns the unambiguous developer form, used by the console, debugger and inside containers.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Operator ↔ Dunder Mapping Table</h3>
+    <table>
+      <tr><th>Expression</th><th>Python Actually Calls</th><th>Typical Use</th></tr>
+      <tr><td><code>print(obj)</code></td><td><code>obj.__str__()</code></td><td>Sundar display</td></tr>
+      <tr><td><code>len(obj)</code></td><td><code>obj.__len__()</code></td><td>Ginti (int return karna zaroori)</td></tr>
+      <tr><td><code>a + b</code></td><td><code>a.__add__(b)</code></td><td>Jodna (Money, Vector, Cart)</td></tr>
+      <tr><td><code>a == b</code></td><td><code>a.__eq__(b)</code></td><td>Value comparison</td></tr>
+      <tr><td><code>a &lt; b</code></td><td><code>a.__lt__(b)</code></td><td>Sorting ke liye</td></tr>
+      <tr><td><code>obj[i]</code></td><td><code>obj.__getitem__(i)</code></td><td>Indexing + for loop</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Golden Rules (board pe circle bana ke highlight karo)</h3>
+    <ol>
+      <li>Dunder methods <b>khud call nahi karte</b> — <code>obj.__str__()</code> nahi, <code>print(obj)</code> likho</li>
+      <li><code>__len__</code> hamesha <code>int</code> return kare</li>
+      <li><code>__add__</code> mein original objects <b>badlo mat</b> — naya object return karo (<code>m1 + m2</code> ke baad m1 waisa hi rehna chahiye)</li>
+      <li><code>__eq__</code> likha toh soch samajh ke — default <code>==</code> identity check karta hai (kya dono same object hain)</li>
+      <li><code>__repr__</code> ko aisa likho ki wo line object dobara bana sake</li>
+    </ol>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – __str__ vs __repr__ (do boards, do audience)</h3>
+    <pre class="src">class Book:
+    def __init__(self, title, price):
+        self.title = title
+        self.price = price
+
+    def __str__(self):            # customer board
+        return f"{self.title} — Rs.{self.price}"
+
+    def __repr__(self):           # manager board
+        return f"Book('{self.title}', {self.price})"
+
+b = Book("Python Basics", 499)
+print(b)              # __str__ chalega
+print(repr(b))        # __repr__ chalega
+print([b])            # list ke andar repr dikhta hai!</pre>
+    <div class="out">Python Basics — Rs.499<br>Book('Python Basics', 499)<br>[Book('Python Basics', 499)]</div>
+    <p><b>Explain:</b> Teesri line sabse interesting hai — list ke andar objects ko <b>repr</b> se dikhaya jata hai. Isliye debugging ke liye <code>__repr__</code> zyada important hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – __len__: playlist ki ginti</h3>
+    <pre class="src">class Playlist:
+    def __init__(self, name, songs):
+        self.name = name
+        self.songs = songs
+
+    def __len__(self):
+        return len(self.songs)
+
+p = Playlist("Morning Mix", ["Song A", "Song B", "Song C"])
+print(len(p))
+print(len(p) &gt; 2)</pre>
+    <div class="out">3<br>True</div>
+    <p><b>Explain:</b> <code>len(p)</code> bilkul waise hi chala jaise <code>len(list)</code>. Aur comparison bhi kaam kiya — kyunki <code>__len__</code> ne int return kiya.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – __add__: Money + Money (operator overloading)</h3>
+    <pre class="src">class Money:
+    def __init__(self, rupees):
+        self.rupees = rupees
+
+    def __add__(self, other):
+        # original badalte nahi — NAYA Money return karte hain
+        return Money(self.rupees + other.rupees)
+
+    def __str__(self):
+        return f"Rs.{self.rupees}"
+
+m1 = Money(120)
+m2 = Money(80)
+total = m1 + m2          # actually: m1.__add__(m2)
+
+print(m1)                # m1 untouched — proof
+print(total)
+print((m1 + m2 + Money(100)).rupees)</pre>
+    <div class="out">Rs.120<br>Rs.200<br>300</div>
+    <p><b>Explain:</b> Teeno objects chain ho gaye — <code>(m1 + m2)</code> ek naya Money deta hai, uspe phir <code>+ Money(100)</code>. Original <code>m1</code> badla nahi — ye immutability-style thinking hai jo Day 56 mein aur gehri hogi.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – __eq__ aur __lt__: comparison + automatic sorting</h3>
+    <pre class="src">class Student:
+    def __init__(self, name, marks):
+        self.name = name
+        self.marks = marks
+
+    def __eq__(self, other):
+        return self.marks == other.marks
+
+    def __lt__(self, other):          # less than
+        return self.marks &lt; other.marks
+
+a = Student("Aarav", 88)
+b = Student("Diya", 92)
+
+print(a == b)                 # marks compare hue, identity nahi
+print(a &lt; b)
+
+students = [b, a]
+students.sort()               # sort __lt__ use karta hai!
+print([s.name for s in students])</pre>
+    <div class="out">False<br>True<br>['Aarav', 'Diya']</div>
+    <p><b>Explain:</b> <code>sort()</code> ko humne bataya nahi ki kis field pe sort karna hai — <code>__lt__</code> ne wo kaam kiya. Dunder methods frameworks mein isi tarah "automatic" behaviour banate hain.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – __getitem__: object ko indexing aur loop ke liye ready karna</h3>
+    <pre class="src">class Week:
+    def __init__(self):
+        self.days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+
+    def __getitem__(self, index):
+        return self.days[index]
+
+w = Week()
+print(w[0])        # indexing
+print(w[-1])       # negative index bhi chala!
+
+for d in w:        # for loop bhi chal gaya
+    print(d, end=" ")
+print()</pre>
+    <div class="out">Mon<br>Sun<br>Mon Tue Wed Thu Fri Sat Sun</div>
+    <p><b>Explain:</b> Humne <code>for</code> ke liye kuch khaas nahi likha — Python ne khud <code>__getitem__</code> dhundha aur use 0, 1, 2... bhejta gaya jab tak <code>IndexError</code> na aaya. Ek method, do features.</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Bina dunder ke kya hota hai (error demo)</h3>
+    <pre class="src">class Plain:
+    def __init__(self, items):
+        self.items = items
+
+p = Plain([1, 2, 3])
+print(len(p))     # ❌ Plain ne __len__ define nahi kiya</pre>
+    <div class="out"><span style="color:var(--red)">TypeError: object of type 'Plain' has no len()</span></div>
+    <p><b>Explain:</b> Yahi proof hai ki <code>len()</code> jaadu nahi — wo sirf <code>__len__</code> dhundhta hai. Na mila toh error. Har built-in ka apna protocol hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <p><b>Q:</b> Sir, <code>__str__</code> likha hi nahi toh <code>print(obj)</code> kya dikhayega?<br>
+    <b style="color:var(--green)">A:</b> Default <code>__str__</code>/<code>__repr__</code> chalega — kuch aisa: <code>&lt;__main__.Book object at 0x102a3f4d0&gt;</code>. Address dikh jayega par useful info nahi. Isliye apni classes mein kam se kam <code>__repr__</code> likhna achhi aadat hai.</p>
+
+    <p><b>Q:</b> <code>__add__</code> mein <code>other</code> alag type ka aaye toh?<br>
+    <b style="color:var(--green)">A:</b> Achha sawal — real code mein check karte hain: agar <code>other</code> <code>Money</code> nahi hai toh <code>return NotImplemented</code> kar do, Python phir dusre object ka <code>__radd__</code> try karega aur aakhri mein <code>TypeError</code> dega. Abhi ke liye yaad rakho: <code>NotImplemented</code> ek polite "ye mere kaam ka nahi" hai.</p>
+
+    <p><b>Q:</b> <code>__eq__</code> likhne se dictionary key ya set mein farak padta hai?<br>
+    <b style="color:var(--green)">A:</b> Padta hai — lekin pura sahi hona ke liye <code>__hash__</code> bhi likhna padta hai (hashable objects). Ye advanced topic hai; abhi itna yaad rakho ki <code>==</code> aur hashing alag-alag protocols hain.</p>
+
+    <p><b>Q:</b> Kya hum apne naye operator bana sakte hain, jaise <code>+++</code>?<br>
+    <b style="color:var(--green)">A:</b> Nahi. Operator overloading ka matlab hai <b>existing</b> operators ko apne objects ke liye meaningful banana — naye symbols Python grammar mein add nahi ho sakte.</p>
+
+    <p><b>Q:</b> Dunder methods ka naam khud change kar sakte hain, jaise <code>_str_</code>?<br>
+    <b style="color:var(--green)">A:</b> Nahi — naam exact hona chahiye, dono taraf do-do underscore. <code>_str_</code> ek normal method ban jayega jise Python kabhi nahi bolega. Spelling mistake yahan sabse common bug hai.</p>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test — Day 53 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Total: 10 marks</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:40%">Question</th><th style="width:10%">Marks</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>Dunder method kya hai? Ek example do.</td><td>2</td><td>Double underscore mein shuru aur khatam hone wala method jo Python automatically call karta hai — jaise <code>__str__</code>, <code>__len__</code>, <code>__init__</code>.</td></tr>
+      <tr><td>2</td><td><code>print(obj)</code> kaunsa dunder chalata hai aur <code>repr(obj)</code> kaunsa?</td><td>2</td><td><code>print</code> → <code>__str__</code>; <code>repr</code> → <code>__repr__</code>.</td></tr>
+      <tr><td>3</td><td><code>m1 + m2</code> actually kya call karta hai?</td><td>2</td><td><code>m1.__add__(m2)</code></td></tr>
+      <tr><td>4</td><td><code>__len__</code> ka return type kya hona chahiye?</td><td>2</td><td><code>int</code> — warna <code>TypeError</code> aata hai.</td></tr>
+      <tr><td>5</td><td><code>sort()</code> kaam karne ke liye kaunsa dunder method chahiye?</td><td>2</td><td><code>__lt__</code> (less than) — elements ko compare karne ke liye.</td></tr>
+    </table>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek <code>Movie</code> class banao (<code>title</code>, <code>rating</code>) jisme <code>__str__</code> aur <code>__repr__</code> dono ho — dono ka output alag ho. Print karke aur repr() se dono dikhao.</li>
+      <li>Ek <code>Library</code> class banao jo books ki list rakhe, jisme <code>__len__</code> total books bataye aur <code>__getitem__</code> se index se book mile.</li>
+      <li><code>Money</code> class ko extend karo: <code>__sub__</code> (minus) aur <code>__mul__</code> (number se multiply) add karo. <code>Money(500) - Money(150)</code> aur <code>Money(100) * 3</code> test karo.</li>
+      <li>Ek <code>Point</code> class banao (<code>x</code>, <code>y</code>) jisme <code>__add__</code> do points jode aur <code>__eq__</code> dono coordinates compare kare.</li>
+      <li><b>Bonus (challenging):</b> Ek <code>Playlist</code> class banao jisme <code>__len__</code>, <code>__getitem__</code> aur <code>__add__</code> ho — do playlists ko <code>+</code> se jod kar nayi playlist bane (dono ki songs milake), aur us nayi playlist pe <code>for</code> loop aur <code>len()</code> dono chalao.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Movie
+class Movie:
+    def __init__(self, title, rating):
+        self.title = title
+        self.rating = rating
+
+    def __str__(self):
+        return f"{self.title} ({self.rating}/5)"
+
+    def __repr__(self):
+        return f"Movie('{self.title}', {self.rating})"
+
+m = Movie("3 Idiots", 5)
+print(m)          # 3 Idiots (5/5)
+print(repr(m))    # Movie('3 Idiots', 5)
+
+# 2. Library
+class Library:
+    def __init__(self, books):
+        self.books = books
+
+    def __len__(self):
+        return len(self.books)
+
+    def __getitem__(self, i):
+        return self.books[i]
+
+lib = Library(["Book A", "Book B", "Book C"])
+print(len(lib))     # 3
+print(lib[1])       # Book B
+
+# 3. Money extended
+class Money:
+    def __init__(self, rupees):
+        self.rupees = rupees
+
+    def __add__(self, other):
+        return Money(self.rupees + other.rupees)
+
+    def __sub__(self, other):
+        return Money(self.rupees - other.rupees)
+
+    def __mul__(self, times):
+        return Money(self.rupees * times)
+
+    def __str__(self):
+        return f"Rs.{self.rupees}"
+
+print(Money(500) - Money(150))   # Rs.350
+print(Money(100) * 3)            # Rs.300
+
+# 4. Point
+class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __add__(self, other):
+        return Point(self.x + other.x, self.y + other.y)
+
+    def __eq__(self, other):
+        return self.x == other.x and self.y == other.y
+
+    def __repr__(self):
+        return f"Point({self.x}, {self.y})"
+
+print(Point(1, 2) + Point(3, 4))   # Point(4, 6)
+print(Point(1, 2) == Point(1, 2))  # True
+
+# 5. Bonus: Playlist
+class Playlist:
+    def __init__(self, name, songs):
+        self.name = name
+        self.songs = list(songs)
+
+    def __len__(self):
+        return len(self.songs)
+
+    def __getitem__(self, i):
+        return self.songs[i]
+
+    def __add__(self, other):
+        return Playlist(self.name + " + " + other.name,
+                        self.songs + other.songs)
+
+p1 = Playlist("Gym", ["Song 1", "Song 2"])
+p2 = Playlist("Drive", ["Song 3"])
+mixed = p1 + p2
+print(len(mixed))       # 3
+for s in mixed:
+    print(s)            # Song 1 / Song 2 / Song 3</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>__str__ aur __repr__ dono likh ke print aur list output ka difference dekha</span></label>
+    <label><input type="checkbox" data-id="c2"><span>__len__ wali class khud likhi aur len() se test ki</span></label>
+    <label><input type="checkbox" data-id="c3"><span>__add__ se operator overloading kiya (naya object return karte hue)</span></label>
+    <label><input type="checkbox" data-id="c4"><span>__eq__ + __lt__ likh ke sort() ko automatic chalaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>__getitem__ se apne object pe for loop chalaya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student Test 8+ marks pe clear kiya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day52.html"><span class="dir">← PREV</span>Day 52: Properties, Getters/Setters aur Encapsulation</a>
+    <a href="day54.html"><span class="dir">NEXT →</span>Day 54: Composition vs Inheritance</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 53 of 90 • Dunder seekh liya — ab tumhare objects Python ke native lagenge 🔥</footer>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d53-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

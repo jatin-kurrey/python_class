@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 15 — Templates — Function aur Class Templates | PyHero C++</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=cpp">C++ Course</a>
+  <a class="link active" href="day15.html">Day 15</a>
+  <span class="spacer"></span>
+  <span class="pill">C++ • Day 15 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 15</div>
+    <h1>Templates — Function aur Class Templates</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🧑‍🎓 Intermediate+ (Phase 3 — OOP in C++)</span>
+      <span class="chip">🎯 Ek code, har data type — generic programming</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap Day 14 — polymorphism, virtual, abstract</td><td>Rapid fire Q&amp;A</td></tr>
+    <tr><td>10–25 min</td><td>Problem: same logic, alag-alag types — copy-paste ka dard</td><td>Board + Discussion</td></tr>
+    <tr><td>25–40 min</td><td>Function template — <code>template &lt;typename T&gt;</code></td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>Multiple type parameters + explicit type</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td>Class template — <code>Box&lt;T&gt;</code></td><td>Board + Code</td></tr>
+    <tr><td>70–85 min</td><td>Mini project: apna generic Stack</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Copy-Paste ka Dard Pehle Dikhao 😩</h3>
+    <div class="speak">"Maan lo mujhe do numbers mein se bada chahiye. Int ke liye ek function likha. Double ke liye? Wahi logic dobara likha. Char ke liye? Phir wahi logic! Teen baar copy-paste — aur ek bug nikla toh <b>teen jagah</b> fix karna pada. Programmers laziness ko respect karte hain — ek baar likho, sab types ke liye chale. Iska solution hai <b>template</b>."</div>
+    <p>Board pe teen functions dikhao — <code>maxInt</code>, <code>maxDouble</code>, <code>maxChar</code> — teeno ka body bilkul same. Phir poocho: "in teeno mein kya alag hai?" Jawab: sirf data type. Bas wahi type ko variable bana dena hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Template = Ice Cube Tray 🧊</h3>
+    <div class="speak">"Ice cube tray ek mould hai. Usme paani daalo — ice banti hai. Chocolate daalo — chocolate cubes. Batter daalo — idli! Mould ek, bhara hua cheez alag-alag. <code>template &lt;typename T&gt;</code> mein T wahi mould ka shape hai, aur jab tum <code>myMax(10, 20)</code> call karte ho, compiler T ko <b>int</b> bana deta hai. Ye kaam compiler khud karta hai — tumhe batana nahi padta (chahe bata bhi sakte ho)."</div>
+    <p>👉 Yaad rakho: template ek <b>recipe</b> hai, function nahi. Asli function tab banta hai jab call hota hai — compiler us waqt T ki asli value daal ke code generate karta hai. Is process ko <b>template instantiation</b> kehte hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: typename T — T ka Naam Tumhare Haath Mein 🔤</h3>
+    <div class="speak">"<code>T</code> koi keyword nahi — ye ek naam hai jaise variable ka naam hota hai. <code>T</code> likhna convention hai (Type), tum <code>U</code>, <code>X</code> bhi likh sakte ho. Aur ek template mein do alag-alag types chahiye toh do naam do — <code>&lt;typename T1, typename T2&gt;</code>."</div>
+    <p><b>Explicit type</b> bhi de sakte ho: <code>myMax&lt;double&gt;(4, 5.5)</code> — matlab "compiler bhai, T = double rakhna, mat sochna." Kab kaam aata hai? Jab do alag types pass karo aur compiler confuse ho jaaye.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Class Template — Generic Dabba 📦</h3>
+    <div class="speak">"Function template theek tha, lekin classes ka kya? Ek <code>Box</code> class jo <b>koi bhi</b> ek cheez rakh sake — int, string, double. Syntax same hai: <code>template &lt;typename T&gt;</code> class ke upar, aur object banate waqt type batana <b>zaroori</b> hai: <code>Box&lt;int&gt; b;</code>. Function mein compiler khud guess karta tha, class mein tumhe batana padta hai."</div>
+    <p>👉 Yahi pattern STL ke peeche hai — Day 18-19 mein <code>vector&lt;int&gt;</code>, <code>map&lt;string, int&gt;</code> dekhoge — ye sab <b>class templates</b> hain. Aaj jo seekh rahe ho, wo STL ka design hi hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Templates vs Polymorphism — Kal ka Connection 🤝</h3>
+    <div class="speak">"Kal humne dekha tha — ek interface, bahut roop. Templates bhi generic code banate hain, lekin tareeka alag: polymorphism mein <b>runtime pe</b> object decide hota hai; template mein <b>compile time pe</b> type decide hota hai. Dono ka kaam ek hi hai — code repeat na karna — lekin dono ke samay alag hain. Ye comparison interview ka favourite hai."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Template:</b> A blueprint for functions or classes that works with any data type; the compiler generates the actual code per type.</li>
+      <li><b>Function Template:</b> <code>template &lt;typename T&gt;</code> + a function using T — one definition, many types.</li>
+      <li><b>Class Template:</b> A class parameterized on type(s); objects are created as <code>ClassName&lt;Type&gt;</code>.</li>
+      <li><b>Instantiation:</b> The compiler creating real code from a template for a specific type.</li>
+      <li><b>Generic Programming:</b> Writing type-independent, reusable code.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Syntax Skeletons (ratta maar lo)</h3>
+    <pre class="src">// Function template
+template &lt;typename T&gt;
+T myMax(T a, T b) {
+    return (a &gt; b) ? a : b;
+}
+
+// Do types
+template &lt;typename T1, typename T2&gt;
+void show(T1 a, T2 b) { ... }
+
+// Class template
+template &lt;typename T&gt;
+class Box {
+private:
+    T item;
+public:
+    void set(T v) { item = v; }
+    T get() { return item; }
+};
+Box&lt;int&gt; b1;        // type dena ZAROORI hai
+Box&lt;string&gt; b2;</pre>
+  </div>
+
+  <div class="card">
+    <h3>C. Function Template vs Class Template</h3>
+    <table>
+      <tr><th>Point</th><th>Function Template</th><th>Class Template</th></tr>
+      <tr><td>Type kab decide</td><td>Call dekh ke compiler khud</td><td>Object banate waqt — <b>tumhe batana padta hai</b></td></tr>
+      <tr><td>Explicit type</td><td>Optional — <code>myMax&lt;double&gt;(4, 5.5)</code></td><td>Hamesha zaroori — <code>Box&lt;int&gt;</code></td></tr>
+      <tr><td>Example</td><td><code>myMax(10, 20)</code></td><td><code>vector&lt;int&gt;</code>, <code>map&lt;string,int&gt;</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Templates vs Runtime Polymorphism (interview table)</h3>
+    <table>
+      <tr><th>Point</th><th>Templates</th><th>virtual / Polymorphism</th></tr>
+      <tr><td>Type ka decision</td><td>Compile time</td><td>Runtime</td></tr>
+      <tr><td>Kaun decide karta hai</td><td>Compiler (arguments dekh ke)</td><td>Program (asli object dekh ke)</td></tr>
+      <tr><td>Kya banata hai</td><td>Har type ka alag code copy</td><td>Ek hi code, vtable se jump</td></tr>
+      <tr><td>Use kab karein</td><td>Same logic, koi bhi type</td><td>Same interface, alag behaviour</td></tr>
+    </table>
+    <p>👉 Ek line mein: <b>templates = alag types, same logic. Polymorphism = same interface, alag logic.</b></p>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — har demo ke output asli hain:</p>
+
+  <div class="card"><h3>Demo 1 – Pehla Function Template: myMax</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+template &lt;typename T&gt;
+T myMax(T a, T b) {
+    return (a &gt; b) ? a : b;
+}
+
+int main() {
+    cout &lt;&lt; myMax(10, 20) &lt;&lt; endl;      // T = int
+    cout &lt;&lt; myMax(3.5, 2.7) &lt;&lt; endl;    // T = double
+    cout &lt;&lt; myMax('A', 'Z') &lt;&lt; endl;    // T = char
+    return 0;
+}</pre>
+    <div class="out">20
+3.5
+Z</div>
+    <p>👉 Ek function, teen types! Compiler ne teen alag functions khud bana diye — <code>myMax&lt;int&gt;</code>, <code>myMax&lt;double&gt;</code>, <code>myMax&lt;char&gt;</code>. Tumhari copy-paste mehnat zero, code ek hi jagah.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Do Alag Types: T1 aur T2</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+template &lt;typename T1, typename T2&gt;
+void show(T1 first, T2 second) {
+    cout &lt;&lt; first &lt;&lt; " | " &lt;&lt; second &lt;&lt; endl;
+}
+
+int main() {
+    show(1, "ek");
+    show(3.14, 22);
+    show('X', 100);
+    return 0;
+}</pre>
+    <div class="out">1 | ek
+3.14 | 22
+X | 100</div>
+    <p>👉 Har call mein T1 aur T2 alag-alag decide hue — kabhi <code>int,string</code>, kabhi <code>double,int</code>. Ye flexibility normal overloaded functions se likhne pe das-do functions lagti.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Class Template: Box&lt;T&gt;</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+template &lt;typename T&gt;
+class Box {
+private:
+    T item;
+public:
+    void set(T value) { item = value; }
+    T get() { return item; }
+};
+
+int main() {
+    Box&lt;int&gt; intBox;
+    intBox.set(42);
+    cout &lt;&lt; intBox.get() &lt;&lt; endl;
+
+    Box&lt;string&gt; strBox;
+    strBox.set("Namaste C++");
+    cout &lt;&lt; strBox.get() &lt;&lt; endl;
+
+    Box&lt;double&gt; dblBox;
+    dblBox.set(9.5);
+    cout &lt;&lt; dblBox.get() &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">42
+Namaste C++
+9.5</div>
+    <p>👉 Dekho object banate waqt type <b>angle brackets mein</b> dena pada — <code>Box&lt;int&gt;</code>. Class template mein compiler guess nahi karta, tumhe batana hota hai. Yahi syntax Day 18 mein <code>vector&lt;int&gt;</code> mein wapas aayega — bilkul same pattern.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Mini Project: Apna Generic Stack 🥞</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+using namespace std;
+
+template &lt;typename T&gt;
+class Stack {
+private:
+    vector&lt;T&gt; data;
+public:
+    void push(T item) { data.push_back(item); }
+    void pop() {
+        if (!data.empty()) data.pop_back();
+    }
+    T top() { return data.back(); }
+    bool empty() { return data.empty(); }
+};
+
+int main() {
+    Stack&lt;int&gt; s;
+    s.push(10);
+    s.push(20);
+    s.push(30);
+    cout &lt;&lt; s.top() &lt;&lt; endl;    // 30
+    s.pop();
+    cout &lt;&lt; s.top() &lt;&lt; endl;    // 20
+
+    Stack&lt;string&gt; names;
+    names.push("Rahul");
+    names.push("Priya");
+    cout &lt;&lt; names.top() &lt;&lt; endl;    // Priya
+    return 0;
+}</pre>
+    <div class="out">30
+20
+Priya</div>
+    <p>👉 Ek Stack class — int ke liye bhi, string ke liye bhi. Day 25 mein STL stack properly padhoge, lekin ab tum jaante ho uske andar ka design kaisa hota hai. Notice karo: template class ke andar <code>vector&lt;T&gt;</code> — templates ke andar templates, poora generic ecosystem.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Generic Array Search: sabse Bada Element</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+template &lt;typename T&gt;
+T findMax(T arr[], int size) {
+    T best = arr[0];
+    for (int i = 1; i &lt; size; i++) {
+        if (arr[i] &gt; best) best = arr[i];
+    }
+    return best;
+}
+
+int main() {
+    int nums[] = {4, 9, 2};
+    double marks[] = {2.5, 7.1, 3.3};
+    string names[] = {"kela", "aam", "seb"};
+
+    cout &lt;&lt; findMax(nums, 3) &lt;&lt; endl;
+    cout &lt;&lt; findMax(marks, 3) &lt;&lt; endl;
+    cout &lt;&lt; findMax(names, 3) &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">9
+7.1
+seb</div>
+    <p>👉 <code>string</code> ke saath bhi chala — kyunki <code>&gt;</code> operator string pe bhi defined hai (dictionary order). Template ki shart: jo operations tum T pe karte ho, wo us type pe <b>hona chahiye</b>. <code>&gt;</code> na ho toh compile error — aur error message lamba hota hai, ghabrana mat.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Template se kya problem solve hoti hai?</td><td>Same logic har type ke liye dobara likhne se bacha jaata hai (code reuse)</td></tr>
+      <tr><td>2</td><td><code>T</code> kya hai — keyword hai?</td><td>Nahi — ek naam hai (convention se T); typename ke baad koi bhi naam likh sakte ho</td></tr>
+      <tr><td>3</td><td>Function vs class template — type dena kab zaroori?</td><td>Function: compiler khud guess karta hai; Class: object banate waqt batana zaroori</td></tr>
+      <tr><td>4</td><td>Template code kab banta hai?</td><td>Compile time — call/object dekh ke compiler instantiation karta hai</td></tr>
+      <tr><td>5</td><td><code>vector&lt;int&gt;</code> kya hai?</td><td>Class template ka instance — STL poora templates pe bana hai</td></tr>
+      <tr><td>6</td><td>Template mein <code>&gt;</code> operator na ho toh?</td><td>Compile error — template ke operations har type pe supported hone chahiye</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>myMax(5, 9)</code></td><td><code>9</code> — T = int</td></tr>
+      <tr><td><code>myMax('a', 'B')</code></td><td><code>a</code> — ASCII mein chhota a bada B se aage</td></tr>
+      <tr><td><code>myMax(4, 5.5)</code> bina explicit type</td><td>Compile error — T ek hi baar, do alag types conflict</td></tr>
+      <tr><td><code>myMax&lt;double&gt;(4, 5.5)</code></td><td><code>5.5</code> — explicit type ne 4 ko double bana diya</td></tr>
+      <tr><td><code>Box b;</code> (type nahi diya)</td><td>Compile error — class template ko type chahiye</td></tr>
+      <tr><td><code>findMax</code> pe <code>{"kela","aam","seb"}</code></td><td><code>seb</code> — string comparison dictionary order</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>template T myMax(T a, T b)</code></td><td><code>&lt;typename T&gt;</code> angle brackets bhool gaye</td></tr>
+      <tr><td><code>myMax(3, 4.5)</code></td><td>Do alag types — ek hi T nahi ban sakta; <code>myMax&lt;double&gt;(3, 4.5)</code> ya dono same type</td></tr>
+      <tr><td><code>Box&lt;&gt; b;</code></td><td>Type likhna zaroori hai — <code>Box&lt;int&gt; b;</code></td></tr>
+      <tr><td>Template definition ko <code>.cpp</code> mein aur call doosri file se (advanced)</td><td>Templates header file mein hi rehte hain — abhi ke liye sab ek file mein likho</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 15 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a template?</td><td>A blueprint for functions/classes that works with any data type; compiler generates type-specific code.</td></tr>
+      <tr><td>2</td><td>Syntax of a function template?</td><td><code>template &lt;typename T&gt;</code> followed by a function using T.</td></tr>
+      <tr><td>3</td><td>When must you give the type explicitly?</td><td>Always for class templates (<code>Box&lt;int&gt;</code>); for function templates when the compiler can't deduce it.</td></tr>
+      <tr><td>4</td><td>Template vs polymorphism?</td><td>Templates: different types, same logic, decided at compile time. Polymorphism: same interface, different logic, decided at runtime.</td></tr>
+      <tr><td>5</td><td>What is template instantiation?</td><td>The compiler generating actual code from a template for a specific type when it is used.</td></tr>
+      <tr><td>6</td><td>Which STL containers are class templates?</td><td><code>vector&lt;T&gt;</code>, <code>map&lt;K,V&gt;</code>, <code>set&lt;T&gt;</code>, <code>stack&lt;T&gt;</code> — the whole STL.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Task — Solution (Teacher Reference)</h3>
+    <pre class="src">// Task: generic swap aur generic average
+#include &lt;iostream&gt;
+using namespace std;
+
+template &lt;typename T&gt;
+void mySwap(T &amp;a, T &amp;b) {      // reference se — Day 10 ka concept!
+    T temp = a;
+    a = b;
+    b = temp;
+}
+
+template &lt;typename T&gt;
+double average(T arr[], int size) {
+    double sum = 0;
+    for (int i = 0; i &lt; size; i++) sum += arr[i];
+    return sum / size;
+}
+
+int main() {
+    int x = 1, y = 2;
+    mySwap(x, y);
+    cout &lt;&lt; x &lt;&lt; " " &lt;&lt; y &lt;&lt; endl;      // 2 1
+
+    string s1 = "Aman", s2 = "Bina";
+    mySwap(s1, s2);
+    cout &lt;&lt; s1 &lt;&lt; " " &lt;&lt; s2 &lt;&lt; endl;    // Bina Aman
+
+    double marks[] = {60, 70, 80};
+    cout &lt;&lt; average(marks, 3) &lt;&lt; endl;  // 70
+    return 0;
+}
+// Output:
+// 2 1
+// Bina Aman
+// 70</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Function template <code>myMin(T a, T b)</code> likho aur int, double, char — teeno pe test karo.</li>
+      <li>Class template <code>Pair&lt;T&gt;</code> — do values rakhe, <code>show()</code> dono print kare; <code>Pair&lt;int&gt;</code> aur <code>Pair&lt;string&gt;</code> dono se test karo.</li>
+      <li>Template <code>sumArray(T arr[], int size)</code> likho — int array ka sum aur double array ka sum ek hi function se.</li>
+      <li>Do-type template <code>describe(T1 label, T2 value)</code> — output format: <code>[label]: value</code> — kam se kam 3 alag type-jodi ke saath call karo.</li>
+      <li>Day 14 ke <b>abstract Shape</b> family aur aaj ka generic <b>findMax</b> — dono ko ek program mein dikhao aur comment mein likho ki kaunsa decision compile time pe hua aur kaunsa runtime pe.</li>
+      <li><b>Bonus:</b> Apna generic <b>Queue&lt;T&gt;</b> likho — <code>enqueue</code>, <code>dequeue</code>, <code>front</code>, <code>empty</code> (vector ke <code>push_back</code> aur <code>erase(begin())</code> use kar sakte ho). Int aur string dono se test karo.</li>
+    </ol>
+    <div class="tip">🍬 Task 5 sabse important hai — OOP ka Phase 3 (Day 11-15) isi ek program mein poora dikhta hai: classes, inheritance, polymorphism, aur templates.</div>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">// 2. Pair&lt;T&gt;
+template &lt;typename T&gt;
+class Pair {
+private:
+    T first, second;
+public:
+    Pair(T a, T b) : first(a), second(b) {}
+    void show() {
+        cout &lt;&lt; first &lt;&lt; " aur " &lt;&lt; second &lt;&lt; endl;
+    }
+};
+// Pair&lt;int&gt; p(1, 2);    p.show();   // 1 aur 2
+// Pair&lt;string&gt; q("Ram", "Shyam"); q.show();
+
+// 3. sumArray
+template &lt;typename T&gt;
+T sumArray(T arr[], int size) {
+    T total = 0;
+    for (int i = 0; i &lt; size; i++) total += arr[i];
+    return total;
+}
+
+// 6. Bonus Queue&lt;T&gt;
+template &lt;typename T&gt;
+class Queue {
+private:
+    vector&lt;T&gt; data;
+public:
+    void enqueue(T item) { data.push_back(item); }
+    void dequeue() {
+        if (!data.empty()) data.erase(data.begin());
+    }
+    T front() { return data.front(); }
+    bool empty() { return data.empty(); }
+};
+// Queue&lt;int&gt; q; q.enqueue(1); q.enqueue(2);
+// cout &lt;&lt; q.front();   // 1  (queue = pehle aaya, pehle gaya)</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Copy-paste wali teen functions ki problem samjhi</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Function template <code>myMax</code> teen types pe khud chalaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Do-type template (T1, T2) wala demo likha</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Class template <code>Box&lt;T&gt;</code> banake teen objects banaye</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Generic Stack ka mini project khud likha</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Templates vs polymorphism ka farq apne shabdon mein likha</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Ice cube tray ka mould class mein physically dikhao (ya sketch karo) — mould ek, bhara hua cheez alag. Ye aaj ka anchor image hai, mat chhodna.</div>
+  <div class="tip"><b>2.</b> <code>myMax(4, 5.5)</code> wala error jaan boojh ke karwao — "do types, ek T" wala conflict template ki sabse pehli asli difficulty hai, aaj hi dekh lo.</div>
+  <div class="tip"><b>3.</b> STL ka connection zaroor bolna: "jo aaj likha, wahi <code>vector&lt;int&gt;</code> ka design hai" — Day 18-19 pe templates wapas aayenge aur tab ye day revision ban jaayega.</div>
+  <div class="tip"><b>4.</b> Template error messages lamba hote hain — students ko pehle hi bata do: error ka <b>pehla line</b> aur <b>line number</b> padho, baaki ignore karo. Darana nahi, train karna hai.</div>
+  <div class="tip"><b>5.</b> Aaj Phase 3 (OOP) complete hua — agle din dynamic memory (new/delete) aayega. Ye transition board pe likho: "ab objects banayenge <b>apne haath se</b>, heap pe."</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day14.html"><span class="dir">← PREV</span>Day 14: Polymorphism — virtual Functions, Abstract Classes</a>
+    <a href="day16.html"><span class="dir">NEXT →</span>Day 16: Dynamic Memory — new, delete, Memory Leaks</a>
+  </div>
+
+  <footer>🚀 PyHero • Day 15 of 30 • OOP complete! Kal memory ke deep paani mein — new aur delete</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-cpp-d15-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

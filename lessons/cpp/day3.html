@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 3 — Operators, Input/Output (cin/cout) | PyHero C++</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=cpp">C++ Course</a>
+  <a class="link active" href="day3.html">Day 3</a>
+  <span class="spacer"></span>
+  <span class="pill">C++ • Day 3 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 3</div>
+    <h1>Operators, Input/Output (cin/cout)</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🧑‍🎓 Beginner</span>
+      <span class="chip">🎯 User se input lekar calculator banana</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Day 2 recap + I/O ka concept</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td><code>cin</code> — user se input lena</td><td>Live coding</td></tr>
+    <tr><td>25–40 min</td><td>Arithmetic Operators + integer division trap</td><td>Board + Code</td></tr>
+    <tr><td>40–50 min</td><td>Increment/Decrement — pre vs post</td><td>Live demo</td></tr>
+    <tr><td>50–60 min</td><td>Assignment shorthand (+=, -=, *=)</td><td>Live coding</td></tr>
+    <tr><td>60–72 min</td><td>Comparison + Logical operators</td><td>Board + Code</td></tr>
+    <tr><td>72–85 min</td><td>Calculator Program + getline ka twist</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+  
+  <div class="card">
+    <h3>Step 1: cin — Counter Wale Ka Form</h3>
+    <div class="speak">"Socho ek <b>bank counter</b> hai. <code>cout</code> wo announcement system hai jo counter se baahar info bolta hai. <code>cin</code> wo counter hai jahan customer (user) apna form submit karta hai. Program ruk jata hai — jab tak user kuch type na karke Enter na dabaye."</div>
+    <p><b>Syntax yaad rakhne ka trick:</b> arrows ki <b>direction</b> hi soch samajhne ki chaabi hai.</p>
+    <ul>
+      <li><code>cout &lt;&lt; x;</code> → data <b>baahar</b> ja raha hai (screen ki taraf)</li>
+      <li><code>cin &gt;&gt; x;</code> → data <b>andar</b> aa raha hai (variable ki taraf)</li>
+    </ul>
+    <div class="tip">💡 Arrows ko "data ki disha" bolo — students kabhi ulta nahi likhenge.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Ek Saath Do Input</h3>
+    <div class="speak">"<code>cin &gt;&gt; a &gt;&gt; b;</code> — matlab counter pe do form ek saath. User space ya Enter se dono alag karta hai. Compiler khud pehchan leta hai kaunsa number kahan gaya."</div>
+    <p>Input <code>10 20</code> ya <code>10</code> Enter <code>20</code> — dono chalenge. Ye flexibility C++ ki khoobi hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Integer Division — Aaj ka WOW moment</h3>
+    <p>Ye khud mat batao, student se karwao:</p>
+    <pre class="src">cout &lt;&lt; 10 / 3;</pre>
+    <p>Student bolega 3.33... → output aayega <b>3</b>. Poocho: "0.33 kahan gaya?"</p>
+    <div class="speak">"C++ mein <b>int / int = int</b> hota hai. Do poore dabbe — do dabbe ka result. Decimal part turant kat jata hai. Decimal chahiye toh kisi ek ko decimal banao: <code>10.0 / 3</code>."</div>
+    <div class="warn">⚠️ Ye Day 2 ke homework wale average trap ka jawab tha — <code>(a + b + c) / 3</code> galat, <code>/ 3.0</code> sahi. Ab mystery khul gayi.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: % — Modulus, Bacha Hua Hissa</h3>
+    <div class="speak">"<code>%</code> batata hai <b>baantne ke baad kya bacha</b>. 10 toffee, 3 bachche — har ek ko 3 (ye <code>10 / 3</code>), aur 1 toffee bachi (ye <code>10 % 3</code>). Iska sabse bada use: <b>even/odd check</b> — number % 2, agar 0 aaya toh even."</div>
+    <p>👉 Note: <code>%</code> sirf integers pe chalta hai — <code>10.5 % 3</code> compile error.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: a++ vs ++a — Chai Wale Ki Do Adaatein</h3>
+    <div class="speak">"Socho tapri wala bhaiya. <code>a++</code> (post) = '<b>pehle purana count bata do, phir badhao</b>' — jaise pehle receipt do, phir paise gino. <code>++a</code> (pre) = '<b>pehle badhao, phir nayi value do</b>' — pehle paise gino, phir receipt do. Dono mein count badhta hai — farak sirf ye hai ki <b>us line mein kaunsi value mili</b>."</div>
+    <p>👉 Akela khada <code>i++;</code> ho toh dono same kaam karte hain. Farak sirf tab dikhta hai jab usi line mein value use ho rahi ho.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Shorthand Operators — Lazy Likhavat</h3>
+    <div class="speak">"<code>score = score + 5</code> likhne ka short form hai <code>score += 5</code>. Matlab: '<b>dabbe mein jo hai, usme 5 aur mila do</b>'. Ye sirf typing shortcut hai — kaam bilkul same."</div>
+    <ul>
+      <li><code>x += 5</code> → x = x + 5</li>
+      <li><code>x -= 3</code> → x = x - 3</li>
+      <li><code>x *= 2</code> → x = x * 2</li>
+      <li><code>x /= 4</code> → x = x / 4</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Comparison + Logical — Sach Jhooth Ki Machine</h3>
+    <div class="speak">"<code>marks &gt;= 33</code> ek <b>sawaal</b> hai — jawab sirf do: haan (1) ya na (0). Aur jab do sawaal jodne ho: <code>&amp;&amp;</code> matlab '<b>dono sach hon</b>', <code>||</code> matlab '<b>koi ek bhi sach ho</b>', <code>!</code> matlab '<b>ulta kar do</b>'. Ye aaj yaad karo, kal poora if-else isi pe khada hoga."</div>
+    <div class="tip">💡 <code>=</code> aur <code>==</code> ka farak abhi hi pakka karo: ek <code>=</code> value <b>dalna</b>, do <code>==</code> <b>poochna</b> "kya barabar hai?"</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 8: getline — Poora Naam Lene Ke Liye</h3>
+    <div class="speak">"<code>cin &gt;&gt; name</code> space dekhte hi ruk jata hai — 'Rahul Kumar' se sirf 'Rahul' uthayega. <code>getline(cin, name)</code> <b>poori line</b> uthata hai, Enter tak. Lekin ek chhota sa catch hai — demo mein dekhoge."</div>
+    <div class="warn">⚠️ <code>cin &gt;&gt;</code> ke baad seedha <code>getline</code> lagao toh bacha hua Enter (newline) getline kha jata hai — khaali string mil jati hai. Fix: beech mein <code>cin.ignore();</code>. Ye live dikhana zaroori.</div>
+  </div>
+
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+  
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>cin:</b> Standard input stream object used to take input from the keyboard using the &gt;&gt; operator.</li>
+      <li><b>cout:</b> Standard output stream object used to display output using the &lt;&lt; operator.</li>
+      <li><b>Arithmetic Operators:</b> +, -, *, /, % — used to perform mathematical calculations.</li>
+      <li><b>Modulus (%):</b> An operator that returns the remainder after integer division.</li>
+      <li><b>Increment (++):</b> Increases a variable's value by 1; pre (++a) increments first, post (a++) uses the old value first.</li>
+      <li><b>Logical Operators:</b> &amp;&amp; (AND), || (OR), ! (NOT) — combine or invert true/false conditions.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Operators Table</h3>
+    <table>
+      <tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Output</th></tr>
+      <tr><td><code>+</code></td><td>Addition</td><td><code>10 + 3</code></td><td><code>13</code></td></tr>
+      <tr><td><code>-</code></td><td>Subtraction</td><td><code>10 - 3</code></td><td><code>7</code></td></tr>
+      <tr><td><code>*</code></td><td>Multiplication</td><td><code>10 * 3</code></td><td><code>30</code></td></tr>
+      <tr><td><code>/</code></td><td>Division (int/int = int!)</td><td><code>10 / 3</code></td><td><code>3</code></td></tr>
+      <tr><td><code>%</code></td><td>Remainder</td><td><code>10 % 3</code></td><td><code>1</code></td></tr>
+      <tr><td><code>/</code> (decimal)</td><td>Real division</td><td><code>10.0 / 3</code></td><td><code>3.33333</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. cin vs cout (Direction Trick)</h3>
+    <table>
+      <tr><th></th><th>cout</th><th>cin</th></tr>
+      <tr><td><b>Kaam</b></td><td>Output dikhana</td><td>Input lena</td></tr>
+      <tr><td><b>Arrow</b></td><td><code>&lt;&lt;</code> (baahar ki taraf)</td><td><code>&gt;&gt;</code> (andar ki taraf)</td></tr>
+      <tr><td><b>Example</b></td><td><code>cout &lt;&lt; age;</code></td><td><code>cin &gt;&gt; age;</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Comparison Operators (sab 1 ya 0 dete hain)</h3>
+    <p><code>==</code> barabar &nbsp;|&nbsp; <code>!=</code> na-barabar &nbsp;|&nbsp; <code>&gt;</code> bada &nbsp;|&nbsp; <code>&lt;</code> chhota &nbsp;|&nbsp; <code>&gt;=</code> bada-ya-barabar &nbsp;|&nbsp; <code>&lt;=</code> chhota-ya-barabar</p>
+    <p>Logical: <code>&amp;&amp;</code> dono sach &nbsp;|&nbsp; <code>||</code> koi ek sach &nbsp;|&nbsp; <code>!</code> ulta</p>
+  </div>
+
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+  
+  <div class="card"><h3>Demo 1 – Pehla cin (user se naam-age)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string name;
+    int age;
+    cout &lt;&lt; "Enter name: ";
+    cin &gt;&gt; name;
+    cout &lt;&lt; "Enter age: ";
+    cin &gt;&gt; age;
+    cout &lt;&lt; "Hello " &lt;&lt; name &lt;&lt; ", you are " &lt;&lt; age &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Enter name: Rahul<br>Enter age: 20<br>Hello Rahul, you are 20</div>
+    <p><b>Note:</b> output mein user ka typed text bhi dikhta hai — wo input hai, program ka output sirf aakhri line hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Do Numbers Ek Saath (cin chaining)</h3>
+    <pre class="src">int a, b;
+cout &lt;&lt; "Enter two numbers: ";
+cin &gt;&gt; a &gt;&gt; b;
+cout &lt;&lt; "Sum: " &lt;&lt; a + b &lt;&lt; endl;</pre>
+    <div class="out">Enter two numbers: 10 20<br>Sum: 30</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Integer Division Trap (wow moment)</h3>
+    <pre class="src">cout &lt;&lt; 10 / 3 &lt;&lt; endl;      // int / int
+cout &lt;&lt; 10.0 / 3 &lt;&lt; endl;    // decimal aaya!
+cout &lt;&lt; 10 % 3 &lt;&lt; endl;      // bacha kya?
+cout &lt;&lt; 10.0 / 4 &lt;&lt; endl;</pre>
+    <div class="out">3<br>3.33333<br>1<br>2.5</div>
+    <div class="speak">"Dekho farak — <code>10 / 3</code> ne 3 diya, <code>10.0 / 3</code> ne 3.33333. Ek dot ne sab badal diya."</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Pre vs Post Increment</h3>
+    <pre class="src">int a = 5;
+cout &lt;&lt; a++ &lt;&lt; endl;   // pehle purani value: 5
+cout &lt;&lt; a &lt;&lt; endl;     // ab badh gayi: 6
+
+int b = 5;
+cout &lt;&lt; ++b &lt;&lt; endl;   // pehle badhao, phir do: 6
+cout &lt;&lt; b &lt;&lt; endl;     // 6</pre>
+    <div class="out">5<br>6<br>6<br>6</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Shorthand Operators</h3>
+    <pre class="src">int score = 100;
+score += 20;    // 120
+score -= 30;    // 90
+score *= 2;     // 180
+score /= 3;     // 60
+cout &lt;&lt; score &lt;&lt; endl;</pre>
+    <div class="out">60</div>
+    <p>👉 Har line ke baad value board pe likhwao — students khud track karenge.</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Comparison + Logical (1/0 machine)</h3>
+    <pre class="src">int marks = 75;
+cout &lt;&lt; (marks &gt;= 33) &lt;&lt; endl;              // 1
+cout &lt;&lt; (marks &gt;= 33 &amp;&amp; marks &lt;= 90) &lt;&lt; endl;  // dono sach → 1
+cout &lt;&lt; (marks &lt; 33 || marks &gt; 90) &lt;&lt; endl;   // dono jhooth → 0
+cout &lt;&lt; !(marks &gt;= 33) &lt;&lt; endl;             // ulta → 0</pre>
+    <div class="out">1<br>1<br>0<br>0</div>
+  </div>
+
+  <div class="card"><h3>Demo 7 – getline Problem + cin.ignore Fix (do baar chalao)</h3>
+    <pre class="src">int age;
+cout &lt;&lt; "Enter age: ";
+cin &gt;&gt; age;
+
+string name;
+cout &lt;&lt; "Enter full name: ";
+getline(cin, name);          // ❌ khaali string milegi!
+
+cout &lt;&lt; "Name: " &lt;&lt; name &lt;&lt; ", Age: " &lt;&lt; age &lt;&lt; endl;</pre>
+    <div class="out">Enter age: 20<br>Enter full name: Name: , Age: 20</div>
+    <div class="speak">"Dekho kya hua — <code>cin &gt;&gt; age</code> ne sirf number uthaya, <b>Enter (newline) buffer mein pada reh gaya</b>. getline usi Enter ko kha gaya aur khaali naam le liya. Fix ek line ka hai."</div>
+    <pre class="src">cin &gt;&gt; age;
+cin.ignore();    // ✅ bacha hua Enter kha jao
+
+getline(cin, name);   // ab poora naam aayega</pre>
+    <div class="out">Enter age: 20<br>Enter full name: Rahul Kumar<br>Name: Rahul Kumar, Age: 20</div>
+  </div>
+
+  <div class="card"><h3>Program 1: Simple Calculator</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    double a, b;
+    cout &lt;&lt; "Enter two numbers: ";
+    cin &gt;&gt; a &gt;&gt; b;
+    cout &lt;&lt; "Sum: " &lt;&lt; a + b &lt;&lt; endl;
+    cout &lt;&lt; "Difference: " &lt;&lt; a - b &lt;&lt; endl;
+    cout &lt;&lt; "Product: " &lt;&lt; a * b &lt;&lt; endl;
+    cout &lt;&lt; "Division: " &lt;&lt; a / b &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Enter two numbers: 10 4<br>Sum: 14<br>Difference: 6<br>Product: 40<br>Division: 2.5</div>
+    <div class="tip">💡 double use kiya isliye <code>10 / 4</code> ne 2.5 diya — int hota toh 2 milta. Student se ye sawal zaroor poocho.</div>
+  </div>
+
+  <div class="card"><h3>Program 2: Area of Rectangle (user input se)</h3>
+    <pre class="src">double length, width;
+cout &lt;&lt; "Enter length: ";
+cin &gt;&gt; length;
+cout &lt;&lt; "Enter width: ";
+cin &gt;&gt; width;
+cout &lt;&lt; "Area: " &lt;&lt; length * width &lt;&lt; endl;</pre>
+    <div class="out">Enter length: 12.5<br>Enter width: 4<br>Area: 50</div>
+  </div>
+
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+  
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>10 / 3 ka output kya aur kyu?</td><td>3 — int/int = int, decimal part truncate hota hai</td></tr>
+      <tr><td>2</td><td>% kis liye hai aur kispe chalta hai?</td><td>Remainder nikalta hai; sirf integers pe</td></tr>
+      <tr><td>3</td><td>a++ aur ++a mein farak?</td><td>Dono 1 badhate hain; a++ purani value deta hai pehle, ++a nayi</td></tr>
+      <tr><td>4</td><td>= aur == mein kya farak?</td><td>= value assign karta hai, == comparison karta hai</td></tr>
+      <tr><td>5</td><td>&amp;&amp; kab true deta hai?</td><td>Jab dono conditions true hon</td></tr>
+      <tr><td>6</td><td>cin &gt;&gt; ke baad getline khaali kyu milti hai?</td><td>Buffer mein bacha newline getline kha jata hai — cin.ignore() lagao</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>cout &lt;&lt; 7 / 2;</code></td><td><code>3</code></td></tr>
+      <tr><td><code>cout &lt;&lt; 7 % 2;</code></td><td><code>1</code></td></tr>
+      <tr><td><code>cout &lt;&lt; 7.0 / 2;</code></td><td><code>3.5</code></td></tr>
+      <tr><td><code>int x = 4; cout &lt;&lt; x++;</code></td><td><code>4</code> (x ab 5 ho gaya)</td></tr>
+      <tr><td><code>int y = 4; cout &lt;&lt; ++y;</code></td><td><code>5</code></td></tr>
+      <tr><td><code>cout &lt;&lt; (5 &gt; 3 &amp;&amp; 2 &gt; 4);</code></td><td><code>0</code> (ek jhooth → AND false)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>cin &lt;&lt; age;</code></td><td>Arrow ulti — input ke liye <code>&gt;&gt;</code></td></tr>
+      <tr><td><code>cout &gt;&gt; "Hi";</code></td><td>Arrow ulti — output ke liye <code>&lt;&lt;</code></td></tr>
+      <tr><td><code>if (marks = 33)</code> (preview)</td><td>Assignment ho gaya! Comparison <code>==</code> hota hai</td></tr>
+      <tr><td><code>10.5 % 3</code></td><td>% sirf integers pe — double pe compile error</td></tr>
+    </table>
+  </div>
+
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 3 (Class End, Bina Help Ke)</h2>
+  
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is cin used for?</td><td>Taking input from the keyboard into variables using the &gt;&gt; operator.</td></tr>
+      <tr><td>2</td><td>Why does 10 / 3 give 3 in C++?</td><td>Integer division: when both operands are int, the decimal part is truncated.</td></tr>
+      <tr><td>3</td><td>What does the % operator return?</td><td>The remainder after dividing two integers.</td></tr>
+      <tr><td>4</td><td>Difference between a++ and ++a?</td><td>Both increase a by 1; a++ returns the old value first, ++a returns the new value.</td></tr>
+      <tr><td>5</td><td>What does x += 5 mean?</td><td>x = x + 5 — add 5 to the current value of x.</td></tr>
+      <tr><td>6</td><td>When do we use cin.ignore()?</td><td>After cin &gt;&gt; and before getline, to remove the leftover newline from the buffer.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">// Q1: User se 3 subjects ke marks lo, total aur percentage print karo
+#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    double m1, m2, m3;
+    cout &lt;&lt; "Enter marks of 3 subjects: ";
+    cin &gt;&gt; m1 &gt;&gt; m2 &gt;&gt; m3;
+    cout &lt;&lt; "Total: " &lt;&lt; m1 + m2 + m3 &lt;&lt; endl;
+    cout &lt;&lt; "Percentage: " &lt;&lt; (m1 + m2 + m3) / 3 &lt;&lt; endl;
+    return 0;
+}
+
+// Q2: Seconds ko hours, minutes, seconds mein todo
+#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int total;
+    cout &lt;&lt; "Enter seconds: ";
+    cin &gt;&gt; total;
+    cout &lt;&lt; "Hours: " &lt;&lt; total / 3600 &lt;&lt; endl;
+    cout &lt;&lt; "Minutes: " &lt;&lt; (total % 3600) / 60 &lt;&lt; endl;
+    cout &lt;&lt; "Seconds: " &lt;&lt; total % 60 &lt;&lt; endl;
+    return 0;
+}
+// Input 7385 → Hours: 2, Minutes: 3, Seconds: 5
+
+// Q3: Last digit aur bina last digit ke number
+int n;
+cin &gt;&gt; n;
+cout &lt;&lt; "Last digit: " &lt;&lt; n % 10 &lt;&lt; endl;
+cout &lt;&lt; "Without last digit: " &lt;&lt; n / 10 &lt;&lt; endl;
+// Input 472 → Last digit: 2, Without last digit: 47</pre>
+  </div>
+
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+  
+  <div class="card">
+    <ol>
+      <li>User se <b>radius</b> lo aur circle ka <b>area aur circumference</b> print karo (const PI use karo).</li>
+      <li>User se <b>temperature Celsius</b> mein lo aur Fahrenheit mein convert karke print karo: F = C × 9/5 + 32.</li>
+      <li>Program likho jo user se <b>5-digit number</b> le aur uska <b>digit sum</b> nikale (hint: % 10 aur / 10 ka use — 5 baar).</li>
+      <li>Ek program jisme <code>score += 10</code> teen baar chale — har step ka output print ho.</li>
+      <li><b>Bonus:</b> User se ek <b>3-digit number</b> lo aur use <b>reverse</b> karke print karo (sirf % aur / se — loop abhi nahi aaya). Example: 394 → 493.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">// 1. Circle
+#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    const double PI = 3.14159;
+    double r;
+    cout &lt;&lt; "Enter radius: ";
+    cin &gt;&gt; r;
+    cout &lt;&lt; "Area: " &lt;&lt; PI * r * r &lt;&lt; endl;
+    cout &lt;&lt; "Circumference: " &lt;&lt; 2 * PI * r &lt;&lt; endl;
+    return 0;
+}
+// Input 5 → Area: 78.5397, Circumference: 31.4159
+
+// 3. Digit sum of 5-digit number
+#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n;
+    cout &lt;&lt; "Enter 5-digit number: ";
+    cin &gt;&gt; n;
+    int sum = 0;
+    sum += n % 10;  n /= 10;
+    sum += n % 10;  n /= 10;
+    sum += n % 10;  n /= 10;
+    sum += n % 10;  n /= 10;
+    sum += n % 10;
+    cout &lt;&lt; "Digit sum: " &lt;&lt; sum &lt;&lt; endl;
+    return 0;
+}
+// Input 47281 → Digit sum: 22
+
+// Bonus: Reverse 3-digit number
+#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n;
+    cout &lt;&lt; "Enter 3-digit number: ";
+    cin &gt;&gt; n;
+    int d1 = n % 10;        // last digit
+    int d2 = (n / 10) % 10; // middle digit
+    int d3 = n / 100;       // first digit
+    cout &lt;&lt; "Reverse: " &lt;&lt; d1 &lt;&lt; d2 &lt;&lt; d3 &lt;&lt; endl;
+    return 0;
+}
+// Input 394 → Reverse: 493</pre>
+    <div class="warn">⚠️ Reverse wale solution mein digits ko <code>&lt;&lt;</code> se joda gaya hai — ye <b>print</b> hai, addition nahi. Agar student sum kare toh 4+9+3=16 aayega. Farak board pe samjha do.</div>
+  </div>
+
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>cin se user input lekar program chalaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Integer division ka 10/3 = 3 trap khud dekha</span></label>
+    <label><input type="checkbox" data-id="c3"><span>a++ aur ++a ka farak demo mein samjha</span></label>
+    <label><input type="checkbox" data-id="c4"><span>+= shorthand apne code mein use ki</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Simple calculator program khud likha</span></label>
+    <label><input type="checkbox" data-id="c6"><span>getline + cin.ignore wala fix try kiya</span></label>
+  </div>
+
+  
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Arrow direction wala trick har cin/cout pe 2 din tak repeat karo — muscle memory ban jayegi.</div>
+  <div class="tip"><b>2.</b> Integer division ka trap class mein khud fail hone do — jab aap "galat" output dikhaao toh students ka dhyan 10x zyada hota hai.</div>
+  <div class="tip"><b>3.</b> getline bug ko mat chhupao — isse dikhao. "Programmer ki asli skill bugs samajhna hai" wala message jata hai.</div>
+  <div class="tip"><b>4.</b> Rapid fire table se ek game banao — galat jawab pe agla sawal usi student choose kare. Participation double ho jata hai.</div>
+  <div class="tip"><b>5.</b> Homework ka reverse-number bonus Day 5 (loops) ka perfect bridge hai — bolo "kal seekhenge isko 3 lines mein karna".</div>
+
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day2.html"><span class="dir">← PREV</span>Day 2: Variables, Data Types aur const</a>
+    <a href="day4.html"><span class="dir">NEXT →</span>Day 4: Conditionals — if, else, switch</a>
+  </div>
+
+  <footer>🚀 PyHero • Day 3 of 30 • Kal program decisions lene seekhega</footer>
+</div>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-cpp-d3-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

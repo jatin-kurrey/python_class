@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 5 — Loops — for, while, do-while + Patterns | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day5.html">Day 5</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 5 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 5</div>
+    <h1>Loops — for, while, do-while + Patterns 🔁</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 25–35 min</span>
+      <span class="chip">🧑‍🎓 Beginner</span>
+      <span class="chip">🎯 3 loops + star/number patterns + Phase 1 complete</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap Day 4 — conditions rapid fire</td><td>Discussion</td></tr>
+    <tr><td>10–30 min</td><td>for loop — 3 parts anatomy + 1 se 5 tak counting</td><td>Board + Code</td></tr>
+    <tr><td>30–45 min</td><td>while loop + infinite loop ka darr</td><td>Live coding</td></tr>
+    <tr><td>45–60 min</td><td>do-while — pehle karo phir poocho</td><td>Live coding</td></tr>
+    <tr><td>60–75 min</td><td>Nested loops + star patterns</td><td>Board + Code</td></tr>
+    <tr><td>75–85 min</td><td>Number patterns + sum/factorial programs</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Phase 1 recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+  <div class="card">
+    <h3>Step 1: Loop kyu chahiye — Bore hone se pehle automate karo 😩</h3>
+    <div class="speak">"Socho maine tumse bola '1 se 100 tak numbers print karo'. Tum 100 lines likhoge? 100 baar <code>System.out.println</code>? Program likhne wala thak jayega, lekin computer ko 100 baar kaam karne mein 1 second bhi nahi lagega. Loop ka kaam hi yahi hai — <b>ek kaam likho, computer use baar-baar karwaye</b>. Programmer lazy ban jata hai, kaam tez hota hai — aur yahi achha hai!"</div>
+    <p>👉 2 lines ka loop 100 lines ka kaam karta hai — ye line board pe likh ke rakho, poore din repeat karo.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: for loop — Round Track ki Race 🏁</h3>
+    <div class="speak">"<code>for</code> loop ek <b>race track</b> hai jisme pehle hi tay hai — kitne rounds hain, kahan se shuru, kahan pe rukna hai. Teen cheezein start se hi likhi jaati hain: <b>start line</b> (initialization), <b>finish line ki check</b> (condition), aur <b>round khatam hone pe kya karna hai</b> (update). Jaise '5 rounds ka race' — pehle hi pata hai."</div>
+    <pre class="src">for (int i = 1; i &lt;= 5; i++) {
+    System.out.println("Round " + i);
+}</pre>
+    <p><b>3 parts ka naam board pe likhwao:</b></p>
+    <ul>
+      <li><b>Initialization:</b> <code>int i = 1</code> — race ki start line (sirf ek baar hota hai)</li>
+      <li><b>Condition:</b> <code>i &lt;= 5</code> — har round se pehle check, false hua toh race khatam</li>
+      <li><b>Update:</b> <code>i++</code> — har round ke baad ek step aage</li>
+    </ul>
+    <div class="tip">💡 <code>i</code> ka naam "iterator/index" se aaya hai — convention hai. <code>j</code> dusre (nested) loop ke liye.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: while loop — Jab Tak Condition Hai, Chalte Raho 🚶</h3>
+    <div class="speak">"<code>while</code> loop ek <b>chalta firta guard</b> hai — har entry se pehle check karta hai 'kya andar jaane ki permission hai?' Haan toh andar, phir wapas aake phir check. Jab tak condition true hai, chalta rahega. for aur while mein farq sirf likhne ka hai — kaam dono ka same hai. Jab <b>rounds pehle se pata hain</b> toh for, jab <b>condition pe depend</b> karta hai toh while."</div>
+    <pre class="src">int count = 1;
+while (count &lt;= 5) {
+    System.out.println(count);
+    count++;   // ye bhoola toh INFINITE LOOP!
+}</pre>
+    <div class="warn">⚠️ <b>Update line bhoolna</b> = infinite loop. Live dikhaao (Ctrl+C se roko) — students ko ye dar aur lesson dono chahiye. "Count badhana bhool gaye toh program kabhi nahi rukega — jaise odometer ka number na badhe."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: do-while — Pehle Khao, Phir Poocho 🍽️</h3>
+    <div class="speak">"<code>do-while</code> ek <b>ziddi dost</b> hai — wo pehle kaam kar deta hai, phir poochta hai 'aur karein?' Condition check <b>baad mein</b> hoti hai, isliye ye loop <b>kam se kam ek baar</b> pakka chalega. Kab kaam aata hai? Menu pe — 'chahiye toh ek baar toh dekhna hi padega'."</div>
+    <pre class="src">int i = 1;
+do {
+    System.out.println(i);
+    i++;
+} while (i &lt;= 5);   // semicolon yaad rakho!</pre>
+    <ul>
+      <li>for/while: condition <b>pehle</b> — shayad 0 baar bhi chale</li>
+      <li>do-while: kaam <b>pehle</b>, condition baad — <b>minimum 1 baar pakka</b></li>
+      <li>Syntax mein <code>while (...)</code> ke baad <b>semicolon</b> lagta hai — bhoolna common hai</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Nested Loops — Ghadi ki Suiyan 🕰️</h3>
+    <div class="speak">"Ghadi dekho — minute wali sui ek round complete karti hai, tab jaake hour wali sui ek step aage badhti hai. Bade loop ka <b>ek</b> round = chhote loop ka <b>poora</b> chakkar. Nested loops mein bahar wala loop (outer) kam baar chalta hai, andar wala (inner) har outer round pe poora chakkar lagata hai."</div>
+    <pre class="src">for (int i = 1; i &lt;= 3; i++) {       // outer — 3 baar
+    for (int j = 1; j &lt;= 3; j++) {   // inner — har baar 3 baar
+        System.out.print(i + "" + j + " ");
+    }
+    System.out.println();            // ek row khatam, nayi line
+}
+// Output: 11 12 13 | 21 22 23 | 31 32 33</pre>
+    <p>👉 Total rounds = outer × inner = 3 × 3 = 9 prints. Ye counting nested loops ka sabse pehla lesson hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Star Patterns — Loop ka Gym 💪</h3>
+    <div class="speak">"Patterns loops ka <b>gym</b> hain — yahan loops ki muscles banti hain. Har pattern ka secret ek hi sawaal hai: '<b>har row mein kitne stars chahiye aur wo row number se kaise relate karte hain?</b>' Square pattern mein har row mein n stars. Right triangle mein row number jitne stars. Bas ye relation pakdo, saare patterns khud ban jayenge."</div>
+    <pre class="src">// Right triangle — row i mein i stars
+for (int i = 1; i &lt;= 4; i++) {
+    for (int j = 1; j &lt;= i; j++) {
+        System.out.print("* ");
+    }
+    System.out.println();
+}</pre>
+    <p>👉 <code>print</code> (same line, stars ke liye) aur <code>println</code> (row khatam karne ke liye) ki jodi — ye combo patterns ki jaan hai. Day 1 wala print vs println yahan kaam aata hai!</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: break aur continue — Race ke Rules 🚦</h3>
+    <div class="speak">"Loop ke do special commands hain. <code>break</code> matlab '<b>race yahin khatam</b> — bahar niklo'. <code>continue</code> matlab '<b>ye round skip karo, agla shuru karo</b>'. Jaise running mein cramp aa gaya toh race chhod di (break), lekin sirf ek lap miss ki toh agli lap se wapas (continue)."</div>
+    <pre class="src">for (int i = 1; i &lt;= 10; i++) {
+    if (i == 5) break;      // 5 pe race khatam
+    System.out.println(i);
+}</pre>
+    <div class="tip">💡 break switch se yaad hai? Wahan bhi "yahin ruko" tha — same idea, loop mein bhi.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 8: Classic Programs — Sum aur Factorial 🧮</h3>
+    <div class="speak">"Do programs jo har interview mein aate hain. <b>Sum</b>: ek dabba banao (<code>sum = 0</code>), har number ko daalte jao. <b>Factorial</b>: ek dabba banao (<code>fact = 1</code>), har number se guna karte jao. Dono ka pattern same hai — accumulator (dabba) + loop. Ye pattern aaj ke baad har jagah kaam aayega."</div>
+    <p>👉 <code>sum = 0</code> se kyu shuru? (Jodne mein zero neutral hai.) <code>fact = 1</code> se kyu? (Gune mein ek neutral hai.) Ye sawaal class mein zaroor poocho — samajh pakki ho jayegi.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Loop:</b> A control structure that repeats a block of code until a condition becomes false.</li>
+      <li><b>Iteration:</b> One complete pass (round) of the loop body.</li>
+      <li><b>Entry-controlled loop:</b> Condition checked before the body — for, while (0 baar bhi chal sakta hai).</li>
+      <li><b>Exit-controlled loop:</b> Condition checked after the body — do-while (minimum 1 baar pakka).</li>
+      <li><b>Infinite loop:</b> A loop whose condition never becomes false — update line missing hoti hai.</li>
+      <li><b>Nested loop:</b> A loop inside another loop — outer ke 1 round mein inner poora chakkar lagata hai.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. for Loop Anatomy</h3>
+    <pre class="src">for (initialization; condition; update) {
+    // body
+}
+
+for (int i = 1; i &lt;= 5; i++) {
+    System.out.println(i);
+}</pre>
+    <table>
+      <tr><th>Part</th><th>Kab chalta hai</th><th>Example</th></tr>
+      <tr><td>Initialization</td><td>Sirf ek baar, shuru mein</td><td><code>int i = 1</code></td></tr>
+      <tr><td>Condition</td><td>Har iteration se pehle</td><td><code>i &lt;= 5</code></td></tr>
+      <tr><td>Body</td><td>Condition true hone pe</td><td><code>println(i)</code></td></tr>
+      <tr><td>Update</td><td>Har iteration ke baad</td><td><code>i++</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. for vs while vs do-while</h3>
+    <table>
+      <tr><th></th><th>for</th><th>while</th><th>do-while</th></tr>
+      <tr><td>Condition check</td><td>Pehle</td><td>Pehle</td><td><b>Baad mein</b></td></tr>
+      <tr><td>Minimum runs</td><td>0</td><td>0</td><td><b>1</b></td></tr>
+      <tr><td>Kab use karein</td><td>Rounds pata hain</td><td>Condition pe depend</td><td>Menu/retry jaise cases</td></tr>
+      <tr><td>Semicolon note</td><td>—</td><td>—</td><td><code>while (...);</code> pe lagta hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Pattern Formula (board pe sabse useful)</h3>
+    <ul>
+      <li><b>Square:</b> har row mein <code>n</code> stars — inner loop <code>j &lt;= n</code></li>
+      <li><b>Right triangle:</b> row <code>i</code> mein <code>i</code> stars — inner loop <code>j &lt;= i</code></li>
+      <li><b>Reverse triangle:</b> row <code>i</code> mein <code>n - i + 1</code> stars — inner loop <code>j &lt;= n - i + 1</code></li>
+      <li><b>Number triangle:</b> row <code>i</code> mein numbers 1 se i tak — <code>print(j + " ")</code></li>
+    </ul>
+    <p>👉 Har pattern ka sawaal: "row number aur stars ka relation kya hai?"</p>
+  </div>
+
+  <div class="card">
+    <h3>E. break vs continue</h3>
+    <table>
+      <tr><th>Keyword</th><th>Kya karta hai</th></tr>
+      <tr><td><code>break</code></td><td>Loop ko turant khatam karta hai — bahar nikal jata hai</td></tr>
+      <tr><td><code>continue</code></td><td>Current iteration skip karta hai — agla round shuru</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+  <div class="card"><h3>Demo 1 – for loop: 1 se 5</h3>
+    <pre class="src">public class ForDemo {
+    public static void main(String[] args) {
+        for (int i = 1; i &lt;= 5; i++) {
+            System.out.println("Round " + i);
+        }
+    }
+}</pre>
+    <div class="out">Round 1<br>Round 2<br>Round 3<br>Round 4<br>Round 5</div>
+    <p>👉 Dry run karwao: i=1 check (true) print, i++ ... i=6 check (false) — bahar. Har step board pe likho.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – for loop: Table of 5</h3>
+    <pre class="src">public class Table {
+    public static void main(String[] args) {
+        int n = 5;
+        for (int i = 1; i &lt;= 10; i++) {
+            System.out.println(n + " x " + i + " = " + (n * i));
+        }
+    }
+}</pre>
+    <div class="out">5 x 1 = 5<br>5 x 2 = 10<br>5 x 3 = 15<br>5 x 4 = 20<br>5 x 5 = 25<br>5 x 6 = 30<br>5 x 7 = 35<br>5 x 8 = 40<br>5 x 9 = 45<br>5 x 10 = 50</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – while loop + infinite loop warning</h3>
+    <pre class="src">public class WhileDemo {
+    public static void main(String[] args) {
+        int count = 1;
+        while (count &lt;= 5) {
+            System.out.println("Count: " + count);
+            count++;   // isko comment karke infinite loop dikhao!
+        }
+    }
+}</pre>
+    <div class="out">Count: 1<br>Count: 2<br>Count: 3<br>Count: 4<br>Count: 5</div>
+    <div class="warn">⚠️ <code>count++</code> comment karke chalao — screen pe Count: 1, Count: 1, Count: 1... infinite. Ctrl+C se roko. Ye darr zaroori hai!</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – do-while: minimum ek baar</h3>
+    <pre class="src">public class DoWhileDemo {
+    public static void main(String[] args) {
+        int i = 100;   // condition already false!
+        do {
+            System.out.println("Ye ek baar pakka chalega: " + i);
+            i++;
+        } while (i &lt;= 5);
+    }
+}</pre>
+    <div class="out">Ye ek baar pakka chalega: 100</div>
+    <p>👉 i = 100 hai, condition <code>i &lt;= 5</code> pehle se false — phir bhi ek line print hui! Yahi do-while ki guarantee hai. Same code <code>while</code> se likhte toh kuch print nahi hota.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Sum of first N numbers</h3>
+    <pre class="src">public class SumN {
+    public static void main(String[] args) {
+        int n = 5;
+        int sum = 0;                 // accumulator dabba
+        for (int i = 1; i &lt;= n; i++) {
+            sum = sum + i;           // ya: sum += i
+        }
+        System.out.println("Sum: " + sum);
+    }
+}</pre>
+    <div class="out">Sum: 15</div>
+    <p>👉 Dry run: sum = 0 → 1 → 3 → 6 → 10 → 15. Har step board pe likho — accumulator pattern clear ho jayega.</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Factorial</h3>
+    <pre class="src">public class Factorial {
+    public static void main(String[] args) {
+        int n = 5;
+        long fact = 1;               // gune ke liye 1 se shuru
+        for (int i = 1; i &lt;= n; i++) {
+            fact = fact * i;
+        }
+        System.out.println("Factorial: " + fact);
+    }
+}</pre>
+    <div class="out">Factorial: 120</div>
+    <p>👉 <code>long</code> kyu? Kyunki factorial bahut tezi se bada hota hai — 13! hi int ki range cross kar deta hai. Day 2 ka lesson yaad hai?</p>
+  </div>
+
+  <div class="card"><h3>Demo 7 – break aur continue</h3>
+    <pre class="src">public class BreakContinue {
+    public static void main(String[] args) {
+        System.out.println("break demo:");
+        for (int i = 1; i &lt;= 10; i++) {
+            if (i == 5) break;
+            System.out.print(i + " ");
+        }
+        System.out.println();
+        System.out.println("continue demo:");
+        for (int i = 1; i &lt;= 10; i++) {
+            if (i % 2 == 0) continue;   // even skip
+            System.out.print(i + " ");
+        }
+    }
+}</pre>
+    <div class="out">break demo:<br>1 2 3 4<br>continue demo:<br>1 3 5 7 9</div>
+  </div>
+
+  <div class="card"><h3>Demo 8 – Square Star Pattern</h3>
+    <pre class="src">public class SquarePattern {
+    public static void main(String[] args) {
+        int n = 4;
+        for (int i = 1; i &lt;= n; i++) {        // rows
+            for (int j = 1; j &lt;= n; j++) {    // stars in each row
+                System.out.print("* ");
+            }
+            System.out.println();             // row khatam
+        }
+    }
+}</pre>
+    <div class="out">* * * *<br>* * * *<br>* * * *<br>* * * *</div>
+    <p>👉 Inner loop <code>j &lt;= n</code> — har row mein same number of stars. Ye sabse aasan pattern hai, isse shuru karo.</p>
+  </div>
+
+  <div class="card"><h3>Demo 9 – Right Triangle Pattern</h3>
+    <pre class="src">public class TrianglePattern {
+    public static void main(String[] args) {
+        int n = 4;
+        for (int i = 1; i &lt;= n; i++) {
+            for (int j = 1; j &lt;= i; j++) {    // row number jitne stars
+                System.out.print("* ");
+            }
+            System.out.println();
+        }
+    }
+}</pre>
+    <div class="out">*<br>* *<br>* * *<br>* * * *</div>
+    <p>👉 Sirf ek character badla — <code>j &lt;= n</code> se <code>j &lt;= i</code> — aur pattern badal gaya! Ye "ek change, naya pattern" moment dikhao.</p>
+  </div>
+
+  <div class="card"><h3>Demo 10 – Number Triangle</h3>
+    <pre class="src">public class NumberPattern {
+    public static void main(String[] args) {
+        int n = 4;
+        for (int i = 1; i &lt;= n; i++) {
+            for (int j = 1; j &lt;= i; j++) {
+                System.out.print(j + " ");
+            }
+            System.out.println();
+        }
+    }
+}</pre>
+    <div class="out">1<br>1 2<br>1 2 3<br>1 2 3 4</div>
+    <p>👉 <code>*</code> ki jagah <code>j</code> print kar diya — bas. Patterns mein stars aur numbers ka farq sirf itna hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>for loop ke 3 parts kaunse hain?</td><td>Initialization, condition, update — <code>for (int i = 1; i &lt;= 5; i++)</code></td></tr>
+      <tr><td>2</td><td>while aur do-while ka main farq?</td><td>do-while condition baad mein check karta hai — minimum 1 baar pakka chalta hai</td></tr>
+      <tr><td>3</td><td>Infinite loop kyu banta hai?</td><td>Update line missing/galat — condition kabhi false nahi hoti</td></tr>
+      <tr><td>4</td><td>Right triangle pattern mein inner loop ki condition?</td><td><code>j &lt;= i</code> — row number jitne stars</td></tr>
+      <tr><td>5</td><td>break aur continue mein farq?</td><td>break loop se bahar nikal deta hai; continue sirf current round skip karta hai</td></tr>
+      <tr><td>6</td><td>Factorial mein <code>fact = 1</code> se kyu shuru, 0 se kyu nahi?</td><td>Gune mein 1 neutral hai; 0 se guna karoge toh result hamesha 0 rahega</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>for (int i = 0; i &lt; 3; i++) print(i);</code></td><td><code>0 1 2</code> — 0 se shuru hota hai toh 3 baar, 0,1,2</td></tr>
+      <tr><td><code>for (int i = 5; i &gt; 0; i--) print(i);</code></td><td><code>5 4 3 2 1</code> — countdown bhi chalta hai</td></tr>
+      <tr><td><code>int i = 10; while (i &lt; 5) { print(i); }</code></td><td>Kuch nahi — condition pehle hi false, while 0 baar chala</td></tr>
+      <tr><td><code>for (int i = 1; i &lt;= 10; i++) { if (i == 3) continue; print(i); }</code></td><td><code>1 2 4 5 6 7 8 9 10</code> — sirf 3 skip</td></tr>
+      <tr><td>Outer 4 baar, inner 3 baar — total kitne prints?</td><td><code>12</code> — outer × inner</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>for (int i = 1; i &lt;= 5; i++); { print(i); }</code></td><td>for ke turant baad <code>;</code> — loop khaali chal gaya, aur <code>i</code> bahar scope se bahar. Semicolon hatao</td></tr>
+      <tr><td><code>while (i &lt;= 5) { print(i); }</code> — i declare hi nahi</td><td>Initialization missing — <code>int i = 1;</code> pehle likho</td></tr>
+      <tr><td><code>while (i &lt;= 5) { print(i); }</code> — update missing</td><td>Infinite loop — body mein <code>i++</code> add karo</td></tr>
+      <tr><td><code>do { ... } while (i &lt;= 5)</code> — semicolon nahi</td><td>do-while ke <code>while (...)</code> ke baad <code>;</code> zaroori hai</td></tr>
+      <tr><td>Nested loops dono mein <code>i</code> use kiya</td><td>Inner loop mein <code>j</code> use karo — same variable se shadowing/galat counting</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a loop?</td><td>A control structure that repeats a block of code multiple times until a condition becomes false.</td></tr>
+      <tr><td>2</td><td>for loop ke 3 parts?</td><td>Initialization (once), condition (before each iteration), update (after each iteration).</td></tr>
+      <tr><td>3</td><td>while vs do-while?</td><td>while checks condition first (may run 0 times); do-while checks after the body (runs at least once).</td></tr>
+      <tr><td>4</td><td>What is an infinite loop?</td><td>A loop whose condition never becomes false, usually because the update statement is missing or wrong.</td></tr>
+      <tr><td>5</td><td>break vs continue?</td><td>break exits the loop completely; continue skips only the current iteration and moves to the next.</td></tr>
+      <tr><td>6</td><td>Nested loop mein total iterations?</td><td>Outer iterations × inner iterations — e.g. 4 × 3 = 12.</td></tr>
+      <tr><td>7</td><td>What is an accumulator?</td><td>A variable that collects a running result inside a loop — sum starts at 0, product starts at 1.</td></tr>
+      <tr><td>8</td><td>Factorial of 5 kya hai aur kaise?</td><td>120 — 1×2×3×4×5, loop se har number se guna karte jaao.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">import java.util.Scanner;
+
+// Q1: 1 se N tak numbers print
+public class PrintN {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        for (int i = 1; i &lt;= n; i++) {
+            System.out.print(i + " ");
+        }
+    }
+}
+
+// Q2: Sum of first N numbers
+public class SumN {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int sum = 0;
+        for (int i = 1; i &lt;= n; i++) sum += i;
+        System.out.println("Sum: " + sum);
+    }
+}
+
+// Q3: Multiplication table (user input)
+public class Table {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        for (int i = 1; i &lt;= 10; i++) {
+            System.out.println(n + " x " + i + " = " + (n * i));
+        }
+    }
+}
+
+// Q4: Reverse triangle star pattern
+public class ReverseTriangle {
+    public static void main(String[] args) {
+        int n = 4;
+        for (int i = 1; i &lt;= n; i++) {
+            for (int j = 1; j &lt;= n - i + 1; j++) {
+                System.out.print("* ");
+            }
+            System.out.println();
+        }
+    }
+}
+// Output:
+// * * * *
+// * * *
+// * *
+// *</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>User se N lekar <b>1 se N tak numbers</b> print karo (for loop se).</li>
+      <li>User se N lekar <b>sum of first N numbers</b> nikalo (accumulator pattern).</li>
+      <li>User se number lekar uska <b>poori multiplication table</b> (1 se 10) print karo.</li>
+      <li><b>Reverse right triangle</b> star pattern banao — pehli row mein sabse zyada stars, har row mein ek kam.</li>
+      <li><b>Factorial</b> program likho user input ke saath — <code>long</code> use karna bhoolna mat.</li>
+      <li><b>Bonus (Phase 1 challenge):</b> Pyramid pattern banao — har row mein pehle <code>n - i</code> spaces phir <code>2*i - 1</code> stars. Ye hi pattern Day 6 ke baad interviews mein aata hai!</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>for loop ke 3 parts (init, condition, update) bina dekhe likhe</span></label>
+    <label><input type="checkbox" data-id="c2"><span>while loop se counting program likha aur infinite loop ka demo dekha</span></label>
+    <label><input type="checkbox" data-id="c3"><span>do-while ka "minimum ek baar" experiment kiya (false condition ke saath)</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Sum aur Factorial dono accumulator programs khud likhe</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Square aur right triangle dono star patterns banaye</span></label>
+    <label><input type="checkbox" data-id="c6"><span>break aur continue ka demo chalaya aur farq samjha</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Dry run sabse powerful tool hai — har loop ke har iteration ka i value board pe likhwao. "i = 1, check true, print, i++" — ye lines students ko loop ka andar dikhati hain.</div>
+  <div class="tip"><b>2.</b> Infinite loop jaan boojh ke karwao aur turant roko — dar ke saath lesson dono chipak jaata hai. Lekin pehle Ctrl+C ka tarika bata do!</div>
+  <div class="tip"><b>3.</b> Patterns mein "ek change, naya pattern" wala moment highlight karo — <code>j &lt;= n</code> se <code>j &lt;= i</code> bas ek letter ka farq hai. Formula yaad karwane se better hai relation samjhana.</div>
+  <div class="tip"><b>4.</b> Phase 1 aaj complete hota hai — 5 din ka recap 5 minute mein karwao: setup → variables → operators → conditions → loops. Ye chain hi programming ki spine hai.</div>
+  <div class="tip"><b>5.</b> Factorial mein <code>long</code> ka use Day 2 se connect karo — concepts alag-alag nahi, ek kahani ke chapters hain.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day4.html"><span class="dir">← PREV</span>Day 4: Conditional Statements — if, else, switch</a>
+    <a class="disabled" href="day5.html"><span class="dir">NEXT →</span>Course complete 🎓</a>
+  </div>
+
+  <footer>☕ PyHero • Day 5 of 30 • Phase 1 complete — kal "Java Day 6: Arrays" bolna 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d5-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

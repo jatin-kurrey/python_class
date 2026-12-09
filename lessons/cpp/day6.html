@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 6 — Functions, Parameters, Overloading aur Default Arguments | PyHero C++</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=cpp">C++ Course</a>
+  <a class="link active" href="day6.html">Day 6</a>
+  <span class="spacer"></span>
+  <span class="pill">C++ • Day 6 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 6</div>
+    <h1>Functions, Parameters, Overloading aur Default Arguments</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🌱 Phase 2 — Core C++</span>
+      <span class="chip">🎯 Apne functions likhna, return lena, overloading samajhna</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Function kyu chahiye? Copy-paste ki problem</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Function syntax — return type, naam, body, call</td><td>Board + Live coding</td></tr>
+    <tr><td>25–40 min</td><td>Parameters vs Arguments + <code>return</code> value</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>Call flow — control kahan jump karta hai</td><td>Board + Code</td></tr>
+    <tr><td>55–70 min</td><td>Function Overloading — ek naam, kai roop</td><td>Live coding</td></tr>
+    <tr><td>70–85 min</td><td>Default Arguments + rules</td><td>Board + Code</td></tr>
+    <tr><td>85–95 min</td><td>Mini program: Electricity Bill — student practice</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Test + Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Function kyu chahiye? Copy-Paste ki Problem 📋</h3>
+    <div class="speak">"Socho tumhare dukaan pe 100 customer aate hain, aur har customer ke liye tum bill ki calculation dobara-dobarra haath se likhte ho. Thak jaoge na? Function wahi hai — <b>ek baar kaam likho, jitni baar chahiye use bulao</b>. C++ mein <code>main()</code> bhi ek function hi hai — compiler wahi se shuru karta hai."</div>
+    <p><b>Live karwao:</b> Board pe 3 jagah same 5-line calculation likhwao, phir poocho — "agar calculation mein galti nikli toh kitni jagah fix karni padegi?" Jawab: 3 jagah. Function mein? Sirf <b>1 jagah</b>.</p>
+    <p>👉 Definition bolo: <b>Function ek named block of code hai jo ek specific kaam karta hai aur jab chahiye call kiya ja sakta hai.</b></p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Vending Machine Analogy 🥤 — Function ka asli roop</h3>
+    <div class="speak">"Function ek <b>vending machine</b> hai. Tum usse input dete ho — paise (parameters). Wo apna kaam karta hai — andar ki machinery chalti hai (function body). Aur tumhe output deta hai — cold drink gir jaata hai (return value). Tumhe machinery ke andar kya ho raha hai, uski parwah nahi — bas input do, output lo. Isi ko <b>black box</b> kehte hain."</div>
+    <p>Board pe machine ka diagram banao:</p>
+    <pre class="src">        input (paise)
+             |
+             v
+   +------------------+
+   |  VENDING MACHINE |   <- function body
+   |  (kaam yahan hota|
+   |      hai)        |
+   +------------------+
+             |
+             v
+        output (drink)  <- return value</pre>
+    <p><b>Key line:</b> Function ke bahar ka code uske andar ke variables ko nahi dekh sakta — machine ka andar band hai. Ye baat agle 24 din kaam aayegi.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Syntax ki Chaar Cheezein 🔧</h3>
+    <div class="speak">"Har function ke 4 hisse hote hain. Yaad rakho — <b>RNBP</b>: Return type, Naam, Brackets (parameters), Body."</div>
+    <pre class="src">int add(int a, int b)   // int = return type, add = naam
+{                        // body shuru
+    return a + b;        // jawab wapas bhejo
+}                        // body khatam</pre>
+    <ul>
+      <li><b>Return type</b> — machine kya degi? <code>int</code>, <code>double</code>, <code>string</code>, ya kuch nahi toh <code>void</code></li>
+      <li><b>Naam</b> — call karne ke liye label, jaise variable ka naam</li>
+      <li><b>Parameters</b> — brackets ke andar input slots</li>
+      <li><b>Body</b> — curly braces ke andar asli kaam</li>
+    </ul>
+    <div class="warn">⚠️ Function <code>main()</code> ke <b>upar</b> likhwao ya upar declare karwao. C++ upar se neeche padhta hai — agar function neeche hai aur upar koi usse call karega toh compiler ko nahi pata chalega ki <code>add</code> kya hai. Error aayega: <code>'add' was not declared</code>.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Parameters vs Arguments — Delivery Slip Analogy 📦</h3>
+    <div class="speak">"Parameter aur argument same cheez nahi hain. <b>Parameter</b> = delivery slip ke khaali boxes — 'isme weight daalo, isme address daalo'. <b>Argument</b> = tumne slip pe asli values bhar di — '2 kg, MG Road'. Slip ka structure parameter hai, bharí hui detail argument hai."</div>
+    <pre class="src">int add(int a, int b)   // a, b = PARAMETERS (khaali slots)
+...
+add(10, 20);            // 10, 20 = ARGUMENTS (asli values)</pre>
+    <p><b>Order matter karta hai:</b> <code>add(20, 10)</code> aur <code>add(10, 20)</code> dono 30 denge kyunki plus same hai — lekin <code>divide(20, 10)</code> aur <code>divide(10, 20)</code> alag denge. Pehla argument pehle parameter mein jaata hai — position se matching hoti hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: return — Jawab Wapas Bhejna 📤</h3>
+    <div class="speak">"<code>return</code> ka matlab hai — 'kaam khatam, ye lo jawab'. Vending machine se drink nikal ke haath mein aayi — ab usse pee raho, fridge mein rakho, kuch bhi karo. Return ki hui value ko variable mein <b>catch</b> karna zaroori hai warna wo gayab ho jaata hai."</div>
+    <p>Board pe likhwao — teen alag fates:</p>
+    <pre class="src">int s = add(2, 3);    // 1. variable mein catch kiya ✅
+cout &lt;&lt; add(2, 3);    // 2. seedha print kiya ✅
+add(2, 3);            // 3. return value ko kisi ne nahi pakda — kho gayi ❌</pre>
+    <p><b>Poochna:</b> "Return type <code>void</code> ka matlab kya hai?" Jawab: function kuch wapas nahi deta — sirf kaam karta hai, jaise sirf receipt print karna.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Call Flow — Cricket Umpire Analogy 🏏</h3>
+    <div class="speak">"Program ek cricket match hai. <code>main()</code> umpire hai — wo match shuru karta hai. Jab bhi function call hota hai, umpire ek <b>substitute player</b> ko maidan pe bhejta hai. Substitute apna over complete karta hai (function body chalti hai), phir <code>return</code> ke saath pavilion wapas aa jaata hai, aur game <b>bilkul wahi se continue</b> hota hai jahan se ruka tha."</div>
+    <p>Board pe call flow likhwao:</p>
+    <pre class="src">main() line 1 -> line 2 -> add(10,20) call
+                             |  (main ruk gaya, add chala)
+                             v
+                          add body chalti hai, return 30
+                             |
+main() line 3 wapas  <-------+
+-> line 4 ...</pre>
+    <p>Ye flow samajh gaya student, toh Day 24 (Recursion) ka aadha kaam ho gaya — wahan ye substitute ke andar substitute bulana hota hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Function Overloading — Ek Naam, Kai Kaam 🎭</h3>
+    <div class="speak">"Socho tumhare ghar ek hi banda hai — 'Bhaiya'. Tum 'Bhaiya, chai do', 'Bhaiya, lift de', 'Bhaiya, notes de' — teen alag kaam, ek hi naam. C++ bhi aisa hi karta hai: <b>same naam, alag-alag parameter list</b>. Compiler arguments dekh ke decide karta hai kaunsa version chalana hai. Isko <b>overloading</b> kehte hain."</div>
+    <p><b>Compiler kaise decide karta hai?</b> Do cheezein dekh kar — arguments ki <b>sankhya</b> (kitne hain) aur unka <b>type</b> (int hai ya double). <code>add(2, 3)</code> → do int wala version. <code>add(2.5, 3.1)</code> → double wala version.</p>
+    <div class="warn">⚠️ Sirf <b>return type alag</b> karke overload nahi hota. <code>int add(int,int)</code> aur <code>double add(int,int)</code> ek saath nahi chalenge — compiler confuse ho jaayega: <code>duplicate function definition</code>. Parameters alag hone chahiye.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 8: Default Arguments — Thali System 🍽️</h3>
+    <div class="speak">"Restaurant mein 'thali' bolo toh default aata hai — roti, dal, chawal. Sirf special cheez batani padti hai — 'paneer wali thali'. Default argument wahi hai: parameter ki ek <b>pakki hui value</b>. Caller ne value di → wo use hogi. Nahi di → default chalega."</div>
+    <p><b>Do rules board pe likhwao:</b></p>
+    <ol>
+      <li>Default value <b>declaration mein</b> rightmost side likhi jaati hai — <code>void f(int a, int b = 5)</code> ✅, <code>void f(int a = 5, int b)</code> ❌</li>
+      <li>Right wale ko default diya toh uske baad wale sabko bhi dena padega — beech mein koi khaali nahi chhod sakte</li>
+    </ol>
+    <div class="tip">🍬 <b>Real-life hook:</b> WhatsApp mein "typing..." default message hota hai — har baar likhne ki zaroorat nahi. Default arguments code mein boilerplate hatate hain.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Function:</b> A named block of code that performs a specific task and can be called whenever needed.</li>
+      <li><b>Parameter:</b> A variable in the function declaration that receives input.</li>
+      <li><b>Argument:</b> The actual value passed to a function when it is called.</li>
+      <li><b>Return Type:</b> The data type of the value a function sends back (use <code>void</code> if nothing is returned).</li>
+      <li><b>Function Overloading:</b> Multiple functions with the same name but different parameter lists.</li>
+      <li><b>Default Argument:</b> A value automatically used for a parameter when the caller does not provide one.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Function Syntax Skeleton</h3>
+    <pre class="src">returnType functionName(parameterList) {
+    // body — kaam yahan hota hai
+    return value;   // agar return type void nahi hai
+}
+
+// call karna:
+functionName(argument1, argument2);</pre>
+    <p>✅ Valid: <code>void show()</code>, <code>int add(int a, int b)</code>, <code>double area(double r)</code><br>
+    ❌ Galti: <code>add(int a, int b);</code> ko call karte waqt return type likhna — call pe return type nahi likhte.</p>
+  </div>
+
+  <div class="card">
+    <h3>C. Overloading — Compiler Resolution Table</h3>
+    <table>
+      <tr><th>Call</th><th>Compiler kaunsa version chunega</th><th>Result</th></tr>
+      <tr><td><code>add(2, 3)</code></td><td><code>int add(int, int)</code></td><td><code>5</code></td></tr>
+      <tr><td><code>add(1, 2, 3)</code></td><td><code>int add(int, int, int)</code></td><td><code>6</code></td></tr>
+      <tr><td><code>add(2.5, 3.1)</code></td><td><code>double add(double, double)</code></td><td><code>5.6</code></td></tr>
+    </table>
+    <p>Rule: <b>number of arguments + types of arguments</b> — dono dekh kar match hota hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>D. Default Arguments — Rightmost Rule</h3>
+    <table>
+      <tr><th>Declaration</th><th>Valid?</th><th>Reason</th></tr>
+      <tr><td><code>void f(int a, int b = 5)</code></td><td>✅</td><td>Default rightmost pe hai</td></tr>
+      <tr><td><code>void f(int a = 5, int b)</code></td><td>❌</td><td>Default ke baad non-default aa gaya</td></tr>
+      <tr><td><code>void f(int a, int b = 5, int c = 10)</code></td><td>✅</td><td>Baad ke sabko default mila</td></tr>
+      <tr><td><code>void f(int a = 1, int b = 5, int c)</code></td><td>❌</td><td><code>c</code> beech mein khaali reh gaya</td></tr>
+    </table>
+    <pre class="src">void intro(string name, string city = "Delhi");
+intro("Rahul");            // -> Rahul from Delhi
+intro("Priya", "Mumbai");  // -> Priya from Mumbai</pre>
+  </div>
+
+  <div class="card">
+    <h3>E. void vs Return — Kab Kya Use Karein</h3>
+    <table>
+      <tr><th>Situation</th><th>Return type</th><th>Example</th></tr>
+      <tr><td>Sirf print karna hai</td><td><code>void</code></td><td><code>void printHeader()</code></td></tr>
+      <tr><td>Calculation ka jawab chahiye</td><td><code>int</code> / <code>double</code></td><td><code>int add(int, int)</code></td></tr>
+      <tr><td>Haan/Nahi batana hai</td><td><code>bool</code></td><td><code>bool isEven(int n)</code></td></tr>
+      <tr><td>Text banana hai</td><td><code>string</code></td><td><code>string greet(string name)</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — sab outputs real hain:</p>
+
+  <div class="card"><h3>Demo 1 – Pehla Function: define + call</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+// Function definition — apna kaam khud karta hai
+void greet() {
+    cout &lt;&lt; "Hello, PyHero student!" &lt;&lt; endl;
+}
+
+int main() {
+    greet();   // pehli baar bulaya
+    greet();   // dobara bulaya — same kaam, dobara code nahi
+    return 0;
+}</pre>
+    <div class="out">Hello, PyHero student!<br>Hello, PyHero student!</div>
+    <p><b>Point out karo:</b> <code>greet()</code> do baar chala, lekin code ek hi baar likha. <code>void</code> ka matlab — kuch return nahi hoga.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Parameters + return value</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int add(int a, int b) {      // a, b = parameters
+    return a + b;
+}
+
+int main() {
+    int s1 = add(10, 20);    // 10, 20 = arguments
+    cout &lt;&lt; "Sum 1: " &lt;&lt; s1 &lt;&lt; endl;
+    cout &lt;&lt; "Sum 2: " &lt;&lt; add(5, 7) &lt;&lt; endl;
+    cout &lt;&lt; "Sum 3: " &lt;&lt; add(100, 250) &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Sum 1: 30<br>Sum 2: 12<br>Sum 3: 350</div>
+    <p><b>Poocho:</b> "Demo 1 mein <code>void</code> tha, yahan <code>int</code> kyu?" — kyunki ye machine jawab deti hai, sirf kaam nahi karti.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Function Overloading 🎭</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int add(int a, int b, int c) {
+    return a + b + c;
+}
+
+double add(double a, double b) {
+    return a + b;
+}
+
+int main() {
+    cout &lt;&lt; add(2, 3) &lt;&lt; endl;       // int, int version
+    cout &lt;&lt; add(1, 2, 3) &lt;&lt; endl;    // teen int version
+    cout &lt;&lt; add(2.5, 3.1) &lt;&lt; endl;   // double version
+    return 0;
+}</pre>
+    <div class="out">5<br>6<br>5.6</div>
+    <p><b>Wow moment:</b> teeno <code>add</code> ka naam same hai — compiler arguments gink ke sahi version chunta hai. Ye C++ ka <b>compile-time polymorphism</b> hai (Day 14 ka preview).</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Default Arguments 🍽️</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+void intro(string name, string city = "Delhi") {
+    cout &lt;&lt; name &lt;&lt; " from " &lt;&lt; city &lt;&lt; endl;
+}
+
+int main() {
+    intro("Rahul");            // city default use hua
+    intro("Priya", "Mumbai");  // city override hua
+    return 0;
+}</pre>
+    <div class="out">Rahul from Delhi<br>Priya from Mumbai</div>
+    <p><b>Note:</b> <code>string</code> use karne ke liye <code>#include &lt;string&gt;</code> add kiya — iostream mein aksar aa jaata hai, lekin explicit likhna sahi aadat hai.</p>
+  </div>
+
+  <div class="card"><h3>Program 5: Mini Project — Electricity Bill (dono concepts ek saath)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+double getBill(int units) {
+    double amount = units * 5.0;      // Rs 5 per unit
+    if (units &gt; 100) {
+        amount = amount * 0.9;        // 10% discount
+    }
+    return amount;
+}
+
+void printLine() {
+    cout &lt;&lt; "----------------" &lt;&lt; endl;
+}
+
+int main() {
+    printLine();
+    cout &lt;&lt; "Bill: Rs " &lt;&lt; getBill(80) &lt;&lt; endl;
+    cout &lt;&lt; "Bill: Rs " &lt;&lt; getBill(150) &lt;&lt; endl;
+    printLine();
+    return 0;
+}</pre>
+    <div class="out">----------------<br>Bill: Rs 400<br>Bill: Rs 675<br>----------------</div>
+    <p><b>Explain karo:</b> <code>getBill</code> = calculation wali machine (double return), <code>printLine</code> = sirf kaam karne wali (void). Ek program, dono type ke functions — yahi asli design hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Parameter aur argument mein kya farak hai?</td><td>Parameter = declaration ke slots, argument = call ke waqt di gayi asli values</td></tr>
+      <tr><td>2</td><td><code>void</code> function <code>return</code> kar sakta hai?</td><td>Haan, lekin sirf <code>return;</code> — khaali, function ko jaldi khatam karne ke liye. Koi value nahi.</td></tr>
+      <tr><td>3</td><td>Overloading mein sirf return type alag kar sakte hain?</td><td>Nahi — parameter list alag honi chahiye, warna compiler duplicate samajh ke error dega</td></tr>
+      <tr><td>4</td><td>Default argument rightmost kyu hona chahiye?</td><td>Kyunki arguments position se match hote hain — beech mein default chhod doge toh compiler values ko sahi slot pe nahi bhej sakta</td></tr>
+      <tr><td>5</td><td><code>add(2, 3)</code> ka result variable mein na rakhein toh kya hoga?</td><td>Return value kho jaayegi — print ya variable mein catch karna zaroori hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>void f() { cout &lt;&lt; "hi"; }</code> → <code>f(); f();</code></td><td><code>hihi</code> (endl nahi hai toh same line pe)</td></tr>
+      <tr><td><code>int sq(int n) { return n * n; }</code> → <code>cout &lt;&lt; sq(4);</code></td><td><code>16</code></td></tr>
+      <tr><td><code>sq(2 + 3)</code></td><td><code>25</code> (pehle 5 calculate hota hai, phir call)</td></tr>
+      <tr><td><code>void g(int a = 1, int b) { }</code></td><td><b>Compile error</b> — default rightmost nahi hai</td></tr>
+      <tr><td><code>cout &lt;&lt; add(2, 3.0);</code> (sirf <code>add(int,int)</code> aur <code>add(double,double)</code> defined hain)</td><td><code>5</code> — 3.0 double hai toh double version, <code>2</code> double mein convert hota hai → <code>5</code> (cout pe 5 hi dikhega)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>int main() { add(2,3); } int add(int a, int b) { return a+b; }</code></td><td>Function <code>main</code> ke neeche hai, upar declaration nahi → <code>'add' was not declared</code>. Fix: upar prototype ya poora function upar</td></tr>
+      <tr><td><code>int add(int a, b) { return a + b; }</code></td><td>Har parameter ka type alag se likhna padta hai → <code>int add(int a, int b)</code></td></tr>
+      <tr><td><code>void show() { return 5; }</code></td><td>void value return nahi kar sakta — return type <code>int</code> karo</td></tr>
+      <tr><td><code>double add(int a, int b) { ... }</code> jab <code>int add(int a, int b)</code> pehle se hai</td><td>Sirf return type alag hai — duplicate definition error</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 6 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a function?</td><td>A named block of code that performs a specific task and can be called whenever needed.</td></tr>
+      <tr><td>2</td><td>Parameter vs argument?</td><td>Parameter is the variable in the function declaration; argument is the actual value passed during the call.</td></tr>
+      <tr><td>3</td><td>What does <code>return</code> do?</td><td>It ends the function immediately and sends a value back to the caller.</td></tr>
+      <tr><td>4</td><td>What is function overloading?</td><td>Multiple functions with the same name but different parameter lists; the compiler picks the matching version.</td></tr>
+      <tr><td>5</td><td>What is a default argument?</td><td>A preset value used automatically when the caller does not supply that argument; must be rightmost.</td></tr>
+      <tr><td>6</td><td>Why must functions appear (or be declared) above <code>main()</code>?</td><td>C++ reads top to bottom — the compiler must know a function's signature before it is called.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">// Q1: Nam print karne wala function
+void sayHello(string name) {
+    cout &lt;&lt; "Hello, " &lt;&lt; name &lt;&lt; "!" &lt;&lt; endl;
+}
+
+// Q2: Do numbers mein se bada return karne wala function
+int bigger(int a, int b) {
+    if (a &gt; b) return a;
+    return b;
+}
+
+// Q3: Circle ka area (default radius 1.0)
+double area(double r = 1.0) {
+    return 3.14159 * r * r;
+}
+
+// Q4: Overloaded multiply — 2 aur 3 numbers
+int mul(int a, int b) { return a * b; }
+int mul(int a, int b, int c) { return a * b * c; }
+
+// Q5: Celsius to Fahrenheit function
+double toFahrenheit(double c) {
+    return c * 9.0 / 5.0 + 32;
+}
+
+int main() {
+    sayHello("Rahul");                 // Hello, Rahul!
+    cout &lt;&lt; bigger(12, 7) &lt;&lt; endl;     // 12
+    cout &lt;&lt; area() &lt;&lt; endl;            // 3.14159
+    cout &lt;&lt; mul(2, 3) &lt;&lt; endl;         // 6
+    cout &lt;&lt; mul(2, 3, 4) &lt;&lt; endl;      // 24
+    cout &lt;&lt; toFahrenheit(37) &lt;&lt; endl;  // 98.6
+    return 0;
+}</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Function likho <code>int cube(int n)</code> jo kisi number ka cube return kare.</li>
+      <li>Function likho <code>bool isPrime(int n)</code> jo check kare number prime hai ya nahi (Day 5 ke loops yaad karo).</li>
+      <li>Overloaded function <code>maxOf()</code> banao — 2 int ke liye ek version, 3 int ke liye doosra.</li>
+      <li>Function <code>void printStars(int n)</code> likho jo n stars ek line mein print kare — <code>printStars(5)</code> → <code>*****</code>.</li>
+      <li>Default argument wala function <code>double salary(double basic, double bonus = 1000)</code> banao aur dono cases test karo.</li>
+      <li><b>Bonus:</b> <code>int digitSum(int n)</code> likho jo number ke sab digits ka sum return kare — <code>digitSum(456)</code> → <code>15</code>. Hint: <code>% 10</code> aur <code>/ 10</code> ka combo Day 3 se yaad hai.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int cube(int n) { return n * n * n; }
+
+bool isPrime(int n) {
+    if (n &lt; 2) return false;
+    for (int i = 2; i * i &lt;= n; i++) {
+        if (n % i == 0) return false;
+    }
+    return true;
+}
+
+int maxOf(int a, int b) { return (a &gt; b) ? a : b; }
+int maxOf(int a, int b, int c) {
+    int m = a;
+    if (b &gt; m) m = b;
+    if (c &gt; m) m = c;
+    return m;
+}
+
+void printStars(int n) {
+    for (int i = 0; i &lt; n; i++) cout &lt;&lt; "*";
+    cout &lt;&lt; endl;
+}
+
+double salary(double basic, double bonus = 1000) {
+    return basic + bonus;
+}
+
+int digitSum(int n) {
+    int sum = 0;
+    while (n &gt; 0) {
+        sum = sum + n % 10;
+        n = n / 10;
+    }
+    return sum;
+}
+
+int main() {
+    cout &lt;&lt; cube(4) &lt;&lt; endl;         // 64
+    cout &lt;&lt; isPrime(13) &lt;&lt; endl;     // 1
+    cout &lt;&lt; maxOf(3, 9) &lt;&lt; endl;     // 9
+    cout &lt;&lt; maxOf(3, 9, 5) &lt;&lt; endl;  // 9
+    printStars(5);                   // *****
+    cout &lt;&lt; salary(5000) &lt;&lt; endl;        // 6000
+    cout &lt;&lt; salary(5000, 2500) &lt;&lt; endl;  // 7500
+    cout &lt;&lt; digitSum(456) &lt;&lt; endl;   // 15
+    return 0;
+}</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Copy-paste problem se function ki zaroorat samjhayi</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Vending machine analogy + RNBP syntax board pe likhwaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Parameters vs arguments ka demo chalaya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Overloading ka teen-version demo chalaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Default arguments ke rightmost rule karwaye</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Electricity bill mini program student se banwaya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Call flow ko haath se trace karwao — notebook pe arrow banwao main se function tak aur wapas. Day 24 recursion mein yahi arrow upar-upar stack hota hai.</div>
+  <div class="tip"><b>2.</b> Overloading ka error khud karwao — <code>int add(int,int)</code> aur <code>double add(int,int)</code> ek saath likhwao, compiler ka gussa dikhao, phir fix karwao. Error se yaad rehta hai.</div>
+  <div class="tip"><b>3.</b> "Function ke bahar ka code andar ke variables nahi dekh sakta" — ye line abhi bolo, Day 9 pointers aur Day 10 references dono isi pe khade hain.</div>
+  <div class="tip"><b>4.</b> Student ko ek function ka naam meaningfully rakhwao — <code>f1</code>, <code>f2</code> nahi. <code>getBill</code>, <code>isPrime</code> — padhne se hi kaam samajh aana chahiye.</div>
+  <div class="tip"><b>5.</b> <code>void</code> functions ko "kaam karna, jawab nahi dena" ki category mein pakka karo — return type sochte waqt pehla sawal hamesha hoga: "jawab chahiye ya sirf action?"</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day5.html"><span class="dir">← PREV</span>Day 5: Loops — for, while, do-while + Patterns</a>
+    <a href="day7.html"><span class="dir">NEXT →</span>Day 7: Arrays aur Array Algorithms</a>
+  </div>
+
+  <footer>🅲 PyHero • Day 6 of 30 • Phase 2 shuru — kal "Array" bolna 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-cpp-d6-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

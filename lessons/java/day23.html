@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 23 — JDBC — MySQL Database Connection, CRUD | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day23.html">Day 23</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 23 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 23</div>
+    <h1>JDBC — MySQL Database Connection, CRUD</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 25 min</span>
+      <span class="chip">🚀 Advanced — Phase 5</span>
+      <span class="chip">🎯 Connect + CREATE/READ/UPDATE/DELETE</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Database kyu chahiye? Variables vs Files vs DB</td><td>Discussion + Filing cabinet analogy</td></tr>
+    <tr><td>10–20 min</td><td>JDBC kya hai + MySQL Connector/J setup</td><td>Live setup</td></tr>
+    <tr><td>20–30 min</td><td>Connection establish karna (DriverManager)</td><td>Live coding</td></tr>
+    <tr><td>30–45 min</td><td>CREATE table + INSERT (Statement, executeUpdate)</td><td>Live coding</td></tr>
+    <tr><td>45–60 min</td><td>READ — SELECT + ResultSet loop</td><td>Live coding</td></tr>
+    <tr><td>60–72 min</td><td>UPDATE + DELETE + PreparedStatement (user input safe)</td><td>Live coding</td></tr>
+    <tr><td>72–80 min</td><td>SQL Injection demo + resources band karna</td><td>Discussion + Demo</td></tr>
+    <tr><td>Last 5 min</td><td>Test + Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+  <div class="card">
+    <h3>Step 1: Database kyu? Variables aur Files kaha fail hote hain 🗄️</h3>
+    <div class="speak">"Ab tak humara data kaha tha? Variables mein — program band hote hi gaya. Files mein — chala, par 10 lakh records dhoondhna? Poori file padhni padegi. Database ek <b>smart filing cabinet</b> hai — records structured rakhta hai, <b>search seconds mein</b> karta hai, aur program band hone ke baad bhi data safe rehta hai. Plus ek waqt mein kai log ek saath use kar sakte hain."</div>
+    <ul>
+      <li>Variables → program band = data gaya</li>
+      <li>Files → data rehta hai, par search/update slow aur risky</li>
+      <li>Database → data rehta hai + fast search + multi-user + rules (constraints)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: JDBC kya hai — translator wala concept 🔌</h3>
+    <div class="speak">"JDBC matlab <b>Java Database Connectivity</b>. Socho Java ek aadmi hai jo sirf Java bolta hai, aur MySQL sirf SQL bolta hai. Beech mein ek translator chahiye — wahi <b>JDBC Driver</b> hai (MySQL Connector/J). Java driver ko bolta hai 'ye query bhej do', driver usko MySQL tak pahunchata hai, aur result wapas Java mein laata hai."</div>
+    <p>Setup ke 2 kaam: (1) MySQL installed ho, (2) <code>mysql-connector-j</code> ka jar project mein add ho (IntelliJ: Project Structure → Libraries, ya Maven dependency).</p>
+    <div class="warn">⚠️ <code>ClassNotFoundException: com.mysql.cj.jdbc.Driver</code> aaye toh matlab driver jar add nahi hua — 90% errors isi se hote hain. Sabse pehle ye check karwao.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Connection URL ka structure</h3>
+    <div class="speak">"Connection URL ek address hai — jaise ghar dhoondhne ke liye city, colony, house number chahiye. Waise hi: <code>jdbc:mysql://localhost:3306/school</code> — matlab MySQL protocol se, isi machine pe (localhost), 3306 door pe (MySQL ka default port), school naam ke database mein jao. Phir username aur password — jaise ghar ki chabi."</div>
+    <p>Teen cheezein yaad: <b>URL + user + password</b> → <code>DriverManager.getConnection(url, user, pass)</code> → Connection object milta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: CRUD — 4 kaam, 4 words 📇</h3>
+    <div class="speak">"Database ke saath duniya ke har program ke paas bas <b>4 kaam</b> hote hain — <b>CRUD</b>. C = Create (naya record daalo — INSERT), R = Read (record padho — SELECT), U = Update (purana badlo — UPDATE), D = Delete (hatao — DELETE). Instagram bhi yahi karta hai: post daala (C), feed dekha (R), caption badla (U), post delete (D)."</div>
+    <p>Java side pe mapping yaad rakho: INSERT/UPDATE/DELETE → <code>executeUpdate()</code> (affected rows ka int return), SELECT → <code>executeQuery()</code> (ResultSet return).</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: ResultSet — cursor wala table 🎯</h3>
+    <div class="speak">"SELECT chalane ke baad milta hai <code>ResultSet</code> — socho ek table jiske upar ek <b>cursor/pointer</b> pada hai. Shuru mein cursor table ke <b>pehle row se pehle</b> khada hota hai. <code>rs.next()</code> bolte ho toh cursor ek row aage jata hai — aur agar wahan row hai toh <code>true</code> deta hai. Isliye while loop chalta hai: jab tak rows hain, padhte raho."</div>
+    <p><code>rs.getInt("id")</code>, <code>rs.getString("name")</code> — column ka naam (ya number) de ke value nikalte hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: PreparedStatement — security ka hero 🛡️</h3>
+    <div class="speak">"Agar user ka input seedha query mein jod doge — <code>"SELECT * FROM users WHERE name = '" + name + "'"</code> — toh ek sharif-looking user likh sakta hai <code>' OR '1'='1</code> aur poori table padh lena! Ye hai <b>SQL Injection</b> — duniya ki sabse famous hacking technique. <code>PreparedStatement</code> mein hum <code>?</code> lagate hain aur value alag se set karte hain — input kabhi SQL nahi ban sakta."</div>
+    <div class="warn">⚠️ Rule yaad rakho: <b>user input aaye toh hamesha PreparedStatement</b>. Statement sirf fixed queries ke liye.</div>
+    <div class="tip">🍬 Har JDBC kaam ke baad <code>close()</code> zaroori hai — connection, statement, resultSet. Modern tareeka: try-with-resources — <code>try (Connection con = ...)</code> — closing automatic!</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>JDBC:</b> Java Database Connectivity — Java programs se database se baat karne ka standard API.</li>
+      <li><b>Driver:</b> Ek translator library jo JDBC calls ko database ki language mein badalti hai (MySQL ke liye: MySQL Connector/J).</li>
+      <li><b>Connection:</b> Java program aur database ke beech ka active session/link.</li>
+      <li><b>CRUD:</b> Create, Read, Update, Delete — database operations ke 4 basic types.</li>
+      <li><b>SQL Injection:</b> User input ko SQL code bana ke database ko hack karne ki technique; PreparedStatement se rukti hai.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. JDBC 5-Step Recipe (board pe likhwao — har program ka same skeleton)</h3>
+    <pre class="src">1. Load/Import driver      → import java.sql.*;  (driver jar classpath mein)
+2. Connection banao        → DriverManager.getConnection(url, user, pass)
+3. Query object banao      → con.createStatement()  ya  con.prepareStatement(sql)
+4. Query chalao            → executeUpdate()  ya  executeQuery()
+5. Result padho + CLOSE    → ResultSet loop → con.close()</pre>
+    <p>Ye 5 steps har JDBC program mein same rehte hain — sirf query badalti hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>C. CRUD Mapping Table</h3>
+    <table>
+      <tr><th>Operation</th><th>SQL</th><th>Java Method</th><th>Returns</th></tr>
+      <tr><td>Create</td><td><code>INSERT INTO ...</code></td><td><code>executeUpdate()</code></td><td>int (kitni rows bani)</td></tr>
+      <tr><td>Read</td><td><code>SELECT ...</code></td><td><code>executeQuery()</code></td><td><code>ResultSet</code></td></tr>
+      <tr><td>Update</td><td><code>UPDATE ... SET ...</code></td><td><code>executeUpdate()</code></td><td>int (kitni rows badli)</td></tr>
+      <tr><td>Delete</td><td><code>DELETE FROM ...</code></td><td><code>executeUpdate()</code></td><td>int (kitni rows gayi)</td></tr>
+      <tr><td>Table banao</td><td><code>CREATE TABLE ...</code></td><td><code>executeUpdate()</code></td><td>0</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Setup Checklist + Common Errors</h3>
+    <ul>
+      <li>MySQL installed &amp; running — check: <code>mysql -u root -p</code> terminal se login</li>
+      <li>Database banao: <code>CREATE DATABASE school;</code></li>
+      <li>Connector jar add: <b>mysql-connector-j-8.x.x.jar</b> classpath mein</li>
+    </ul>
+    <table>
+      <tr><th>Error</th><th>Matlab / Fix</th></tr>
+      <tr><td><code>ClassNotFoundException: com.mysql.cj.jdbc.Driver</code></td><td>Driver jar add nahi hua — classpath/library check karo</td></tr>
+      <tr><td><code>Communications link failure</code></td><td>MySQL chal nahi raha ya port 3306 galat — server start karo</td></tr>
+      <tr><td><code>Access denied for user</code></td><td>Username/password galat</td></tr>
+      <tr><td><code>Unknown database 'school'</code></td><td>Database bana hi nahi — pehle <code>CREATE DATABASE school;</code></td></tr>
+      <tr><td><code>No value specified for parameter 1</code></td><td><code>?</code> hai par <code>setXxx()</code> call nahi kiya</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Setup pehle: MySQL chalu + database bana lo, phir ye order mein demos chalao:</p>
+  <div class="card"><h3>Demo 0 – One-time Setup (terminal/MySQL shell mein)</h3>
+    <pre class="src">-- MySQL shell mein:
+CREATE DATABASE school;
+USE school;
+-- table Demo 2 mein banayenge</pre>
+    <div class="out">Query OK, 1 row affected<br>Database changed</div>
+    <p>Java side: <code>mysql-connector-j</code> jar project mein add karo (IntelliJ: File → Project Structure → Libraries → + → jar select).</p>
+  </div>
+
+  <div class="card"><h3>Demo 1 – Connection Test (pehla milestone)</h3>
+    <p>File: <code>JdbcConnect.java</code> — sirf connection banana aur band karna. Ye chal gaya toh aadha kaam ho gaya.</p>
+    <pre class="src">import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+public class JdbcConnect {
+    public static void main(String[] args) {
+        String url  = "jdbc:mysql://localhost:3306/school";
+        String user = "root";
+        String pass = "root123";          // apna password daalo
+
+        try (Connection con = DriverManager.getConnection(url, user, pass)) {
+            System.out.println("Connected! Database: " + con.getCatalog());
+        } catch (SQLException e) {
+            System.out.println("Connection fail: " + e.getMessage());
+        }
+    }
+}</pre>
+    <div class="out">Connected! Database: school</div>
+    <p>👉 <code>try (...) </code> = try-with-resources — block khatam hote hi connection <b>automatically close</b>. Ye modern standard hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – CREATE TABLE + INSERT (C of CRUD)</h3>
+    <p>File: <code>JdbcInsert.java</code> — students table banao aur 3 records daalo.</p>
+    <pre class="src">import java.sql.*;
+
+public class JdbcInsert {
+    public static void main(String[] args) {
+        String url = "jdbc:mysql://localhost:3306/school";
+
+        try (Connection con = DriverManager.getConnection(url, "root", "root123")) {
+            // 1. Table banao (agar pehle se hai toh skip ho jayega)
+            Statement st = con.createStatement();
+            st.executeUpdate(
+                "CREATE TABLE IF NOT EXISTS students (" +
+                "id INT PRIMARY KEY, " +
+                "name VARCHAR(50), " +
+                "marks INT)");
+
+            // 2. Records insert karo
+            int r1 = st.executeUpdate(
+                "INSERT INTO students VALUES (1, 'Aarav', 82)");
+            int r2 = st.executeUpdate(
+                "INSERT INTO students VALUES (2, 'Diya', 91)");
+            int r3 = st.executeUpdate(
+                "INSERT INTO students VALUES (3, 'Kabir', 67)");
+
+            System.out.println(r1 + " row inserted");
+            System.out.println(r2 + " row inserted");
+            System.out.println(r3 + " row inserted");
+        } catch (SQLException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}</pre>
+    <div class="out">1 row inserted<br>1 row inserted<br>1 row inserted</div>
+    <p>👉 <code>executeUpdate()</code> hamesha <b>int</b> deta hai — kitni rows effect hui. INSERT mein 1 matlab ek record gaya.</p>
+    <div class="warn">⚠️ Dobara wahi INSERT chalaoge toh <code>Duplicate entry '1' for key 'PRIMARY'</code> error aayega — id 1 pehle se hai. Ye error students ko khud dekhne do, primary key ka concept yahin fit ho jata hai.</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – SELECT + ResultSet (R of CRUD)</h3>
+    <p>File: <code>JdbcRead.java</code> — table ka data Java mein laao aur print karo.</p>
+    <pre class="src">import java.sql.*;
+
+public class JdbcRead {
+    public static void main(String[] args) {
+        String url = "jdbc:mysql://localhost:3306/school";
+
+        try (Connection con = DriverManager.getConnection(url, "root", "root123")) {
+            Statement st = con.createStatement();
+            ResultSet rs = st.executeQuery("SELECT * FROM students");
+
+            System.out.println("ID | Name  | Marks");
+            System.out.println("------------------");
+            while (rs.next()) {                    // cursor aage badhta hai
+                int id    = rs.getInt("id");
+                String nm = rs.getString("name");
+                int marks = rs.getInt("marks");
+                System.out.println(id + "  | " + nm + " | " + marks);
+            }
+        } catch (SQLException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}</pre>
+    <div class="out">ID | Name  | Marks<br>------------------<br>1  | Aarav | 82<br>2  | Diya  | 91<br>3  | Kabir | 67</div>
+    <p>👉 <code>while (rs.next())</code> ka pattern yaad rakho — cursor pehle row se pehle khada hota hai, <code>next()</code> use ek-ek row pe le jata hai, rows khatam toh <code>false</code>.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – UPDATE + DELETE (U aur D of CRUD)</h3>
+    <p>File: <code>JdbcUpdateDelete.java</code> — Kabir ke marks badlo, phir ek record hatao.</p>
+    <pre class="src">import java.sql.*;
+
+public class JdbcUpdateDelete {
+    public static void main(String[] args) {
+        String url = "jdbc:mysql://localhost:3306/school";
+
+        try (Connection con = DriverManager.getConnection(url, "root", "root123")) {
+            Statement st = con.createStatement();
+
+            // UPDATE: Kabir ke marks 67 -> 75
+            int rows = st.executeUpdate(
+                "UPDATE students SET marks = 75 WHERE name = 'Kabir'");
+            System.out.println(rows + " row updated");
+
+            // DELETE: id = 3 wala record
+            rows = st.executeUpdate(
+                "DELETE FROM students WHERE id = 3");
+            System.out.println(rows + " row deleted");
+
+            // Proof: ab list dekho
+            ResultSet rs = st.executeQuery("SELECT * FROM students");
+            while (rs.next()) {
+                System.out.println(rs.getInt("id") + " | "
+                    + rs.getString("name") + " | " + rs.getInt("marks"));
+            }
+        } catch (SQLException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}</pre>
+    <div class="out">1 row updated<br>1 row deleted<br>1 | Aarav | 82<br>2 | Diya | 91</div>
+    <p>👉 <b>WHERE bhoolna sabse mehnga galti hai</b> — <code>UPDATE students SET marks = 75</code> (bina WHERE) poori table ke marks 75 kar dega!</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – PreparedStatement + SQL Injection (aaj ka WOW moment 🤯)</h3>
+    <p>File: <code>JdbcSafe.java</code> — user input ko <code>?</code> se safely query mein daalna.</p>
+    <pre class="src">import java.sql.*;
+
+public class JdbcSafe {
+    public static void main(String[] args) {
+        String url = "jdbc:mysql://localhost:3306/school";
+
+        // Normal user input (scanner se aane ka socho)
+        String searchName = "Diya";
+
+        // ❌ UNSAFE tareeka (sirf dikhane ke liye):
+        // "SELECT * FROM students WHERE name = '" + searchName + "'"
+        // Agar user likhe:  x' OR '1'='1   → poori table leak!
+
+        // ✅ SAFE tareeka: PreparedStatement
+        try (Connection con = DriverManager.getConnection(url, "root", "root123")) {
+            String sql = "SELECT * FROM students WHERE name = ?";
+            PreparedStatement ps = con.prepareStatement(sql);
+            ps.setString(1, searchName);        // pehla ? yahan set hota hai
+
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                System.out.println(rs.getInt("id") + " | "
+                    + rs.getString("name") + " | " + rs.getInt("marks"));
+            }
+        } catch (SQLException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}</pre>
+    <div class="out">2 | Diya | 91</div>
+    <p>👉 <code>?</code> = placeholder. Value <code>setString(1, ...)</code> se jaati hai — driver usko <b>pure data</b> ki tarah treat karta hai, SQL code kabhi nahi ban sakta. Injection ka rasta band.</p>
+    <div class="tip">🍬 PreparedStatement ka doosra fayda: <b>precompiled</b> hota hai — same query baar-baar chalani ho (loop mein 1000 inserts) toh Statement se fast hai.</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>JDBC ka full form aur kaam batao.</td><td>Java Database Connectivity — Java program se database connect karke queries chalane ka standard API</td></tr>
+      <tr><td>2</td><td>CRUD ke 4 operations aur unke SQL commands?</td><td>Create → INSERT, Read → SELECT, Update → UPDATE, Delete → DELETE</td></tr>
+      <tr><td>3</td><td><code>executeUpdate()</code> aur <code>executeQuery()</code> mein difference?</td><td>executeUpdate INSERT/UPDATE/DELETE/CREATE ke liye — int return; executeQuery SELECT ke liye — ResultSet return</td></tr>
+      <tr><td>4</td><td>ResultSet ka cursor shuru mein kaha hota hai?</td><td>Pehli row se pehle — isliye <code>rs.next()</code> pehle call karna zaroori hai</td></tr>
+      <tr><td>5</td><td>SQL Injection kya hai aur iska ilaaj?</td><td>User input ko SQL code bana ke database hack karna; ilaaj = PreparedStatement with <code>?</code> placeholders</td></tr>
+      <tr><td>6</td><td><code>ClassNotFoundException: com.mysql.cj.jdbc.Driver</code> ka matlab?</td><td>MySQL Connector/J jar classpath mein add nahi hua</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code / Situation</th><th>Answer</th></tr>
+      <tr><td><code>st.executeUpdate("DELETE FROM students")</code> (3 rows theen)</td><td><code>3</code> return hoga — poori table khali</td></tr>
+      <tr><td><code>rs.getInt("name")</code> (name VARCHAR hai)</td><td><code>SQLException</code> — galat type ka getter</td></tr>
+      <tr><td><code>rs.next()</code> pehle call kiye bina <code>rs.getInt(1)</code></td><td>Error — cursor row pe khada hi nahi hai, pehle next() karo</td></tr>
+      <tr><td>UPDATE bina WHERE ke, 5 rows table mein</td><td>return 5 — saari 5 rows badal gayi!</td></tr>
+      <tr><td><code>ps.setString(1, name)</code> bhool gaye, <code>?</code> query mein hai</td><td><code>SQLException: No value specified for parameter 1</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>Connection con = DriverManager.getConnection();</code> — arguments nahi</td><td>URL, user, pass teeno chahiye</td></tr>
+      <tr><td>SELECT chalaya <code>executeUpdate()</code> se</td><td>SELECT ke liye <code>executeQuery()</code> — ResultSet deta hai</td></tr>
+      <tr><td><code>"INSERT INTO students VALUES (4, '" + name + "', 80)"</code> — name user se aaya</td><td>SQL Injection risk — PreparedStatement + <code>setString()</code> use karo</td></tr>
+      <tr><td>Connection open chhoda, kabhi close nahi kiya</td><td>Resource leak — try-with-resources ya <code>finally</code> mein close()</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <div class="card">
+    <h3>Quick Test — 5 marks (2 min theory + 3 min code)</h3>
+    <table>
+      <tr><th style="width:8%">Q</th><th style="width:52%">Question</th><th>Marks</th></tr>
+      <tr><td>1</td><td>JDBC program ke 5 steps order mein likho.</td><td>1</td></tr>
+      <tr><td>2</td><td>INSERT ke liye kaunsa method, SELECT ke liye kaunsa?</td><td>1</td></tr>
+      <tr><td>3</td><td>SQL Injection kya hai? Ek line mein.</td><td>1</td></tr>
+      <tr><td>4</td><td>Code likho: PreparedStatement se name ka input lekar students table se us row ko SELECT karo.</td><td>2</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Model Answers (Teacher Reference)</h3>
+    <ol>
+      <li>Driver ready → Connection → Statement/PreparedStatement → Query execute → Result padho + close.</li>
+      <li>INSERT → <code>executeUpdate()</code>; SELECT → <code>executeQuery()</code>.</li>
+      <li>User input ko SQL code banake database ko manipulate karna — PreparedStatement se rokte hain.</li>
+      <li>
+        <pre class="src">String sql = "SELECT * FROM students WHERE name = ?";
+PreparedStatement ps = con.prepareStatement(sql);
+ps.setString(1, name);
+ResultSet rs = ps.executeQuery();
+while (rs.next()) {
+    System.out.println(rs.getInt("id") + " " + rs.getString("name"));
+}</pre>
+      </li>
+    </ol>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li><code>products</code> table banao (id, name, price) aur 4 products INSERT karo — sab <code>executeUpdate()</code> se.</li>
+      <li>Saare products SELECT karke table format mein print karo (jaise Demo 3 mein kiya).</li>
+      <li>PreparedStatement se ek product ka <b>price update</b> karo (name ke basis pe) — user se naam aur naya price input lo.</li>
+      <li>PreparedStatement se ek product <b>delete</b> karo id ke basis pe, aur deleted rows ka count print karo.</li>
+      <li>Ek method <code>getStudentByName(String name)</code> likho jo safely search kare aur agar student na mile toh "Not found" print kare.</li>
+      <li><b>Bonus:</b> Sab students ka <b>average marks</b> SQL se nikalo (<code>SELECT AVG(marks) FROM students</code>) aur Java mein print karo.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solution Hints (Teacher Reference — Q3 aur Bonus ka core)</h3>
+    <pre class="src">// Q3: PreparedStatement se update
+String sql = "UPDATE products SET price = ? WHERE name = ?";
+PreparedStatement ps = con.prepareStatement(sql);
+ps.setDouble(1, newPrice);
+ps.setString(2, productName);
+int rows = ps.executeUpdate();
+System.out.println(rows + " product updated");
+
+// Bonus: AVG() ka result ek row, ek column mein aata hai
+ResultSet rs = st.executeQuery("SELECT AVG(marks) AS avg_marks FROM students");
+if (rs.next()) {
+    System.out.println("Average marks: " + rs.getDouble("avg_marks"));
+}</pre>
+    <p>Q5 ka hint: <code>while(rs.next())</code> ki jagah <code>if (rs.next())</code> use karo — ek hi row expected hai; agar pehli hi next() false hui toh "Not found".</p>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>MySQL setup + Connector jar add karwaya (sab students ke laptop pe)</span></label>
+    <label><input type="checkbox" data-id="c2"><span>JDBC 5-step recipe board pe likhwaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Connection test demo chalaya — Connected! ka output dikhaya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>CRUD ke chaaro demos run karaye (CREATE/INSERT, SELECT, UPDATE, DELETE)</span></label>
+    <label><input type="checkbox" data-id="c5"><span>SQL Injection ka unsafe tareeka dikhaya, phir PreparedStatement se fix karaya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student test + homework de diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Demo 1 (connection test) tak sab students ko pahunchana hi aadha class hai — pehle poori class ek saath setup karwao, warna aage wale demos mein koi koi peeche atka rahega.</div>
+  <div class="tip"><b>2.</b> Duplicate primary key wala error jaan boojh ke dikhao — error message padhna seekhna database ka asli skill hai. "Duplicate entry '1'" padh ke khud bolein ki id 1 pehle se hai.</div>
+  <div class="tip"><b>3.</b> WHERE wala warning repeat karo — "UPDATE/DELETE mein WHERE bhoola toh poori table gayi". Production mein ye ek line companies ka data uda deti hai.</div>
+  <div class="tip"><b>4.</b> SQL Injection ka <code>' OR '1'='1</code> example board pe likho aur bolo "ye string SQL ka password maano ya reject karo, hum code hi nahi banne dete" — PreparedStatement ka point yahin fit hota hai.</div>
+  <div class="tip"><b>5.</b> Day 26 ka banking project yahin bridge karo: "wahan account table, transactions table hongi — aaj ka CRUD wahi kaam karega. Practice aaj karlo, project aasan lagega."</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day22.html"><span class="dir">← PREV</span>Day 22: Multithreading Basics</a>
+    <a href="day24.html"><span class="dir">NEXT →</span>Day 24: GUI Introduction — Swing Basics</a>
+  </div>
+
+  <footer>☕ PyHero • Day 23 of 30 • Java + database — kal "GUI" bolna 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d23-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

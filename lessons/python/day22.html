@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 22 — Polymorphism  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day22.html">Day 22</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 22 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 22</div>
+    <h1>Polymorphism — Ek Naam, Hazaar Roop 🎭</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 OOP Level 5</span>
+      <span class="chip">🎯 duck typing • dunder • operator overloading</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: overriding, inheritance</td><td>Discussion</td></tr>
+    <tr><td>10–20 min</td><td>Polymorphism kya hai? (+ operator pe pehle se dekha)</td><td>Discussion</td></tr>
+    <tr><td>20–35 min</td><td>Shapes area — same method, alag classes</td><td>Live coding</td></tr>
+    <tr><td>35–50 min</td><td>Duck typing</td><td>Live coding</td></tr>
+    <tr><td>50–75 min</td><td>Dunder methods: __str__, __repr__, __len__, __add__, __eq__</td><td>Live coding</td></tr>
+    <tr><td>75–85 min</td><td>Vector class full demo + Test</td><td>Practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Poly + Morph = bahut roop 🎭</h3>
+    <div class="speak">"Poly ka matlab 'many', morph ka matlab 'forms' — <b>ek naam, kai roop</b>. Tumhare ghar mein ek hi shabd 'chalo' hai — market bhi chalo, school bhi chalo, ghar bhi chalo. Kaam alag, shabd wahi. Python mein bhi: ek hi method ka naam <code>area()</code> — Circle pe alag kaam, Square pe alag kaam."</div>
+    <p><b>Surprise point:</b> Tum polymorphism <b>pehle se use kar rahe ho</b>! <code>+</code> int pe jodta hai, string pe jodta (concatenate) hai:</p>
+    <pre class="src">print(10 + 20)
+print("10" + "20")</pre>
+    <div class="out">30<br>1020</div>
+    <p>👉 Same operator, do alag kaam — ye hai <b>operator overloading</b>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Duck typing 🦆</h3>
+    <div class="speak">"Rule yaad rakho: '<b>Agar wo quack kar sakta hai, toh wo duck hai.</b>' Python type-check nahi karta ki tum duck ho ya nahi — bas dekhta hai ki <code>sound()</code> method hai ya nahi. Dog ho, Robot ho, Human ho — agar <code>sound()</code> chala sakta hai, loop mein sab ek saath chal jaayenge. Python usool se nahi, harkat se pehchanta hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Dunder methods — object ko taali bajaana 👏</h3>
+    <div class="speak">"Ab the real magic — <b>dunder methods</b> (double underscore). Jab tum <code>print(obj)</code> karte ho, Python andar se <code>__str__</code> ko bulata hai. Jab <code>len(obj)</code>, toh <code>__len__</code>. Jab <code>v1 + v2</code>, toh <code>__add__</code>. Matlab operators bhi aise hi chalte hain. Inhe apne class mein define karo — apne objects ko bhi print se sundar banoge aur <code>+</code> se jodne layak banaoge!"</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: __str__ vs __repr__ 👯</h3>
+    <div class="speak">"<code>__str__</code> user ke liye — sundar, readable line. <code>__repr__</code> developer ke liye — debug wali exact line (jaise <code>Student('Rahul')</code>). Print pe str chalta hai, lekin list jaise container ke andar object ho toh <b>repr</b> chalta hai — ye interview ka laal-tikka question hai!"</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Polymorphism:</b> The ability of the same function/method name (or operator) to behave differently for different objects/types.</li>
+      <li><b>Duck Typing:</b> Python style where the type of object is not checked; if the object has the required method, it works ("if it quacks like a duck, it's a duck").</li>
+      <li><b>Operator Overloading:</b> Giving extra meaning to an operator (+, ==, len etc.) for our own classes using dunder methods.</li>
+      <li><b>Dunder Method:</b> Special method with double underscores (__name__) that Python calls automatically — like __init__, __str__, __add__.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Common Dunder Methods Table</h3>
+    <table>
+      <tr><th>Dunder</th><th>Kab chalta hai</th><th>Return karna hota hai</th></tr>
+      <tr><td><code>__init__</code></td><td>object banate waqt</td><td>kuch nahi (None)</td></tr>
+      <tr><td><code>__str__</code></td><td><code>print(obj)</code>, <code>str(obj)</code></td><td>string (readable)</td></tr>
+      <tr><td><code>__repr__</code></td><td><code>repr(obj)</code>, container mein (<code>print([obj])</code>)</td><td>string (debug style)</td></tr>
+      <tr><td><code>__len__</code></td><td><code>len(obj)</code></td><td>int</td></tr>
+      <tr><td><code>__add__</code></td><td><code>obj1 + obj2</code></td><td>naya object/value</td></tr>
+      <tr><td><code>__eq__</code></td><td><code>obj1 == obj2</code></td><td>True/False</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Polymorphism ke 3 roop (board summary)</h3>
+    <ol>
+      <li><b>Duck typing</b> — alag-alag classes, same naam ka method, loop mein sab call</li>
+      <li><b>Method overriding</b> (kal padha) — parent-child same naam, child ka chalta hai</li>
+      <li><b>Operator overloading</b> — apne objects pe +, ==, len() ka apna matlab</li>
+    </ol>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Shapes area: same method, alag kaam 🔵⬛</h3>
+    <pre class="src">class Circle:
+    def __init__(self, radius):
+        self.radius = radius
+
+    def area(self):
+        return 3.14 * self.radius ** 2
+
+class Square:
+    def __init__(self, side):
+        self.side = side
+
+    def area(self):
+        return self.side ** 2
+
+shapes = [Circle(5), Square(4)]
+for s in shapes:
+    print("Area:", s.area())</pre>
+    <div class="out">Area: 78.5<br>Area: 16</div>
+    <div class="speak">"Loop ko pata hi nahi chala Circle hai ya Square — usne sirf <code>area()</code> maanga. Dono ne apna-apna roop dikhaya. Yehi polymorphism hai."</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Duck typing 🦆</h3>
+    <pre class="src">class Duck:
+    def sound(self):
+        print("Quack quack!")
+
+class Dog:
+    def sound(self):
+        print("Bhow bhow!")
+
+class Robot:
+    def sound(self):
+        print("Beep beep!")
+
+for obj in Duck(), Dog(), Robot():
+    obj.sound()</pre>
+    <div class="out">Quack quack!<br>Bhow bhow!<br>Beep beep!</div>
+    <p class="sub">👉 Koi inheritance nahi, koi common parent nahi — sirf same naam ka method. Python bas bulata hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – __add__ se operator overload (Vector) ➕</h3>
+    <pre class="src">class Vector:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __add__(self, other):
+        return Vector(self.x + other.x, self.y + other.y)
+
+    def __str__(self):
+        return "Vector(" + str(self.x) + ", " + str(self.y) + ")"
+
+v1 = Vector(2, 3)
+v2 = Vector(4, 5)
+v3 = v1 + v2     # andar se: v1.__add__(v2)
+print(v3)        # andar se: __str__</pre>
+    <div class="out">Vector(6, 8)</div>
+    <div class="speak">"<code>v1 + v2</code> dekh ke Python ne chupchap <code>v1.__add__(v2)</code> chala diya — aur humne apna Vector bana kar return kar diya. Ab tumhare objects bhi plus se judte hain!"</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – __str__ vs __repr__ 👯</h3>
+    <pre class="src">class Student:
+    def __init__(self, name):
+        self.name = name
+
+    def __str__(self):
+        return "Student: " + self.name
+
+    def __repr__(self):
+        return "Student('" + self.name + "')"
+
+s = Student("Rahul")
+print(s)        # __str__ chala
+print([s])      # container ke andar __repr__ chala!</pre>
+    <div class="out">Student: Rahul<br>[Student('Rahul')]</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – __len__ aur __eq__ 📏🟰</h3>
+    <pre class="src">class Team:
+    def __init__(self, members):
+        self.members = members
+
+    def __len__(self):
+        return len(self.members)
+
+t = Team(["Rahul", "Priya", "Amit"])
+print(len(t))    # apne object pe len()!
+
+class Book:
+    def __init__(self, price):
+        self.price = price
+
+    def __eq__(self, other):
+        return self.price == other.price
+
+b1 = Book(250)
+b2 = Book(250)
+print(b1 == b2)   # price same — True</pre>
+    <div class="out">3<br>True</div>
+    <div class="speak">"Bina __eq__ ke b1 == b2 False deta — dono alag object the. Dunder define karte hi Python 'price same hai' bolta hai. Tumne == ka matlab apni class ke hisaab se badal diya."</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Full Vector: __add__ + __eq__ + __str__ 🚀</h3>
+    <pre class="src">class Vector:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __add__(self, other):
+        return Vector(self.x + other.x, self.y + other.y)
+
+    def __eq__(self, other):
+        return self.x == other.x and self.y == other.y
+
+    def __str__(self):
+        return "Vector(" + str(self.x) + ", " + str(self.y) + ")"
+
+v1 = Vector(2, 3)
+v2 = Vector(2, 3)
+v3 = v1 + Vector(10, 20)
+print(v3)
+print(v1 == v2)
+print(v1 == v3)</pre>
+    <div class="out">Vector(12, 23)<br>True<br>False</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Polymorphism ka matlab?</td><td>Ek naam, kai roop — same method/operator ka alag-alag behaviour</td></tr>
+      <tr><td>2</td><td>Duck typing kya kehta hai?</td><td>Type mat check karo — method hai toh chal jaayega ("quacks like a duck")</td></tr>
+      <tr><td>3</td><td>Dunder method kya hai?</td><td>Double underscore wala special method jo Python khud call karta hai</td></tr>
+      <tr><td>4</td><td>print(obj) kaun sa dunder bulata hai?</td><td><code>__str__</code></td></tr>
+      <tr><td>5</td><td>v1 + v2 kaun sa dunder bulata hai?</td><td><code>__add__</code></td></tr>
+      <tr><td>6</td><td>__str__ aur __repr__ mein farq?</td><td>__str__ user-friendly, __repr__ developer/debug style; list ke andar repr chalta hai</td></tr>
+      <tr><td>7</td><td>b1 == b2 default mein kya deta (bina __eq__)?</td><td>False — dono alag memory addresses par hain</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:48%">Code</th><th>Answer</th></tr>
+      <tr><td><code>print(len("Hello"))</code> aur <code>print(len([1,2,3]))</code></td><td><code>5</code> aur <code>3</code> — built-in types bhi polymorphic hain</td></tr>
+      <tr><td><code>class Num:</code> __add__ se <code>Num(self.n + other.n)</code> → <code>a=Num(10); b=Num(20)</code> → <code>print((a + b).n)</code></td><td><code>30</code></td></tr>
+      <tr><td>Demo 4 ka <code>print([s])</code></td><td><code>[Student('Rahul')]</code> — repr!</td></tr>
+      <tr><td><code>print(10 + 20, "10" + "20")</code></td><td><code>30 1020</code></td></tr>
+      <tr><td>Demo 6: <code>print(v1 == Vector(2, 3))</code></td><td><code>True</code> — __eq__ ne price... matlab coordinates compare kiye</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:48%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>def _add_(self, other):</code> (ek-ek underscore)</td><td>Naam galat — dunder chahiye: <code>__add__</code> (dono side do underscore). Warna: <b>TypeError: unsupported operand type(s) for +</b></td></tr>
+      <tr><td><code>def __str__(self): return 42</code></td><td><b>TypeError: __str__ returned non-string (type int)</b> — __str__ ko string return karni hi padegi, <code>str(42)</code> kar do</td></tr>
+      <tr><td><code>v3 = v1 + 5</code> (Vector class ne number handle nahi kiya)</td><td><b>TypeError</b> — ya Vector(5, 5) bhejo, ya __add__ mein check lagao</td></tr>
+      <tr><td><code>def __eq__(self):</code> (other param nahi)</td><td><b>TypeError</b> — __eq__ ko do parameters chahiye: <code>(self, other)</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 22 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is polymorphism?</td><td>The ability of the same method/operator name to behave differently for different objects or types.</td></tr>
+      <tr><td>2</td><td>What is duck typing?</td><td>Python does not check the type; if the object has the required method, it is used — "if it quacks like a duck, it's a duck".</td></tr>
+      <tr><td>3</td><td>What is operator overloading?</td><td>Giving extra meaning to operators like +, ==, len() for user-defined classes using dunder methods.</td></tr>
+      <tr><td>4</td><td>Which dunder runs for print(obj)?</td><td><code>__str__</code> — it must return a readable string.</td></tr>
+      <tr><td>5</td><td>Which dunder runs for obj1 + obj2?</td><td><code>__add__</code> — it must return the resulting object/value.</td></tr>
+      <tr><td>6</td><td>__str__ vs __repr__?</td><td>__str__ = readable output for users; __repr__ = unambiguous/debug string, also used inside containers like lists.</td></tr>
+      <tr><td>7</td><td>Why does b1 == b2 give False without __eq__?</td><td>By default == compares memory addresses; two objects are always at different addresses.</td></tr>
+      <tr><td>8</td><td>Name 3 dunder methods with their trigger.</td><td>__init__ (object creation), __len__ (len()), __eq__ (==), __add__ (+) — koi bhi teen.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: Triangle join karke shapes loop mein daalo
+class Triangle:
+    def __init__(self, base, height):
+        self.base = base
+        self.height = height
+
+    def area(self):
+        return 0.5 * self.base * self.height
+
+shapes = [Triangle(10, 4), Triangle(6, 3)]
+for s in shapes:
+    print("Area:", s.area())     # Area: 20.0 / Area: 9.0
+
+# Q2: Money class with __add__
+class Money:
+    def __init__(self, rupees):
+        self.rupees = rupees
+
+    def __add__(self, other):
+        return Money(self.rupees + other.rupees)
+
+    def __str__(self):
+        return "Rs. " + str(self.rupees)
+
+m1 = Money(100)
+m2 = Money(250)
+print(m1 + m2)        # Rs. 350
+
+# Q3: Cart with __len__
+class Cart:
+    def __init__(self, items):
+        self.items = items
+
+    def __len__(self):
+        return len(self.items)
+
+cart = Cart(["pen", "book", "bag"])
+print(len(cart))       # 3
+
+# Q4: Point with __eq__ aur __str__
+class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __eq__(self, other):
+        return self.x == other.x and self.y == other.y
+
+    def __str__(self):
+        return "(" + str(self.x) + ", " + str(self.y) + ")"
+
+p1 = Point(2, 5)
+p2 = Point(2, 5)
+print(p1 == p2)    # True
+print(p1)          # (2, 5)</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek <b>Playlist</b> class banao — songs list, <code>__len__</code> se <code>len(playlist)</code> chalao, <code>__str__</code> se "X songs" print karwao.</li>
+      <li>Ek <b>Box</b> class — <code>__add__</code> do boxes ki value jode, <code>__eq__</code> value compare kare, <code>__str__</code> sundar print de.</li>
+      <li><b>Animal Shelter</b>: Dog, Cat, Parrot — teeno ka <code>sound()</code> — ek loop mein sab bulao (duck typing).</li>
+      <li>Shapes mein <b>Rectangle</b> add karo aur loop mein teeno ka area nikalo.</li>
+      <li><b>Bonus:</b> <code>__repr__</code> ka experiment — apne object ko list mein daal ke print karo, phir <code>print(repr(obj))</code> bhi. Dono outputs likh ke aao aur batao kaun kab chala.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Playlist
+class Playlist:
+    def __init__(self, songs):
+        self.songs = songs
+
+    def __len__(self):
+        return len(self.songs)
+
+    def __str__(self):
+        return str(len(self.songs)) + " songs"
+
+pl = Playlist(["Tum Hi Ho", "Kesariya", "Apna Bana Le", "Raataan"])
+print(len(pl))    # 4
+print(pl)         # 4 songs
+
+# 2. Box
+class Box:
+    def __init__(self, value):
+        self.value = value
+
+    def __add__(self, other):
+        return Box(self.value + other.value)
+
+    def __eq__(self, other):
+        return self.value == other.value
+
+    def __str__(self):
+        return "Box(" + str(self.value) + ")"
+
+b1 = Box(10)
+b2 = Box(20)
+b3 = Box(10)
+print(b1 + b2)      # Box(30)
+print(b1 == b3)     # True
+
+# 3. Animal shelter (duck typing)
+class Dog:
+    def sound(self):
+        print("Woof!")
+
+class Cat:
+    def sound(self):
+        print("Meow!")
+
+class Parrot:
+    def sound(self):
+        print("Mitthu!")
+
+for a in Dog(), Cat(), Parrot():
+    a.sound()
+
+# 4. Rectangle added
+class Rectangle:
+    def __init__(self, l, w):
+        self.l = l
+        self.w = w
+
+    def area(self):
+        return self.l * self.w
+
+shapes = [Rectangle(5, 4), Rectangle(3, 3), Rectangle(10, 2)]
+for s in shapes:
+    print("Area:", s.area())   # 20 / 9 / 20
+
+# 5. Bonus sample:
+# print([pl])       -> [4 songs]   (bina __repr__ ke: [&lt;__main__.Playlist object at 0x...&gt;])
+# print(repr(pl))   -> default repr ya apni __repr__</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Polymorphism matlab (poly + morph)</span></label>
+    <label><input type="checkbox" data-id="c2"><span>+ operator ka built-in polymorphism</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Shapes area demo</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Duck typing</span></label>
+    <label><input type="checkbox" data-id="c5"><span>__str__ and __repr__</span></label>
+    <label><input type="checkbox" data-id="c6"><span>__len__ and __eq__</span></label>
+    <label><input type="checkbox" data-id="c7"><span>__add__ operator overloading</span></label>
+    <label><input type="checkbox" data-id="c8"><span>Vector full demo</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Dunder methods table</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Student Test</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> "10 + 20 = 30, "10" + "20" = 1020" wala recall Day 1 se aata hai — revision ka emotional moment banao: "tum Day 1 se hi polymorphism use kar rahe ho!"</div>
+  <div class="tip"><b>2.</b> Dunder table board pe likh ke sabse pehle sirf triggers bolwao: print → ?, len → ?, + → ? — rapid fire.</div>
+  <div class="tip"><b>3.</b> __str__ likhna bhool jaane pe address wala output dikhao — tab wo appreciate karenge ki dunder kyu likhte hain.</div>
+  <div class="tip"><b>4.</b> Duck typing ko mohalle wali kahani banao: "gareebi ho ya ameeri, quack karna aata hai toh duck hi maanenge."</div>
+  <div class="tip"><b>5.</b> Kal Day 23 abstraction hai — bolo: "aaj har class apna roop khud chunti thi; kal hum sabko ek contract pe sign karwayenge."</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day21.html"><span class="dir">← PREV</span>Day 21: Inheritance</a>
+    <a href="day23.html"><span class="dir">NEXT →</span>Day 23: Abstraction</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 22 of 45 • Ek naam, hazaar roop — aaj se aap bhi polymorphic 🎭</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d22-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

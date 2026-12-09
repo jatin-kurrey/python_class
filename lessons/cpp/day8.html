@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 8 — Strings — std::string Methods aur C-strings | PyHero C++</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=cpp">C++ Course</a>
+  <a class="link active" href="day8.html">Day 8</a>
+  <span class="spacer"></span>
+  <span class="pill">C++ • Day 8 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 8</div>
+    <h1>Strings — std::string Methods aur C-strings</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🌱 Phase 2 — Core C++</span>
+      <span class="chip">🎯 std::string methods, getline, C-strings</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>String = characters ki mala — Day 7 ka connection</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td><code>std::string</code> basics — declare, jodna, index</td><td>Live coding</td></tr>
+    <tr><td>25–40 min</td><td>Methods: <code>length()</code>, <code>substr()</code>, <code>find()</code></td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td><code>cin &gt;&gt;</code> ki problem + <code>getline()</code></td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td>Loop over characters — vowel counter</td><td>Board + Code</td></tr>
+    <tr><td>70–85 min</td><td>C-strings — <code>char</code> array, <code>strlen</code>, <code>strcat</code></td><td>Board + Code</td></tr>
+    <tr><td>85–95 min</td><td>Student practice + Test</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: String = Beads ki Mala 📿</h3>
+    <div class="speak">"String kya hai? Ek <b>beads ki mala</b> — har bead ek character hai. 'RAHUL' mein 5 beads hain: R, A, H, U, L. Aur Day 7 yaad hai? Array — lockers ki row. String wahi hai: <b>characters ka array</b>, bas ek special naam ke saath. Isliye <code>name[0]</code> se pehla bead milta hai — index 0, wahi purana rule."</div>
+    <p>Board pe draw karo:</p>
+    <pre class="src">index:   0    1    2    3    4
+       +----+----+----+----+----+
+       | R  | A  | H  | U  | L  |
+       +----+----+----+----+----+
+       name[0] name[1] ... name[4]</pre>
+    <p>👉 Definition bolo: <b>String ek sequence of characters hai jo text store karta hai. C++ mein modern tareeka <code>std::string</code> hai — <code>#include &lt;string&gt;</code> ke saath.</b></p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Smart Phone vs Purana Radio 📻 — string vs C-string</h3>
+    <div class="speak">"C++ mein text ke <b>do zamane</b> hain. Purana zamana — <code>char oldWay[10]</code> — ye purana radio hai: chalta hai, lekin antenna ghumana padta hai, buttons dhundhne padte hain. Naya zamana — <code>std::string</code> — ye smartphone hai: touch karo, kaam ho gaya. Aaj hum pehle smartphone (<code>std::string</code>) seekhenge, phir museum visit karenge (C-strings) — kyunki interviews aur purane codebase mein C-strings abhi bhi milte hain."</div>
+    <p><b>Smartphone wali superpower:</b> <code>std::string</code> apna size khud badal leta hai — beads jodo, mala lambi ho jaati hai; hatado, chhoti. C-string fixed locker room hai — badal nahi sakta.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: String Jodna — <code>+</code> ka Magic ➕</h3>
+    <div class="speak">"Strings ke saath <code>+</code> ka matlab jodna nahi, <b>chipkana</b> hai — concatenation. <code>"ra" + "hul"</code> = <code>"rahul"</code>. Aur <code>+=</code> se aage beads jodte jaao. Ye Day 1 wali Python yaad hai? Wahan <code>"10" + "20"</code> = <code>"1020"</code> hota tha — same concept, C++ mein bhi."</div>
+    <pre class="src">string first = "Py";
+string full = first + "Hero";   // PyHero
+full += " 2026";                // PyHero 2026</pre>
+    <div class="warn">⚠️ Ek classic trap: <code>"a" + "b"</code> — dono side <b>string literals</b> hain toh <code>+</code> chalta nahi (compile error). Kam se kam ek side <code>std::string</code> honi chahiye: <code>string s = "a"; s + "b";</code> ✅. Ye error khud dikhao, students hamesha fasenge.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Teen Sabse Kaam ke Methods 🔧</h3>
+    <div class="speak">"String ke paas apne <b>helpers</b> hain — dot (<code>.</code>) lagake bulao. Teen yaad rakho pehle din: <code>length()</code> — mala mein kitne beads hain; <code>substr(start, count)</code> — mala se start bead se count beads ka tukda kaat do; <code>find(word)</code> — ye mala mein kahan hai? Position do, na mile toh special flag <code>string::npos</code>."</div>
+    <table>
+      <tr><th>Method</th><th>Kya karta hai</th><th>Example</th></tr>
+      <tr><td><code>length()</code></td><td>Characters ginta hai</td><td><code>"Rahul".length()</code> → 5</td></tr>
+      <tr><td><code>substr(i, n)</code></td><td>Index i se n characters ka tukda</td><td><code>"PyHero".substr(0, 2)</code> → "Py"</td></tr>
+      <tr><td><code>find(s)</code></td><td>Pehli occurrence ka index</td><td><code>"PyHero".find("Hero")</code> → 2</td></tr>
+      <tr><td><code>s[i]</code></td><td>i wala single character</td><td><code>"Rahul"[0]</code> → 'R'</td></tr>
+    </table>
+    <p><b>Note karo:</b> single character <b>single quotes</b> mein — <code>'R'</code>, poori string <b>double quotes</b> mein — <code>"Rahul"</code>. Ye farak board pe highlight karo.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: <code>cin &gt;&gt;</code> ki Problem aur <code>getline()</code> ka Ilaaj 🚪</h3>
+    <div class="speak">"<code>cin &gt;&gt; name</code> ek <b>kamini liftman</b> hai — wo space pe ruk jaata hai. 'Jatin Sharma' likha toh usne sirf 'Jatin' liya, 'Sharma' queue mein chhod gaya. Poora naam lena hai toh <code>getline(cin, name)</code> — ye poori line uthata hai, Enter tak sab kuch."</div>
+    <p><b>Live karwao:</b> pehle <code>cin &gt;&gt;</code> se "Jatin Sharma" input do — output sirf "Jatin" dikhe. Phir <code>getline</code> se karo — poora naam aayega. Ye contrast students ko turant samajh aata hai.</p>
+    <div class="warn">⚠️ <code>cin &gt;&gt; n;</code> ke <b>baad</b> seedha <code>getline</code> lagaya toh getline Enter ka khaali buffer plegg kar leta hai — khaali string milti hai. Fix: beech mein <code>cin.ignore();</code>. Abhi sirf bata do, practice mein yaad dilate rahenge.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Loop over Characters — Day 7 ka Wapas Aana 🔁</h3>
+    <div class="speak">"Ab mala pe haath phero — har bead pe ek-ek karke. <code>for (int i = 0; i &lt; s.length(); i++)</code> aur andar <code>s[i]</code>. Ye wahi traversal hai jo kal lockers pe kiya tha — bas locker mein marks the, yahan characters hain. Vowel counter isi pe banta hai: har bead uthao, check karo a/e/i/o/u hai kya, hai toh counter badhao."</div>
+    <p><b>Teachable moment:</b> <code>'I'</code> capital hai toh lowercase check pakdega nahi — isliye dono case check karne padte hain. Ye galti aaj hi karwa ke pakka karo.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: C-strings — Museum Visit 🏛️</h3>
+    <div class="speak">"Ab purana radio dekho. C-string ek <b>char array</b> hai: <code>char s[10] = "PyHero";</code>. Iske end mein ek invisible bead hoti hai — <code>'\0'</code>, null character. Ye mala ka <b>full stop</b> hai — functions isse padhte hain ki string kahan khatam hui. <code>"PyHero"</code> dikhta hai 6 letters, lekin memory mein 7 boxes — 6 letters + 1 null."</div>
+    <pre class="src">char s[10] = "PyHero";
+// boxes: P y H e r o \0 _ _ _
+//         0 1 2 3 4 5  6  7 8 9  (6 aur 7-9 khaali)</pre>
+    <p><b>Functions alag hain:</b> smartphone ke methods dot se aate the — <code>s.length()</code>. Purane radio ke knobs alag hain — <code>strlen(s)</code>, <code>strcat(a, b)</code>, <code>strcmp(a, b)</code> — sab <code>#include &lt;cstring&gt;</code> se.</p>
+    <div class="warn">⚠️ C-string mein overflow ka danger hai: <code>char s[6] = "PyHero";</code> — 6 letters + null = 7 boxes chahiye, 6 diye. Buffer overflow — sabse purani security bug. Size hamesha +1 rakhwao.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 8: Comparison — <code>==</code> ka Double Life ⚖️</h3>
+    <div class="speak">"<code>std::string</code> ke saath <code>==</code> seedha kaam karta hai — dono mala ek jaisi hai kya, bead by bead. Lekin C-strings pe <code>==</code> galat jawab deta hai — wo addresses compare karta hai, beads nahi (Day 9 mein ye samajh aayega). C-strings ke liye <code>strcmp(a, b)</code>: 0 aaye toh same. Aur yaad rakho — comparison <b>case-sensitive</b> hai: <code>"Hero"</code> aur <code>"hero"</code> alag hain."</div>
+    <div class="tip">🍬 <b>Rule of thumb:</b> naya code = <code>std::string</code>. C-strings sirf tab jab purana code, file APIs ya interview question majboor kare.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>String:</b> A sequence of characters used to store text.</li>
+      <li><b>std::string:</b> C++ ki modern string class — size apne aap adjust hota hai, methods dot se milti hain (<code>#include &lt;string&gt;</code>).</li>
+      <li><b>C-string:</b> A <code>char</code> array ending with the null character <code>'\0'</code>.</li>
+      <li><b>Concatenation:</b> Joining two strings end to end using <code>+</code> or <code>+=</code>.</li>
+      <li><b>Index:</b> Position of a character in the string, starting at 0.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. std::string Methods Table</h3>
+    <table>
+      <tr><th>Method</th><th>Work</th><th>Example</th><th>Result</th></tr>
+      <tr><td><code>length()</code> / <code>size()</code></td><td>Character count</td><td><code>"Rahul".length()</code></td><td><code>5</code></td></tr>
+      <tr><td><code>substr(i, n)</code></td><td>n chars from index i</td><td><code>"PyHero".substr(2, 4)</code></td><td><code>"Hero"</code></td></tr>
+      <tr><td><code>find(s)</code></td><td>First index of s</td><td><code>"PyHero".find("Hero")</code></td><td><code>2</code></td></tr>
+      <tr><td><code>empty()</code></td><td>Khaali hai kya?</td><td><code>"".empty()</code></td><td><code>1</code> (true)</td></tr>
+      <tr><td><code>s[i]</code></td><td>i-th character</td><td><code>"Rahul"[1]</code></td><td><code>'a'</code></td></tr>
+      <tr><td><code>s += t</code></td><td>Aage jodo</td><td><code>"Py" += "Hero"</code></td><td><code>"PyHero"</code></td></tr>
+    </table>
+    <p><b>Not found signal:</b> <code>find()</code> <code>string::npos</code> return karta hai — check: <code>if (msg.find("x") == string::npos)</code>.</p>
+  </div>
+
+  <div class="card">
+    <h3>C. cin >> vs getline</h3>
+    <table>
+      <tr><th>Input</th><th>"Jatin Sharma" pe result</th><th>Kab use karein</th></tr>
+      <tr><td><code>cin &gt;&gt; name;</code></td><td><code>Jatin</code> (space pe ruk gaya)</td><td>Ek word — age, roll number</td></tr>
+      <tr><td><code>getline(cin, name);</code></td><td><code>Jatin Sharma</code> (poori line)</td><td>Full name, address, sentence</td></tr>
+    </table>
+    <pre class="src">int n;
+string line;
+cin &gt;&gt; n;
+cin.ignore();          // buffer mein pada Enter khaali karo
+getline(cin, line);    // ab poori line milegi</pre>
+  </div>
+
+  <div class="card">
+    <h3>D. C-string Memory Map + Functions</h3>
+    <pre class="src">char s[10] = "PyHero";
+
+index:   0   1   2   3   4   5   6   7   8   9
+       +---+---+---+---+---+---+----+---+---+---+
+       | P | y | H | e | r | o | \0 | ? | ? | ? |
+       +---+---+---+---+---+---+----+---+---+---+
+                          ^ null character = full stop</pre>
+    <table>
+      <tr><th>Function (<code>#include &lt;cstring&gt;</code>)</th><th>Work</th></tr>
+      <tr><td><code>strlen(s)</code></td><td>Length (null tak ginti hai, null nahi)</td></tr>
+      <tr><td><code>strcat(a, b)</code></td><td>b ko a ke end pe chipkao (a bada hona chahiye!)</td></tr>
+      <tr><td><code>strcmp(a, b)</code></td><td>Compare — 0 = same, else different</td></tr>
+      <tr><td><code>strcpy(a, b)</code></td><td>b ki copy a mein daalo</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>E. 'a' vs "a" — Quote ka Fark</h3>
+    <table>
+      <tr><th>Written</th><th>Type</th><th>Memory</th></tr>
+      <tr><td><code>'a'</code></td><td>Single character (<code>char</code>)</td><td>1 byte</td></tr>
+      <tr><td><code>"a"</code></td><td>String (C-string literal)</td><td>2 bytes — 'a' + '\0'</td></tr>
+    </table>
+    <p>Single quotes = ek bead. Double quotes = poori mala. Ye line likhwao — har string bug ka aadha jawab yahi hai.</p>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — sab outputs real hain:</p>
+
+  <div class="card"><h3>Demo 1 – std::string Basics 📿</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string name = "Rahul";
+    string city = "Mumbai";
+
+    cout &lt;&lt; "Name: " &lt;&lt; name &lt;&lt; endl;
+    cout &lt;&lt; "Length: " &lt;&lt; name.length() &lt;&lt; endl;
+    cout &lt;&lt; "Full: " &lt;&lt; name + " from " + city &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Name: Rahul<br>Length: 5<br>Full: Rahul from Mumbai</div>
+    <p><b>Point out karo:</b> <code>+</code> se teen strings ek ho gayi — concatenation. <code>length()</code> ne mala ki ginti batayi.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – substr, find aur Index 🔧</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string msg = "PyHero C++ Course";
+
+    cout &lt;&lt; msg.substr(0, 6) &lt;&lt; endl;    // index 0 se 6 characters
+    cout &lt;&lt; msg.substr(7, 3) &lt;&lt; endl;    // index 7 se 3 characters
+    cout &lt;&lt; "C++ position: " &lt;&lt; msg.find("C++") &lt;&lt; endl;
+    cout &lt;&lt; msg[0] &lt;&lt; " " &lt;&lt; msg[7] &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">PyHero<br>C++<br>C++ position: 7<br>P C</div>
+    <p><b>Board pe trace karwao:</b> P=0, y=1, H=2, e=3, r=4, o=5, space=6, C=7. Index 6 pe space hai — space bhi ek character hai!</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Vowel Counter (uppercase ka twist!) 🔁</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string sentence = "I love coding";
+    int vowels = 0;
+
+    for (int i = 0; i &lt; (int)sentence.length(); i++) {
+        char ch = sentence[i];
+        if (ch=='a'||ch=='e'||ch=='i'||ch=='o'||ch=='u' ||
+            ch=='A'||ch=='E'||ch=='I'||ch=='O'||ch=='U') {
+            vowels++;
+        }
+    }
+
+    cout &lt;&lt; "Text: " &lt;&lt; sentence &lt;&lt; endl;
+    cout &lt;&lt; "Vowels: " &lt;&lt; vowels &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Text: I love coding<br>Vowels: 5</div>
+    <p><b>Wow moment karwao:</b> pehle sirf lowercase check likhwao — answer <b>4</b> aayega kyunki 'I' capital pakda nahi gaya. Phir uppercase wali line add karwao — 5. Ye "kyun galat tha" wala sawal sabse zyada yaad rehta hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Comparison aur String Building ⚖️</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string pass1 = "hero123";
+    string pass2 = "Hero123";
+
+    if (pass1 == pass2)
+        cout &lt;&lt; "Same" &lt;&lt; endl;
+    else
+        cout &lt;&lt; "Different (C++ case-sensitive hai)" &lt;&lt; endl;
+
+    string user = "ra";
+    user = user + "hul";
+    user += "007";
+    cout &lt;&lt; "Username: " &lt;&lt; user &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Different (C++ case-sensitive hai)<br>Username: rahul007</div>
+    <p><b>Explain karo:</b> 'h' aur 'H' alag beads hain — isliye passwords case-sensitive hote hain. Teen jod se username bana — real apps mein aise hi strings build hoti hain.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – C-strings (Museum Visit) 🏛️</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+int main() {
+    char oldWay[10] = "PyHero";   // C-style string
+
+    cout &lt;&lt; "C-string: " &lt;&lt; oldWay &lt;&lt; endl;
+    cout &lt;&lt; "strlen: " &lt;&lt; strlen(oldWay) &lt;&lt; endl;
+
+    strcat(oldWay, "99");         // jodne ka purana tareeka
+    cout &lt;&lt; "After strcat: " &lt;&lt; oldWay &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">C-string: PyHero<br>strlen: 6<br>After strcat: PyHero99</div>
+    <p><b>Note karo:</b> <code>strlen</code> ne 6 bataya — null character nahi gina. <code>strcat</code> ne null ko dhundh ke wahan se likhna shuru kiya. Yahi null character ka full-stop kaam hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td><code>'a'</code> aur <code>"a"</code> mein kya farak?</td><td>'a' = ek char; "a" = string literal with hidden '\0'</td></tr>
+      <tr><td>2</td><td><code>cin &gt;&gt;</code> "Jatin Sharma" pe kya lega?</td><td>Sirf "Jatin" — space pe ruk jaata hai; poori line ke liye <code>getline</code></td></tr>
+      <tr><td>3</td><td>C-string mein '\0' kyu chahiye?</td><td>Functions ko string ka end batata hai — bina iske reading memory mein aage badhti rahegi</td></tr>
+      <tr><td>4</td><td><code>find()</code> kuch na mile toh kya deta hai?</td><td><code>string::npos</code> — isliye <code>== string::npos</code> se "not found" check hota hai</td></tr>
+      <tr><td>5</td><td>C-string pe <code>==</code> kyu galat hai?</td><td>Wo characters nahi, memory addresses compare karta hai — C-strings ke liye <code>strcmp</code> use karo</td></tr>
+      <tr><td>6</td><td><code>char s[6] = "PyHero";</code> mein kya problem hai?</td><td>6 letters + '\0' = 7 boxes chahiye, 6 mile — buffer overflow risk</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>string s = "PyHero"; cout &lt;&lt; s[2];</code></td><td><code>H</code></td></tr>
+      <tr><td><code>cout &lt;&lt; "PyHero".substr(2, 4);</code></td><td><code>Hero</code></td></tr>
+      <tr><td><code>string a = "ab", b = "ab"; cout &lt;&lt; (a == b);</code></td><td><code>1</code> — std::string pe == content compare karta hai</td></tr>
+      <tr><td><code>cout &lt;&lt; "Py" + string("Hero");</code></td><td><code>PyHero</code> — ek side string() honi chahiye</td></tr>
+      <tr><td><code>cout &lt;&lt; "Py" + "Hero";</code></td><td><b>Compile error</b> — do literals ko + nahi milta</td></tr>
+      <tr><td><code>string s = "abc"; cout &lt;&lt; s.length();</code></td><td><code>3</code> (std::string null count nahi karta)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>string s; cin &gt;&gt; s; cout &lt;&lt; s;</code> input: <code>Ravi Kumar</code></td><td>Error nahi, bug hai — sirf "Ravi" aayega. Fix: <code>getline(cin, s)</code></td></tr>
+      <tr><td><code>if (name == 'Rahul')</code></td><td>Double quotes chahiye — <code>"Rahul"</code>. Single quotes ek char ke liye hain</td></tr>
+      <tr><td><code>char s[5]; strcat(s, "PyHero");</code></td><td>Buffer chhota hai — overflow. Bada buffer ya <code>std::string</code> use karo</td></tr>
+      <tr><td><code>cout &lt;&lt; s.length;</code></td><td>Bracket bhool gaye — method call hai: <code>s.length()</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 8 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a string in C++?</td><td>A sequence of characters storing text; modern C++ uses <code>std::string</code>.</td></tr>
+      <tr><td>2</td><td>What is a C-string?</td><td>A <code>char</code> array that ends with the null character <code>'\0'</code>.</td></tr>
+      <tr><td>3</td><td>Difference between <code>cin &gt;&gt;</code> and <code>getline()</code>?</td><td><code>cin &gt;&gt;</code> reads one word (stops at space); <code>getline()</code> reads the whole line until Enter.</td></tr>
+      <tr><td>4</td><td>What does <code>substr(2, 4)</code> return for "PyHero"?</td><td>"Hero" — 4 characters starting from index 2.</td></tr>
+      <tr><td>5</td><td>Why is string comparison case-sensitive?</td><td>'H' and 'h' are different characters with different codes, so "Hero" ≠ "hero".</td></tr>
+      <tr><td>6</td><td>Why does <code>"PyHero"</code> need 7 bytes as a C-string?</td><td>6 characters plus the terminating null character <code>'\0'</code>.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    // Q1: Reverse a string (naya string banake)
+    string s = "PyHero";
+    string rev = "";
+    for (int i = s.length() - 1; i &gt;= 0; i--) {
+        rev += s[i];
+    }
+    cout &lt;&lt; "Reverse: " &lt;&lt; rev &lt;&lt; endl;        // oreHyP
+
+    // Q2: String palindrome hai kya?
+    string w = "madam";
+    bool isPal = true;
+    for (int i = 0; i &lt; (int)w.length() / 2; i++) {
+        if (w[i] != w[w.length() - 1 - i]) { isPal = false; break; }
+    }
+    cout &lt;&lt; w &lt;&lt; (isPal ? " is a palindrome" : " is not") &lt;&lt; endl;
+
+    // Q3: Ek character kitni baar aaya
+    string t = "programming";
+    char target = 'r';
+    int count = 0;
+    for (int i = 0; i &lt; (int)t.length(); i++) {
+        if (t[i] == target) count++;
+    }
+    cout &lt;&lt; target &lt;&lt; " appears " &lt;&lt; count &lt;&lt; " times" &lt;&lt; endl; // 2
+
+    // Q4: Pehla akshar capital karo (word ka)
+    string name = "rahul";
+    if (!name.empty()) name[0] = name[0] - 32;  // 'r' -> 'R'
+    cout &lt;&lt; name &lt;&lt; endl;                       // Rahul
+
+    // Q5: Do strings jod ke full name
+    string first = "Jatin", last = "Sharma";
+    cout &lt;&lt; "Full name: " &lt;&lt; first + " " + last &lt;&lt; endl;
+    return 0;
+}</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>User se poora naam <code>getline</code> se lo aur usme kitne <b>spaces</b> hain, gino.</li>
+      <li>String ka <b>har character alag line</b> pe print karo, index ke saath.</li>
+      <li>Program likho jo check kare string <b>palindrome</b> hai ya nahi (uppercase/lowercase ignore karke — hint: sab lowercase banao).</li>
+      <li>Ek sentence mein sabse lamba word dhoondho (spaces se words split karo).</li>
+      <li>C-string banao <code>char s[20] = "C++ Rocks";</code> — <code>strlen</code> print karo aur guess pehle likhwao: 8 ya 9? (Answer: 9 — space bhi character hai.)</li>
+      <li><b>Bonus:</b> String mein har vowel ko <code>*</code> se replace karo — <code>"I love coding"</code> → <code>I l*v* c*d*ng</code> (I ko bhi, wo vowel hai — answer: <code>* l*v* c*d*ng</code>).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    // 1. Spaces gino
+    string name;
+    cout &lt;&lt; "Full name: ";
+    getline(cin, name);
+    int spaces = 0;
+    for (int i = 0; i &lt; (int)name.length(); i++) {
+        if (name[i] == ' ') spaces++;
+    }
+    cout &lt;&lt; "Spaces: " &lt;&lt; spaces &lt;&lt; endl;
+
+    // 2. Har char alag line pe
+    for (int i = 0; i &lt; (int)name.length(); i++) {
+        cout &lt;&lt; i &lt;&lt; ": " &lt;&lt; name[i] &lt;&lt; endl;
+    }
+
+    // 3. Palindrome (case ignore)
+    string w = "Madam";
+    string low = "";
+    for (int i = 0; i &lt; (int)w.length(); i++) {
+        char c = w[i];
+        if (c &gt;= 'A' &amp;&amp; c &lt;= 'Z') c = c + 32;  // capital -> chhota
+        low += c;
+    }
+    bool pal = true;
+    for (int i = 0; i &lt; (int)low.length() / 2; i++) {
+        if (low[i] != low[low.length() - 1 - i]) { pal = false; break; }
+    }
+    cout &lt;&lt; (pal ? "Palindrome" : "Not palindrome") &lt;&lt; endl;
+
+    // 4. Sabse lamba word
+    string sentence = "I love coding in C++ programming";
+    string longest = "", word = "";
+    for (int i = 0; i &lt;= (int)sentence.length(); i++) {
+        if (i == (int)sentence.length() || sentence[i] == ' ') {
+            if (word.length() &gt; longest.length()) longest = word;
+            word = "";
+        } else {
+            word += sentence[i];
+        }
+    }
+    cout &lt;&lt; "Longest word: " &lt;&lt; longest &lt;&lt; endl;  // programming
+
+    // 6. Bonus: vowels ko * se replace
+    string msg = "I love coding";
+    for (int i = 0; i &lt; (int)msg.length(); i++) {
+        char c = msg[i];
+        if (c=='a'||c=='e'||c=='i'||c=='o'||c=='u'||
+            c=='A'||c=='E'||c=='I'||c=='O'||c=='U') {
+            msg[i] = '*';
+        }
+    }
+    cout &lt;&lt; msg &lt;&lt; endl;   // * l*v* c*d*ng
+    return 0;
+}</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Beads-mala analogy + index-0 string connection karwaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>length/substr/find ke demos chalaye</span></label>
+    <label><input type="checkbox" data-id="c3"><span>cin >> vs getline ka contrast live dikhaya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Vowel counter ka uppercase twist karwaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>C-string + '\0' ka memory map board pe banaya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>'a' vs "a" aur case-sensitive comparison pakka karwaya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Vowel counter mein lowercase-only bug khud student se karwao — 4 aane do, phir poochho "I kahan gaya?" Ye 30 second ka twist poora concept pakka kar deta hai.</div>
+  <div class="tip"><b>2.</b> getline wala Enter-buffer problem aaj sirf batao, fix kal — agle din shuruat mein <code>cin.ignore()</code> repeat karo, revision free mein ho jaata hai.</div>
+  <div class="tip"><b>3.</b> "PyHero C++ Course" wala trace board pe index numbers ke saath likhwao — space bhi character hai, ye baat wahi se pakki hoti hai.</div>
+  <div class="tip"><b>4.</b> C-strings ko darane ki zaroorat nahi — "museum hai, ghum ke aao" bolo. Interview mein <code>strlen</code> vs <code>length()</code> ka sawal aata hai, bas.</div>
+  <div class="tip"><b>5.</b> Kal Pointers hai — aaj end mein hook chhodo: "string ke andar ke characters kahan pade hain? Unka pata (address) kaise nikale? Kal dekhte hain." Curiosity banao.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day7.html"><span class="dir">← PREV</span>Day 7: Arrays aur Array Algorithms</a>
+    <a href="day9.html"><span class="dir">NEXT →</span>Day 9: Pointers — Memory Addresses, Pointer Arithmetic</a>
+  </div>
+
+  <footer>🅲 PyHero • Day 8 of 30 • Kal "Pointers" — C++ ka asli boss level 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-cpp-d8-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

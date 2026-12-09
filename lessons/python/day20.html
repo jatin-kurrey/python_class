@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 20 — Encapsulation  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day20.html">Day 20</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 20 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 20</div>
+    <h1>Encapsulation — Data Ko Tala Ke Andar 🔐</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 OOP Level 3</span>
+      <span class="chip">🎯 _protected • __private • @property</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Problem: public data se chori</td><td>Live demo</td></tr>
+    <tr><td>10–20 min</td><td>Encapsulation kya hai?</td><td>Discussion + Analogy</td></tr>
+    <tr><td>20–30 min</td><td><code>_protected</code> (convention)</td><td>Live coding</td></tr>
+    <tr><td>30–45 min</td><td><code>__private</code> + AttributeError</td><td>Live coding</td></tr>
+    <tr><td>45–60 min</td><td>Getters/Setters with validation</td><td>Live coding</td></tr>
+    <tr><td>60–80 min</td><td><code>@property</code> — modern way</td><td>Live coding</td></tr>
+    <tr><td>80–85 min</td><td>Name mangling peek + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Pehle problem dikhao, phir solution 🚨</h3>
+    <p>Ye khud mat batao — student se karwao:</p>
+    <pre class="src">class BankAccount:
+    def __init__(self, owner, balance):
+        self.owner = owner
+        self.balance = balance    # public hai
+
+acc = BankAccount("Rahul", 5000)
+acc.balance = 0        # bina ATM ke paise gaye!
+print(acc.owner, acc.balance)</pre>
+    <div class="out">Rahul 0</div>
+    <div class="speak">"Dekha? Kisi bhi code ne balance seedha zero kar diya — <b>bina deposit, bina withdrawal</b>. Aisa kyun hua? Kyunki <code>balance</code> public tha — koi bhi, kahin se bhi, touch kar sakta tha. Data ko chori aur galti se bachana — iske liye hi <b>Encapsulation</b> hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: ATM Analogy 🏧</h3>
+    <div class="speak">"Bank mein tum seedha vault mein ghus ke paise nahi utha sakte. Vault ke aage <b>ATM aur cashier</b> hain — wahi rule follow karwate hain: pehle verification, phir withdrawal. Encapsulation mein bhi: <b>data ko private kar do</b> aur bahar se aane wale ko sirf <b>controlled doors</b> (methods) do — jo apne rules check karke hi data change karte hain."</div>
+    <ul>
+      <li><b>Data (balance)</b> = vault ke andar ki cash</li>
+      <li><b>Methods (deposit/withdraw)</b> = ATM — pehle check, phir kaam</li>
+      <li><b>Direct <code>acc.balance = 0</code></b> = vault todna — Python isko rok dega</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: _protected — "andar walo ke liye" 🚪</h3>
+    <div class="speak">"Naam ke aage <b>ek underscore</b> lagao: <code>_marks</code>. Isse Python kuch bhi nahi rokta — ye sirf ek <b>convention</b> hai, ek board pe likha notice: 'Ye andar walo ke liye hai, bahar se mat chhedo.' Developer se developer ki baat hai — respect it."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: __private — asli tala 🔒</h3>
+    <div class="speak">"Naam ke aage <b>do underscores</b> lagao: <code>__balance</code>. Ab class ke BAHAR se ise access karne pe Python <b>AttributeError</b> dega. Andar se sab normal chalta hai. Ye hai asli encapsulation — vault band, sirf ATM se milega."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Getters &amp; Setters — ATM ke buttons 🎛️</h3>
+    <div class="speak">"Private data padhne ke liye <b>getter</b> method (balance dikhao), aur badalne ke liye <b>setter</b> method (rules check karke badlo). Setter mein hum validation daal sakte hain — negative amount deposit nahi hoga, ye ATM khud pakad lega. Direct attribute mein ye kaha possible tha? Kuch nahi — koi bhi kuch bhi daal deta."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: @property — magic jaisa ✨</h3>
+    <div class="speak">"Getter/setter likhne se method call jaisa lagta hai: <code>acc.get_balance()</code>. Lekin Python mein ek khoobsurat tareeka hai — <code>@property</code>. Isse method <b>attribute ki tarah</b> use hota hai: <code>acc.balance</code> likho, getter chal jaata hai; <code>acc.balance = 5000</code> likho, setter chal jaata hai. Dekhne wale ko pata hi nahi chalta ki andar rules chal rahe hain — magic!"</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Encapsulation:</b> Binding data and methods together and restricting direct access to the data — data is accessed only through controlled methods.</li>
+      <li><b>Public attribute:</b> Accessible from anywhere: <code>self.name</code></li>
+      <li><b>Protected attribute:</b> Prefixed with single underscore <code>_name</code> — convention only ("internal use"), Python does not block it.</li>
+      <li><b>Private attribute:</b> Prefixed with double underscore <code>__name</code> — not accessible outside the class (AttributeError), due to name mangling.</li>
+      <li><b>Getter:</b> Method that reads a private value. <b>Setter:</b> Method that updates it with validation.</li>
+      <li><b>@property:</b> A decorator that lets a getter method be used like an attribute, and <code>@name.setter</code> for the setter.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Access Levels Table</h3>
+    <table>
+      <tr><th>Name style</th><th>Example</th><th>Access bahar se?</th><th>Matlab</th></tr>
+      <tr><td><code>name</code></td><td><code>self.name</code></td><td>✔️ haan</td><td>Public — sabke liye</td></tr>
+      <tr><td><code>_name</code></td><td><code>self._marks</code></td><td>✔️ technically (convention se nahi karna chahiye)</td><td>Protected — andar walo ke liye</td></tr>
+      <tr><td><code>__name</code></td><td><code>self.__balance</code></td><td>❌ AttributeError</td><td>Private — tala band</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. @property Syntax Box</h3>
+    <pre class="src">class BankAccount:
+    def __init__(self, balance):
+        self.__balance = balance          # private data
+
+    @property
+    def balance(self):                    # getter
+        return self.__balance
+
+    @balance.setter
+    def balance(self, value):             # setter + rule
+        if value >= 0:
+            self.__balance = value
+        else:
+            print("Invalid!")
+
+acc = BankAccount(1000)
+print(acc.balance)       # getter — brackets NAHI lagte
+acc.balance = 2000       # setter — assignment jaisa dikhta hai</pre>
+  </div>
+
+  <div class="card">
+    <h3>D. Name Mangling (1 line board pe)</h3>
+    <p>Python <code>__balance</code> ko andar se badal kar <code>_ClassName__balance</code> bana deta hai — isliye bahar se <code>acc.__balance</code> milta hi nahi. Isliye ise <b>name mangling</b> kehte hain. Isse "hack" karne ka rasta dikh jaata hai — lekin wo cheating hai, encapsulation ka maqsad mat todo.</p>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Public data wali robbery 🚨</h3>
+    <pre class="src">class BankAccount:
+    def __init__(self, owner, balance):
+        self.owner = owner
+        self.balance = balance
+
+acc = BankAccount("Rahul", 5000)
+acc.balance = 0          # direct chori!
+print(acc.owner, acc.balance)</pre>
+    <div class="out">Rahul 0</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – _protected (convention)</h3>
+    <pre class="src">class Student:
+    def __init__(self, name, marks):
+        self.name = name
+        self._marks = marks     # protected — andar hi use karo
+
+s = Student("Priya", 92)
+print(s.name)
+print(s._marks)      # technically chal jaata hai... lekin mat karo</pre>
+    <div class="out">Priya<br>92</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – __private + AttributeError 🔒</h3>
+    <pre class="src">class BankAccount:
+    def __init__(self, owner, balance):
+        self.owner = owner
+        self.__balance = balance   # private
+
+acc = BankAccount("Rahul", 5000)
+print(acc.__balance)     # ❌</pre>
+    <div class="out">❌ AttributeError: 'BankAccount' object has no attribute '__balance'</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Getter/Setters se controlled access</h3>
+    <pre class="src">class BankAccount:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.__balance = balance
+
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance = self.__balance + amount
+            print("Deposited:", amount)
+        else:
+            print("Invalid amount!")
+
+    def get_balance(self):
+        return self.__balance
+
+acc = BankAccount("Rahul", 1000)
+acc.deposit(500)
+print("Balance:", acc.get_balance())
+acc.deposit(-100)          # ATM ne rok liya
+print("Balance:", acc.get_balance())</pre>
+    <div class="out">Deposited: 500<br>Balance: 1500<br>Invalid amount!<br>Balance: 1500</div>
+    <div class="speak">"Negative deposit ko ATM ne pakad liya. Ye rule setter/method mein hi daal sakte the — direct attribute mein koi rule nahi hota."</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – @property — attribute jaisa, method jaisa ✨</h3>
+    <pre class="src">class BankAccount:
+    def __init__(self, owner, balance):
+        self.owner = owner
+        self.__balance = balance
+
+    @property
+    def balance(self):
+        return self.__balance
+
+    @balance.setter
+    def balance(self, value):
+        if value >= 0:
+            self.__balance = value
+        else:
+            print("Balance negative nahi ho sakta!")
+
+acc = BankAccount("Priya", 2000)
+print(acc.balance)       # getter — method call jaisa lagta hi nahi
+acc.balance = 5000       # setter
+print(acc.balance)
+acc.balance = -100       # rule ne rok liya
+print(acc.balance)</pre>
+    <div class="out">2000<br>5000<br>Balance negative nahi ho sakta!<br>5000</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Name mangling ka peek 🔬 (sirf dikhane ke liye)</h3>
+    <pre class="src">class Demo:
+    def __init__(self):
+        self.__secret = "hidden"
+
+d = Demo()
+print(d._Demo__secret)   # mangled naam se mil gaya</pre>
+    <div class="out">hidden</div>
+    <div class="warn">⚠️ Ye backdoor hai — isliye Python ka private 100% security nahi, <b>galti se chhedna rokne</b> ka system hai. Intentionally mangled naam use karna = apne hi code se gaddari 😄</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Encapsulation kya hai?</td><td>Data + methods ko bandh kar data ko direct access se bachana — sirf controlled methods se access</td></tr>
+      <tr><td>2</td><td>_single underscore ka matlab?</td><td>Convention: "internal use" — Python technically block nahi karta</td></tr>
+      <tr><td>3</td><td>__double underscore ka matlab?</td><td>Private — class ke bahar se access pe AttributeError</td></tr>
+      <tr><td>4</td><td>Getter kya karta hai?</td><td>Private value ko padhne ka controlled door</td></tr>
+      <tr><td>5</td><td>Setter kahan best hai?</td><td>Validation ke liye — galat value ko andar jaane se pehle rokna</td></tr>
+      <tr><td>6</td><td>@property kyun use karein?</td><td>Taaki getter/setter attribute ki tarah simple lagein — <code>acc.balance</code>, brackets nahi</td></tr>
+      <tr><td>7</td><td>Name mangling kya hai?</td><td>Python <code>__name</code> ko <code>_ClassName__name</code> bana deta hai isliye bahar se nahi milta</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:48%">Code</th><th>Answer</th></tr>
+      <tr><td><code>acc = BankAccount("X", 100)</code> (public) → <code>acc.balance = 500</code> → <code>print(acc.balance)</code></td><td><code>500</code> — koi rok nahi, public hai</td></tr>
+      <tr><td>Private <code>__balance</code> wale acc pe <code>print(acc.__balance)</code></td><td><b>AttributeError</b> — private hai</td></tr>
+      <tr><td>Demo 5 wala account → <code>acc.balance = -50</code> → <code>print(acc.balance)</code></td><td><code>Balance negative nahi ho sakta!</code> phir purani value — <code>5000</code></td></tr>
+      <tr><td><code>print(acc._Student__marks)</code> (Student mein __marks = 92 rakha ho)</td><td><code>92</code> — name mangling ka backdoor</td></tr>
+      <tr><td>Setter wala: <code>acc.balance = 3000</code> → <code>print(acc.balance)</code></td><td><code>3000</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:48%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>print(acc.balance())</code> (jab <code>balance</code> @property hai)</td><td><b>TypeError: 'int' object is not callable</b> — property ke saath brackets nahi lagte: <code>acc.balance</code></td></tr>
+      <tr><td>Setter ke liye sirf <code>balance.setter</code> likha, getter <code>@property</code> nahi lagayi</td><td>Getter pehle chahiye — <code>@property</code> wala <code>balance</code> define karo, tabhi <code>@balance.setter</code> chalega</td></tr>
+      <tr><td><code>acc.__balance = 0</code> bahar se likha, phir khush ho gaya ki balance zero ho gaya</td><td>Kuch nahi hua! Naya public attribute ban gaya — asli private <code>_BankAccount__balance</code> waisa ka waisa. Getter se check karo</td></tr>
+      <tr><td>Method mein <code>balance = value</code> likha (bina self ke) setter ke andar</td><td>Local variable ban gaya, attribute nahi badla. Fix: <code>self.__balance = value</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 20 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is encapsulation?</td><td>Binding data and methods together and restricting direct access to data; access is given only through controlled methods.</td></tr>
+      <tr><td>2</td><td>Difference between _protected and __private?</td><td><code>_x</code> is only a convention ("internal use") and technically accessible; <code>__x</code> is private — outside access raises AttributeError due to name mangling.</td></tr>
+      <tr><td>3</td><td>What is a getter/setter?</td><td>Getter reads a private value; setter updates it after validation.</td></tr>
+      <tr><td>4</td><td>What is @property?</td><td>A decorator that lets a getter be used like an attribute; @name.setter defines the setter for the same name.</td></tr>
+      <tr><td>5</td><td>Why keep balance private?</td><td>So no outside code can set it to any invalid value directly — changes happen only through validated methods.</td></tr>
+      <tr><td>6</td><td>What is name mangling?</td><td>Python converts <code>__name</code> internally to <code>_ClassName__name</code>, so the original name is not accessible outside the class.</td></tr>
+      <tr><td>7</td><td>Does Python private mean real security?</td><td>No — it prevents accidental access/modification; the mangled name can still be reached (but that's against the design).</td></tr>
+      <tr><td>8</td><td>How do you read a property?</td><td>Like an attribute, without brackets: <code>print(acc.balance)</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: Student with private marks + grade logic
+class Student:
+    def __init__(self, name, marks):
+        self.name = name
+        self.__marks = marks
+
+    def get_marks(self):
+        return self.__marks
+
+    def set_marks(self, marks):
+        if 0 &lt;= marks &lt;= 100:
+            self.__marks = marks
+            print("Marks updated")
+        else:
+            print("Marks 0 se 100 ke beech hone chahiye!")
+
+s = Student("Rahul", 85)
+print(s.get_marks())        # 85
+s.set_marks(95)
+print(s.get_marks())        # 95
+s.set_marks(150)            # Marks 0 se 100 ke beech hone chahiye!
+
+# Q2: PIN protected ATM
+class ATM:
+    def __init__(self, pin, balance):
+        self.__pin = pin
+        self.__balance = balance
+
+    def check_pin(self, pin):
+        return self.__pin == pin
+
+    def withdraw(self, pin, amount):
+        if not self.check_pin(pin):
+            print("Galat PIN!")
+        elif amount > self.__balance:
+            print("Kam paise hai!")
+        else:
+            self.__balance = self.__balance - amount
+            print("Withdrawn:", amount, "- Balance:", self.__balance)
+
+a = ATM(1234, 5000)
+a.withdraw(1111, 1000)    # Galat PIN!
+a.withdraw(1234, 6000)    # Kam paise hai!
+a.withdraw(1234, 1000)    # Withdrawn: 1000 - Balance: 4000
+
+# Q3: @property with age validation
+class Patient:
+    def __init__(self, name, age):
+        self.name = name
+        self.__age = age
+
+    @property
+    def age(self):
+        return self.__age
+
+    @age.setter
+    def age(self, value):
+        if 0 &lt; value &lt; 120:
+            self.__age = value
+        else:
+            print("Age valid nahi hai!")
+
+p = Patient("Amit", 30)
+print(p.age)          # 30
+p.age = 35
+print(p.age)          # 35
+p.age = 500           # Age valid nahi hai!
+print(p.age)          # 35</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek <b>BankAccount</b> class banao: private <code>__balance</code>, methods <code>deposit()</code> (sirf positive), <code>withdraw()</code> (balance check bhi), aur <code>get_balance()</code>.</li>
+      <li>Ek <b>Student</b> class: private <code>__marks</code>, setter sirf 0–100 accept kare, getter marks return kare. Setter se galat value daal ke dikhao.</li>
+      <li>Ek <b>Password</b> class banao: private <code>__pwd</code> — getter password na dikhaye, sirf <code>"*"</code> dikhaye (jaise screen pe aata hai).</li>
+      <li><code>@property</code> se <b>Temperature</b> class: private <code>__celsius</code>, property <code>fahrenheit</code> (getter jo convert karke de — setter jo celsius set kare).</li>
+      <li><b>Bonus:</b> Demo 6 wala name mangling try karo — private attribute ko mangled naam se padho aur output likh ke aao. Aur likho: "kya ye achhi practice hai? kyun nahi?"</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. BankAccount
+class BankAccount:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.__balance = balance
+
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance = self.__balance + amount
+            print("Deposited:", amount)
+        else:
+            print("Invalid amount!")
+
+    def withdraw(self, amount):
+        if amount > self.__balance:
+            print("Kam paise hai!")
+        elif amount &lt;= 0:
+            print("Invalid amount!")
+        else:
+            self.__balance = self.__balance - amount
+            print("Withdrawn:", amount)
+
+    def get_balance(self):
+        return self.__balance
+
+acc = BankAccount("Rahul", 1000)
+acc.deposit(500)          # Deposited: 500
+acc.withdraw(300)         # Withdrawn: 300
+print(acc.get_balance())  # 1200
+
+# 2. Student marks setter
+class Student:
+    def __init__(self, name, marks):
+        self.name = name
+        self.__marks = marks
+
+    def get_marks(self):
+        return self.__marks
+
+    def set_marks(self, marks):
+        if 0 &lt;= marks &lt;= 100:
+            self.__marks = marks
+            print("Updated:", marks)
+        else:
+            print("0 se 100 hi likho!")
+
+s = Student("Priya", 80)
+s.set_marks(90)     # Updated: 90
+s.set_marks(120)    # 0 se 100 hi likho!
+print(s.get_marks())    # 90
+
+# 3. Password masked
+class Password:
+    def __init__(self, pwd):
+        self.__pwd = pwd
+
+    def get_password(self):
+        return "*" * len(self.__pwd)
+
+p = Password("secret123")
+print(p.get_password())    # **********
+
+# 4. Temperature property
+class Temperature:
+    def __init__(self, celsius):
+        self.__celsius = celsius
+
+    @property
+    def fahrenheit(self):
+        return self.__celsius * 9/5 + 32
+
+    @fahrenheit.setter
+    def fahrenheit(self, f):
+        self.__celsius = (f - 32) * 5/9
+
+t = Temperature(100)
+print(t.fahrenheit)     # 212.0
+t.fahrenheit = 32
+print(t.fahrenheit)     # 32.0
+
+# 5. Bonus: d._Demo__secret -> "hidden"; achhi practice NAHI
+# kyunki private ka maqsad hi access rokna hai.</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Public data wali robbery demo</span></label>
+    <label><input type="checkbox" data-id="c2"><span>ATM / vault analogy</span></label>
+    <label><input type="checkbox" data-id="c3"><span>_protected convention</span></label>
+    <label><input type="checkbox" data-id="c4"><span>__private + AttributeError</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Getters/Setters with validation</span></label>
+    <label><input type="checkbox" data-id="c6"><span>@property getter + setter</span></label>
+    <label><input type="checkbox" data-id="c7"><span>Name mangling peek</span></label>
+    <label><input type="checkbox" data-id="c8"><span>Access levels table</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Predict the Output practice</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Student Test</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Pehle hamesha robbery demo karo (public balance zero karna) — problem dikhegi tabhi solution ki value samajh aayegi.</div>
+  <div class="tip"><b>2.</b> _ aur __ ka farq chhota lagta hai — board pe bade letters mein likhwa do: ek line = notice board, do line = tala.</div>
+  <div class="tip"><b>3.</b> @property ka "magic moment" zaroor dikhao: <code>acc.balance</code> likh ke bolna — "brackets kahan gaye?" — tab samjhega ki andar method chal raha hai.</div>
+  <div class="tip"><b>4.</b> Name mangling ko sirf "yeh hai aisa" ke level pe rakho — shuru mein deep mat jao, confusion badhta hai.</div>
+  <div class="tip"><b>5.</b> Kal ka Day 21 inheritance hai — bolo: "aaj data ko bachana seekha, kal classes apne baap se kya-kya virasat mein leti hain dekhenge."</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day19.html"><span class="dir">← PREV</span>Day 19: Instance vs Class Attributes &amp; Method Types</a>
+    <a href="day21.html"><span class="dir">NEXT →</span>Day 21: Inheritance</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 20 of 45 • Vault ab band hai — sirf ATM se milega 🔐🏦</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d20-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

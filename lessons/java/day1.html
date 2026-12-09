@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 1 — Java Introduction, JVM/JDK/JRE aur Setup | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day1.html">Day 1</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 1 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 1</div>
+    <h1>Java Introduction, JVM/JDK/JRE aur Setup ☕</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20–30 min</span>
+      <span class="chip">🧑‍🎓 Beginner (zero se)</span>
+      <span class="chip">🎯 Pehla Java program compile + run</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Java kya hai? History + real-world use</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>JVM vs JRE vs JDK — layered picture</td><td>Board diagram</td></tr>
+    <tr><td>25–45 min</td><td>JDK Setup + Environment check (<code>java -version</code>, <code>javac -version</code>)</td><td>Live setup</td></tr>
+    <tr><td>45–60 min</td><td>Pehla program: <code>HelloJava.java</code> — line by line anatomy</td><td>Live coding</td></tr>
+    <tr><td>60–75 min</td><td>Compile + Run cycle: <code>javac</code> → <code>.class</code> → <code>java</code></td><td>Live demo</td></tr>
+    <tr><td>75–85 min</td><td>Common first-day errors + fix karwana</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+  <div class="card">
+    <h3>Step 1: Java kya hai aur kyu itna famous hai? ☕</h3>
+    <div class="speak">"Java ek programming language hai jo 1995 mein bani thi — lekin aaj bhi banks, Android apps, bade company ke backend systems sab Java pe chalte hain. Kyu? Kyunki ek baar Java mein program likh do, wo <b>kisi bhi machine</b> pe chal sakta hai. Isko kehte hain <b>Write Once, Run Anywhere</b>."</div>
+    <p><b>Chai wala connection do:</b> Java naam coffee se aaya hai — Java island ke coffee se. Isliye logo mein cup of coffee hai, aur programs ki file extension bhi <code>.java</code> — "coffee beans" ki tarah.</p>
+    <p>👉 Students se poocho: "Tumhare phone mein jo games hote hain, banking apps — unke peeche kaunsi language ho sakti hai?" Java ko real-world se jodo, warna lagta hai ki ye sirf exam subject hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: JVM vs JRE vs JDK — Factory Analogy 🏭</h3>
+    <div class="speak">"Socho ek <b>biscuit factory</b> hai. <b>JDK</b> poori factory hai — machine bhi hai, workers bhi, packaging bhi — matlab sab kuch jo banana (develop) karne ke liye chahiye. <b>JRE</b> sirf <b>showroom</b> hai — jahan ban chhe biscuit khaaye jaate hain (sirf run karne ke liye). Aur <b>JVM</b> hai <b>asli machine</b> andar — jo dough ko biscuit mein badalti hai, matlab code ko chalati hai."</div>
+    <ul>
+      <li><b>JVM (Java Virtual Machine):</b> bytecode ko execute karta hai. Ye "virtual machine" hai — real hardware pe baithi ek software machine.</li>
+      <li><b>JRE (Java Runtime Environment):</b> JVM + libraries. Jo user sirf program <b>run</b> karna chahta hai, uske liye kaafi hai.</li>
+      <li><b>JDK (Java Development Kit):</b> JRE + development tools (<code>javac</code> compiler, debugger, etc.). Jo <b>program likhna</b> chahta hai uske liye zaroori.</li>
+    </ul>
+    <p><b>Yaad rakhne ka formula:</b> JDK ⊃ JRE ⊃ JVM. Developer ko JDK chahiye, user ko sirf JRE.</p>
+    <div class="tip">💡 Board pe teen concentric boxes banao — sabse andar JVM, uske bahar JRE, sabse bahar JDK. Ek hi picture teeno clear ho jayenge.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Bytecode aur "Write Once, Run Anywhere" — Translator Analogy 🌍</h3>
+    <div class="speak">"Socho tum Hindi mein speech likhte ho, aur duniya ke har country mein dena hai. Ek smart idea: speech ko pehle ek <b>universal language</b> mein translate kar do — bytecode. Phir har country mein ek local interpreter (JVM) baitha hai jo us universal language ko wahan ki bhasha mein bol dega. Windows ka JVM, Mac ka JVM, Linux ka JVM — sab same bytecode samajhte hain. Isliye program ek baar likho, har jagah chalega."</div>
+    <p><b>Flow board pe likhwao:</b> <code>HelloJava.java</code> → <code>javac</code> (compiler) → <code>HelloJava.class</code> (bytecode) → <code>java</code> (JVM) → Output.</p>
+    <p>👉 C/C++ se compare karo: wahan compiler <b>direct machine code</b> banata hai jo sirf us OS/CPU pe chalta hai. Java mein beech mein ek layer hai — isliye portable.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Setup ⚙️</h3>
+    <ul>
+      <li><b>Oracle JDK</b> ya <b>OpenJDK</b> (dono free hain) — latest LTS version install karo (Java 17/21)</li>
+      <li>Editor → <b>VS Code</b> (Extension Pack for Java) ya <b>IntelliJ IDEA Community</b></li>
+      <li>Terminal pe verify: <code>java -version</code> aur <code>javac -version</code> — dono ka output aana chahiye</li>
+    </ul>
+    <div class="warn">⚠️ <code>javac</code> nahi milta lekin <code>java</code> milta hai — matlab sirf JRE installed hai. JDK install karwao aur PATH check karwao. Windows pe "Add to PATH" option miss hota hai sabse zyada.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Pehla Program — Anatomy line by line 🔍</h3>
+    <pre class="src">public class HelloJava {
+    public static void main(String[] args) {
+        System.out.println("Hello, Java!");
+    }
+}</pre>
+    <div class="speak">"Ye lines abhi magic lagti hain — theek hai. Aaj sirf teen cheezein yaad karo: <b>class</b> ek dabba hai jisme code rehta hai, <b>main</b> wo darwaza hai jahan se program start hota hai, aur <code>System.out.println</code> wo speaker hai jo screen pe bolta hai. Baaki details aane wale dinon mein khulenge."</div>
+    <ul>
+      <li>File ka naam <b>exactly class ke naam</b> jaisa hona chahiye: <code>HelloJava.java</code> — capital H, capital J</li>
+      <li>Har statement <b>semicolon</b> <code>;</code> se khatam hota hai — bhoolna sabse common mistake hai</li>
+      <li>Code <code>{ }</code> curly braces ke andar rehta hai — ek block khul toh band bhi hona chahiye</li>
+    </ul>
+    <div class="warn">⚠️ Agar file ka naam <code>hellojava.java</code> rakha aur class <code>HelloJava</code> hai — compile hi nahi hoga. File name = public class name. Ye rule pehle din se pakka karwao.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Compile + Run — Do-Step Process 🚶‍♂️🚶‍♂️</h3>
+    <div class="speak">"Python mein ek step tha — likho aur chalao. Java mein <b>do step</b> hain, aur ye samajhna aaj ka sabse bada kaam hai. Pehle <b>compiler</b> tumhare code ki spelling aur grammar check karta hai — jaise exam se pehle teacher answer sheet check karti hai. Sab theek hai toh wo <code>.class</code> file (bytecode) banata hai. Phir <b>JVM</b> usko chalata hai. Matlab: pehle proof, phir performance."</div>
+    <p>👉 Compiler error dikhaye toh program <b>chalega hi nahi</b> — ye strictness baad mein student ki dost banegi, kyunki galtiyan pehle hi pakdi jaati hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: First Error Moment — dar mat, padho 🧯</h3>
+    <p>Jaani bhaani se error karwao aur fix karwao — pehle din errors ka darr todna zaroori hai:</p>
+    <table>
+      <tr><th>Error</th><th>Reason</th><th>Fix</th></tr>
+      <tr><td><code>';' expected</code></td><td>Semicolon missing</td><td>Line ke end pe <code>;</code> lagao</td></tr>
+      <tr><td><code>class HelloJava is public, should be declared in a file named HelloJava.java</code></td><td>File name mismatch</td><td>File rename karo class name se match</td></tr>
+      <tr><td><code>cannot find symbol: class hellojava</code></td><td>Case mismatch — <code>java hellojava</code> chalaya</td><td>Exact class name use karo: <code>java HelloJava</code></td></tr>
+      <tr><td><code>'javac' is not recognized</code></td><td>JDK installed nahi ya PATH issue</td><td>JDK install + PATH set</td></tr>
+    </table>
+    <div class="tip">🍬 <b>Teaching trick:</b> Har error message ko ek dost ki chitthi ki tarah padhwao — "compiler tumhe bata raha hai kya problem hai aur kis line pe." Error message padhna seekhna = aadha debugging seekhna.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 8: Java ki khaas baatein — Features 🌟</h3>
+    <div class="speak">"Java itne saalon se top pe kyu hai? Kyunki uske paas kuch aise qualities hain jo companies ko pasand aati hain. Inko board pe point form mein likhwa lo — exam aur interview dono ke liye kaam aayengi."</div>
+    <ul>
+      <li><b>Platform Independent:</b> Ek baar likho, har jagah chalao (bytecode + JVM ka kaamaal)</li>
+      <li><b>Object Oriented:</b> Sab kuch objects ke around organize hota hai — real duniya ki tarah cheezein model karta hai (Day 9 se detail mein)</li>
+      <li><b>Simple:</b> C++ jaisi powerful hai lekin pointer arithmetic aur multiple inheritance jaise complicated parts hataye hain</li>
+      <li><b>Secure:</b> JVM ke andar program chalta hai — direct system access se pehle checking hoti hai</li>
+      <li><b>Robust:</b> Strong memory management aur exception handling — program crash hone se pehle problems pakdi jaati hain</li>
+      <li><b>Multithreaded:</b> Ek program ke andar kai kaam ek saath ho sakte hain (Day 22 mein detail)</li>
+    </ul>
+    <div class="tip">🍬 <b>Memory trick:</b> "POSSUR" — Platform independent, Object oriented, Simple, Secure, Robust, Multithreaded. Ya kuch nahi yaad hota toh kam se kam pehle teen toh bolne hi bolenge.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Java:</b> A high-level, object-oriented, platform-independent programming language.</li>
+      <li><b>JDK (Java Development Kit):</b> The complete kit for developing Java programs — contains compiler, tools aur JRE.</li>
+      <li><b>JRE (Java Runtime Environment):</b> The environment required to <i>run</i> Java programs — JVM + core libraries.</li>
+      <li><b>JVM (Java Virtual Machine):</b> The engine that executes Java bytecode on any machine.</li>
+      <li><b>Bytecode:</b> The intermediate code generated by the compiler (<code>.class</code> file), which the JVM understands.</li>
+      <li><b>Compiler (<code>javac</code>):</b> A program that converts source code (<code>.java</code>) into bytecode (<code>.class</code>).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. JDK vs JRE vs JVM Table</h3>
+    <table>
+      <tr><th>Term</th><th>Full Form</th><th>Kiske liye</th><th>Contains</th></tr>
+      <tr><td><b>JDK</b></td><td>Java Development Kit</td><td>Developers (code likhne wale)</td><td>JRE + compiler + dev tools</td></tr>
+      <tr><td><b>JRE</b></td><td>Java Runtime Environment</td><td>Users (sirf run karne wale)</td><td>JVM + libraries</td></tr>
+      <tr><td><b>JVM</b></td><td>Java Virtual Machine</td><td>Execution engine</td><td>Bytecode interpreter + memory manager</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Program Execution Flow (diagram in text)</h3>
+    <pre class="src">HelloJava.java  --javac--&gt;  HelloJava.class  --java (JVM)--&gt;  Output
+   (source)                   (bytecode)              (run)</pre>
+    <p>✅ <b>Write Once, Run Anywhere:</b> ek hi <code>.class</code> file Windows, Mac, Linux — har OS ke JVM pe chalegi.</p>
+  </div>
+
+  <div class="card">
+    <h3>D. Java Program Skeleton (yaad karwao)</h3>
+    <pre class="src">public class ClassName {
+    public static void main(String[] args) {
+        // statements here, har line ; se khatam
+    }
+}</pre>
+    <ul>
+      <li>File name = public class name (exact, case-sensitive)</li>
+      <li>Har statement <code>;</code> se end hota hai</li>
+      <li>Block <code>{ }</code> mein rehta hai — open aur close match</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>E. First Day Command Sheet</h3>
+    <table>
+      <tr><th>Command</th><th>Kya karta hai</th></tr>
+      <tr><td><code>java -version</code></td><td>Installed Java runtime ka version dikhata hai</td></tr>
+      <tr><td><code>javac -version</code></td><td>Compiler ka version dikhata hai (JDK proof)</td></tr>
+      <tr><td><code>javac Hello.java</code></td><td>Source code ko bytecode mein compile karta hai</td></tr>
+      <tr><td><code>java Hello</code></td><td>JVM se class run karwata hai (no .class suffix)</td></tr>
+      <tr><td><code>dir</code> / <code>ls</code></td><td>Folder ki files dikhata hai — <code>.class</code> file verify karne ke liye</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+  <div class="card"><h3>Demo 1 – Setup Verification</h3>
+    <pre class="src">java -version
+javac -version</pre>
+    <div class="out">java version "21.0.2" 2024-01-16 LTS<br>javac 21.0.2</div>
+    <p>👉 Dono commands chalni chahiye. Agar <code>javac</code> fail ho toh JDK nahi hai — sirf JRE hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Pehla Program (HelloJava.java)</h3>
+    <pre class="src">public class HelloJava {
+    public static void main(String[] args) {
+        System.out.println("Hello, Java!");
+        System.out.println("Main Java seekh raha hoon.");
+    }
+}</pre>
+    <div class="out">Hello, Java!<br>Main Java seekh raha hoon.</div>
+    <p><b>Explain karo:</b> <code>println</code> print karke <b>new line</b> deta hai. <code>print</code> hota toh same line pe likhta.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Compile aur Run (do-step process)</h3>
+    <pre class="src">javac HelloJava.java
+java HelloJava</pre>
+    <div class="out">(pehli command ke baad koi output nahi — bas HelloJava.class ban jaati hai)<br>Hello, Java!<br>Main Java seekh raha hoon.</div>
+    <p>👉 <code>javac</code> ke baad folder mein <code>HelloJava.class</code> file dikhao — bytecode ka proof. Run karte waqt <code>.class</code> likhna <b>mat</b> — sirf class ka naam.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – print vs println</h3>
+    <pre class="src">public class PrintDemo {
+    public static void main(String[] args) {
+        System.out.print("Java");
+        System.out.print("Rocks");
+        System.out.println("");
+        System.out.println("Done!");
+    }
+}</pre>
+    <div class="out">JavaRocks<br>Done!</div>
+    <p>👉 <code>print</code> same line pe chipakta hai, <code>println</code> ke baad cursor nayi line pe jata hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Jaan boojh ke Errors (fix karwao)</h3>
+    <pre class="src">public class ErrorDemo {
+    public static void main(String[] args) {
+        System.out.println("Missing semicolon")   // ❌ ';' expected
+    }
+}</pre>
+    <div class="out">ErrorDemo.java:3: error: ';' expected<br>        System.out.println("Missing semicolon")<br>                                               ^<br>1 error</div>
+    <p>👉 Error message ko line by line padhwao: <b>file name : line number : error : detail</b>. Semicolon lagao — error gayab. Compiler error pe program kabhi run nahi hota — ye baat repeat karo.</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Comments in Java</h3>
+    <pre class="src">public class Comments {
+    public static void main(String[] args) {
+        // ye single line comment hai — compiler isse ignore karta hai
+        System.out.println("Comment demo");
+
+        /*
+         * ye multi-line comment hai
+         * poori story likh sakte ho
+         */
+        System.out.println("Done");
+    }
+}</pre>
+    <div class="out">Comment demo<br>Done</div>
+    <p>👉 <code>//</code> ek line ke liye, <code>/* */</code> kai lines ke liye. Comment likhne se program ka output kabhi nahi badalta.</p>
+  </div>
+
+  <div class="card"><h3>Demo 7 – Escape Sequences</h3>
+    <pre class="src">public class EscapeDemo {
+    public static void main(String[] args) {
+        System.out.println("Line 1\nLine 2");
+        System.out.println("Tab\tSeparated");
+        System.out.println("Quote ke andar: \"Java\"");
+    }
+}</pre>
+    <div class="out">Line 1<br>Line 2<br>Tab	Separated<br>Quote ke andar: "Java"</div>
+    <p>👉 <code>\n</code> nayi line, <code>\t</code> tab space, <code>\"</code> quote ke andar quote. Backslash compiler ko batata hai ki agla character special hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>JVM, JRE aur JDK mein kya relation hai?</td><td>JDK ⊃ JRE ⊃ JVM — JDK sabse bada, usme JRE, usme JVM</td></tr>
+      <tr><td>2</td><td><code>.java</code> aur <code>.class</code> file mein kya difference hai?</td><td><code>.java</code> source code hai (humara likha), <code>.class</code> bytecode hai (compiler ka banaya)</td></tr>
+      <tr><td>3</td><td>Java ko platform-independent kyu kehte hain?</td><td>Bytecode har OS ke JVM pe chal sakta hai — Write Once, Run Anywhere</td></tr>
+      <tr><td>4</td><td>Program kahan se start hota hai?</td><td><code>main</code> method se — <code>public static void main(String[] args)</code></td></tr>
+      <tr><td>5</td><td>File ka naam kya hona chahiye?</td><td>Public class ke naam ke exactly barabar — case bhi same</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>System.out.print("A"); System.out.println("B");</code></td><td><code>AB</code> (same line pe)</td></tr>
+      <tr><td><code>System.out.println("5 + 3");</code></td><td><code>5 + 3</code> — quotes ke andar ka text waisa ka waisa print hota hai</td></tr>
+      <tr><td><code>javac Hello.java</code> ke baad kaunsi file banti hai?</td><td><code>Hello.class</code></td></tr>
+      <tr><td><code>java Hello.class</code> — kya hoga?</td><td>Error — run karte waqt sirf class ka naam likhte hain, <code>.class</code> nahi</td></tr>
+      <tr><td><code>System.Out.println("Hi");</code> — kya hoga?</td><td>Error — <code>out</code> small letter mein hai, Java case-sensitive hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>System.out.println("Hello')</code></td><td>Opening quote double <code>"</code> hai, closing single <code>'</code> — dono same hone chahiye</td></tr>
+      <tr><td>Class <code>MyApp</code>, file <code>myapp.java</code></td><td>File name class name se match nahi — rename karo <code>MyApp.java</code></td></tr>
+      <tr><td><code>system.out.println("Hi");</code></td><td><code>System</code> capital S — Java case-sensitive hai</td></tr>
+      <tr><td><code>public static void main(String args)</code></td><td><code>args</code> ek array hai — <code>String[] args</code> likhna padega</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is Java?</td><td>Java is a high-level, object-oriented, platform-independent programming language developed by James Gosling at Sun Microsystems in 1995.</td></tr>
+      <tr><td>2</td><td>What is the JVM?</td><td>The Java Virtual Machine — an engine that executes Java bytecode; it makes Java platform-independent.</td></tr>
+      <tr><td>3</td><td>Difference between JDK and JRE?</td><td>JDK is for developing Java programs (includes compiler and tools); JRE is only for running them. JDK contains JRE.</td></tr>
+      <tr><td>4</td><td>What is bytecode?</td><td>The intermediate code in a <code>.class</code> file, generated by the compiler, which the JVM can execute on any platform.</td></tr>
+      <tr><td>5</td><td>What does WORA mean?</td><td>Write Once, Run Anywhere — compiled Java code runs on any machine that has a JVM.</td></tr>
+      <tr><td>6</td><td>Compile aur run ke commands kya hain?</td><td><code>javac FileName.java</code> (compile) → <code>java ClassName</code> (run).</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">// Q1: Apna naam aur city print karo
+public class MyInfo {
+    public static void main(String[] args) {
+        System.out.println("Name: Rahul");
+        System.out.println("City: Pune");
+    }
+}
+
+// Q2: Do alag lines mein print, ek hi statement mein nahi
+public class TwoLines {
+    public static void main(String[] args) {
+        System.out.println("Learning Java");
+        System.out.println("Day 1 complete!");
+    }
+}
+
+// Q3: print() se dono words ek line pe
+public class OneLine {
+    public static void main(String[] args) {
+        System.out.print("Java ");
+        System.out.print("is fun");
+    }
+}
+
+// Q4: Error fix karke output nikaalo
+// Buggy:  System.out.println("Hello)
+// Fixed:
+public class Fixed {
+    public static void main(String[] args) {
+        System.out.println("Hello");
+    }
+}</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li><code>java -version</code> aur <code>javac -version</code> ka screenshot leke apne notes mein save karo.</li>
+      <li>Ek program likho jo apna <b>poora naam, class aur school</b> teen alag lines mein print kare.</li>
+      <li>Ek program likho jo <code>print()</code> use karke ek hi line pe "I am learning Java" print kare (words alag-alag statements mein).</li>
+      <li>Jaani bhaani se <b>teen alag compile errors</b> generate karo (semicolon missing, quote missing, file name mismatch) aur har ek ka error message apni notebook mein likho.</li>
+      <li>Board wale execution flow diagram ko apni notebook mein banao: <code>.java</code> → <code>javac</code> → <code>.class</code> → JVM → Output.</li>
+      <li><b>Bonus:</b> Pata karo ki tumhare system pe kaunsa Java version installed hai aur wo LTS (Long Term Support) version hai ya nahi — kal class mein batao.</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>JDK install kiya aur <code>java -version</code> / <code>javac -version</code> verify kiye</span></label>
+    <label><input type="checkbox" data-id="c2"><span>JVM vs JRE vs JDK ka difference bina dekhe bata sakte hain</span></label>
+    <label><input type="checkbox" data-id="c3"><span><code>HelloJava.java</code> likha aur compile + run kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Compile aur run ka 2-step flow samjha (javac → .class → java)</span></label>
+    <label><input type="checkbox" data-id="c5"><span>print vs println ka difference demo karke dikhaya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Kam se kam 2 compile errors jaan boojh ke banaye aur fix kiye</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> JVM/JDK/JRE ko kabhi sirf definition se mat padhao — factory analogy + concentric boxes diagram dono karo. Ye Day 1 ka sabse confusing topic hai, aur interview mein sabse pehla question bhi.</div>
+  <div class="tip"><b>2.</b> Pehla program student se <b>type</b> karwao, copy-paste se nahi — class name, semicolon, braces ka muscle memory pehle din se banti hai.</div>
+  <div class="tip"><b>3.</b> Error message padhna sikhao pehle din hi — "file:line: error: detail" ka pattern samajh gaya toh aage ka safar aasan hai.</div>
+  <div class="tip"><b>4.</b> File name = class name rule turant test karo: galat naam ka file banwa ke error dikhao, phir rename karke fix karwao.</div>
+  <div class="tip"><b>5.</b> Java ka "do-step" process Python se compare karke batao — students jo Python seekh chuke hain wo compile step ki value samajh jayenge (errors pehle hi pakde jaate hain).</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a class="disabled" href="day1.html"><span class="dir">← PREV</span>Course start</a>
+    <a href="day2.html"><span class="dir">NEXT →</span>Day 2: Variables, Data Types aur Type Casting</a>
+  </div>
+
+  <footer>☕ PyHero • Day 1 of 30 • Kal "Java Day 2" bolna 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d1-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 88 — Virtual Environments, pip-tools aur Dependency Management | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day88.html">Day 88</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 88 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 88</div>
+    <h1>Virtual Environments, pip-tools aur Dependency Management</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Advanced (Phase 17 — Capstone &amp; Career)</span>
+      <span class="chip">🎯 venv + requirements + locked dependencies</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Problem statement: ek machine, do projects, alag-alag versions</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td><code>venv</code> — banana, activate karna, deactivate karna</td><td>Live setup</td></tr>
+    <tr><td>25–40 min</td><td><code>pip freeze</code> aur <code>requirements.txt</code> — sharing ka tarika</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>Version specifiers — <code>==</code>, <code>&gt;=</code>, <code>~=</code> aur pinning ka logic</td><td>Board + Code</td></tr>
+    <tr><td>55–70 min</td><td>pip-tools — <code>pip-compile</code> aur <code>pip-sync</code> (locked dependencies)</td><td>Live coding</td></tr>
+    <tr><td>70–80 min</td><td>Dependency conflict — resolve karne ka systematic tarika</td><td>Discussion + Demo</td></tr>
+    <tr><td>80–90 min</td><td>Student practice + Recap + Homework</td><td>Student practice</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Problem — Do Projects, Ek Machine 🥊</h3>
+    <div class="speak">"Socho tumhare ghar ke fridge mein sab kuch ek saath rakhna hai — dahi, achaar, cake batter, machhli. Sab mix ho jayega na? Python ki global site-packages bilkul aisa fridge hai. Project A ko <code>requests==2.25</code> chahiye, Project B ko <code>requests==2.31</code> — ek hi jagah do versions nahi reh sakte. Isi dard ka solution hai <b>virtual environment</b>: har project ka apna alag, saaf fridge."</div>
+    <p>👉 Yaad rakho: venv <b>Python ka naya version install nahi karta</b> — wahi Python ka ek private, alag-thali wala setup banata hai jiska apna pip, apne packages hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: venv Lifecycle — Hotel Kitchen ka Section 🏨</h3>
+    <div class="speak">"Hotel kitchen mein veg section, non-veg section, bakery section alag hote hain — knives alag, boards alag, taaki cross-contamination na ho. <code>python -m venv .venv</code> ek naya section banata hai. <code>source .venv/bin/activate</code> matlab 'ab main is section mein kaam kar raha hoon'. <code>deactivate</code> matlab section chhod diya. Section badalne se kisi ka samaan doosre mein ganda nahi hota."</div>
+    <ul>
+      <li>Banana: <code>python -m venv .venv</code> — project folder ke andar, naam hamesha <code>.venv</code> (dot = hidden convention)</li>
+      <li>Activate: Mac/Linux <code>source .venv/bin/activate</code> · Windows <code>.venv\Scripts\activate</code></li>
+      <li>Check: prompt ke aage <code>(.venv)</code> dikhna chahiye — ye hi proof hai ki andar ho</li>
+      <li>Deactivate: bas <code>deactivate</code> likho</li>
+    </ul>
+    <div class="warn">⚠️ <code>.venv</code> folder <b>kabhi git pe push mat karo</b> — wo machine-specific hai aur size mein bada hota hai. Git mein sirf <code>requirements.txt</code> jaata hai; doosra banda apna venv khud banayega. (Day 86 ki .gitignore yaad karo.)</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: pip freeze — Fridge ki Chitthi 🧾</h3>
+    <div class="speak">"Tumhare venv mein jo bhi installed hai, <code>pip freeze</code> uski poori list deta hai — exact versions ke saath. Is list ko <code>requirements.txt</code> mein daal do, toh koi bhi banda (ya server, ya tumhara kal ka laptop) same environment 2 commands mein bana lega: venv banao, phir <code>pip install -r requirements.txt</code>. Reproducibility — ye word interview mein bologe toh marka lag jaata hai."</div>
+    <p>👉 <code>pip list</code> vs <code>pip freeze</code> ka difference batao: list pretty hai, freeze machine-readable — doosre tools isko padh sakte hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Version Specifiers — Kitna Loose, Kitna Tight 🔒</h3>
+    <div class="speak">"Recipe mein 'namak swaad anusar' likha ho toh har koi alag daalega. <code>requests</code> likh do bina version ke — pip sabse nayi lega, aur 6 mahine baad wo nayi version tumhara code tod sakti hai. Isliye specifiers sikho: <code>==</code> matlab 'yehi chahiye, ekdum yehi', <code>&gt;=</code> matlab 'kam se kam itna', aur <code>~=</code> matlab 'is version ke aas-paas rehna' — <code>~=2.31.0</code> matlab 2.31.x chalega, 2.32 nahi."</div>
+    <div class="tip">🍬 Rule of thumb: <b>libraries</b> banate ho toh loose specifiers (<code>&gt;=</code>) rakho taaki users ke saath compatible raho. <b>Applications</b> deploy karte ho toh tight pinning (<code>==</code>) rakho taaki kal ka build aaj jaisa hi ho. Ye library-vs-app ka farq hi poora dependency management ka philosophy hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: pip-tools — Shopping List with Locked Brands 🛒</h3>
+    <div class="speak">"requirements.txt mein tum likhte ho 'aata chahiye' — lekin kaunsa brand, kaunsi expiry? <code>pip-compile</code> ye kaam karta hai: tum <code>requirements.in</code> mein apni <b>direct</b> wishes likho (sirf jo tumne maanga), aur wo poori <b>transitive</b> list bana deta hai — har package, har dependency, exact version ke saath, aur comment mein ye bhi ki wo kis wajah se aaya. Do files ka system: <code>.in</code> = tumhari marzi, <code>.txt</code> = locked reality."</div>
+    <ol>
+      <li><code>requirements.in</code> likho — sirf direct dependencies</li>
+      <li><code>pip-compile requirements.in</code> → <code>requirements.txt</code> generate hoti hai (locked)</li>
+      <li><code>pip-sync requirements.txt</code> → venv ko exactly is list se match karo (extra packages hata deta hai)</li>
+      <li>Version badalni hai? <code>.in</code> badlo, phir se compile — history Git mein clean rehti hai</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Conflict — Jab Do Recipes Ek Hi Namak Maangein ⚔️</h3>
+    <div class="speak">"Package A ko <code>pandas&lt;2.0</code> chahiye, Package B ko <code>pandas&gt;=2.0</code>. Pip resolver dono ko satisfy nahi kar sakta — ye <b>dependency conflict</b> hai. Panic nahi: pehle padho kaun maang raha hai, phir options: (1) A ya B ka naya version jo nayi pandas accept kare, (2) ek package hatana, (3) projects alag venvs mein alag karna. Resolution ek <b>decision</b> hai, command nahi."</div>
+    <div class="warn">⚠️ <code>pip install --force-reinstall</code> ya random uninstall-instal se conflict "theek" mat karwana — problem chhup jaati hai, root cause nahi jaata. Padhne wali aadat hi asli skill hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Tools ki Duniya — venv ke Baad ka Map 🗺️</h3>
+    <div class="speak">"venv Python ke andar built-in hai — hamesha available, zero install. Uske aage ke tools ka naam sun lo taaki job interviews mein confuse na ho: <b>pyenv</b> kai Python versions install/manage karta hai, <b>uv</b> naya super-fast package manager hai jo venv + pip + pip-tools sab ek saath karta hai, <b>conda</b> data-science duniya ka apna environment manager hai. Concept sab ka same hai — isolation + reproducibility. Tool badalta hai, soch nahi badalti."</div>
+    <div class="tip">🍬 Interview line: "Main virtual environments use karta hoon aur dependencies ko locked requirements mein maintain karta hoon." — itni si line senior-level discipline dikhati hai.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. venv Lifecycle Diagram</h3>
+    <pre class="src">python -m venv .venv          # banao (ek baar)
+source .venv/bin/activate     # andar jao  → prompt: (.venv)
+pip install requests          # packages SIRF is venv mein
+deactivate                    # bahar aao
+rm -rf .venv                  # poora section udao — project safe hai</pre>
+    <p>👉 Last line ka matlab samjhao: venv disposable hai. Code Git mein hai, requirements.txt mein hai — venv to sirf <b>bartan</b> hai, dobara ban jaata hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>B. Version Specifiers Table</h3>
+    <table>
+      <tr><th>Specifier</th><th>Matlab</th><th>Example</th></tr>
+      <tr><td><code>requests</code></td><td>Koi bhi version (sabse risky)</td><td>install time pe latest</td></tr>
+      <tr><td><code>requests==2.31.0</code></td><td>Exact pin</td><td>applications/deploy ke liye</td></tr>
+      <tr><td><code>requests&gt;=2.28</code></td><td>Kam se kam 2.28</td><td>libraries ke liye</td></tr>
+      <tr><td><code>requests~=2.31.0</code></td><td>2.31.x compatible</td><td>patch updates allowed, minor nahi</td></tr>
+      <tr><td><code>requests!=2.30.0</code></td><td>Ye version chhod do</td><td>jab koi specific version buggy ho</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. pip-tools ka Two-File System</h3>
+    <table>
+      <tr><th>File</th><th>Kya hai</th><th>Kaun banata hai</th></tr>
+      <tr><td><code>requirements.in</code></td><td>Tumhari direct wishes (chhoti, readable)</td><td>Tum (human)</td></tr>
+      <tr><td><code>requirements.txt</code></td><td>Poori locked list — direct + transitive, exact versions</td><td><code>pip-compile</code> (machine)</td></tr>
+    </table>
+    <p>👉 Golden line: <b>"in file edit karo, txt file kabhi haath se mat chhedo."</b></p>
+  </div>
+
+  <div class="card">
+    <h3>D. Dependency Conflict Resolution — 4 Steps</h3>
+    <ol>
+      <li>Error message poora padho — kaunsa package, kaunsa version, kis wajah se</li>
+      <li><code>pip show package</code> / <code>pipdeptree</code> se dependency tree dekho</li>
+      <li>Decide: upgrade? downgrade? package replace? alag venv?</li>
+      <li>Decision ko <code>requirements.in</code> mein fix karo aur phir se compile karo</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>E. Capstone ka Standard Day-1 Setup (kal se yahi use hoga)</h3>
+    <pre class="src">git clone https://github.com/student/capstone.git
+cd capstone
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pytest</pre>
+    <p>👉 Ye 6 commands har professional repo ke README mein hoti hain — "Getting Started" section. Kal capstone mein tum apne README mein yahi likhoge.</p>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein terminal pe chalao:</p>
+
+  <div class="card"><h3>Demo 1 – venv Banao aur Andar Jao</h3>
+    <pre class="src">python -m venv .venv
+source .venv/bin/activate
+which python
+pip list</pre>
+    <div class="out">(.venv) student@laptop pyhero-app % which python
+/Users/student/pyhero-app/.venv/bin/python
+(.venv) student@laptop pyhero-app % pip list
+Package Version
+------- -------
+pip     25.1.1</div>
+    <p>👉 Dekho — <code>which python</code> ab <b>project ke andar</b> ki python dikhata hai. Aur pip list mein sirf pip — bilkul saaf bartan. Global Python ka saara saman yahan nahi hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Install + freeze + Wapas Banana</h3>
+    <pre class="src">pip install requests==2.31.0
+pip freeze &gt; requirements.txt
+cat requirements.txt</pre>
+    <div class="out">certifi==2024.8.30
+charset-normalizer==3.4.0
+idna==3.10
+requests==2.31.0
+urllib3==2.2.3</div>
+    <p>👉 Sirf <code>requests</code> install kiya tha — lekin freeze ne 5 lines di. Kyunki <code>requests</code> ke andar bhi dependencies hain (certifi, idna, urllib3...). Ye <b>transitive dependencies</b> hain — aur yahi cheez pip-tools automate karta hai.</p>
+    <pre class="src"># doosri machine / naya teammate:
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt</pre>
+    <div class="out">Successfully installed certifi-2024.8.30 charset-normalizer-3.4.0 idna-3.10 requests-2.31.0 urllib3-2.2.3</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Kya Tum Sach Mein venv Mein Ho? (Python se poocho)</h3>
+    <pre class="src">import sys
+
+print("Python :", sys.version.split()[0])
+print("Running in venv? :", sys.prefix != sys.base_prefix)
+print("base_prefix :", sys.base_prefix)</pre>
+    <div class="out">Python : 3.14.0
+Running in venv? : False
+base_prefix : /Library/Frameworks/Python.framework/Versions/3.14</div>
+    <p>👉 Ye script global Python pe chalayi — <code>False</code>. Ab venv activate karke wahi script chalao — <code>Running in venv? : True</code>. <code>sys.prefix</code> (abhi kaunsa interpreter) aur <code>sys.base_prefix</code> (asli Python) barabar hote hain toh tum venv ke bahar ho. CI scripts isi trick se check karte hain ki deploy sahi environment mein hua ya nahi.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – pip-compile: Locked List</h3>
+    <pre class="src"># requirements.in
+# requests&gt;=2.28
+# flask&gt;=3.0
+
+pip install pip-tools
+pip-compile requirements.in</pre>
+    <div class="out">#
+# This file is autogenerated by pip-compile
+# To update, run: pip-compile requirements.in
+#
+blinker==1.9.0
+    # via flask
+certifi==2024.8.30
+    # via requests
+charset-normalizer==3.4.0
+    # via requests
+click==8.1.8
+    # via flask
+flask==3.1.0
+    # via -r requirements.in
+idna==3.10
+    # via requests
+itsdangerous==2.2.0
+    # via flask
+jinja2==3.1.5
+    # via flask
+markupsafe==3.0.2
+    # via jinja2
+requests==2.32.3
+    # via -r requirements.in
+urllib3==2.2.3
+    # via requests
+werkzeug==3.1.3
+    # via flask</div>
+    <p>👉 Har line ke neeche wala comment batata hai wo package <b>kis wajah se</b> aaya. <code>via -r requirements.in</code> = tumne direct maanga; baaki sab chain ka result. Ye file Git mein jaati hai, aur review mein dikhta hai ki dependency update se kya-kya affect hua.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Conflict ka Real Chehra</h3>
+    <pre class="src">pip install "requests==2.31.0" "urllib3==1.26.0"</pre>
+    <div class="out">ERROR: Cannot install requests==2.31.0 and urllib3==1.26.0 because these package versions have conflicting dependencies.
+
+The conflict is caused by:
+    The user requested urllib3==1.26.0
+    requests 2.31.0 depends on urllib3&gt;=1.21.1,&lt;3
+
+To fix this you could try to:
+1. loosen the range of package versions you've specified
+2. remove package versions to allow pip to attempt to solve the dependency conflict
+
+ERROR: ResolutionImpossible: a resolution could not be found for the requested set of packages</div>
+    <p>👉 Padho line by line: conflict kaaran neeche likha hai, aur pip khud 2 options de raha hai. Is message se darna nahi, <b>padhna</b> hai — ye error duniya ka sabse helpful error hai. (Yahan actually versions compatible hain, isliye ye teaching example hai; asli conflicts mein wahi structure milta hai.)</p>
+  </div>
+
+  <div class="card">
+    <h3>F. Common Errors aur Unka Fix (students ke top 4)</h3>
+    <table>
+      <tr><th>Error / Symptom</th><th>Wajah</th><th>Fix</th></tr>
+      <tr><td><code>ModuleNotFoundError</code> (installed hone ke baad bhi)</td><td>venv activate nahi hai ya galat interpreter chal raha hai</td><td>Prompt check karo, <code>which python</code> dekho</td></tr>
+      <tr><td><code>pip: command not found</code> (Windows)</td><td>Activate script nahi chala</td><td><code>.venv\Scripts\activate</code> sahi path se chalao</td></tr>
+      <tr><td>Install hua, import nahi hua</td><td>Do alag venvs — install ek mein, run doosre mein</td><td>Ek hi venv discipline rakho</td></tr>
+      <tr><td><code>ResolutionImpossible</code></td><td>Version conflict (Demo 5)</td><td>Error padho, specifiers loosen/re-decide karo</td></tr>
+    </table>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>venv actually kya banata hai?</td><td>Ek alag folder jisme private Python + private pip + apne packages — global site-packages se isolated</td></tr>
+      <tr><td>2</td><td>pip freeze vs pip list?</td><td>Dono installed packages dikhate hain; freeze machine-readable exact-pin format deta hai (requirements ke liye)</td></tr>
+      <tr><td>3</td><td>Transitive dependency kya hai?</td><td>Jo package tumne install kiye uski apni dependencies — requests ke saath aayi urllib3 jaisi</td></tr>
+      <tr><td>4</td><td>~=2.31.0 ka matlab?</td><td>2.31.x — patch updates theek, 2.32 nahi</td></tr>
+      <tr><td>5</td><td>.venv Git pe kyu nahi jaata?</td><td>Machine-specific aur heavy hai; requirements.txt se koi bhi dobara bana sakta hai</td></tr>
+      <tr><td>6</td><td>pip-sync kya karta hai?</td><td>Venv ko exactly requirements.txt se match karta hai — extra packages uninstall kar deta hai</td></tr>
+      <tr><td>7</td><td>Do projects, ek requests ke alag versions — solution?</td><td>Alag-alag venvs — isi liye virtual environments exist karte hain</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Command / Situation</th><th>Answer</th></tr>
+      <tr><td>venv ke bahar <code>pip install requests</code></td><td>Global site-packages mein jaata hai — ye galti hai!</td></tr>
+      <tr><td><code>sys.prefix != sys.base_prefix</code> venv ke andar</td><td><code>True</code></td></tr>
+      <tr><td>Same version PyPI pe dobara upload (kal ka link)</td><td>Error — versions immutable; version bump karo</td></tr>
+      <tr><td><code>pip install</code> bina venv activate kiye</td><td>Global ya parent environment mein install — prompt check karo pehle</td></tr>
+      <tr><td>requirements.in badli, phir kya?</td><td><code>pip-compile</code> dobara, phir <code>pip-sync</code></td></tr>
+      <tr><td>venv delete kar diya, code bhi gaya?</td><td>Nahi — code Git mein hai; venv sirf bartan tha, <code>python -m venv .venv</code> se naya ban jaata hai</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 88 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>Virtual environment kya hai?</td><td>An isolated Python setup with its own interpreter link, pip, and packages, per project.</td></tr>
+      <tr><td>2</td><td>requirements.txt ka purpose?</td><td>Project ki exact dependency list — koi bhi same environment reproduce kar sakta hai.</td></tr>
+      <tr><td>3</td><td>pip-compile kya karta hai?</td><td>requirements.in ki direct wishes ko poori locked transitive list (requirements.txt) mein badalta hai.</td></tr>
+      <tr><td>4</td><td>Dependency conflict kya hai?</td><td>Jab do packages ek hi dependency ke incompatible versions maangein aur resolver satisfy nahi kar sakta.</td></tr>
+      <tr><td>5</td><td>Library vs app — pinning ka rule?</td><td>Library: loose specifiers (&gt;=) for compatibility; Application: exact pinning (==) for reproducible deploys.</td></tr>
+      <tr><td>6</td><td>pip freeze requirements.txt mein kyu daalte hain, pip list kyu nahi?</td><td>freeze ka output machine-readable pinned format hai jo pip install -r directly padh sakta hai.</td></tr>
+      <tr><td>7</td><td>Activating without venv, installing — kya hoga?</td><td>Global/parent environment mein install — prompt check karke activate karo pehle.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Task — Solutions (Teacher Reference)</h3>
+    <pre class="src"># Task: nayi project "budget-app" — venv, install, freeze, verify
+mkdir budget-app &amp;&amp; cd budget-app
+python -m venv .venv
+source .venv/bin/activate
+pip install rich==13.9.4
+pip freeze &gt; requirements.txt
+python -c "import sys; print('venv?', sys.prefix != sys.base_prefix)"
+deactivate</pre>
+    <div class="out">venv? True</div>
+    <pre class="src">cat requirements.txt</pre>
+    <div class="out">markdown-it-py==3.0.0
+mdurl==0.1.2
+pygments==2.18.0
+rich==13.9.4</div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Apne capstone project ke liye fresh <code>.venv</code> banao aur saari dependencies <code>requirements.txt</code> mein freeze karo.</li>
+      <li><code>.venv/</code> ko apne <code>.gitignore</code> mein add karo (Day 86 ka kaam yaad karo) aur verify karo ki <code>git status</code> use nahi dikha raha.</li>
+      <li>pip-tools setup karo: <code>requirements.in</code> likho, <code>pip-compile</code> chalao, aur generated <code>requirements.txt</code> ke 3 <code>via</code> comments padh ke samjho kaun kiski dependency hai.</li>
+      <li>Ek version specifier exercise: <code>~=3.1.0</code>, <code>&gt;=2.28</code>, <code>==2.31.0</code> — teeno ke matlab apne shabdon mein likho.</li>
+      <li><b>Bonus:</b> Apna venv delete karo (<code>rm -rf .venv</code>) aur sirf <code>requirements.txt</code> se poora environment 3 commands mein wapas banao — time note karo, 2 minute se kam lagna chahiye.</li>
+    </ol>
+    <div class="tip">🍬 Bonus task ka asli point: venv disposable hai — is dar se niklo toh "environment kharab ho gaya" ka darr khatam ho jaata hai.</div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>venv banaya, activate/deactivate kiya, prompt ka (.venv) dekha</span></label>
+    <label><input type="checkbox" data-id="c2"><span>pip freeze se requirements.txt banayi</span></label>
+    <label><input type="checkbox" data-id="c3"><span>sys.prefix wali script se venv detection samjha</span></label>
+    <label><input type="checkbox" data-id="c4"><span>pip-compile chala ke locked list aur via comments padhe</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Version specifiers table notebook mein likha</span></label>
+    <label><input type="checkbox" data-id="c6"><span>.venv ko .gitignore mein add kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Har student se aaj ke baad pehla sawaal hoga: "prompt mein (.venv) dikh raha hai?" — ye check aadat banao, aadhe bugs isi se khatam hote hain.</div>
+  <div class="tip"><b>2.</b> Global install ki galti jaan boojh ke karwao: venv ke bahar install karo, phir venv ke andar <code>pip list</code> — package nahi dikhega. Isolation ka proof khud aankhon se dekhna zaroori hai.</div>
+  <div class="tip"><b>3.</b> Conflict error ko slow padhwa do — line by line. Students error ko skip karte hain; aaj ka lesson hai ki resolver ka message solution ka naksha hota hai.</div>
+  <div class="tip"><b>4.</b> Kal capstone planning hai — bolo ki aaj ka venv + requirements setup capstone ka Day 1 step hoga.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day87.html"><span class="dir">← PREV</span>Day 87: Packaging — Apni Python Library aur PyPI</a>
+    <a href="day89.html"><span class="dir">NEXT →</span>Day 89: Capstone Project — Full Application</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 88 of 90 • Har project, apna environment — discipline hi professionalism hai 🔒</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d88-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

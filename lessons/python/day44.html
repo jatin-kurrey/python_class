@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 44 — Final Project Build Day  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day44.html">Day 44</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 44 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 44</div>
+    <h1>Final Project Build Day 🏗️</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 2–4 hr build session</span>
+      <span class="chip">🧑‍🎓 Beginner → Pro</span>
+      <span class="chip">🎯 4 project options + full Expense Tracker build</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#options">🗂️ 4 Project Options</a>
+    <a href="#planning">📐 Project Planning</a>
+    <a href="#build">🔨 Build — Option A (Step by Step)</a>
+    <a href="#run">▶️ Run + Test</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Build Session Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–15 min</td><td>4 options dekho + apna project choose karo</td><td>Discussion</td></tr>
+    <tr><td>15–35 min</td><td>Planning — requirements, folder structure, functions</td><td>Board + Notebook</td></tr>
+    <tr><td>35–45 min</td><td>Folder setup + <code>git init</code> + <code>.gitignore</code> (Day 43 style)</td><td>Live setup</td></tr>
+    <tr><td>45–90 min</td><td>Step 1–4: database, add, list, category totals</td><td>Live coding</td></tr>
+    <tr><td>90–110 min</td><td>Step 5–6: menu loop + README</td><td>Live coding</td></tr>
+    <tr><td>110–130 min</td><td>pytest tests + bug fix + Git push</td><td>Student practice</td></tr>
+    <tr><td>Last 10 min</td><td>Demo practice + Homework (extensions)</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. PROJECT OPTIONS -->
+  <h2 class="sec" id="options">2️⃣ Project Options — Ek Chuno (Sab Hinglish Built 😉)</h2>
+  <p class="sub">Sab options Day 1–43 ke topics use karte hain. Guidance padho, jo dil bole wo chuno.</p>
+
+  <div class="card">
+    <h3>Option A — 💰 Expense Tracker CLI (sqlite3) &nbsp;•&nbsp; ⭐ Aaj ka full build</h3>
+    <p><b>Kya hai:</b> Terminal pe chalne wala kharcha manager — data <b>sqlite3 database</b> mein permanently save hota hai (Day 40).</p>
+    <ul>
+      <li>Features: expense add karo, saare dekho + total, category-wise total, exit</li>
+      <li>Libs: sirf built-in <code>sqlite3</code> — kuch install nahi karna</li>
+      <li>Skills: functions, while loop, f-strings, SQL basics, pytest, Git</li>
+      <li>Difficulty: <b>Beginner friendly</b> — aaj humara main build 🎯</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Option B — ✅ To-Do Web App (Flask)</h3>
+    <p><b>Kya hai:</b> Browser mein chalne wala task manager (Day 39 Flask).</p>
+    <ul>
+      <li>Features: task list dikhao, naya task add karo, complete/delete karo</li>
+      <li>Libs: <code>flask</code> — routes + HTML templates + form data</li>
+      <li>Starter:</li>
+    </ul>
+    <pre class="src"># app.py — starter
+from flask import Flask, request, render_template
+
+app = Flask(__name__)
+tasks = []
+
+@app.route("/", methods=["GET", "POST"])
+def home():
+    if request.method == "POST":
+        task = request.form.get("task", "").strip()
+        if task:
+            tasks.append(task)
+    return render_template("index.html", tasks=tasks)
+
+app.run(debug=True)</pre>
+    <p><b>Aage badho:</b> tasks ko <code>sqlite3</code> mein save karo, ya har task ke saath "Done" button lagao.</p>
+  </div>
+
+  <div class="card">
+    <h3>Option C — 🌦️ Weather / News API App (requests)</h3>
+    <p><b>Kya hai:</b> Internet se live data laao (Day 37 API, Day 27 regex-style validation).</p>
+    <ul>
+      <li>Features: city ka naam lo → live weather dikhao; ya India ki top news headlines</li>
+      <li>Libs: <code>requests</code> + free API key (openweathermap.org / newsapi.org)</li>
+      <li>Starter:</li>
+    </ul>
+    <pre class="src"># weather.py — starter
+import requests
+
+city = input("City ka naam: ")
+url = "https://api.openweathermap.org/data/2.5/weather"
+params = {"q": city, "appid": "APKI_KEY_YAHAN", "units": "metric"}
+data = requests.get(url, params=params).json()
+
+if data.get("cod") == 200:
+    print(f"{city}: {data['main']['temp']}°C, {data['weather'][0]['description']}")
+else:
+    print("City nahi mili ya API key galat hai.")</pre>
+    <div class="warn">⚠️ API key ko code mein hardcode mat karo — <code>.env</code> file mein rakho aur <code>.gitignore</code> mein add karo (Day 43).</div>
+  </div>
+
+  <div class="card">
+    <h3>Option D — 📊 Excel Report Automation (openpyxl)</h3>
+    <p><b>Kya hai:</b> CSV data se ready-made Excel report banao (Day 15 files + Day 42 openpyxl).</p>
+    <ul>
+      <li>Features: <code>sales.csv</code> padho, totals + top seller nikalo, formatted <code>report.xlsx</code> banao</li>
+      <li>Libs: <code>openpyxl</code>, <code>csv</code></li>
+      <li>Starter:</li>
+    </ul>
+    <pre class="src"># report.py — starter
+import csv
+from openpyxl import Workbook
+
+with open("sales.csv") as f:
+    rows = list(csv.DictReader(f))
+
+total = sum(float(r["amount"]) for r in rows)
+wb = Workbook()
+ws = wb.active
+ws.title = "Report"
+ws.append(["Item", "Amount"])
+for r in rows:
+    ws.append([r["item"], float(r["amount"])])
+ws.append(["TOTAL", total])
+wb.save("report.xlsx")
+print("report.xlsx ban gaya!")</pre>
+  </div>
+
+  <!-- 3. PLANNING -->
+  <h2 class="sec" id="planning">3️⃣ Project Planning — Code Se Pehle (Sabse Zaroori Step)</h2>
+
+  <div class="card">
+    <h3>Step 1: Requirements likho — 2 list 📝</h3>
+    <div class="speak">"Bina plan code likhna jaise bina list ke bazaar jaana — 5 cheezein bhoologe, 3 faltu le aaoge. Pehle likho: <b>MVP</b> (minimum viable product — bina iske project adhoora) aur <b>Bonus</b> (time bache to)."</div>
+    <p><b>Option A ka MVP:</b> 1) Expense add karo 2) Saare dekho + total 3) Category-wise total 4) Exit</p>
+    <p><b>Bonus:</b> delete by id, monthly report, budget warning, CSV export.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Folder Structure 📁</h3>
+    <pre class="src">expense-tracker/
+├── expense.py        # main program (saara logic)
+├── test_expense.py   # pytest tests (Day 43)
+├── README.md         # project ka introduction
+├── .gitignore        # kya Git pe nahi chadhega
+└── expenses.db       # auto-generate hoga (ignore karna hai)</pre>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Functions Plan — Pehle Naam, Phir Code</h3>
+    <table>
+      <tr><th style="width:30%">Function</th><th>Kaam</th></tr>
+      <tr><td><code>setup_db(db)</code></td><td>Table banao (agar pehle se nahi hai)</td></tr>
+      <tr><td><code>add_expense(item, amount, category, db)</code></td><td>Naya row INSERT karo</td></tr>
+      <tr><td><code>get_expenses(db)</code></td><td>Saare rows lauta do (list of tuples)</td></tr>
+      <tr><td><code>list_expenses(db)</code></td><td>Rows ko sundar format mein print karo + total</td></tr>
+      <tr><td><code>category_totals(db)</code></td><td>Category-wise SUM lauta do</td></tr>
+      <tr><td><code>main()</code></td><td>Menu ka while loop — user se baat karta hai</td></tr>
+    </table>
+    <div class="tip">🍬 <b>Design trick:</b> har function mein <code>db</code> parameter rakha hai (default <code>"expenses.db"</code>) — isse test ke waqt asli database ko chhue bina alag test database use kar sakte hain. Isse hi <b>testable code</b> kehte hain.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Repo Setup (Day 43 wale commands)</h3>
+    <pre class="src">$ mkdir expense-tracker &amp;&amp; cd expense-tracker
+$ git init
+Initialized empty Git repository in .../expense-tracker/.git/
+
+$ echo "__pycache__/" &gt;&gt; .gitignore
+$ echo "*.pyc" &gt;&gt; .gitignore
+$ echo "expenses.db" &gt;&gt; .gitignore
+$ echo "test_expenses.db" &gt;&gt; .gitignore</pre>
+  </div>
+
+  <!-- 4. BUILD -->
+  <h2 class="sec" id="build">4️⃣ Build — Option A: Expense Tracker (Full Example Code)</h2>
+
+  <div class="card">
+    <h3>Build Step 1: setup_db() — Pehle Database Tayyar</h3>
+    <pre class="src"># expense.py
+import sqlite3
+
+DB_NAME = "expenses.db"
+
+def setup_db(db=DB_NAME):
+    """Expenses table banao (agar pehle se na ho)."""
+    conn = sqlite3.connect(db)
+    cur = conn.cursor()
+    cur.execute("""CREATE TABLE IF NOT EXISTS expenses (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        item TEXT NOT NULL,
+        amount REAL NOT NULL,
+        category TEXT NOT NULL DEFAULT 'general'
+    )""")
+    conn.commit()
+    conn.close()</pre>
+    <div class="speak">"<code>CREATE TABLE IF NOT EXISTS</code> ka matlab: 'table hai to chhod do, nahi hai to bana do'. Isliye ise har baar chalana safe hai — jaise dukaan khulte waqt darwaza kholna, pehle se khula hai to koi nuksaan nahi."</div>
+  </div>
+
+  <div class="card">
+    <h3>Build Step 2: add_expense() — Data Ghusao</h3>
+    <pre class="src">def add_expense(item, amount, category="general", db=DB_NAME):
+    """Naya expense INSERT karo."""
+    conn = sqlite3.connect(db)
+    cur = conn.cursor()
+    cur.execute("INSERT INTO expenses (item, amount, category) VALUES (?, ?, ?)",
+                (item, amount, category))
+    conn.commit()
+    conn.close()</pre>
+    <div class="warn">⚠️ SQL mein values <code>?</code> placeholder se hi jodo — direct f-string se jodna <b>SQL injection</b> ka darwaza khol deta hai aur quotes pe error bhi aata hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Build Step 3: get_expenses() + list_expenses() — Data Dikhao</h3>
+    <pre class="src">def get_expenses(db=DB_NAME):
+    """Saare expenses rows ki list lauta do."""
+    conn = sqlite3.connect(db)
+    cur = conn.cursor()
+    cur.execute("SELECT id, item, amount, category FROM expenses ORDER BY id")
+    rows = cur.fetchall()
+    conn.close()
+    return rows
+
+def list_expenses(db=DB_NAME):
+    """Expenses ko sundar format mein print karo + TOTAL."""
+    rows = get_expenses(db)
+    if not rows:
+        print("Koi expense nahi mila. Pehle kuch add karo!")
+        return
+    total = 0
+    for eid, item, amount, category in rows:
+        total += amount
+        print(f"{eid:&gt;3}. {item:&lt;15} ₹{amount:&gt;8.2f}  [{category}]")
+    print("-" * 42)
+    print(f"TOTAL: ₹{total:.2f}")</pre>
+  </div>
+
+  <div class="card">
+    <h3>Build Step 4: category_totals() — Hisaab Category Wise</h3>
+    <pre class="src">def category_totals(db=DB_NAME):
+    """Category-wise sum lauta do — bade total pehle."""
+    conn = sqlite3.connect(db)
+    cur = conn.cursor()
+    cur.execute("""SELECT category, SUM(amount) FROM expenses
+                   GROUP BY category ORDER BY SUM(amount) DESC""")
+    rows = cur.fetchall()
+    conn.close()
+    return rows</pre>
+  </div>
+
+  <div class="card">
+    <h3>Build Step 5: main() — Menu Ka While Loop</h3>
+    <pre class="src">def main():
+    setup_db()
+    while True:
+        print("\n===== 💰 EXPENSE TRACKER =====")
+        print("1. Naya expense add karo")
+        print("2. Saare expenses dikhao")
+        print("3. Category-wise total")
+        print("4. Exit")
+        choice = input("Choice (1-4): ")
+
+        if choice == "1":
+            item = input("Item ka naam: ").strip()
+            amount = float(input("Kitne mein aaya? ₹"))
+            category = input("Category (food/travel/bills/other): ").strip() or "other"
+            add_expense(item, amount, category)
+            print(f"✅ '{item}' add ho gaya!")
+        elif choice == "2":
+            list_expenses()
+        elif choice == "3":
+            rows = category_totals()
+            if not rows:
+                print("Abhi koi data nahi hai.")
+            for cat, total in rows:
+                print(f"  {cat:&lt;12} ₹{total:.2f}")
+        elif choice == "4":
+            print("Bye! Data database mein save hai. 👋")
+            break
+        else:
+            print("❌ 1 se 4 tak choose karo.")
+
+if __name__ == "__main__":
+    main()</pre>
+  </div>
+
+  <div class="card">
+    <h3>Build Step 6: README.md — Project Ka Mukhauta</h3>
+    <pre class="src"># 💰 Expense Tracker (CLI)
+
+Final project — Hinglish Python Course (Day 44).
+Ek simple command-line expense tracker; data sqlite3 mein save hota hai.
+
+## Features
+- Expense add karo (item, amount, category)
+- Saare expenses dekho + total
+- Category-wise total
+- Data permanently database mein save
+
+## How to Run
+1. python expense.py
+2. Tests ke liye: python -m pip install pytest, phir pytest -v
+
+## What I Learned
+sqlite3, functions, while loops, f-strings, input handling,
+pytest testing, Git version control.</pre>
+  </div>
+
+  <!-- 5. RUN + TEST -->
+  <h2 class="sec" id="run">5️⃣ Run + Test — Sab Hara Dikhna Chahiye ✅</h2>
+
+  <div class="card">
+    <h3>Sample Run — bilkul aisa output aayega</h3>
+    <pre class="src">$ python expense.py</pre>
+    <div class="out">===== 💰 EXPENSE TRACKER =====<br>1. Naya expense add karo<br>2. Saare expenses dikhao<br>3. Category-wise total<br>4. Exit<br>Choice (1-4): 1<br>Item ka naam: Chai<br>Kitne mein aaya? ₹20<br>Category (food/travel/bills/other): food<br>✅ 'Chai' add ho gaya!<br><br>Choice (1-4): 2<br>  1. Chai             ₹   20.00  [food]<br>  2. Auto fare        ₹   50.00  [travel]<br>  3. Samosa           ₹   30.00  [food]<br>------------------------------------------<br>TOTAL: ₹100.00<br><br>Choice (1-4): 3<br>  food         ₹50.00<br>  travel       ₹50.00</div>
+  </div>
+
+  <div class="card">
+    <h3>pytest Tests — Day 43 ka skill kaam aaya 🧪</h3>
+    <pre class="src"># test_expense.py
+import os
+import pytest
+from expense import setup_db, add_expense, get_expenses, category_totals
+
+TEST_DB = "test_expenses.db"
+
+@pytest.fixture
+def db():
+    """Har test ke liye fresh test database."""
+    if os.path.exists(TEST_DB):
+        os.remove(TEST_DB)
+    setup_db(TEST_DB)
+    yield TEST_DB
+    os.remove(TEST_DB)
+
+def test_empty_database(db):
+    assert get_expenses(db) == []
+
+def test_add_and_read(db):
+    add_expense("Chai", 20.0, "food", db=db)
+    add_expense("Auto", 50.0, "travel", db=db)
+    rows = get_expenses(db)
+    assert len(rows) == 2
+    assert rows[0][1] == "Chai"
+    assert rows[0][2] == 20.0
+
+def test_category_totals(db):
+    add_expense("Chai", 20.0, "food", db=db)
+    add_expense("Samosa", 30.0, "food", db=db)
+    add_expense("Auto", 50.0, "travel", db=db)
+    totals = dict(category_totals(db))
+    assert totals["food"] == 50.0
+    assert totals["travel"] == 50.0</pre>
+    <div class="out">$ pytest -v<br>test_expense.py ...<br><br>============================== 3 passed in 0.03s ==============================</div>
+    <div class="speak">"<code>@pytest.fixture</code> ek setup-helper hai — har test se pehle fresh test database banata hai aur baad mein delete kar deta hai. Isliye tests ek dusre ko chhute nahi."</div>
+  </div>
+
+  <div class="card">
+    <h3>Final Commit + Push 🚀</h3>
+    <pre class="src">$ git add .
+$ git commit -m "expense tracker complete: add, list, category totals + tests"
+$ git push -u origin main</pre>
+    <div class="tip">🍬 Commits chhote aur baar-baar karo — "sab kuch ek commit mein" galat habit hai. Day 43 ka mantra: commit early, commit often.</div>
+  </div>
+
+  <!-- 6. QUESTIONS -->
+  <h2 class="sec" id="questions">6️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Concept check (build ke beech mein)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td><code>CREATE TABLE IF NOT EXISTS</code> kyu likha?</td><td>Taaki program har chalane pe table dobara banane ki error na de — safe re-run</td></tr>
+      <tr><td>2</td><td><code>conn.commit()</code> bhool jaye to?</td><td>INSERT chal jayega par data save nahi hoga — band karte waqt sab udd jayega</td></tr>
+      <tr><td>3</td><td>SQL mein <code>?</code> kyu use karte hain?</td><td>SQL injection se bachne ke liye + values ko safely handle karne ke liye</td></tr>
+      <tr><td>4</td><td><code>if __name__ == "__main__":</code> kya karta hai?</td><td>File sirf direct chalane pe menu dikhaye — import karne pe na dikhaye (tests import karte hain!)</td></tr>
+      <tr><td>5</td><td>Tests asli <code>expenses.db</code> ko kyu nahi chhu rahe?</td><td>Har function ka <code>db</code> parameter hai — fixture <code>test_expenses.db</code> de deta hai</td></tr>
+      <tr><td>6</td><td><code>float(input(...))</code> kab phatega?</td><td>User "das" ya blank likhe de to <code>ValueError</code> — homework mein try/except se fix karenge</td></tr>
+    </table>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework — Apne Project Ko Upgrade Karo 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li><b>Delete feature:</b> <code>delete_expense(expense_id, db)</code> likho + menu mein option 5 jodo.</li>
+      <li><b>Input validation:</b> amount ke liye <code>read_amount()</code> helper likho jo galat input pe crash na ho, bas dobara pooche.</li>
+      <li><b>Budget warning:</b> agar total ₹5000 cross ho to print karo "⚠️ Budget cross ho gaya!".</li>
+      <li><b>CSV export:</b> saare expenses ko <code>export.csv</code> mein likho (Day 15 ka <code>csv</code> module).</li>
+      <li><b>Bonus:</b> Option B/C/D wale project ka starter apne aap aage badhao — 1 naya feature + 1 test ke saath.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Delete by id (expense.py mein jodo)
+def delete_expense(expense_id, db=DB_NAME):
+    conn = sqlite3.connect(db)
+    cur = conn.cursor()
+    cur.execute("DELETE FROM expenses WHERE id = ?", (expense_id,))
+    conn.commit()
+    conn.close()
+
+# menu mein:
+#         elif choice == "5":
+#             list_expenses()
+#             eid = int(input("Kaunsa id delete karna hai? "))
+#             delete_expense(eid)
+#             print("🗑️ Delete ho gaya!")
+
+# 2. Input validation — crash nahi, dobara poochta hai
+def read_amount():
+    while True:
+        try:
+            return float(input("Kitne mein aaya? ₹"))
+        except ValueError:
+            print("❌ Sirf number likho, jaise 250 ya 49.99")
+
+# 3. Budget warning (menu ke andar)
+#     rows = get_expenses()
+#     total = sum(r[2] for r in rows)
+#     if total &gt; 5000:
+#         print("⚠️ Budget cross ho gaya!")
+
+# 4. CSV export
+import csv
+
+def export_csv(db=DB_NAME):
+    rows = get_expenses(db)
+    with open("export.csv", "w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["id", "item", "amount", "category"])
+        writer.writerows(rows)
+    print("export.csv ban gaya!")</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Project option choose kiya (A/B/C/D)</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Requirements likhi (MVP + Bonus lists)</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Folder structure + functions plan banaya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>git init + .gitignore setup</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Step 1: setup_db() kaam kar raha hai</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Step 2: add_expense() test kiya</span></label>
+    <label><input type="checkbox" data-id="c7"><span>Step 3: list_expenses() + TOTAL sahi</span></label>
+    <label><input type="checkbox" data-id="c8"><span>Step 4: category_totals() chal rahi hai</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Step 5: Menu loop complete chal raha hai</span></label>
+    <label><input type="checkbox" data-id="c10"><span>pytest — saare tests pass</span></label>
+    <label><input type="checkbox" data-id="c11"><span>README.md likha</span></label>
+    <label><input type="checkbox" data-id="c12"><span>GitHub pe push kiya</span></label>
+    <label><input type="checkbox" data-id="c13"><span>Homework (extensions) diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Planning waqt code likhne mat do — sirf sochna aur likhna. Jo student pehle functions plan karta hai, uska build 2x tez hota hai.</div>
+  <div class="tip"><b>2.</b> Step by step chalao — har step ke baad chala ke dikhao. "Pehle poora likha, phir chala" wala tareeka beginners pe bhaari padta hai.</div>
+  <div class="tip"><b>3.</b> Error aaye to khud student se traceback padhwao (Day 43) — aaj practice ka hi din hai.</div>
+  <div class="tip"><b>4.</b> Har student ko apni speed batao — Option A ke saath rukna bhi jeetna hai. Poora chalne wala project &gt; adhoora fancy project.</div>
+  <div class="tip"><b>5.</b> Kal presentation hai — aaj hi demo practice karwao (2 min: kya banaya, kaise chalta hai, kya seekha).</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day43.html"><span class="dir">← PREV</span>Day 43: Testing, Debugging &amp; Git</a>
+    <a href="day45.html"><span class="dir">NEXT →</span>Day 45: Graduation Day 🎓</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 44 of 45 • Project ban gaya? Kal graduation hai — jhanda lehrana hai 🚩</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d44-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

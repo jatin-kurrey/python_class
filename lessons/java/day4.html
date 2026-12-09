@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 4 — Conditional Statements — if, else, switch | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day4.html">Day 4</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 4 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 4</div>
+    <h1>Conditional Statements — if, else, switch 🔀</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20–30 min</span>
+      <span class="chip">🧑‍🎓 Beginner</span>
+      <span class="chip">🎯 if/else ladder + switch + logical operators</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap Day 3 — operators rapid fire</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>if statement — decision ka concept + syntax</td><td>Board + Code</td></tr>
+    <tr><td>25–40 min</td><td>if-else aur else-if ladder</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>Logical operators (&amp;&amp;, ||, !) ke saath conditions</td><td>Board + Code</td></tr>
+    <tr><td>55–70 min</td><td>Nested if + even/odd, positive/negative checkers</td><td>Student practice</td></tr>
+    <tr><td>70–85 min</td><td>switch statement + grade calculator program</td><td>Live coding</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+  <div class="card">
+    <h3>Step 1: Program ab tak "seedha sadha" tha — ab decisions aayenge 🛤️</h3>
+    <div class="speak">"Ab tak humare program ek seedhi sadak the — line 1, line 2, line 3, bas. Aaj se program mein <b>mod</b> (turns) aayenge. Shartein lagengi: 'agar ye hua toh is mod pe mudna, warna seedha chalte rahna.' Jaise tum ghar se school jaate waqt sochte ho — 'agar barish ho rahi hai toh chhata le lo, warna nahi.' Programming mein isi ko <b>conditional statement</b> kehte hain."</div>
+    <p>👉 Real life ke decisions poocho: "Agar marks 90+ hain toh ice cream, warna nahi." Students khud hi conditions sochne lagenge — yahi foundation hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: if — Security Guard Analogy 💂</h3>
+    <div class="speak">"<code>if</code> ek <b>security guard</b> hai. Guard ke paas ek list hai — 'sirf 18+ walo ko andar.' Jo bhi aata hai, guard uski ID check karta hai. Condition <b>true</b> hui toh andar (block ke andar ka code chalega), <b>false</b> hui toh bahar (code skip). Guard ne decision le liya, toh uske aage ka kaam nahi hoga."</div>
+    <pre class="src">if (age &gt;= 18) {
+    System.out.println("Voting kar sakte ho");
+}</pre>
+    <p><b>3 cheezein turant pakka karwao:</b></p>
+    <ul>
+      <li>Condition <b>round brackets</b> <code>( )</code> mein</li>
+      <li>Code <b>curly braces</b> <code>{ }</code> mein</li>
+      <li>Condition ke baad <b>semicolon NAHI</b> — <code>if (x &gt; 5);</code> likha toh if khatam ho gaya, block hamesha chalega!</li>
+    </ul>
+    <div class="warn">⚠️ <code>if (x = 5)</code> likhne wali galti aaj sabse zyada hogi — Java mein ye compile hi nahi hota (int ko boolean nahi bana sakte), jo actually accha hai: compiler pehle hi bacha leta hai. Python mein bhi ye error hota hai, lekin Java ka error message zyada clear hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: if-else — Do Raaste 🚪🚪</h3>
+    <div class="speak">"Ab guard thoda smart ho gaya — ek hi rule nahi, do raaste hain. Condition true toh <b>gate A</b>, false toh <b>gate B</b>. Koi bhi situation ho, <b>ek raasta zaroor</b> chalega. Dono mein se ek zaroor chalega — ye if-else ki guarantee hai."</div>
+    <pre class="src">if (marks &gt;= 33) {
+    System.out.println("Pass");
+} else {
+    System.out.println("Fail");
+}</pre>
+    <p>👉 <code>else</code> ke saath condition nahi likhte — wo "baaki sab cases" hai. <code>else (marks &lt; 33)</code> likhna galat hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: else-if Ladder — Lift ke Buttons 🛗</h3>
+    <div class="speak">"Lift ke buttons socho — 1st floor, 2nd, 3rd... Lift har button ko <b>upar se neeche check</b> karti hai. Jahan pehla match mila, wahan ruk gayi — neeche ke buttons check hi nahi karte. else-if ladder bhi aisa hi hai: conditions upar se neeche chalti hain, <b>pehli true condition</b> wala block chalega, baaki skip."</div>
+    <pre class="src">if (marks &gt;= 90) {
+    System.out.println("Grade A");
+} else if (marks &gt;= 75) {
+    System.out.println("Grade B");
+} else if (marks &gt;= 33) {
+    System.out.println("Grade C");
+} else {
+    System.out.println("Fail");
+}</pre>
+    <p>👉 <b>Order ka importance</b> demo karo: agar <code>marks &gt;= 33</code> wali condition sabse upar likh di, toh 95 marks wala bhi Grade C pa lega! Ladder hamesha <b>sabse strict condition se shuru</b> hota hai.</p>
+    <div class="tip">💡 <code>else</code> last mein "catch-all" hai — koi condition match nahi hui toh ye pakka chalega. Isliye isme condition nahi likhte.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Logical Operators — Do Guards Milke Decision Lene 👥</h3>
+    <div class="speak">"Kabhi kabhi ek guard kaafi nahi hota — <b>do guards milke</b> decide karte hain. <code>&amp;&amp;</code> (AND) matlab dono guards ko haan bolna padega. <code>||</code> (OR) matlab koi ek bhi haan bole toh kaam ban gaya. <code>!</code> (NOT) matlab guard ka ulta jawab — jo true hai use false kar deta hai."</div>
+    <ul>
+      <li><b>Movie ticket:</b> age <code>&gt;= 18</code> <b>AUR</b> ticket hai → <code>age &gt;= 18 &amp;&amp; hasTicket</code></li>
+      <li><b>Weekend:</b> Saturday <b>YA</b> Sunday → <code>day == 6 || day == 7</code></li>
+      <li><b>Not eligible:</b> <code>!(age &gt;= 18)</code> — wahi baat, ulta likhi</li>
+    </ul>
+    <div class="tip">🍬 <b>Truth table board pe:</b> AND — dono true toh true. OR — koi ek true toh true. NOT — ulta. In teeno ko 2x2 grid mein dikhwao, kabhi nahi bhoolenge.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Nested if — Darwaze ke Andar Darwaza 🚪🚪</h3>
+    <div class="speak">"Kabhi ek check ke andar dusra check hota hai. Bank mein pehle <b>card</b> check hota hai, card theek toh andar jaake <b>PIN</b> check hota hai. Ye nested if hai — if ke andar if. Lekin dhyan raho — har if ka apna closing brace <code>}</code> chahiye, aur indentation se pata chalta hai kaun kiske andar hai."</div>
+    <div class="warn">⚠️ Nested if ko tabhi use karo jab zaroorat ho — zyada nesting code ko puzzle bana deti hai. Jab tak ek hi level ka kaam ho, else-if ladder hi better hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: switch — Menu Card Analogy 🍽️</h3>
+    <div class="speak">"else-if ladder ek lambi line hai jisme har condition check hoti hai. <code>switch</code> ek <b>menu card</b> hai — waiter ek hi baar number dekhta hai aur seedha us dish pe pahunch jaata hai. <code>case</code> menu ki dishes hain, <code>break</code> hai 'bas, yahin ruko', aur <code>default</code> hai 'ye dish menu mein nahi hai'."</div>
+    <pre class="src">switch (day) {
+    case 1:  System.out.println("Monday");    break;
+    case 2:  System.out.println("Tuesday");   break;
+    default: System.out.println("Invalid day");
+}</pre>
+    <ul>
+      <li><b>break kyu zaroori?</b> Break nahi likha toh match hone ke baad <b>neeche ke saare cases bhi chal jaate hain</b> — fall-through. Live demo mein break hata ke dikhao!</li>
+      <li><b>switch kispe chalta hai:</b> <code>int</code>, <code>char</code>, <code>String</code>, <code>enum</code> — <code>double</code> ya conditions (<code>&gt;</code>, <code>&lt;</code>) pe nahi</li>
+      <li><b>Kab switch, kab ladder?</b> Ek variable ke <b>fixed values</b> check karne hain → switch. <b>Ranges</b> ya alag-alag variables → ladder</li>
+    </ul>
+    <div class="tip">💡 Rule of thumb batao: "Menu ho toh switch, pahad ho (ranges) toh ladder."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 8: Ternary Operator — Ek Line ka if-else ⚡</h3>
+    <div class="speak">"Chhoti si condition ho toh poora if-else likhna heavy lagta hai. Java mein ek shortcut hai — <b>ternary operator</b>: <code>condition ? valueIfTrue : valueIfFalse</code>. Jaise WhatsApp pe quick reply — poora paragraph nahi, ek line mein kaam khatam."</div>
+    <pre class="src">int age = 20;
+String status = (age &gt;= 18) ? "Adult" : "Minor";
+System.out.println(status);   // Adult</pre>
+    <p>👉 Aaj sirf introduce karo — simple cases ke liye. Complex logic mein if-else hi readable hai.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>A. if / else-if / else Syntax</h3>
+    <pre class="src">if (condition1) {
+    // condition1 true
+} else if (condition2) {
+    // condition1 false, condition2 true
+} else {
+    // koi condition true nahi
+}</pre>
+    <ul>
+      <li>Condition ke baad <code>;</code> nahi aata</li>
+      <li><code>else</code> ke saath condition nahi likhte</li>
+      <li>Ladder mein <b>pehli true condition</b> ka block hi chalta hai</li>
+      <li>Order: sabse strict condition sabse upar</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>B. Logical Operators Truth Table</h3>
+    <table>
+      <tr><th>A</th><th>B</th><th>A &amp;&amp; B</th><th>A || B</th><th>!A</th></tr>
+      <tr><td>true</td><td>true</td><td>true</td><td>true</td><td>false</td></tr>
+      <tr><td>true</td><td>false</td><td>false</td><td>true</td><td>false</td></tr>
+      <tr><td>false</td><td>true</td><td>false</td><td>true</td><td>true</td></tr>
+      <tr><td>false</td><td>false</td><td>false</td><td>false</td><td>true</td></tr>
+    </table>
+    <p>👉 Yaad rakhne ka trick: <b>AND = dono haan</b> (strict), <b>OR = koi ek haan</b> (easy), <b>NOT = ulta</b>.</p>
+  </div>
+
+  <div class="card">
+    <h3>C. switch Syntax + Rules</h3>
+    <pre class="src">switch (variable) {
+    case value1:
+        // code
+        break;          // break na ho toh fall-through!
+    case value2:
+        // code
+        break;
+    default:            // koi case match nahi hua
+        // code
+}</pre>
+    <ul>
+      <li>Chalta hai: <code>int</code>, <code>char</code>, <code>String</code>, <code>enum</code></li>
+      <li>Nahi chalta: <code>double</code>, <code>float</code>, <code>long</code>, comparison conditions</li>
+      <li><code>break</code> = "yahin ruko" — missing break = neeche ke cases bhi chalte hain</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>D. Common Condition Patterns (yaad karwao)</h3>
+    <table>
+      <tr><th>Task</th><th>Condition</th></tr>
+      <tr><td>Even number</td><td><code>n % 2 == 0</code></td></tr>
+      <tr><td>Positive number</td><td><code>n &gt; 0</code></td></tr>
+      <tr><td>Pass (33+ marks)</td><td><code>marks &gt;= 33</code></td></tr>
+      <tr><td>Range check (1–100)</td><td><code>n &gt;= 1 &amp;&amp; n &lt;= 100</code></td></tr>
+      <tr><td>Vowel check</td><td><code>c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u'</code></td></tr>
+      <tr><td>Leap year</td><td><code>(year % 4 == 0 &amp;&amp; year % 100 != 0) || year % 400 == 0</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>E. Ternary Operator</h3>
+    <pre class="src">result = (condition) ? valueIfTrue : valueIfFalse;
+
+// Example:
+String msg = (marks &gt;= 33) ? "Pass" : "Fail";</pre>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+  <div class="card"><h3>Demo 1 – Simple if</h3>
+    <pre class="src">import java.util.Scanner;
+
+public class SimpleIf {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int age = sc.nextInt();
+        if (age &gt;= 18) {
+            System.out.println("Voting kar sakte ho");
+        }
+        System.out.println("Program khatam");
+    }
+}</pre>
+    <div class="out">Input: 20<br>Voting kar sakte ho<br>Program khatam</div>
+    <div class="out">Input: 15<br>Program khatam</div>
+    <p>👉 Dono runs dikhao — condition false hone pe if ka block skip hota hai, lekin baaki program chalta rehta hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – if-else (Pass/Fail)</h3>
+    <pre class="src">import java.util.Scanner;
+
+public class PassFail {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int marks = sc.nextInt();
+        if (marks &gt;= 33) {
+            System.out.println("Pass! 🎉");
+        } else {
+            System.out.println("Fail — agla attempt best hai");
+        }
+    }
+}</pre>
+    <div class="out">Input: 78<br>Pass! 🎉</div>
+    <div class="out">Input: 21<br>Fail — agla attempt best hai</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – else-if Ladder (Grade Calculator)</h3>
+    <pre class="src">import java.util.Scanner;
+
+public class GradeCalc {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int marks = sc.nextInt();
+        if (marks &gt;= 90) {
+            System.out.println("Grade A");
+        } else if (marks &gt;= 75) {
+            System.out.println("Grade B");
+        } else if (marks &gt;= 33) {
+            System.out.println("Grade C");
+        } else {
+            System.out.println("Fail");
+        }
+    }
+}</pre>
+    <div class="out">Input: 95<br>Grade A</div>
+    <div class="out">Input: 80<br>Grade B</div>
+    <div class="out">Input: 40<br>Grade C</div>
+    <p>👉 Phir galat order karwa ke dikhao — <code>&gt;= 33</code> upar likha toh 95 bhi Grade C. Order matter karta hai!</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Logical Operators</h3>
+    <pre class="src">import java.util.Scanner;
+
+public class MovieEntry {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int age = sc.nextInt();
+        boolean hasTicket = sc.nextBoolean();
+        if (age &gt;= 18 &amp;&amp; hasTicket) {
+            System.out.println("Andar aa jao");
+        } else {
+            System.out.println("Entry nahi milegi");
+        }
+    }
+}</pre>
+    <div class="out">Input: 20 true<br>Andar aa jao</div>
+    <div class="out">Input: 20 false<br>Entry nahi milegi</div>
+    <div class="out">Input: 15 true<br>Entry nahi milegi</div>
+    <p>👉 AND mein <b>dono</b> conditions true chahiye — ek bhi fail toh bahar.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Even/Odd + Positive/Negative</h3>
+    <pre class="src">import java.util.Scanner;
+
+public class Checkers {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        if (n % 2 == 0) {
+            System.out.println("Even");
+        } else {
+            System.out.println("Odd");
+        }
+        if (n &gt; 0) {
+            System.out.println("Positive");
+        } else if (n &lt; 0) {
+            System.out.println("Negative");
+        } else {
+            System.out.println("Zero");
+        }
+    }
+}</pre>
+    <div class="out">Input: 7<br>Odd<br>Positive</div>
+    <div class="out">Input: -4<br>Even<br>Negative</div>
+    <div class="out">Input: 0<br>Even<br>Zero</div>
+    <p>👉 Zero ka case special hai — <code>n &gt; 0</code> aur <code>n &lt; 0</code> dono false, isliye else pakda. Boundary values hamesha test karo.</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – switch with break</h3>
+    <pre class="src">import java.util.Scanner;
+
+public class DayName {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int day = sc.nextInt();
+        switch (day) {
+            case 1:  System.out.println("Monday");    break;
+            case 2:  System.out.println("Tuesday");   break;
+            case 3:  System.out.println("Wednesday"); break;
+            case 4:  System.out.println("Thursday");  break;
+            case 5:  System.out.println("Friday");    break;
+            case 6:  System.out.println("Saturday");  break;
+            case 7:  System.out.println("Sunday");    break;
+            default: System.out.println("Invalid day");
+        }
+    }
+}</pre>
+    <div class="out">Input: 3<br>Wednesday</div>
+    <div class="out">Input: 9<br>Invalid day</div>
+  </div>
+
+  <div class="card"><h3>Demo 7 – Fall-through (break hata ke dikhao!)</h3>
+    <pre class="src">public class FallThrough {
+    public static void main(String[] args) {
+        int day = 2;
+        switch (day) {
+            case 1:  System.out.println("Monday");
+            case 2:  System.out.println("Tuesday");   // match yahan
+            case 3:  System.out.println("Wednesday"); // break nahi — ye bhi chala!
+            default: System.out.println("Invalid");
+        }
+    }
+}</pre>
+    <div class="out">Tuesday<br>Wednesday<br>Invalid</div>
+    <p>😱 <b>WOW moment:</b> break hatao aur dekho kya hota hai — match ke baad sab kuch gir ke chalta hai. Isi ko <b>fall-through</b> kehte hain. Kabhi kabhi ye jaan ke use hota hai, lekin beginners break lagana hi seekho.</p>
+  </div>
+
+  <div class="card"><h3>Demo 8 – Ternary Operator</h3>
+    <pre class="src">import java.util.Scanner;
+
+public class TernaryDemo {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int marks = sc.nextInt();
+        String result = (marks &gt;= 33) ? "Pass" : "Fail";
+        System.out.println(result);
+    }
+}</pre>
+    <div class="out">Input: 85<br>Pass</div>
+    <div class="out">Input: 20<br>Fail</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>else-if ladder mein kitne blocks chalte hain?</td><td>Sirf pehli true condition wala — baaki skip</td></tr>
+      <tr><td>2</td><td>switch mein break na likha toh?</td><td>Fall-through — match ke baad neeche ke saare cases bhi chalte hain</td></tr>
+      <tr><td>3</td><td><code>if (x = 5)</code> Java mein kyu error hai?</td><td><code>=</code> int deta hai, if ko boolean chahiye — <code>==</code> use karo</td></tr>
+      <tr><td>4</td><td>switch kispe chal sakta hai, kispe nahi?</td><td>int/char/String/enum pe haan; double/float/long aur range conditions pe nahi</td></tr>
+      <tr><td>5</td><td><code>&amp;&amp;</code> aur <code>||</code> mein farq?</td><td><code>&amp;&amp;</code> dono true chahiye; <code>||</code> koi ek kaafi hai</td></tr>
+      <tr><td>6</td><td>Grade ladder mein order kyu matter karta hai?</td><td>Pehli true condition jeet jaati hai — strict conditions upar rakhni padti hain</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>int x = 10; if (x &gt; 5) System.out.println("Big"); System.out.println("End");</code></td><td><code>Big</code> phir <code>End</code> — dono print (End if ke bahar hai)</td></tr>
+      <tr><td><code>int n = 0; if (n &gt; 0) ... else if (n &lt; 0) ... else ...</code></td><td>else wala block — "Zero"</td></tr>
+      <tr><td><code>System.out.println(5 &gt; 3 &amp;&amp; 2 &gt; 8);</code></td><td><code>false</code> — AND mein ek bhi false toh false</td></tr>
+      <tr><td><code>System.out.println(!true);</code></td><td><code>false</code></td></tr>
+      <tr><td><code>String s = (7 % 2 == 0) ? "E" : "O";</code></td><td><code>O</code> — 7 odd hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>if (marks &gt;= 33); { System.out.println("Pass"); }</code></td><td>Condition ke baad wala <code>;</code> if ko khatam kar deta hai — block hamesha chalega. Semicolon hatao</td></tr>
+      <tr><td><code>else (marks &lt; 33) { ... }</code></td><td>else ke saath condition nahi likhte — sirf <code>else { ... }</code></td></tr>
+      <tr><td><code>if (18 &lt;= age &lt;= 60)</code></td><td>Java mein chaining nahi hoti — <code>age &gt;= 18 &amp;&amp; age &lt;= 60</code> likho</td></tr>
+      <tr><td><code>switch (marks)</code> mein <code>case marks &gt; 90:</code></td><td>switch mein conditions nahi chaltin — ranges ke liye else-if ladder use karo</td></tr>
+      <tr><td>switch case mein break missing</td><td>Fall-through — har case ke end pe <code>break;</code> lagao</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a conditional statement?</td><td>A statement that executes a block of code only when a given condition is true — e.g. if, else, switch.</td></tr>
+      <tr><td>2</td><td>Difference between if-else and else-if ladder?</td><td>if-else handles two paths; ladder checks multiple conditions in order, first true wins.</td></tr>
+      <tr><td>3</td><td>Why is break needed in switch?</td><td>Without break, execution falls through to the next cases (fall-through) and runs them too.</td></tr>
+      <tr><td>4</td><td>What does &amp;&amp; operator do?</td><td>Logical AND — result is true only when both conditions are true.</td></tr>
+      <tr><td>5</td><td>What is the ternary operator?</td><td>A one-line if-else: <code>condition ? valueIfTrue : valueIfFalse</code>.</td></tr>
+      <tr><td>6</td><td>switch ke liye kya datatype allowed nahi hai?</td><td>double/float/long — aur boolean conditions bhi nahi. Sirf int, char, String, enum.</td></tr>
+      <tr><td>7</td><td>Nested if kya hai?</td><td>Ek if ke andar dusra if — pehla check pass hone ke baad hi dusra check hota hai.</td></tr>
+      <tr><td>8</td><td>default block kab chalta hai?</td><td>Jab koi bhi case match na ho — ye optional hai lekin likhna accha practice hai.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">import java.util.Scanner;
+
+// Q1: Even/Odd
+public class EvenOdd {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        if (n % 2 == 0) System.out.println("Even");
+        else System.out.println("Odd");
+    }
+}
+
+// Q2: Largest of three numbers
+public class Largest {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt(), b = sc.nextInt(), c = sc.nextInt();
+        if (a &gt;= b &amp;&amp; a &gt;= c) System.out.println("Largest: " + a);
+        else if (b &gt;= a &amp;&amp; b &gt;= c) System.out.println("Largest: " + b);
+        else System.out.println("Largest: " + c);
+    }
+}
+
+// Q3: Voting eligibility with age
+public class Voting {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int age = sc.nextInt();
+        if (age &gt;= 18) System.out.println("Eligible");
+        else System.out.println("Not eligible, " + (18 - age) + " years aur");
+    }
+}
+
+// Q4: Simple switch calculator
+public class SwitchCalc {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        double a = sc.nextDouble(), b = sc.nextDouble();
+        char op = sc.next().charAt(0);
+        switch (op) {
+            case '+': System.out.println(a + b); break;
+            case '-': System.out.println(a - b); break;
+            case '*': System.out.println(a * b); break;
+            case '/': System.out.println(a / b); break;
+            default:  System.out.println("Invalid operator");
+        }
+    }
+}</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>Number input lekar <b>even/odd</b> checker likho (if-else se).</li>
+      <li>Number input lekar batao <b>positive, negative ya zero</b> hai (else-if ladder se).</li>
+      <li>3 numbers input lekar <b>sabse bada</b> number print karo (logical operators ka use karo).</li>
+      <li>Marks input lekar <b>grade calculator</b> banao — A (90+), B (75+), C (33+), Fail.</li>
+      <li>switch se ek <b>menu program</b> banao: 1 = Tea, 2 = Coffee, 3 = Milk, default = Invalid choice.</li>
+      <li><b>Bonus:</b> Leap year checker likho — condition: <code>(year % 4 == 0 &amp;&amp; year % 100 != 0) || year % 400 == 0</code>. 2024, 1900 aur 2000 se test karo (jawab: leap, not leap, leap).</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>if statement ka syntax (brackets, braces, no semicolon) bina dekhe likha</span></label>
+    <label><input type="checkbox" data-id="c2"><span>else-if ladder se grade calculator khud banaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Ladder ka order experiment kiya — galat order wala bug khud pakda</span></label>
+    <label><input type="checkbox" data-id="c4"><span>&amp;&amp; aur || ke saath ek real-life condition program likha</span></label>
+    <label><input type="checkbox" data-id="c5"><span>switch program likha aur fall-through demo khud dekha</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Ternary operator se ek one-line if-else likha</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Fall-through demo (Demo 7) aaj ka sabse bada hero hai — break hatwa ke khud student se "ye kyu hua?" poocho. Kabhi nahi bhoolenge.</div>
+  <div class="tip"><b>2.</b> Grade ladder ka galat order bug zaroor karwao — "pehli true condition jeet jaati hai" ko experience se sikhao, lecture se nahi.</div>
+  <div class="tip"><b>3.</b> Zero aur negative jaise <b>boundary cases</b> test karwana aaj se aadat banao — interview mein isi se programs validate hote hain.</div>
+  <div class="tip"><b>4.</b> switch vs ladder ka decision rule repeat karo: "fixed values = switch, ranges = ladder" — exam aur interview dono mein poocha jaata hai.</div>
+  <div class="tip"><b>5.</b> Day 3 ke <code>%</code> operator ka real use aaj hua (even/odd) — connect karke batao, concepts ka chain strong hota hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day3.html"><span class="dir">← PREV</span>Day 3: Operators aur User Input (Scanner)</a>
+    <a href="day5.html"><span class="dir">NEXT →</span>Day 5: Loops — for, while, do-while + Patterns</a>
+  </div>
+
+  <footer>☕ PyHero • Day 4 of 30 • Kal "Java Day 5" bolna 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d4-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

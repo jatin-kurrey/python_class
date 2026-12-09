@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 16 — Modules &amp; Packages  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day16.html">Day 16</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 16 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 16</div>
+    <h1>Modules &amp; Packages — import, pip &amp; venv 📦</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Beginner+</span>
+      <span class="chip">🎯 import + Apna Module + pip + venv</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Module kya hai? Kyu chahiye?</td><td>Discussion</td></tr>
+    <tr><td>10–20 min</td><td>import ke 4 styles</td><td>Board + Code</td></tr>
+    <tr><td>20–35 min</td><td>Apna module banana + <code>__name__ == "__main__"</code></td><td>Live coding</td></tr>
+    <tr><td>35–45 min</td><td>Packages (<code>__init__.py</code>)</td><td>Board + Code</td></tr>
+    <tr><td>45–60 min</td><td><code>pip install</code> — external modules</td><td>Live demo</td></tr>
+    <tr><td>60–75 min</td><td>Virtual environments (venv)</td><td>Live demo</td></tr>
+    <tr><td>75–85 min</td><td>mymath.py Program + Test</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Module kya hai? 🧰</h3>
+    <div class="speak">"Socho tumhara poora school ek hi bag mein hai — kitabein, tiffin, khel ke saaman — sab ek jagah. Kitna mess! Isliye hum sab kuch <b>alag dabbo mein</b> rakhte hain. Python mein bhi: ek lambi .py file ke bajaye code ko chhote-chhoti files mein baant do. Har file = ek <b>module</b>. Use karne ke liye bas <code>import</code> karo — jaise bag se sirf wahi dabba nikalo jo chahiye."</div>
+    <p><b>Definition:</b> Module = functions, variables aur classes wali koi bhi <code>.py</code> file jo doosri files mein use ho sakti hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: import ke 4 styles 🎨</h3>
+    <div class="speak">"Doosron ka saman lene ke chaar tarike hain: (1) poora toolbox le aao — <code>import math</code>, phir har cheez ke aage <code>math.</code> lagao. (2) Toolbox ka naam chhota karo — <code>import math as m</code>. (3) Sirf jo chahiye wo nikaalo — <code>from math import sqrt</code>. (4) Sab kuch nikaal lo — <code>from math import *</code> — lekin ye ganda karta hai, avoid karo."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Apna module banana 🛠️</h3>
+    <div class="speak">"Module banana koi magic nahi hai — bas functions ko ek nayi file mein likh do, jaise <code>mymath.py</code>. Ab isi folder ki koi bhi doosri file <code>import mymath</code> karke use kar sakti hai. Tumne abhi apni pehli library bana li!"</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: if __name__ == "__main__" — Main Gate 🚪</h3>
+    <div class="speak">"Har Python file ke paas ek chhupa variable hota hai — <code>__name__</code>. Jab tum file ko <b>khud run</b> karte ho, Python usse <code>"__main__"</code> bolta hai. Jab koi doosri file usse <b>import</b> karti hai, toh uska apna naam lag jata hai — jaise <code>"mymath"</code>. Isliye <code>if __name__ == "__main__":</code> ka matlab hai — 'ye code sirf tab chalao jab file ko direct run karo, import karte waqt nahi'."</div>
+    <div class="tip">🍬 Ye "main gate" hai — guest aaye toh poora ghar nahi khulega, sirf bahar wala kamra dikhega.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Packages — Briefcase with Compartments 💼</h3>
+    <div class="speak">"Module ek dabba tha, package uska <b>briefcase</b> hai — jisme kai dabbo (modules) ko sahi se arrange kiya gaya hai. Ek folder jo Python modules rakhta hai aur usme <code>__init__.py</code> hota hai, wahi package hai. Bade projects — jaise Django — packages ka batua hote hain."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: pip — Python Ka Play Store 🛒</h3>
+    <div class="speak">"Phone mein Play Store se apps download karte ho na? Python mein <b>pip</b> hai — duniya ke sabse bade store (PyPI) se free modules download karta hai. <code>pip install requests</code> bolo aur requests module tumhara ho gaya."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: venv — Har Project Ka Alag Kitchen 🍳</h3>
+    <div class="speak">"Socho ek hi kitchen mein 10 log alag-alag dishes banaye — masale mil jayenge! Isliye har project ko apna <b>alag kitchen</b> do — virtual environment. Project A ko purana version chahiye, Project B ko naya — dono apne-apne kitchen mein khush. Har project apna alag Python space le leta hai, koi ladai nahi."</div>
+    <div class="warn">⚠️ venv folder ko GitHub pe upload mat karwana — <code>.gitignore</code> mein daalna. Ye sirf tumhare computer ka setup hai.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Module:</b> A .py file containing functions, variables and classes that can be reused in other files.</li>
+      <li><b>Package:</b> A folder containing multiple modules and an <code>__init__.py</code> file.</li>
+      <li><b>Library:</b> A collection of modules/packages ready to use.</li>
+      <li><b>pip:</b> Python's package manager, used to install external modules from PyPI.</li>
+      <li><b>Virtual Environment:</b> An isolated Python environment for a project with its own installed packages.</li>
+      <li><b>Standard Library:</b> The modules that come pre-installed with Python (math, random, os, sys, etc.).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Import Styles Table</h3>
+    <table>
+      <tr><th>Style</th><th>Syntax</th><th>Use kaise karein</th></tr>
+      <tr><td>Poora module</td><td><code>import math</code></td><td><code>math.sqrt(16)</code></td></tr>
+      <tr><td>Naam chhota</td><td><code>import math as m</code></td><td><code>m.sqrt(16)</code></td></tr>
+      <tr><td>Specific cheezein</td><td><code>from math import sqrt, pi</code></td><td><code>sqrt(16)</code> (bina math.)</td></tr>
+      <tr><td>Sab kuch <s>(avoid!)</s></td><td><code>from math import *</code></td><td><code>sqrt(16)</code> — par naam takra sakte hain</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. __name__ Variable Table</h3>
+    <table>
+      <tr><th>Kab</th><th>__name__ ki value</th></tr>
+      <tr><td>File ko direct run kiya (<code>python mymath.py</code>)</td><td><code>"__main__"</code></td></tr>
+      <tr><td>File ko import kiya (<code>import mymath</code>)</td><td><code>"mymath"</code> (module ka naam)</td></tr>
+    </table>
+    <pre class="src">if __name__ == "__main__":
+    # sirf direct run pe chalega,
+    # import pe nahi
+    ...</pre>
+  </div>
+
+  <div class="card">
+    <h3>D. pip Commands Table</h3>
+    <table>
+      <tr><th>Command (Terminal/CMD mein)</th><th>Kya karta hai</th></tr>
+      <tr><td><code>pip --version</code></td><td>pip installed hai ya nahi dikhata hai</td></tr>
+      <tr><td><code>pip install requests</code></td><td>Module download + install</td></tr>
+      <tr><td><code>pip uninstall requests</code></td><td>Module hata deta hai</td></tr>
+      <tr><td><code>pip list</code></td><td>Installed modules ki list</td></tr>
+      <tr><td><code>pip freeze &gt; requirements.txt</code></td><td>Saari dependencies ek file mein save</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>E. venv Commands + Common Built-in Modules</h3>
+    <table>
+      <tr><th>Step</th><th>Command</th></tr>
+      <tr><td>1. Banao (ek baar)</td><td><code>python -m venv myenv</code></td></tr>
+      <tr><td>2. Activate (Windows)</td><td><code>myenv\Scripts\activate</code></td></tr>
+      <tr><td>2. Activate (Mac/Linux)</td><td><code>source myenv/bin/activate</code></td></tr>
+      <tr><td>3. Install karo</td><td><code>pip install requests</code> (sirf myenv mein jayega)</td></tr>
+    </table>
+    <table>
+      <tr><th>Module</th><th>Kaam</th></tr>
+      <tr><td><code>math</code></td><td>Square root, pi, rounding</td></tr>
+      <tr><td><code>random</code></td><td>Dice, coin, shuffle</td></tr>
+      <tr><td><code>datetime</code></td><td>Date aur time ka hisaab</td></tr>
+      <tr><td><code>os</code></td><td>Files/folders ka management</td></tr>
+      <tr><td><code>sys</code></td><td>Terminal arguments, Python info</td></tr>
+      <tr><td><code>csv</code> / <code>json</code></td><td>Data files padhna-likhna (Day 15!)</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Pehla import 🎬</h3>
+    <pre class="src">import math
+
+print(math.sqrt(16))
+print(math.pi)</pre>
+    <div class="out">4.0<br>3.141592653589793</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Import ke 4 styles</h3>
+    <pre class="src">import math
+print(math.sqrt(25))        # 5.0
+
+import random as rnd        # naam chhota kiya
+print(rnd.randint(1, 6))    # (sample: 4)
+
+from math import pi, sqrt   # specific cheezein
+print(pi)
+print(sqrt(9))</pre>
+    <div class="out">5.0<br>4<br>3.141592653589793<br>3.0</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Apna module: mymath.py 🛠️</h3>
+    <p>Same folder mein do files banao — <code>mymath.py</code> aur <code>main.py</code>:</p>
+    <pre class="src"># ===== mymath.py =====
+
+def add(a, b):
+    return a + b
+
+def area_circle(r):
+    return 3.14159 * r ** 2
+
+PI_APPROX = 3.14159</pre>
+    <pre class="src"># ===== main.py =====
+import mymath
+
+print(mymath.add(10, 20))
+print(mymath.area_circle(5))
+print(mymath.PI_APPROX)</pre>
+    <div class="out">30<br>78.53975<br>3.14159</div>
+    <div class="speak">"Dekho — mymath.py ka code main.py mein copy nahi kiya, bas import kiya. Yahi reuse hai."</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Module import pe ek hi baar chalta hai 😲</h3>
+    <pre class="src"># ===== experiment.py =====
+print("Ye line kitni baar print hogi?")</pre>
+    <pre class="src"># ===== main.py =====
+import experiment
+import experiment
+import experiment</pre>
+    <div class="out">Ye line kitni baar print hogi?</div>
+    <p>Sirf <b>ek baar</b>! Python har module ko ek hi baar load karta hai (cache karta hai).</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – __name__ ka khel 🚪</h3>
+    <pre class="src"># ===== greet.py =====
+print("__name__ ki value:", __name__)</pre>
+    <p>Direct run karo (<code>python greet.py</code>):</p>
+    <div class="out">__name__ ki value: __main__</div>
+    <pre class="src"># ===== main.py =====
+import greet
+print("main.py chal raha hai")</pre>
+    <div class="out">__name__ ki value: greet<br>main.py chal raha hai</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – __main__ guard (import pe extra code nahi chalega) ⭐</h3>
+    <pre class="src"># ===== mymath.py (updated) =====
+def add(a, b):
+    return a + b
+
+if __name__ == "__main__":
+    # ye sirf tab chalega jab mymath.py KHUD run ho
+    print("Testing mymath:", add(2, 3))</pre>
+    <div class="out">python mymath.py → Testing mymath: 5</div>
+    <div class="out">import mymath → (kuch nahi print hoga — guard ne rok diya)</div>
+  </div>
+
+  <div class="card"><h3>Demo 7 – Package structure 💼</h3>
+    <pre class="src">mypackage/
+├── __init__.py     # khali bhi chalega — package ka badge
+├── greet.py
+└── calc.py</pre>
+    <pre class="src"># mypackage/greet.py
+def say_hello():
+    print("Hello from mypackage! 👋")</pre>
+    <pre class="src"># main.py
+from mypackage import greet
+greet.say_hello()</pre>
+    <div class="out">Hello from mypackage! 👋</div>
+  </div>
+
+  <div class="card"><h3>Demo 8 – pip (Terminal/CMD mein — Python shell mein NAHI!) 🛒</h3>
+    <pre class="src">pip --version
+pip install requests
+pip list
+pip uninstall requests</pre>
+    <div class="out">pip 24.0 from ... (Python 3.12)<br>Collecting requests<br>Downloading requests-2.32.3-py3-none-any.whl<br>Successfully installed requests-2.32.3</div>
+    <div class="warn">⚠️ Ye commands <b>terminal</b> mein hain — <code>&gt;&gt;&gt;</code> wale Python shell mein nahi. Sabse common beginner mistake!</div>
+  </div>
+
+  <div class="card"><h3>Demo 9 – venv (har project ka apna kitchen) 🍳</h3>
+    <pre class="src">python -m venv myenv          # 1. banao
+
+myenv\Scripts\activate        # 2. Windows pe activate
+source myenv/bin/activate     # 2. Mac/Linux pe activate
+
+pip install requests          # 3. ab myenv ke andar jayega</pre>
+    <div class="out">(myenv) C:\Users\Rahul\project&gt; pip install requests</div>
+    <div class="tip">🍬 <code>(myenv)</code> prefix dikh raha hai? Matlab kitchen activate hai — ab jo bhi install karoge wahi jayega. Band karne ke liye: <code>deactivate</code>.</div>
+  </div>
+
+  <div class="card"><h3>Program: MYMATH MODULE + USAGE 📦 (aaj ka main project)</h3>
+    <pre class="src"># ===== mymath.py =====
+
+def add(a, b):
+    return a + b
+
+def sub(a, b):
+    return a - b
+
+def mul(a, b):
+    return a * b
+
+def is_even(n):
+    return n % 2 == 0
+
+def table(n):
+    for i in range(1, 11):
+        print(n, "x", i, "=", n * i)
+
+if __name__ == "__main__":
+    # apna module khud test karo:
+    print("mymath ka test chal raha hai...")
+    print("add(2, 3) =", add(2, 3))</pre>
+    <pre class="src"># ===== main.py (same folder mein) =====
+import mymath
+
+print(mymath.add(10, 5))
+print(mymath.sub(10, 5))
+print(mymath.mul(10, 5))
+print(mymath.is_even(10))
+mymath.table(7)</pre>
+    <div class="out">15<br>5<br>50<br>True<br>7 x 1 = 7<br>7 x 2 = 14<br>7 x 3 = 21<br>7 x 4 = 28<br>7 x 5 = 35<br>7 x 6 = 42<br>7 x 7 = 49<br>7 x 8 = 56<br>7 x 9 = 63<br>7 x 10 = 70</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Module kya hai?</td><td>Reusable functions/variables wali .py file</td></tr>
+      <tr><td>2</td><td>Package aur module mein farak?</td><td>Package = modules ka folder (<code>__init__.py</code> ke saath)</td></tr>
+      <tr><td>3</td><td><code>import math</code> vs <code>from math import sqrt</code>?</td><td>Pehle mein <code>math.sqrt()</code> likhna padta hai, doosre mein direct <code>sqrt()</code></td></tr>
+      <tr><td>4</td><td><code>__name__</code> kya hai?</td><td>File ka identity variable — direct run pe <code>"__main__"</code>, import pe module ka naam</td></tr>
+      <tr><td>5</td><td>pip kya hai?</td><td>Python ka package manager — PyPI se external modules install karta hai</td></tr>
+      <tr><td>6</td><td>venv kyu chahiye?</td><td>Har project ke packages alag rakhne ke liye — version clash nahi hota</td></tr>
+      <tr><td>7</td><td>Built-in vs external module?</td><td>Built-in Python ke saath aata hai (math); external pip se install hota hai (requests)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>import math</code> → <code>print(math.sqrt(36))</code></td><td><code>6.0</code></td></tr>
+      <tr><td><code>from math import pi</code> → <code>print(pi)</code></td><td><code>3.141592653589793</code></td></tr>
+      <tr><td><code>greet.py</code> ko direct run karoge, <code>__name__</code> kya hoga?</td><td><code>__main__</code></td></tr>
+      <tr><td>Usi file ko import karoge, <code>__name__</code> kya hoga?</td><td><code>greet</code> (module ka naam)</td></tr>
+      <tr><td>Ek module 3 baar import karo (usme ek print hai)?</td><td>Print sirf <b>ek baar</b> hoga — Python module cache karta hai</td></tr>
+      <tr><td><code>from math import *</code> → <code>print(sqrt(4))</code></td><td><code>2.0</code> (lekin ye style avoid karo)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>print(math.sqrt(16))</code> — import kiye bina</td><td><code>NameError</code> — pehle <code>import math</code> likho</td></tr>
+      <tr><td><code>from math import sqrt</code> phir <code>math.sqrt(9)</code></td><td><code>NameError</code> — <code>sqrt(9)</code> likho (math. nahi)</td></tr>
+      <tr><td>Module ko <code>mymath 1.py</code> naam se banaya</td><td>Naam mein space/number problem — <code>mymath.py</code> rakho</td></tr>
+      <tr><td><code>import mypackage</code> phir <code>greet.say_hello()</code></td><td><code>ModuleNotFoundError</code> type issue — <code>from mypackage import greet</code> likho</td></tr>
+      <tr><td>Function ko <code>if __name__ == "__main__":</code> ke <b>andar</b> define kiya</td><td>Import karne pe function milega hi nahi — functions hamesha bahar define karo, guard mein sirf test code</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 16 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a module?</td><td>A .py file containing reusable functions, variables and classes.</td></tr>
+      <tr><td>2</td><td>Name the four import styles.</td><td>import module; import module as alias; from module import name; from module import *.</td></tr>
+      <tr><td>3</td><td>What is __name__?</td><td>A built-in variable: it is "__main__" when the file is run directly, and the module name when imported.</td></tr>
+      <tr><td>4</td><td>Why use if __name__ == "__main__"?</td><td>So that test/demo code runs only on direct execution, not on import.</td></tr>
+      <tr><td>5</td><td>What is a package?</td><td>A folder of modules with an __init__.py file.</td></tr>
+      <tr><td>6</td><td>What is pip?</td><td>Python's package manager that installs external modules from PyPI.</td></tr>
+      <tr><td>7</td><td>What is a virtual environment?</td><td>An isolated Python environment per project with its own packages.</td></tr>
+      <tr><td>8</td><td>Name four built-in modules.</td><td>math, random, datetime, os, sys, csv, json (koi bhi 4).</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: mytools.py banao jisme dono functions hon
+# ===== mytools.py =====
+def square(n):
+    return n ** 2
+
+def cube(n):
+    return n ** 3
+
+if __name__ == "__main__":
+    print(square(4), cube(3))   # direct run test
+
+# ===== main.py =====
+import mytools
+print(mytools.square(5))    # 25
+print(mytools.cube(2))      # 8
+
+# Q2: from-import style
+from mytools import square
+print(square(9))            # 81
+
+# Q3: __name__ print karke check karo
+# kisi bhi file mein likho:
+print(__name__)
+# direct run → __main__, import → module ka naam</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li><b>mystring.py</b> module banao jisme teen functions hon: <code>count_vowels(s)</code>, <code>reverse(s)</code>, <code>is_palindrome(s)</code> — phir <code>main.py</code> se use karke dikhao.</li>
+      <li><code>mymath.py</code> mein <code>div(a, b)</code> aur <code>power(a, b)</code> functions jodo, aur <code>__main__</code> guard mein unka test likho.</li>
+      <li>Terminal se koi bhi external module <code>pip</code> se install karo aur <code>pip list</code> ka output dikhao.</li>
+      <li>Apne project ke liye venv banao, activate karo, aur uske andar ek module install karo (screenshot lo).</li>
+      <li><b>Bonus:</b> <code>games/</code> package banao (<code>__init__.py</code> + <code>dice.py</code>) jisme <code>roll()</code> function ho — usse main.py se import karo.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. ===== mystring.py =====
+def count_vowels(s):
+    count = 0
+    for ch in s.lower():
+        if ch in "aeiou":
+            count += 1
+    return count
+
+def reverse(s):
+    return s[::-1]
+
+def is_palindrome(s):
+    return s == s[::-1]
+
+if __name__ == "__main__":
+    print("Testing:", count_vowels("Python"))  # 2
+
+# ===== main.py =====
+import mystring
+
+print(mystring.count_vowels("Programming"))  # 3
+print(mystring.reverse("Python"))            # nohtyP
+print(mystring.is_palindrome("madam"))       # True
+
+# 2. mymath.py mein naye functions
+def div(a, b):
+    return a / b
+
+def power(a, b):
+    return a ** 2 if b == 2 else a ** b
+
+# guard ke andar:
+# print(div(10, 4), power(3, 3))
+
+# 5. games/dice.py
+import random
+
+def roll():
+    return random.randint(1, 6)
+
+# main.py
+# from games.dice import roll
+# print("Aapka number:", roll())</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Module Ka Concept</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Import Ke 4 Styles</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Apna Module Banana</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Module Ek Baar Hi Load Hota Hai</span></label>
+    <label><input type="checkbox" data-id="c5"><span>__name__ Variable</span></label>
+    <label><input type="checkbox" data-id="c6"><span>if __name__ == "__main__" Guard</span></label>
+    <label><input type="checkbox" data-id="c7"><span>Packages + __init__.py</span></label>
+    <label><input type="checkbox" data-id="c8"><span>pip install / list</span></label>
+    <label><input type="checkbox" data-id="c9"><span>venv Banao + Activate</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Built-in Modules Overview</span></label>
+    <label><input type="checkbox" data-id="c11"><span>mymath.py Program</span></label>
+    <label><input type="checkbox" data-id="c12"><span>Student Test + Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> pip commands Python shell mein likhne wali galti sabse pehle dikhao — aadha class isi mein lag jata hai.</div>
+  <div class="tip"><b>2.</b> mymath.py ko student khud banaye, sirf dekhe nahi — pehli "apni library" ka confidence aage bahut kaam aayega.</div>
+  <div class="tip"><b>3.</b> __name__ wala demo dono tareeko se karwao: pehle direct run, phir import — tabhi "main gate" wala idea click karega.</div>
+  <div class="tip"><b>4.</b> <code>from math import *</code> kyu bura hai — do modules mein same naam ke functions rakho aur takrao dikhao.</div>
+  <div class="tip"><b>5.</b> venv ko over-explain mat karo aaj — bas "har project ka alag kitchen" bolke practical karwao. Deep theory baad mein.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day15.html"><span class="dir">← PREV</span>Day 15: File Handling</a>
+    <a href="day17.html"><span class="dir">NEXT →</span>Day 17: Standard Library Tour</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 16 of 45 • Ab tum code ke architect ho — modules banao, duniya badlo 🧱</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d16-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

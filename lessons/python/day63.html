@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 63 — asyncio Introduction — Event Loop, async/await | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day63.html">Day 63</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 63 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 63</div>
+    <h1>asyncio Introduction — Event Loop, async/await</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20–30 min</span>
+      <span class="chip">🧠 Advanced (Phase 12)</span>
+      <span class="chip">🎯 Pehli coroutine likhna + event loop samajhna + gather()</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Concurrency ke 3 raaste — threads, processes, ab asyncio</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Event Loop — single waiter ki kahani</td><td>Board + Analogy</td></tr>
+    <tr><td>25–40 min</td><td><code>async def</code>, <code>await</code>, <code>asyncio.run()</code></td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>Sequential await vs <code>asyncio.gather()</code> — timing demo</td><td>Live demo</td></tr>
+    <tr><td>55–70 min</td><td><code>create_task()</code> — background kaam</td><td>Live coding</td></tr>
+    <tr><td>70–80 min</td><td>Error handling — <code>return_exceptions=True</code></td><td>Live coding</td></tr>
+    <tr><td>80–85 min</td><td>async/await ke rules — quick revision</td><td>Board</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Test + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Concurrency ke 3 raaste — ab teesra aaya 🛣️</h3>
+    <div class="speak">"Do din humne do tareeke dekhe — threads (same factory mein extra workers) aur processes (alag-alag branches). Aaj teesra tareeka — asyncio. Iska model bilkul alag hai: <b>koi extra worker nahi, koi naya interpreter nahi</b>. Sirf EK worker hai — lekin wo itna smart hai ki jab ek kaam WAIT kar raha ho, toh wo doosre kaam pe chala jata hai. Isi single-worker magic ko <b>event loop</b> kehte hain."</div>
+    <p>Board pe 3 columns banao: Threads (OS-managed, shared memory), Processes (separate memory, separate cores), asyncio (single thread, cooperative).</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Event Loop — akela smart waiter 🤵</h3>
+    <div class="speak">"Socho ek restaurant mein <b>ek hi waiter</b> hai, lekin wo genius hai. Wo Table-1 ke order leke kitchen ko deta hai — khana banne mein 10 minute lagenge. Kya wo 10 minute wahi khada rahega? Nahi! Wo turant Table-2 pe jayega, uska order lega, Table-3 pe jayega. Jab kitchen se 'Table-1 ready' ka aayega, tab wapas jayega. Ek hi aadmi — lekin poora restaurant chal raha hai. Yahi <b>event loop</b> hai: ek worker, kai kaam, wait ke waqt doosre kaam pe switch."</div>
+    <p>Ye line zaroor bolna: <b>"asyncio wait ke waqt switch karta hai; threads OS chaahe kabhi bhi switch karta hai."</b> Isi liye asyncio mein race conditions bahut kam hote hain — switch sirf <code>await</code> pe hota hai, aur tum control mein ho.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: async def aur await — naye keywords 🆕</h3>
+    <div class="speak">"Do naye words seekho aur aadha kaam ho gaya. <code>async def</code> — 'ye function coroutine hai, isme wait wale kaam honge'. <code>await</code> — 'yahan main wait kar raha hoon; jitni der wait karna hai, us waqt event loop doosra kaam kar sakta hai'. Aur ek rule: coroutine ko seedha call karke nahi chalaya ja sakta — <code>asyncio.run()</code> chahiye jo event loop start karta hai."</div>
+    <pre class="src">async def make_chai():
+    print("Chai banani shuru...")
+    await asyncio.sleep(2)
+    print("Chai ready!")
+
+make_chai()          # ❌ coroutine object ban gaya, chala NAHI
+asyncio.run(make_chai())   # ✅ event loop ne chalaya</pre>
+    <div class="warn">⚠️ <code>make_chai()</code> call karne se "coroutine created and never awaited" warning aati hai — sabse common beginner mistake. Function ban gaya, run nahi hua — jaise order slip bhar di, kitchen ko di hi nahi.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: await = handing over control 🤝</h3>
+    <div class="speak">"<code>await</code> ki line pe kya hota hai, ye samajhna sabse zaroori hai. Jis waqt function <code>await</code> pe pahunchta hai, wo event loop ko bolta hai — 'main wait kar raha hoon, tum doosra kaam kar lo'. Event loop wapas aake doosri chali coroutine uthata hai. Jaise waiter kitchen ke saamne khada hoke 'kab banega' nahi bolta — wo agla table serve karta hai. Jab tak tak <code>await</code> wala kaam ready nahi hota, hamara function PAUSE mein rehta hai — uski poori kahani (variables, kahan tak pahuncha) yaad rakhi jaati hai."</div>
+    <p><b>Poochne wala question:</b> <code>time.sleep(2)</code> aur <code>await asyncio.sleep(2)</code> mein kya farak?<br>
+    <b style="color:var(--green)">Answer:</b> <code>time.sleep</code> poore event loop ko <b>block</b> kar deta hai — waiter counter pe so gaya, koi table serve nahi hoga. <code>asyncio.sleep</code> sirf apne aap ko pause karta hai — event loop free rehta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: gather() — teeno orders ek saath 🍽️</h3>
+    <div class="speak">"Ab magic number: 3 kaam, har ek 1 second ka wait. Sequential await = 3 second. <code>asyncio.gather()</code> = 1 second. Kyu? Kyunki gather teeno ko <b>ek saath</b> event loop pe daal deta hai — waiter ne teeno orders ek hi baar mein kitchen ko de diye. Teeno parallel mein wait kar rahe hain, aur 1 second mein sab ready. Ye demo aaj ka WOW moment hai — timing dono baar naap ke dikhao."</div>
+    <div class="tip">🍬 <code>gather()</code> results ko <b>input order</b> mein deta hai — jaise pool.map() mein tha. Completion order nahi, input order. Ye point interview mein aata hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: create_task() — order de do, baad mein lo 📝</h3>
+    <div class="speak">"<code>create_task()</code> bolta hai — 'ye kaam shuru kar do, mujhe ek receipt do, main baad mein <code>await</code> karke result lunga.' Fark samjho: <code>await task()</code> = order do aur wahin khade raho. <code>create_task()</code> = order do, apna kaam karo, receipt se baad mein saman uthao. Dono mein hi kaam background chalta hai, lekin create_task tumhe <b>beech mein apna kaam karne ki azadi</b> deta hai."</div>
+    <p><b>Poochne wala question:</b> create_task ke baad await na karein toh?<br>
+    <b style="color:var(--green)">Answer:</b> Task shuru ho sakta hai, lekin program khatam hone pe adhoora chhod sakta hai — aur "task was destroyed but pending" warning aati hai. Jo task banaya, uska await karna discipline hai.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Coroutine:</b> A function defined with <code>async def</code> that can be paused at <code>await</code> and resumed later.</li>
+      <li><b>Event Loop:</b> The scheduler that runs coroutines one at a time and switches between them at <code>await</code> points.</li>
+      <li><b>await:</b> A keyword that pauses the current coroutine until the awaited operation completes, freeing the event loop for other work.</li>
+      <li><b>Blocking code:</b> Code that stops the entire event loop from doing anything else (e.g., <code>time.sleep</code>).</li>
+      <li><b>Cooperative multitasking:</b> Tasks voluntarily hand over control (at await points) — unlike OS-forced thread switching.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. async/await ke 5 Rules (board pe highlight)</h3>
+    <ol>
+      <li><code>async def</code> banata hai <b>coroutine function</b> — call karne se coroutine <b>object</b> milta hai, execution nahi</li>
+      <li>Coroutine chalane ke liye: <code>asyncio.run()</code> (entry point), <code>await</code>, ya <code>create_task()</code></li>
+      <li><code>await</code> sirf <code>async def</code> ke andar likh sakte ho</li>
+      <li><code>await</code> ke baad wali cheez <b>awaitable</b> honi chahiye (coroutine, task, future)</li>
+      <li>Event loop ke andar <b>blocking calls mat karo</b> — <code>time.sleep</code>, heavy loops, <code>input()</code> sab ko avoid karo (ya thread mein bhejo)</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>C. Concurrency Models — Quick Board Table</h3>
+    <table>
+      <tr><th></th><th>Threads</th><th>Processes</th><th>asyncio</th></tr>
+      <tr><td><b>Workers</b></td><td>OS ke threads</td><td>OS ke processes</td><td>Ek thread, kai coroutines</td></tr>
+      <tr><td><b>Switching</b></td><td>OS jab chahe</td><td>OS jab chahe</td><td>Sirf <code>await</code> pe</td></tr>
+      <tr><td><b>Memory</b></td><td>Shared</td><td>Separate</td><td>Shared (single thread)</td></tr>
+      <tr><td><b>Best for</b></td><td>I/O-bound (blocking libs)</td><td>CPU-bound</td><td>I/O-bound (async libs)</td></tr>
+      <tr><td><b>Scale</b></td><td>10s–100s</td><td>Cores jitne</td><td>1000s connections</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. asyncio Syntax Card</h3>
+    <pre class="src">import asyncio
+
+async def f(): ...                    # coroutine function
+asyncio.run(f())                      # event loop start (ek hi baar!)
+await asyncio.sleep(sec)              # non-blocking wait
+r = await asyncio.gather(c1, c2)      # ek saath chalao, results list
+t = asyncio.create_task(c())          # background task + receipt
+r = await t                           # result lo
+asyncio.gather(..., return_exceptions=True)   # errors ko bhi list mein</pre>
+    <div class="warn">⚠️ <code>asyncio.run()</code> program mein <b>ek hi baar</b> — uske andar already event loop chal raha hai, doosra <code>run()</code> error dega.</div>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo. Timing wale numbers machine ke hisaab se thode badal sakte hain.</p>
+
+  <div class="card"><h3>Demo 1 – Pehli Coroutine (asyncio.run)</h3>
+    <pre class="src">import asyncio
+
+async def make_chai():
+    print("Chai banani shuru...")
+    await asyncio.sleep(2)          # 2 second "wait" — gas pe rakh ke
+    print("Chai ready!")
+    return "Adrak wali chai"
+
+result = asyncio.run(make_chai())
+print("Result:", result)</pre>
+    <div class="out">Chai banani shuru...<br>Chai ready!<br>Result: Adrak wali chai</div>
+    <p><b>Point out karo:</b> Coroutine ka return value <code>asyncio.run()</code> se wapas milta hai — normal function jaisa hi. Aur <code>await asyncio.sleep(2)</code> ne 2 second roka, lekin us waqt event loop doosra kaam kar sakta tha — agle demo mein iska saboot milega.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Sequential vs gather (WOW moment 🤯)</h3>
+    <pre class="src">import asyncio, time
+
+async def task(name, seconds):
+    print(f"{name} start")
+    await asyncio.sleep(seconds)
+    print(f"{name} done")
+    return f"{name} result"
+
+async def sequential():
+    await task("Task-1", 1)
+    await task("Task-2", 1)
+    await task("Task-3", 1)
+
+async def concurrent():
+    results = await asyncio.gather(
+        task("Task-1", 1),
+        task("Task-2", 1),
+        task("Task-3", 1),
+    )
+    return results
+
+async def main():
+    t0 = time.time()
+    await sequential()
+    print(f"Sequential: {time.time() - t0:.2f} sec\n")
+
+    t0 = time.time()
+    results = await concurrent()
+    print(f"Gather    : {time.time() - t0:.2f} sec")
+    print("Results   :", results)
+
+asyncio.run(main())</pre>
+    <div class="out">Task-1 start<br>Task-1 done<br>Task-2 start<br>Task-2 done<br>Task-3 start<br>Task-3 done<br>Sequential: 3.00 sec<br><br>Task-1 start<br>Task-2 start<br>Task-3 start<br>Task-1 done<br>Task-2 done<br>Task-3 done<br>Gather    : 1.00 sec<br>Results   : ['Task-1 result', 'Task-2 result', 'Task-3 result']</div>
+    <p><b>Samjhao:</b> Output pattern dekho — sequential mein ek kaam poora hota hai tab doosra shuru. Gather mein teeno <b>start</b> pehle aaye, phir teeno <b>done</b>. 3 second ka kaam 1 second mein — teeno ek saath wait kar rahe the. Aur results ki list <b>input order</b> mein hai — Task-1, Task-2, Task-3.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – create_task() — background kaam 📝</h3>
+    <pre class="src">import asyncio
+
+async def download(name, seconds):
+    print(f"[{name}] download shuru")
+    await asyncio.sleep(seconds)
+    print(f"[{name}] download complete!")
+    return name
+
+async def main():
+    # Tasks banate hi event loop pe chalna shuru ho jaate hain
+    t1 = asyncio.create_task(download("file-A", 2))
+    t2 = asyncio.create_task(download("file-B", 1))
+
+    print("main() ka baaki kaam chal raha hai...")
+    await asyncio.sleep(0.5)
+    print("main() ne apna kaam khatam kiya, ab results ka wait...")
+
+    r1 = await t1
+    r2 = await t2
+    print("Dono ready:", r1, r2)
+
+asyncio.run(main())</pre>
+    <div class="out">main() ka baaki kaam chal raha hai...<br>[file-A] download shuru<br>[file-B] download shuru<br>main() ne apna kaam khatam kiya, ab results ka wait...<br>[file-B] download complete!<br>[file-A] download complete!<br>Dono ready: file-A file-B</div>
+    <p><b>Samjhao:</b> "main() ka baaki kaam" pehli line aayi — matlab tasks background mein chal rahe the jab tak main apna kaam kar raha tha. file-B (1 sec) file-A (2 sec) se pehle complete hua — completion order alag, lekin humne results <code>await t1</code> pehle maanga isliye "Dono ready: file-A file-B" mein order wahi hai jo humne maanga.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Errors ke saath gather (return_exceptions=True)</h3>
+    <pre class="src">import asyncio
+
+async def risky(name, fail=False):
+    await asyncio.sleep(0.5)
+    if fail:
+        raise ValueError(f"{name} fail ho gaya")
+    return f"{name} OK"
+
+async def main():
+    results = await asyncio.gather(
+        risky("API-1"),
+        risky("API-2", fail=True),
+        risky("API-3"),
+        return_exceptions=True,     # crash nahi — errors bhi list mein
+    )
+    for r in results:
+        if isinstance(r, Exception):
+            print("ERROR :", r)
+        else:
+            print("OK    :", r)
+
+asyncio.run(main())</pre>
+    <div class="out">OK    : API-1 OK<br>ERROR : API-2 fail ho gaya<br>OK    : API-3 OK</div>
+    <p><b>Samjhao:</b> Ek API fail hui — lekin baaki do ka result mila. <code>return_exceptions=True</code> ke bina pehli exception poora gather uda deti. Real APIs ke saath ye default habit bana lo: hamesha results ko <code>isinstance(r, Exception)</code> se check karo.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>asyncio mein kitne threads chalte hain?</td><td>Ek hi — sab coroutines usi ek thread pe event loop ke through chalte hain</td></tr>
+      <tr><td>2</td><td><code>await</code> pe exactly kya hota hai?</td><td>Current coroutine pause hota hai, control event loop ko milta hai, wo doosra ready kaam chalata hai</td></tr>
+      <tr><td>3</td><td><code>time.sleep()</code> async code mein kyu galat hai?</td><td>Wo event loop ko block karta hai — koi doosra coroutine tab tak nahi chalega</td></tr>
+      <tr><td>4</td><td>gather() ka result kis order mein aata hai?</td><td>Input order mein — chahe kaam kisi bhi order mein complete hue</td></tr>
+      <tr><td>5</td><td>async function ke andar normal for-loop chala sakte hain?</td><td>Haan — jab tak wo await nahi karta, wo non-yielding hai; lekin bahut heavy loop event loop ko block karega</td></tr>
+      <tr><td>6</td><td>Kya async code CPU-bound kaam fast karega?</td><td>Nahi — CPU-bound ke liye processes (Day 62). asyncio sirf wait wale kaam ke liye hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>async def f(): return 5</code> → <code>print(f())</code></td><td><code>&lt;coroutine object f at 0x...&gt;</code> — execution nahi hua</td></tr>
+      <tr><td><code>await</code> ko normal <code>def</code> ke andar likha — kya hoga?</td><td><code>SyntaxError</code> — await sirf async def ke andar</td></tr>
+      <tr><td>Do tasks, 1s aur 2s ka — gather total time?</td><td>~2 second (longest wait) — sum nahi!</td></tr>
+      <tr><td><code>asyncio.run()</code> do baar call kiya — kya hoga?</td><td><code>RuntimeError</code> — asyncio.run() cannot be called from a running event loop</td></tr>
+      <tr><td><code>await asyncio.sleep(0)</code> kya karta hai?</td><td>Control turant event loop ko deta hai — "baaki ko bhi mauka do"</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 63 (Class End, Bina Help Ke) — 5 marks</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:38%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>Event loop kya hai? (2 marks)</td><td>Ek scheduler jo coroutines ko ek waqt pe ek chalata hai aur <code>await</code> points pe unke beech switch karta hai — single-threaded cooperative multitasking.</td></tr>
+      <tr><td>2</td><td><code>await</code> ka kya matlab hai? (1 mark)</td><td>Yahan current coroutine pause hota hai jab tak awaited kaam complete nahi hota; is waqt event loop doosra kaam kar sakta hai.</td></tr>
+      <tr><td>3</td><td>gather() vs sequential await — farak? (1 mark)</td><td>Sequential await har coroutine poora hone tak wait karta hai (total = sum); gather sab ko ek saath start karta hai (total = longest). Results dono mein input order mein milte hain.</td></tr>
+      <tr><td>4</td><td>Blocking call ka async program pe kya asar hota hai? (1 mark)</td><td>Poora event loop ruk jata hai — koi bhi coroutine tab tak nahi chalega, isliye async code mein blocking functions avoid karte hain.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Question — Solution (Teacher Reference)</h3>
+    <pre class="src"># Q: 4 "API calls" simulate karo (har ek 0.5 sec wait), gather se sab
+#     ek saath chalao, total time print karo, aur results ki list banao.
+import asyncio, time
+
+async def api_call(n):
+    await asyncio.sleep(0.5)
+    return f"response-{n}"
+
+async def main():
+    t0 = time.time()
+    results = await asyncio.gather(*(api_call(i) for i in range(1, 5)))
+    print(f"Total: {time.time() - t0:.2f} sec")
+    print(results)
+
+asyncio.run(main())
+
+# Output:
+# Total: 0.50 sec
+# ['response-1', 'response-2', 'response-3', 'response-4']</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek async program likho jisme 5 "downloads" ho (har ek 1–3 second ka random wait) — <code>gather()</code> se chalao aur total time report karo. Verify karo: total = longest single download, sum nahi.</li>
+      <li>Wahi program <b>sequential await</b> se likho aur dono timings ki comparison table banao apni notebook mein.</li>
+      <li><code>create_task()</code> se ek "background heartbeat" banao jo har second "still alive" print karta rahe, jab tak main() ka kaam khatam na ho.</li>
+      <li>gather mein 5 tasks do — 2 jaan boojh ke fail karo — aur <code>return_exceptions=True</code> se saare results (OK + ERROR) print karwao.</li>
+      <li><b>Bonus (challenging):</b> <code>time.sleep(2)</code> ko async function ke andar daal kar chalao (2 tasks ke saath) aur dekho total time ~4 sec aata hai — phir <code>asyncio.sleep</code> se badal ke ~2 sec. Is experiment ka 5-line explanation likho: blocking vs non-blocking.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Hints (Teacher Reference)</h3>
+    <pre class="src"># Q1 ka core:
+import asyncio, time, random
+
+async def download(name):
+    wait = random.uniform(1, 3)
+    await asyncio.sleep(wait)
+    return f"{name}: {wait:.1f}s"
+
+async def main():
+    t0 = time.time()
+    results = await asyncio.gather(*(download(f"file-{i}") for i in range(1, 6)))
+    print(results)
+    print(f"Total: {time.time() - t0:.2f} sec")
+
+asyncio.run(main())
+
+# Q3 ka skeleton:
+async def heartbeat():
+    while True:
+        print("still alive")
+        await asyncio.sleep(1)
+
+hb = asyncio.create_task(heartbeat())
+...   # main ka kaam
+hb.cancel()   # kaam khatam — heartbeat band karna na bhoolo</pre>
+    <div class="tip">Bonus ka learning point: blocking call ek task ko nahi, POORE loop ko rok deta hai — ye graph khud dekh kar student ko hamesha yaad rahega.</div>
+  </div>
+
+
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span><code>async def</code> + <code>await asyncio.sleep()</code> wali pehli coroutine chalayi</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Sequential await vs <code>gather()</code> ki timing khud naapi</span></label>
+    <label><input type="checkbox" data-id="c3"><span><code>create_task()</code> se background kaam chalaya</span></label>
+    <label><input type="checkbox" data-id="c4"><span><code>return_exceptions=True</code> se error handle kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Board wale async rules apni notebook mein likhe</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student test aur homework complete kiya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day62.html"><span class="dir">← PREV</span>Day 62: Multiprocessing — Process Pools</a>
+    <a href="day64.html"><span class="dir">NEXT →</span>Day 64: Async in Practice — aiohttp</a>
+  </div>
+
+  <footer>🐍 PyHero • Python Course • Day 63 of 90</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d63-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

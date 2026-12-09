@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 42 — Automation: os, shutil &amp; openpyxl  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day42.html">Day 42</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 42 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 42</div>
+    <h1>Automation — File Renamer, Excel &amp; Scheduling 🤖</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🧑‍💻 Level: Files + Excel basics</span>
+      <span class="chip">🎯 File Organizer + Excel Report</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#programs">🚀 Main Programs</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Automation kya hai? Real examples</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td><code>os</code> module: listdir, rename, makedirs</td><td>Live coding</td></tr>
+    <tr><td>25–35 min</td><td><code>shutil</code>: move / copy</td><td>Live coding</td></tr>
+    <tr><td>35–45 min</td><td>Program 1: File Organizer by Extension</td><td>Student practice</td></tr>
+    <tr><td>45–60 min</td><td><code>pip install openpyxl</code>: Excel padhna/likhna</td><td>Live coding</td></tr>
+    <tr><td>60–75 min</td><td>Program 2: Excel Marks Report Generator</td><td>Student practice</td></tr>
+    <tr><td>75–85 min</td><td>Scheduling: time.sleep + schedule concept</td><td>Board + Code</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Automation kya hai? 🤖</h3>
+    <div class="speak">"Socho tumhare Downloads folder mein 500 photos, 200 PDFs, 100 songs sab mix pade hain. Haath se saaf karna ho toh ghante lagenge. <b>Automation matlab boring, repeat hone wala kaam Python se karwana</b> — program ek baar likho, robot har baar 2 second mein kar dega. Rule yaad rakho: <b>kaam 3 baar se zyada repeat hua? Uska script banao.</b>"</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: os module — Folder mein aankhein 🔎</h3>
+    <div class="speak">"<code>os</code> module Python ko operating system se baat karta hai — folder padhna, files ka naam badalna, nayi folder banana. <code>os.listdir()</code> = folder ke darwaze khol ke andar sab saman ginna. <code>os.path.join()</code> = file ka poora address banana — <b>slash khud mat likho</b>, Windows mein \ aur Mac mein / hota hai, ye function sab handle karta hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: shutil — Files ka driver 🚚</h3>
+    <div class="speak">"<code>shutil</code> matlab shell utility — ye files ka truck hai: move karo, copy karo. <code>os.rename</code> naam badalta hai ya file ko hila deta hai, par <code>shutil.move</code> alag drive pe bhi bhej sakta hai. Dono yaad rakho."</div>
+    <div class="warn">⚠️ File operations <b>wapas nahi aate</b> (no undo)! Delete/rename script pehle test folder pe chalao, asli data pe baad mein.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: openpyxl — Excel se baat 📊</h3>
+    <div class="speak">"Excel file ek <b>register ka poora kitab</b> hai — <code>Workbook</code> = kitab, <code>sheet</code> = ek page, <code>cell</code> = ek khaana (A1, B2...). openpyxl se hum Excel padh aur likh sakte hain — marks ki file lo, result nikalo, nayi report bana do. <b>Ye library install karni padegi:</b> <code>pip install openpyxl</code>."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Scheduling — Alarm laga do ⏰</h3>
+    <div class="speak">"Asli automation wo hai jo tum so rahe ho tab bhi chale. <code>time.sleep(60)</code> = '60 second so ja' — sabse aasaan tarika. <code>schedule</code> library = proper alarm — 'roz 6 baje ye kaam karna'. Dono ka concept aaj clear karenge."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Automation:</b> Repeating tasks ko program se bina haath lagaye karwana.</li>
+      <li><b>os module:</b> Operating system ke saath baat karne wala built-in module (files, folders).</li>
+      <li><b>shutil:</b> File copy/move jaise high-level operations ka built-in module.</li>
+      <li><b>openpyxl:</b> Excel (.xlsx) files ko read/write karne wali third-party library.</li>
+      <li><b>Scheduling:</b> Kisi kaam ko fixed time/interval par automatically chalana.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. os / shutil Cheatsheet</h3>
+    <table>
+      <tr><th>Code</th><th>Kya karta hai</th></tr>
+      <tr><td><code>os.listdir(folder)</code></td><td>Folder ke sab naam ki list</td></tr>
+      <tr><td><code>os.path.join(a, b)</code></td><td>Safe path banana (slash khud lagata hai)</td></tr>
+      <tr><td><code>os.path.splitext(name)</code></td><td>("file", ".pdf") — naam aur extension alag</td></tr>
+      <tr><td><code>os.path.isfile(path)</code></td><td>Ye file hai ya folder?</td></tr>
+      <tr><td><code>os.makedirs(path, exist_ok=True)</code></td><td>Naya folder (error nahi agar pehle se ho)</td></tr>
+      <tr><td><code>os.rename(old, new)</code></td><td>Naam badalna / hilaana</td></tr>
+      <tr><td><code>shutil.move(src, dest)</code></td><td>File ko dusri jagah bhejna</td></tr>
+      <tr><td><code>shutil.copy(src, dest)</code></td><td>File ki copy banana</td></tr>
+    </table>
+    <div class="tip">🍬 Extension nikaalna: <code>os.path.splitext("trip.jpg")[1]</code> → <code>".jpg"</code> — aage ka dot hatana ho toh <code>[1][1:]</code> ya <code>.lower()</code> ke saath.</div>
+  </div>
+
+  <div class="card">
+    <h3>C. openpyxl Cheatsheet</h3>
+    <table>
+      <tr><th>Code</th><th>Kya karta hai</th></tr>
+      <tr><td><code>Workbook()</code></td><td>Nayi Excel file ka object</td></tr>
+      <tr><td><code>load_workbook("f.xlsx")</code></td><td>Purani file kholna</td></tr>
+      <tr><td><code>wb.active</code></td><td>Chalu sheet pakadna</td></tr>
+      <tr><td><code>ws.append(["a", 1])</code></td><td>Nayi row add karna</td></tr>
+      <tr><td><code>ws.cell(row=1, column=2).value</code></td><td>Ek cell padhna (B1)</td></tr>
+      <tr><td><code>ws.iter_rows(values_only=True)</code></td><td>Sab rows loop karna (tuples mein)</td></tr>
+      <tr><td><code>wb.save("f.xlsx")</code></td><td>Save — commit jaisa zaroori!</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Sirf Excel ke liye: <code>pip install openpyxl</code> (os, shutil, time built-in hain)</p>
+
+  <div class="card"><h3>Demo 1 – os: folder dekhna, banana, rename</h3>
+    <pre class="src">import os
+
+print(os.listdir("."))                 # is folder ki sab files
+os.makedirs("test/test2", exist_ok=True)
+os.rename("purana.txt", "naya.txt")    # naam badal diya
+print(os.path.isfile("naya.txt"))</pre>
+    <div class="out">['app.py', 'purana.txt', 'photos']<br>True</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – shutil: move aur copy</h3>
+    <pre class="src">import shutil, os
+
+os.makedirs("backup", exist_ok=True)
+shutil.copy("naya.txt", "backup/naya_copy.txt")
+shutil.move("naya.txt", "backup/naya.txt")
+print(os.listdir("backup"))</pre>
+    <div class="out">['naya_copy.txt', 'naya.txt']</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Bulk File Renamer</h3>
+    <pre class="src">import os
+
+folder = "photos"          # isme kuch jpg files rakho
+files = sorted(os.listdir(folder))
+
+for i, name in enumerate(files, start=1):
+    ext = os.path.splitext(name)[1]        # ".jpg"
+    new_name = f"trip_{i:03d}{ext}"        # trip_001.jpg
+    os.rename(os.path.join(folder, name),
+              os.path.join(folder, new_name))
+    print(name, "→", new_name)</pre>
+    <div class="out">IMG_4021.jpg → trip_001.jpg<br>IMG_4022.jpg → trip_002.jpg<br>IMG_4023.jpg → trip_003.jpg</div>
+    <div class="tip">🍬 <code>{i:03d}</code> matlab 3-digit number (001, 002...) — taaki sorting sahi rahe.</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – openpyxl: Excel likhna aur padhna</h3>
+    <pre class="src">from openpyxl import Workbook, load_workbook
+
+# likhna
+wb = Workbook()
+ws = wb.active
+ws.append(["Name", "Marks"])
+ws.append(["Rahul", 85])
+ws.append(["Priya", 92])
+ws.append(["Aman", 33])
+wb.save("marks.xlsx")
+
+# padhna
+wb2 = load_workbook("marks.xlsx")
+ws2 = wb2.active
+for row in ws2.iter_rows(values_only=True):
+    print(row)</pre>
+    <div class="out">('Name', 'Marks')<br>('Rahul', 85)<br>('Priya', 92)<br>('Aman', 33)</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Scheduling ka concept</h3>
+    <pre class="src">import time
+
+def backup():
+    print("Backup chal gaya...")
+
+# Tarika 1: time.sleep — seedha loop
+while True:
+    backup()
+    time.sleep(60)          # har 60 second mein</pre>
+    <pre class="src"># Tarika 2: schedule library (pip install schedule)
+import schedule
+
+schedule.every(10).minutes.do(backup)
+schedule.every().day.at("18:00").do(backup)
+
+while True:
+    schedule.run_pending()   # jo alarm bajna tha, chala do
+    time.sleep(1)</pre>
+    <div class="out">Backup chal gaya...<br>Backup chal gaya...<br>...</div>
+  </div>
+
+  <!-- 5. MAIN PROGRAMS -->
+  <h2 class="sec" id="programs">5️⃣ Main Programs 🚀</h2>
+
+  <div class="card">
+    <h3>🚀 Program 1: File Organizer by Extension</h3>
+    <pre class="src">import os, shutil
+
+folder = "messy"   # is folder mein mix files rakho
+ext_map = {"pdf": "PDFs", "docx": "Docs",
+           "jpg": "Images", "png": "Images",
+           "mp3": "Music", "py": "Code"}
+
+for name in os.listdir(folder):
+    src = os.path.join(folder, name)
+    if not os.path.isfile(src):        # folders ko chhodo
+        continue
+    ext = os.path.splitext(name)[1][1:].lower()   # "pdf"
+    if ext == "":
+        continue                       # extension nahi hai
+    sub = ext_map.get(ext, "Others")
+    dest_dir = os.path.join(folder, sub)
+    os.makedirs(dest_dir, exist_ok=True)
+    shutil.move(src, os.path.join(dest_dir, name))
+    print(name, "→", sub)
+
+print("Folder saaf ho gaya! ✅")</pre>
+    <div class="out">report.pdf → PDFs<br>selfie.jpg → Images<br>song.mp3 → Music<br>notes.docx → Docs<br>data.csv → Others<br>Folder saaf ho gaya! ✅</div>
+  </div>
+
+  <div class="card">
+    <h3>🚀 Program 2: Excel Marks Report Generator</h3>
+    <pre class="src">from openpyxl import Workbook, load_workbook
+
+wb = load_workbook("marks.xlsx")
+ws = wb.active
+
+report = Workbook()
+out = report.active
+out.append(["Name", "Marks", "Result", "Grade"])
+
+for row in ws.iter_rows(min_row=2, values_only=True):
+    name, marks = row
+    if marks >= 40:
+        result = "PASS"
+        grade = "A" if marks >= 75 else ("B" if marks >= 60 else "C")
+    else:
+        result, grade = "FAIL", "-"
+    out.append([name, marks, result, grade])
+    print(name, marks, result, grade)
+
+report.save("report.xlsx")
+print("report.xlsx ban gayi ✅")</pre>
+    <div class="out">Rahul 85 PASS A<br>Priya 92 PASS A<br>Aman 33 FAIL -<br>report.xlsx ban gayi ✅</div>
+    <div class="warn">⚠️ Excel file kholi hui ho toh <code>wb.save()</code> fail hota hai (Permission denied) — pehle Excel band karo!</div>
+  </div>
+
+  <!-- 6. QUESTIONS -->
+  <h2 class="sec" id="questions">6️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Concept Check (jawab ke saath)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td><code>os</code> aur <code>shutil</code> mein kya fark?</td><td>os = paths, list, rename jaise basic kaam; shutil = move/copy jaise high-level file operations</td></tr>
+      <tr><td>2</td><td><code>os.path.join</code> kyu use karein?</td><td>Windows/Mac/Linux ke slash alag hote hain — ye har system ka sahi path banata hai</td></tr>
+      <tr><td>3</td><td>extension kaise nikalte hain?</td><td><code>os.path.splitext(name)[1]</code> → ".pdf"</td></tr>
+      <tr><td>4</td><td><code>exist_ok=True</code> kya karta hai?</td><td>Folder pehle se ho toh error nahi aata</td></tr>
+      <tr><td>5</td><td>openpyxl mein save kya role rakhta hai?</td><td>Database ke commit jaisa — save kiye bina Excel file mein kuch nahi jayega</td></tr>
+      <tr><td>6</td><td>time.sleep aur schedule mein fark?</td><td>sleep = fixed gap ka simple loop; schedule = proper alarm (roz 6 baje, har 10 min)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:52%">Code</th><th>Answer</th></tr>
+      <tr><td><code>os.path.splitext("a.b.c.jpg")[1]</code></td><td><code>".jpg"</code> (aakhri hi extension hota hai)</td></tr>
+      <tr><td><code>os.makedirs("x")</code> jab x pehle se hai</td><td><code>FileExistsError</code> — isliye exist_ok=True</td></tr>
+      <tr><td><code>os.listdir()</code> khaali folder pe</td><td><code>[]</code></td></tr>
+      <tr><td><code>ws.iter_rows(values_only=True)</code> kya deta hai?</td><td>Har row ka tuple — jaise <code>("Rahul", 85)</code></td></tr>
+      <tr><td><code>wb.save()</code> bhool gaye</td><td>Excel file mein kuch nahi aayega</td></tr>
+    </table>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>File Organizer mein <b>counter</b> jodo — har category se kitni files gayi, end mein print karo.</li>
+      <li>Bulk renamer upgrade: user se <b>prefix input</b> lo (jaise "wedding") aur sab files usse rename karo.</li>
+      <li>marks.xlsx mein <b>nayi row append</b> karne wala function likho (existing file load karke).</li>
+      <li>Report generator mein <b>topper row ko highlight</b> karo — <code>cell.font</code> bold karo (hint: <code>from openpyxl.styles import Font</code>).</li>
+      <li><b>Bonus:</b> Ek "backup script" likho jo har 5 minute mein ek folder ki files ko backup folder mein copy kare (shutil.copy + time.sleep).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference)</h3>
+    <pre class="src"># 1. Organizer counters
+counts = {}
+# loop ke andar: counts[sub] = counts.get(sub, 0) + 1
+# end mein: for k, v in counts.items(): print(k, ":", v, "files")
+
+# 2. Custom prefix renamer
+import os
+folder = "photos"
+prefix = input("Prefix likho: ").strip()
+for i, name in enumerate(sorted(os.listdir(folder)), start=1):
+    ext = os.path.splitext(name)[1]
+    os.rename(os.path.join(folder, name),
+              os.path.join(folder, f"{prefix}_{i:03d}{ext}"))
+
+# 3. Excel mein row append
+from openpyxl import load_workbook
+wb = load_workbook("marks.xlsx")
+wb.active.append(["Neha", 88])
+wb.save("marks.xlsx")
+
+# 4. Bold font highlight
+from openpyxl import load_workbook
+from openpyxl.styles import Font
+wb = load_workbook("report.xlsx")
+ws = wb.active
+for row in ws.iter_rows(min_row=2):
+    if row[2].value == "PASS" and row[1].value >= 90:
+        for cell in row:
+            cell.font = Font(bold=True)
+wb.save("report.xlsx")
+
+# 5. Bonus: backup loop
+import shutil, os, time
+while True:
+    os.makedirs("backup", exist_ok=True)
+    for f in os.listdir("important"):
+        shutil.copy(os.path.join("important", f), "backup")
+    print("Backup ho gaya", time.ctime())
+    time.sleep(300)</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Automation kya hai</span></label>
+    <label><input type="checkbox" data-id="c2"><span>os: listdir / join / splitext / makedirs / rename</span></label>
+    <label><input type="checkbox" data-id="c3"><span>shutil: move / copy</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Bulk File Renamer</span></label>
+    <label><input type="checkbox" data-id="c5"><span>pip install openpyxl</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Excel read/write rows</span></label>
+    <label><input type="checkbox" data-id="c7"><span>Program 1: File Organizer</span></label>
+    <label><input type="checkbox" data-id="c8"><span>Program 2: Excel Report Generator</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Scheduling: time.sleep + schedule concept</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Concept Check Questions</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Ek "messy" test folder khud bana ke class mein le chalo — 10 mixed files. Organizer chalane pe sab dekh ke "waah!" nikalta hai — yahi aaj ka WOW moment hai.</div>
+  <div class="tip"><b>2.</b> os.path.join ke bina rename karwao jaan boojh ke — FileNotFoundError dekh ke path samajh aayega. Galti se seekhna best hai.</div>
+  <div class="tip"><b>3.</b> Excel ka output Excel mein hi dikhao — terminal se zyada students ko spreadsheet mein apna data badla hua dekh ke maza aata hai.</div>
+  <div class="tip"><b>4.</b> 45-day course khatam hone wala hai — bolo: "aaj ke do program asli kaam ke hain, inhe apne laptop pe chalao ghar jaake."</div>
+  <div class="tip"><b>5.</b> schedule wala demo live mat chalao (time waste) — code dikhao, concept bolo, ghar pe chalane ko kaho.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day41.html"><span class="dir">← PREV</span>Day 41: GUI with Tkinter</a>
+    <a href="day43.html"><span class="dir">NEXT →</span>Day 43: Testing, Debugging &amp; Git</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 42 of 45 • Kaam robot se karwao, chai tum piyo ☕</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d42-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

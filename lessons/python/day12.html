@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 12 — Comprehensions (List, Dict, Set, Generator)  | PyHero</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day12.html">Day 12</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 12 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 12</div>
+    <h1>Comprehensions — Pythonic One-Liners ✨</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Day 3 (loops) + Day 11 zaroori</span>
+      <span class="chip">🎯 List/Dict/Set comprehensions + generator expressions</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: for loop + append pattern</td><td>Rapid fire QA</td></tr>
+    <tr><td>10–25 min</td><td>List comprehension — loop ko ek line mein</td><td>Board + Code</td></tr>
+    <tr><td>25–40 min</td><td><code>if</code> filter vs <code>if/else</code> transform (position ka khel)</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>Dict comprehension + <code>zip()</code></td><td>Live coding</td></tr>
+    <tr><td>55–65 min</td><td>Set comprehension</td><td>Live coding</td></tr>
+    <tr><td>65–78 min</td><td>Nested comprehension + generator expressions</td><td>Board + Code</td></tr>
+    <tr><td>78–90 min</td><td>Programs: Squares, Word Filter, Dict from Lists</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Purana pattern yaad karo — wahi nayi avatar mein 👗</h3>
+    <div class="speak">"Comprehension koi naya concept nahi hai — tumhara purana for loop hai, ek <b>smart shortcut</b> mein. Jo kaam 4 lines mein hota tha, wo ek line mein. Python walon ne socha: 'loop + append' pattern sab likhte hain, toh iska shortcut kyu na ho?"</div>
+    <p>Side-by-side dikhaao (ye pair board pe bhi likhwao):</p>
+    <pre class="src">nums = [1, 2, 3, 4, 5]
+
+# Purana tareeka (4 lines)
+squares = []
+for n in nums:
+    squares.append(n ** 2)
+
+# Comprehension (1 line)
+squares = [n ** 2 for n in nums]
+
+print(squares)   # [1, 4, 9, 16, 25]</pre>
+    <div class="speak">"Padhne ka order ulta hai: pehle for wala part bolo — 'nums ke har n ke liye' — phir shuru ka expression: 'n ka square lo'. Matlab: <b>peeche se aage padho</b>."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: if filter vs if/else transform — Position ka khel 🎯</h3>
+    <div class="speak">"Do alag cheezein hain, aur likhne ki jagah se pehchani jaati hain: <code>if</code> <b>aakhir mein</b> hai toh wo <b>chhalni</b> hai (kuch items hata deti hai — count badal jata hai). <code>if/else</code> <b>shuru mein</b> hai toh wo <b>badal dene wala</b> hai (har item ka makeover — count same rehta hai)."</div>
+    <pre class="src">nums = [1, 2, 3, 4, 5]
+
+# FILTER: if aakhir mein — sirf evens bachi
+evens = [n for n in nums if n % 2 == 0]
+print(evens)     # [2, 4]  ← 3 items gayab!
+
+# TRANSFORM: if/else shuru mein — har item ka label
+labels = ["even" if n % 2 == 0 else "odd" for n in nums]
+print(labels)    # ['odd', 'even', 'odd', 'even', 'odd']  ← sab 5</pre>
+    <div class="warn">⚠️ Sirf <code>if</code> ko shuru mein likhna SyntaxError hai — <code>[if n % 2 == 0 for n in nums]</code> ❌. Filter wala <code>if</code> hamesha loop ke baad, aur <code>else</code> wala case hamesha pehle.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Dict comprehension — Label wala dabba 🏷️</h3>
+    <div class="speak">"List mein sirf values hoti hain. Dict mein <b>label + value</b> — jaise school diary: subject (label) : marks (value). Dict comprehension mein bas format badal jata hai — square bracket ki jagah curly, aur ek element ki jagah <code>key: value</code> ka jodi."</div>
+    <p><b>zip() ka intro yahan do:</b> <code>zip()</code> do lists ko <b>pair</b> banata hai — jaise shaadi mein jodi matching 😄:</p>
+    <pre class="src">names = ["Aman", "Riya"]
+marks = [85, 92]
+print(list(zip(names, marks)))   # [('Aman', 85), ('Riya', 92)]</pre>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Set comprehension + Generator — Lazy Bum Analogy 😴</h3>
+    <div class="speak">"Generator expression ek <b>lazy banda</b> hai — saara kaam ek saath nahi karta. Pukara (next) karo toh ek item deta hai, phir aaram. List apne aap hi poori memory mein baith jati hai; generator on-demand deta hai. Isliye bade data pe generator <b>memory bachata</b> hai. curly brackets mein bina colon ke = set comprehension; parentheses = generator."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>List comprehension:</b> A short syntax to create a list from an iterable in a single line: <code>[expression for item in iterable]</code>.</li>
+      <li><b>Filter condition:</b> <code>[x for x in iterable if condition]</code> — keeps matching items only.</li>
+      <li><b>Conditional expression:</b> <code>[a if condition else b for x in iterable]</code> — transforms every item.</li>
+      <li><b>Dict comprehension:</b> <code>{key_expr: value_expr for item in iterable}</code>.</li>
+      <li><b>Set comprehension:</b> <code>{expression for item in iterable}</code> — unique values only.</li>
+      <li><b>Generator expression:</b> <code>(expression for item in iterable)</code> — lazy, one-item-at-a-time, memory friendly.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. The Big Brackets Table</h3>
+    <table>
+      <tr><th>Syntax</th><th>Kya banta hai?</th><th>Example</th></tr>
+      <tr><td><code>[x for x in data]</code></td><td><b>List</b> (ordered, changeable)</td><td><code>[1, 4, 9]</code></td></tr>
+      <tr><td><code>{k: v for ...}</code></td><td><b>Dict</b> (label: value)</td><td><code>{'a': 1}</code></td></tr>
+      <tr><td><code>{x for x in data}</code></td><td><b>Set</b> (unique only)</td><td><code>{0, 1, 2}</code></td></tr>
+      <tr><td><code>(x for x in data)</code></td><td><b>Generator</b> (lazy)</td><td><code>&lt;generator object&gt;</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. if ka Position Chart (sabse important board note)</h3>
+    <table>
+      <tr><th>Position</th><th>Form</th><th>Matlab</th><th>Result size</th></tr>
+      <tr><td>Aakhir mein</td><td><code>[x for x in data if cond]</code></td><td><b>Filter</b> — cond True wale hi rakhna</td><td>Chhota ho sakta hai</td></tr>
+      <tr><td>Shuru mein</td><td><code>[A if cond else B for x in data]</code></td><td><b>Transform</b> — har item chunna A ya B</td><td>Same rehta hai</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Basic list comprehension</h3>
+    <pre class="src">squares = [x ** 2 for x in range(1, 6)]
+print(squares)
+
+doubles = [x * 2 for x in [1, 2, 3]]
+print(doubles)</pre>
+    <div class="out">[1, 4, 9, 16, 25]<br>[2, 4, 6]</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – if filter (aakhir mein)</h3>
+    <pre class="src">nums = [1, 2, 3, 4, 5]
+evens = [n for n in nums if n % 2 == 0]
+print(evens)
+
+words = ["apple", "hi", "banana", "ok", "grape"]
+long_words = [w for w in words if len(w) &gt; 2]
+print(long_words)</pre>
+    <div class="out">[2, 4]<br>['apple', 'banana', 'grape']</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – if/else transform (shuru mein)</h3>
+    <pre class="src">labels = ["even" if n % 2 == 0 else "odd" for n in [1, 2, 3, 4]]
+print(labels)
+
+marks = [45, 82, 91, 33]
+result = ["Pass" if m &gt;= 40 else "Fail" for m in marks]
+print(result)</pre>
+    <div class="out">['odd', 'even', 'odd', 'even']<br>['Pass', 'Pass', 'Pass', 'Fail']</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Dict comprehension + zip</h3>
+    <pre class="src">names = ["Aman", "Riya", "Kabir"]
+marks = [85, 92, 78]
+
+result = {name: marks for name, marks in zip(names, marks)}
+print(result)
+
+# Har square number ka dict
+squares = {n: n ** 2 for n in range(1, 4)}
+print(squares)</pre>
+    <div class="out">{'Aman': 85, 'Riya': 92, 'Kabir': 78}<br>{1: 1, 2: 4, 3: 9}</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Set comprehension (unique nikaalo)</h3>
+    <pre class="src">remainders = {x % 3 for x in range(6)}
+print(remainders)
+
+lengths = {len(word) for word in ["hi", "bye", "cat", "dog"]}
+print(lengths)</pre>
+    <div class="out">{0, 1, 2}<br>{2, 3}</div>
+    <div class="tip">🍬 Set mein duplicates <b>khud gayab</b> ho jate hain — 6 numbers the, sirf 3 remainders bache.</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Nested comprehension (list ke andar list)</h3>
+    <pre class="src">matrix = [[1, 2, 3], [4, 5, 6]]
+
+# Flatten: do for, ek hi line mein
+flat = [num for row in matrix for num in row]
+print(flat)
+
+# Har row ka sum
+row_sums = [sum(row) for row in matrix]
+print(row_sums)</pre>
+    <div class="out">[1, 2, 3, 4, 5, 6]<br>[6, 15]</div>
+    <p><b>Padhne ka order:</b> pehla for = bahar wala loop (<code>row</code>), dusra for = andar wala (<code>num</code>) — bilkul nested for loop jaisa, bas left se right.</p>
+  </div>
+
+  <div class="card"><h3>Demo 7 – Generator expression (lazy) 😴</h3>
+    <pre class="src">gen = (x ** 2 for x in range(1, 4))
+print(gen)             # generator object — abhi kuch calculate nahi hua
+print(next(gen))       # pehla item
+print(next(gen))       # dusra item
+
+# Zyada tar use: sum / max ke andar seedha
+total = sum(x ** 2 for x in range(1, 101))
+print(total)           # 338350
+
+mega = sum(x for x in range(1, 101))
+print(mega)            # 5050</pre>
+    <div class="out">&lt;generator object &lt;genexpr&gt; at 0x...&gt;<br>1<br>4<br>338350<br>5050</div>
+    <div class="warn">⚠️ Address (0x...) har run pe alag hota hai. Point: generator print karne se values nahi aati — next() ya sum()/list() se "kholna" padta hai.</div>
+  </div>
+
+  <div class="card"><h3>Program 1: Squares + Evens Squares</h3>
+    <pre class="src"># 1 se 10 tak ke squares
+squares = [n ** 2 for n in range(1, 11)]
+print(squares)
+
+# Sirf odd numbers ke squares
+odd_squares = [n ** 2 for n in range(1, 11) if n % 2 != 0]
+print(odd_squares)</pre>
+    <div class="out">[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]<br>[1, 9, 25, 49, 81]</div>
+  </div>
+
+  <div class="card"><h3>Program 2: Filtering Words</h3>
+    <pre class="src">words = ["python", "is", "a", "super", "fun", "language"]
+
+# 3 letters se lambe words, CAPITAL mein
+big = [w.upper() for w in words if len(w) &gt; 3]
+print(big)
+
+# Har word ki length (dict mein)
+lengths = {w: len(w) for w in words}
+print(lengths)</pre>
+    <div class="out">['PYTHON', 'SUPER', 'LANGUAGE']<br>{'python': 6, 'is': 2, 'a': 1, 'super': 5, 'fun': 3, 'language': 8}</div>
+  </div>
+
+  <div class="card"><h3>Program 3: Dict from Lists (marks report)</h3>
+    <pre class="src">names = ["Aman", "Riya", "Kabir"]
+marks = [85, 92, 78]
+
+# Full report
+report = {name: marks for name, marks in zip(names, marks)}
+print(report)
+
+# Sirf pass (40+) wale
+passed = {n: m for n, m in zip(names, [85, 92, 30]) if m &gt;= 40}
+print(passed)</pre>
+    <div class="out">{'Aman': 85, 'Riya': 92, 'Kabir': 78}<br>{'Aman': 85, 'Riya': 92}</div>
+    <div class="tip">🍬 Ye hi kaam for loop se karte toh 5 lines. Interview tip: simple kaam = comprehension, complex logic = normal loop — readability pehle!</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Comprehension padhne ka order kya hai?</td><td>Peeche se aage — pehle <code>for</code>, phir shuru ka expression</td></tr>
+      <tr><td>2</td><td>Filter wala <code>if</code> kahan likhte hain?</td><td>Loop ke <b>baad</b> (aakhir mein)</td></tr>
+      <tr><td>3</td><td><code>if/else</code> transform kahan likhte hain?</td><td>Loop se <b>pehle</b> (shuru mein)</td></tr>
+      <tr><td>4</td><td><code>{x for x in ...}</code> kya banata hai?</td><td>Set — unique values</td></tr>
+      <tr><td>5</td><td>Generator expression kab use karte hain?</td><td>Bade data pe, jab ek-ek item chahiye — memory bachane ke liye</td></tr>
+      <tr><td>6</td><td>Comprehension hamesha better hai?</td><td>Nahi — logic complex ho toh normal loop readable hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:62%">Code</th><th>Answer</th></tr>
+      <tr><td><code>print([x * 3 for x in [1, 2, 3]])</code></td><td><code>[3, 6, 9]</code></td></tr>
+      <tr><td><code>print([x for x in [5, 8, 2, 9] if x &gt; 4])</code></td><td><code>[5, 8, 9]</code></td></tr>
+      <tr><td><code>print([x ** 2 for x in range(4)])</code></td><td><code>[0, 1, 4, 9]</code></td></tr>
+      <tr><td><code>print({c: c * 2 for c in [1, 2]})</code></td><td><code>{1: 2, 2: 4}</code></td></tr>
+      <tr><td><code>print(["y" if x else "n" for x in [True, False]])</code></td><td><code>['y', 'n']</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>[if x &gt; 2 for x in nums]</code></td><td>Sirf <code>if</code> shuru mein nahi — <code>[x for x in nums if x &gt; 2]</code></td></tr>
+      <tr><td><code>[x for x in nums if x % 2 == 0 else 0]</code></td><td>Filter wale <code>if</code> ke saath <code>else</code> nahi chalta — ya to filter, ya transform (if/else pehle)</td></tr>
+      <tr><td><code>(x: x*2 for x in nums)</code></td><td>Dict hai toh <code>{x: x*2 for ...}</code> — colon curly ke andar</td></tr>
+      <tr><td><code>gen = (x**2 for x in [1,2])</code> → <code>print(gen[0])</code></td><td>Generator indexing support nahi karta — <code>next(gen)</code> ya <code>list(gen)</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 12 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a list comprehension?</td><td>A one-line syntax to build a list from an iterable: [expression for item in iterable].</td></tr>
+      <tr><td>2</td><td>Difference between filter-if and if/else transform?</td><td>Filter-if (at the end) keeps only matching items; if/else (at the start) transforms every item.</td></tr>
+      <tr><td>3</td><td>How do you write a dict comprehension?</td><td>{key_expr: value_expr for item in iterable}.</td></tr>
+      <tr><td>4</td><td>What is a generator expression?</td><td>A lazy iterable written in parentheses that produces items one at a time, saving memory.</td></tr>
+      <tr><td>5</td><td>When should you NOT use a comprehension?</td><td>When the logic is complex (multiple conditions/side effects) — a normal loop is more readable.</td></tr>
+      <tr><td>6</td><td>What does zip() do?</td><td>Pairs items of two or more iterables side by side into tuples.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: 1 se 5 tak numbers ke cubes
+print([n ** 3 for n in range(1, 6)])
+# [1, 8, 27, 64, 125]
+
+# Q2: Words mein sirf vowels wale
+words = ["sky", "apple", "try", "orange"]
+vowel_words = [w for w in words if "a" in w or "e" in w]
+print(vowel_words)      # ['apple', 'orange']
+
+# Q3: Negative numbers ko positive, baaki same
+nums = [-3, 5, -1, 8]
+fixed = [n if n &gt; 0 else -n for n in nums]
+print(fixed)            # [3, 5, 1, 8]
+
+# Q4: Two lists ka dict (country -> capital)
+countries = ["India", "Japan"]
+capitals = ["Delhi", "Tokyo"]
+pairs = {c: cap for c, cap in zip(countries, capitals)}
+print(pairs)            # {'India': 'Delhi', 'Japan': 'Tokyo'}
+
+# Q5: 1-100 ka sum generator se
+print(sum(n for n in range(1, 101)))    # 5050</pre>
+    <div class="out">[1, 8, 27, 64, 125]<br>['apple', 'orange']<br>[3, 5, 1, 8]<br>{'India': 'Delhi', 'Japan': 'Tokyo'}<br>5050</div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>List comprehension se <code>1 se 20 tak</code> ke numbers jo <b>3 ke multiple</b> hain.</li>
+      <li>Har word ka <b>pehla letter capital</b> — comprehension se (<code>w.capitalize()</code>).</li>
+      <li>Dict comprehension se <code>{number: "even"/"odd"}</code> for 1–5.</li>
+      <li>Set comprehension se <code>"programming"</code> string ke <b>unique letters</b>.</li>
+      <li>Nested comprehension se <code>[[1,2,3],[4,5,6]]</code> ko flatten karo (sirf even numbers).</li>
+      <li><b>Bonus:</b> <code>sum()</code> + generator se 1–50 ke <b>even numbers ka sum</b> (expect 650).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Multiples of 3
+print([n for n in range(1, 21) if n % 3 == 0])
+# [3, 6, 9, 12, 15, 18]
+
+# 2. Capitalize
+words = ["aman", "riya", "kabir"]
+print([w.capitalize() for w in words])
+# ['Aman', 'Riya', 'Kabir']
+
+# 3. Even/odd dict
+print({n: ("even" if n % 2 == 0 else "odd") for n in range(1, 6)})
+# {1: 'odd', 2: 'even', 3: 'odd', 4: 'even', 5: 'odd'}
+
+# 4. Unique letters (sorted karke dikhana clear hai)
+print(sorted({ch for ch in "programming"}))
+# ['a', 'g', 'i', 'm', 'n', 'o', 'p', 'r']
+
+# 5. Flatten sirf evens
+matrix = [[1, 2, 3], [4, 5, 6]]
+print([num for row in matrix for num in row if num % 2 == 0])
+# [2, 4, 6]
+
+# Bonus: even sum 1-50
+print(sum(n for n in range(1, 51) if n % 2 == 0))   # 650</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Loop + append pattern → 1 line</span></label>
+    <label><input type="checkbox" data-id="c2"><span>List comprehension basics</span></label>
+    <label><input type="checkbox" data-id="c3"><span>if filter vs if/else transform</span></label>
+    <label><input type="checkbox" data-id="c4"><span>zip() + dict comprehension</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Set comprehension</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Nested comprehension</span></label>
+    <label><input type="checkbox" data-id="c7"><span>Generator expressions + next()/sum()</span></label>
+    <label><input type="checkbox" data-id="c8"><span>Programs: Squares + Word Filter + Dict from Lists</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Student Test</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Har comprehension pehle <b>normal loop mein likhwao</b>, phir contract karwao — reverse bhi kabhi kabhi karwao (comprehension ko loop mein kholo). Dono direction aayi toh concept pakka.</div>
+  <div class="tip"><b>2.</b> if position wala confusion sabse common hai — board pe "aakhir mein = chhalni, shuru mein = makeover" wala chart hamesha chipka rakho.</div>
+  <div class="tip"><b>3.</b> Generator demo mein <code>print(gen)</code> ka "kuch nahi aaya" moment mat chhodo — yahi lazy hone ka proof hai. next() se ek-ek item nikal ke dikhao.</div>
+  <div class="tip"><b>4.</b> Set comprehension ke output ka order kisi exam mein guarantee nahi — answer likhte waqt "unique values" bolna, order nahi.</div>
+  <div class="tip"><b>5.</b> Kal recursion hai — ending mein bolo: "kal function apne aap ko hi call karega — mind = blown 🤯".</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day11.html"><span class="dir">← PREV</span>Day 11: Lambda, map(), filter(), reduce()</a>
+    <a href="day13.html"><span class="dir">NEXT →</span>Day 13: Recursion</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 12 of 45 • Kal poochna: "comprehension kis se bachata hai?" 🔥</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d12-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 45 — Graduation Day &amp; The Road Ahead  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day45.html">Day 45</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 45 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 45</div>
+    <h1>Graduation Day — Present, Recap &amp; The Road Ahead 🎓</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1–2 hr (celebrate + plan)</span>
+      <span class="chip">🎓 Course Complete</span>
+      <span class="chip">🎯 Present project + Recap + Next roadmap</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#present">🏆 Project Present Karna</a>
+    <a href="#recap">📚 Course Recap (Day 1–45)</a>
+    <a href="#mistakes">⚠️ Common Mistakes</a>
+    <a href="#roadmap">🚀 NEXT Roadmap</a>
+    <a href="#interview">💼 Interview Prep</a>
+    <a href="#homework">🏠 Life Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Aakhri Class Ka Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Project final check — features, comments, README</td><td>Checklist</td></tr>
+    <tr><td>10–35 min</td><td>Har student ka 3-min project demo</td><td>Presentation</td></tr>
+    <tr><td>35–50 min</td><td>Course recap — Day 1 se 45 tak table</td><td>Discussion</td></tr>
+    <tr><td>50–60 min</td><td>Common mistakes recap — 10 galtiyan jo ab kabhi nahi</td><td>Board</td></tr>
+    <tr><td>60–80 min</td><td>NEXT roadmap — Django/FastAPI, DSA, Data Science, freelancing</td><td>Discussion</td></tr>
+    <tr><td>80–90 min</td><td>Interview basics + certificate + motivation 🎓</td><td>Celebration</td></tr>
+  </table>
+
+  <!-- 2. PRESENT -->
+  <h2 class="sec" id="present">2️⃣ Project Finish &amp; Present Karo 🏆</h2>
+
+  <div class="card">
+    <h3>Present karne se pehle — 3 cheezein pakki karo</h3>
+    <ol>
+      <li><b>Features working:</b> har MVP feature chal raha hai, crash nahi hota (input galat do ke check karo).</li>
+      <li><b>Code commented:</b> har function ka docstring, tricky lines pe comments — <code>def add_expense(...):</code> ke upar "kya karta hai" likha ho.</li>
+      <li><b>README.md:</b> project ka introduction, features list, run karne ka tareeka, kya seekha — sab likha ho.</li>
+    </ol>
+    <div class="warn">⚠️ Presentation se pehle ek baar <code>git status</code> chalao — sab kuch commit + push hona chahiye. Adhoora push = adhoora homework.</div>
+  </div>
+
+  <div class="card">
+    <h3>3-Minute Demo Ka Formula (speaker bano 🎤)</h3>
+    <div class="speak">"Bolo: 1) <b>Kya banaya</b> — ek line mein. 2) <b>Kaise chalta hai</b> — live 2 features chala ke dikhao. 3) <b>Kya seekha</b> — ek concept jo pehle nahi aata tha. Bas — 3 minute, full confidence."</div>
+    <p>Live demo se pehle ek dry run zaroor karo. Screen recording bhi le sakte ho (backup ke liye).</p>
+  </div>
+
+  <div class="card">
+    <h3>Aaj ka chhota fun program — apna certificate chalao 🎓</h3>
+    <pre class="src"># certificate.py — apna naam daalo aur chalao!
+name = input("Graduate ka naam: ")
+line = "=" * 44
+print()
+print(line)
+print("🎓  PyHero Graduation Certificate  🎓")
+print(line)
+print(f"  {name} ne 45 din mein Python complete kiya.")
+print("  Day 1 ke 'Hello World' se lekar Final Project tak!")
+print(line)</pre>
+    <div class="out">Graduate ka naam: Jatin<br><br>============================================<br>🎓  PyHero Graduation Certificate  🎓<br>============================================<br>  Jatin ne 45 din mein Python complete kiya.<br>  Day 1 ke 'Hello World' se lekar Final Project tak!<br>============================================</div>
+  </div>
+
+  <!-- 3. RECAP -->
+  <h2 class="sec" id="recap">3️⃣ Course Recap — Day 1 se Day 45 Tak 📚</h2>
+  <p class="sub">Yeh table poora course hai — ek nazar mein. Har row pe ek-ek line bolo: "isme kya seekha tha?"</p>
+
+  <div class="card">
+    <table>
+      <tr><th style="width:16%">Days</th><th style="width:24%">Phase</th><th>Topics</th></tr>
+      <tr><td>Day 1–8</td><td>Foundations</td><td>print/input, variables, data types, operators, if/elif/else + match-case, for/while loops, patterns, strings &amp; methods, f-strings, lists, tuples/sets/dictionaries</td></tr>
+      <tr><td>Day 9–13</td><td>Functions &amp; Clean Code</td><td>def, parameters, return, scope, *args/**kwargs, lambda/map/filter/reduce, comprehensions, recursion</td></tr>
+      <tr><td>Day 14–17</td><td>Errors, Files &amp; Modules</td><td>try/except/finally, custom exceptions, txt/CSV/JSON files, modules, pip, virtual environments, standard library (math, random, datetime, os…)</td></tr>
+      <tr><td>Day 18–24</td><td>OOP</td><td>classes, __init__, self, class/static methods, encapsulation + @property, inheritance + super()/MRO, polymorphism + dunder methods, abstraction (ABC), OOP mini project</td></tr>
+      <tr><td>Day 25–30</td><td>Advanced Python</td><td>iterators &amp; generators, decorators &amp; closures, regex, multithreading/multiprocessing, type hints + walrus operator, PEP8 &amp; best practices</td></tr>
+      <tr><td>Day 31–36</td><td>Data Science Libraries</td><td>NumPy arrays + broadcasting, Pandas Series/DataFrame, cleaning + groupby + merge, Matplotlib/Seaborn, data analysis mini project</td></tr>
+      <tr><td>Day 37–42</td><td>Real-World Libraries</td><td>requests + REST APIs (JSON), BeautifulSoup scraping, Flask web app, sqlite3 database, Tkinter GUI, openpyxl Excel automation</td></tr>
+      <tr><td>Day 43–45</td><td>Final Projects &amp; Career</td><td>unittest/pytest, traceback + pdb debugging, Git (init/add/commit/push/clone), final project build, graduation 🎓</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. COMMON MISTAKES -->
+  <h2 class="sec" id="mistakes">4️⃣ Common Mistakes Recap — 10 Galtiyan Jo Ab Kabhi Nahi ⚠️</h2>
+
+  <div class="card">
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:44%">Galti</th><th>Sahi Tareeka</th></tr>
+      <tr><td>1</td><td><code>if x = 5:</code> (assignment in condition)</td><td>Compare karna hai to <code>==</code></td></tr>
+      <tr><td>2</td><td><code>age = input(...)</code> ke baad <code>age + 1</code></td><td>input() hamesha str deta hai → <code>int(input(...))</code></td></tr>
+      <tr><td>3</td><td>Mixed tabs/spaces — IndentationError</td><td>Har jagah sirf 4 spaces (editor ka auto-indent)</td></tr>
+      <tr><td>4</td><td><code>my_list[len(my_list)]</code> — out of range</td><td>Last index <code>len - 1</code> hota hai, ya seedha <code>my_list[-1]</code></td></tr>
+      <tr><td>5</td><td>Loop mein hi list se items hatana</td><td>Nayi list banao, ya copy pe iterate karo</td></tr>
+      <tr><td>6</td><td><code>def add(item, items=[]):</code> — mutable default</td><td><code>items=None</code> lo, andar <code>items = items or []</code></td></tr>
+      <tr><td>7</td><td><code>if a == "5" is "5":</code> jaisi ulta-pulta identity</td><td>Value ke liye <code>==</code>, identity ke liye sirf <code>is</code></td></tr>
+      <tr><td>8</td><td>User input / file bina try/except ke</td><td>Jo bhi bahar se aata hai, use except mein pakdo</td></tr>
+      <tr><td>9</td><td>sqlite mein <code>conn.commit()</code> bhoolna</td><td>INSERT/UPDATE/DELETE ke baad commit — warna data gaya</td></tr>
+      <tr><td>10</td><td>Test file ka naam <code>mytests.py</code>, function <code>check()</code></td><td>pytest ko chahiye <code>test_*.py</code> + <code>test_*</code> functions</td></tr>
+    </table>
+  </div>
+
+  <!-- 5. ROADMAP -->
+  <h2 class="sec" id="roadmap">5️⃣ NEXT Roadmap — Course Ke Baad Kya? 🚀</h2>
+
+  <div class="card">
+    <h3>6 Raste — Ek Chuno (ya mila mila chalo)</h3>
+    <table>
+      <tr><th style="width:22%">Path</th><th>Kya Seekhoge</th><th style="width:34%">Pehla Kadam (Day 46 😉)</th></tr>
+      <tr><td>🌐 Web Development</td><td><b>Django</b> (batteries included, bade projects) ya <b>FastAPI</b> (modern, fast, async APIs)</td><td>FastAPI docs ka "First Steps" app chalao, ya apne Flask To-Do ko database ke saath upgrade karo</td></tr>
+      <tr><td>🧠 DSA in Python</td><td>Arrays, strings, hashing, two pointers, stacks/queues, recursion, trees — coding interviews ki buniyaad</td><td>LeetCode Easy — roz 1 problem, 30 din ka streak banao</td></tr>
+      <tr><td>📊 Data Science / ML</td><td>NumPy → Pandas → visualization → scikit-learn (regression, classification)</td><td>Kaggle ka "Titanic" notebook khud chalao aur samjho</td></tr>
+      <tr><td>🤖 Automation &amp; Freelancing</td><td>Scripts, bots, web scraping, Excel/Email automation — clients ke kaam ka paisa</td><td>3 ready demo scripts banao + Upwork/Fiverr profile</td></tr>
+      <tr><td>🌏 Open Source</td><td>Real projects mein contribution — GitHub flow, PRs, code review</td><td>"good first issue" label dhundo, docs fix se shuru karo</td></tr>
+      <tr><td>💼 Portfolio &amp; Jobs</td><td>GitHub profile, pinned projects, resume, interview prep</td><td>Expense Tracker ka README polish karo + GitHub profile README banao</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Portfolio Building — 3 Rule</h3>
+    <ul>
+      <li><b>Kam projects, gehre projects:</b> 3 achhe projects &gt; 15 adhoore. Har ek ka README + screenshots + live demo.</li>
+      <li><b>Sab kuch GitHub pe:</b> meaningful commit messages (Day 43), .gitignore saaf, koi API key hardcode nahi.</li>
+      <li><b>Story taiyar rakho:</b> har project ke liye 30-second jawab — "problem kya thi, maine kaise solve kiya, kya seekha".</li>
+    </ul>
+  </div>
+
+  <!-- 6. INTERVIEW -->
+  <h2 class="sec" id="interview">6️⃣ Interview Prep Basics — Pehle 8 Sawaal 💼</h2>
+
+  <div class="card">
+    <h3>Fresher Interview ke Most-Asked Questions (crisp answers)</h3>
+    <table>
+      <tr><th style="width:38%">Question</th><th>Short Answer</th></tr>
+      <tr><td>Mutable vs immutable kya hai?</td><td>Mutable = badal sakta hai (list, dict, set); immutable = nahi (int, float, str, tuple)</td></tr>
+      <tr><td>list vs tuple?</td><td>list mutable hai <code>[1, 2]</code>, tuple immutable <code>(1, 2)</code> — fix data ke liye tuple</td></tr>
+      <tr><td><code>==</code> vs <code>is</code>?</td><td><code>==</code> value compare karta hai, <code>is</code> memory identity (same object?)</td></tr>
+      <tr><td>dict kya hai aur kyu fast hai?</td><td>Key-value mapping; average case O(1) lookup (hashing se)</td></tr>
+      <tr><td>break vs continue?</td><td>break loop ko poora rok deta hai, continue sirf current iteration skip karta hai</td></tr>
+      <tr><td>try/except kyu use karte hain?</td><td>Taaki error pe program crash na ho — error ko handle karke aage chale</td></tr>
+      <tr><td>Function kya hai, kyu chahiye?</td><td>Naam wala reusable code block — likhna ek baar, use har jagah (DRY principle)</td></tr>
+      <tr><td>Git mein commit vs push?</td><td>commit = local snapshot save; push = wo snapshots GitHub (remote) pe bhejna</td></tr>
+    </table>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Life Homework — Course Khatam, Seekhna Nahi 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Apna final project GitHub pe final-push karo + ek 2-minute ki screen recording banao.</li>
+      <li>GitHub profile README banao — kaun ho, kya seekha, 3 projects ke links.</li>
+      <li>Upar ke 6 raston mein se <b>ek chuno</b> aur uska "pehla kadam" is hafte complete karo.</li>
+      <li><b>30-day DSA start:</b> roz 1 LeetCode Easy — 30 din ka calendar banao, roz tick karo.</li>
+      <li><b>Bonus:</b> kisi beginner ko jo aaj aata hai wo sikhao — sikhana sabse bada revision hai.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Sample 30-Day Plan (Teacher Reference)</h3>
+    <pre class="src"># Hafte 1: arrays + strings   → roz 1 Easy (Two Sum, Reverse String, Palindrome...)
+# Hafte 2: hashing + loops    → dict/set wale problems, Valid Anagram type
+# Hafte 3: functions + logic  → recursion practice, FizzBuzz se aage
+# Hafte 4: revision + 1 mini  → apne 5 favourite problems dobara, ek blog/notes likho
+# Roz ka routine: 20 min solve + 10 min dusre ka solution padho = 45 din se 45 x aage 🚀</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist — Aakhri Baar</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Project ke saare features working</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Code commented + docstrings</span></label>
+    <label><input type="checkbox" data-id="c3"><span>README.md complete</span></label>
+    <label><input type="checkbox" data-id="c4"><span>3-min demo practice ho gayi</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Course recap table padh di</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Common mistakes list revise ki</span></label>
+    <label><input type="checkbox" data-id="c7"><span>NEXT roadmap ka path choose kiya</span></label>
+    <label><input type="checkbox" data-id="c8"><span>Interview ke 8 questions revise</span></label>
+    <label><input type="checkbox" data-id="c9"><span>GitHub profile + final push done</span></label>
+    <label><input type="checkbox" data-id="c10"><span>30-day plan notebook mein likha</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Certificate apne naam se chalaya 🎓</span></label>
+    <label><input type="checkbox" data-id="c12"><span>Life homework plan ready</span></label>
+  </div>
+
+  <h2 class="sec">🎓 Aakhri Baat — Meri Tamanna Tumse</h2>
+  <div class="speak">"45 din pehle tumne ek line likhi thi — print("Hello World"). Aaj tum databases, APIs, OOP, tests aur Git ke saath poora project bana chuke ho. Yaad rakhna: tumne sirf Python nahi seekha — tumne seekha ki <b>kuch bhi naya ho, todo nahi, todna nahi</b>. Wahi asli skill hai. Ab ruko mat — Day 46 khud tumhara intezar nahi karega. Jao, code karo, galti karo, seekho — aur ek din kisi beginner ko wahi chai wala analogy sunana. 🐍💛"</div>
+  <div class="tip">🎓 <b>Congratulations, Graduate!</b> — "Hello World" se "Graduation Day" tak: 45 lessons, 8 phases, 1 naya programmer. Ab tum Python Developer ho.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day44.html"><span class="dir">← PREV</span>Day 44: Final Project Build Day</a>
+    <div class="disabled"><span class="dir">NEXT →</span>🎓 Course Complete — Ab tum Python Developer ho!</div>
+  </div>
+
+  <footer>🐍 PyHero • Day 45 of 45 • 45 din, 45 lessons — ab tum programmer ho 🎓</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d45-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

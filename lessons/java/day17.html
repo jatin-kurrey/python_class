@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 17 — Collections — ArrayList, LinkedList, List Interface | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day17.html">Day 17</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 17 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 17</div>
+    <h1>Collections — ArrayList, LinkedList, List Interface 📚</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍💻 Intermediate</span>
+      <span class="chip">🎯 Dynamic lists handle karna</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Array ki problem — size fix kyu problem hai?</td><td>Discussion</td></tr>
+    <tr><td>10–15 min</td><td>Collections Framework ka naksha</td><td>Board diagram</td></tr>
+    <tr><td>15–35 min</td><td>ArrayList — add, get, set, remove, size</td><td>Live coding</td></tr>
+    <tr><td>35–50 min</td><td>ArrayList pe loop — for-each aur index loop</td><td>Board + Code</td></tr>
+    <tr><td>50–65 min</td><td>LinkedList — addFirst, addLast, remove</td><td>Live coding</td></tr>
+    <tr><td>65–80 min</td><td>List Interface — polymorphism + ArrayList vs LinkedList</td><td>Board + Code</td></tr>
+    <tr><td>80–85 min</td><td>Student Test</td><td>Written test</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Array ki problem — Thali vs Buffet 🍽️</h3>
+    <div class="speak">"Array ek <b>fixed thali</b> hai — banate waqt tay hai ki usme 4 katora hain. Baad mein 5th katora nahi jud sakta, chhota bhi nahi ho sakta. ArrayList ek <b>buffet counter</b> hai — jitne guest aa jayein, dishes badhti jaati hai. Real programs mein humesha pata nahi hota data kitna aayega — isliye ArrayList zyada use hota hai."</div>
+    <p>Class se poocho: "Facebook ke users ka array banate, to size kya likhte?" — Jawab: nahi likh sakte, isliye collection chahiye. Ye sawal Array ki limitation turant clear kar deta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Collections Framework ka Naksha 🗺️</h3>
+    <div class="speak">"Collections ek poori <b>family</b> hai. Sabse upar <b>Collection</b> interface, uske neeche do bade khandan: <b>List</b> (order wali line — duplicates allowed) aur <b>Set</b> (unique items only). Aaj hum List ke do hero padhenge — ArrayList aur LinkedList. Agla class Set aur Map ke heroes laayega."</div>
+    <p>Board pe chhota diagram banao: Collection → List → (ArrayList, LinkedList) aur Collection → Set → (HashSet). Aaj ke liye bas List wali line highlight karo.</p>
+    <div class="warn">⚠️ Import bhulna common mistake hai: <code>import java.util.ArrayList;</code> ke bina compiler ArrayList ko nahi pehchanega. Har demo se pehle import line dikhao.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: ArrayList — Bus ki Seats Analogy 🚌</h3>
+    <div class="speak">"ArrayList ko bus ki seats samjho — har seat ka <b>number (index)</b> hai, 0 se shuru. Naya passenger aaya to sabse peeche wali seat milti hai (add). Koi beech se utar gaya to peeche wale sab ek seat aage khisak jaate hain (remove). Seat number se koi bhi passenger turant mil jata hai (get) — bas index batao."</div>
+    <p><b>Yaad rakho:</b> Index <b>0 se</b> start hota hai — pehla element <code>get(0)</code>, dusra <code>get(1)</code>. Ye off-by-one mistake har naye student karta hai, pehle hi demo mein dikhao.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: ArrayList&lt;String&gt; — Sirf Ek Type ka Saman 🏷️</h3>
+    <div class="speak">"Angle brackets <code>&lt;String&gt;</code> ka matlab: 'is dabbe mein sirf String aayegi'. Isse <b>generics</b> kehte hain — agle hafte iski poori class hai, aaj bas itna samjho ki type-safe list banti hai. Galat type daalne ki koshish karoge to compiler hi rok dega."</div>
+    <p><b>Wrapper class ka point zaroor bolna:</b> <code>ArrayList&lt;int&gt;</code> galat hai — collection mein objects hi jaate hain, isliye <code>ArrayList&lt;Integer&gt;</code> likhte hain. Java autoboxing se <code>int</code> ko khud <code>Integer</code> mein badal leta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: LinkedList — Train ki Bogies Analogy 🚂</h3>
+    <div class="speak">"LinkedList train hai — har bogie (node) mein do cheezein hain: <b>data</b> aur <b>agli bogie ka address</b>. Naya bogie beech mein jodna aasan hai — bas do connections badlo, poori train hilni nahi padti. Lekin 50th bogie tak pahunchne ke liye ek-ek karke aage jana padta hai — koi seat number se direct jump nahi."</div>
+    <p>ArrayList se compare karo: ArrayList <b>index se instant access</b> deta hai, LinkedList <b>beech mein insert/delete</b> mein fast hai. Board pe dono ke use-cases likhwao.</p>
+    <div class="tip">🍬 LinkedList mein <code>addFirst()</code> aur <code>addLast()</code> milte hain — ArrayList mein ye methods nahi hote. Isi se interview mein difference poochte hain.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: List Interface — Remote Analogy 🎛️</h3>
+    <div class="speak">"TV ka remote ek hai, chahe Sony TV ho ya LG — remote sirf buttons jaanta hai, brand nahi. <b>List</b> interface wahi remote hai: <code>List&lt;String&gt; list = new ArrayList&lt;&gt;()</code> ya <code>new LinkedList&lt;&gt;()</code> — dono chalenge, kyunki dono List ke rules follow karte hain. Kal company ne ArrayList badal di to code ki ek line change hogi, poora code nahi."</div>
+    <p>Ye Day 12 wale polymorphism ka direct use hai — "interface reference, child object". Students ne pehle dekha hoga, ab practical samajh aayega.</p>
+  </div>
+
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Collections Framework:</b> Java ke ready-made classes aur interfaces jo data ko store, retrieve aur manipulate karne ke liye hain.</li>
+      <li><b>List:</b> An ordered collection that allows duplicate elements and index-based access.</li>
+      <li><b>ArrayList:</b> A resizable-array implementation of List — fast random access.</li>
+      <li><b>LinkedList:</b> A doubly-linked list implementation of List — fast insertions and deletions.</li>
+      <li><b>Index:</b> Element ki position, 0 se shuru.</li>
+      <li><b>Wrapper Class:</b> Primitive type ka object form — int → Integer, double → Double.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. ArrayList Methods Table</h3>
+    <table>
+      <tr><th>Method</th><th>Kya karta hai</th><th>Example</th></tr>
+      <tr><td><code>add(x)</code></td><td>End mein element jodta hai</td><td><code>list.add("Mango")</code></td></tr>
+      <tr><td><code>get(i)</code></td><td>Index i ka element deta hai</td><td><code>list.get(0)</code></td></tr>
+      <tr><td><code>set(i, x)</code></td><td>Index i ka element badalta hai</td><td><code>list.set(1, "Grapes")</code></td></tr>
+      <tr><td><code>remove(x)</code></td><td>Element ya index se hatata hai</td><td><code>list.remove("Mango")</code></td></tr>
+      <tr><td><code>size()</code></td><td>Elements ki ginti</td><td><code>list.size()</code></td></tr>
+      <tr><td><code>contains(x)</code></td><td>Element hai ya nahi (boolean)</td><td><code>list.contains("Apple")</code></td></tr>
+      <tr><td><code>indexOf(x)</code></td><td>Element ka pehla index</td><td><code>list.indexOf("Amit")</code></td></tr>
+      <tr><td><code>isEmpty()</code></td><td>Khali hai ya nahi</td><td><code>list.isEmpty()</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. ArrayList vs LinkedList</h3>
+    <table>
+      <tr><th>Point</th><th>ArrayList</th><th>LinkedList</th></tr>
+      <tr><td>Memory structure</td><td>Continuous resizable array</td><td>Nodes — data + next/prev address</td></tr>
+      <tr><td><code>get(index)</code></td><td>Fast — direct jump</td><td>Slow — shuru se walk karna padta hai</td></tr>
+      <tr><td>Beech mein insert/delete</td><td>Slow — elements shift hote hain</td><td>Fast — sirf connections badalte hain</td></tr>
+      <tr><td>Extra methods</td><td>—</td><td><code>addFirst()</code>, <code>addLast()</code>, <code>removeFirst()</code></td></tr>
+      <tr><td>Kab use karein</td><td>Read zyada, write kam</td><td>Insert/delete zyada, queue jaisa kaam</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Syntax Cheat Sheet</h3>
+    <pre class="src">import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
+
+ArrayList&lt;String&gt; list = new ArrayList&lt;&gt;();   // basic
+List&lt;String&gt; list = new ArrayList&lt;&gt;();        // interface reference (best practice)
+ArrayList&lt;Integer&gt; nums = new ArrayList&lt;&gt;();  // int nahi, Integer!
+
+for (String item : list) { }                  // for-each loop
+for (int i = 0; i &lt; list.size(); i++) { }     // index loop
+Collections.sort(list);                       // sorting (java.util.Collections)</pre>
+  </div>
+
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — har demo compile karke dikhao:</p>
+
+  <div class="card"><h3>Demo 1 – ArrayList Basics: add, get, set, remove</h3>
+    <pre class="src">import java.util.ArrayList;
+
+public class FruitList {
+    public static void main(String[] args) {
+        ArrayList&lt;String&gt; fruits = new ArrayList&lt;&gt;();
+        fruits.add("Apple");
+        fruits.add("Banana");
+        fruits.add("Mango");
+        System.out.println("List: " + fruits);
+        System.out.println("Size: " + fruits.size());
+        System.out.println("Index 1: " + fruits.get(1));
+        fruits.set(1, "Grapes");
+        fruits.remove("Mango");
+        System.out.println("After update: " + fruits);
+    }
+}</pre>
+    <div class="out">List: [Apple, Banana, Mango]<br>Size: 3<br>Index 1: Banana<br>After update: [Apple, Grapes]</div>
+    <p><b>Dikhao:</b> <code>set(1, "Grapes")</code> ne Banana ki jagah le li, <code>remove("Mango")</code> ne Mango ko hata diya — size khud adjust ho gaya. Array mein ye sab manually karna padta tha.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – ArrayList pe Loop + Autoboxing</h3>
+    <pre class="src">import java.util.ArrayList;
+
+public class MarksList {
+    public static void main(String[] args) {
+        ArrayList&lt;Integer&gt; marks = new ArrayList&lt;&gt;();
+        marks.add(85);   // int khud Integer ban gaya (autoboxing)
+        marks.add(72);
+        marks.add(90);
+        marks.add(60);
+        int total = 0;
+        for (int m : marks) {   // Integer khud int ban gaya (unboxing)
+            total += m;
+        }
+        System.out.println("Marks: " + marks);
+        System.out.println("Total: " + total);
+        System.out.println("Average: " + (total / marks.size()));
+        for (int i = 0; i &lt; marks.size(); i++) {
+            System.out.println("Subject " + (i + 1) + ": " + marks.get(i));
+        }
+    }
+}</pre>
+    <div class="out">Marks: [85, 72, 90, 60]<br>Total: 307<br>Average: 76<br>Subject 1: 85<br>Subject 2: 72<br>Subject 3: 90<br>Subject 4: 60</div>
+    <p><b>Point out karo:</b> for-each loop tab use karo jab index nahi chahiye; index loop tab jab position chahiye. Dono ka use-case alag hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – LinkedList: Queue Simulation</h3>
+    <pre class="src">import java.util.LinkedList;
+
+public class TokenQueue {
+    public static void main(String[] args) {
+        LinkedList&lt;String&gt; queue = new LinkedList&lt;&gt;();
+        queue.addLast("Amit");
+        queue.addLast("Priya");
+        queue.addLast("Rahul");
+        System.out.println("Queue: " + queue);
+        queue.addFirst("VIP Zoya");
+        System.out.println("After addFirst: " + queue);
+        System.out.println("Served: " + queue.removeFirst());
+        System.out.println("Served: " + queue.removeLast());
+        System.out.println("Final queue: " + queue);
+    }
+}</pre>
+    <div class="out">Queue: [Amit, Priya, Rahul]<br>After addFirst: [VIP Zoya, Amit, Priya, Rahul]<br>Served: VIP Zoya<br>Served: Rahul<br>Final queue: [Amit, Priya]</div>
+    <p><b>Bank counter ki kahani:</b> line ke aage se log serve hote hain, peeche se join karte hain. VIP aaya to sabse aage. LinkedList ke dono side se kaam karna iske special methods se aasan hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – List Interface: Ek Method, Dono Lists</h3>
+    <pre class="src">import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
+
+public class InterfaceDemo {
+    static void printList(List&lt;String&gt; list) {
+        for (String item : list) {
+            System.out.println("- " + item);
+        }
+    }
+
+    public static void main(String[] args) {
+        List&lt;String&gt; a = new ArrayList&lt;&gt;();
+        a.add("Java");
+        a.add("Python");
+        List&lt;String&gt; b = new LinkedList&lt;&gt;();
+        b.add("SQL");
+        b.add("Git");
+        printList(a);
+        printList(b);
+    }
+}</pre>
+    <div class="out">- Java<br>- Python<br>- SQL<br>- Git</div>
+    <p><b>Samjhao:</b> <code>printList</code> ko pata hi nahi ki andar ArrayList hai ya LinkedList — wo sirf <b>List</b> ka contract follow karta hai. Ye flexible code likhne ki asli shakti hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Searching aur Sorting (aaj ka WOW moment) 🤯</h3>
+    <pre class="src">import java.util.ArrayList;
+import java.util.Collections;
+
+public class SortDemo {
+    public static void main(String[] args) {
+        ArrayList&lt;String&gt; students = new ArrayList&lt;&gt;();
+        students.add("Rahul");
+        students.add("Amit");
+        students.add("Priya");
+        Collections.sort(students);   // ek line mein sort!
+        System.out.println("Sorted: " + students);
+        System.out.println("Contains Priya? " + students.contains("Priya"));
+        System.out.println("Index of Amit: " + students.indexOf("Amit"));
+    }
+}</pre>
+    <div class="out">Sorted: [Amit, Priya, Rahul]<br>Contains Priya? true<br>Index of Amit: 0</div>
+    <div class="tip">🍬 Yaad dilao: <code>Arrays.sort()</code> array ke liye tha, <code>Collections.sort()</code> list ke liye hai. Ek letter ka difference, kaam alag.</div>
+  </div>
+
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Array aur ArrayList mein main difference?</td><td>Array ka size fixed hota hai, ArrayList ka dynamic</td></tr>
+      <tr><td>2</td><td><code>ArrayList&lt;int&gt;</code> kyu galat hai?</td><td>Collection sirf objects rakhta hai — <code>Integer</code> wrapper class use karo</td></tr>
+      <tr><td>3</td><td>ArrayList ka pehla element kaise nikaloge?</td><td><code>list.get(0)</code> — index 0 se start hota hai</td></tr>
+      <tr><td>4</td><td>LinkedList kis kaam mein ArrayList se behtar?</td><td>Beech mein baar-baar insert/delete karna</td></tr>
+      <tr><td>5</td><td><code>List&lt;String&gt; l = new ArrayList&lt;&gt;()</code> mein List kya hai?</td><td>Interface — reference type; object ArrayList ka hai</td></tr>
+      <tr><td>6</td><td>List duplicates allow karti hai?</td><td>Haan — List ordered hai aur duplicates allowed hain</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:50%">Code</th><th>Answer</th></tr>
+      <tr><td><code>list.add("A"); list.add("A"); list.size();</code></td><td><code>2</code> — duplicates allowed</td></tr>
+      <tr><td>3 items wali list → <code>list.get(3)</code></td><td><code>IndexOutOfBoundsException</code> (valid index 0-2)</td></tr>
+      <tr><td><code>list.remove(0)</code> vs <code>list.remove("A")</code></td><td>Pehla index se hatata hai, dusra value se</td></tr>
+      <tr><td><code>list.isEmpty()</code> jab list khali ho</td><td><code>true</code></td></tr>
+      <tr><td><code>Collections.sort()</code> ke baad [Rahul, Amit] →</td><td><code>[Amit, Rahul]</code> — alphabetical</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>ArrayList names = new ArrayList();</code> → <code>String s = names.get(0);</code></td><td>Raw type — <code>ArrayList&lt;String&gt;</code> likho warna cast karna padega</td></tr>
+      <tr><td><code>ArrayList&lt;int&gt; nums;</code></td><td>Wrapper class — <code>ArrayList&lt;Integer&gt;</code></td></tr>
+      <tr><td>import ke bina <code>ArrayList</code> use karna</td><td><code>cannot find symbol</code> — <code>import java.util.ArrayList;</code> add karo</td></tr>
+      <tr><td><code>list.get(0)</code> jab list khali ho</td><td><code>IndexOutOfBoundsException</code> — pehle <code>isEmpty()</code> check karo</td></tr>
+    </table>
+  </div>
+
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 17 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is the Collections Framework?</td><td>A set of interfaces and classes in java.util that store and process groups of objects — e.g., List, Set, Map, ArrayList, HashMap.</td></tr>
+      <tr><td>2</td><td>What is a List?</td><td>An ordered collection that allows duplicates and provides index-based access.</td></tr>
+      <tr><td>3</td><td>ArrayList vs LinkedList?</td><td>ArrayList uses a resizable array — fast random access, slow middle insertion. LinkedList uses nodes with links — fast insertion/deletion, slow random access.</td></tr>
+      <tr><td>4</td><td>Why Integer and not int in ArrayList?</td><td>Collections store only objects; Integer is the wrapper class of int, and autoboxing converts between them automatically.</td></tr>
+      <tr><td>5</td><td>Why program to the List interface?</td><td>Code becomes implementation-independent — implementation badalne pe baaki code nahi badalta.</td></tr>
+      <tr><td>6</td><td>Which method gives the number of elements?</td><td><code>size()</code> — array jaisi <code>length</code> nahi, method hai.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Question — Solution</h3>
+    <pre class="src">import java.util.ArrayList;
+import java.util.Scanner;
+
+public class TodoList {
+    public static void main(String[] args) {
+        ArrayList&lt;String&gt; tasks = new ArrayList&lt;&gt;();
+        Scanner sc = new Scanner(System.in);
+        while (true) {
+            System.out.print("Task likho (ya 'done' type karo): ");
+            String task = sc.nextLine();
+            if (task.equals("done")) break;
+            tasks.add(task);
+        }
+        System.out.println("Tumhare tasks:");
+        for (int i = 0; i &lt; tasks.size(); i++) {
+            System.out.println((i + 1) + ". " + tasks.get(i));
+        }
+    }
+}</pre>
+    <p>Input: <code>Homework</code>, <code>Revision</code>, <code>done</code> → Output: <code>1. Homework</code> / <code>2. Revision</code></p>
+  </div>
+
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>5 city names ki ArrayList banao, print karo, phir ek city <b>replace</b> karke dobara print karo.</li>
+      <li>Integers ki ArrayList mein se <b>sabse bada number</b> loop se dhundo (Collections.max use mat karo).</li>
+      <li>Ek list se saare <b>even numbers</b> naye list mein copy karo.</li>
+      <li>LinkedList se bank token queue banao — 4 log add karo, do ko serve karo (removeFirst), queue print karo.</li>
+      <li><b>Bonus (challenging):</b> Ek list mein duplicates do — ek method likho jo duplicates hata kar <b>nayi list</b> return kare (contains() ka use karke).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">// Bonus: Remove duplicates
+import java.util.ArrayList;
+
+public class RemoveDuplicates {
+    static ArrayList&lt;String&gt; unique(ArrayList&lt;String&gt; input) {
+        ArrayList&lt;String&gt; result = new ArrayList&lt;&gt;();
+        for (String item : input) {
+            if (!result.contains(item)) {   // abhi tak nahi aaya to jodo
+                result.add(item);
+            }
+        }
+        return result;
+    }
+
+    public static void main(String[] args) {
+        ArrayList&lt;String&gt; names = new ArrayList&lt;&gt;();
+        names.add("Amit");
+        names.add("Priya");
+        names.add("Amit");
+        names.add("Rahul");
+        names.add("Priya");
+        System.out.println("Original: " + names);
+        System.out.println("Unique:   " + unique(names));
+    }
+}</pre>
+    <div class="out">Original: [Amit, Priya, Amit, Rahul, Priya]<br>Unique:   [Amit, Priya, Rahul]</div>
+    <div class="tip">🍬 Agli class iska one-liner dikhayegi — <code>new HashSet&lt;&gt;(names)</code>. Students ko suspense mein rakho!</div>
+  </div>
+
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>ArrayList ke 5 methods ka demo khud likha (add/get/set/remove/size)</span></label>
+    <label><input type="checkbox" data-id="c2"><span>for-each aur index loop dono se list iterate ki</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Wrapper class Integer ka reason samjha (autoboxing)</span></label>
+    <label><input type="checkbox" data-id="c4"><span>LinkedList ke addFirst/addLast/removeFirst demo karwaye</span></label>
+    <label><input type="checkbox" data-id="c5"><span>List interface reference se dono lists chalayi</span></label>
+    <label><input type="checkbox" data-id="c6"><span>ArrayList vs LinkedList ka comparison board pe banaya</span></label>
+
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day16.html"><span class="dir">← PREV</span>Day 16: Exception Handling</a>
+    <a href="day18.html"><span class="dir">NEXT →</span>Day 18: Collections — HashMap, HashSet</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d17-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

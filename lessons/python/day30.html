@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 30 — Best Practices &amp; Clean Code  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day30.html">Day 30</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 30 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 30</div>
+    <h1>Best Practices — PEP8, Memory &amp; Clean Code 🧹</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 All levels (30 din ka milestone!)</span>
+      <span class="chip">🎯 PEP8 + is vs == + GC + Code Review</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>PEP8 kya hai aur kyu?</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Naming + Indentation + Line length + Import order</td><td>Board + Code</td></tr>
+    <tr><td>25–40 min</td><td>Mutable vs Immutable deep-dive + <code>id()</code></td><td>Live coding</td></tr>
+    <tr><td>40–50 min</td><td><code>is</code> vs <code>==</code></td><td>Live coding</td></tr>
+    <tr><td>50–65 min</td><td>Memory management + Garbage collection</td><td>Board + Code</td></tr>
+    <tr><td>65–80 min</td><td>Clean code refactor + Code review checklist</td><td>Practice</td></tr>
+    <tr><td>80–85 min</td><td>Test + Homework</td><td>Student practice</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: PEP8 — Python ka school uniform 🎒</h3>
+    <div class="speak">"PEP8 = Python community ka style guide. Jaise school mein uniform — kaam dhile dhale waise bhi chal jaata, par sab ek jaise dikhe toh code PADHNA aasan hota hai. Yaad rakho: code likha zyada baar jaata hai, padha aur zyada baar jaata hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Mutable vs Immutable — dabba vs mohar ⚒️</h3>
+    <div class="speak">"Mutable = list, dict, set — wo dabbe hain jinhe khol ke badal sakte ho. Immutable = int, float, str, tuple — wo mohar (stamp) hain, likhe hue nahi badalte, naya hi ban jaata hai. Danger: jab do variable EK hi list ko pakde ho aur ek ne badla — dono ka badal gaya. Ye demo live dikhana, bachche yaad nahi karte, dekhte hain."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: id() — har object ka Aadhaar number 🆔</h3>
+    <div class="speak">"Python mein har object ka ek unique id number hota hai (memory address jaisa). Variables naam hain, object cheez hai. Do naam ek hi object ko pakad sakte hain — tab unki id same hoti hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: is vs == — dono kabhi mat milao ⚖️</h3>
+    <div class="speak">"<code>==</code> poochta hai: 'dono ka CONTENT same hai?' <code>is</code> poochta hai: 'dono EK HI cheez hain?' Do alag dabbe mein same khaana = <code>==</code> True, <code>is</code> False. is sirf None check karne ke liye use karo: <code>if x is None:</code>"</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Memory &amp; Garbage Collection — terrace ka kabadiwala 🗑️</h3>
+    <div class="speak">"Python mein aapko memory khud manage nahi karni (C jaisa nahi hai). Har object ko kitne naam pakad rakhe hain — uska <b>reference count</b> rakha jaata hai. Count zero hua, matlab koi nahi chahata — garbage collector saaf kar deta hai. Jaise kabadiwala ghar se purana saman uthata hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Clean Code — naam hi aadha documentation hai ✍️</h3>
+    <div class="speak">"Achha code wo nahi jo chal jaaye, achha code wo hai jo agle saal khud padh kar bhi samajh aaye. Teen rules: (1) naam meaningful rakho, (2) ek function ek kaam, (3) comment mein KYU likho, KYA nahi — kya toh code bata deta hai."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>PEP8:</b> The official style guide for Python code (naming, spacing, imports, etc.).</li>
+      <li><b>Mutable:</b> An object whose value can be changed after creation (list, dict, set).</li>
+      <li><b>Immutable:</b> An object that cannot be changed after creation (int, float, str, tuple).</li>
+      <li><b>id():</b> A built-in function that returns the unique identity (memory address) of an object.</li>
+      <li><b>== vs is:</b> <code>==</code> compares values; <code>is</code> compares identity (whether both names point to the same object).</li>
+      <li><b>Garbage Collection:</b> Automatic memory cleanup by Python when an object's reference count reaches zero (plus a cycle detector).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. PEP8 Naming Table</h3>
+    <table>
+      <tr><th>Cheez</th><th>Style</th><th>Example</th></tr>
+      <tr><td>Variable / Function</td><td>snake_case</td><td><code>total_marks</code>, <code>calculate_total()</code></td></tr>
+      <tr><td>Class</td><td>PascalCase</td><td><code>StudentRecord</code></td></tr>
+      <tr><td>Constant</td><td>UPPER_CASE</td><td><code>MAX_SPEED = 120</code></td></tr>
+      <tr><td>Module (file)</td><td>lowercase, chhota</td><td><code>utils.py</code></td></tr>
+      <tr><td>Private (andar ke liye)</td><td>underscore se start</td><td><code>_helper()</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. PEP8 Formatting Rules</h3>
+    <ul>
+      <li><b>Indentation:</b> 4 spaces (tabs nahi)</li>
+      <li><b>Line length:</b> max 79 characters (team convention 99 bhi chalega)</li>
+      <li><b>Imports order:</b> 1) Standard library → 2) Third-party → 3) Local files — beech mein blank line</li>
+      <li><b>Spaces around operators:</b> <code>x = a + b</code> ✔️, <code>x=a+b</code> ❌</li>
+      <li>Top-level functions/classes ke beech 2 blank lines</li>
+    </ul>
+    <pre class="src"># 1) Standard library
+import os
+import sys
+
+# 2) Third-party
+import numpy as np
+import requests
+
+# 3) Local
+import my_utils</pre>
+  </div>
+
+  <div class="card">
+    <h3>D. Mutable vs Immutable Table</h3>
+    <table>
+      <tr><th>Mutable (badal sakte)</th><th>Immutable (nahi badal sakte)</th></tr>
+      <tr><td>list, dict, set</td><td>int, float, str, bool, tuple</td></tr>
+      <tr><td>Badalne pe id SAME rehta hai</td><td>"Badalne" pe NAYA object banta hai</td></tr>
+      <tr><td>Share karne pe sab pe asar</td><td>Share karna safe hai</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Naming: galat vs sahi</h3>
+    <pre class="src"># ❌ PEP8 ke dushman
+def F(l):
+    x=0
+    for i in l: x=x+i
+    return x
+
+# ✅ PEP8 friendly
+def calculate_total(numbers):
+    total = 0
+    for num in numbers:
+        total += num
+    return total
+
+print(calculate_total([10, 20, 30]))</pre>
+    <div class="out">60</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – id(): do naam, ek object</h3>
+    <pre class="src">x = 10
+y = x
+print(id(x) == id(y))    # dono naam, ek hi object
+
+a = [1, 2, 3]
+b = a
+print(id(a) == id(b))    # same list pakdi hai dono ne</pre>
+    <div class="out">True<br>True</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Mutable ka khatra (aaj ka WOW moment) 🤯</h3>
+    <pre class="src">list1 = [1, 2, 3]
+list2 = list1            # copy NAHI — wahi list ka doosra naam
+list2.append(4)
+
+print(list1)             # list1 bhi badal gaya!
+
+# Immutable safe hai:
+s = "hello"
+t = s.upper()
+print(s)
+print(t)</pre>
+    <div class="out">[1, 2, 3, 4]<br>hello<br>HELLO</div>
+    <div class="speak">"list2.append(4) kiya, list1 khaandar ho gaya! Kyunki dono naam EK hi dabbe pe the. s.upper() ne naya string banaya — original safe."</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – is vs ==</h3>
+    <pre class="src">a = [1, 2, 3]
+b = [1, 2, 3]     # naya list, same content
+c = a             # wahi purana list
+
+print(a == b)     # content same?
+print(a is b)     # ek hi object?
+print(a is c)     # ek hi object?
+print(a is None)  # None check — is ka asli kaam</pre>
+    <div class="out">True<br>False<br>True<br>False</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Mutable Default Argument (famous trap) 🪤</h3>
+    <pre class="src">def add_item(item, items=[]):     # ❌ default list BAAR-BAAR wahi hai
+    items.append(item)
+    return items
+
+print(add_item(1))
+print(add_item(2))   # 😱 [1, 2] kyu?
+
+def add_item_fixed(item, items=None):   # ✅ sahi tarika
+    if items is None:
+        items = []
+    items.append(item)
+    return items
+
+print(add_item_fixed(1))
+print(add_item_fixed(2))</pre>
+    <div class="out">[1]<br>[1, 2]<br>[1]<br>[2]</div>
+    <div class="tip">🍬 Reason: default value function <b>define</b> hote waqt ek hi baar banti hai — har call mein wahi purani list milti hai. Interview classic!</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Reference Count (GC ka base)</h3>
+    <pre class="src">import sys
+
+a = [1, 2, 3]
+print(sys.getrefcount(a))   # 2 (a + function ka temp reference)
+
+b = a
+print(sys.getrefcount(a))   # 3 — ab b bhi pakde hai
+
+del a, b                    # saare naam gaye → object unreachable
+print(b)</pre>
+    <div class="out">2<br>3<br>NameError: name 'b' is not defined</div>
+    <div class="speak">"del ne sirf NAAM delete kiya — pehle do print toh chal hi gaye the. Jab aakhri naam bhi gaya, object ab kabhi pahunch se bahar hai — ab garbage collector ise uthayega. Wahi NameError proof hai ki naam gaya."</div>
+  </div>
+
+  <div class="card"><h3>Demo 7 – Clean Code Refactor</h3>
+    <pre class="src"># ❌ Kya kar raha hai ye? Koi nahi jaanta
+def f(x, y):
+    return x / y * 100
+
+# ✅ Naam hi bata raha hai kya ho raha hai
+def percentage(marks_obtained: float, total_marks: float) -&gt; float:
+    """Percentage nikalta hai — 85/200 → 42.5"""
+    return (marks_obtained / total_marks) * 100
+
+print(percentage(85, 200))</pre>
+    <div class="out">42.5</div>
+    <div class="warn">⚠️ Dono functions ka output same hai — par agle saal "f" wala code padhoge toh khud se hi nafrat hogi. Simple, saaf, samajh aane wala code hi best code hai.</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>PEP8 kya hai?</td><td>Python ka official style guide — code likhne ke rules</td></tr>
+      <tr><td>2</td><td>Class ka naam kaisa hota hai?</td><td>PascalCase — <code>StudentRecord</code></td></tr>
+      <tr><td>3</td><td>Mutable kaunse types?</td><td>list, dict, set</td></tr>
+      <tr><td>4</td><td>== aur is mein fark?</td><td>== content, is identity (same object)</td></tr>
+      <tr><td>5</td><td>None check kaise kare?</td><td><code>if x is None:</code> — == nahi</td></tr>
+      <tr><td>6</td><td>Garbage collector kab kaam karta hai?</td><td>Jab object ka reference count zero ho jaata hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:52%">Code</th><th>Answer</th></tr>
+      <tr><td><code>a = [1]; b = a; b.append(2); print(a)</code></td><td><code>[1, 2]</code> — aliasing!</td></tr>
+      <tr><td><code>x = "hi"; y = x; y = y + "!"; print(x)</code></td><td><code>hi</code> — immutable, x safe</td></tr>
+      <tr><td><code>a = [1, 2]; b = [1, 2]</code> → <code>a == b</code>, <code>a is b</code></td><td><code>True</code>, <code>False</code></td></tr>
+      <tr><td><code>t = (1, 2)</code> → <code>t[0] = 9</code></td><td><code>TypeError</code> — tuple immutable</td></tr>
+      <tr><td><code>print(add_item(1)); print(add_item(1))</code> (mutable default)</td><td><code>[1]</code> phir <code>[1, 1]</code> 😱</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error / Galti</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>def f(x, items=[]):</code></td><td>Mutable default trap. Fix: <code>items=None</code> + andar <code>items = [] if None</code></td></tr>
+      <tr><td><code>2score = 10</code></td><td>Variable number se start nahi ho sakta. Fix: <code>score2</code></td></tr>
+      <tr><td><code>if x == None:</code></td><td>PEP8 violation. Fix: <code>if x is None:</code></td></tr>
+      <tr><td>Tab se indent kiya (1 tab) aur next line 4 spaces</td><td><code>IndentationError</code> — poore project mein sirf 4 spaces</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 30 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is PEP8?</td><td>The official Python style guide covering naming, indentation, line length and import order.</td></tr>
+      <tr><td>2</td><td>Mutable vs immutable?</td><td>Mutable objects can be changed in place (list, dict, set); immutable cannot (int, str, tuple).</td></tr>
+      <tr><td>3</td><td>What does id() return?</td><td>The unique identity (memory address) of an object.</td></tr>
+      <tr><td>4</td><td>== vs is?</td><td><code>==</code> compares values; <code>is</code> compares identity — whether both names refer to the same object.</td></tr>
+      <tr><td>5</td><td>How does Python manage memory?</td><td>Automatically — via reference counting plus a cyclic garbage collector.</td></tr>
+      <tr><td>6</td><td>When is an object garbage collected?</td><td>When its reference count reaches zero (no name refers to it).</td></tr>
+      <tr><td>7</td><td>Why avoid mutable default arguments?</td><td>The default is created once at definition — every call shares the same object, causing surprising bugs.</td></tr>
+      <tr><td>8</td><td>Three clean-code habits?</td><td>Meaningful names, small single-purpose functions, comments explaining "why" not "what".</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: Ye code PEP8 ke hisaab se sahi karo
+# Original: def F(A,B):return A+B
+def add_numbers(first, second):
+    return first + second
+
+print(add_numbers(10, 20))   # 30
+
+# Q2: Tuple immutable proof
+t = (1, 2)
+# t[0] = 9        # TypeError — tuple badal nahi sakte
+print(t)           # (1, 2)
+
+# Q3: Aliasing fix — asli COPY banao
+import copy
+
+original = [1, 2, [3, 4]]
+shallow = original.copy()      # top-level copy
+deep = copy.deepcopy(original) # andar tak copy
+
+original[0] = 99
+print(original)   # [99, 2, [3, 4]]
+print(shallow)    # [1, 2, [3, 4]] — top level safe
+print(deep)       # [1, 2, [3, 4]] — poora safe
+
+# Q4: is vs == checker
+a = [1, 2]
+b = list(a)       # naya list, same content
+print(a == b, a is b)   # True False
+
+# Q5: Constant naming
+MAX_MARKS = 100    # UPPER_CASE — constant
+def is_passed(marks):
+    return marks &gt;= MAX_MARKS * 0.33</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Diye gaye messy code ko PEP8 ke hisaab se clean karo (naming + spaces + line length):<br>
+      <code>def F(n):return n*2+1</code></li>
+      <li>Ek program likho jo dikhaye: list aliasing mein doosre variable se badalne pe pehla bhi badalta hai — aur <code>copy()</code> se fix.</li>
+      <li><code>is</code> vs <code>==</code> ke 3 examples apne words mein notebook mein likho (output ke saath).</li>
+      <li>Mutable default argument ka bug reproduce karo aur None-sentinel se fix karo.</li>
+      <li>Day 26 ka bank account closure wala code PEP8 style mein re-likho (naming + docstring).</li>
+      <li><b>Bonus:</b> Notebook mein Code Review Checklist ke 8 points apne words mein likho — agle hafte ise classmates ke code pe lagana hai.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Clean version
+def double_plus_one(number):
+    return number * 2 + 1
+
+# 2. Aliasing + copy
+list_a = [1, 2, 3]
+list_b = list_a
+list_b.append(4)
+print(list_a)      # [1, 2, 3, 4] — badal gaya!
+
+list_a = [1, 2, 3]
+list_c = list_a.copy()
+list_c.append(4)
+print(list_a)      # [1, 2, 3] — safe
+
+# 3. (Theory — neeche Demo 4 jaisa)
+
+# 4. Mutable default fix (Demo 5 jaisa)
+def add_item(item, items=None):
+    if items is None:
+        items = []
+    items.append(item)
+    return items
+
+# 5. PEP8 bank closure
+def make_bank_account(balance):
+    """Ek chhota bank account — closure se balance yaad rehta hai."""
+
+    def deposit(amount):
+        nonlocal balance
+        balance += amount
+        return balance
+
+    def check_balance():
+        return balance
+
+    return deposit, check_balance
+
+deposit, check_balance = make_bank_account(1000)
+deposit(500)
+print(check_balance())   # 1500</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>PEP8 kya aur kyu (uniform analogy)</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Naming conventions table</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Indentation + line length + operator spaces</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Import order (stdlib → third-party → local)</span></label>
+    <label><input type="checkbox" data-id="c5"><span>id() demo</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Mutable aliasing surprise ([1,2,3,4])</span></label>
+    <label><input type="checkbox" data-id="c7"><span>is vs == (aur None check)</span></label>
+    <label><input type="checkbox" data-id="c8"><span>Mutable default argument trap</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Reference count + GC basics</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Clean code refactor demo</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Code review checklist baant diya</span></label>
+    <label><input type="checkbox" data-id="c12"><span>Student Test</span></label>
+    <label><input type="checkbox" data-id="c13"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">🧹 Code Review Checklist (students ke saath baanto)</h2>
+  <div class="card">
+    <table>
+      <tr><th style="width:5%">#</th><th>Check</th></tr>
+      <tr><td>1</td><td>Naam meaningful hain? (<code>total</code> ✔️, <code>x</code> ❌)</td></tr>
+      <tr><td>2</td><td>PEP8 naming follow hua? (snake_case / PascalCase / UPPER_CASE)</td></tr>
+      <tr><td>3</td><td>4-space indentation, 79-char lines?</td></tr>
+      <tr><td>4</td><td>Import order sahi? Unused imports hataaye?</td></tr>
+      <tr><td>5</td><td>Har function EK kaam karta hai?</td></tr>
+      <tr><td>6</td><td>Koi mutable default argument toh nahi?</td></tr>
+      <tr><td>7</td><td>Shared lists/dicts copy karna chahiye tha?</td></tr>
+      <tr><td>8</td><td>Comments "kyu" batate hain, "kya" nahi?</td></tr>
+    </table>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Demo 3 (aliasing surprise) aaj ka hero hai — students se PEHLE poocho "list1 ka output kya hoga?", phir chalao. Jawab galat aayega, tabhi seekhenge.</div>
+  <div class="tip"><b>2.</b> Mutable default trap ko interview question bolo — "ye Python mein sabse famous interview bug hai" — attention double ho jaata hai.</div>
+  <div class="tip"><b>3.</b> PEP8 ko mazaak ke saath padhao — "uniform wala din" — aur code editor mein autoformatter (black/autopep8) dikhao.</div>
+  <div class="tip"><b>4.</b> Small int caching (a is b for 256) jaise gotchas abhi mat kholo — confusion hogi. "is sirf None ke liye" ka rule pakka karwao.</div>
+  <div class="tip"><b>5.</b> 30 din complete! Class ko celebrate karo 🎉 — Phase 3 done, aage libraries ka safar hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day29.html"><span class="dir">← PREV</span>Day 29: Modern Python</a>
+    <a href="day31.html"><span class="dir">NEXT →</span>Day 31</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 30 of 45 • 30 din, ek aadat ban gayi 🔥🎉</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d30-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

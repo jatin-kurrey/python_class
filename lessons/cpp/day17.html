@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 17 — Smart Pointers — unique_ptr, shared_ptr | PyHero C++</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=cpp">C++ Course</a>
+  <a class="link active" href="day17.html">Day 17</a>
+  <span class="spacer"></span>
+  <span class="pill">C++ • Day 17 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 17 — PHASE 4: MEMORY &amp; STL</div>
+    <h1>Smart Pointers — unique_ptr, shared_ptr</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🧠 Intermediate</span>
+      <span class="chip">🎯 RAII + unique_ptr + shared_ptr + use_count</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: new/delete, leak, dangling pointer (Day 16)</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Problem: manual delete kyu fail hota hai + RAII idea</td><td>Board + Discussion</td></tr>
+    <tr><td>25–45 min</td><td><code>unique_ptr</code> — single owner, move semantics</td><td>Live coding</td></tr>
+    <tr><td>45–65 min</td><td><code>shared_ptr</code> + <code>use_count()</code> — shared ownership</td><td>Live coding</td></tr>
+    <tr><td>65–75 min</td><td><code>make_unique</code>/<code>make_shared</code> + best practices</td><td>Board + Code</td></tr>
+    <tr><td>75–85 min</td><td>Practice: vector of unique_ptr</td><td>Student practice</td></tr>
+    <tr><td>85–90 min</td><td>Student Test + Homework</td><td>Written test</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Kal ka problem — Insaan bhoolta hai 🤦</h3>
+    <div class="speak">"Kal humne seekha — har <code>new</code> ke liye <code>delete</code>. Lekin ek sawal poocho: 'Agar function mein 5 jagah <code>return</code> hai, ya exception aa gaya, toh delete ki lines sab pe pahunchengi kya?' Nahi na? Ek bhi miss hui toh <b>leak</b>. C++ ke bade projects mein ye itni common galti thi ki language ne iska automatic solution diya — <b>smart pointers</b>."</div>
+    <p>Ye line board pe likhwao: <b>Smart pointer = pointer jo memory khud free karta hai.</b> Ye ek normal class hai jo raw pointer ko wrap karti hai aur apne destructor mein <code>delete</code> karti hai.</p>
+    <p>👉 Is idea ka naam <b>RAII</b> — Resource Acquisition Is Initialization. Simple bhasha mein: "resource ki zindagi object ki zindagi se bandh do."</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: unique_ptr — Apni Personal Cycle 🚲</h3>
+    <div class="speak">"Socho tumhari <b>apni cycle</b> hai. Uske do malik nahi ho sakte — ya tum ho, ya dost ko de diya (transfer), lekin dono ek saath kabhi nahi. <code>unique_ptr</code> yahi hai — memory ka <b>ek hi owner</b>. Copy karne ki koshish karoge toh compiler hi rok dega. Owner scope se bahar jata hai toh memory <b>khud</b> free ho jati hai."</div>
+    <ul>
+      <li>Copy ❌ allowed nahi — compile error (ye feature hai, bug nahi!)</li>
+      <li><code>std::move()</code> se ownership <b>transfer</b> ✔️ — cycle naye malik ko de di</li>
+      <li>Zero extra kharcha — raw pointer jitna hi fast</li>
+    </ul>
+    <div class="tip">🍬 Rule yaad rakwao: 90% cases mein <code>unique_ptr</code> hi kaafi hai. "Default choice unique_ptr" — ye interview line hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: shared_ptr — Shared Flat ka Rent 🏠</h3>
+    <div class="speak">"Ab socho 3 dost ek flat share karte hain. Jab tak <b>kam se kam ek</b> dost rehta hai, flat khatam nahi hoga. Jaise-jaise log nikalte hain, ek register mein count hota hai — 3, 2, 1... jab last nikla, flat band. <code>shared_ptr</code> mein wo register hai <code>use_count()</code> — kitne owners abhi zinda hain. Last owner jaate hi memory khud free."</div>
+    <ul>
+      <li>Copy ✔️ allowed — har copy ek naya owner</li>
+      <li><code>use_count()</code> se live count dekh sakte ho</li>
+      <li>Count maintain karne ka chhota kharcha hota hai (unique_ptr se thoda heavy)</li>
+    </ul>
+    <p>👉 Ye technique ka naam <b>reference counting</b> batao — Python ki memory management bhi isi family ki hai. Cross-topic connection students ko exciting lagta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: make_unique / make_shared — Direct Builder 🏗️</h3>
+    <div class="speak">"<code>new</code> likhne ki zaroorat hi nahi! <code>make_unique&lt;Car&gt;("Swift")</code> bola — car bhi ban gayi, smart pointer mein bhi aa gayi, aur ek step kam. <code>make_shared</code> bhi same kaam karta hai aur wo performance mein bhi behtar hai kyunki count aur object ek saath banate hain."</div>
+    <div class="warn">⚠️ Modern C++ rule: <code>new</code>/<code>delete</code> apne haath se likhna band — <code>make_unique</code> se banao, delete ki fikar chhod do. Exception ke case mein bhi leak nahi hoga.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Move — Cycle Dena, Cycle Churana Nahi 🤝</h3>
+    <div class="speak">"<code>std::move(u1)</code> ke baad u1 <b>khali</b> ho jata hai — cycle ab u2 ke paas hai. Ye 'move' hai, 'copy' nahi. Agar move ke baad u1 use karoge toh null pointer — isliye check karne ka tarika batao: <code>if (u1)</code> — smart pointer ko if mein daalo toh wo khud bata deta hai ki andar kuch hai ya nahi."</div>
+    <p>Ye demo (Demo 1) pehle predict karwao, phir run karo — destructor ki timing students ko surprise karti hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Kab kya use karein — Decision Card 🧭</h3>
+    <ul>
+      <li><b>Ek owner, poori zindagi usi ke saath</b> → <code>unique_ptr</code></li>
+      <li><b>Kai jagah se same object chahiye</b> (share karna zaroori hai) → <code>shared_ptr</code></li>
+      <li><b>Raw pointer sirf "dekhne"</b> ke liye (ownership nahi) → normal pointer/reference theek hai</li>
+    </ul>
+    <div class="tip">🍬 shared_ptr ka ek khatarnaak corner bata do (bas naam se): do objects ek doosre ke shared_ptr rakh lein toh count kabhi zero nahi hota — isse <b>cyclic reference</b> bolte hain, aur iska ilaaj <code>weak_ptr</code> hai. Aaj bas naam yaad rahe.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+
+  <div class="card">
+    <h3>A. unique_ptr vs shared_ptr Table</h3>
+    <table>
+      <tr><th>Point</th><th>unique_ptr</th><th>shared_ptr</th></tr>
+      <tr><td>Owners</td><td>Exactly 1</td><td>Kitne bhi (count hota hai)</td></tr>
+      <tr><td>Copy</td><td>❌ Compile error</td><td>✔️ Allowed</td></tr>
+      <tr><td>Move</td><td>✔️ Ownership transfer</td><td>✔️ (count wahi rehta hai)</td></tr>
+      <tr><td>Kharcha</td><td>Zero overhead</td><td>Count block ka thoda overhead</td></tr>
+      <tr><td>Kab use</td><td>Default choice (90% cases)</td><td>Jab genuinely share karna ho</td></tr>
+      <tr><td>Header</td><td colspan="2"><code>#include &lt;memory&gt;</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>B. Syntax Card</h3>
+    <pre class="src">#include &lt;memory&gt;
+
+unique_ptr&lt;Car&gt; u = make_unique&lt;Car&gt;("Swift");
+u-&gt;drive();                    // -> se member access
+if (u) { /* andar kuch hai */ }
+unique_ptr&lt;Car&gt; v = std::move(u);  // ownership transfer
+
+shared_ptr&lt;Room&gt; s1 = make_shared&lt;Room&gt;();
+shared_ptr&lt;Room&gt; s2 = s1;      // copy — naya owner
+cout &lt;&lt; s1.use_count();        // 2</pre>
+  </div>
+
+  <div class="card">
+    <h3>C. RAII ek line mein</h3>
+    <ol>
+      <li><b>RAII:</b> Resource Acquisition Is Initialization — resource (memory/file/lock) ko object ki zindagi se bandh do; object bana = resource mila, object gaya = resource free.</li>
+      <li>Smart pointer ka destructor khud <code>delete</code> karta hai — isliye leak ho hi nahi sakta (agar code likha hua hai toh).</li>
+      <li><b>Rule:</b> Naya code mein raw <code>new</code>/<code>delete</code> nahi — <code>make_unique</code>/<code>make_shared</code>.</li>
+    </ol>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo (g++ -std=c++17):</p>
+
+  <div class="card"><h3>Demo 1 – unique_ptr: ownership aur move</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;memory&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Car {
+public:
+    string name;
+    Car(string n) : name(n) { cout &lt;&lt; "Car bani: " &lt;&lt; name &lt;&lt; endl; }
+    ~Car() { cout &lt;&lt; "Car scrap ho gayi: " &lt;&lt; name &lt;&lt; endl; }
+    void drive() { cout &lt;&lt; name &lt;&lt; " chal rahi hai" &lt;&lt; endl; }
+};
+
+int main() {
+    unique_ptr&lt;Car&gt; u1 = make_unique&lt;Car&gt;("Swift");
+    u1-&gt;drive();
+
+    // unique_ptr&lt;Car&gt; u2 = u1;   // ❌ compile error — copy allowed nahi
+
+    unique_ptr&lt;Car&gt; u2 = std::move(u1);   // ownership transfer
+    cout &lt;&lt; "u1 ab " &lt;&lt; (u1 ? "full" : "null") &lt;&lt; " hai" &lt;&lt; endl;
+    u2-&gt;drive();
+
+    cout &lt;&lt; "main() khatam" &lt;&lt; endl;
+    return 0;
+}   // yahan u2 ka Car automatically destroy</pre>
+    <div class="out">Car bani: Swift<br>Swift chal rahi hai<br>u1 ab null hai<br>Swift chal rahi hai<br>main() khatam<br>Car scrap ho gayi: Swift</div>
+    <p>Highlight karo: <b>delete likha hi nahi</b>, phir bhi destructor chala. Aur commented copy line ko uncomment karke compile error dikhao — "compiler hi dost ban gaya."</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – shared_ptr aur use_count (WOW moment)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;memory&gt;
+using namespace std;
+
+class Room {
+public:
+    Room()  { cout &lt;&lt; "Room book hua" &lt;&lt; endl; }
+    ~Room() { cout &lt;&lt; "Room khali hua" &lt;&lt; endl; }
+};
+
+int main() {
+    shared_ptr&lt;Room&gt; s1 = make_shared&lt;Room&gt;();
+    cout &lt;&lt; "Count: " &lt;&lt; s1.use_count() &lt;&lt; endl;
+
+    {
+        shared_ptr&lt;Room&gt; s2 = s1;     // doosra owner
+        cout &lt;&lt; "Count: " &lt;&lt; s1.use_count() &lt;&lt; endl;
+    }   // s2 scope khatam — count girta hai
+
+    cout &lt;&lt; "Count: " &lt;&lt; s1.use_count() &lt;&lt; endl;
+    cout &lt;&lt; "main() khatam" &lt;&lt; endl;
+    return 0;
+}   // last owner gaya — ab Room destroy</pre>
+    <div class="out">Room book hua<br>Count: 1<br>Count: 2<br>Count: 1<br>main() khatam<br>Room khali hua</div>
+    <p>Count ka upar-neeche hona live dikhao — "ye register hai flat ke bahar, kitne log andar hain wo ginta hai." Last count 1 pe destroy hua, 2 pe nahi.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – vector of unique_ptr (real-world pattern)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;memory&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    // vector of unique_ptr — classic real-world pattern
+    vector&lt;unique_ptr&lt;int&gt;&gt; box;
+
+    box.push_back(make_unique&lt;int&gt;(10));
+    box.push_back(make_unique&lt;int&gt;(20));
+    box.push_back(make_unique&lt;int&gt;(30));
+
+    for (const auto&amp; p : box) {
+        cout &lt;&lt; *p &lt;&lt; " ";
+    }
+    cout &lt;&lt; endl;
+    cout &lt;&lt; "Box mein " &lt;&lt; box.size() &lt;&lt; " items — delete likhne ki zaroorat nahi" &lt;&lt; endl;
+    return 0;
+}   // vector khatam = saare unique_ptr khud delete</pre>
+    <div class="out">10 20 30<br>Box mein 3 items — delete likhne ki zaroorat nahi</div>
+    <p>Bolo: "kal humne vector grow karne ke liye manual copy + delete kiya tha. Aaj wahi kaam vector + unique_ptr ne bina ek bhi delete ke kar diya."</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Exception ke saath bhi leak nahi (RAII ki taakat)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;memory&gt;
+using namespace std;
+
+class Res {
+public:
+    Res()  { cout &lt;&lt; "Res bana" &lt;&lt; endl; }
+    ~Res() { cout &lt;&lt; "Res free hua" &lt;&lt; endl; }
+};
+
+void risky(bool fail) {
+    unique_ptr&lt;Res&gt; r = make_unique&lt;Res&gt;();
+    if (fail) {
+        throw runtime_error("oops!");   // beech mein hi bhaag rahe hain
+    }
+    cout &lt;&lt; "Normal end" &lt;&lt; endl;
+}   // dono raston pe Res khud free hota hai
+
+int main() {
+    try {
+        risky(true);
+    } catch (const exception&amp; e) {
+        cout &lt;&lt; "Pakda gaya: " &lt;&lt; e.what() &lt;&lt; endl;
+    }
+    return 0;
+}</pre>
+    <div class="out">Res bana<br>Res free hua<br>Pakda gaya: oops!</div>
+    <p>Ye demo Day 16 ke leaky() se compare karo — wahan throw hota toh <code>delete</code> skip ho jata aur leak hota. Smart pointer ne exception mein bhi cleanup kiya. Yahi RAII hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Smart pointer kya hai?</td><td>Raw pointer wrap karne wali class jo khud (destructor mein) memory free karti hai</td></tr>
+      <tr><td>2</td><td>unique_ptr copy kyu nahi hota?</td><td>Ek memory ke do owner ban gaye toh double delete hoga — isliye design hi aisa hai</td></tr>
+      <tr><td>3</td><td><code>use_count()</code> kya batata hai?</td><td>Kitne shared_ptr owners abhi us memory ko point kar rahe hain</td></tr>
+      <tr><td>4</td><td><code>make_unique</code> kyu, <code>new</code> kyu nahi?</td><td>Exception-safe, ek step mein object + pointer, aur galti se bare new ka chance nahi</td></tr>
+      <tr><td>5</td><td><code>std::move</code> ke baad purana pointer kya ho jata hai?</td><td>Null — ownership transfer ho chuki hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>unique_ptr&lt;int&gt; u = make_unique&lt;int&gt;(5); cout &lt;&lt; *u;</code></td><td><code>5</code></td></tr>
+      <tr><td><code>shared_ptr&lt;int&gt; a = make_shared&lt;int&gt;(5); auto b = a; cout &lt;&lt; a.use_count();</code></td><td><code>2</code></td></tr>
+      <tr><td><code>unique_ptr&lt;int&gt; v = u;</code></td><td>Compile error — copy allowed nahi</td></tr>
+      <tr><td><code>if (u) ...</code> move ke baad</td><td>false — u null ho gaya</td></tr>
+      <tr><td>shared_ptr scope khatam hone pe destroy kab?</td><td>Jab <b>last</b> owner destroy ho</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>unique_ptr&lt;Car&gt; u = new Car();</code></td><td>Raw pointer direct assign nahi hota — <code>make_unique&lt;Car&gt;()</code> use karo</td></tr>
+      <tr><td><code>delete u;</code> (u = unique_ptr)</td><td>Kabhi nahi — destructor khud karega; manual delete double free dega</td></tr>
+      <tr><td><code>shared_ptr&lt;int&gt; s(&amp;x);</code> (x stack variable)</td><td>Stack memory ko shared_ptr mat do — scope end pe delete karne ki koshish karega, crash</td></tr>
+      <tr><td><code>#include &lt;memory&gt;</code> bhool gaye</td><td>Compile error — smart pointers memory header mein hain</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 17 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>Smart pointer kya problem solve karta hai?</td><td>Manual <code>delete</code> bhoolne/jaane se hone wali memory leaks — memory ab automatically free hoti hai.</td></tr>
+      <tr><td>2</td><td>RAII kya hai?</td><td>Resource Acquisition Is Initialization — resource ki life object ki life se bandhi hoti hai; object destroy = resource free.</td></tr>
+      <tr><td>3</td><td>unique_ptr vs shared_ptr — ek line mein?</td><td>unique_ptr = single owner, copy not allowed, zero overhead. shared_ptr = multiple owners with reference count.</td></tr>
+      <tr><td>4</td><td>unique_ptr ka ownership kaise transfer hota hai?</td><td><code>std::move()</code> se — copy compiler hi rok deta hai.</td></tr>
+      <tr><td>5</td><td>shared_ptr kab delete karta hai?</td><td>Jab use_count 1 se 0 pe pahunch jaye — yani last owner destroy ho jaye.</td></tr>
+    </table>
+    <p><b>Total: 10 marks</b> (har question 2) — 8+ pass.</p>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">// Q1: unique_ptr se int banao, value 42, print, scope khatam hone pe khud free
+#include &lt;memory&gt;
+unique_ptr&lt;int&gt; u = make_unique&lt;int&gt;(42);
+cout &lt;&lt; *u &lt;&lt; endl;   // 42
+
+// Q2: shared_ptr do variables mein rakho, use_count teen baar print karo
+shared_ptr&lt;int&gt; a = make_shared&lt;int&gt;(7);
+cout &lt;&lt; a.use_count() &lt;&lt; endl;   // 1
+shared_ptr&lt;int&gt; b = a;
+cout &lt;&lt; a.use_count() &lt;&lt; endl;   // 2
+b.reset();
+cout &lt;&lt; a.use_count() &lt;&lt; endl;   // 1
+
+// Q3: class Gadget (name) — unique_ptr banao, naam print karo
+class Gadget {
+public:
+    string name;
+    Gadget(string n) : name(n) {}
+};
+auto g = make_unique&lt;Gadget&gt;("Drone");
+cout &lt;&lt; g-&gt;name &lt;&lt; endl;   // Drone
+
+// Q4: vector&lt;unique_ptr&lt;string&gt;&gt; mein 3 naam daalo, print karo
+vector&lt;unique_ptr&lt;string&gt;&gt; names;
+names.push_back(make_unique&lt;string&gt;("Amit"));
+names.push_back(make_unique&lt;string&gt;("Bhavna"));
+names.push_back(make_unique&lt;string&gt;("Chetan"));
+for (const auto&amp; p : names) cout &lt;&lt; *p &lt;&lt; " ";
+cout &lt;&lt; endl;
+
+// Q5: move() karke ownership transfer karo aur purana pointer null check karo
+auto p1 = make_unique&lt;int&gt;(99);
+auto p2 = std::move(p1);
+cout &lt;&lt; (p1 ? "p1 full" : "p1 null") &lt;&lt; ", " &lt;&lt; *p2 &lt;&lt; endl;
+// p1 null, 99</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Class <code>Employee</code> banao (name, salary) — 3 employees <code>unique_ptr</code> se banao, sabka data print karo. Program mein <b>ek bhi</b> <code>new</code>/<code>delete</code> na ho.</li>
+      <li><code>shared_ptr&lt;string&gt;</code> ko 3 alag functions mein pass karo aur har function ke andar <code>use_count()</code> print karo — count ka safar note karo.</li>
+      <li>Day 16 ka homework #1 (max/min dynamic array) ko ab <code>vector</code> + kisi bhi smart pointer pattern ke saath rewrite karo — compare karo kaunsa code chhota hai.</li>
+      <li>Ek function likho jo <code>unique_ptr&lt;int&gt;</code> <b>return</b> kare (factory function) — caller usse use kare, delete ki fikar na kare.</li>
+      <li><b>Bonus:</b> Do <code>shared_ptr</code> objects aise banao ki ek doosre ko point karein (A→B, B→A) — run karke dekho destructor chalta hai ya nahi, aur reason ek paragraph mein likho (cyclic reference).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">// 1. Employees with unique_ptr
+#include &lt;iostream&gt;
+#include &lt;memory&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Employee {
+public:
+    string name; int salary;
+    Employee(string n, int s) : name(n), salary(s) {}
+};
+
+int main() {
+    vector&lt;unique_ptr&lt;Employee&gt;&gt; staff;
+    staff.push_back(make_unique&lt;Employee&gt;("Amit", 50000));
+    staff.push_back(make_unique&lt;Employee&gt;("Bhavna", 60000));
+    staff.push_back(make_unique&lt;Employee&gt;("Chetan", 55000));
+    for (const auto&amp; e : staff)
+        cout &lt;&lt; e-&gt;name &lt;&lt; " " &lt;&lt; e-&gt;salary &lt;&lt; endl;
+    return 0;   // sab kuch automatic free
+}
+
+// 2. use_count ka safar — har function mein count alag dikhega
+void show(shared_ptr&lt;string&gt; s) {
+    cout &lt;&lt; "count: " &lt;&lt; s.use_count() &lt;&lt; endl;
+}
+// main mein: auto s = make_shared&lt;string&gt;("hello");
+// show(s); show(s); show(s);  // teeno mein same count (caller ki copy nahi bani)
+
+// 4. Factory function
+unique_ptr&lt;int&gt; makeNumber(int v) {
+    return make_unique&lt;int&gt;(v);   // ownership caller ko mili
+}
+// main: auto n = makeNumber(123); cout &lt;&lt; *n;   // 123</pre>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>RAII ka idea apne shabdon mein samjhaya (resource ki life = object ki life)</span></label>
+    <label><input type="checkbox" data-id="c2"><span><code>make_unique</code> se object banake Demo 1 reproduce kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span><code>std::move</code> se ownership transfer karke null check dekha</span></label>
+    <label><input type="checkbox" data-id="c4"><span><code>use_count()</code> ka 1→2→1 safar Demo 2 mein khud dekha</span></label>
+    <label><input type="checkbox" data-id="c5"><span>vector of unique_ptr wala pattern khud likha</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student Test 8+ marks pe clear kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Aaj ka class ka sabse powerful line: "delete likhna hi galat habit hai." Students ko ye likhne se pehle rokna — phir khud smart pointer se solution nikalwana. Discovery yaad rehti hai.</div>
+  <div class="tip"><b>2.</b> Copy error jaan boojh ke karwao (u1 = u2 uncomment karke) — compiler error se darr nahi, dosti banana hai.</div>
+  <div class="tip"><b>3.</b> use_count demo mein har print ke aage student se predict karwao: "ab kitna hoga?" — 2, 1, 0 ka pattern baith jaye toh reference counting clear hai.</div>
+  <div class="tip"><b>4.</b> Bonus homework (cyclic reference) discussion ke liye rakho, grading ke liye nahi — agle kisi din weak_ptr ka gateway banega.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day16.html"><span class="dir">← PREV</span>Day 16: Dynamic Memory — new, delete, Memory Leaks</a>
+    <a href="day18.html"><span class="dir">NEXT →</span>Day 18: STL — vector aur string Deep Dive</a>
+  </div>
+
+  <footer>🚀 PyHero • Day 17 of 30 • Ab memory khud apni raksha karegi 🔥</footer>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-cpp-d17-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

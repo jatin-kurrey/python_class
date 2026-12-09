@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 18 — STL — vector aur string Deep Dive | PyHero C++</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=cpp">C++ Course</a>
+  <a class="link active" href="day18.html">Day 18</a>
+  <span class="spacer"></span>
+  <span class="pill">C++ • Day 18 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 18 — PHASE 4: MEMORY &amp; STL</div>
+    <h1>STL — vector aur string Deep Dive</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🧠 Intermediate</span>
+      <span class="chip">🎯 push_back + size/capacity + string methods</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: Day 7 arrays + Day 16 dynamic memory</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td><code>vector</code> intro — array jo khud badhta hai</td><td>Live coding</td></tr>
+    <tr><td>25–40 min</td><td>size vs capacity — growth ka asli raaz</td><td>Live demo + Board</td></tr>
+    <tr><td>40–55 min</td><td>insert, erase, pop_back, clear — full control</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td><code>string</code> deep dive — substr, find, +, mutability</td><td>Live coding</td></tr>
+    <tr><td>70–80 min</td><td><code>getline</code> + stringstream — words todna</td><td>Live demo</td></tr>
+    <tr><td>80–85 min</td><td>Student Test</td><td>Written test</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: STL kya hai — Ready-Made Furniture 🪑</h3>
+    <div class="speak">"Socho ghar shift kar rahe ho. Tum kursi, table, bed — sab khud banoge? Nahi, dukaan se ready le aate ho. <b>STL — Standard Template Library</b> — C++ ki wo dukaan hai. Data hold karne ke containers (vector, map, set), kaam karne ke algorithms (sort, find) — sab ready-made, tested, fast. Jo kaam humne Day 16 mein manual copy + delete karke kiya, wo STL roz ka routine bana deti hai."</div>
+    <p>Board pe teen hisse likhwao: <b>Containers</b> (data rakhne ke dabbe), <b>Algorithms</b> (sort/find jaise kaam), <b>Iterators</b> (containers ghumne wali chabi).</p>
+    <p>👉 Aaj ke do superstar: <code>vector</code> aur <code>string</code>. In dono ko aache se pakka kar liya toh C++ ka 70% daily kaam cover ho jata hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: vector — Stretchable School Bag 🎒</h3>
+    <div class="speak">"Normal array ek patli belt hai — 5 ke liye bana, 6vi cheez aayi toh nahi ghusegi. <code>vector</code> stretchable school bag hai — jitni cheezein daaloge, bag apne aap bada hota jayega. Aur jab bag khatam ho jaye (scope khatam), saari cheezein khud bahar — kal wale smart pointer jaisa, delete ki chinta nahi."</div>
+    <ul>
+      <li><code>vector&lt;int&gt; v;</code> — khali bag; <code>push_back(x)</code> — peeche jodo</li>
+      <li><code>v[i]</code> — index se uthao (array jaisa hi), <code>v.size()</code> — ab kitne items</li>
+      <li>Range-for se poora bag ghumao: <code>for (int x : v)</code></li>
+    </ul>
+    <div class="tip">🍬 vector templates hai — Day 15 wale angle brackets ka asli use: <code>vector&lt;int&gt;</code>, <code>vector&lt;string&gt;</code>, <code>vector&lt;Student&gt;</code> — koi bhi type daal do.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: size vs capacity — Train ke Seats aur Coaches 🚆</h3>
+    <div class="speak">"Ek train socho. <b>size</b> = abhi kitne passengers baithe hain. <b>capacity</b> = total kitni seats hain. Passengers badhte raho — jab seats full ho jayein, railway naya coach laga deti hai — lekin dhyan do: naya coach lagne pe <b>sab passengers ko shift</b> karna padta hai. Vector mein bhi yahi hota hai — capacity full toh naya bada block maango, sab data copy karo, purana chhod do."</div>
+    <p>Isliye Demo 2 mein capacity aise badhega: 1 → 2 → 4 → 8 → 16 — <b>double hota jata hai</b>, ek-ek nahi. Isse average cost kam rehti hai (amortized O(1) push_back — ye term aage Big-O week mein aayegi).</p>
+    <div class="tip">🍬 Agar pehle se pata hai kitna data aayega: <code>v.reserve(1000)</code> — coach pehle se book, shifting nahi hogi.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: insert/erase — Beech Mein Ghusna Nikalna 🚌</h3>
+    <div class="speak">"Bus mein beech ki seat pe baithna utna aasan nahi jitna peeche wali khali seat. <code>push_back</code> sasta hai (O(1)), lekin <code>insert</code>/<code>erase</code> beech mein — sab log ek seat aage-peeche khisakte hain (O(n)). Ye trade-off board pe likhwa lo, interview mein poocha jata hai."</div>
+    <p><code>begin()</code> ka matlab samjhao: vector ke pehle element ki position. <code>begin() + 2</code> = index 2. Iterator ka basic roop ye hi hai — kal algorithms mein yahi kaam aayega.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: string — Akela Character Array Nahi 📝</h3>
+    <div class="speak">"C++ ka <code>std::string</code> koi simple char array nahi — wo khud ek vector jaisa container hai, characters ka. Isliye uske paas bhi stretch, size, sab kuch hai. Plus bonus methods: <code>substr</code> se tukda kaato, <code>find</code> se dhundo, <code>+</code> se jodo. C-style <code>char[]</code> se comparison dikhao — strcat/strlen ka jhanjhat khatam."</div>
+    <ul>
+      <li><code>s.length()</code> / <code>s.size()</code> — dono same kaam</li>
+      <li><code>s.substr(start, len)</code> — tukda; <code>s.find("abc")</code> — position ya <code>string::npos</code></li>
+      <li><code>s[i] = 'x'</code> — string <b>mutable</b> hai, characters badal sakte ho</li>
+    </ul>
+    <div class="warn">⚠️ <code>find</code> fail hone pe <code>string::npos</code> return karta hai — 0 nahi! Isliye hamesha <code>if (s.find(x) != string::npos)</code> check karo. Ye galti har beginner karta hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: getline — Poori Line, Sirf Pehla Shabd Nahi 📖</h3>
+    <div class="speak">"<code>cin &gt;&gt; s</code> ek aadmi hai jo sirf ek shabd sunta hai — space aate hi ruk jata hai. 'Jai Hind' likha toh sirf 'Jai' mila. Poori line chahiye toh <code>getline(cin, s)</code> — wo enter tak sab sunta hai. Aur <code>stringstream</code> us line ko dobara words mein tod deta hai — pehle line poori lo, phir chhote-chhote tukde karo."</div>
+    <p>Ye pattern (getline + stringstream) coding contests aur real parsers dono mein roz use hota hai — isko haath se likhwana zaroori hai.</p>
+  </div>
+
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+
+  <div class="card">
+    <h3>A. Array vs vector Table</h3>
+    <table>
+      <tr><th>Point</th><th>Normal Array <code>int a[5]</code></th><th><code>vector&lt;int&gt;</code></th></tr>
+      <tr><td>Size</td><td>Compile pe fix</td><td>Runtime pe badhta hai</td></tr>
+      <tr><td>Size jaanna</td><td>Khud yaad rakhna padta hai</td><td><code>.size()</code> ready</td></tr>
+      <tr><td>Bada karna</td><td>Naya array + manual copy</td><td><code>push_back</code> — automatic</td></tr>
+      <tr><td>Memory free</td><td>Khud (agar heap pe)</td><td>Automatic (RAII)</td></tr>
+      <tr><td>Pass function mein</td><td>Pointer ban jata hai, size kho jata hai</td><td>Poora object jata hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>B. vector Methods Card</h3>
+    <table>
+      <tr><th>Method</th><th>Work</th><th>Cost</th></tr>
+      <tr><td><code>push_back(x)</code></td><td>End mein jodo</td><td>O(1) average</td></tr>
+      <tr><td><code>pop_back()</code></td><td>Aakhri nikalo</td><td>O(1)</td></tr>
+      <tr><td><code>v[i]</code> / <code>v.at(i)</code></td><td>Index se padho (<code>at</code> range check karta hai)</td><td>O(1)</td></tr>
+      <tr><td><code>front()</code> / <code>back()</code></td><td>Pehla / aakhri element</td><td>O(1)</td></tr>
+      <tr><td><code>insert(pos, x)</code></td><td>Beech mein jodo</td><td>O(n)</td></tr>
+      <tr><td><code>erase(pos)</code></td><td>Beech se nikalo</td><td>O(n)</td></tr>
+      <tr><td><code>size()</code> / <code>capacity()</code></td><td>Items / total seats</td><td>O(1)</td></tr>
+      <tr><td><code>clear()</code></td><td>Sab khatam</td><td>O(n)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. string Methods Card</h3>
+    <pre class="src">s.length(), s.size()          // lambai
+s.substr(start, len)          // tukda
+s.find("abc")                 // position ya string::npos
+s + t                         // jodna
+s[i]                          // i-th character (badal bhi sakte ho)
+getline(cin, s)               // poori line (spaces ke saath)
+stoi(s), stod(s)              // string → int / double</pre>
+    <p>✅ Common trap board pe circle karo: <code>find</code> ka failure value <code>string::npos</code> hai — <code>-1</code> jaisa behave karta hai, <b>0 nahi</b>.</p>
+  </div>
+
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo (g++ -std=c++17):</p>
+
+  <div class="card"><h3>Demo 1 – vector basics: push_back, size, range-for</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; marks;             // khali vector — size 0
+
+    marks.push_back(85);
+    marks.push_back(90);
+    marks.push_back(78);
+
+    cout &lt;&lt; "Size: " &lt;&lt; marks.size() &lt;&lt; endl;
+    cout &lt;&lt; "Pehla: " &lt;&lt; marks[0] &lt;&lt; endl;
+    cout &lt;&lt; "Aakhri: " &lt;&lt; marks.back() &lt;&lt; endl;
+
+    int total = 0;
+    for (int m : marks) total += m;
+    cout &lt;&lt; "Total: " &lt;&lt; total &lt;&lt; endl;
+    cout &lt;&lt; "Average: " &lt;&lt; total / (int)marks.size() &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Size: 3<br>Pehla: 85<br>Aakhri: 78<br>Total: 253<br>Average: 84</div>
+    <p>Line-by-line chalao — "bag mein 3 kitabein rakhin, ab ginti karwao." <code>(int)marks.size()</code> ka cast explain karo: size unsigned hota hai, division ke liye int banaya.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – size vs capacity (WOW moment)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; v;
+    cout &lt;&lt; "start  size=" &lt;&lt; v.size() &lt;&lt; " cap=" &lt;&lt; v.capacity() &lt;&lt; endl;
+
+    for (int i = 1; i &lt;= 9; i++) {
+        v.push_back(i * 10);
+        if (i == 1 || i == 2 || i == 4 || i == 5 || i == 9) {
+            cout &lt;&lt; "push " &lt;&lt; i &lt;&lt; "  size=" &lt;&lt; v.size()
+                 &lt;&lt; " cap=" &lt;&lt; v.capacity() &lt;&lt; endl;
+        }
+    }
+    return 0;
+}</pre>
+    <div class="out">start  size=0 cap=0<br>push 1  size=1 cap=1<br>push 2  size=2 cap=2<br>push 4  size=4 cap=4<br>push 5  size=5 cap=8<br>push 9  size=9 cap=16</div>
+    <p>Students se pattern poocho: "capacity ka jump kaise ho raha hai?" — <b>double</b>. 5 pe 8 hua kyunki 4 full ho gayi thi. Isi demo se "shifting cost" ka concept samjhao.</p>
+    <div class="warn">⚠️ Capacity ka exact growth compiler/implementation pe depend kar sakta hai — pattern (double karna) standard hai, exact numbers nahi. Agar tumhari machine pe alag dikhe toh wahi output use karo.</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – insert, erase, pop_back</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    vector&lt;string&gt; fruits = {"aam", "seb", "kela"};
+
+    fruits.push_back("angoor");            // end mein jodo
+    fruits.insert(fruits.begin(), "anar"); // shuruaat mein
+    fruits.erase(fruits.begin() + 2);      // index 2 hatao ("seb")
+
+    for (const string&amp; f : fruits) cout &lt;&lt; f &lt;&lt; " ";
+    cout &lt;&lt; endl;
+
+    fruits.pop_back();                     // aakhri hatao
+    cout &lt;&lt; "Ab: ";
+    for (const string&amp; f : fruits) cout &lt;&lt; f &lt;&lt; " ";
+    cout &lt;&lt; endl;
+    cout &lt;&lt; "Size ab: " &lt;&lt; fruits.size() &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">anar aam kela angoor<br>Ab: anar aam kela<br>Size ab: 3</div>
+    <p>Har line ke baad vector ka current state board pe banao: <code>{aam, seb, kela}</code> → <code>{aam, seb, kela, angoor}</code> → <code>{anar, aam, seb, kela, angoor}</code> → <code>{anar, aam, kela, angoor}</code>. State dikhana hi asli teaching hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – string methods: substr, find, +, mutability</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string s = "PyHero C++";
+
+    cout &lt;&lt; "Length: " &lt;&lt; s.length() &lt;&lt; endl;
+    cout &lt;&lt; "First 6: " &lt;&lt; s.substr(0, 6) &lt;&lt; endl;
+    cout &lt;&lt; "Hero at: " &lt;&lt; s.find("Hero") &lt;&lt; endl;
+
+    string full = s + " Rocks";
+    cout &lt;&lt; full &lt;&lt; endl;
+
+    full[0] = 'p';                       // strings mutable hain
+    cout &lt;&lt; full &lt;&lt; endl;
+
+    string rev = "";
+    for (int i = full.length() - 1; i &gt;= 0; i--) rev += full[i];
+    cout &lt;&lt; "Reverse: " &lt;&lt; rev &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Length: 10<br>First 6: PyHero<br>Hero at: 2<br>PyHero C++ Rocks<br>pyHero C++ Rocks<br>Reverse: skcoR ++C oreHyp</div>
+    <p>Reverse loop interview classic hai — index <code>length-1</code> se 0 tak ulta chalna. Students se likhwao, mat dikhao pehle.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – getline + stringstream (word splitter)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;sstream&gt;
+using namespace std;
+
+int main() {
+    string line;
+    cout &lt;&lt; "Poori line likho: ";
+    getline(cin, line);                  // spaces ke saath leta hai
+
+    cout &lt;&lt; "Tumne likha: " &lt;&lt; line &lt;&lt; endl;
+    cout &lt;&lt; "Words: " &lt;&lt; endl;
+
+    stringstream ss(line);
+    string word;
+    int count = 0;
+    while (ss &gt;&gt; word) {
+        cout &lt;&lt; " - " &lt;&lt; word &lt;&lt; endl;
+        count++;
+    }
+    cout &lt;&lt; "Total words: " &lt;&lt; count &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Poori line likho: Tumne likha: C++ is powerful<br>Words:<br> - C++<br> - is<br> - powerful<br>Total words: 3</div>
+    <p>Input: <code>C++ is powerful</code>. Pehle <code>cin &gt;&gt; line</code> se karwa ke dikhao ki sirf "C++" aata hai — phir getline se fix. Ye contrast yaad rahega.</p>
+  </div>
+
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>size aur capacity mein kya farak?</td><td>size = abhi kitne elements; capacity = kitni jagah reserve hai</td></tr>
+      <tr><td>2</td><td>vector full hone pe kya karta hai?</td><td>Do guna badi capacity ka naya block maangta hai, sab copy karta hai, purana chhod deta hai</td></tr>
+      <tr><td>3</td><td>push_back O(1) hai lekin copy hota hai — kaise?</td><td>Copy har baar nahi hoti, kabhi-kabhi — average nikala jaye to O(1) (amortized)</td></tr>
+      <tr><td>4</td><td><code>s.find("x")</code> jab mila hi nahi toh kya dega?</td><td><code>string::npos</code> — 0 nahi, isliye npos se compare karo</td></tr>
+      <tr><td>5</td><td>cin &gt;&gt; aur getline ka farak?</td><td>cin &gt;&gt; ek word (space tak); getline poori line (enter tak)</td></tr>
+      <tr><td>6</td><td>vector khud ka memory management kaise karta hai?</td><td>RAII — destructor mein khud free; humein delete nahi likhna</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>vector&lt;int&gt; v(3); cout &lt;&lt; v.size();</code></td><td><code>3</code> (3 zeros se initialized)</td></tr>
+      <tr><td><code>string s = "abc"; s += "de"; cout &lt;&lt; s.length();</code></td><td><code>5</code></td></tr>
+      <tr><td><code>string s = "hello"; cout &lt;&lt; s.substr(1, 3);</code></td><td><code>ell</code></td></tr>
+      <tr><td><code>string s = "hello"; cout &lt;&lt; s.find("l");</code></td><td><code>2</code> (pehli baar kahan mila)</td></tr>
+      <tr><td><code>vector&lt;int&gt; v = {1,2,3}; cout &lt;&lt; v.back();</code></td><td><code>3</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>vector&lt;int&gt; v; cout &lt;&lt; v[0];</code></td><td>Khali vector pe index — undefined behaviour. Pehle push_back karo ya size check karo</td></tr>
+      <tr><td><code>if (s.find("x") == 0)</code> (milne pe check karna tha)</td><td>0 ka matlab "index 0 pe mila" — check <code>!= string::npos</code></td></tr>
+      <tr><td><code>getline(cin, name);</code> ke pehle <code>cin &gt;&gt; age;</code> tha</td><td>Buffer mein bacha newline getline ko kha jata hai — <code>cin.ignore()</code> lagao</td></tr>
+      <tr><td><code>#include &lt;vector&gt;</code> bhool gaye</td><td>Compile error — vector ka apna header hai</td></tr>
+    </table>
+  </div>
+
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 18 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>vector kya hai?</td><td>STL ka dynamic array — runtime pe size badha sakta hai, memory khud manage karta hai.</td></tr>
+      <tr><td>2</td><td>size vs capacity?</td><td>size = abhi maujood elements ki ginti; capacity = bina reallocation ke kitne aa sakte hain.</td></tr>
+      <tr><td>3</td><td>vector ki capacity growth pattern kya hai?</td><td>Capacity full hone pe roughly double hoti hai (1, 2, 4, 8, 16...).</td></tr>
+      <tr><td>4</td><td>push_back vs insert cost?</td><td>push_back end pe — O(1) average; insert beech mein — O(n) kyunki elements shift hote hain.</td></tr>
+      <tr><td>5</td><td>find() ka failure value kya hai?</td><td><code>string::npos</code> — compare with npos, zero se nahi.</td></tr>
+    </table>
+    <p><b>Total: 10 marks</b> (har question 2) — 8+ pass.</p>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">// Q1: 5 numbers ka vector bharo, reverse order mein print karo
+vector&lt;int&gt; v = {1, 2, 3, 4, 5};
+for (int i = v.size() - 1; i &gt;= 0; i--) cout &lt;&lt; v[i] &lt;&lt; " ";
+cout &lt;&lt; endl;   // 5 4 3 2 1
+
+// Q2: vector se sabse bada number nikalo
+int mx = v[0];
+for (int x : v) if (x &gt; mx) mx = x;
+cout &lt;&lt; mx &lt;&lt; endl;
+
+// Q3: string mein 'a' kitni baar hai, gino
+string s = "banana";
+int count = 0;
+for (char c : s) if (c == 'a') count++;
+cout &lt;&lt; count &lt;&lt; endl;   // 3
+
+// Q4: string ulta karo (palindrome check ke saath)
+string t = "madam";
+string rev = "";
+for (int i = t.length() - 1; i &gt;= 0; i--) rev += t[i];
+cout &lt;&lt; (rev == t ? "Palindrome" : "Nahi hai") &lt;&lt; endl;   // Palindrome
+
+// Q5: sentence ka sabse lamba word dhundo (stringstream se)
+string line = "PyHero par coding sikho";
+stringstream ss(line);
+string word, best = "";
+while (ss &gt;&gt; word) if (word.length() &gt; best.length()) best = word;
+cout &lt;&lt; best &lt;&lt; endl;   // coding</pre>
+  </div>
+
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>User se n marks lo <code>vector</code> mein, phir <b>highest, lowest aur average</b> print karo — koi normal array use na ho.</li>
+      <li>Ek sentence input lo <code>getline</code> se aur uske words <b>ulta order</b> mein print karo ("C++ is fun" → "fun is C++").</li>
+      <li>vector mein numbers daalo, phir user se ek value pooch ke <code>erase</code> se uski <b>pehli occurrence</b> hatao aur final vector print karo.</li>
+      <li>String program: user ka full naam lo (first + last), usse <b>initials</b> nikalo ("Jatin Sharma" → "J.S.").</li>
+      <li><b>Bonus:</b> Apna chhota "to-do list" program banao — add karo, list dikhao, last item remove karo (menu-based loop). Sab kuch vector se, bina array ke.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">// 1. Stats from vector
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+int main() {
+    int n; cin &gt;&gt; n;
+    vector&lt;int&gt; v(n);
+    for (int i = 0; i &lt; n; i++) cin &gt;&gt; v[i];
+    int mx = v[0], mn = v[0], sum = 0;
+    for (int x : v) {
+        if (x &gt; mx) mx = x;
+        if (x &lt; mn) mn = x;
+        sum += x;
+    }
+    cout &lt;&lt; "Max: " &lt;&lt; mx &lt;&lt; " Min: " &lt;&lt; mn
+         &lt;&lt; " Avg: " &lt;&lt; (double)sum / n &lt;&lt; endl;
+    return 0;
+}
+
+// 2. Words in reverse order
+#include &lt;sstream&gt;
+string line; getline(cin, line);
+stringstream ss(line);
+vector&lt;string&gt; words;
+string w;
+while (ss &gt;&gt; w) words.push_back(w);
+for (int i = words.size() - 1; i &gt;= 0; i--) cout &lt;&lt; words[i] &lt;&lt; " ";
+cout &lt;&lt; endl;
+
+// 4. Initials
+string first = "Jatin", last = "Sharma";
+cout &lt;&lt; first[0] &lt;&lt; ". " &lt;&lt; last[0] &lt;&lt; "." &lt;&lt; endl;   // J. S.</pre>
+  </div>
+
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span><code>vector</code> basics (push_back, size, range-for) khud likhe</span></label>
+    <label><input type="checkbox" data-id="c2"><span>size vs capacity ka double-growth demo run karke samjha</span></label>
+    <label><input type="checkbox" data-id="c3"><span>insert/erase se vector ka state board pe track kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>string ke substr/find/+ ke demos khud run kiye</span></label>
+    <label><input type="checkbox" data-id="c5"><span>getline + stringstream word splitter khud likha</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student Test 8+ marks pe clear kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Demo 3 (insert/erase) mein vector ka state har step pe board pe likhwao — students ko state change dikhna zaroori hai, sirf final output nahi.</div>
+  <div class="tip"><b>2.</b> capacity wala demo kabhi bhi "ratta" mat banwao — sawal poocho "5 push pe capacity 8 kyu hui?" aur khud double-pattern unse nikalwao.</div>
+  <div class="tip"><b>3.</b> npos wali galti sabse pehle karwao (find == 0 check) — phir fix karwao. Jo galti khud ki ho, wo kabhi nahi bhoolte.</div>
+  <div class="tip"><b>4.</b> Kal map/set aa rahe hain — aaj ka homework bonus (to-do list) unka perfect bridge hai, isliye check karte waqt isko discuss zaroor karo.</div>
+
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day17.html"><span class="dir">← PREV</span>Day 17: Smart Pointers — unique_ptr, shared_ptr</a>
+    <a href="day19.html"><span class="dir">NEXT →</span>Day 19: STL — map, set, unordered_map + Algorithms (sort, find)</a>
+  </div>
+
+  <footer>🚀 PyHero • Day 18 of 30 • vector aur string ab tumhare haath mein hain 🔥</footer>
+
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-cpp-d18-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

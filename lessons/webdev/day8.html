@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 8 — Typography, Google Fonts aur Units (px, em, rem) | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day8.html">Day 8</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 8 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 8</div>
+    <h1>Typography, Google Fonts aur Units 🔤</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Beginner+</span>
+      <span class="chip">🎯 Fonts lagana + px/em/rem ka clear farak</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Typography kya hai — text ka look kyu matter karta hai</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>font-family, fallback stack, web-safe fonts</td><td>Live coding</td></tr>
+    <tr><td>25–40 min</td><td>Google Fonts — link tag se font lagana</td><td>Live demo</td></tr>
+    <tr><td>40–60 min</td><td>Units — px, em, rem, % (kab kaunsa)</td><td>Board + Demo</td></tr>
+    <tr><td>60–75 min</td><td>line-height, letter-spacing, text properties</td><td>Live coding</td></tr>
+    <tr><td>75–85 min</td><td>Practical + Test</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Typography kya hai? 📖</h3>
+    <div class="speak">"Same story do logon se likhwao — ek ki handwriting sundar, ek ki gandi. Content same, feel alag. Website mein bhi aisa hi hota hai. <b>Typography matlab text ko padhne layak aur sundar banana</b> — kaunsa font, kitna size, lines ke beech kitni doori. Users ko ye kabhi notice nahi hota, lekin galat ho toh sab turant bhaag jaate hain."</div>
+    <p>Batao: websites ka 90%+ content text hai. Designers kehte hain — <b>pehle typography theek karo, baaki sab baad mein</b>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: font-family — Backup actors 🎭</h3>
+    <div class="speak">"font-family mein hum ek list dete hain, ek nahi. Kyun? Socho natak mein hero bimar ho gaya — understudy aata hai. Browser bhi aisa hi karta hai: pehla font user ke phone/laptop mein hai toh wahi use hoga; nahi hai toh dusra; wahan bhi nahi toh last mein <b>generic family</b> — sans-serif ya serif — jo har jagah hota hai."</div>
+    <pre class="src">p {
+  font-family: "Poppins", Arial, sans-serif;
+}</pre>
+    <p>Rules: multi-word font <b>quotes mein</b>, aur list ka <b>aakhri naam hamesha generic</b> (sans-serif, serif, monospace).</p>
+    <div class="warn">⚠️ Serif fonts (jaise Times New Roman) ke letters ke kinare chhote "kante" jaise hote hain; sans-serif ke nahi hote. Newspaper headings serif, apps sans-serif — ye comparison dikhao.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Google Fonts — Free font ki dukaan 🏪</h3>
+    <div class="speak">"Computer mein sirf kuch fonts hote hain. Google Fonts ek <b>free library</b> hai — 1500+ fonts, jo browser internet se le aata hai. Sirf 2 kaam: head mein <b>link tag</b> daalo, CSS mein <b>font-family</b> likho. Bas — naya font live."</div>
+    <p>Steps karwa do: fonts.google.com → font pasand karo → "Get font" → "Embed" → link tag copy → apne HTML ke head mein paste.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: px vs em vs rem — Fixed ruler vs Copy cat 📐</h3>
+    <div class="speak">"<b>px</b> ek fixed ruler hai — 16px ka matlab hamesha 16 pixel, chahe kuch bhi ho. <b>em</b> apne <b>parent se copy karta hai</b> — jaise bachcha papa ki copy karta hai: papa 20px, bachche ka 1em = 20px. <b>rem</b> sabse upar wale — <b>root (html tag)</b> se copy karta hai — jaise poora class class monitor se copy karta hai, sabka answer same.</div>
+    <p>Default: <code>1rem = 16px</code> (browser ka default). <code>0.5rem = 8px</code>, <code>2rem = 32px</code>.</p>
+    <div class="warn">⚠️ em ka khatra: nesting. Parent 1.2em, uska bachcha 1.2em — bachche ka size 1.44x ho gaya, kyunki em multiply hota hai. rem mein ye problem nahi — sab root se seedha calculate hota hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: rem kyu industry standard hai? 🌍</h3>
+    <div class="speak">"Ek user browser ki setting mein apna default font size badha sakta hai — kyun? Kyunki kisi ko kam nazar aata hai. px mein humara text <b>us setting ko ignore</b> kar dega — bura accessibility. rem mein root badla toh humara <b>poora page uske saath scale</b> ho gaya. Isliye professionals font sizes mein rem likhte hain."</div>
+    <div class="tip">🍬 Rule of thumb: font-size → <b>rem</b>; chhota spacing (border-radius, chhote gaps) → <b>px</b> theek hai; kisi element ke andar relative sizing → <b>em</b>.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Text ko saans do 🫁</h3>
+    <div class="speak">"line-height socho <b>seedhiyon (ladder) ke beech ki doori</b> — bohot paas ho toh chadhna mushkil (text bheed lagta hai), bohot door ho toh har step pe jump (padhna toot jaata hai). 1.5 to 1.6 normal text ke liye perfect hai."</div>
+    <p>Sath mein: <code>letter-spacing</code> (letters ke beech), <code>text-align</code> (left/center/right), <code>text-transform</code> (uppercase/lowercase/capitalize), <code>text-decoration</code> (underline hatana links se).</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Font ki moti-patli aur style 🖋️</h3>
+    <div class="speak">"Ek hi font family ke <b>kai avatars</b> hote hain — <code>font-weight</code> batata hai kitna bold: 400 normal, 600 semi-bold, 800 extra-bold. <code>font-style: italic</code> text ko tirchha kar deta hai. Google Fonts link mein humne <code>wght@400;600</code> likha tha — uska matlab: browser ko sirf ye do weights download karne do, page halka rahe."</div>
+    <p>Headings ko weight se hierarchy do — h1 ko 800, h2 ko 600, body 400. Size aur weight dono se "kya important hai" ka signal jaata hai.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Typography:</b> The art and technique of arranging text — font, size, spacing — to make it readable and appealing.</li>
+      <li><b>Fallback font:</b> A backup font used when the first choice is not available on the user's device.</li>
+      <li><b>px:</b> An absolute unit — fixed number of pixels, screen zoom/setting se change nahi hota.</li>
+      <li><b>em:</b> A relative unit — parent element ke font-size ka multiple.</li>
+      <li><b>rem:</b> A relative unit — root (html) element ke font-size ka multiple (default 16px).</li>
+      <li><b>line-height:</b> Do text lines ke baselines ke beech ki doori (unitless value best: 1.5).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Units Comparison Table</h3>
+    <table>
+      <tr><th>Unit</th><th>Kiske hisaab se</th><th>Example</th><th>Kab use karein</th></tr>
+      <tr><td><code>px</code></td><td>Fixed pixels</td><td><code>16px</code> = hamesha 16px</td><td>Chhote fixed details — borders, radius</td></tr>
+      <tr><td><code>em</code></td><td>Parent font-size</td><td>Parent 20px → <code>1.5em</code> = 30px</td><td>Component ke andar relative sizing</td></tr>
+      <tr><td><code>rem</code></td><td>Root font-size</td><td>Root 16px → <code>2rem</code> = 32px</td><td>Font sizes, spacing — recommended</td></tr>
+      <tr><td><code>%</code></td><td>Parent ki value</td><td><code>width: 50%</code> = aadha parent</td><td>Layout widths</td></tr>
+    </table>
+    <p><b>Quick math:</b> 12px = 0.75rem · 16px = 1rem · 20px = 1.25rem · 24px = 1.5rem · 32px = 2rem</p>
+  </div>
+
+  <div class="card">
+    <h3>C. Text Properties Table</h3>
+    <table>
+      <tr><th>Property</th><th>Example</th><th>Kya karti hai</th></tr>
+      <tr><td><code>font-size</code></td><td><code>1.25rem</code></td><td>Text ka size</td></tr>
+      <tr><td><code>font-weight</code></td><td><code>400 / 600 / 800</code></td><td>Moti-patli (400 normal, 700 bold)</td></tr>
+      <tr><td><code>font-style</code></td><td><code>italic</code></td><td>Tirchha text</td></tr>
+      <tr><td><code>text-align</code></td><td><code>center</code></td><td>Line ke andar text ki position</td></tr>
+      <tr><td><code>text-transform</code></td><td><code>uppercase</code></td><td>Sab capital dikhata hai (asli text nahi badalta)</td></tr>
+      <tr><td><code>text-decoration</code></td><td><code>none</code></td><td>Underline hatata hai (links se)</td></tr>
+      <tr><td><code>letter-spacing</code></td><td><code>2px</code></td><td>Letters ke beech extra gap</td></tr>
+      <tr><td><code>line-height</code></td><td><code>1.6</code></td><td>Lines ke beech doori (unitless best)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Google Fonts — 4 Steps (numbered, board pe likhwao)</h3>
+    <ol>
+      <li><b>fonts.google.com</b> kholo → font choose karo (Poppins, Inter, Roboto sabse popular hain)</li>
+      <li><b>"Get font"</b> → <b>"Get embed code"</b> pe click karo</li>
+      <li>Jo <code>&lt;link&gt;</code> tags milen, unhe HTML ke <b>&lt;head&gt;</b> mein paste karo (style.css se pehle)</li>
+      <li>CSS mein <code>font-family: "Font Naam", sans-serif;</code> likho — fallback ke saath</li>
+    </ol>
+    <div class="warn">⚠️ Sirf zaroori weights select karo (400, 600) — har weight download karwane se page slow hota hai. Ye pehli performance lesson hai.</div>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ek <code>index.html</code> + <code>style.css</code> pair pe saare demos karo — file badalte raho.</p>
+
+  <div class="card"><h3>Demo 1 – font-family aur fallback stack</h3>
+    <pre class="src">h1 {
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+}
+p {
+  font-family: Georgia, "Times New Roman", serif;
+}
+code {
+  font-family: Consolas, monospace;
+}</pre>
+    <div class="out">Heading ek <b>clean sans-serif</b> look mein, paragraph <b>serif (newspaper jaisi)</b> look mein, code <b>fixed-width</b> letters mein jisme har letter ki width same hai. Teen alag feels — yahi typography ki power hai.</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Google Fonts lagana (Poppins)</h3>
+    <pre class="src">&lt;!-- &lt;head&gt; ke andar --&gt;
+&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet"&gt;
+
+/* style.css */
+body {
+  font-family: "Poppins", sans-serif;
+}</pre>
+    <div class="out">Poora page ab <b>Poppins</b> font mein dikhta hai — gol, modern letters. Internet band karke refresh karo → fallback <code>sans-serif</code> dikhega. Ye dono states dikhana zaroori hai, tab fallback samajh aata hai.</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – px vs em vs rem (wow demo) 🤯</h3>
+    <pre class="src">html { font-size: 16px; }
+
+.outer {
+  font-size: 20px;
+}
+.em-child {
+  font-size: 1.5em;   /* 20 × 1.5 = 30px */
+}
+.rem-child {
+  font-size: 1.5rem;  /* 16 × 1.5 = 24px */
+}</pre>
+    <div class="out">Dono child text <code>1.5</code> likhe hain, lekin <b>em wala 30px</b> (parent 20px se) aur <b>rem wala 24px</b> (root 16px se) dikhega. Phir <code>html { font-size: 20px; }</code> karke refresh karo — rem wala 30px ho jayega, em wala wahi 30px. Ye live shift sabse clear proof hai.</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – em nesting ka khatra</h3>
+    <pre class="src">&lt;div class="a"&gt;Level 1
+  &lt;div class="b"&gt;Level 2&lt;/div&gt;
+&lt;/div&gt;
+
+.a { font-size: 1.2em; }  /* 16 × 1.2 = 19.2px */
+.b { font-size: 1.2em; }  /* 19.2 × 1.2 = 23.04px */</pre>
+    <div class="out">Level 2 ka text <b>1.44 guna</b> ho gaya root se (1.2 × 1.2) — har level pe size badhta jayega. Isi liye nested text ke liye <code>rem</code> use karte hain — Level 2 mein <code>1.2rem</code> hota toh dono same 19.2px rehte.</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – line-height aur text properties</h3>
+    <pre class="src">p.tight  { line-height: 1;   }
+p.comfy  { line-height: 1.6; }
+p.loose  { line-height: 2.2; }
+
+h2 {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+a {
+  text-decoration: none;
+  color: crimson;
+}</pre>
+    <div class="out">Teen paragraphs: pehla mein lines <b>ek dusre se chipki</b> hui (bheed), dusra <b>comfortable</b>, tisra mein <b>kaafi hawa</b>. Heading <b>SAB CAPITAL</b> letters mein aur letters ke beech extra gap. Link <b>bina underline</b>, crimson color. Students se poocho: "kaunsa padhne mein aasan laga?" — 1.6 hi jeetega.</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>font-family mein list kyu dete hain, ek font kyu nahi?</td><td>Fallback ke liye — pehla font user ke device pe na ho toh dusra use ho; last mein generic family</td></tr>
+      <tr><td>2</td><td>1rem kitne px ka hota hai?</td><td>Default browser root 16px, toh 1rem = 16px (root badla toh badal jaata hai)</td></tr>
+      <tr><td>3</td><td>em aur rem mein core difference?</td><td>em parent se calculate hota hai, rem hamesha root se — nesting mein em multiply hota hai</td></tr>
+      <tr><td>4</td><td>line-height unitless (1.6) kyu better hai px se?</td><td>Font size badalne pe line-height automatically scale ho jaati hai</td></tr>
+      <tr><td>5</td><td>Google Fonts link tag kahan paste karte hain?</td><td>HTML ke <code>&lt;head&gt;</code> section mein, style.css se pehle</td></tr>
+      <tr><td>6</td><td><code>font-weight: 400</code> aur <code>700</code> ka matlab?</td><td>400 normal text, 700 bold — weight number badhta hai toh text mota hota jaata hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:50%">Setup</th><th>Answer</th></tr>
+      <tr><td>Root 16px, element <code>font-size: 2rem</code></td><td><b>32px</b></td></tr>
+      <tr><td>Parent 24px, element <code>font-size: 0.5em</code></td><td><b>12px</b></td></tr>
+      <tr><td>Root 20px ho gaya, <code>1.5rem</code> wala text?</td><td><b>30px</b> — rem root ke saath scale karta hai</td></tr>
+      <tr><td>Parent 1.2em, child 1.2em (root 16px)</td><td>Child = 16 × 1.2 × 1.2 = <b>23.04px</b></td></tr>
+      <tr><td><code>font-family: Poppins, sans-serif;</code> (bina quotes)</td><td>Single word chal jaata hai; multi-word font ko quotes <b>zaroori</b> hain</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>font-family: "Segoe UI";</code> (koi fallback nahi)</td><td>Generic family add karo — <code>"Segoe UI", sans-serif;</code> warna browser default use karega</td></tr>
+      <tr><td><code>font-size: 1.5 em;</code></td><td>Number aur unit ke beech <b>space nahi</b> hota — <code>1.5em</code></td></tr>
+      <tr><td>Google Fonts ka link body mein paste kar diya</td><td>Link tags hamesha <b>&lt;head&gt;</b> mein — warna font late load hoga / flicker karega</td></tr>
+      <tr><td><code>line-height: 1.6px;</code></td><td>Unitless likho — <code>1.6</code> — px mein font badalne pe spacing scale nahi hogi</td></tr>
+      <tr><td><code>font-size: rem(2);</code></td><td>Aisa function nahi hota — seedha <code>2rem</code> likho</td></tr>
+      <tr><td><code>text-transform: uppercase;</code> — student kehta hai "mera asli text badal gaya"</td><td>Nahi badla — sirf <b>dikhawa</b> badla hai; HTML ka asli text wahi hai (copy-paste mein original milta hai)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>E. px → rem Conversion Practice (5 sawaal, board pe karwao)</h3>
+    <table>
+      <tr><th>px</th><th>rem (root 16px)</th><th>Calculation</th></tr>
+      <tr><td>8px</td><td><code>0.5rem</code></td><td>8 ÷ 16</td></tr>
+      <tr><td>14px</td><td><code>0.875rem</code></td><td>14 ÷ 16</td></tr>
+      <tr><td>18px</td><td><code>1.125rem</code></td><td>18 ÷ 16</td></tr>
+      <tr><td>40px</td><td><code>2.5rem</code></td><td>40 ÷ 16</td></tr>
+      <tr><td>64px</td><td><code>4rem</code></td><td>64 ÷ 16</td></tr>
+    </table>
+    <p>Formula likhwao: <b>rem = px ÷ 16</b> (jab tak root 16px hai). Ye chart students ki notebook ka sabse zyada use hone wala page banega.</p>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 8 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Test Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:38%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>px, em, rem define karo (one line each).</td><td>px = absolute fixed pixels; em = parent font-size ka multiple; rem = root font-size ka multiple.</td></tr>
+      <tr><td>2</td><td>Font fallback stack kya hai? Example likho.</td><td>Fonts ki list jisme pehla available use hota hai, last mein generic family: <code>"Poppins", Arial, sans-serif</code></td></tr>
+      <tr><td>3</td><td>Google Fonts lagane ke 2 steps likho.</td><td>1) <code>&lt;link&gt;</code> tag head mein paste karo, 2) CSS mein <code>font-family</code> mein us font ka naam likho.</td></tr>
+      <tr><td>4</td><td>20px = ? rem (root 16px)</td><td>1.25rem</td></tr>
+      <tr><td>5</td><td>Normal paragraphs ke liye recommended line-height?</td><td>1.5 – 1.6 (unitless)</td></tr>
+    </table>
+    <p><b>Total: 10 marks</b> (Q1=3, Q2=2, Q3=2, Q4=2, Q5=1)</p>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Google Fonts se koi bhi 2 fonts choose karo — ek headings ke liye, ek body ke liye — aur apne Day 7 wale profile card pe lagao.</li>
+      <li>Ek page pe <b>typography scale</b> banao: h1 = 2.5rem, h2 = 2rem, h3 = 1.5rem, p = 1rem — sab rem mein.</li>
+      <li>em aur rem ka difference apne code se prove karo: nested divs mein dono likho aur computed sizes DevTools se note karo.</li>
+      <li>Ek paragraph lo jisme line-height 1 hai — use 1.6 karo aur pehle/baad ka screenshot comparison likhe bina describe karo ki kya badla.</li>
+      <li><b>Bonus:</b> <code>font-weight</code> (300, 400, 600, 800) aur <code>font-style: italic</code> explore karo — ek "magazine cover" jaisa heading block banao jisme dono use ho.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">/* 1. Do fonts — headings vs body */
+&lt;!-- head mein --&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"&gt;
+
+h1, h2, h3 {
+  font-family: "Playfair Display", Georgia, serif;  /* headings: dramatic */
+}
+body {
+  font-family: "Inter", Arial, sans-serif;          /* body: clean */
+}
+
+/* 2. Typography scale — sab rem mein */
+h1 { font-size: 2.5rem; }   /* 40px */
+h2 { font-size: 2rem; }     /* 32px */
+h3 { font-size: 1.5rem; }   /* 24px */
+p  { font-size: 1rem; }     /* 16px */
+small { font-size: 0.875rem; } /* 14px */
+
+/* 3. Nested divs — em vs rem proof */
+.parent { font-size: 1.2rem; }        /* 19.2px */
+.child-em  { font-size: 1.2em;  }     /* 23.04px — parent se */
+.child-rem { font-size: 1.2rem; }     /* 19.2px — root se, same! */
+
+/* 4. line-height comparison */
+p { line-height: 1; }   /* pehle: bheed */
+p { line-height: 1.6; } /* baad mein: comfortable */
+
+/* Bonus: magazine cover heading */
+.cover {
+  font-family: "Playfair Display", serif;
+  font-weight: 800;
+  font-style: italic;
+  font-size: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  text-align: center;
+}</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Fallback stack ke saath font-family likhi</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Google Fonts ka font apne page pe lagaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>px vs em vs rem ka wow demo khud run kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>em nesting ka multiply effect DevTools mein dekha</span></label>
+    <label><input type="checkbox" data-id="c5"><span>line-height 1 vs 1.6 ka farak khud compare kiya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student test 10 mein se 7+ score kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> px vs rem ka demo zaroor live value change karke dikhao — root 16 se 20 karo aur poora page scale hota dekhao. Ye ek moment students ko rem ke fan bana deta hai.</div>
+  <div class="tip"><b>2.</b> Students se unke phone ke 2 apps ke fonts compare karwao — konsa padhne mein aasan laga aur kyu. Typography tab tak "boring" lagti hai jab tak apni aankhon se na compare karo.</div>
+  <div class="tip"><b>3.</b> Har demo mein pehle <b>predict karwao</b>, phir run karwao — "1.5em kitne px hoga?" guess karne se math yaad reh jaata hai.</div>
+  <div class="tip"><b>4.</b> Google Fonts embed karte waqt <code>display=swap</code> ka matlab bata do — text pehle fallback font mein dikhta hai, font load hone pe swap ho jaata hai, blank screen nahi aati.</div>
+  <div class="tip"><b>5.</b> Rem conversion ki math ko chhota rakhо — sirf 0.75, 1, 1.25, 1.5, 2 ka chart ratwao. Baaki values students khud nikal payenge (px ÷ 16).</div>
+  <div class="tip"><b>6.</b> Agar koi student pooche "px galat hai kya?" — jawab do: nahi, galat nahi hai; borders aur chhote details ke liye px bilkul theek hai. Sirf font-size aur spacing mein rem better hai. Extremes se bachao, balance sikhao.</div>
+  <div class="tip"><b>7.</b> Typography scale (h1 2.5rem → p 1rem) ek template ki tarah likhwao sabki notebook mein — aage har project mein yahi scale reuse hoga, consistency free mein milti hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day7.html"><span class="dir">← PREV</span>Day 7: Box Model, Display aur Positioning</a>
+    <a href="day9.html"><span class="dir">NEXT →</span>Day 9: Flexbox Complete Guide</a>
+  </div>
+
+  <footer>🔤 PyHero Web Dev • Day 8 of 30 • Kal Flexbox — assembly line wala demo ready rakho 🧍🧍🧍</footer>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d8-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

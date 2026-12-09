@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 18 — Classes &amp; Objects  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day18.html">Day 18</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 18 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 18</div>
+    <h1>Classes &amp; Objects — Naksha se Ghar 🏠</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 OOP ki shuruwat</span>
+      <span class="chip">🎯 class • object • __init__ • self • methods</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>OOP kya hai? Real world se baat</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Class vs Object (Naksha vs Ghar)</td><td>Board + Analogy</td></tr>
+    <tr><td>25–40 min</td><td><code>class</code> syntax + <code>__init__</code> constructor</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td><code>self</code> ka matlab + instance attributes</td><td>Board + Code</td></tr>
+    <tr><td>55–70 min</td><td>Methods + object se method call</td><td>Live coding</td></tr>
+    <tr><td>70–85 min</td><td>Student &amp; Car classes + Test</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: OOP kya hai? 🌍</h3>
+    <div class="speak">"Duniya ko dekho — har cheez ke paas do cheezein hoti hain: uska <b>data</b> aur uske <b>kaam</b>. Tumhare paas data hai (naam, class, marks) aur kaam hai (padhna, khelna). Car ke paas data hai (brand, colour, speed) aur kaam hai (start hona, brake lagana). Programming mein bhi data ko <b>attributes</b> bolte hain aur kaam ko <b>methods</b>. Data + kaam ko ek jagah bandh dena — yehi <b>Object Oriented Programming</b> hai."</div>
+    <p>👉 17 din tak hum data alag rakhte the aur functions alag. Aaj se dono ek saath rahenge — ek <b>object</b> ke andar.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Class = Naksha, Object = Asli Ghar 🏠</h3>
+    <div class="speak">"<b>Class ek naksha (blueprint) hai</b> — usme likha hota hai ghar mein 2 kamre honge, ek darwaza hoga. Lekin naksha khud ghar nahi hai! Naksha se jab asli ghar banta hai, wo <b>object</b> hai. Aur socho — ek hi naksha se 100 ghar ban sakte hain. Sabka apna address, apna rang, apna maalik. Design ek, ghar anek."</div>
+    <ul>
+      <li><b>Class</b> = design, template, naksha — memory mein khud data nahi rakhti</li>
+      <li><b>Object</b> = class ki asli copy (instance) — apna data ke saath</li>
+      <li>Ek class → kitne bhi objects ban sakte hain</li>
+    </ul>
+    <div class="tip">🍬 <b>Board example:</b> "Student" ek idea hai (class) — lekin <b>Rahul</b> ek real student hai (object) jiska apna naam, apne marks hain. Priya bhi object hai, apne naam-marks ke saath.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: class syntax — pehli line ✍️</h3>
+    <pre class="src">class Student:
+    pass</pre>
+    <ul>
+      <li><code>class</code> keyword se class banti hai, colon lagta hai, andar ka code <b>indent</b> hota hai</li>
+      <li>Class ka naam <b>Capital letter se</b> shuru hota hai — <code>Student</code>, <code>MyCar</code> (PascalCase convention)</li>
+      <li><code>pass</code> ka matlab "abhi khaali hai" — khaali class chalane ke liye</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: __init__ — Ghar banate waqt naam ki plate 🪧</h3>
+    <div class="speak">"Jab ghar banta hai, tab hi uski naam ki plate lag jaati hai — baad mein nahi. <code>__init__</code> wahi kaam karta hai: ye method <b>object bante hi automatically</b> chal jaata hai. Isse <b>constructor</b> bolte hain. Naam ke aage-peeche <b>double underscore</b> hai — isliye ise 'dunder init' bhi bolte hain."</div>
+    <pre class="src">class Student:
+    def __init__(self, name, marks):
+        self.name = name
+        self.marks = marks</pre>
+    <p><b>Zaroori point:</b> <code>self.name = name</code> ka matlab — "is object ka <code>name</code> dabbe mein ye <code>name</code> value rakho." Yahan jo bahar wala <code>name</code> hai wo aaya hua argument hai, aur <code>self.name</code> object ke andar chala gaya.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: self — "main" kaun? 🪞</h3>
+    <div class="speak">"<code>self</code> ka matlab hai <b>'khud'</b>. Jab tum likhte ho <code>s1.info()</code>, Python samajhta hai: info method chalao aur <b>s1 ko self bana do</b>. Har method ka pehla parameter self hota hai, lekin call karte waqt usko koi argument nahi dete — Python khud bhar deta hai. self ke through hi method ko pata chalta hai ki kis object ka data use karna hai."</div>
+    <div class="warn">⚠️ <b>Sabse common beginner mistake:</b> method definition mein <code>self</code> likhna bhool jaana. <code>def info():</code> ❌ → <code>def info(self):</code> ✔️</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Methods — object ke kaam 🔧</h3>
+    <div class="speak">"Class ke andar likhe functions ko <b>methods</b> bolte hain. Normal function bhi to hota hai — bas farq ye hai ki method <b>self ke through object ka data</b> use kar sakta hai. Object ke haath pair ban gaye — ab wo sirf data nahi, kaam bhi karega."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Class:</b> A blueprint/template that defines attributes (data) and methods (functions) for its objects.</li>
+      <li><b>Object:</b> A real instance of a class which has its own attributes and can call its methods.</li>
+      <li><b>Constructor (__init__):</b> A special method which runs automatically when an object is created; used to initialise attributes.</li>
+      <li><b>self:</b> A reference to the current object; the first parameter of every instance method.</li>
+      <li><b>Attribute:</b> A variable that belongs to an object. <b>Method:</b> A function that belongs to a class.</li>
+      <li><b>Instantiation:</b> The process of creating an object from a class.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Full Syntax (board pe ek baar likhwa do)</h3>
+    <pre class="src">class ClassName:                    # PascalCase naam
+    def __init__(self, p1, p2):     # constructor — object bante hi chalega
+        self.attr1 = p1             # instance attribute
+        self.attr2 = p2
+
+    def do_work(self):              # method
+        print(self.attr1)
+
+obj1 = ClassName(10, 20)            # object banana (instantiation)
+print(obj1.attr1)                   # attribute padhna
+obj1.do_work()                      # method call — self apne aap jata hai</pre>
+  </div>
+
+  <div class="card">
+    <h3>C. Object banne pe andar kya hota hai? (4 steps)</h3>
+    <table>
+      <tr><th style="width:12%">Step</th><th>Kya hota hai</th></tr>
+      <tr><td>1</td><td>Object ke liye memory milti hai</td></tr>
+      <tr><td>2</td><td><code>__init__</code> automatically call hota hai</td></tr>
+      <tr><td>3</td><td><code>self</code> = naya bana object (khud ko yaad rakh leta hai)</td></tr>
+      <tr><td>4</td><td>Arguments se attributes set ho jaate hain</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. "Ek naksha, kai ghar" — Table</h3>
+    <table>
+      <tr><th>Object</th><th>Class (naksha)</th><th>Apna name</th><th>Apne marks</th></tr>
+      <tr><td><code>s1</code></td><td>Student</td><td>Rahul</td><td>85</td></tr>
+      <tr><td><code>s2</code></td><td>Student</td><td>Priya</td><td>92</td></tr>
+      <tr><td><code>s3</code></td><td>Student</td><td>Amit</td><td>78</td></tr>
+    </table>
+    <p>👉 Har object ka apna data — lekin methods sab share karte hain. Naksha ek, ghar anek.</p>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Pehli class (khaali)</h3>
+    <pre class="src">class Student:
+    pass
+
+s1 = Student()
+print(type(s1))</pre>
+    <div class="out">&lt;class '__main__.Student'&gt;</div>
+    <p class="sub">👉 type() bhi bata raha hai — ye Student class ka object hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – __init__ se data dena</h3>
+    <pre class="src">class Student:
+    def __init__(self, name, marks):
+        self.name = name
+        self.marks = marks
+
+s1 = Student("Rahul", 85)
+s2 = Student("Priya", 92)
+print(s1.name, "-", s1.marks)
+print(s2.name, "-", s2.marks)</pre>
+    <div class="out">Rahul - 85<br>Priya - 92</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Method add karna</h3>
+    <pre class="src">class Student:
+    def __init__(self, name, marks):
+        self.name = name
+        self.marks = marks
+
+    def info(self):
+        print(self.name, "scored", self.marks, "marks")
+
+s1 = Student("Rahul", 85)
+s1.info()</pre>
+    <div class="out">Rahul scored 85 marks</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Car class 🚗</h3>
+    <pre class="src">class Car:
+    def __init__(self, brand, color):
+        self.brand = brand
+        self.color = color
+
+    def start(self):
+        print(self.brand, "engine started! Vroom!")
+
+c1 = Car("Toyota", "Red")
+c2 = Car("Tesla", "White")
+print(c1.brand, c1.color)
+print(c2.brand, c2.color)
+c1.start()
+c2.start()</pre>
+    <div class="out">Toyota Red<br>Tesla White<br>Toyota engine started! Vroom!<br>Tesla engine started! Vroom!</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Attribute badalna + default value</h3>
+    <pre class="src">class Student:
+    def __init__(self, name):
+        self.name = name
+        self.marks = 0          # default value
+
+s1 = Student("Amit")
+print(s1.name, s1.marks)
+s1.marks = 90                 # baad mein update
+print(s1.marks)</pre>
+    <div class="out">Amit 0<br>90</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Method se value return karna</h3>
+    <pre class="src">class Rectangle:
+    def __init__(self, length, width):
+        self.length = length
+        self.width = width
+
+    def area(self):
+        return self.length * self.width
+
+r1 = Rectangle(5, 3)
+print("Area:", r1.area())</pre>
+    <div class="out">Area: 15</div>
+  </div>
+
+  <div class="card"><h3>Demo 7 – Do naam, ek hi ghar (reference) 🤯</h3>
+    <pre class="src">class Student:
+    def __init__(self, name, marks):
+        self.name = name
+        self.marks = marks
+
+s1 = Student("Rahul", 85)
+s2 = s1              # naya object NAHI bana — dono chaabi ek hi ghar ki
+s2.marks = 100
+print(s1.marks)
+print(s2 is s1)</pre>
+    <div class="out">100<br>True</div>
+    <div class="speak">"s2 = s1 se copy nahi banti — dono naam ek hi object ke hain. Isliye ek mein badlaav, dusre mein bhi dikha. Naya ghar chahiye toh <code>Student(...)</code> likhna padta hai."</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Class aur object mein kya difference hai?</td><td>Class naksha (blueprint) hai, object uska asli instance — class se objects bante hain</td></tr>
+      <tr><td>2</td><td>__init__ kab chalta hai?</td><td>Object banate hi automatically — manually call nahi karte</td></tr>
+      <tr><td>3</td><td>self kya hai?</td><td>Current object ka reference — har method ka pehla parameter</td></tr>
+      <tr><td>4</td><td><code>s1.info()</code> chalane pe self kya banega?</td><td>s1 khud — Python khud s1 ko self bhejta hai</td></tr>
+      <tr><td>5</td><td>Attribute aur method mein farq?</td><td>Attribute object ka data hai, method object ka kaam (function) hai</td></tr>
+      <tr><td>6</td><td>Ek class se kitne objects ban sakte hain?</td><td>Kitne bhi — sabka apna alag data</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:48%">Code</th><th>Answer</th></tr>
+      <tr><td><code>s1 = Student("Rahul", 85)</code> → <code>print(s1.name.upper())</code></td><td><code>RAHUL</code> (attribute normal string ki tarah)</td></tr>
+      <tr><td><code>class Dog:</code> (name="Tommy") → <code>d.speak()</code></td><td><code>Tommy says Woof!</code></td></tr>
+      <tr><td><code>print(s1)</code> (bina __str__ ke)</td><td><code>&lt;__main__.Student object at 0x...&gt;</code> — memory address (har machine pe alag)</td></tr>
+      <tr><td><code>s2 = s1</code> → <code>s2.marks = 100</code> → <code>print(s1.marks)</code></td><td><code>100</code> — dono ek hi object hain</td></tr>
+      <tr><td><code>r = Rectangle(4, 2)</code> → <code>print(r.area())</code></td><td><code>8</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:48%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>def info():</code> (class ke andar, self nahi)</td><td>Instance method mein <code>self</code> likhna zaroori — <code>def info(self):</code></td></tr>
+      <tr><td><code>def __init__(name, marks):</code></td><td>Pehla parameter <code>self</code> hona chahiye — warna <b>TypeError</b> aayega</td></tr>
+      <tr><td><code>s1 = Student("Rahul")</code> (jab __init__ ko 2 args chahiye)</td><td>Ek argument kam hai → <b>TypeError: missing 'marks'</b></td></tr>
+      <tr><td><code>s1.info</code> (bina brackets)</td><td>Error nahi aayega lekin kuch print nahi hoga — method <b>call</b> karna bhool gaye: <code>s1.info()</code></td></tr>
+      <tr><td><code>class student:</code> likha, phir <code>Student()</code> use kiya</td><td>Case-sensitive hai — <code>student</code> hi likhna hoga ya class ka naam <code>Student</code> karo</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 18 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a class?</td><td>A blueprint/template that defines attributes (data) and methods (functions) for its objects.</td></tr>
+      <tr><td>2</td><td>What is an object?</td><td>A real instance of a class which has its own attributes and can perform methods.</td></tr>
+      <tr><td>3</td><td>What is __init__?</td><td>The constructor — a special method that runs automatically when an object is created to initialise its attributes.</td></tr>
+      <tr><td>4</td><td>What is self?</td><td>A reference to the current object; the first parameter of every instance method.</td></tr>
+      <tr><td>5</td><td>How do you create an object?</td><td>By calling the class like a function: <code>obj = ClassName(arguments)</code></td></tr>
+      <tr><td>6</td><td>Difference between attribute and method?</td><td>Attribute stores data of the object; method is a function that performs work using that data.</td></tr>
+      <tr><td>7</td><td>Why is self needed?</td><td>So the method knows which object's data to use.</td></tr>
+      <tr><td>8</td><td>Can attributes be added/changed after object creation?</td><td>Yes — <code>obj.attr = value</code> se kabhi bhi change kar sakte hain.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: Book class with display method
+class Book:
+    def __init__(self, title, author, price):
+        self.title = title
+        self.author = author
+        self.price = price
+
+    def display(self):
+        print(self.title, "-", self.author, "- Rs.", self.price)
+
+b = Book("Python Basics", "Guido", 350)
+b.display()          # Python Basics - Guido - Rs. 350
+
+# Q2: Circle with area and circumference
+class Circle:
+    def __init__(self, radius):
+        self.radius = radius
+
+    def area(self):
+        return 3.14 * self.radius ** 2
+
+    def circumference(self):
+        return 2 * 3.14 * self.radius
+
+c = Circle(7)
+print("Area:", c.area())              # Area: 153.86
+print("Circumference:", c.circumference())  # Circumference: 43.96
+
+# Q3: Student with 3 subjects, percentage method
+class Student:
+    def __init__(self, name, m1, m2, m3):
+        self.name = name
+        self.m1 = m1
+        self.m2 = m2
+        self.m3 = m3
+
+    def percentage(self):
+        return (self.m1 + self.m2 + self.m3) / 3
+
+s = Student("Priya", 80, 90, 85)
+print(s.name, "-", s.percentage(), "%")   # Priya - 85.0 %
+
+# Q4: Mobile battery charging
+class Mobile:
+    def __init__(self, brand):
+        self.brand = brand
+        self.battery = 50
+
+    def charge(self, hours):
+        self.battery = self.battery + hours * 10
+        if self.battery > 100:
+            self.battery = 100
+        print(self.brand, "battery:", self.battery, "%")
+
+m = Mobile("Samsung")
+m.charge(3)      # Samsung battery: 80 %
+m.charge(10)     # Samsung battery: 100 %</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek <b>Movie</b> class banao (name, rating, year) aur ek method <code>show()</code> jo sab info print kare.</li>
+      <li>Ek <b>BankAccount</b> class banao (owner, balance) jisme <code>deposit(amount)</code> aur <code>check_balance()</code> methods hon.</li>
+      <li>Ek <b>Temperature</b> class banao jisme celsius attribute ho aur method <code>to_fahrenheit()</code> return kare.</li>
+      <li>Ek <b>Laptop</b> class banao (brand, ram, price) — do objects banao aur dono ka data print karwao.</li>
+      <li><b>Bonus:</b> Ek <b>Counter</b> class — har object ke paas <code>value</code> shuru 0 se, method <code>increase()</code> value ko +1 kare aur print kare.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Movie
+class Movie:
+    def __init__(self, name, rating, year):
+        self.name = name
+        self.rating = rating
+        self.year = year
+
+    def show(self):
+        print(self.name, "(", self.year, ") -", self.rating, "stars")
+
+m = Movie("3 Idiots", 4.5, 2009)
+m.show()      # 3 Idiots ( 2009 ) - 4.5 stars
+
+# 2. BankAccount
+class BankAccount:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.balance = balance
+
+    def deposit(self, amount):
+        self.balance = self.balance + amount
+        print("Deposited:", amount)
+
+    def check_balance(self):
+        print(self.owner, "balance:", self.balance)
+
+acc = BankAccount("Rahul")
+acc.deposit(500)
+acc.check_balance()    # Rahul balance: 500
+
+# 3. Temperature
+class Temperature:
+    def __init__(self, celsius):
+        self.celsius = celsius
+
+    def to_fahrenheit(self):
+        return self.celsius * 9/5 + 32
+
+t = Temperature(37)
+print(t.to_fahrenheit())    # 98.6
+
+# 4. Laptop
+class Laptop:
+    def __init__(self, brand, ram, price):
+        self.brand = brand
+        self.ram = ram
+        self.price = price
+
+l1 = Laptop("HP", 8, 45000)
+l2 = Laptop("Apple", 16, 120000)
+print(l1.brand, l1.ram, "GB -", l1.price)
+print(l2.brand, l2.ram, "GB -", l2.price)
+
+# 5. Counter
+class Counter:
+    def __init__(self):
+        self.value = 0
+
+    def increase(self):
+        self.value = self.value + 1
+        print("Value:", self.value)
+
+c = Counter()
+c.increase()    # Value: 1
+c.increase()    # Value: 2</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>OOP kya hai (data + kaam)</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Class = Naksha, Object = Ghar analogy</span></label>
+    <label><input type="checkbox" data-id="c3"><span>class syntax + PascalCase naming</span></label>
+    <label><input type="checkbox" data-id="c4"><span>__init__ constructor</span></label>
+    <label><input type="checkbox" data-id="c5"><span>self ka matlab</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Instance attributes</span></label>
+    <label><input type="checkbox" data-id="c7"><span>Methods + method call</span></label>
+    <label><input type="checkbox" data-id="c8"><span>Student &amp; Car examples</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Reference vs copy (s2 = s1)</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Predict the Output practice</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Student Test</span></label>
+    <label><input type="checkbox" data-id="c12"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Naksha-ghar wala analogy board pe draw karo — ek naksha aur usse bane 3 alag rang ke ghar. Ye drawing yaad rahegi.</div>
+  <div class="tip"><b>2.</b> self samjhane ke liye <code>s1.info()</code> ko <code>info(s1)</code> likh ke dikhao — "dono same cheez hai" bolke. Self ka darr turant khatam ho jaata hai.</div>
+  <div class="tip"><b>3.</b> s2 = s1 wala demo zaroor karwao — "copy nahi banti, chaabi doosri milti hai" wala point interviews mein bhi poocha jata hai.</div>
+  <div class="tip"><b>4.</b> Error jaan boojh ke karwao: self bhoolna, brackets bhoolna — inhe darr nahi, pehchaan banao.</div>
+  <div class="tip"><b>5.</b> Class name hamesha Capital se — ye convention hai, exam aur code review dono mein kaam aayega.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day17.html"><span class="dir">← PREV</span>Day 17: Standard Library Tour</a>
+    <a href="day19.html"><span class="dir">NEXT →</span>Day 19: Instance vs Class Attributes &amp; Method Types</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 18 of 45 • Aaj se aap ghar ka naksha banane wale — OOP shuru 🏠🔥</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d18-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

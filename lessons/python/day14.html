@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 14 — Exception Handling  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day14.html">Day 14</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 14 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 14</div>
+    <h1>Exception Handling — try, except, finally 🛡️</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Beginner+</span>
+      <span class="chip">🎯 try/except + raise + Custom Exceptions</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Error kya hai? Exception kya hai?</td><td>Discussion</td></tr>
+    <tr><td>10–20 min</td><td>Crash demo + <code>try/except</code> basic</td><td>Live coding</td></tr>
+    <tr><td>20–30 min</td><td>Multiple <code>except</code> + common exceptions</td><td>Board + Code</td></tr>
+    <tr><td>30–40 min</td><td><code>else</code> + <code>finally</code></td><td>Live coding</td></tr>
+    <tr><td>40–50 min</td><td><code>raise</code> — khud exception uthana</td><td>Live coding</td></tr>
+    <tr><td>50–60 min</td><td>Custom exception classes</td><td>Board + Code</td></tr>
+    <tr><td>60–80 min</td><td>Safe Calculator + Safe Input Loop</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Exception kya hai? 🚧</h3>
+    <div class="speak">"Socho tum car chala rahe ho aur road beech mein achanak ek pathar aa gaya — gaadi ruk gayi. Wo pathar hi <b>exception</b> hai: wo event jo program ke beech mein aata hai aur usse rok deta hai. Lekin agar tumhare paas <b>airbag</b> ho, toh accident ke baad bhi gaadi chalti rehti hai. Wahi airbag hum <code>try/except</code> se banate hain."</div>
+    <p><b>Error vs Exception:</b> Syntax error toh likhte waqt hi pakdi jati hai (galti spelling ki). Exception <b>runtime</b> pe aati hai — code sahi likha hai, lekin user ne galat input diya ya file nahi mili.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Pehle crash live dekhao 😱</h3>
+    <p>Student ko darr lagta hai error se — isliye khud crash karke dikhao:</p>
+    <pre class="src">print("Program start...")
+print(10 / 0)
+print("Program end")</pre>
+    <div class="out">Program start...<br>Traceback (most recent call last):<br>&nbsp;&nbsp;File "day14.py", line 2, in &lt;module&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;print(10 / 0)<br>ZeroDivisionError: division by zero</div>
+    <div class="speak">"Dekho 'Program end' print hi nahi hua — program beech mein hi mar gaya. Ab isi program ko zinda uthayenge."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: try / except — Airbag Analogy 🛡️</h3>
+    <div class="speak">"<code>try</code> matlab 'try kar, ismein thoda risk hai'. <code>except</code> matlab 'agar error aaye toh ye karna'. Jaise car mein airbag — accident hua toh khud khul jata hai aur driver safe rehta hai."</div>
+    <pre class="src">try:
+    a = int(input("Enter a number: "))
+    b = int(input("Enter another: "))
+    print("Result:", a / b)
+except ZeroDivisionError:
+    print("Zero se divide nahi kar sakte!")</pre>
+    <div class="out">Enter a number: 10<br>Enter another: 0<br>Zero se divide nahi kar sakte!</div>
+    <div class="tip">🍬 Ab program crash nahi hua — wo <b>chalta raha</b>. Yahi exception handling hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: else aur finally 🔚</h3>
+    <div class="speak">"<code>else</code> = 'sab theek raha toh ye karo'. <code>finally</code> = 'kuch bhi ho jaye — error aaye ya na aaye — ye toh karna hi hai'. Jaise school ke baad bag pack karna hi padta hai, chahe test pass karo ya fail."</div>
+    <ul>
+      <li><code>else</code> → tab chalta hai jab try mein <b>koi error na aaye</b></li>
+      <li><code>finally</code> → <b>hamesha</b> chalta hai (cleanup ka kaam yahan)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Common Exceptions — Inse dosti karo 🤝</h3>
+    <div class="speak">"Ye tumhare saathi hain — inko naam se pehchano, jaise class ke bachcho ko pehchante ho. Error padhne se hi wo solve hota hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: raise — Khud Complain Karna 📣</h3>
+    <div class="speak">"Jab dukaan wala galat saman de de, tum khud complain karte ho na — 'ye galat hai!'. Waise hi program khud apni marzi se exception utha sakta hai jab condition galat ho. Iske liye <code>raise</code> likhte hain."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Custom Exception — Apna Error Banao 🏷️</h3>
+    <div class="speak">"Jaise school mein 'Late Homework Slip' alag hoti hai — apni app ke liye apne error naam bana sakte ho. Bas <code>Exception</code> ko parent bana ke ek class likho. Jaise bachcha apne parents se similarities inherit karta hai, waise ye class Exception se sab kuch inherit karti hai."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Exception:</b> An error that occurs during program execution (at runtime) and stops the program if it is not handled.</li>
+      <li><b>try block:</b> The block that contains the risky code which may raise an exception.</li>
+      <li><b>except block:</b> The block that runs if an exception occurs in the try block.</li>
+      <li><b>else block:</b> The block that runs only if no exception occurs in the try block.</li>
+      <li><b>finally block:</b> The block that always runs, whether an exception occurs or not.</li>
+      <li><b>raise:</b> A statement used to throw an exception manually.</li>
+      <li><b>Custom Exception:</b> A user-defined exception class created by inheriting from the built-in <code>Exception</code> class.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Full Syntax (board pe likho)</h3>
+    <pre class="src">try:                    # risky code yahan
+    ...
+except SomeError:       # ye error aaye toh
+    ...
+else:                   # error NAHI aaya toh
+    ...
+finally:                # HAMESHA chalega
+    ...</pre>
+    <p>✅ Order hamesha yaad rakho: <code>try</code → <code>except</code → <code>else</code → <code>finally</code></p>
+  </div>
+
+  <div class="card">
+    <h3>C. Common Exceptions Table</h3>
+    <table>
+      <tr><th>Exception</th><th>Kab aata hai?</th><th>Example</th></tr>
+      <tr><td><code>ValueError</code></td><td>Sahi type, galat value</td><td><code>int("abc")</code></td></tr>
+      <tr><td><code>TypeError</code></td><td>Galat type ka operation</td><td><code>"5" + 5</code></td></tr>
+      <tr><td><code>IndexError</code></td><td>List ke bahar index</td><td><code>[1, 2, 3][5]</code></td></tr>
+      <tr><td><code>KeyError</code></td><td>Dictionary mein key nahi hai</td><td><code>d["marks"]</code></td></tr>
+      <tr><td><code>ZeroDivisionError</code></td><td>Zero se divide</td><td><code>10 / 0</code></td></tr>
+      <tr><td><code>FileNotFoundError</code></td><td>File exist nahi karti</td><td><code>open("no.txt")</code></td></tr>
+      <tr><td><code>NameError</code></td><td>Variable defined nahi hai</td><td><code>print(nam)</code></td></tr>
+      <tr><td><code>IndentationError</code></td><td>Spacing galat hai</td><td><code>if x &gt; 1:</code> ke baad indent bhool gaye</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. raise + Custom Exception Syntax</h3>
+    <pre class="src">raise ValueError("message")          # built-in exception uthao
+
+class MyError(Exception):            # apna error banao
+    pass
+
+raise MyError("message")             # apna error uthao</pre>
+  </div>
+
+  <div class="card">
+    <h3>E. Best Practices (5 Rules)</h3>
+    <ol>
+      <li><b>Specific exception pakdo</b> — sirf <code>except Exception:</code> sab kuch chhupata hai, bug dhoondhna mushkil ho jata hai</li>
+      <li><b>Bare <code>except:</code> kabhi mat likho</b> — ye Ctrl+C ko bhi pakad leta hai</li>
+      <li><b>try block chhota rakho</b> — sirf risky lines andar, baaki bahar</li>
+      <li><b>User-friendly message do</b> — traceback nahi, "Zero se divide nahi kar sakte" jaisi baat</li>
+      <li><b>finally mein cleanup</b> — file band karna, connection close karna</li>
+    </ol>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Crash (bina airbag) 🚗💥</h3>
+    <pre class="src">print("Start")
+print(10 / 0)
+print("End")</pre>
+    <div class="out">Start<br>Traceback (most recent call last):<br>&nbsp;&nbsp;File "day14.py", line 2, in &lt;module&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;print(10 / 0)<br>ZeroDivisionError: division by zero</div>
+    <p>"End" kabhi print nahi hua — program crash ho gaya.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – try/except (ab airbag hai) 🛡️</h3>
+    <pre class="src">print("Start")
+try:
+    print(10 / 0)
+except ZeroDivisionError:
+    print("Zero se divide nahi kar sakte!")
+print("End")</pre>
+    <div class="out">Start<br>Zero se divide nahi kar sakte!<br>End</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Multiple except (alag error, alag jawab)</h3>
+    <pre class="src">try:
+    a = int(input("Enter a number: "))
+    b = int(input("Enter another: "))
+    print("Result:", a / b)
+except ValueError:
+    print("Sirf numbers likho!")
+except ZeroDivisionError:
+    print("Zero se divide nahi kar sakte!")</pre>
+    <div class="out">Enter a number: abc<br>Sirf numbers likho!</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – else + finally</h3>
+    <pre class="src">try:
+    n = int(input("Enter a number: "))
+except ValueError:
+    print("Invalid input!")
+else:
+    print("Square is:", n ** 2)
+finally:
+    print("Program khatam. ✅")</pre>
+    <div class="out">Enter a number: 5<br>Square is: 25<br>Program khatam. ✅</div>
+    <div class="out">Enter a number: abc<br>Invalid input!<br>Program khatam. ✅</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – raise (khud error uthana) 📣</h3>
+    <pre class="src">age = int(input("Enter age: "))
+if age &lt; 0:
+    raise ValueError("Age negative nahi ho sakti!")
+print("Age:", age)</pre>
+    <div class="out">Enter age: -5<br>Traceback (most recent call last):<br>&nbsp;&nbsp;File "day14.py", line 3, in &lt;module&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;raise ValueError("Age negative nahi ho sakti!")<br>ValueError: Age negative nahi ho sakti!</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Custom Exception Class 🏷️</h3>
+    <pre class="src">class MarksError(Exception):
+    """Marks 0 se 100 ke bahar ho toh ye error."""
+    pass
+
+marks = int(input("Enter marks: "))
+if marks &lt; 0 or marks &gt; 100:
+    raise MarksError("Marks 0 se 100 ke beech hone chahiye!")
+print("Marks accepted:", marks)</pre>
+    <div class="out">Enter marks: 150<br>Traceback (most recent call last):<br>&nbsp;&nbsp;File "day14.py", line 7, in &lt;module&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;raise MarksError("Marks 0 se 100 ke beech hone chahiye!")<br>__main__.MarksError: Marks 0 se 100 ke beech hone chahiye!</div>
+  </div>
+
+  <div class="card"><h3>Demo 7 – except Exception as e (error ka message pakadna)</h3>
+    <pre class="src">try:
+    print(10 / 0)
+except Exception as e:
+    print("Error pakda:", e)</pre>
+    <div class="out">Error pakda: division by zero</div>
+  </div>
+
+  <div class="card"><h3>Program 1: SAFE CALCULATOR 🧮 (kabhi crash nahi hoga)</h3>
+    <pre class="src">print("===== SAFE CALCULATOR =====")
+
+try:
+    a = float(input("Enter first number: "))
+    op = input("Enter operator (+ - * /): ")
+    b = float(input("Enter second number: "))
+
+    if op == "+":
+        print("Result:", a + b)
+    elif op == "-":
+        print("Result:", a - b)
+    elif op == "*":
+        print("Result:", a * b)
+    elif op == "/":
+        print("Result:", a / b)
+    else:
+        print("Invalid operator!")
+except ValueError:
+    print("❌ Number hi galat type kiya hai!")
+except ZeroDivisionError:
+    print("❌ Zero se divide nahi kar sakte!")
+except Exception as e:
+    print("❌ Kuch galat ho gaya:", e)
+finally:
+    print("Calculator band ho raha hai. Dhanyavaad!")</pre>
+    <div class="out">===== SAFE CALCULATOR =====<br>Enter first number: 10<br>Enter operator (+ - * /): /<br>Enter second number: 0<br>❌ Zero se divide nahi kar sakte!<br>Calculator band ho raha hai. Dhanyavaad!</div>
+    <div class="out">===== SAFE CALCULATOR =====<br>Enter first number: abc<br>❌ Number hi galat type kiya hai!<br>Calculator band ho raha hai. Dhanyavaad!</div>
+  </div>
+
+  <div class="card"><h3>Program 2: SAFE INT INPUT LOOP 🔁 (jab tak sahi number na mile)</h3>
+    <pre class="src">while True:
+    try:
+        n = int(input("Enter a number: "))
+        break            # sahi number mila → loop se bahar
+    except ValueError:
+        print("❌ Ye number nahi hai. Dobara try karo!")
+
+print("Aapne diya:", n)</pre>
+    <div class="out">Enter a number: abc<br>❌ Ye number nahi hai. Dobara try karo!<br>Enter a number: 12x<br>❌ Ye number nahi hai. Dobara try karo!<br>Enter a number: 42<br>Aapne diya: 42</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Exception kya hai?</td><td>Runtime pe aane wali error jo program ko rok deti hai (agar handle na ho)</td></tr>
+      <tr><td>2</td><td>try aur except mein kya likhte hain?</td><td>try → risky code; except → error aane par chalne wala code</td></tr>
+      <tr><td>3</td><td>else block kab chalta hai?</td><td>Jab try mein koi error nahi aata</td></tr>
+      <tr><td>4</td><td>finally block kab chalta hai?</td><td>Hamesha — error ho ya na ho</td></tr>
+      <tr><td>5</td><td>raise ka kya kaam hai?</td><td>Khud manually exception uthana jab condition galat ho</td></tr>
+      <tr><td>6</td><td>Custom exception kaise banate hain?</td><td>Ek class jo <code>Exception</code> ko inherit karti hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>print(int("10") + 5)</code></td><td><code>15</code></td></tr>
+      <tr><td><code>try:</code> → <code>print(10/0)</code> → <code>except ZeroDivisionError:</code> → <code>print("Safe")</code></td><td><code>Safe</code> (crash nahi hoga)</td></tr>
+      <tr><td><code>d = {"a": 1}</code> → <code>print(d["b"])</code></td><td><code>KeyError: 'b'</code> — crash, kyunki except nahi hai</td></tr>
+      <tr><td>try mein error <b>nahi</b> aayi, else block hai</td><td>else wali line chalegi</td></tr>
+      <tr><td><code>print("5" + 5)</code></td><td><code>TypeError: can only concatenate str (not "int") to str</code></td></tr>
+      <tr><td>try mein error aayi ya nahi — finally wali line?</td><td>Hamesha chalegi (<code>Done</code>)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>except valueerror:</code></td><td>Spelling galat — <code>ValueError</code> (V aur E capital)</td></tr>
+      <tr><td><code>try:</code> ke baad <code>except</code> likhna bhool gaye</td><td><code>SyntaxError</code> — try ke saath kam se kam ek except zaroori hai</td></tr>
+      <tr><td>Code mein <code>int("abc")</code> hai lekin <code>except ZeroDivisionError</code> likha hai</td><td>Galat exception pakda — <code>ValueError</code> pakdo</td></tr>
+      <tr><td><code>raise "kuch galat hai"</code></td><td><code>TypeError</code> — string raise nahi kar sakte. Fix: <code>raise ValueError("kuch galat hai")</code></td></tr>
+      <tr><td><code>class MyError:</code></td><td>Custom exception ke liye inherit karo: <code>class MyError(Exception):</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 14 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is an exception?</td><td>An error that occurs during program execution (runtime) and stops the program if not handled.</td></tr>
+      <tr><td>2</td><td>Exception vs Syntax error?</td><td>Syntax error code likhne mein galti se hoti hai (run se pehle); exception runtime pe aati hai.</td></tr>
+      <tr><td>3</td><td>What does try/except do?</td><td>try contains risky code; except runs a safe response if an exception occurs, so the program doesn't crash.</td></tr>
+      <tr><td>4</td><td>When does else run? When does finally run?</td><td>else runs only if no exception occurred; finally always runs.</td></tr>
+      <tr><td>5</td><td>Name four common exceptions.</td><td>ValueError, TypeError, IndexError, KeyError, ZeroDivisionError, FileNotFoundError (koi bhi 4).</td></tr>
+      <tr><td>6</td><td>What is raise?</td><td>A statement to throw an exception manually when a condition is wrong.</td></tr>
+      <tr><td>7</td><td>How do you create a custom exception?</td><td>Define a class that inherits from Exception, then raise it: <code>class MyError(Exception):</code></td></tr>
+      <tr><td>8</td><td>Why is bare <code>except:</code> bad practice?</td><td>It catches every exception silently, hiding real bugs and making debugging difficult.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: Two numbers ka safe division
+try:
+    a = float(input("Enter first number: "))
+    b = float(input("Enter second number: "))
+    print("Division:", a / b)
+except ZeroDivisionError:
+    print("Zero se divide nahi kar sakte!")
+except ValueError:
+    print("Sirf numbers likho!")
+
+# Q2: Safe list access
+nums = [10, 20, 30]
+try:
+    i = int(input("Enter index (0-2): "))
+    print("Value:", nums[i])
+except IndexError:
+    print("Ye index exist nahi karta!")
+except ValueError:
+    print("Index ek number hona chahiye!")
+
+# Q3: try/except/else/finally ka flow
+try:
+    n = int(input("Enter a number: "))
+except ValueError:
+    print("Invalid number!")
+else:
+    print("Cube:", n ** 3)
+finally:
+    print("=== Program End ===")
+
+# Q4: Dictionary se marks, KeyError handle
+marks = {"Rahul": 85, "Priya": 92}
+name = input("Student ka naam: ")
+try:
+    print(name, "ke marks:", marks[name])
+except KeyError:
+    print("Ye student list mein nahi hai!")</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek <b>safe division</b> program likho jo <code>ZeroDivisionError</code> aur <code>ValueError</code> dono handle kare.</li>
+      <li>Ek program likho jo list se user diya hua index access kare aur <code>IndexError</code> handle kare.</li>
+      <li>Custom exception <code>InvalidPasswordError</code> banao — password 8 letters se chhota ho toh raise karo.</li>
+      <li>Ek program likho jisme <code>try</code>, <code>except</code>, <code>else</code>, <code>finally</code> chaaro ho aur har block ka output dikhaye.</li>
+      <li>Dictionary se student ke marks nikalo aur <code>KeyError</code> handle karo.</li>
+      <li><b>Bonus:</b> Safe input loop likho jo jab tak valid <b>float</b> na mile, poochta rahe.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Safe division
+try:
+    a = float(input("Enter first number: "))
+    b = float(input("Enter second number: "))
+    print("Division:", a / b)
+except ZeroDivisionError:
+    print("Zero se divide nahi kar sakte!")
+except ValueError:
+    print("Sirf numbers likho!")
+
+# 2. Safe list access
+nums = [10, 20, 30]
+try:
+    i = int(input("Enter index (0-2): "))
+    print("Value:", nums[i])
+except IndexError:
+    print("Ye index exist nahi karta!")
+
+# 3. Custom exception
+class InvalidPasswordError(Exception):
+    pass
+
+password = input("Enter password: ")
+try:
+    if len(password) &lt; 8:
+        raise InvalidPasswordError("Password kam se kam 8 letters ka hona chahiye!")
+    print("Password strong hai ✅")
+except InvalidPasswordError as e:
+    print("❌", e)
+
+# 4. try/except/else/finally flow
+try:
+    n = int(input("Enter a number: "))
+except ValueError:
+    print("Invalid number!")
+else:
+    print("Cube:", n ** 3)
+finally:
+    print("=== Program End ===")
+
+# 5. KeyError handling
+marks = {"Rahul": 85, "Priya": 92}
+name = input("Student ka naam: ")
+try:
+    print(name, "ke marks:", marks[name])
+except KeyError:
+    print("Ye student list mein nahi hai!")
+
+# 6. Bonus: safe float loop
+while True:
+    try:
+        price = float(input("Enter price: "))
+        break
+    except ValueError:
+        print("❌ Number likho, dobara try karo!")
+print("Price accepted:", price)</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Error vs Exception</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Crash Demo (ZeroDivisionError)</span></label>
+    <label><input type="checkbox" data-id="c3"><span>try/except Basic</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Multiple except Blocks</span></label>
+    <label><input type="checkbox" data-id="c5"><span>else Block</span></label>
+    <label><input type="checkbox" data-id="c6"><span>finally Block</span></label>
+    <label><input type="checkbox" data-id="c7"><span>Common Exceptions Table</span></label>
+    <label><input type="checkbox" data-id="c8"><span>raise Statement</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Custom Exception Classes</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Best Practices</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Safe Calculator Program</span></label>
+    <label><input type="checkbox" data-id="c12"><span>Safe Input Loop Program</span></label>
+    <label><input type="checkbox" data-id="c13"><span>Student Test + Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Pehle crash karwao, phir fix karwao — "pehle dard, phir dawai". Tabhi try/except ki value samajh aati hai.</div>
+  <div class="tip"><b>2.</b> Har error ka traceback padhwao — sabse neeche wali line pehle, phir upar. Error padhna ek skill hai.</div>
+  <div class="tip"><b>3.</b> "except Exception" ko "fire brigade" bolo — emergency ke liye hai, roz ka kaam specific exceptions se karo.</div>
+  <div class="tip"><b>4.</b> finally ka magic dikhao: try mein <code>break</code> ya <code>return</code> daal ke bhi finally chalata hai — ye exam favourite hai.</div>
+  <div class="tip"><b>5.</b> Safe input loop ko ratta nahi, pattern samjhao — real projects mein ye roz kaam aayega.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day13.html"><span class="dir">← PREV</span>Day 13</a>
+    <a href="day15.html"><span class="dir">NEXT →</span>Day 15: File Handling</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 14 of 45 • Error aaye toh ghabrana nahi — ab tum handle karna seekh gaye 😎</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d14-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

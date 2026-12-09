@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 74 — REST APIs — Consuming APIs, Authentication, Pagination | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day74.html">Day 74</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 74 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 74</div>
+    <h1>REST APIs — Consuming APIs, Authentication, Pagination 🔌</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍💻 Intermediate</span>
+      <span class="chip">🎯 Asli APIs se data mangwana seekho</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>API kya hai? REST + JSON recap</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>GET request + <code>.json()</code> + status codes</td><td>Live coding</td></tr>
+    <tr><td>25–40 min</td><td>Query params + Pagination loop</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>POST — data bhejna + 201 status</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td>Headers + Authentication (API keys, Bearer)</td><td>Board + Code</td></tr>
+    <tr><td>70–85 min</td><td>Mini project: API data → JSON/CSV save</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Test + Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: API kya hai? 🤝</h3>
+    <div class="speak">"API = Application Programming Interface. Simple bhasha mein — ek <b>waiter</b>. Tum restaurant mein chef se seedha nahi milte, waiter ko order dete ho, waiter kitchen se khaana lekar aata hai. Tumhara program (client) server ke andar nahi jhank sakta — API hi wo waiter hai jo order leta hai aur jawab laata hai. Aur jawab ki language hai <b>JSON</b> — kal padha tha!"</div>
+    <p><b>REST kya hai?</b> Ek style hai jisme har cheez ka ek <b>URL (resource)</b> hota hai aur HTTP methods se kaam hota hai. Kal scraping mein HTML ka soup chhana padta tha — API mein saaf, ready-to-eat JSON milta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: HTTP Methods — CRUD ka Restaurant Version 🍽️</h3>
+    <div class="speak">"Kal CRUD seekha tha database mein. API pe wahi kaam HTTP <b>methods</b> se hota hai — aur Day 71 ka mapping seedha fit baithta hai:"</div>
+    <table>
+      <tr><th>Method</th><th>CRUD</th><th>Matlab</th><th>Example</th></tr>
+      <tr><td><code>GET</code></td><td>Read</td><td>data mangwao</td><td>saare posts dikhao</td></tr>
+      <tr><td><code>POST</code></td><td>Create</td><td>naya data bhejo</td><td>naya post banao</td></tr>
+      <tr><td><code>PUT/PATCH</code></td><td>Update</td><td>existing badlo</td><td>post edit karo</td></tr>
+      <tr><td><code>DELETE</code></td><td>Delete</td><td>hata do</td><td>post delete karo</td></tr>
+    </table>
+    <div class="speak">"Aaj hum GET aur POST khud chalayenge. Practice server: <b>JSONPlaceholder</b> — ek free fake API jo testing ke liye bani hai. Kuch bhi bhejo, wo rehearse karke jawab dega."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Status Codes — Kal ka Recap, Aaj ka Haath 🔢</h3>
+    <div class="speak">"Day 73 wale status codes yahan bhi waise hi kaam karte hain — bas ab wo humare haath mein hain, scraping ki tarah kisi ke HTML pe depend nahi. Family yaad rakho: <b>2xx</b> = kaam ho gaya, <b>4xx</b> = tumhari galti, <b>5xx</b> = server ki galti."</div>
+    <ul>
+      <li><code>200 OK</code> — GET successful</li>
+      <li><code>201 Created</code> — POST se nayi cheez ban gayi</li>
+      <li><code>400 Bad Request</code> — tumhara data galat tha</li>
+      <li><code>401 Unauthorized</code> — pehchaan nahi (API key/token missing)</li>
+      <li><code>403 Forbidden</code> — pehchana, par ijaazat nahi</li>
+      <li><code>404 Not Found</code> — ye resource exist nahi karta</li>
+      <li><code>429 Too Many Requests</code> — rate limit cross ho gaya</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Pagination — Poora Data Ek Baari Mein Nahi Milta 📚</h3>
+    <div class="speak">"Library 10,000 kitaben tumhare haath mein ek saath nahi deti — <b>ek tray</b> deti hai, padhne ke baad agli tray. API bhi aisa hi karti hai — data <b>pages</b> mein aata hai: <code>?page=1</code>, <code>?page=2</code>... Hum loop chala ke har page mangwayenge jab tak khaali page na mile. Ye pattern har badi API — GitHub, Twitter, Spotify — mein same hai."</div>
+    <pre class="src">page = 1
+while True:
+    r = requests.get(url, params={"_page": page, "_limit": 10})
+    batch = r.json()
+    if not batch:
+        break
+    page += 1</pre>
+    <div class="tip">💡 Har API ka pagination style thoda alag hota hai — <code>page</code>/<code>offset</code>/<code>cursor</code> — lekin "loop until empty" idea sabka common hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Authentication — API ka Entry Pass 🎫</h3>
+    <div class="speak">"Free APIs bina ticket ke milte hain. Lekin asli APIs — weather, payment, AI — sab pe <b>entry pass</b> chahiye: <b>API key</b>. Ye ek secret string hai jo company tumhe deti hai. Use do tarike se bhejte hain: query parameter mein (<code>?api_key=...</code>) ya <b>header</b> mein — <code>Authorization: Bearer TOKEN</code>. Header wala modern aur safe tareeka hai."</div>
+    <div class="warn">⚠️ API key <b>code mein hardcode mat karo</b> aur kabhi GitHub pe push mat karo — environment variable ya config file (jo .gitignore mein ho) use karo. Leaked key = kisi aur ke haath mein tumhare paise wala card.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Aaj ka WOW — Data Pipeline Complete 🏁</h3>
+    <div class="speak">"Teen din ka safar aaj complete hota hai: Day 72 mein CSV/JSON pipeline banaya, Day 73 mein web se data laaya, aaj API se data laa kar <b>usi pipeline mein daalenge</b>. API → JSON → clean → CSV report. Yehi asli job ka kaam hai — data engineer ya analyst, dono ka roz ka routine."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>API:</b> Application Programming Interface — a set of rules that lets programs talk to each other over HTTP.</li>
+      <li><b>REST:</b> REpresentational State Transfer — an API style where resources are addressed by URLs and manipulated with HTTP methods.</li>
+      <li><b>Endpoint:</b> A specific URL where an API resource lives, e.g. <code>/posts/1</code>.</li>
+      <li><b>API Key:</b> A secret token that identifies and authorizes a client to an API.</li>
+      <li><b>Pagination:</b> Splitting large API results into pages fetched one at a time.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Anatomy of an API Request (board diagram)</h3>
+    <pre class="src">GET https://api.example.com/posts?_page=2&amp;_limit=10
+└┬─┘ └────────────┬────────────┘└────────┬────────┘
+method        endpoint              query params
+                                   (?key=value&amp;key=value)
+
+Response:
+┌─────────────────────────────┐
+│ Status: 200 OK              │  ← kya hua
+│ Headers: Content-Type: ...  │  ← meta info
+│ Body: [ {...}, {...} ]      │  ← asli data (JSON)
+└─────────────────────────────┘</pre>
+  </div>
+
+  <div class="card">
+    <h3>C. requests Cheat Sheet</h3>
+    <pre class="src">import requests
+
+r = requests.get(url)                       # GET
+r = requests.get(url, params={"page": 1})   # query params
+r = requests.post(url, json={"a": 1})       # POST with JSON body
+r = requests.get(url, headers={"Authorization": "Bearer TOKEN"})
+
+r.status_code      # 200, 201, 404...
+r.json()           # JSON body -> Python dict/list
+r.text             # raw body string
+r.headers          # response headers (dict)
+r.raise_for_status()  # 4xx/5xx pe exception</pre>
+  </div>
+
+  <div class="card">
+    <h3>D. Status Code Families</h3>
+    <table>
+      <tr><th>Family</th><th>Matlab</th><th>Examples</th></tr>
+      <tr><td><code>2xx</code></td><td>Success</td><td>200 OK, 201 Created</td></tr>
+      <tr><td><code>3xx</code></td><td>Redirect</td><td>301, 302</td></tr>
+      <tr><td><code>4xx</code></td><td>Client error (tumhari galti)</td><td>400, 401, 403, 404, 429</td></tr>
+      <tr><td><code>5xx</code></td><td>Server error (unki galti)</td><td>500, 503</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Practice server: jsonplaceholder.typicode.com (free, koi key nahi chahiye):</p>
+
+  <div class="card"><h3>Demo 1 – Pehli GET Request + .json()</h3>
+    <pre class="src">import requests
+
+r = requests.get("https://jsonplaceholder.typicode.com/posts/1",
+                 timeout=10)
+print("Status:", r.status_code)
+
+data = r.json()          # JSON body -> Python dict
+print("Keys:", list(data.keys()))
+print("Title:", data["title"][:40] + "...")
+print("UserId:", data["userId"], "| Id:", data["id"])</pre>
+    <div class="out">Status: 200<br>Keys: ['userId', 'id', 'title', 'body']<br>Title: sunt aut facere repellat provident occae...<br>UserId: 1 | Id: 1</div>
+    <p><b>Student se poocho:</b> "r.text aur r.json() mein kya fark?" — text string deta hai, json() usse Python dict/list bana deta hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Query Params + Pagination Loop 📚</h3>
+    <pre class="src">import requests
+
+# Ek page mangwao — 5 posts
+r = requests.get("https://jsonplaceholder.typicode.com/posts",
+                 params={"_page": 1, "_limit": 5}, timeout=10)
+print("Status:", r.status_code)
+posts = r.json()
+print("Posts on page 1:", len(posts))
+for p in posts[:3]:
+    print(f"#{p['id']}: {p['title'][:30]}...")
+
+# Ab saare pages collect karo jab tak khaali na mile
+page = 1
+total = 0
+while True:
+    r = requests.get("https://jsonplaceholder.typicode.com/posts",
+                     params={"_page": page, "_limit": 10}, timeout=10)
+    batch = r.json()
+    if not batch:
+        break
+    total += len(batch)
+    page += 1
+print("Total posts collected:", total)</pre>
+    <div class="out">Status: 200<br>Posts on page 1: 5<br>#1: sunt aut facere repellat provi...<br>#2: qui est esse...<br>#3: ea molestias quasi exercitatio...<br>Total posts collected: 100</div>
+    <div class="speak">"Dekha loop ka jaadu? Ek bhi number hardcode nahi kiya — API jitna data de, utna hum collect karenge. Ye pagination pattern ratta maar lo, har API mein chalega."</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – POST: Data Bhejo, 201 Pao + 404 Handle</h3>
+    <pre class="src">import requests
+
+# Naya post create karo
+new_post = {"title": "PyHero", "body": "Learning APIs", "userId": 1}
+r = requests.post("https://jsonplaceholder.typicode.com/posts",
+                  json=new_post, timeout=10)
+print("Status:", r.status_code)
+print("Created:", r.json())
+
+# Jo exist nahi karta usse mangwao
+r = requests.get("https://jsonplaceholder.typicode.com/posts/9999",
+                 timeout=10)
+print("Missing post status:", r.status_code)
+if r.status_code == 404:
+    print("Post nahi mila!")</pre>
+    <div class="out">Status: 201<br>Created: {'title': 'PyHero', 'body': 'Learning APIs', 'userId': 1, 'id': 101}<br>Missing post status: 404<br>Post nahi mila!</div>
+    <p><b>Note:</b> <code>json=new_post</code> param dict ko JSON body bana deta hai aur Content-Type header khud lagata hai. Server ne id <b>101</b> de diya — 100 fake posts ke baad ki nayi id.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Headers + Auth Pattern 🎫</h3>
+    <pre class="src">import requests
+
+headers = {
+    "Authorization": "Bearer MY_SECRET_TOKEN",
+    "Accept": "application/json",
+}
+r = requests.get("https://jsonplaceholder.typicode.com/posts/1",
+                 headers=headers, timeout=10)
+print("Status with auth header:", r.status_code)
+print("Content-Type:", r.headers.get("Content-Type"))</pre>
+    <div class="out">Status with auth header: 200<br>Content-Type: application/json; charset=utf-8</div>
+    <div class="warn">⚠️ JSONPlaceholder token check nahi karta (testing API hai) — asli APIs galat/missing token pe <b>401</b> deti hain. Pattern wahi rahega, sirf token asli hoga.</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Full Pipeline: API → JSON + CSV 🏁</h3>
+    <pre class="src">import requests, json, csv
+
+r = requests.get("https://jsonplaceholder.typicode.com/users",
+                 timeout=10)
+users = r.json()
+print("Users fetched:", len(users))
+
+# JSON save (poora data)
+with open("users.json", "w") as f:
+    json.dump(users, f, indent=2)
+
+# CSV save (sirf 3 columns — Day 72 ka DictWriter!)
+with open("users.csv", "w", newline="") as f:
+    writer = csv.DictWriter(f, fieldnames=["id", "name", "email"])
+    writer.writeheader()
+    for u in users[:5]:
+        writer.writerow({k: u[k] for k in ["id", "name", "email"]})
+
+print(open("users.csv").read())</pre>
+    <div class="out">Users fetched: 10<br>id,name,email<br>1,Leanne Graham,Sincere@april.biz<br>2,Ervin Howell,Shanna@melissa.tv<br>3,Clementine Bauch,Nathan@yesenia.net<br>4,Patricia Lebsack,Julianne.OConner@kory.org<br>5,Chelsey Dietrich,Lucio_Hettinger@annie.ca</div>
+    <div class="speak">"Teen din ka combo! API se data (aaj) → JSON/CSV save (Day 72) → kal yehi data database ya report banega. Jahan bhi jao, pipeline hi pipeline."</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>API aur web scraping mein kya fark hai?</td><td>API structured JSON deta hai officially; scraping HTML parse karta hai — API hamesha pehle try karo</td></tr>
+      <tr><td>2</td><td>r.json() kab fail hota hai?</td><td>Jab body JSON na ho (HTML error page) — <code>json.JSONDecodeError</code> aata hai</td></tr>
+      <tr><td>3</td><td>401 vs 403?</td><td>401 = tum kaun ho? (auth missing/galat); 403 = tum kaun ho pata hai, par ijaazat nahi</td></tr>
+      <tr><td>4</td><td>params={"page": 1} kya karta hai?</td><td>URL ke end mein <code>?page=1</code> jodta hai — query parameters</td></tr>
+      <tr><td>5</td><td>API key ko code mein kyu nahi likhna chahiye?</td><td>Code GitHub pe public ho jata hai — key leak ho jayegi; env variable use karo</td></tr>
+      <tr><td>6</td><td>429 aaye toh kya karein?</td><td>Rate limit hit hua — requests kam karo, <code>time.sleep()</code> badhao, ya API ki documented limit follow karo</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>type(requests.get(url).json())</code> jab API list de</td><td><code>&lt;class 'list'&gt;</code></td></tr>
+      <tr><td>POST successful hone pe status code?</td><td><code>201</code> (Created)</td></tr>
+      <tr><td><code>r.headers.get("Content-Type")</code></td><td>Response ka format, e.g. <code>application/json; charset=utf-8</code></td></tr>
+      <tr><td><code>requests.get(url, params={"a": 1, "b": 2})</code> ka final URL</td><td><code>url?a=1&amp;b=2</code></td></tr>
+      <tr><td>Pagination loop mein khaali page mila</td><td><code>if not batch: break</code> — loop khatam</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>requests.get(url)</code> pe <code>ConnectionError</code></td><td>Internet/server issue — try/except <code>requests.exceptions.RequestException</code> lagao</td></tr>
+      <tr><td><code>r.json()["titel"]</code></td><td><code>KeyError</code> — key ka spelling; pehle <code>list(data.keys())</code> print karo</td></tr>
+      <tr><td>POST mein <code>data=new_post</code> bheja, API JSON mangti hai</td><td><code>json=new_post</code> use karo — Content-Type: application/json khud lagega</td></tr>
+      <tr><td>API key string mein hardcoded aur GitHub pe push</td><td>Key revoke karo turant! Env variable (<code>os.environ</code>) se lo</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 74 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a REST API?</td><td>An API style where resources are addressed by URLs and accessed/modified using HTTP methods (GET, POST, PUT, DELETE).</td></tr>
+      <tr><td>2</td><td>Which HTTP method creates data, and what status comes back?</td><td>POST creates data; a successful creation returns 201 Created.</td></tr>
+      <tr><td>3</td><td>What is pagination and why is it needed?</td><td>Splitting large result sets into pages fetched one at a time, to keep responses small and fast.</td></tr>
+      <tr><td>4</td><td>What is an API key and where is it sent?</td><td>A secret token that authorizes a client; sent as a query parameter or (better) in the Authorization header.</td></tr>
+      <tr><td>5</td><td>Difference between r.text and r.json()?</td><td>r.text gives the raw body string; r.json() parses it into Python objects (dict/list).</td></tr>
+      <tr><td>6</td><td>What does 429 mean?</td><td>Too Many Requests — the client hit the API's rate limit.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: /users/3 ka naam aur email print karo
+import requests
+r = requests.get("https://jsonplaceholder.typicode.com/users/3", timeout=10)
+u = r.json()
+print(u["name"], "-", u["email"])
+
+# Q2: Saare posts jinki userId == 5 hai, unki ginti
+r = requests.get("https://jsonplaceholder.typicode.com/posts",
+                 params={"userId": 5}, timeout=10)
+print("User 5 ke posts:", len(r.json()))
+
+# Q3: /comments?postId=1 ke emails print karo (pehle 3)
+r = requests.get("https://jsonplaceholder.typicode.com/comments",
+                 params={"postId": 1}, timeout=10)
+for c in r.json()[:3]:
+    print(c["email"])
+
+# Q4: PUT se post/1 ka title badlo
+r = requests.put("https://jsonplaceholder.typicode.com/posts/1",
+                 json={"title": "Updated by PyHero"}, timeout=10)
+print("PUT status:", r.status_code)</pre>
+    <div class="out">Clementine Bauch - Nathan@yesenia.net<br>User 5 ke posts: 10<br>(postId=1 ke pehle 3 commenter emails)<br>PUT status: 200</div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>JSONPlaceholder se <b>/todos</b> ke saare items pagination loop se collect karo aur total count print karo.</li>
+      <li>Un todos mein se <b>completed = true</b> wale alag list mein nikaalo aur unki JSON file banao.</li>
+      <li>Ek function <code>get_user_posts(user_id)</code> likho jo us user ke saare posts return kare — params use karo, URL mein number mat jodo.</li>
+      <li>Users ka data API se laa kar <b>users.csv</b> (id, name, email, city) banao — city <code>u["address"]["city"]</code> ke andar nested hai!</li>
+      <li><b>Bonus (challenging):</b> Ek report.json banao — har user ke liye unke posts ki ginti aur unke completed todos ka percentage. (Tip: <code>/posts?userId=N</code> aur <code>/todos?userId=N</code> dono call karo.)</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Hints (Teacher Reference)</h3>
+    <pre class="src"># Q4 ka nested access:
+for u in users:
+    print(u["name"], u["address"]["city"])
+
+# Bonus ka skeleton:
+report = []
+for u in requests.get(base + "/users", timeout=10).json():
+    posts = requests.get(base + "/posts",
+                         params={"userId": u["id"]}, timeout=10).json()
+    todos = requests.get(base + "/todos",
+                         params={"userId": u["id"]}, timeout=10).json()
+    done = [t for t in todos if t["completed"]]
+    pct = round(100 * len(done) / len(todos), 1) if todos else 0
+    report.append({"user": u["name"],
+                   "posts": len(posts),
+                   "todos_done_pct": pct})
+import json
+with open("report.json", "w") as f:
+    json.dump(report, f, indent=2)</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>GET request chala kar .json() se data nikala</span></label>
+    <label><input type="checkbox" data-id="c2"><span>params se query parameters aur pagination loop likhe</span></label>
+    <label><input type="checkbox" data-id="c3"><span>POST se data bheja aur 201 status dekha</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Headers + Authorization pattern samjha</span></label>
+    <label><input type="checkbox" data-id="c5"><span>API data ko JSON aur CSV dono mein save kiya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Status code families (2xx/4xx/5xx) bina dekhe bataye</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Browser mein hi JSON URL khol kar dikhao — students ko JSON ka "raw look" dekhna zaroori hai, phir r.json() ka magic click karta hai.</div>
+  <div class="tip"><b>2.</b> Pagination loop ko student se khud likhwaao — sirf "loop until empty" ka idea do. Ye interview mein poora pattern poocha jata hai.</div>
+  <div class="tip"><b>3.</b> API key wali warning ko serious tone mein bolo — real incidents ke examples do; leaked keys se companies pe lakhon ka nuksan hota hai.</div>
+  <div class="tip"><b>4.</b> Day 72-73 ko roz link karo — "yehi JSON, yehi CSV, yehi status codes" — teen din ka ek safar dikhta hai.</div>
+  <div class="tip"><b>5.</b> Kal FastAPI hai — aaj tum API ke <b>customer</b> the, kal <b>owner</b> banoge. Ye line class mein excitement laati hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day73.html"><span class="dir">← PREV</span>Day 73: Web Scraping — requests + BeautifulSoup</a>
+    <a href="day75.html"><span class="dir">NEXT →</span>Day 75: Building Your Own API — FastAPI</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 74 of 90 • Kal "Bro Python Day 75" bolna 🔥</footer>
+</div>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d74-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

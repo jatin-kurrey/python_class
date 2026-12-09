@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Course — 90 Days | PyHero</title>
+<meta name="description" content="Structured coding course roadmap — phases, day-by-day lessons, quizzes aur certificate. Hinglish medium, bilkul free.">
+<meta name="theme-color" content="#3b5bdb">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="index.html#courses">Courses</a>
+  <a class="link" href="dashboard.html">Dashboard</a>
+  <a class="link" href="quizzes.html">Quizzes</a>
+  <a class="link" href="certificate.html">Certificate</a>
+  <span class="spacer"></span>
+  <button class="theme-toggle" id="theme-toggle" title="Theme badlo" aria-label="Toggle theme">◐</button>
+  <a class="btn btn-sm" href="course.html?c=python" style="margin-left:4px">Start Learning</a>
+</nav>
+
+<div class="wrap wrap-wide">
+
+  <!-- COURSE HERO -->
+  <section class="hero" style="padding:40px 0 8px">
+    <div class="kicker" id="course-kicker">PYTHON COURSE · HINGLISH MEDIUM · 100% FREE</div>
+    <h1 id="course-title">🐍 Python Course — <span class="grad">90 Din</span></h1>
+    <p class="lead" id="course-sub">Zero se Hero tak — ab Advanced aur DSA tak</p>
+    <div class="flex" style="justify-content:center;flex-wrap:wrap" id="course-pills"></div>
+  </section>
+
+  <!-- ROADMAP -->
+  <h2 class="sec" id="roadmap">Course Roadmap</h2>
+  <p class="sub mb-2">Har day ka lesson: timetable, teaching script, live demos, questions, test, homework aur checklist. Completed days green ho jayenge.</p>
+  <div class="grid" id="roadmap-grid"><!-- JS renders phases + day cards --></div>
+
+  <div class="text-center mt-3" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+    <a class="btn" href="dashboard.html">Dashboard pe Progress Dekho</a>
+    <a class="btn btn-ghost" href="quizzes.html">Quizzes Try Karo</a>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  <span><b>PyHero</b> — Coding Course Platform · Made with care for Indian students</span>
+  <span class="flex">
+    <a href="index.html#courses">Courses</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="quizzes.html">Quizzes</a>
+    <a href="certificate.html">Certificate</a>
+  </span>
+</footer>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-box">
+    <input type="text" id="search-input" placeholder="Lessons search karo… (e.g. loops, join, pointer, flexbox)" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/search-index.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

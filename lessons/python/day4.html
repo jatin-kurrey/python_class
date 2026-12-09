@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 4 — Nested Loops &amp; Pattern Programming  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day4.html">Day 4</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 4 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 4</div>
+    <h1>Nested Loops + Pattern Programming 🔷</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Beginner</span>
+      <span class="chip">🎯 Loops in Loops + Triangle, Pyramid, Floyd's Triangle</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap Day 3 (for/while) + Nested loop idea</td><td>Discussion</td></tr>
+    <tr><td>10–20 min</td><td><code>print(..., end=" ")</code> parameter</td><td>Live coding</td></tr>
+    <tr><td>20–35 min</td><td>Nested loop trace + Row/Column logic</td><td>Board + Code</td></tr>
+    <tr><td>35–55 min</td><td>Patterns: Right Triangle, Pyramid, Number Pattern</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td>Pattern: Floyd's Triangle</td><td>Live coding</td></tr>
+    <tr><td>70–85 min</td><td>Student practice: khud pattern banaye</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Nested Loop kya hai? 🕰️</h3>
+    <div class="speak">"Socho ghadi ke do kaante — ghante wala kaanta dheere ghoomta hai (outer loop) aur uske ek chakkar mein minute wala kaanta poore 60 baar ghoomta hai (inner loop). <b>Nested loop matlab loop ke andar loop</b> — jab tak outer ka ek chakkar chalta hai, tab tak inner apne saare chakkar poori kar deta hai."</div>
+    <p><b>Kya hai (definition):</b> A nested loop is a loop written inside another loop. For every single iteration of the outer loop, the inner loop runs completely.</p>
+    <p>👉 Board pe likhwana: agar outer <b>3 baar</b> aur inner <b>4 baar</b> chalta hai → andar wala code <b>3 × 4 = 12 baar</b> chalega.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: print() ka end Parameter — Newline Band Karo ✋</h3>
+    <div class="speak">"print() apne aap line change kar deta hai. Par pattern banane ke liye humein ek hi line pe print karna hai. Iske liye <code>end</code> parameter use karo — <code>print("*", end=" ")</code> bolta hai 'nayi line mat jao, iski jagah space dalo'."</div>
+    <p><b>Board rule:</b> end="" → kuch bhi mat dalo, end=" " → space dalo, end="X" → X dalo. Default hamesha <code>end="\n"</code> (newline) hota hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Pattern Programming — Row vs Column 🧱</h3>
+    <div class="speak">"Har pattern ko do sawalon mein todo: <b>(1) kitni rows hain?</b> → wahi outer loop banega. <b>(2) har row mein kya print hoga?</b> → wahi inner loop banega. Pehle notebook pe pattern banao, phir code likho — ye order kabhi mat badalna."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Pyramid ka Spaces Trick 🌲</h3>
+    <div class="speak">"Pyramid ke har row mein pehle <b>spaces</b> aati hain, phir stars. Neeche wali row mein kam spaces, zyada stars. Formula board pe likho: row <code>i</code> mein <code>(n − i)</code> spaces aur <code>i</code> stars."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Nested Loop:</b> A loop written inside the body of another loop.</li>
+      <li><b>Row:</b> One horizontal line of a pattern (controlled by the outer loop).</li>
+      <li><b>Column:</b> One item printed within a row (controlled by the inner loop).</li>
+      <li><b>end parameter:</b> An optional argument of print() that decides what to print at the end instead of a newline.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Trace Table — Right Triangle (n = 3)</h3>
+    <table>
+      <tr><th>Outer (i)</th><th>Inner (j) chalti hai</th><th>Row ka Output</th></tr>
+      <tr><td>1</td><td>j = 1 (1 baar)</td><td><code>*</code></td></tr>
+      <tr><td>2</td><td>j = 1, 2 (2 baar)</td><td><code>* *</code></td></tr>
+      <tr><td>3</td><td>j = 1, 2, 3 (3 baar)</td><td><code>* * *</code></td></tr>
+    </table>
+    <p>✅ Rule yaad rakho: row number <code>i</code> ke barabar items us row mein print hote hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>C. Pattern Formulas Board</h3>
+    <table>
+      <tr><th>Pattern</th><th>Row i mein kya print hota hai</th></tr>
+      <tr><td>Right Triangle</td><td><code>i</code> stars</td></tr>
+      <tr><td>Pyramid</td><td><code>(n − i)</code> spaces + <code>i</code> stars</td></tr>
+      <tr><td>Number Pattern (1 to i)</td><td><code>1 2 3 ... i</code></td></tr>
+      <tr><td>Floyd's Triangle</td><td>Lagatar (continuous) counting ke <code>i</code> numbers</td></tr>
+    </table>
+    <pre class="src">print("*", end=" ")   # same line pe star + space
+print()               # row khatam → nayi line zaroori</pre>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Basic Nested Loop Trace</h3>
+    <pre class="src">for i in range(1, 4):
+    for j in range(1, 4):
+        print(i, j)</pre>
+    <div class="out">1 1<br>1 2<br>1 3<br>2 1<br>2 2<br>2 3<br>3 1<br>3 2<br>3 3</div>
+    <p>Trace karwao: i = 1 ke liye j teen baar chala, phir i = 2...</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – end Parameter</h3>
+    <pre class="src">print("A", end="")
+print("B", end="")
+print("C")</pre>
+    <div class="out">ABC</div>
+  </div>
+
+  <div class="card"><h3>Program 1: Right Triangle ⭐</h3>
+    <pre class="src">n = 4
+for i in range(1, n + 1):
+    for j in range(i):
+        print("*", end=" ")
+    print()</pre>
+    <div class="out">*<br>* *<br>* * *<br>* * * *</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – String Multiplication Shortcut ✂️</h3>
+    <pre class="src">n = 4
+for i in range(1, n + 1):
+    print("*" * i)</pre>
+    <div class="out">*<br>**<br>***<br>****</div>
+    <div class="tip">🍬 "Python trick" — par interview/patterns mein nested loop version hi likhwao, wahi concept test hota hai.</div>
+  </div>
+
+  <div class="card"><h3>Program 2: Pyramid 🌲</h3>
+    <pre class="src">n = 5
+for i in range(1, n + 1):
+    print(" " * (n - i), end="")
+    print("* " * i)</pre>
+    <div class="out">&nbsp;&nbsp;&nbsp;&nbsp;*<br>&nbsp;&nbsp;&nbsp;* *<br>&nbsp;&nbsp;* * *<br>&nbsp;* * * *<br>* * * * *</div>
+    <p>Trace: row 1 → 4 spaces + 1 star, row 2 → 3 spaces + 2 stars...</p>
+  </div>
+
+  <div class="card"><h3>Program 3: Number Pattern (1 to i)</h3>
+    <pre class="src">n = 5
+for i in range(1, n + 1):
+    for j in range(1, i + 1):
+        print(j, end=" ")
+    print()</pre>
+    <div class="out">1<br>1 2<br>1 2 3<br>1 2 3 4<br>1 2 3 4 5</div>
+  </div>
+
+  <div class="card"><h3>Program 4: Floyd's Triangle 🔢</h3>
+    <pre class="src">n = 5
+num = 1
+for i in range(1, n + 1):
+    for j in range(i):
+        print(num, end=" ")
+        num += 1
+    print()</pre>
+    <div class="out">1<br>2 3<br>4 5 6<br>7 8 9 10<br>11 12 13 14 15</div>
+    <div class="tip">🍬 Floyd's triangle ki pehchaan: counting <b>lagatar</b> chalti hai — nayi row pe reset nahi hoti. Isliye <code>num</code> ko outer loop ke <b>upar</b> 1 se start karte hain.</div>
+  </div>
+
+  <div class="card"><h3>Bonus Demo – Inverted Triangle (ulta pahad)</h3>
+    <pre class="src">for i in range(4, 0, -1):
+    print("* " * i)</pre>
+    <div class="out">* * * *<br>* * *<br>* *<br>*</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Outer 3 baar, inner 4 baar → andar wala code kitni baar chalega?</td><td>3 × 4 = 12 baar</td></tr>
+      <tr><td>2</td><td><code>print()</code> (khaali) kya karta hai pattern code mein?</td><td>Nayi line — row khatam hone ka signal</td></tr>
+      <tr><td>3</td><td><code>end=" "</code> kyu lagate hain?</td><td>Taaki print() line change na kare, same line pe space ke saath print ho</td></tr>
+      <tr><td>4</td><td>Pyramid mein row i pe kitni spaces aati hain?</td><td><code>n − i</code> spaces</td></tr>
+      <tr><td>5</td><td>Floyd's triangle mein <code>num</code> ko loop ke andar 1 se kyu nahi likhte?</td><td>Warna har row pe counting reset ho jayegi — lagatar chalana hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:55%">Code</th><th>Answer</th></tr>
+      <tr><td><code>for i in range(1, 4): print("*" * i)</code></td><td><code>*</code>, <code>**</code>, <code>***</code> (teen lines)</td></tr>
+      <tr><td><code>for i in range(1, 4):</code> → <code>for j in range(i): print(i, end="")</code> → <code>print()</code></td><td><code>1</code>, <code>22</code>, <code>333</code></td></tr>
+      <tr><td><code>for i in range(3): print("#", end="")</code></td><td><code>###</code> (ek hi line)</td></tr>
+      <tr><td><code>for i in range(2):</code> → <code>for j in range(3): print("Hi")</code> — "Hi" kitni baar?</td><td>6 baar</td></tr>
+      <tr><td><code>for i in range(3, 0, -1): print("*" * i)</code></td><td><code>***</code>, <code>**</code>, <code>*</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:42%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>for i in range(1, 5):</code> → agli line <code>print("*" * i)</code> bina space</td><td>IndentationError — loop body andar honi chahiye</td></tr>
+      <tr><td>Inner loop: <code>print("*", end="")</code> ki jagah <code>print("*")</code></td><td>Har star nayi line pe chala jayega — end="" lagao</td></tr>
+      <tr><td>Row ki sari stars print hone ke baad <code>print()</code> bhool gaye</td><td>Sab kuch ek hi line mein aayega — row end pe <code>print()</code> zaroori</td></tr>
+      <tr><td>Inner: <code>for j in range(i):</code> likha par pattern <code>range(i + 1)</code> jaisa chahiye</td><td>Off-by-one — range(i) i tak nahi jata; <code>range(1, i + 1)</code> ya <code>range(i + 1)</code> use karo</td></tr>
+      <tr><td><code>for j in range(i):</code> → agli line <code>print("*", end="")</code> sirf 2 space pe</td><td>Inner loop ki body bhi proper indent honi chahiye (4 spaces)</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 4 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a nested loop?</td><td>A loop written inside the body of another loop; for every iteration of the outer loop, the inner loop runs completely.</td></tr>
+      <tr><td>2</td><td>Outer runs 5 times, inner runs 2 times — inner body kitni baar challegi?</td><td>5 × 2 = 10 times.</td></tr>
+      <tr><td>3</td><td>What does <code>end=""</code> do?</td><td>It stops print() from jumping to a new line; prints the next output on the same line.</td></tr>
+      <tr><td>4</td><td>In pattern programs, what does the outer loop control?</td><td>The number of rows (lines) of the pattern.</td></tr>
+      <tr><td>5</td><td>What is Floyd's triangle?</td><td>A triangle of consecutive natural numbers — 1; 2 3; 4 5 6; 7 8 9 10...</td></tr>
+      <tr><td>6</td><td>Pyramid formula?</td><td>Row i has (n − i) spaces followed by i stars.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: Square pattern 4x4
+for i in range(4):
+    for j in range(4):
+        print("*", end=" ")
+    print()
+
+# Q2: 1 / 22 / 333 pattern
+for i in range(1, 4):
+    for j in range(i):
+        print(i, end="")
+    print()
+
+# Q3: Inverted triangle
+for i in range(4, 0, -1):
+    print("* " * i)
+
+# Q4: Multiplication grid (1 to 3)
+for i in range(1, 4):
+    for j in range(1, 4):
+        print(i * j, end=" ")
+    print()
+
+# Q5: Pyramid (user input)
+n = int(input("Enter size: "))
+for i in range(1, n + 1):
+    print(" " * (n - i), end="")
+    print("* " * i)</pre>
+    <div class="out">Q1: * * * * (4 rows)&nbsp;&nbsp;Q4: 1 2 3 / 2 4 6 / 3 6 9</div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Print an <b>inverted pyramid</b> for n = 5 (spaces badhte hain, stars ghatti hain).</li>
+      <li>Print the pattern: <code>1</code> / <code>2 2</code> / <code>3 3 3</code> / <code>4 4 4 4</code>.</li>
+      <li>Print the <b>binary triangle</b>: <code>1</code> / <code>0 1</code> / <code>1 0 1</code> / <code>0 1 0 1</code>.</li>
+      <li>Print a <b>multiplication grid</b> for numbers 1 to 5 (like Q4 above, i × j).</li>
+      <li><b>Bonus:</b> Print a <b>diamond</b> pattern (pyramid + inverted pyramid combined).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Inverted pyramid
+n = 5
+for i in range(n, 0, -1):
+    print(" " * (n - i), end="")
+    print("* " * i)
+
+# 2. 1 / 2 2 / 3 3 3 / 4 4 4 4
+n = 4
+for i in range(1, n + 1):
+    for j in range(i):
+        print(i, end=" ")
+    print()
+
+# 3. Binary triangle
+n = 4
+for i in range(1, n + 1):
+    for j in range(1, i + 1):
+        print((i + j + 1) % 2, end=" ")
+    print()
+
+# 4. Multiplication grid 1 to 5
+for i in range(1, 6):
+    for j in range(1, 6):
+        print(i * j, end=" ")
+    print()
+
+# Bonus: Diamond
+n = 3
+for i in range(1, n + 1):
+    print(" " * (n - i), end="")
+    print("* " * i)
+for i in range(n - 1, 0, -1):
+    print(" " * (n - i), end="")
+    print("* " * i)</pre>
+    <div class="out">&nbsp;&nbsp;*<br>&nbsp;* *<br>* * *<br>&nbsp;* *<br>&nbsp;&nbsp;*</div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Nested Loop Concept + Trace</span></label>
+    <label><input type="checkbox" data-id="c2"><span>end Parameter</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Row vs Column Logic</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Pattern: Right Triangle</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Pattern: Pyramid</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Pattern: Number Pattern</span></label>
+    <label><input type="checkbox" data-id="c7"><span>Pattern: Floyd's Triangle</span></label>
+    <label><input type="checkbox" data-id="c8"><span>Student Practice Round</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Student Test</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Har pattern banane se pehle notebook pe rows ginna — code baad mein. Pattern = plan, code = execution.</div>
+  <div class="tip"><b>2.</b> Trace table board pe zaroor banana — i aur j ki values likh kar chalwana, warna nested loop sirf ratta lagega.</div>
+  <div class="tip"><b>3.</b> "Row number ke barabar items" wala rule bolte raho — 90% patterns isse hi bante hain.</div>
+  <div class="tip"><b>4.</b> print() ke andar <code>end=""</code> bhoolna sabse common galti hai — jaan boojh ke galti karke output dikhao.</div>
+  <div class="tip"><b>5.</b> Floyd's triangle ko highlight karo — board exam aur college practicals dono mein aata hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day3.html"><span class="dir">← PREV</span>Day 3: Loops (for &amp; while)</a>
+    <a href="day5.html"><span class="dir">NEXT →</span>Day 5: Strings</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 4 of 45 • Kal "Bro Python Day 5" bolna 🔥</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d4-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

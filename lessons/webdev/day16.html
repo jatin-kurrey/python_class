@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 16 — ES6+ : Arrow Functions, Template Literals, Destructuring | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day16.html">Day 16</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 16 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 16</div>
+    <h1>ES6+ — Arrow Functions, Template Literals, Destructuring</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20–35 min</span>
+      <span class="chip">🧑‍🎓 Intermediate (JS basics done)</span>
+      <span class="chip">🎯 Modern JavaScript syntax — likhna fast, padhna aasan</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>ES6 kya hai? Purani JS vs nayi JS</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Arrow Functions — syntax + <code>this</code></td><td>Board + Live coding</td></tr>
+    <tr><td>25–40 min</td><td>Template Literals — backticks, <code>${}</code>, multi-line</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>Destructuring — Objects</td><td>Board + Code</td></tr>
+    <tr><td>55–70 min</td><td>Destructuring — Arrays + default values</td><td>Live coding</td></tr>
+    <tr><td>70–85 min</td><td>Mini refactor: Day 15 quiz code modern style mein</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: ES6 kya hai? 📜</h3>
+    <div class="speak">"Chalo samjhte hain — JavaScript 1995 se hai, lekin 2015 mein uska ek bada update aaya jiska naam <b>ES6</b> ya <b>ES2015</b> hai. Jaise phone ka ek bada software update aata hai aur naye features aa jaate hain — waise hi. Arrow functions, template literals, destructuring — ye sab usi update ke gifts hain. Aaj ke browsers ye sab natively samajhte hain, isliye humein ye style aani chahiye — modern companies isi mein code likhti hain."</div>
+    <p><b>Poochne wala question:</b> Purani syntax padhni bhi chahiye kya?<br>
+    <b style="color:var(--green)">Answer:</b> Haan — internet pe purani tutorials aur legacy codebases bhare pade hain. Dono padh sako, likhna modern style mein.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Arrow Functions — Shortcut Analogy 🏹</h3>
+    <div class="speak">"Socho roz office jaate waqt tum lamba road lete ho — 4 signal, 2 mod. Phir koi ek <b>shortcut</b> dhoondh leta hai jo seedha pahuncha deta hai. Arrow function wahi shortcut hai — kaam wahi, likhna kam. <code>function</code> keyword ki jagah ek <code>=&gt;</code> arrow lag jata hai."</div>
+    <p>Board pe progression dikhao — ek hi function, chhota hote hua:</p>
+    <pre class="src">// Step 1: purana style
+function double(n) {
+  return n * 2;
+}
+
+// Step 2: arrow mein
+const double = (n) =&gt; {
+  return n * 2;
+};
+
+// Step 3: ek line ho toh return chhup jata hai
+const double = n =&gt; n * 2;</pre>
+    <p>👉 Rule simple hai: <b>body ek line hai aur wo return kar rahi hai</b>, toh curly braces aur <code>return</code> dono hata sakte ho. Isse "implicit return" bolte hain.</p>
+    <div class="warn">⚠️ Curly braces <code>{}</code> laga diye toh <code>return</code> likhna <b>zaroori</b> hai — warna function <code>undefined</code> return karega. Ye sabse common mistake hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Arrow aur <code>this</code> — Gaadi aur Driver Analogy 🚗</h3>
+    <div class="speak">"Ye thoda advanced hai, dhyan se. Normal function apni <code>this</code> khud banata hai — jaise <b>rent wali gaadi</b>: jo bhi use chala raha hai, uske hisaab se adjust ho jaati hai. Arrow function apni <code>this</code> <b>nahi banata</b> — jaise <b>family ki gaadi</b>: ghar (jahan define hui) ki gaadi hai, chahe koi bhi chalaye. Isliye event handlers aur object methods mein normal function, aur callbacks (jaise map/filter ke andar) mein arrow use karo."</div>
+    <p>Class mein deep theory mat kheencho — bas itna bolna: "callbacks mein arrow, object methods mein normal function — abhi ke liye itna rule yaad rakho." Detail Day 19+ pe aayegi.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Template Literals — Whatsapp Message Analogy 💬</h3>
+    <div class="speak">"Pehle string jodna jaise alag-alag kagaz ke tukde chipkana tha — quotes band, plus lagao, phir se quotes, phir variable... rukna padta tha. Template literal jaise <b>Whatsapp ka ek lamba message</b> hai: jahan jahan variable chahiye, wahan <code>${}</code> likh do, baaki sab seedha likhte jao. Backtick <code>`</code> se shuru aur khatam karo — Tab key ke upar wali key."</div>
+    <p><b>Board pe dono compare karwao:</b></p>
+    <pre class="src">const name = "Priya", marks = 88;
+
+// purana tarika — + aur quotes ka jhanjhat
+console.log("Hi " + name + ", tumhare " + marks + " marks aaye!");
+
+// template literal — seedha likho
+console.log(`Hi ${name}, tumhare ${marks} marks aaye!`);</pre>
+    <div class="tip">🍬 Bonus: <code>${}</code> ke andar sirf variable nahi — <b>poora expression</b> chal sakta hai, jaise <code>${marks &gt;= 80 ? "pass" : "try again"}</code>. Ye WOW moment hai class ka.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Destructuring Objects — Naam se Samaan Nikalna 🎁</h3>
+    <div class="speak">"Socho courier aaya — ek bada box jisme tumhara naam, address, phone sab packed hai. Purane tarike mein har cheez alag-alag kholni padti thi. Destructuring mein ek hi line mein box kholke jo cheez chahiye, naam se nikal lo. <b>Object ka property name = variable ka naam</b> — ye match hona chahiye."</div>
+    <p><b>Zaroori demo karo</b> — purana vs naya:</p>
+    <pre class="src">const user = { name: "Aman", city: "Jaipur", age: 21 };
+
+// purana tarika — 3 lines
+const name = user.name;
+const city = user.city;
+
+// destructuring — 1 line
+const { name, city } = user;</pre>
+    <div class="warn">⚠️ Students poochenge: "ek hi naam do baar?" — haan, ek hi block mein <code>const name</code> do baar error dega. Demo mein pehle wali lines hata kar dikhao. Ye confusion live clear hota hai, bataya nahi jaata.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Destructuring Arrays + Default Values — Order ka Khel 🔢</h3>
+    <div class="speak">"Array destructuring object se ek baat mein alag hai — object mein <b>naam</b> se cheez milti hai, array mein <b>position</b> se. Jaise train ki seat: B2 seat wahi milegi jo ticket pe hai, chahe tumhara naam kuch bhi ho. Aur agar seat khali hai? <b>Default value</b> kaam aati hai — jaise seat nahi mili toh waiting list ka backup."</div>
+    <p>Ye bhi karwao — renaming aur defaults:</p>
+    <pre class="src">const { name: userName, age = 18 } = { name: "Riya" };
+console.log(userName);  // Riya
+console.log(age);       // 18 (default chala)
+
+const [first, , third] = ["red", "green", "blue"];
+console.log(third);     // blue (middle skip hua)</pre>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>ES6 / ES2015:</b> The 2015 major update of JavaScript that added modern syntax like arrow functions, template literals and destructuring.</li>
+      <li><b>Arrow Function:</b> A shorter function syntax using <code>=&gt;</code>; single-expression bodies return implicitly.</li>
+      <li><b>Template Literal:</b> A string written with backticks that supports embedded expressions via <code>${expression}</code> and multi-line text.</li>
+      <li><b>Destructuring:</b> Extracting values from objects or arrays into separate variables in one statement.</li>
+      <li><b>Default Value:</b> A fallback value used when the extracted value is <code>undefined</code>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Arrow Function Rules (5 Rules)</h3>
+    <ol>
+      <li>Ek parameter ho toh parentheses <b>optional</b>: <code>n =&gt; n * 2</code></li>
+      <li>Zero ya do+ parameters ho toh parentheses <b>zaroori</b>: <code>(a, b) =&gt; a + b</code></li>
+      <li>Body ek expression hai toh <code>{}</code> aur <code>return</code> hat sakte hain (implicit return)</li>
+      <li><code>{}</code> lage toh <code>return</code> likhna <b>padega</b>, warna <code>undefined</code></li>
+      <li>Arrow function apna <code>this</code> nahi banata — enclosing scope ka use karta hai</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>C. Syntax Cheat Sheet</h3>
+    <table>
+      <tr><th>Feature</th><th>Syntax</th><th>Example</th></tr>
+      <tr><td>Arrow function</td><td><code>(params) =&gt; body</code></td><td><code>(a, b) =&gt; a + b</code></td></tr>
+      <tr><td>Template literal</td><td><code>`text ${expr}`</code></td><td><code>`Hi ${name}`</code></td></tr>
+      <tr><td>Object destructuring</td><td><code>const { a, b } = obj</code></td><td><code>const { name } = user</code></td></tr>
+      <tr><td>Array destructuring</td><td><code>const [x, y] = arr</code></td><td><code>const [a, b] = [1, 2]</code></td></tr>
+      <tr><td>Default value</td><td><code>= fallback</code></td><td><code>const { age = 18 } = obj</code></td></tr>
+      <tr><td>Rename while destructure</td><td><code>const { old: new }</code></td><td><code>const { name: n } = user</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein browser console pe run karo (ya kisi bhi HTML file ke script tag mein):</p>
+
+  <div class="card"><h3>Demo 1 – Arrow Functions: teen avtaar</h3>
+    <pre class="src">const add = (a, b) =&gt; a + b;        // do params, implicit return
+const greet = name =&gt; `Hello ${name}`; // ek param, no brackets
+const loud = msg =&gt; {                // body multi-line, explicit return
+  const upper = msg.toUpperCase();
+  return upper + "!!!";
+};
+console.log(add(4, 5));
+console.log(greet("Aman"));
+console.log(loud("wow"));</pre>
+    <div class="out">9<br>Hello Aman<br>WOW!!!</div>
+    <p>👉 Students se poocho: "loud mein <code>return</code> hata do toh kya aayega?" — <code>undefined</code>. Live karke dikhao.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Arrow + setTimeout (shortcut ka asli fayda)</h3>
+    <pre class="src">const countDown = (start) =&gt; {
+  console.log(`Shuru: ${start}`);
+  setTimeout(() =&gt; console.log(`3 second baad: ${start - 1}`), 3000);
+};
+countDown(10);</pre>
+    <div class="out">Shuru: 10<br>(3 second wait...)<br>3 second baad: 9</div>
+    <p>👉 Callback ke andar arrow — yahi real-world pattern hai. Chhota, clean, readable.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Template Literals: expression ke andar logic</h3>
+    <pre class="src">const name = "Priya";
+const marks = [92, 78, 85];
+const total = marks[0] + marks[1] + marks[2];
+
+console.log(`
+===== REPORT CARD =====
+Student : ${name}
+Total   : ${total}/300
+Percent : ${(total / 3).toFixed(1)}%
+Result  : ${total / 3 &gt;= 80 ? "PASS ✅" : "WORK HARD"}
+=======================`);</pre>
+    <div class="out">===== REPORT CARD =====<br>Student : Priya<br>Total   : 255/300<br>Percent : 85.0%<br>Result  : PASS ✅<br>=======================</div>
+    <p>👉 Multi-line template literal — HTML/WhatsApp jaisa formatting directly string mein. Students yahan sabse zyada "wow" bolte hain.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Object Destructuring + Rename + Default</h3>
+    <pre class="src">const student = {
+  name: "Kabir",
+  course: "Web Dev",
+  scores: { js: 90, css: 82 }
+};
+
+const { name, course, scores } = student;
+console.log(`${name} — ${course} — JS: ${scores.js}`);
+
+// nested destructuring + rename ek saath
+const { name: studentName, scores: { css } } = student;
+console.log(`${studentName} ka CSS score: ${css}`);
+
+// property exist nahi karti? default lagao
+const { hostel = "Day Scholar" } = student;
+console.log(hostel);</pre>
+    <div class="out">Kabir — Web Dev — JS: 90<br>Kabir ka CSS score: 82<br>Day Scholar</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Array Destructuring: swap + skip + rest</h3>
+    <pre class="src">let a = 1, b = 3;
+[a, b] = [b, a];                 // swap — bina temp variable!
+console.log(`a=${a}, b=${b}`);
+
+const [gold, , bronze] = ["India", "Australia", "England"];
+console.log(`Gold: ${gold}, Bronze: ${bronze}`);
+
+const [head, ...rest] = [10, 20, 30, 40];
+console.log(`Head: ${head}, Rest: ${rest}`);</pre>
+    <div class="out">a=3, b=1<br>Gold: India, Bronze: England<br>Head: 10, Rest: 20,30,40</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Mini Refactor: Day 15 quiz ka ek function modern banayo</h3>
+    <pre class="src">// Purana style (Day 12-15 wala)
+function checkAnswer(question, options, answerIndex, picked) {
+  var correct = options[answerIndex];
+  var msg = "";
+  if (picked === answerIndex) {
+    msg = "Sahi jawab: " + correct;
+  } else {
+    msg = "Galat! Sahi tha: " + correct;
+  }
+  return msg;
+}
+
+// Modern ES6 style — same kaam, aadhi lines
+const checkAnswer = (question, options, answerIndex, picked) =&gt;
+  `Q: ${question} → ${picked === answerIndex ? "Sahi! 🎉" : "Galat"} Sahi jawab: ${options[answerIndex]}`;
+
+console.log(checkAnswer("HTML full form?", ["Hyper Text Markup Language", "Home Tool"], 0, 0));</pre>
+    <div class="out">Q: HTML full form? → Sahi! 🎉 Sahi jawab: Hyper Text Markup Language</div>
+    <div class="tip">🍬 Yahi "refactor" word ka matlab hai — kaam same, code better. Interview mein ye word impress karta hai.</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Arrow function mein <code>return</code> kab likhna zaroori hai?</td><td>Jab body curly braces <code>{}</code> mein ho — warna <code>undefined</code> return hota hai</td></tr>
+      <tr><td>2</td><td>Template literal kaunse character se shuru hota hai?</td><td>Backtick <code>`</code> — Tab key ke upar wali key</td></tr>
+      <tr><td>3</td><td>Object destructuring mein variable ka naam kya match karta hai?</td><td>Object ki <b>property name</b> se (position se nahi)</td></tr>
+      <tr><td>4</td><td>Array destructuring kis cheez se value decide karta hai?</td><td>Position/index se — pehla element pehle variable ko</td></tr>
+      <tr><td>5</td><td>Default value kab lagti hai?</td><td>Jab value <code>undefined</code> ho — <code>0</code> ya <code>""</code> ho toh nahi</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>const f = x =&gt; x * x; f(5)</code></td><td><code>25</code></td></tr>
+      <tr><td><code>const g = (x) =&gt; { x + 1 }; g(5)</code></td><td><code>undefined</code> (brackets, no return)</td></tr>
+      <tr><td><code>console.log(`2+2=${2 + 2}`)</code></td><td><code>2+2=4</code></td></tr>
+      <tr><td><code>const { a } = { a: 1, b: 2 }; a</code></td><td><code>1</code></td></tr>
+      <tr><td><code>const [p, q] = [7]; q</code></td><td><code>undefined</code> (dusri position exist nahi karti)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>const add = a, b =&gt; a + b;</code></td><td>Do parameters ho toh parentheses zaroori: <code>(a, b) =&gt; a + b</code></td></tr>
+      <tr><td><code>console.log("Hi ${name}")</code></td><td>Double quotes mein <code>${}</code> nahi chalta — backtick use karo</td></tr>
+      <tr><td><code>const { name } = user; const { name } = profile;</code></td><td>Same scope mein <code>name</code> do baar — rename karo: <code>{ name: profileName }</code></td></tr>
+      <tr><td><code>`Sum: ${total`</code></td><td>Closing <code>}</code> missing — <code>${total}</code> hona chahiye</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 16 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Quick Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:38%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>Arrow function with one parameter that returns the square — likho.</td><td><code>const square = n =&gt; n * n;</code></td></tr>
+      <tr><td>2</td><td>Template literal se "Mera naam ___ hai, age ___" print karne ka code?</td><td><code>console.log(`Mera naam ${name} hai, age ${age}`);</code></td></tr>
+      <tr><td>3</td><td><code>const { city, pin = 302001 } = { city: "Jaipur" }</code> — pin ki value?</td><td><code>302001</code> — kyunki <code>pin</code> undefined hai, default laga</td></tr>
+      <tr><td>4</td><td>Array <code>[10, 20, 30]</code> se sirf pehla aur teesra nikalne ka destructuring?</td><td><code>const [first, , third] = [10, 20, 30];</code></td></tr>
+      <tr><td>5</td><td>Implicit return ka rule kya hai?</td><td>Body single expression ho aur curly braces na ho — value auto-return hoti hai.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Question — Solution</h3>
+    <pre class="src">// Q: object se destructuring + template literal combine karo
+const book = { title: "JS Mastery", pages: 420, price: 499 };
+
+const { title, pages, price } = book;
+const summary = `${title} — ${pages} pages — ₹${price}`;
+console.log(summary);
+// Output: JS Mastery — 420 pages — ₹499</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Teen arrow functions likho: <code>celsiusToFahrenheit</code>, <code>isEven</code>, <code>getInitials(name)</code> — sab implicit return style mein.</li>
+      <li>Apne baare mein ek multi-line template literal "ID card" banao — name, class, school, hobby — <code>${}</code> variables se.</li>
+      <li>Object <code>{ brand: "Nike", size: 9, price: 3999 }</code> se destructuring karke ek discount message print karwao: "Nike size 9 — ab sirf ₹2999!"</li>
+      <li>Array destructuring se do variables ki values swap karo (temp variable ke bina) aur output dikhao.</li>
+      <li><b>Bonus:</b> Ek <code>getGrade({ name, marks })</code> arrow function — parameter hi destructured ho, aur template literal mein grade report return kare (<code>&gt;= 90 → A+</code>, <code>&gt;= 75 → B</code>, warna <code>C</code>).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Bonus Solution (Teacher Reference)</h3>
+    <pre class="src">const getGrade = ({ name, marks }) =&gt;
+  `${name} scored ${marks} → Grade: ${marks &gt;= 90 ? "A+" : marks &gt;= 75 ? "B" : "C"}`;
+
+console.log(getGrade({ name: "Sara", marks: 92 }));
+// Output: Sara scored 92 → Grade: A+</pre>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>ES6 kya hai — samjha aur note banaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Arrow function teeno forms mein khud likhe (full, short, implicit)</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Template literal se multi-line report card banaya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Object destructuring + rename + default demo kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Array destructuring se swap aur skip karke dikhaya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Day 15 wala ek function ES6 style mein refactor kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Arrow function ki teen forms ek hi example pe dikhao — same <code>double</code> function ko teen baar rewrite karo. Alag-alag examples se confusion badhta hai.</div>
+  <div class="tip"><b>2.</b> Template literal mein backtick dhundne mein students atak jaate hain — unhe keyboard pe physically dikha do: 1 key ke bagal mein, Shift ke saath tilde.</div>
+  <div class="tip"><b>3.</b> Implicit return ka <code>undefined</code> wala mistake jaan boojh ke karwao — "brackets lagao, return hatao, console dekho". Ek baar khud dekh liya toh kabhi nahi bhoolenge.</div>
+  <div class="tip"><b>4.</b> Destructuring mein property-name match hone ka rule object pe pehle pakka karo, phir array pe position wala rule. Dono ek saath padhaya toh students mix kar dete hain.</div>
+  <div class="tip"><b>5.</b> Refactor demo mein purana code pehle chalao, phir naya — output same aana hi sabse bada proof hai ki sirf style badla, kaam nahi.</div>
+  <div class="tip"><b>6.</b> Agar time bache toh students se ek chhota game khelwao: "main function bolunga, tum arrow form bologe" — 5 rapid rounds. Speed isse aati hai, notes se nahi.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day15.html"><span class="dir">← PREV</span>Day 15: Events + Quiz App Project</a>
+    <a href="day17.html"><span class="dir">NEXT →</span>Day 17: Array Methods — map, filter, reduce</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d16-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

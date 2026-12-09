@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 5 — Strings  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day5.html">Day 5</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 5 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 5</div>
+    <h1>Strings — Text Ka Khel 🔤</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Beginner</span>
+      <span class="chip">🎯 Indexing, Slicing, Methods + 3 Programs</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap Day 4 + "String ek sequence hai"</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Indexing (positive + negative)</td><td>Board + Code</td></tr>
+    <tr><td>25–35 min</td><td>Slicing + Immutability</td><td>Live coding</td></tr>
+    <tr><td>35–55 min</td><td>Methods: upper, lower, strip, replace, split, join, find, count, startswith</td><td>Live coding</td></tr>
+    <tr><td>55–60 min</td><td>String Iteration (Day 3 loop ka use)</td><td>Live coding</td></tr>
+    <tr><td>60–85 min</td><td>3 Programs (Palindrome, Vowel Count, Reverse Words)</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: String kya hai? 📿</h3>
+    <div class="speak">"String motiyon ki mala hai — har character ek moti hai, aur har moti ka apna number (position) hai. Quotes ke andar jo bhi likhte ho — letters, numbers, space — sab characters ban jate hain."</div>
+    <p><b>Kya hai (definition):</b> A string is a sequence of characters written inside single or double quotes.</p>
+    <p>👉 <code>"10"</code> bhi string hai, <code>10</code> int hai — Day 1 wala wow moment yaad karo.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Indexing — Ghar Ka Flat Number 🏢</h3>
+    <div class="speak">"String ko ek building bolo — har character ek flat hai, aur har flat ka number 0 se shuru hota hai. Pehla flat 0, dusra 1... <b>Negative index</b> matlab piche se ginti — <code>-1</code> sabse aakhri flat."</div>
+    <div class="warn">⚠️ "Ginti 1 se kyu nahi shuru?" — ye sab se common sawal hai. Jawab: computer science mein position = door se kitne kadam ka distance hai. Pehle character tak 0 kadam hote hain, isliye uska index 0 hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Slicing — Cake Ka Slice 🍰</h3>
+    <div class="speak">"Slicing matlab cake se tukda nikalna: <code>s[start:stop]</code>. Rule wahi purana — <b>last tak, lekin last nahi</b>. <code>s[1:4]</code> matlab index 1, 2, 3 wale characters — index 4 wala nahi milega."</div>
+    <p><b>Teen shortcuts board pe likhwao:</b> <code>s[:3]</code> (shuru se), <code>s[3:]</code> (aakhir tak), <code>s[::-1]</code> (ulta — pura reverse!).</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Immutability — Seal Band Lihaf ✉️</h3>
+    <div class="speak">"String ek seal band lihaf hai — ek baar likh diya toh andar ka badal nahi sakte. <code>s[0] = "H"</code> karoge toh error aayega. Solution? <b>Naya lihaf banao</b> — <code>s = "H" + s[1:]</code>."</div>
+    <p>Ye Day 7 ke liye setup hai — list badli ja sakti hai (mutable), string nahi (immutable).</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Methods — Free Toolbox 🧰</h3>
+    <div class="speak">"Har string ke saath Python ek free toolbox deta hai — <code>s.upper()</code>, <code>s.strip()</code>, <code>s.split()</code>... <code>.</code> (dot) lagate hi toolbox khul jati hai. Yaad rakho: methods <b>nayi string</b> wapas karti hain — original string waisi ki waisi rehti hai (immutability!)."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>String:</b> A sequence of characters written inside single or double quotes.</li>
+      <li><b>Indexing:</b> Accessing a single character of a string using its position (starting from 0).</li>
+      <li><b>Slicing:</b> Extracting a part (substring) of a string using <code>s[start:stop:step]</code>.</li>
+      <li><b>Immutability:</b> Strings cannot be changed after they are created; a new string is made instead.</li>
+      <li><b>Method:</b> A function that belongs to a data type, called using a dot (<code>.</code>).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Index Map — s = "PYTHON"</h3>
+    <table>
+      <tr><th>Character</th><td>P</td><td>Y</td><td>T</td><td>H</td><td>O</td><td>N</td></tr>
+      <tr><th>Positive Index</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+      <tr><th>Negative Index</th><td>-6</td><td>-5</td><td>-4</td><td>-3</td><td>-2</td><td>-1</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Slicing Examples — s = "PYTHON"</h3>
+    <table>
+      <tr><th>Expression</th><th>Result</th><th>Kyu?</th></tr>
+      <tr><td><code>s[0]</code></td><td><code>'P'</code></td><td>Pehla character</td></tr>
+      <tr><td><code>s[-1]</code></td><td><code>'N'</code></td><td>Piche se pehla</td></tr>
+      <tr><td><code>s[1:4]</code></td><td><code>'YTH'</code></td><td>Index 1, 2, 3 (4 excluded)</td></tr>
+      <tr><td><code>s[:3]</code></td><td><code>'PYT'</code></td><td>Shuru se index 2 tak</td></tr>
+      <tr><td><code>s[3:]</code></td><td><code>'HON'</code></td><td>Index 3 se aakhir tak</td></tr>
+      <tr><td><code>s[::2]</code></td><td><code>'PTO'</code></td><td>Har dusra character</td></tr>
+      <tr><td><code>s[::-1]</code></td><td><code>'NOHTYP'</code></td><td>Pura reverse</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Methods Table (yaad karne wali cheez)</h3>
+    <table>
+      <tr><th>Method</th><th>Kya Karti Hai</th><th>Example ("Hello" / " banana ")</th><th>Result</th></tr>
+      <tr><td><code>upper()</code></td><td>SAB CAPITAL</td><td><code>"hi".upper()</code></td><td><code>HI</code></td></tr>
+      <tr><td><code>lower()</code></td><td>sab chhote</td><td><code>"HI".lower()</code></td><td><code>hi</code></td></tr>
+      <tr><td><code>strip()</code></td><td>Aage-piche ke spaces hatao</td><td><code>"  hi  ".strip()</code></td><td><code>hi</code></td></tr>
+      <tr><td><code>replace(a, b)</code></td><td>a ki jagah b</td><td><code>"ba".replace("a","o")</code></td><td><code>bo</code></td></tr>
+      <tr><td><code>split()</code></td><td>String ko list banata hai</td><td><code>"a b c".split()</code></td><td><code>['a', 'b', 'c']</code></td></tr>
+      <tr><td><code>join(list)</code></td><td>List ko string jodta hai</td><td><code>"-".join(["a","b"])</code></td><td><code>a-b</code></td></tr>
+      <tr><td><code>find(x)</code></td><td>Pehli position (nahi mili toh -1)</td><td><code>"banana".find("na")</code></td><td><code>2</code></td></tr>
+      <tr><td><code>count(x)</code></td><td>Kitni baar hai</td><td><code>"banana".count("a")</code></td><td><code>3</code></td></tr>
+      <tr><td><code>startswith(x)</code></td><td>Kya isse shuru hota hai?</td><td><code>"banana".startswith("ba")</code></td><td><code>True</code></td></tr>
+      <tr><td><code>len(s)</code></td><td>Total characters (function, method nahi)</td><td><code>len("PYTHON")</code></td><td><code>6</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Indexing</h3>
+    <pre class="src">s = "PYTHON"
+print(s[0])    # P
+print(s[2])    # T
+print(s[-1])   # N
+print(s[-3])   # H</pre>
+    <div class="out">P<br>T<br>N<br>H</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Slicing</h3>
+    <pre class="src">s = "PYTHON"
+print(s[1:4])    # YTH
+print(s[:3])     # PYT
+print(s[3:])     # HON
+print(s[::2])    # PTO
+print(s[::-1])   # NOHTYP</pre>
+    <div class="out">YTH<br>PYT<br>HON<br>PTO<br>NOHTYP</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Immutability (❌ error dikhao, phir fix)</h3>
+    <pre class="src">s = "hello"
+s[0] = "H"        # TypeError!
+# ✅ Fix: naya string banao
+s = "H" + s[1:]
+print(s)</pre>
+    <div class="out">Hello</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – upper / lower / strip (spaces dikhane ke liye [ ] use karo)</h3>
+    <pre class="src">s = "  Hello World  "
+print("[" + s.upper() + "]")
+print("[" + s.lower() + "]")
+print("[" + s.strip() + "]")</pre>
+    <div class="out">[&nbsp;&nbsp;HELLO WORLD&nbsp;&nbsp;]<br>[&nbsp;&nbsp;hello world&nbsp;&nbsp;]<br>[Hello World]</div>
+    <div class="tip">🍬 <code>strip()</code> sirf aage-piche ke spaces kaata hai, beech wale nahi.</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – replace / count / find / startswith</h3>
+    <pre class="src">s = "banana"
+print(s.replace("a", "o"))
+print(s.count("a"))
+print(s.find("na"))
+print(s.startswith("ba"))
+print(s.startswith("na"))</pre>
+    <div class="out">bonono<br>3<br>2<br>True<br>False</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – split / join</h3>
+    <pre class="src">names = "Amit Priya Rohan"
+lst = names.split()
+print(lst)
+csv = "10,20,30"
+nums = csv.split(",")
+print(nums)
+print("-".join(["a", "b", "c"]))</pre>
+    <div class="out">['Amit', 'Priya', 'Rohan']<br>['10', '20', '30']<br>a-b-c</div>
+  </div>
+
+  <div class="card"><h3>Demo 7 – Iteration (Day 3 ka loop wapas)</h3>
+    <pre class="src">name = "RAM"
+for ch in name:
+    print(ch)</pre>
+    <div class="out">R<br>A<br>M</div>
+  </div>
+
+  <div class="card"><h3>Program 1: Palindrome Check 🪞</h3>
+    <pre class="src">word = input("Enter a word: ").lower()
+rev = word[::-1]
+if word == rev:
+    print(word, "is a Palindrome")
+else:
+    print(word, "is NOT a Palindrome")</pre>
+    <div class="out">Enter a word: madam<br>madam is a Palindrome</div>
+    <div class="tip">🍬 <code>.lower()</code> isliye — "Madam" bhi palindrome hona chahiye, case matter nahi karta.</div>
+  </div>
+
+  <div class="card"><h3>Program 2: Vowel Count</h3>
+    <pre class="src">text = input("Enter a sentence: ").lower()
+count = 0
+for ch in text:
+    if ch in "aeiou":
+        count += 1
+print("Vowels:", count)</pre>
+    <div class="out">Enter a sentence: India is great<br>Vowels: 6</div>
+    <p>Trace karwao: i, a, i, i, e, a — total 6 vowels.</p>
+  </div>
+
+  <div class="card"><h3>Program 3: Reverse Words 🔄</h3>
+    <pre class="src">sentence = input("Enter a sentence: ")
+words = sentence.split()
+reversed_words = words[::-1]
+print(" ".join(reversed_words))</pre>
+    <div class="out">Enter a sentence: I love Python<br>Python love I</div>
+    <p>Split → slice → join. Teen concepts ek saath — perfect revision program.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Index 0 se kyu shuru hota hai?</td><td>Position = pehle character tak ka distance (0 kadam)</td></tr>
+      <tr><td>2</td><td><code>s[1:4]</code> mein kitne characters milte hain?</td><td>3 — index 1, 2, 3 (stop 4 excluded)</td></tr>
+      <tr><td>3</td><td>String ko badal sakte hain?</td><td>Nahi — strings immutable hain, naya string banta hai</td></tr>
+      <tr><td>4</td><td><code>strip()</code> kya karta hai?</td><td>Aage aur piche ke spaces hataata hai</td></tr>
+      <tr><td>5</td><td><code>find()</code> aur <code>count()</code> mein difference?</td><td>find pehli position deta hai (na mile toh -1), count kitni baar hai wo batata hai</td></tr>
+      <tr><td>6</td><td><code>split()</code> ka result kis type ka hota hai?</td><td>List — Day 7 mein lists ki poori padhai hogi</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:55%">Code</th><th>Answer</th></tr>
+      <tr><td><code>print("ab" * 3)</code></td><td><code>ababab</code></td></tr>
+      <tr><td><code>print(len("PYTHON"))</code></td><td><code>6</code></td></tr>
+      <tr><td><code>print("python".upper())</code></td><td><code>PYTHON</code></td></tr>
+      <tr><td><code>s = "hello"</code> → <code>print(s[1:3])</code></td><td><code>el</code></td></tr>
+      <tr><td><code>print("Hello World".find("o"))</code></td><td><code>4</code> (pehli "o" — Hello ke o pe)</td></tr>
+      <tr><td><code>print("a,b,c".split(","))</code></td><td><code>['a', 'b', 'c']</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:42%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>s = "hello"</code> → <code>s[0] = "H"</code></td><td>Strings immutable — fix: <code>s = "H" + s[1:]</code></td></tr>
+      <tr><td><code>print("He" + 5)</code></td><td>TypeError — <code>"He" + str(5)</code> ya f-string use karo</td></tr>
+      <tr><td><code>name = Python</code></td><td>Quotes missing — <code>name = "Python"</code> warna NameError</td></tr>
+      <tr><td><code>print("hi".upper("abc"))</code></td><td>upper() koi argument nahi leta — <code>"hi".upper()</code></td></tr>
+      <tr><td><code>s = "hello"</code> → <code>print(s[10])</code></td><td>IndexError — index 0 se 4 tak hi hai</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 5 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a string?</td><td>A sequence of characters written inside single or double quotes.</td></tr>
+      <tr><td>2</td><td>What is indexing?</td><td>Accessing a single character using its position, which starts from 0.</td></tr>
+      <tr><td>3</td><td>What does <code>s[1:4]</code> give?</td><td>Characters at index 1, 2 and 3 — the stop index (4) is not included.</td></tr>
+      <tr><td>4</td><td>What is immutability?</td><td>Strings cannot be changed after creation; any change creates a new string.</td></tr>
+      <tr><td>5</td><td>What does strip() do?</td><td>Removes leading and trailing spaces from the string.</td></tr>
+      <tr><td>6</td><td>Difference between split() and join()?</td><td>split() breaks a string into a list; join() combines a list of strings into one string.</td></tr>
+      <tr><td>7</td><td>Difference between find() and count()?</td><td>find() returns the first position (or -1 if absent); count() returns how many times a substring occurs.</td></tr>
+      <tr><td>8</td><td>input() se aayi value ko number kaise banayein?</td><td>Using int() or float() — input() always gives a string (Day 1 revision).</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: Total characters
+text = input("Enter a word: ")
+print("Characters:", len(text))
+
+# Q2: First and last character
+s = input("Enter a word: ")
+print("First:", s[0])
+print("Last:", s[-1])
+
+# Q3: 'a' kitni baar hai
+text = input("Enter a sentence: ").lower()
+print("a appears", text.count("a"), "times")
+
+# Q4: Spaces ki jagah dash
+sentence = input("Enter a sentence: ")
+print(sentence.replace(" ", "-"))
+
+# Q5: Gmail check (slicing se)
+email = input("Enter email: ")
+if email[-10:] == "@gmail.com":
+    print("Gmail account")
+else:
+    print("Not a Gmail account")</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Write a <b>palindrome check without slicing</b> — while loop aur indexing se (Day 3 + Day 5 combo).</li>
+      <li>Write a program to <b>count uppercase letters</b> in a string (hint: <code>"A" &lt;= ch &lt;= "Z"</code>).</li>
+      <li>Write a program to <b>swap the first and last character</b> of a string (e.g., hello → oellh).</li>
+      <li>Write a program to <b>remove all vowels</b> from a sentence.</li>
+      <li><b>Bonus:</b> Count the <b>number of words</b> in a sentence.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Palindrome without slicing
+word = input("Enter a word: ")
+i = 0
+j = len(word) - 1
+is_palindrome = True
+while i &lt; j:
+    if word[i] != word[j]:
+        is_palindrome = False
+        break
+    i += 1
+    j -= 1
+if is_palindrome:
+    print(word, "is a Palindrome")
+else:
+    print(word, "is NOT a Palindrome")
+
+# 2. Uppercase count
+text = input("Enter text: ")
+count = 0
+for ch in text:
+    if "A" &lt;= ch &lt;= "Z":
+        count += 1
+print("Uppercase letters:", count)
+
+# 3. Swap first and last character
+s = input("Enter a word: ")
+if len(s) &gt; 1:
+    new_s = s[-1] + s[1:-1] + s[0]
+    print(new_s)
+else:
+    print(s)
+
+# 4. Remove vowels
+text = input("Enter a sentence: ")
+result = ""
+for ch in text:
+    if ch.lower() not in "aeiou":
+        result = result + ch
+print("Without vowels:", result)
+
+# Bonus: Word count
+sentence = input("Enter a sentence: ")
+words = sentence.split()
+print("Word count:", len(words))</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Indexing (positive + negative)</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Slicing + Shortcuts</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Immutability</span></label>
+    <label><input type="checkbox" data-id="c4"><span>upper / lower / strip</span></label>
+    <label><input type="checkbox" data-id="c5"><span>replace / count / find / startswith</span></label>
+    <label><input type="checkbox" data-id="c6"><span>split / join</span></label>
+    <label><input type="checkbox" data-id="c7"><span>String Iteration</span></label>
+    <label><input type="checkbox" data-id="c8"><span>Program: Palindrome</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Program: Vowel Count</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Program: Reverse Words</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Student Test</span></label>
+    <label><input type="checkbox" data-id="c12"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Index map table (B section) board pe sabse pehle banao — poore din wahi reference point rahega.</div>
+  <div class="tip"><b>2.</b> "last tak, lekin last nahi" ko class ka mantra bana lo — slicing aur range dono mein yahi rule hai.</div>
+  <div class="tip"><b>3.</b> Immutability ka error live dikhao (s[0] = "H") — error message padhwana: "does not support item assignment".</div>
+  <div class="tip"><b>4.</b> Methods ka result variable mein store karne ki aadat dalwao — <code>text = text.strip()</code>, warna students sochte hain method ne original badal diya.</div>
+  <div class="tip"><b>5.</b> Palindrome, vowel count, reverse words — ye teeno interview ke classic beginner questions hain; ye highlight karke motivation badhao.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day4.html"><span class="dir">← PREV</span>Day 4: Nested Loops &amp; Patterns</a>
+    <a href="day6.html"><span class="dir">NEXT →</span>Day 6: f-Strings &amp; Formatting</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 5 of 45 • Kal "Bro Python Day 6" bolna 🔥</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d5-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

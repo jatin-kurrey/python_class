@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 28 — Tailwind CSS Introduction — Utility-First Workflow | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day28.html">Day 28</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 28 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 28</div>
+    <h1>Tailwind CSS Introduction — Utility-First Workflow</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20–35 min</span>
+      <span class="chip">🧑‍🎓 Intermediate (CSS strong ho toh aasan)</span>
+      <span class="chip">🎯 CSS file ke bina, HTML mein hi styling</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>CSS files ki problem — utility-first ka idea</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Tailwind CDN setup + pehla styled button</td><td>Live coding</td></tr>
+    <tr><td>25–40 min</td><td>Spacing, colors, typography utilities</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>Flex utilities — navbar banate hain</td><td>Board + Code</td></tr>
+    <tr><td>55–70 min</td><td>Responsive prefixes — <code>sm: md: lg:</code></td><td>Live coding</td></tr>
+    <tr><td>70–80 min</td><td>Hover/states + card component banwana</td><td>Student practice</td></tr>
+    <tr><td>80–85 min</td><td>CSS vs Tailwind — kab kya use karein</td><td>Discussion</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+  <div class="card">
+    <h3>Step 1: Purane tarike ki problem se shuru karo 😩</h3>
+    <div class="speak">"Poocho: 'Day 10 ke landing page mein button style karne ke liye kya kiya tha?' — CSS file mein class banayi, HTML mein class ka naam likha, dono ke beech jump karna padta tha. Aur file 800 lines lambi ho gayi toh? Kaunsi class kahan use hui, koi pata nahi. Ek aur problem: <code>.btn-primary</code> naam tumne socha, tumhare dost ne <code>.primary-btn</code> — ek hi cheez ke do naam. Tailwind iska jawab hai: <b>CSS likhna hi band karo</b> — chhote-chhote ready-made classes HTML mein hi lagao."</div>
+    <p><b>Board pe do tarike:</b> Custom CSS = khud khana pakana. Tailwind = ready-made masale — jodte jao, dish ready.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Utility-first — LEGO Analogy 🧱</h3>
+    <div class="speak">"Tailwind ke har class ek <b>LEGO ki ek ghatti</b> hai. <code>p-4</code> = padding ghatti, <code>bg-blue-500</code> = blue colour ghatti, <code>rounded-lg</code> = gol kona ghatti. Ek button banane ke liye 4-5 ghattiyan jod do — button ready. CSS file mein likhne ki zaroorat hi nahi padi. Aur sabse badi baat: ye ghattiyan <b>fixed sizes</b> mein aati hain — 4 matlab 1rem (16px), 8 matlab 2rem. Isliye poore page ke gaps ek jaise dikhte hain — jise design system bolte hain."</div>
+    <ul>
+      <li>Har class = ek chhota CSS property ka set</li>
+      <li>Classes HTML element pe hi likhi jaati hain</li>
+      <li>Spacing scale fixed hai: <code>1</code> = 0.25rem, <code>4</code> = 1rem, <code>8</code> = 2rem</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Setup — CDN se 10 second mein ⚡</h3>
+    <div class="speak">"Aaj hum sabse aasan tareeka use karenge — CDN. Bas HTML ke head mein ek script tag, aur Tailwind chalu. Ye seekhne ke liye perfect hai. Real projects mein baad mein build tool se install karte hain (jisse file chhoti hoti hai), lekin concept wahi rahega — classes wahi, names wahi. Pehle style samjho, setup optimization aage."</div>
+    <pre class="src">&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</pre>
+    <div class="warn">⚠️ CDN wala tareeka <b>sirf practice/prototype</b> ke liye — production mein build step wala install use hota hai. Ye baat students ko clear bol do.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Naming logic — Tailwind ki grammar padhna 📖</h3>
+    <div class="speak">"Tailwind ratta maarne ki cheez nahi hai — iski <b>grammar</b> samjho. Property ka shorthand + value. <code>p</code> = padding, <code>m</code> = margin, <code>px</code> = padding left-right dono, <code>py</code> = top-bottom. <code>text-lg</code> = text large, <code>bg-</code> = background, <code>text-blue-500</code> = text ka colour blue. Numbers ka scale yaad rakho: 0 se 96 tak — 1, 2, 4, 8 sabse zyada use hote hain. Grammar samajh gaye toh naye classes khud guess kar loge."</div>
+    <p><b>Live guess karwao:</b> "<code>mt-6</code> kya karega?" (margin-top 1.5rem) — "aur <code>text-center</code>?" Class padh ke matlab nikalna — yahi skill hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Responsive prefixes — Ek hi class, teen screen 📱</h3>
+    <div class="speak">"Day 10 mein media queries likhi thi — alag block, alag CSS. Tailwind mein wahi kaam ek <b>prefix</b> se ho jaata hai: <code>md:text-xl</code> matlab 'medium screen se badi pe text-xl lagao'. Mobile pe default, tablet pe <code>sm:</code>, laptop pe <code>md:</code>, badi screen pe <code>lg:</code>. Ye <b>mobile-first</b> approach hai — chhota default, bade screen pe upgrade. Ek line mein poora responsive behaviour."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: States — Hover aur focus 🖱️</h3>
+    <div class="speak">"CSS mein <code>:hover</code> likhte the — Tailwind mein bas <code>hover:</code> prefix. <code>hover:bg-blue-600</code> — mouse aaya toh colour ek shade dark. <code>focus:</code>, <code>active:</code>, <code>disabled:</code> — sab isi pattern pe. Pattern ek hi hai: <b>state + utility</b>. Isliye Tailwind seekhne mein koi end nahi hai — bas ek grammar hai jo roz smooth hoti jaati hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Imli wali kadwi baat — Class lists lambi ho jaati hain 😅</h3>
+    <div class="speak">"Ek card pe 8-10 classes lagengi — <code>class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition"</code>. Pehli baar dekh ke lagta hai — 'ye HTML ganda ho gaya!' Sach ye hai: trade-off hai. HTML thoda lamba, lekin CSS file zero, naam sochne ka jhanjhat zero, aur kisi doosre page pe same style tod-phod ke use karne ki azaadi. Bade projects mein isse sambhalne ke liye <b>components</b> banaye jaate hain — jo aapko Day 29 React mein milne wala hai. Ab samajh aa raha hai dono kyun saath jaate hain?"</div>
+    <div class="tip">🍬 Industry sach: React + Tailwind aaj ka sabse common combo hai — isliye hum dono ek week mein padha rahe hain.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>A. Tailwind Grammar Table (yahi ratta nahi — pattern hai)</h3>
+    <table>
+      <tr><th>Prefix</th><th>Matlab</th><th>Example</th><th>CSS equivalent</th></tr>
+      <tr><td><code>p-4</code></td><td>padding sab side</td><td><code>p-4</code></td><td><code>padding: 1rem</code></td></tr>
+      <tr><td><code>px- / py-</code></td><td>left-right / top-bottom</td><td><code>px-6 py-3</code></td><td><code>padding: 0.75rem 1.5rem</code></td></tr>
+      <tr><td><code>m- / mt- / mb-</code></td><td>margin (+ side)</td><td><code>mt-8</code></td><td><code>margin-top: 2rem</code></td></tr>
+      <tr><td><code>bg-</code></td><td>background colour</td><td><code>bg-blue-500</code></td><td><code>background: #3b82f6</code></td></tr>
+      <tr><td><code>text-</code></td><td>colour ya size</td><td><code>text-white text-lg</code></td><td><code>color / font-size</code></td></tr>
+      <tr><td><code>rounded-</code></td><td>border radius</td><td><code>rounded-xl</code></td><td><code>border-radius: 0.75rem</code></td></tr>
+      <tr><td><code>flex items-center gap-</code></td><td>flexbox shortcut</td><td><code>flex gap-4</code></td><td><code>display:flex; gap:1rem</code></td></tr>
+      <tr><td><code>hover: / md:</code></td><td>state / screen prefix</td><td><code>hover:bg-blue-600 md:text-xl</code></td><td>media query / :hover</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>B. Spacing Scale (number = 0.25rem × n)</h3>
+    <table>
+      <tr><th>Class</th><th>Size</th><th>Kab use karo</th></tr>
+      <tr><td><code>1</code>, <code>2</code></td><td>4px, 8px</td><td>Chhota gap — icon aur text ke beech</td></tr>
+      <tr><td><code>3</code>, <code>4</code></td><td>12px, 16px</td><td>Button padding, card ke andar ka gap</td></tr>
+      <tr><td><code>6</code>, <code>8</code></td><td>24px, 32px</td><td>Section padding, cards ke beech</td></tr>
+      <tr><td><code>12</code>, <code>16</code></td><td>48px, 64px</td><td>Bade section ke beech ki spacing</td></tr>
+    </table>
+    <p>👉 Colour scale bhi fixed hai: <code>blue-100</code> (halka) → <code>blue-500</code> (main) → <code>blue-900</code> (gehra). 500 = standard.</p>
+  </div>
+
+  <div class="card">
+    <h3>C. Responsive Breakpoints (mobile-first — chhota default)</h3>
+    <table>
+      <tr><th>Prefix</th><th>Screen</th><th>Matlab</th></tr>
+      <tr><td>(bina prefix)</td><td>sab</td><td>Mobile default — yahan se shuru karo</td></tr>
+      <tr><td><code>sm:</code></td><td>≥ 640px</td><td>Bada phone / chhota tablet</td></tr>
+      <tr><td><code>md:</code></td><td>≥ 768px</td><td>Tablet</td></tr>
+      <tr><td><code>lg:</code></td><td>≥ 1024px</td><td>Laptop</td></tr>
+      <tr><td><code>xl:</code></td><td>≥ 1280px</td><td>Desktop</td></tr>
+    </table>
+    <div class="warn">⚠️ <code>md:flex</code> ka matlab "mobile pe NAHI, md se UPAR flex" — "sirf md pe" nahi. Ye ultha samajh ne mein sabse common galti hai.</div>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein karo — har demo ek nayi HTML file mein ya repl/CodePen pe:</p>
+
+  <div class="card"><h3>Demo 1 – Setup + Pehla Styled Button</h3>
+    <pre class="src">&lt;!DOCTYPE html&gt;
+&lt;html lang="hi"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Tailwind Day 28&lt;/title&gt;
+  &lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body class="p-8"&gt;
+
+  &lt;button class="bg-blue-500 text-white px-6 py-3 rounded-lg"&gt;
+    Click Me
+  &lt;/button&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+    <div class="out">Browser mein: ek blue button, white text, andar spacing, halke gol kone
+(bina ek bhi line CSS likhe)</div>
+    <div class="speak">"Dekha? Ek bhi CSS file nahi, ek bhi class CSS mein define nahi ki — phir bhi button professional lag raha hai. Har class ek ready-made CSS property hai."</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Typography + Spacing Card</h3>
+    <pre class="src">&lt;div class="max-w-sm mx-auto bg-white p-6 rounded-xl shadow-md"&gt;
+  &lt;h2 class="text-2xl font-bold text-gray-900"&gt;Priya Sharma&lt;/h2&gt;
+  &lt;p class="text-gray-500 mt-1"&gt;Frontend Developer — Jaipur&lt;/p&gt;
+  &lt;p class="text-gray-700 mt-4 leading-relaxed"&gt;
+    HTML, CSS aur JavaScript se responsive websites banati hoon.
+  &lt;/p&gt;
+  &lt;button class="mt-6 bg-blue-500 hover:bg-blue-600 text-white
+                 px-5 py-2 rounded-lg text-sm font-medium"&gt;
+    Hire Me
+  &lt;/button&gt;
+&lt;/div&gt;</pre>
+    <div class="out">Ek clean white card, center mein:
+  "Priya Sharma"  ← bada, bold, dark
+  "Frontend Developer — Jaipur"  ← chhota, halka grey
+  description paragraph  ← comfortable line-height
+  [Hire Me]  ← blue button, hover pe darker</div>
+    <p>👉 Notice karo — <code>max-w-sm mx-auto</code> se card center mein aur limited width. Ye poora design sirf classes se bana — koi <code>&lt;style&gt;</code> block nahi.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Flex Navbar (Day 9 flexbox, ab 3 classes mein)</h3>
+    <pre class="src">&lt;nav class="flex items-center justify-between bg-gray-900
+            px-6 py-4"&gt;
+  &lt;span class="text-white text-xl font-bold"&gt;PyHero&lt;/span&gt;
+  &lt;div class="flex gap-6"&gt;
+    &lt;a href="#" class="text-gray-300 hover:text-white"&gt;Home&lt;/a&gt;
+    &lt;a href="#" class="text-gray-300 hover:text-white"&gt;Projects&lt;/a&gt;
+    &lt;a href="#" class="text-gray-300 hover:text-white"&gt;Contact&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</pre>
+    <div class="out">Dark navbar: "PyHero" left pe, teen links right pe,
+sab vertically center, links ke beech equal gap
+mouse link pe le jao → halka grey se white ho jaata hai</div>
+    <div class="speak">"Day 9 mein iske liye CSS file mein .navbar, .nav-links, .nav-item teen classes likhi thi. Aaj wahi kaam 6 classes mein — aur har cheez HTML mein dikh rahi hai. Design samajhne ke liye yahi better hai."</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Responsive: Mobile pe stack, Desktop pe row</h3>
+    <pre class="src">&lt;div class="flex flex-col md:flex-row gap-4"&gt;
+  &lt;div class="bg-blue-100 p-8 rounded-lg text-center"&gt;HTML&lt;/div&gt;
+  &lt;div class="bg-green-100 p-8 rounded-lg text-center"&gt;CSS&lt;/div&gt;
+  &lt;div class="bg-yellow-100 p-8 rounded-lg text-center"&gt;JS&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;p class="text-sm md:text-lg lg:text-2xl"&gt;Ye text screen ke hisaab se badlega&lt;/p&gt;</pre>
+    <div class="out">Phone pe (&lt;768px): teen boxes ek ke neeche ek (stacked)
+Laptop pe (≥768px): teen boxes ek row mein, barabar gap
+Text: phone pe chhota → md pe medium → lg pe bada</div>
+    <p>👉 Browser window ko drag karke chhota-bada karo aur live dekho — ye demo hi class ka WOW moment hai. Ek class badli, poora layout badla.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Complete Profile Card (sab kuch ek saath)</h3>
+    <pre class="src">&lt;div class="min-h-screen bg-gray-100 flex items-center
+            justify-center p-4"&gt;
+  &lt;div class="bg-white rounded-2xl shadow-lg p-8 max-w-sm w-full
+              hover:shadow-xl transition-shadow duration-300"&gt;
+    &lt;div class="flex items-center gap-4"&gt;
+      &lt;div class="w-14 h-14 bg-blue-500 rounded-full flex
+                  items-center justify-center text-white text-xl
+                  font-bold"&gt;PS&lt;/div&gt;
+      &lt;div&gt;
+        &lt;h3 class="font-bold text-lg"&gt;Priya Sharma&lt;/h3&gt;
+        &lt;p class="text-gray-500 text-sm"&gt;@priya-codes&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;p class="mt-4 text-gray-600"&gt;Frontend developer. 3 projects live.&lt;/p&gt;
+    &lt;button class="mt-6 w-full bg-blue-500 hover:bg-blue-600
+                   active:scale-95 text-white py-3 rounded-xl
+                   font-medium transition"&gt;
+      Follow
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+    <div class="out">Full-screen grey background ke beech ek white card:
+  [PS] circle avatar + naam + username
+  description
+  full-width blue "Follow" button
+Mouse card pe → shadow gehra ho jaata hai (smooth)
+Button click → halke se daba (active:scale-95)</div>
+    <div class="tip">🍬 <code>transition</code> aur <code>duration-300</code> — Day 21 wala animation concept, bas ab class ke roop mein. Purani seekh nayi jeb mein.</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Galat vs Sahi: Prefix Direction</h3>
+    <pre class="src">&lt;!-- GALAT samajh: "sirf md pe row" --&gt;
+&lt;div class="md:flex flex-col"&gt; ... &lt;/div&gt;
+
+&lt;!-- SAHI: mobile pe column (default), md se upar row --&gt;
+&lt;div class="flex flex-col md:flex-row"&gt; ... &lt;/div&gt;</pre>
+    <div class="out">Galat version: dono classes hamesha saath active — conflict,
+unpredictable result
+Sahi version: phone pe stacked, 768px+ pe row — clean</div>
+    <p>👉 Rule: <b>base style bina prefix, upgrade prefix ke saath</b>. Mobile-first hamesha.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Utility-first ka matlab kya hai?</td><td>Har class ek chhota CSS utility — styles HTML mein hi compose hoti hain, alag CSS file nahi</td></tr>
+      <tr><td>2</td><td><code>px-4</code> aur <code>p-4</code> mein farak?</td><td><code>p-4</code> chaaron side, <code>px-4</code> sirf left-right</td></tr>
+      <tr><td>3</td><td><code>mt-8</code> kitne pixel ka margin hai?</td><td>2rem = 32px (8 × 0.25rem)</td></tr>
+      <tr><td>4</td><td><code>md:flex-row</code> kab active hoga?</td><td>768px aur usse badi screen pe — usse neeche nahi</td></tr>
+      <tr><td>5</td><td>CDN wala setup production ke liye kyun nahi?</td><td>Poora Tailwind download hota hai (bhaari); build tool sirf used classes ki file banata hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Class list</th><th>Result</th></tr>
+      <tr><td><code>text-center font-bold text-red-500</code></td><td>Center, bold, red text</td></tr>
+      <tr><td><code>bg-gray-900 text-white p-4 rounded-lg</code></td><td>Dark box, white text, spacing, gol kone</td></tr>
+      <tr><td><code>flex gap-2 items-center</code></td><td>Children ek row mein, 8px gap, vertically center</td></tr>
+      <tr><td><code>hidden md:block</code></td><td>Mobile pe chhupa, 768px+ pe dikhega</td></tr>
+      <tr><td><code>hover:underline cursor-pointer</code></td><td>Mouse aaya toh underline, cursor haath ka icon</td></tr>
+      <tr><td><code>w-full max-w-md mx-auto</code></td><td>Full width lekin max 28rem, center mein</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Class Guessing Game (board pe khelwao)</h3>
+    <table>
+      <tr><th style="width:45%">CSS chahiye</th><th>Tailwind class</th></tr>
+      <tr><td>Text ko bada aur bold karo</td><td><code>text-xl font-bold</code></td></tr>
+      <tr><td>Background halka green, text dark green</td><td><code>bg-green-100 text-green-800</code></td></tr>
+      <tr><td>Element ko right se hatao (margin)</td><td><code>mr-4</code> (ya <code>ml-4</code> direction ke hisaab se)</td></tr>
+      <tr><td>Button pe mouse aaye toh shadow aaye</td><td><code>hover:shadow-lg</code></td></tr>
+      <tr><td>Poore card ke kone gol, border patla</td><td><code>rounded-xl border border-gray-200</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <div class="card">
+    <h3>Quick Fire — 5 Questions, 10 Marks</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:40%">Question</th><th>Answer</th><th style="width:12%">Marks</th></tr>
+      <tr><td>1</td><td>Tailwind CSS kya hai — ek line mein</td><td>Utility-first CSS framework — chhoti ready-made classes jo HTML mein compose hoti hain</td><td>2</td></tr>
+      <tr><td>2</td><td><code>py-6</code> kya karta hai?</td><td>Top aur bottom dono pe 1.5rem (24px) padding</td><td>2</td></tr>
+      <tr><td>3</td><td>Mobile-first ka matlab Tailwind mein kya hai?</td><td>Bina prefix wali class sab pe chalti hai; <code>sm: md: lg:</code> prefixes badi screens ke liye upgrade</td><td>2</td></tr>
+      <tr><td>4</td><td>Hover pe button ka colour dark karna hai — class likho</td><td><code>hover:bg-blue-600</code> (base <code>bg-blue-500</code> ke saath)</td><td>2</td></tr>
+      <tr><td>5</td><td>Ek card ke 4 common Tailwind classes batao</td><td><code>bg-white p-6 rounded-xl shadow-md</code> (koi bhi sensible 4)</td><td>2</td></tr>
+    </table>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>CDN setup karke ek "Student ID Card" banao — photo circle, naam, course, ek blue button — minimum 12 Tailwind classes use karo.</li>
+      <li>Day 10 ke landing page ke <b>ek section</b> ko Tailwind mein dobara banao — aur dono ka screenshot side-by-side note karo.</li>
+      <li>Ek pricing card trio banao (Basic / Pro / Team) — <code>flex flex-col md:flex-row</code> responsive use karte hue.</li>
+      <li>Buttons pe teen states lagao: <code>hover:</code>, <code>focus:outline-none focus:ring-2</code>, <code>active:scale-95</code> — teeno ka behaviour note mein likho.</li>
+      <li><b>Bonus:</b> Apne Day 27 wale deployed portfolio mein ek naya "Skills" section Tailwind se add karo, commit karo, push karo — aur auto-deploy ka screenshot lo (Day 27 ka concept aaj ka homework mein).</li>
+    </ol>
+  </div>
+  <div class="tip">🍬 Tailwind classes yaad karne se zyada <b>padhne</b> ki practice karo — docs.tailwindcss.com kholo, koi bhi utility search karo, uska example copy karo, tweak karo. Yahi real workflow hai.</div>
+  <div class="tip">🍬 Class list lambi ho toh HTML ko indent karke likhwao — har class group apni line pe. Pade hue code mein classes dhoondhna aasan ho jaata hai.</div>
+
+  <div class="card">
+    <h3>Homework Solution (Bonus — Teacher Reference)</h3>
+    <pre class="src">&lt;section class="py-16 bg-white"&gt;
+  &lt;h2 class="text-3xl font-bold text-center"&gt;Skills&lt;/h2&gt;
+  &lt;div class="flex flex-wrap justify-center gap-3 mt-8"&gt;
+    &lt;span class="bg-orange-100 text-orange-800 px-4 py-2
+                 rounded-full text-sm font-medium"&gt;HTML5&lt;/span&gt;
+    &lt;span class="bg-blue-100 text-blue-800 px-4 py-2
+                 rounded-full text-sm font-medium"&gt;CSS3&lt;/span&gt;
+    &lt;span class="bg-yellow-100 text-yellow-800 px-4 py-2
+                 rounded-full text-sm font-medium"&gt;JavaScript&lt;/span&gt;
+    &lt;span class="bg-cyan-100 text-cyan-800 px-4 py-2
+                 rounded-full text-sm font-medium"&gt;Tailwind&lt;/span&gt;
+    &lt;span class="bg-red-100 text-red-800 px-4 py-2
+                 rounded-full text-sm font-medium"&gt;Git&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</pre>
+    <p>👉 <code>flex-wrap</code> se chips chhoti screen pe agli line mein aa jaati hain — responsive, bina media query. Aur push karte hi Netlify/Vercel khud deploy kar dega.</p>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Utility-first ka concept samjha — custom CSS vs Tailwind ka farak</span></label>
+    <label><input type="checkbox" data-id="c2"><span>CDN setup karke pehla styled button banaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Spacing scale (p, px, py, m, mt) khud use kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Flex classes se navbar banaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span><code>md:</code> prefix se responsive layout dikhaya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Complete profile card khud banaya (hover + transition ke saath)</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Ratta mat karwao — "guess the class" game khelwao. Class ka naam CSS property ka hi shorthand hai; ek baar grammar samajh aayi toh students khud naye utilities nikaal lenge.</div>
+  <div class="tip"><b>2.</b> Demo 4 (responsive) zaroor browser resize karke dikhao — static screenshot se "mobile-first" kabhi nahi samajh aata, live resize se turant aa jaata hai.</div>
+  <div class="tip"><b>3.</b> "HTML ganda ho jaata hai" wali objection pe ladai mat karo — sach maan lo aur aage wala card dikhao: trade-off hai, aur components iska solution hain (Day 29 teaser).</div>
+  <div class="tip"><b>4.</b> Purane CSS se comparison hamesha side-by-side dikhao — Day 9 ka flexbox code ek column mein, Tailwind wala doosre mein. Students ko tab pata chalega ki Tailwind "naya CSS" nahi, "wahi CSS, naye kapde".</div>
+  <div class="tip"><b>5.</b> Colour numbers pe ek line yaad dilao: 100 halka, 500 main, 900 gehra. Isse students random <code>blue-733</code> jaise classes guess karna band karenge (aisi class hoti hi nahi).</div>
+
+  <h2 class="sec">🎓 Aakhri Baat</h2>
+  <div class="speak">"Aaj tumne seekha ki CSS likhe bina professional design kaise banta hai — classes jod ke. Ye 'shortcut' nahi hai, ye industry ka tareeka hai: jitna bada project, utna zyada Tailwind. Aur yaad rakho — Tailwind chalane ke liye CSS aani zaroori hai, aur tumne 25 din wo mehnat pehle hi kar li. Isliye tum isko samajh ke use kar rahe ho, andaze se nahi. Kal wahi classes tumhe React components ke andar milegi — wahan se story aur bhi interesting hoti hai. 🧱"</div>
+  <p>📌 <b>Aaj ka takeaway line (board pe likhi rehne do):</b> "Tailwind = wahi CSS, naye kapdon mein — classes compose karo, file nahi likho."</p>
+  <!-- ADVICE -->
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day27.html"><span class="dir">← PREV</span>Day 27: Hosting — GitHub Pages, Netlify, Vercel</a>
+    <a href="day29.html"><span class="dir">NEXT →</span>Day 29: React Introduction — Components, Props, State (Preview)</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d28-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

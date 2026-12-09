@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 25 — Stacks, Queues (STL) aur Linked List Introduction | PyHero C++</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=cpp">C++ Course</a>
+  <a class="link active" href="day25.html">Day 25</a>
+  <span class="spacer"></span>
+  <span class="pill">C++ • Day 25 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 25</div>
+    <h1>Stacks, Queues (STL) aur Linked List Introduction</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 25 min</span>
+      <span class="chip">🧑‍🎓 DSA Phase 1 — Beginner friendly</span>
+      <span class="chip">🎯 LIFO vs FIFO + pehli linked list</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Data structures kyun — array/vector ki limits</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Stack (LIFO) — STL <code>stack</code> demo</td><td>Live coding</td></tr>
+    <tr><td>25–40 min</td><td>Queue (FIFO) — STL <code>queue</code> demo</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>Practical: string reverse + balanced parentheses (stack)</td><td>Live coding</td></tr>
+    <tr><td>55–75 min</td><td>Linked List — Node, pointer chain, traversal</td><td>Board + Code</td></tr>
+    <tr><td>75–85 min</td><td>Array vs Linked List comparison</td><td>Discussion</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Hook — Array sab kuch kyun nahi kar sakta? 🤔</h3>
+    <div class="speak">"Array ek line hai jisme sab dikhta hai — koi bhi index maango, turant milega. Lekin socho: browser ka back button, undo, ya cricket mein out players ki list — in sab mein rule hai ki <b>sabse recent wala pehle niklega</b>. Array mein ye rule force karna awkward hai. Isliye special containers banaye gaye — stack aur queue — jinka poora design ek hi rule pe khada hai."</div>
+    <p>Point clear karo: data structure = <b>data + rules</b>. Rules hi uski taakat hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Stack — Bartan ka dher 🍽️ (LIFO)</h3>
+    <div class="speak">"Stack = bartan ka dher. Naya plate sabse upar rakhte ho, aur nikalne ke liye bhi <b>sabse upar wali</b> uthate ho. Last In, First Out — LIFO. Jo sabse aakhri mein aaya, wo sabse pehle jayega. Upar se hi push, upar se hi pop — beech ka plate beech mein hi dabba rahega."</div>
+    <p>Real examples jo class se sunwao: browser back button, Ctrl+Z undo, function calls (kal ka call stack!), cricket wicket falling stack. Yaad dilao: kal recursion ka call stack — wahi stack tha, bas memory ka.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Queue — Line at the ticket counter 🎫 (FIFO)</h3>
+    <div class="speak">"Queue = ticket counter ki line. Jo pehle aaya, wo pehle niklega — First In, First Out. Peeche se entry (<code>push</code>), aage se exit (<code>pop</code>). Line todne wala koi nahi ban sakta — ye hi queue ka rule hai."</div>
+    <p>Real examples: printer ki job queue, WhatsApp message delivery order, ticket booking, CPU task scheduling. <b>Contrast bolwao:</b> stack se aakhri aaya pehle gaya; queue se pehle aaya pehle gaya.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: STL ke do naye tools 🧰</h3>
+    <div class="speak">"C++ STL mein <code>stack</code> aur <code>queue</code> ready-made hain. Yaad rakho: <code>stack</code> mein <code>top()</code>, <code>queue</code> mein <code>front()</code> aur <code>back()</code>. Dono mein <code>push</code>, <code>pop</code>, <code>empty</code>, <code>size</code> same naam se hain. Aur ek warning: <code>pop()</code> kuch <b>return nahi karta</b> — value chahiye toh pehle <code>top()</code> ya <code>front()</code> lo, phir pop."</div>
+    <div class="warn">⚠️ <code>pop()</code> ka return value use karne ki koshish = compile error. Ye jaan boojh ke design hua hai — exception safety ke liye. Interview mein poocha jata hai!</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Linked List — Train ke bogie 🚂</h3>
+    <div class="speak">"Ab ek naya structure: linked list. Array ek bus hai — sab ek hi floor mein, seat number se koi bhi milega. Linked list ek <b>train</b> hai — har bogie (Node) mein do cheezein: <b>data</b> aur <b>agle bogie ka address</b> (pointer). Pehle bogie ko <code>head</code> kehte hain. Kisi bogie tak pahunchne ke liye head se shuru karke chain follow karni padegi — shortcut nahi hai."</div>
+    <p>Board pe banao: <code>[10 | •] -&gt; [20 | •] -&gt; [30 | NULL]</code>. NULL = "aage koi bogie nahi" — train ka engine brake.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Array vs Linked List — Aaj ka WOW moment 🤯</h3>
+    <div class="speak">"Ab sawal: beech mein naya element ghusana ho toh kaun jeetega? Array mein 10,000 elements ke beech ghusna — 5,000 elements shift karne padenge! Linked list mein sirf <b>do pointers badalna</b> — naya bogie chain mein phasao, bas. Lekin 5000th element seedha chahiye? Array O(1) mein dega, linked list ko poori walk karni padegi. Trade-off hai — koi sab ka champion nahi."</div>
+    <table>
+      <tr><th>Kaam</th><th>Array/Vector</th><th>Linked List</th></tr>
+      <tr><td>Index se access</td><td>O(1) 🏆</td><td>O(n)</td></tr>
+      <tr><td>Beech mein insert/delete</td><td>O(n) — shift</td><td>O(1) 🏆 (pointer badlo)</td></tr>
+      <tr><td>Memory</td><td>Contiguous block</td><td>Bikhra hua + extra pointer</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Stack se problem solve — Balanced parentheses 🧩</h3>
+    <div class="speak">"Ab stack ki power dekho: compiler jaise check karta hai ki brackets sahi jode gaye hain. Rule simple hai — kholne wala bracket aaye toh stack pe rakho; band hone wala aaye toh stack ke top se uthao aur match karo. End mein stack khali hona chahiye. Ye interview ka classic hai aur stack ke bina elegant solution nahi."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Stack:</b> A LIFO (Last In, First Out) data structure — insert and delete happen at the top only.</li>
+      <li><b>Queue:</b> A FIFO (First In, First Out) data structure — insert at the back, delete from the front.</li>
+      <li><b>Linked List:</b> A chain of nodes where each node stores data and a pointer to the next node.</li>
+      <li><b>Node:</b> One unit of a linked list containing data and a next pointer.</li>
+      <li><b>Head:</b> Pointer to the first node of a linked list.</li>
+      <li><b>NULL:</b> Special pointer value meaning "no next node" — end of the list.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Stack aur Queue — Operations Table</h3>
+    <table>
+      <tr><th>Operation</th><th>stack&lt;int&gt;</th><th>queue&lt;int&gt;</th></tr>
+      <tr><td>Daalna</td><td><code>s.push(x)</code> (top pe)</td><td><code>q.push(x)</code> (peeche)</td></tr>
+      <tr><td>Dekhna</td><td><code>s.top()</code></td><td><code>q.front()</code> / <code>q.back()</code></td></tr>
+      <tr><td>Nikalna</td><td><code>s.pop()</code> (top se)</td><td><code>q.pop()</code> (aage se)</td></tr>
+      <tr><td>Khali?</td><td><code>s.empty()</code></td><td><code>q.empty()</code></td></tr>
+      <tr><td>Ginti</td><td><code>s.size()</code></td><td><code>q.size()</code></td></tr>
+    </table>
+    <div class="tip">🍬 Header files yaad rakho: <code>#include &lt;stack&gt;</code> aur <code>#include &lt;queue&gt;</code>. Dono <code>std</code> namespace mein hain.</div>
+  </div>
+
+  <div class="card">
+    <h3>C. Linked List Diagram (board pe banao)</h3>
+    <pre class="src">head
+  |
+  v
+[10 | next] --&gt; [20 | next] --&gt; [30 | NULL]
+  Node              Node              Node
+
+Traversal: head se shuru, har node pe data print,
+next pe jao, jab NULL mile ruk jao.</pre>
+    <p><b>Struct code skeleton:</b></p>
+    <pre class="src">struct Node {
+    int data;       // ye bogie ka saman
+    Node* next;     // agle bogie ka address
+};</pre>
+    <div class="warn">⚠️ <code>new</code> se banaya node kabhi <code>delete</code> karna mat bhoolo — Day 16 ka memory leak concept yahan wapas aata hai.</div>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Stack basics (STL)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;stack&gt;
+using namespace std;
+
+int main() {
+    stack&lt;int&gt; s;
+
+    s.push(10);
+    s.push(20);
+    s.push(30);
+
+    cout &lt;&lt; "Top: " &lt;&lt; s.top() &lt;&lt; endl;
+    cout &lt;&lt; "Size: " &lt;&lt; s.size() &lt;&lt; endl;
+
+    s.pop();
+    cout &lt;&lt; "After pop, top: " &lt;&lt; s.top() &lt;&lt; endl;
+
+    cout &lt;&lt; "Emptying: ";
+    while (!s.empty()) {
+        cout &lt;&lt; s.top() &lt;&lt; " ";
+        s.pop();
+    }
+    cout &lt;&lt; endl;
+    cout &lt;&lt; "Empty now? " &lt;&lt; (s.empty() ? "Yes" : "No") &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Top: 30<br>Size: 3<br>After pop, top: 20<br>Emptying: 20 10<br>Empty now? Yes</div>
+    <p><b>Point out karo:</b> 10, 20, 30 daale — nikalte waqt 30, 20, 10. Order ulta. Yahi LIFO hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Queue basics (STL)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+int main() {
+    queue&lt;string&gt; q;
+
+    q.push("Amit");
+    q.push("Bhavna");
+    q.push("Chirag");
+
+    cout &lt;&lt; "Front: " &lt;&lt; q.front() &lt;&lt; endl;
+    cout &lt;&lt; "Back: " &lt;&lt; q.back() &lt;&lt; endl;
+    cout &lt;&lt; "Size: " &lt;&lt; q.size() &lt;&lt; endl;
+
+    cout &lt;&lt; "Serving order: ";
+    while (!q.empty()) {
+        cout &lt;&lt; q.front() &lt;&lt; " ";
+        q.pop();
+    }
+    cout &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Front: Amit<br>Back: Chirag<br>Size: 3<br>Serving order: Amit Bhavna Chirag</div>
+    <p><b>Point out karo:</b> Jis order mein aaye, usi order mein serve hue — FIFO. Stack se sirf exit ka darwaza alag hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Stack se string reverse 🔄</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string word = "PYHERO";
+    stack&lt;char&gt; st;
+
+    for (int i = 0; i &lt; (int)word.size(); i++) {
+        st.push(word[i]);
+    }
+
+    string reversed = "";
+    while (!st.empty()) {
+        reversed += st.top();
+        st.pop();
+    }
+
+    cout &lt;&lt; "Original: " &lt;&lt; word &lt;&lt; endl;
+    cout &lt;&lt; "Reversed: " &lt;&lt; reversed &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Original: PYHERO<br>Reversed: OREHYP</div>
+    <p><b>Explain karo:</b> Pehle aaya last mein nikla — isliye reverse ho gaya. Ye stack ka sabse natural use case hai. (Kal Day 26 ke Tic-Tac-Toe mein bhi stack jaisi thinking kaam aayegi.)</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Balanced parentheses checker 🧩</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+using namespace std;
+
+bool isBalanced(string expr) {
+    stack&lt;char&gt; s;
+    for (int i = 0; i &lt; (int)expr.size(); i++) {
+        char c = expr[i];
+        if (c == '(' || c == '[' || c == '{') {
+            s.push(c);
+        } else if (c == ')' || c == ']' || c == '}') {
+            if (s.empty()) return false;      // band aaya, kholne wala nahi
+            char top = s.top();
+            s.pop();
+            if ((c == ')' &amp;&amp; top != '(') ||
+                (c == ']' &amp;&amp; top != '[') ||
+                (c == '}' &amp;&amp; top != '{')) {
+                return false;                 // mismatch
+            }
+        }
+    }
+    return s.empty();                          // bacha hua opener = unbalanced
+}
+
+int main() {
+    cout &lt;&lt; "(a+b)*(c-d)   : " &lt;&lt; (isBalanced("(a+b)*(c-d)") ? "Balanced" : "Not balanced") &lt;&lt; endl;
+    cout &lt;&lt; "((a+b)        : " &lt;&lt; (isBalanced("((a+b)") ? "Balanced" : "Not balanced") &lt;&lt; endl;
+    cout &lt;&lt; "([a]+{b})     : " &lt;&lt; (isBalanced("([a]+{b})") ? "Balanced" : "Not balanced") &lt;&lt; endl;
+    cout &lt;&lt; "(a]+b)        : " &lt;&lt; (isBalanced("(a]+b)") ? "Balanced" : "Not balanced") &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">(a+b)*(c-d)   : Balanced<br>((a+b)        : Not balanced<br>([a]+{b})     : Balanced<br>(a]+b)        : Not balanced</div>
+    <div class="speak">"Teen cases dekho: extra closer, extra opener, aur galat match. Stack teeno pakad leta hai. Ye interview ka top-5 question hai — aaj likh lo, kal yaad rahega."</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Linked List: build, traverse, cleanup 🚂</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+struct Node {
+    int data;
+    Node* next;
+};
+
+int main() {
+    // Teen nodes banao (train ke bogie)
+    Node* head = new Node{10, nullptr};
+    head-&gt;next = new Node{20, nullptr};
+    head-&gt;next-&gt;next = new Node{30, nullptr};
+
+    // Traversal: head se shuru, NULL tak
+    Node* cur = head;
+    while (cur != nullptr) {
+        cout &lt;&lt; cur-&gt;data;
+        if (cur-&gt;next != nullptr) cout &lt;&lt; " -&gt; ";
+        cur = cur-&gt;next;
+    }
+    cout &lt;&lt; " -&gt; NULL" &lt;&lt; endl;
+
+    // Cleanup: har node delete (Day 16 ka lesson)
+    cur = head;
+    while (cur != nullptr) {
+        Node* nxt = cur-&gt;next;
+        delete cur;
+        cur = nxt;
+    }
+    cout &lt;&lt; "All nodes deleted" &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">10 -&gt; 20 -&gt; 30 -&gt; NULL<br>All nodes deleted</div>
+    <p><b>Point out karo:</b> <code>cur-&gt;data</code> matlab "cur pointer jis node pe hai, uska data". Cleanup mein pehle next address yaad rakha, phir delete — warna agla address kho jata.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Stack aur queue mein exit kahan se hota hai?</td><td>Stack — top se (LIFO); queue — front se (FIFO)</td></tr>
+      <tr><td>2</td><td><code>pop()</code> value return kyun nahi karta?</td><td>Design choice (exception safety) — value pehle <code>top()</code>/<code>front()</code> se lo, phir pop</td></tr>
+      <tr><td>3</td><td>Node ke andar kya-kya hota hai?</td><td>Data + agle node ka address (pointer)</td></tr>
+      <tr><td>4</td><td>Linked list ka aakhri node kaise pata chalta hai?</td><td>Uska <code>next</code> pointer <code>nullptr</code> hota hai</td></tr>
+      <tr><td>5</td><td>Beech mein insert — array vs linked list?</td><td>Array O(n) (shifting), linked list O(1) (sirf pointers badlo)</td></tr>
+      <tr><td>6</td><td>Kal recursion ka call stack kaunsa structure tha?</td><td>Stack hi — LIFO, isi liye sabse gehri call sabse pehle complete hoti hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:55%">Code</th><th>Answer</th></tr>
+      <tr><td>push 1,2,3 then pop,pop → top?</td><td>1 (30... style: 3 aur 2 nikle, 1 bacha)</td></tr>
+      <tr><td>queue: push A,B,C; pop twice → front?</td><td>C (A, B serve ho gaye)</td></tr>
+      <tr><td>Stack se "abc" push karke pop karte jao</td><td>c b a (reverse)</td></tr>
+      <tr><td><code>isBalanced("()()")</code></td><td>Balanced</td></tr>
+      <tr><td><code>isBalanced("())")</code></td><td>Not balanced (extra closer)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Bug</h3>
+    <table>
+      <tr><th style="width:50%">Code</th><th>Bug / Fix</th></tr>
+      <tr><td><code>int x = s.pop();</code></td><td>pop() void return karta hai — <code>int x = s.top(); s.pop();</code></td></tr>
+      <tr><td>Khali stack pe <code>s.top()</code></td><td>Undefined behavior — pehle <code>if (!s.empty())</code> check karo</td></tr>
+      <tr><td>Linked list traversal mein <code>while (cur-&gt;next != NULL)</code></td><td>Aakhri node print nahi hoga — <code>while (cur != NULL)</code> use karo</td></tr>
+      <tr><td><code>delete cur;</code> ke turant baad <code>cur = cur-&gt;next;</code></td><td>Deleted memory ka access — pehle next save karo, phir delete</td></tr>
+      <tr><td>Queue use kiya bina <code>#include &lt;queue&gt;</code></td><td>Compile error — header add karo</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 25 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is LIFO and FIFO?</td><td>LIFO: Last In, First Out (stack). FIFO: First In, First Out (queue).</td></tr>
+      <tr><td>2</td><td>Which functions access a stack's top and a queue's front?</td><td><code>top()</code> for stack; <code>front()</code> (and <code>back()</code>) for queue.</td></tr>
+      <tr><td>3</td><td>What does a linked list node contain?</td><td>Data and a pointer to the next node.</td></tr>
+      <tr><td>4</td><td>Why is mid-insertion faster in a linked list?</td><td>Only two pointers change; no elements are shifted. O(1) vs O(n).</td></tr>
+      <tr><td>5</td><td>Which structure does the function call stack use?</td><td>Stack — LIFO order.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Question — Solution (queue se printing jobs)</h3>
+    <pre class="src">// Q: 4 printing jobs queue mein daalo, FIFO order mein process karo,
+// har job ke saath remaining size print karo
+#include &lt;iostream&gt;
+#include &lt;queue&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    queue&lt;string&gt; jobs;
+    jobs.push("Report.pdf");
+    jobs.push("Photo.png");
+    jobs.push("Notes.docx");
+    jobs.push("Slide.pptx");
+
+    while (!jobs.empty()) {
+        cout &lt;&lt; "Printing " &lt;&lt; jobs.front()
+             &lt;&lt; " (remaining after this: " &lt;&lt; jobs.size() - 1 &lt;&lt; ")" &lt;&lt; endl;
+        jobs.pop();
+    }
+    return 0;
+}
+// Output: Printing Report.pdf (remaining after this: 3)
+//         Printing Photo.png (remaining after this: 2)
+//         Printing Notes.docx (remaining after this: 1)
+//         Printing Slide.pptx (remaining after this: 0)</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Stack use karke kisi bhi number ke <b>digits reverse</b> karke print karo — input 4723 → output 3274. (Hint: har digit % 10 se stack pe push karo.)</li>
+      <li>Queue se ek <b>simple ATM line simulation</b> likho — 5 naam push karo, ek-ek karke "Serving X" print karte jao jab tak queue khali na ho.</li>
+      <li>Extended parentheses checker likho jo <code>( )</code>, <code>[ ]</code>, aur <code>{ }</code> teeno handle kare — teen test strings khud banao aur expected output likho.</li>
+      <li>Linked list haath se banao 5 nodes ka (values 1–5), traverse karke print karo, aur <b>end mein ek naya node add karne</b> ka code likho (traverse karke last node dhundo, uska next naya node set karo).</li>
+      <li><b>Bonus:</b> Linked list ko <b>reverse print</b> karwao — recursion use kar kar (Day 24 ka printUp trick yaad karo) YA stack push karke. Dono tarike try karna toh extra credit.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solution Reference (Q1 — digits reverse via stack)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;stack&gt;
+using namespace std;
+
+int main() {
+    int num = 4723;
+    stack&lt;int&gt; s;
+
+    while (num &gt; 0) {
+        s.push(num % 10);
+        num = num / 10;
+    }
+
+    while (!s.empty()) {
+        cout &lt;&lt; s.top();
+        s.pop();
+    }
+    cout &lt;&lt; endl;
+    return 0;
+}
+// Output: 3274
+// (pehli digit sabse neeche dabti hai, aakhri digit sabse pehle nikalti hai)</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>LIFO vs FIFO apne words mein samjhaya (bartan vs line)</span></label>
+    <label><input type="checkbox" data-id="c2"><span>STL stack demo chalaya — push/pop/top/empty sab try kiye</span></label>
+    <label><input type="checkbox" data-id="c3"><span>STL queue demo chalaya — front/back/pop order dekha</span></label>
+    <label><input type="checkbox" data-id="c4"><span>String reverse aur balanced parentheses dono stack programs likhe</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Linked list banayi, traverse ki aur delete kiya (cleanup ke saath)</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Array vs linked list comparison table notebook mein likhi</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Stack/queue ko <b>physical acting</b> se sikhao — students se line banwao (queue) aur books ka dher banao (stack). 5 minute ka acting poore chapter ko 5 hafte tak yaad rakhwata hai.</div>
+  <div class="tip"><b>2.</b> <code>pop()</code> ka void return sabse zyada confuse karta hai — compile error karwa ke dikhao, phir top-then-pop pattern likhwao.</div>
+  <div class="tip"><b>3.</b> Linked list mein pehla hi drawing board pe karo — pointer arrows bina diagram ke samajhna namumkin hai. Har student apni notebook pe diagram banaye.</div>
+  <div class="tip"><b>4.</b> Delete-then-dereference wala bug linked list ka classic hai — "pehle address yaad karo, phir ghar todo" wali line yaad dilao.</div>
+  <div class="tip"><b>5.</b> Kal Day 26 se projects shuru — aaj ke stack/queue concepts Tic-Tac-Toe ke game logic mein aayenge, ye connection abhi bata do.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day24.html"><span class="dir">← PREV</span>Day 24: Recursion — Call Stack, Classic Problems</a>
+    <a href="day26.html"><span class="dir">NEXT →</span>Day 26: Project: Tic-Tac-Toe (OOP Design)</a>
+  </div>
+
+  <footer>🚀 PyHero • Day 25 of 30 • Kal pehla project — Tic-Tac-Toe banane chalein 🎮</footer>
+</div>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-cpp-d25-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

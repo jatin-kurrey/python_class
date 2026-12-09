@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 9 — Flexbox Complete Guide | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day9.html">Day 9</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 9 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 9</div>
+    <h1>Flexbox Complete Guide 🧲</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20–35 min</span>
+      <span class="chip">🧑‍🎓 Intermediate (CSS basics zaroori)</span>
+      <span class="chip">🎯 Ek line mein items arrange karna — center bhi</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Problem: float/position se layout kyu mushkil tha</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>flex container + flex items + main/cross axis</td><td>Board + Demo</td></tr>
+    <tr><td>25–45 min</td><td>justify-content — saare 5 values</td><td>Live coding</td></tr>
+    <tr><td>45–60 min</td><td>align-items + perfect centering trick</td><td>Live coding</td></tr>
+    <tr><td>60–75 min</td><td>flex-direction, flex-wrap, gap, flex-grow</td><td>Live coding</td></tr>
+    <tr><td>75–85 min</td><td>Mini navbar banao + Test</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Problem pehle samjho 🤔</h3>
+    <div class="speak">"Ab tak humne elements ko sirf upar-neeche rakha hai. Lekin real websites mein cheezein <b>ek line mein side by side</b> chahiye — navbar ke links, product cards, buttons. Purane zamane mein ye float aur hacks se hota tha — code bhi ganda, behavior bhi ajeeb. 2009 mein CSS ko ek superpower mili: <b>Flexbox</b>. Ek line mein likho aur items khud arrange ho jaate hain."</div>
+    <p>Ek chhota magic pehle dikhao: teen boxes + <code>display: flex</code> — teeno side by side ho jaate hain, ek property se. Wow moment aaj ka yahi hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Container aur Items — Teacher aur class 👩‍🏫</h3>
+    <div class="speak">"Flexbox mein 2 kirdaar hain. Jo box apne bachchon ko arrange karta hai — wo <b>flex container</b> hai (display: flex wala). Jo boxes arrange hote hain — wo <b>flex items</b> hain. Important: properties container pe lagti hain, lekin asar items pe dikhta hai. Jaise teacher seating plan banati hai, bachche wahan baith jaate hain."</div>
+    <pre class="src">.container {
+  display: flex;
+}</pre>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Do axes — Train ke along aur across 🚆</h3>
+    <div class="speak">"Flexbox mein 2 directions hain. <b>Main axis</b> — train jis rail pe chal rahi hai, items isi direction mein line hote hain. <b>Cross axis</b> — us rail ke <b>across</b>, matlab upar-neeche. Default mein main axis left→right hoti hai. Ab yaad rakho: <code>justify-content</code> main axis ka boss hai, <code>align-items</code> cross axis ka boss. Ye ek line poore flexbox ki chaabi hai."</div>
+    <div class="warn">⚠️ <code>flex-direction: column</code> lagate hi axes <b>swap</b> ho jaate hain — main axis ab neeche ki taraf. Isliye column mein justify-content vertical kaam karta hai. Ye students ko confuse karta hai — ek demo mein zaroor dikhao.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: justify-content — Line mein kaise bikhrein? 🧍🧍🧍</h3>
+    <div class="speak">"Socho school assembly mein students ek line mein hain aur aap bolte ho: 'sab <b>shuru</b> mein jao' (flex-start), 'sab <b>aakhir</b> mein jao' (flex-end), 'beech mein jao' (center), 'beech mein raho, pehle-aakhri ke <b>kinare chhoo lo</b>' (space-between), ya 'har kisi ke <b>around barabar gap</b>' (space-around)."</div>
+    <ul>
+      <li><code>flex-start</code> — sab left (default)</li>
+      <li><code>flex-end</code> — sab right</li>
+      <li><code>center</code> — sab beech mein</li>
+      <li><code>space-between</code> — pehla-aakhri kinare pe, beech mein barabar gap</li>
+      <li><code>space-around</code> — har item ke around gap (kinaron pe aadha gap)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: align-items aur perfect centering 🎯</h3>
+    <div class="speak">"align-items cross axis ka boss — items line ke <b>upar, neeche, ya beech</b> kaise hon. Ab sabse famous trick jo har interview mein poochi jaati hai — <b>box ke beech mein cheez kaise rakhein?</b> Dono bosses ko center bol do. Done. Purane dinon mein ye 10 lines lagti thi."</div>
+    <pre class="src">.container {
+  display: flex;
+  justify-content: center;  /* main axis pe center */
+  align-items: center;      /* cross axis pe center */
+}</pre>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: wrap aur gap — Jab jagah kam ho 📏</h3>
+    <div class="speak">"By default flex items <b>squeeze hoke ek hi line</b> mein rehne ki koshish karte hain — jaise bus mein sab thoste hain. <code>flex-wrap: wrap</code> bolo toh jagah na ho toh <b>nayi line</b> ban jaati hai. Aur gaps ke liye margin-margin mat khelo — <code>gap</code> property ek line mein sab items ke beech doori set kar deti hai."</div>
+    <div class="tip">🍬 <code>flex: 1</code> kisi item ko bolta hai "bacha hua khali space kha lo" — isse ek sidebar + content layout 3 lines mein ban jaata hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Item ka personal override — align-self 🙋</h3>
+    <div class="speak">"Container ke rules sab pe lagte hain — lekin koi ek student bolta hai 'main alag baithunga'. Us item pe <code>align-self</code> lagao — wo <b>cross axis pe apna alag position</b> le lega, baaki sab container ka rule follow karenge. Jaise class ka rule sab ke liye same, par monitor ko ek special seat."</div>
+    <pre class="src">.container { display: flex; align-items: flex-start; }
+.special   { align-self: center; }  /* sirf ye beech mein */</pre>
+    <p>Isi family mein <code>order</code> bhi hai — items ki display order badal deta hai bina HTML chhede. Aaj naam bata do, detail Day 15 (DOM) ke baad.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Flexbox Properties Cheat Sheet</h3>
+    <table>
+      <tr><th>Property</th><th>Kahan lagti hai</th><th>Values</th><th>Kya karti hai</th></tr>
+      <tr><td><code>display</code></td><td>Container</td><td><code>flex</code></td><td>Flex layout on karta hai</td></tr>
+      <tr><td><code>flex-direction</code></td><td>Container</td><td><code>row</code>, <code>column</code></td><td>Main axis ki direction</td></tr>
+      <tr><td><code>justify-content</code></td><td>Container</td><td><code>flex-start / center / flex-end / space-between / space-around</code></td><td>Main axis pe arrangement</td></tr>
+      <tr><td><code>align-items</code></td><td>Container</td><td><code>stretch / flex-start / center / flex-end</code></td><td>Cross axis pe arrangement</td></tr>
+      <tr><td><code>flex-wrap</code></td><td>Container</td><td><code>nowrap / wrap</code></td><td>Jagah kam ho toh nayi line</td></tr>
+      <tr><td><code>gap</code></td><td>Container</td><td><code>10px</code>, <code>1rem</code></td><td>Items ke beech fixed doori</td></tr>
+      <tr><td><code>flex: 1</code></td><td>Item</td><td>number</td><td>Bacha hua space kha jaata hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>B. Perfect Centering Formula + Axis Diagram</h3>
+    <p>Board pe ek rectangle banao — uske andar arrow right (main axis) aur arrow neeche (cross axis). Likhwao:</p>
+    <ol>
+      <li><b>Main axis</b> = jis direction mein items line hote hain (default: left → right)</li>
+      <li><b>Cross axis</b> = uske perpendicular (default: top → bottom)</li>
+      <li><b>justify-content</b> → main axis · <b>align-items</b> → cross axis</li>
+      <li>Perfect center = <code>justify-content: center; align-items: center;</code></li>
+    </ol>
+    <p>Golden line likhwao: <b>"Flexbox ek dimension ka layout hai — ek waqt mein ek line."</b> (Do dimensions — Day 10 Grid.)</p>
+  </div>
+
+  <div class="card">
+    <h3>C. Flex Item Properties (items pe lagti hain)</h3>
+    <table>
+      <tr><th>Property</th><th>Example</th><th>Kya karti hai</th></tr>
+      <tr><td><code>flex: 1</code></td><td>content column pe</td><td>Bacha hua saara space kha leta hai</td></tr>
+      <tr><td><code>flex: 0 0 200px</code></td><td>sidebar pe</td><td>Fix 200px — na sikudta, na badhta</td></tr>
+      <tr><td><code>align-self</code></td><td><code>center</code></td><td>Ek item ka personal cross-axis override</td></tr>
+      <tr><td><code>order</code></td><td><code>-1</code></td><td>Display order badalta hai (default 0)</td></tr>
+    </table>
+    <p><b>Sidebar + content formula (board pe likhwao):</b> <code>.layout { display: flex; } .sidebar { width: 200px; } .content { flex: 1; }</code> — teen lines, poora layout.</p>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Har demo mein 3 chhote colored boxes use karo — farak turant dikhta hai.</p>
+
+  <div class="card"><h3>Demo 1 – display: flex ka magic</h3>
+    <pre class="src">&lt;div class="row"&gt;
+  &lt;div class="box"&gt;1&lt;/div&gt;
+  &lt;div class="box"&gt;2&lt;/div&gt;
+  &lt;div class="box"&gt;3&lt;/div&gt;
+&lt;/div&gt;
+
+.row {
+  display: flex;
+  gap: 10px;
+}
+.box {
+  background-color: steelblue;
+  color: white;
+  padding: 20px;
+}</pre>
+    <div class="out">Teen boxes jo pehle <b>upar-neeche</b> the, ab <b>ek line mein side by side</b> hain, beech mein 10px gap. Sirf ek property (<code>display: flex</code>) se. Ye pehla wow moment hai — ruk ke sabko confirm karwao.</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – justify-content ke 5 avatars</h3>
+    <pre class="src">.row { display: flex; }
+
+.row.start   { justify-content: flex-start; }
+.row.end     { justify-content: flex-end; }
+.row.center  { justify-content: center; }
+.row.between { justify-content: space-between; }
+.row.around  { justify-content: space-around; }</pre>
+    <div class="out">Paanch rows, har ek mein wahi 3 boxes lekin alag position: start mein <b>sab left</b>, end mein <b>sab right</b>, center mein <b>bheed beech</b>, between mein <b>pehla left kinare, aakhri right kinare, gap barabar</b>, around mein <b>har box ke around gap</b> (kinaron pe aadha). Isko ek ek karke class ke saamne toggle karo.</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Perfect centering (interview classic) 🎯</h3>
+    <pre class="src">.stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 300px;
+  background-color: #eee;
+}
+.badge {
+  background-color: crimson;
+  color: white;
+  padding: 20px 40px;
+}</pre>
+    <div class="out">Crimson badge 300px lambe gray stage ke <b>bilkul beech</b> mein — na upar-neeche, na left-right. <code>height: 300px</code> container ki zaroori hai warna cross axis pe center dikhne ko jagah hi nahi milegi — ye bhi bata do.</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – flex-direction: column (axes swap)</h3>
+    <pre class="src">.stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;  /* ab VERTICAL center */
+  align-items: center;      /* ab HORIZONTAL center */
+  height: 250px;
+  gap: 8px;
+}</pre>
+    <div class="out">Boxes ab <b>upar-neeche</b> line mein hain. Aur notice karo — <code>justify-content</code> ab <b>vertical</b> center karta hai, <code>align-items</code> horizontal. Direction badla, bosses swap ho gaye. Students se pehle guess karwao, phir dikhao.</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Navbar + flex: 1 (mini project)</h3>
+    <pre class="src">&lt;nav class="nav"&gt;
+  &lt;div class="brand"&gt;PyHero&lt;/div&gt;
+  &lt;a href="#"&gt;Home&lt;/a&gt;
+  &lt;a href="#"&gt;Courses&lt;/a&gt;
+  &lt;a href="#"&gt;Contact&lt;/a&gt;
+&lt;/nav&gt;
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background-color: #111;
+  padding: 14px 20px;
+}
+.brand {
+  color: white;
+  font-weight: bold;
+  margin-right: auto;   /* links ko right dhakel deta hai */
+}
+.nav a {
+  color: #ccc;
+  text-decoration: none;
+}</pre>
+    <div class="out">Ek dark navbar: <b>brand left</b>, teen links <b>right side</b>, sab <b>vertically centered</b>. <code>margin-right: auto</code> brand ke baad ka saara khali space kha leta hai — links right chale jaate hain. Ye pattern har professional website pe hai.</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Flex container aur flex item kya hain?</td><td>Container wo parent hai jispe <code>display: flex</code> laga; uske direct bachche flex items hain</td></tr>
+      <tr><td>2</td><td>justify-content aur align-items ka farak?</td><td>justify-content main axis ka boss, align-items cross axis ka boss</td></tr>
+      <tr><td>3</td><td>flex-direction: column mein justify-content kya karta hai?</td><td>Vertical alignment — kyunki main axis ab top→bottom ho gayi</td></tr>
+      <tr><td>4</td><td>space-between aur space-around mein farak?</td><td>between mein pehle/aakhri item kinaron pe chipke hain; around mein har item ke around gap, kinaron pe aadha</td></tr>
+      <tr><td>5</td><td>Items ek line mein fit na hon toh?</td><td><code>flex-wrap: wrap</code> — nayi line ban jaati hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:50%">Code</th><th>Answer</th></tr>
+      <tr><td><code>display:flex; justify-content:flex-end;</code></td><td>Saare items <b>right side</b> mein</td></tr>
+      <tr><td><code>display:flex; align-items:center;</code> (row)</td><td>Items <b>vertically centered</b>, horizontally left se line</td></tr>
+      <tr><td>Do items mein se ek pe <code>flex: 1</code></td><td>Wo item <b>bacha hua saara space</b> kha lega, dusra apna content jitna</td></tr>
+      <tr><td><code>gap: 20px</code> + 4 items</td><td>Items ke beech <b>3 gaps × 20px</b> — kinaron pe gap nahi</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code / Situation</th><th>Error / Fix</th></tr>
+      <tr><td><code>.box { display: flex; }</code> boxes phir bhi upar-neeche</td><td>Property <b>parent</b> pe lagti hai, boxes pe nahi — unka common container flex banao</td></tr>
+      <tr><td><code>justify-content: center;</code> — vertical center nahi hua</td><td>Row mein justify-content horizontal kaam karta hai — vertical ke liye <code>align-items: center;</code> (ya column + justify)</td></tr>
+      <tr><td><code>align-items: center;</code> — kuch nahi hua</td><td>Container ki <b>height</b> auto hai — fixed height do (jaise <code>height: 300px</code>), warna center dikhne ko jagah nahi</td></tr>
+      <tr><td>Har item ke around gap chahiye, <code>gap</code> se kinare pe bhi gap aa gaya</td><td>gap kinaron pe gap nahi deta — kinare chahiye toh <code>space-around</code> ya container padding use karo</td></tr>
+      <tr><td><code>flex: 1</code> items ko diya, par width badal nahi rahi</td><td>Item pe fixed <code>width</code> set hai — usse hatao, <code>flex-basis</code> ko kaam karne do</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 9 (5 min, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Test Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:38%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>Flexbox on karne ki property likho.</td><td>Parent pe <code>display: flex;</code></td></tr>
+      <tr><td>2</td><td>Main axis aur cross axis define karo.</td><td>Main axis wo direction hai jisme items line hote hain (default left→right); cross axis uske perpendicular (top→bottom).</td></tr>
+      <tr><td>3</td><td>Box ke beech mein item center karne ka code likho.</td><td><code>display: flex; justify-content: center; align-items: center;</code></td></tr>
+      <tr><td>4</td><td>space-between kya karta hai?</td><td>Pehla item start kinare pe, aakhri end kinare pe, baaki ke beech barabar gap.</td></tr>
+      <tr><td>5</td><td>Items ke beech 16px gap ka clean tareeka?</td><td>Container pe <code>gap: 16px;</code></td></tr>
+    </table>
+    <p><b>Total: 10 marks</b> (Q1=1, Q2=3, Q3=3, Q4=2, Q5=1)</p>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek navbar banao: logo left, 4 links right, sab vertically centered — <code>margin-right: auto</code> use karo.</li>
+      <li>3 <b>pricing cards</b> ek line mein banao <code>space-between</code> se, har card mein padding, border aur heading ho.</li>
+      <li>Ek 300px height wale banner ke beech mein heading + paragraph center karo (dono ek column stack mein).</li>
+      <li><code>flex-wrap: wrap</code> lagake 6 chhote cards ki gallery banao — browser window chhota karke dekho ki nayi line banti hai.</li>
+      <li><b>Bonus:</b> Sidebar + content layout banao — sidebar <code>width: 200px</code>, content <code>flex: 1</code>, dono ek flex row mein, poori screen height ke.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">/* 1. Navbar — brand left, links right */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 24px;
+  background-color: #111;
+}
+.brand { color: white; font-weight: bold; margin-right: auto; }
+.nav a { color: #ccc; text-decoration: none; }
+
+/* 2. Pricing cards — space-between */
+.pricing {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.plan {
+  flex: 1;              /* teeno barabar */
+  padding: 24px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  text-align: center;
+}
+
+/* 3. Banner — perfect centering, column stack */
+.banner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  height: 300px;
+  text-align: center;
+}
+
+/* 4. Wrapping gallery */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.thumb { width: 150px; padding: 12px; background-color: #eee; }
+
+/* Bonus: sidebar + content, full height */
+.layout { display: flex; min-height: 100vh; }
+.sidebar { width: 200px; background-color: #222; color: white; }
+.content { flex: 1; padding: 20px; }</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>display: flex se boxes ko line mein laya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>justify-content ki 5 values khud try ki</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Perfect centering trick se badge center kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>flex-direction: column ka axis swap samjha</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Navbar banaya jisme brand left, links right</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student test 10 mein se 7+ score kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> "Main axis vs cross axis" ko haath se dikhao — left haath main axis, right haath cross axis. Physical gesture se ye concept 5 second mein samajh aata hai.</div>
+  <div class="tip"><b>2.</b> justify-content ki har value ek alag div mein saath mein dikhao — comparison table jaisa visual students ka favorite ban jaata hai, screenshot leke rakhte hain.</div>
+  <div class="tip"><b>3.</b> Perfect centering ko "interview question" bol ke teach karo — students ko exam-value wali cheez yaad rehti hai, aur ye sach mein poocha jaata hai.</div>
+  <div class="tip"><b>4.</b> Agar time bache toh DevTools ka Flexbox debug panel dikhao — container pe inspect karte hi browser khud axes dikha deta hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day8.html"><span class="dir">← PREV</span>Day 8: Typography, Google Fonts aur Units</a>
+    <a href="day10.html"><span class="dir">NEXT →</span>Day 10: CSS Grid + Responsive Design + Project</a>
+  </div>
+
+  <footer>🧲 PyHero Web Dev • Day 10 of 30 • Phase 2 ka last day — Grid + Landing Page project, notes ready rakho 🏁</footer>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d9-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

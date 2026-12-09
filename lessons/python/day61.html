@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 61 — Threading — Threads, Locks, Race Conditions | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day61.html">Day 61</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 61 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 61</div>
+    <h1>Threading — Threads, Locks, Race Conditions</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20–30 min</span>
+      <span class="chip">🧠 Advanced (Phase 12)</span>
+      <span class="chip">🎯 Threads chalana + race condition pakadna + lock lagana</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Ek waqt pe ek kaam — wait wali problem</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Thread kya hai — <code>threading.Thread</code>, <code>start()</code>, <code>join()</code></td><td>Live coding</td></tr>
+    <tr><td>25–35 min</td><td>Multiple threads + <code>args</code> pass karna</td><td>Live coding</td></tr>
+    <tr><td>35–45 min</td><td>Shared data — pehli warning (board pe)</td><td>Board</td></tr>
+    <tr><td>45–60 min</td><td>Race Condition — live demo (balance galti se)</td><td>Live demo</td></tr>
+    <tr><td>60–75 min</td><td><code>Lock</code> — race condition ka ilaaj</td><td>Live coding</td></tr>
+    <tr><td>75–85 min</td><td><code>ThreadPoolExecutor</code> — professional tareeka</td><td>Live coding</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Test + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Problem samjho pehle — ek waqt pe ek kaam 😴</h3>
+    <div class="speak">"Socho tum ek chai ki dukaan pe ho jahan ek hi banda kaam karta hai. Wo order leta hai, chai banata hai, paise leta hai, phir agla order. Jab tak chai ban rahi hai, agla customer wait kar raha hai. Ab agar ek aur banda chai banane lage, toh customers jaldi se jaldi mil jayenge. Programming mein bhi yahi problem hoti hai — jab tak ek kaam <b>wait</b> kar raha hai (network response, file read), baaki program ruka hua hai. Iska solution hai <b>concurrency</b> — ek hi waqt pe kai kaam 'chalte hue' dikhne."</div>
+    <p>Ek chhota demo dikhao jo feeling de:</p>
+    <pre class="src">import time
+
+print("Kaam 1 shuru")
+time.sleep(3)            # 3 second wait — jaise network call
+print("Kaam 1 khatam")
+print("Kaam 2 shuru")
+time.sleep(3)
+print("Kaam 2 khatam")
+# Total: 6 seconds — jabki dono kaam sirf WAIT kar rahe the!</pre>
+    <p>👉 Do independent waits ko ek saath karna possible hona chahiye. Yahi aaj ka topic hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Thread kya hota hai? 🧵</h3>
+    <div class="speak">"Thread socho ek <b>chhota worker</b> jo tumhari factory (program) ke andar kaam karta hai. Program = factory ki building, thread = building ke andar ka ek worker. By default ek hi worker hota hai (main thread). <code>threading</code> module se tum extra workers hire kar sakte ho — sab <b>same memory</b> share karte hain, same variables dikhte hain."</div>
+    <p>Teen cheezein yaad rakhwao:</p>
+    <ul>
+      <li><code>Thread(target=func, args=(...))</code> — worker hire karo, ye kaam do</li>
+      <li><code>start()</code> — worker ko kaam pe laga do (ye call karna <b>zaroori</b> hai)</li>
+      <li><code>join()</code> — main thread bolo: "tumhara kaam khatam hone tak main wait karunga"</li>
+    </ul>
+    <div class="warn">⚠️ <code>run()</code> call karna vs <code>start()</code> call karna — common mistake! <code>t.run()</code> thread nahi banata, wo normal function call hai — main thread mein hi chalega. Hamesha <code>start()</code>.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Chai banane wali analogy — 2 burners 🔥</h3>
+    <div class="speak">"Ek burner pe agar do kaam karna hain — pehle paani ubalo (2 min), phir sabzi bhuno (2 min) — total 4 minute. Lekin agar <b>do burners</b> hain, toh dono ek saath chal sakte hain — total 2 minute. Thread = dusra burner. Lekin dhyan do: burner alag hai, lekin <b>gas cylinder ek hi hai</b>! Do log ek hi cylinder ki knob ek saath ghumayenge toh gadbad ho sakti hai. Gas cylinder = shared memory. Aur yahi se race condition aati hai — isko thodi der baad dekhenge."</div>
+    <p>Ye analogy poore lesson mein wapas aayegi — Lock = cylinder pe taala, jo ek waqt pe ek hi bande ko knob chhoone deta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Shared data — sab workers ek hi dabbe mein haath daalte hain 📦</h3>
+    <div class="speak">"Threads ki sabse badi power aur sabse badi dikkat — dono — ek hi cheez hai: <b>shared memory</b>. Do processes alag-alag ghar jaise hain, doosre ke ghar ka saman nahi chhoo sakte. Threads ek hi kamre mein hain — sab ki sab ki cheezein dikhti hain. Fast toh hai, lekin do log ek hi copy pe ek saath likhenge toh copy kharab ho jayegi."</div>
+    <p>Board pe ye line likhwao: <b>"Threads share memory. Shared memory + simultaneous write = disaster."</b></p>
+    <p><b>Poochne wala question:</b> Global variable ko thread ke andar badalna kyu risky hai?<br>
+    <b style="color:var(--green)">Answer:</b> Kyunki ek variable ko badalne mein asal mein 3 steps hote hain — read karo, calculate karo, wapas likho. Beech mein doosra thread bhi wahi 3 steps chala sakta hai, aur kisi ka update kho jayega.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Race Condition — WOW moment 🤯 (live dikhao)</h3>
+    <p>Ye pehle se mat batao — demo chalao, phir poocho:</p>
+    <pre class="src">balance = 1000          # bank account
+
+def withdraw(name, amount):
+    global balance
+    for _ in range(amount):
+        temp = balance          # Step 1: balance PADHA
+        time.sleep(0.000001)    # yahin thread switch ho sakta hai!
+        balance = temp - 1      # Step 2: GHATA kar wapas likha</pre>
+    <p>Do threads, har ek 500 rupee nikalta hai. Expected: <b>0</b>. Actual: <b>~500</b> 😱</p>
+    <div class="speak">"Kya hua? Dono ne ek saath <b>same purana balance padha</b> — dono ne usi se 1 ghata kar likh diya. Ek withdrawal aise <b>gayaab</b> ho gaya. Jaise do log ek hi counter pe ek saath paise rakh rahe hain aur ek ki padi hui patti kisi ko dikh hi nahi rahi. Isi ko <b>race condition</b> kehte hain — do threads 'race' mein hain ki pehle kaun likhega."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Lock — cylinder pe taala 🔒</h3>
+    <div class="speak">"Solution simple hai: critical section — wo code jahan shared data badal rahe ho — ke aage ek <b>taala</b> laga do. <code>with lock:</code> ka matlab: 'ye hissa mera hai, jab tak main khatam na karoon koi doosra thread andar nahi ghus sakta.' Jaise bathroom ka lock — andar wala khatam kare tab tak bahar wala wait kare. Thoda slow hota hai, lekin data <b>correct</b> rehta hai."</div>
+    <div class="tip">🍬 <b>Golden rule board pe likho:</b> Lock sirf <b>minimum code</b> pe lagao — poore function pe nahi. Zyada lock = zyada waiting = threading ka fayda khatam.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: ThreadPoolExecutor — professional tareeka 🏭</h3>
+    <div class="speak">"Thread khud banana, start karna, join karna — sab manual kaam hai. Real projects mein hum <code>ThreadPoolExecutor</code> use karte hain — ye ek <b>worker pool</b> hai. Socho courier company: aap har parcel ke liye naya banda hire nahi karte — 5 fixed bandon ki team hoti hai, parcels unmein bat jaate hain. <code>max_workers=5</code> matlab 5 fixed threads, aur kaam apne aap distribute hota hai."</div>
+    <p><b>Poochne wala question:</b> 100 URLs download karne hain — kya 100 threads banaun?<br>
+    <b style="color:var(--green)">Answer:</b> Nahi — har thread ki memory cost hoti hai. <code>ThreadPoolExecutor(max_workers=10)</code> do — 10 threads 100 kaam baant-baant kar karenge.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Thread:</b> The smallest unit of execution within a process; multiple threads of one process share the same memory.</li>
+      <li><b>Concurrency:</b> Multiple tasks making progress in overlapping time periods (not necessarily at the same instant).</li>
+      <li><b>Race Condition:</b> When the result depends on the order/timing in which threads access shared data.</li>
+      <li><b>Critical Section:</b> The part of code that accesses shared resources and must not be executed by two threads at once.</li>
+      <li><b>Lock:</b> A synchronization primitive that allows only one thread to enter the critical section at a time.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Thread Lifecycle (board pe flow)</h3>
+    <pre class="src">[New] --start()--&gt; [Running] --target khatam--&gt; [Finished]
+                        |
+                  join() pe main thread yahan wait karta hai</pre>
+    <p>Ye bhi likhwao: <b>start() ≠ run()</b> — start() naya execution flow banata hai, run() sirf function call hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>C. Race Condition ka 3-Step Diagram</h3>
+    <pre class="src">balance = 1000
+
+Thread A: temp = balance (1000)  →  sleep  →  balance = 999
+Thread B:      temp = balance (1000)         →  balance = 999  ← galat!
+
+Do withdrawals hui, balance sirf 1 hi ghatа — ek update LOST.</pre>
+    <p>Isko student se khud draw karwao — do columns, Thread A aur Thread B, aur arrow jahan overlap hota hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>D. Threading Cheat Sheet</h3>
+    <table>
+      <tr><th>Code</th><th>Kya karta hai</th></tr>
+      <tr><td><code>threading.Thread(target=f, args=(x,))</code></td><td>Naya thread object banata hai</td></tr>
+      <tr><td><code>t.start()</code></td><td>Thread ko actually chalata hai</td></tr>
+      <tr><td><code>t.join()</code></td><td>Thread ke khatam hone tak wait</td></tr>
+      <tr><td><code>threading.Lock()</code></td><td>Lock object banata hai</td></tr>
+      <tr><td><code>with lock:</code></td><td>Critical section ko protect karta hai</td></tr>
+      <tr><td><code>threading.active_count()</code></td><td>Abhi kitne threads chal rahe hain</td></tr>
+      <tr><td><code>ThreadPoolExecutor(max_workers=n)</code></td><td>Fixed thread pool banata hai</td></tr>
+    </table>
+    <div class="warn">⚠️ <code>args=(x)</code> galat hai — ye tuple nahi hai! <code>args=(x,)</code> — comma zaroori hai. One-element tuple ka rule yaad karwao.</div>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo. Thread outputs mein order thoda vary kar sakta hai — wo bhi sikhana hai.</p>
+
+  <div class="card"><h3>Demo 1 – Pehla Thread (start + join)</h3>
+    <pre class="src">import threading, time
+
+def worker(n):
+    print(f"Worker {n} start")
+    time.sleep(1)
+    print(f"Worker {n} done")
+
+threads = []
+for i in range(1, 4):
+    t = threading.Thread(target=worker, args=(i,))
+    threads.append(t)
+    t.start()
+
+for t in threads:
+    t.join()          # main thread yahan sab ka wait karta hai
+
+print("Sab workers khatam — main thread aage badha")</pre>
+    <div class="out">Worker 1 start<br>Worker 2 start<br>Worker 3 start<br>Worker 1 done<br>Worker 3 done<br>Worker 2 done<br>Sab workers khatam — main thread aage badha</div>
+    <p><b>Point out karo:</b> "done" lines ka order har run mein alag ho sakta hai — ye concurrency ka nature hai. Start teeno turant hote hain, done kis order mein hoga ye OS decide karta hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Race Condition (jaan boojh ke karwao 🤯)</h3>
+    <pre class="src">import threading, time
+
+balance = 1000          # bank account ka balance
+
+def withdraw(name, amount):
+    global balance
+    for _ in range(amount):
+        temp = balance          # Step 1: balance PADHA
+        time.sleep(0.000001)    # yahin thread switch ho sakta hai!
+        balance = temp - 1      # Step 2: GHATA kar wapas likha
+
+t1 = threading.Thread(target=withdraw, args=("A", 500))
+t2 = threading.Thread(target=withdraw, args=("B", 500))
+t1.start(); t2.start()
+t1.join(); t2.join()
+print("Expected balance: 1000 - 1000 = 0")
+print("Actual balance  :", balance)</pre>
+    <div class="out">Expected balance: 1000 - 1000 = 0<br>Actual balance  : 500</div>
+    <p><b>Samjhao:</b> 500 rupee <b>gayaab</b> ho gaye — koi error bhi nahi aaya! Yahi race condition ka khatarnaak chehra hai: program chalta hai, crash nahi hota, lekin jawab galat hai. <code>time.sleep</code> wali line ko hata kar bhi chala ke dikhao — result har baar alag ho sakta hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Lock laga kar fix 🔒</h3>
+    <pre class="src">import threading, time
+
+balance = 1000
+lock = threading.Lock()          # bathroom ka lock
+
+def withdraw(name, amount):
+    global balance
+    for _ in range(amount):
+        with lock:               # andar se lock lagao
+            temp = balance
+            time.sleep(0.000001)
+            balance = temp - 1   # lock ke andar — koi beech mein nahi aa sakta
+
+t1 = threading.Thread(target=withdraw, args=("A", 500))
+t2 = threading.Thread(target=withdraw, args=("B", 500))
+t1.start(); t2.start()
+t1.join(); t2.join()
+print("Expected balance: 0")
+print("Actual balance  :", balance)</pre>
+    <div class="out">Expected balance: 0<br>Actual balance  : 0</div>
+    <p><b>Same code, sirf <code>with lock:</code> add hua</b> — aur ab jawab hamesha sahi. Student ko ye diff khud dhoondhwao (Demo 2 vs Demo 3).</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – ThreadPoolExecutor 🏭</h3>
+    <pre class="src">from concurrent.futures import ThreadPoolExecutor
+import time
+
+def fetch(page):
+    time.sleep(1)          # network call ka simulation
+    return f"page-{page} data"
+
+start = time.time()
+with ThreadPoolExecutor(max_workers=5) as pool:
+    results = pool.map(fetch, [1, 2, 3, 4, 5])
+for r in results:
+    print(r)
+print(f"5 requests in {time.time() - start:.2f} seconds")</pre>
+    <div class="out">page-1 data<br>page-2 data<br>page-3 data<br>page-4 data<br>page-5 data<br>5 requests in 1.01 seconds</div>
+    <p><b>Highlight karo:</b> 5 kaam, har ek 1 second ka — lekin total sirf ~1 second. Kyunki 5 threads ek saath wait kar rahe the. <code>pool.map</code> results ko <b>input order</b> mein deta hai — kaam complete hone ka order nahi.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td><code>start()</code> aur <code>run()</code> mein kya farak hai?</td><td><code>start()</code> naya thread banata hai; <code>run()</code> main thread mein hi normal function call hai</td></tr>
+      <tr><td>2</td><td>Thread ka output order har baar alag kyu?</td><td>OS scheduler decide karta hai kaunsa thread kab chalaye — hum control nahi karte</td></tr>
+      <tr><td>3</td><td>Race condition mein error kyu nahi aata?</td><td>Ye logic bug hai, syntax bug nahi — code chalta hai lekin result galat hota hai (sabse dangerous bug type)</td></tr>
+      <tr><td>4</td><td><code>with lock:</code> ke andar sleep rakhna theek hai?</td><td>Technically chalta hai, lekin lock zyada der hold karna performance kharab karta hai — lock sirf zaroori code pe</td></tr>
+      <tr><td>5</td><td>Lock ke baad bhi galat answer aa sakta hai?</td><td>Haan — agar <b>do alag-alag locks</b> use kiye (ek read ke liye, ek write ke liye) ya lock lagana bhool gaye kisi ek jagah</td></tr>
+      <tr><td>6</td><td>Deadlock kya hai?</td><td>Do threads ek doosre ke locks ka wait karte rahte hain — dono ruk jaate hain, koi aage nahi badhta</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>t = Thread(target=f)</code> — program khatam, kya <code>f</code> chala?</td><td><b>Nahi</b> — <code>start()</code> call karna bhool gaye</td></tr>
+      <tr><td>Thread ke andar <code>print("A")</code>, bahar <code>print("B")</code> — order?</td><td>Guaranteed nahi — dono possible (isliye join() use karte hain)</td></tr>
+      <tr><td><code>args=(5)</code> — kya hoga?</td><td><code>TypeError</code> — 5 tuple nahi hai; <code>args=(5,)</code> likhna hoga</td></tr>
+      <tr><td><code>pool.map(f, [1,2,3])</code> — results kis order mein?</td><td>Input order mein (1, 2, 3) — completion order mein nahi</td></tr>
+      <tr><td>100 threads banao, har ek <code>print(i)</code> — output sorted hoga?</td><td>Nahi — interleaved hoga, order unpredictable</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 61 (Class End, Bina Help Ke) — 5 marks</h2>
+
+  <div class="card">
+    <h3>Theory + Practical Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:38%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>Thread kya hai? (2 marks)</td><td>Process ke andar execution ki smallest unit; same process ke threads shared memory use karte hain.</td></tr>
+      <tr><td>2</td><td>Race condition define karo aur ek example do. (1 mark)</td><td>Jab result threads ke run hone ke order pe depend kare. Example: do threads ek hi <code>balance</code> ko padh-kar-likh rahe hain, ek update lost ho jata hai.</td></tr>
+      <tr><td>3</td><td>Lock ka use kab aur kaise karte hain? (1 mark)</td><td>Critical section (shared data access) ke around — <code>with lock:</code> block mein — taaki ek waqt pe sirf ek thread andar ho.</td></tr>
+      <tr><td>4</td><td><code>join()</code> kyu call karte hain? (1 mark)</td><td>Main thread ko thread ke khatam hone tak wait karwane ke liye — warna main pehle khatam ho sakta hai aur results incomplete milte hain.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Question — Solution (Teacher Reference)</h3>
+    <pre class="src"># Q: 3 threads banao — har ek apna naam 3 baar print kare,
+#     aur main thread sab ke khatam hone ka wait kare.
+import threading, time
+
+def say_name(name):
+    for i in range(3):
+        print(f"{name}: message {i + 1}")
+        time.sleep(0.1)
+
+threads = []
+for name in ["Amit", "Bhavna", "Chetan"]:
+    t = threading.Thread(target=say_name, args=(name,))
+    threads.append(t)
+    t.start()
+
+for t in threads:
+    t.join()
+print("Sab messages complete")</pre>
+    <p>Expected output: teeno ke messages <b>interleaved</b> honge (order vary karega), aur "Sab messages complete" hamesha <b>sabse last</b> mein aayega — kyunki join() sab pe laga hai.</p>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek program likho jisme <b>3 threads</b> alag-alag files ka "download" simulate karein (<code>time.sleep</code> se) aur total time print kare — sequential vs threaded comparison.</li>
+      <li>Ek shared <code>counter</code> banao, 5 threads usko 10,000 baar badhayein <b>bina lock ke</b> — final value print karo aur expected se compare karo.</li>
+      <li>Upar wale program mein <b>Lock add karo</b> aur verify karo ki ab hamesha 50,000 aata hai.</li>
+      <li><code>ThreadPoolExecutor</code> se ek function 8 numbers pe chalao jo har number ka <b>factorial</b> calculate kare.</li>
+      <li><b>Bonus (challenging):</b> <b>Deadlock</b> deliberately create karo — do locks <code>lock_a</code>, <code>lock_b</code> banao, do threads unko <b>ulte order</b> mein lock karein — aur phir dono ko same order mein lock karke deadlock fix karo. Dono versions ka code submit karo.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Hints (Teacher Reference)</h3>
+    <pre class="src"># Q4 ka skeleton:
+from concurrent.futures import ThreadPoolExecutor
+import math
+
+def factorial(n):
+    return math.factorial(n)
+
+with ThreadPoolExecutor(max_workers=4) as pool:
+    results = pool.map(factorial, [3, 5, 7, 9, 11, 13, 15, 17])
+print(list(results))
+# [6, 120, 5040, 362880, 39916800, 6227020800, 1307674368000, 355687428096000]
+
+# Bonus ka core idea:
+# Thread-1: with lock_a: with lock_b: ...   ← dusra with lock_b: with lock_a: ...
+# Fix: DONO threads locks ko SAME order mein lein (pehle a, phir b).</pre>
+    <div class="tip">Bonus mein student se poocho: "Deadlock hota kyu hai? Circular wait — A ne a pakda, B ne b pakda, ab A ko b chahiye aur B ko a. Order fix karne se circle toot jata hai."</div>
+  </div>
+
+
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Thread banakar <code>start()</code> aur <code>join()</code> ka demo khud chalaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Multiple threads ko <code>args</code> se alag-alag data diya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Race condition wala demo khud run karke lost update dekha</span></label>
+    <label><input type="checkbox" data-id="c4"><span><code>Lock</code> laga kar balance problem fix ki</span></label>
+    <label><input type="checkbox" data-id="c5"><span><code>ThreadPoolExecutor</code> se 5 tasks parallel run kiye</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student test aur homework complete kiya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day60.html"><span class="dir">← PREV</span>Day 60: Profiling &amp; Optimization</a>
+    <a href="day62.html"><span class="dir">NEXT →</span>Day 62: Multiprocessing — Process Pools</a>
+  </div>
+
+  <footer>🐍 PyHero • Python Course • Day 61 of 90</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d61-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

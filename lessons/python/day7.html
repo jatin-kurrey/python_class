@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 7 — Lists  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day7.html">Day 7</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 7 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 7</div>
+    <h1>Lists — Ek Naam, Kai Samaan 📋</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Beginner</span>
+      <span class="chip">🎯 List Methods + Nested Lists + Copy vs Reference</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap Day 6 + "Ek variable mein 100 values?"</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Create, Index, Slice (Day 5 ka rule wapas)</td><td>Board + Code</td></tr>
+    <tr><td>25–45 min</td><td>Methods: append, insert, extend, remove, pop, del</td><td>Live coding</td></tr>
+    <tr><td>45–55 min</td><td>Methods: sort, sorted, reverse, index, count</td><td>Live coding</td></tr>
+    <tr><td>55–65 min</td><td>Nested Lists + Copy vs Reference 🤯</td><td>Live coding</td></tr>
+    <tr><td>65–85 min</td><td>3 Programs (Max/Min, Duplicates, To-Do List)</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: List kya hai? 🛒</h3>
+    <div class="speak">"List tumhari shopping list hai — ek kagaz pe kai items. 100 students ke naam ke liye 100 variables? Pagal ho jaoge! List mein <b>ek naam ke neeche kai values</b> rakh sakte ho, aur Day 5 wale indexing/slicing ke rules yahan bhi chalte hain."</div>
+    <p><b>Kya hai (definition):</b> A list is an ordered collection of items written inside square brackets <code>[]</code>, which can be changed after creation.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Mutability — List Badal Sakte Ho 🔧</h3>
+    <div class="speak">"Day 5 yaad karo — string seal band lihaf tha, badal nahi sakte the. List khula dabba hai — koi bhi item <code>nums[1] = 99</code> likh ke badal do. Mutable = changeable. Bas itni si difference hai, par sabse important."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: append vs extend vs insert — Samaan Kaise Ghusna Hai 📥</h3>
+    <div class="speak">"append = list ke end pe <b>ek dabba</b> rakho. extend = dusre list ka <b>poora saman khol kar</b> daal do. insert = beech mein jagah bana kar rakho. append mein list daaloge toh list hi ek item ban jayegi — ye wala trap live dikhana (Predict section mein hai)."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: remove / pop / del — Samaan Nikalna 📤</h3>
+    <div class="speak">"remove(<b>value</b>) — 'ye wala item hatao'. pop(<b>index</b>) — 'is number wala nikalo, aur haath mein bhi do'. del — 'bhade pe hata do, wapas kuch nahi milega'. Teen tarike hain, teen alag maqsad."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: sort vs sorted — Sabse Bada Confusion ⚔️</h3>
+    <div class="speak">"<code>nums.sort()</code> apni list ko <b>khud</b> sort karta hai aur <b>kuch wapas nahi deta</b> (None deta hai). <code>sorted(nums)</code> <b>nayi sorted list</b> bana kar deta hai — original untouched. Galti karke dekho: <code>print(nums.sort())</code> → None aayega, sab soch mein pad jayenge 😄"</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Copy vs Reference — Aaj Ka WOW Moment 🤯</h3>
+    <div class="speak">"<code>b = a</code> se naya list <b>nahi banta</b> — same list ka dusra naam lagta hai. Jaise ek hi ghar ke do naam: 'Mummy wala ghar' aur 'Papa wala ghar' — ek hi ghar hai! Uske darwaze pe kuch bhi badlo, dono naam walon ko dikhlega. Asli naya ghar chahiye toh <code>a.copy()</code> likho."</div>
+    <p>Ye demo zaroor karo (Demo 8) — students ki hawai chatri (mind-blown) wala moment hai.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>List:</b> An ordered collection of items inside square brackets, which can be changed (mutable).</li>
+      <li><b>Element/Item:</b> A single value inside a list.</li>
+      <li><b>Nested List:</b> A list written inside another list.</li>
+      <li><b>Reference Copy:</b> Giving the same list another name (<code>b = a</code>) — both names point to one list.</li>
+      <li><b>Shallow Copy:</b> Making a real independent copy using <code>.copy()</code>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. List Methods Table (yaad karne wali cheez)</h3>
+    <table>
+      <tr><th>Method</th><th>Kya Karti Hai</th><th>Example</th><th>Result</th></tr>
+      <tr><td><code>append(x)</code></td><td>End mein ek item jodo</td><td><code>[1,2].append(3)</code></td><td><code>[1, 2, 3]</code></td></tr>
+      <tr><td><code>insert(i, x)</code></td><td>Position i pe jodo</td><td><code>[1,3].insert(1, 2)</code></td><td><code>[1, 2, 3]</code></td></tr>
+      <tr><td><code>extend(lst)</code></td><td>Dusre list ke saare items jodo</td><td><code>[1].extend([2,3])</code></td><td><code>[1, 2, 3]</code></td></tr>
+      <tr><td><code>remove(x)</code></td><td>Pehla x hatao (value se)</td><td><code>[1,2,1].remove(1)</code></td><td><code>[2, 1]</code></td></tr>
+      <tr><td><code>pop()</code></td><td>Aakhri item nikalo, wapas do</td><td><code>[1,2].pop()</code></td><td>2, list <code>[1]</code></td></tr>
+      <tr><td><code>pop(i)</code></td><td>Index i se nikalo</td><td><code>[1,2,3].pop(0)</code></td><td>1, list <code>[2, 3]</code></td></tr>
+      <tr><td><code>del lst[i]</code></td><td>Index se delete (kuch wapas nahi)</td><td><code>del [1,2][0]</code></td><td><code>[2]</code></td></tr>
+      <tr><td><code>sort()</code></td><td>Khud ko sort karo (in-place)</td><td><code>[3,1].sort()</code></td><td><code>[1, 3]</code> (same list)</td></tr>
+      <tr><td><code>sorted(lst)</code></td><td>Nayi sorted list banao</td><td><code>sorted([3,1])</code></td><td><code>[1, 3]</code> (nayi list)</td></tr>
+      <tr><td><code>reverse()</code></td><td>Ulta karo (in-place)</td><td><code>[1,2].reverse()</code></td><td><code>[2, 1]</code></td></tr>
+      <tr><td><code>index(x)</code></td><td>Pehli position batao</td><td><code>[5,8].index(8)</code></td><td><code>1</code></td></tr>
+      <tr><td><code>count(x)</code></td><td>Kitni baar hai</td><td><code>[1,2,1].count(1)</code></td><td><code>2</code></td></tr>
+      <tr><td><code>copy()</code></td><td>Real (independent) copy</td><td><code>a.copy()</code></td><td>Nayi list</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Copy vs Reference (Board Diagram)</h3>
+    <pre class="src">b = a        # ek hi list, do naam  → dono badalte hain
+c = a.copy() # do alag lists        → independent</pre>
+    <table>
+      <tr><th>Action</th><th>Kya Banta Hai</th><th>Badlav Kis Pe Asar?</th></tr>
+      <tr><td><code>b = a</code></td><td>Reference (dusra naam)</td><td>Dono pe</td></tr>
+      <tr><td><code>c = a.copy()</code></td><td>Real copy (naya list)</td><td>Sirf c pe</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Create, Index, Slice (Day 5 revision)</h3>
+    <pre class="src">fruits = ["apple", "banana", "mango", "grape"]
+print(fruits[0])     # apple
+print(fruits[-1])    # grape
+print(fruits[1:3])   # ['banana', 'mango']
+print(len(fruits))   # 4</pre>
+    <div class="out">apple<br>grape<br>['banana', 'mango']<br>4</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Mutable List</h3>
+    <pre class="src">nums = [1, 2, 3]
+nums[1] = 99
+print(nums)</pre>
+    <div class="out">[1, 99, 3]</div>
+    <div class="tip">🍬 Day 5 mein yahi line string pe TypeError deti thi — wahi line list pe chal gayi. Yahi mutability hai.</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – append / insert / extend</h3>
+    <pre class="src">nums = [10, 20, 30]
+nums.append(40)
+print(nums)          # end mein joda
+nums.insert(0, 5)
+print(nums)          # index 0 pe joda
+nums.extend([50, 60])
+print(nums)          # dono alag-alag aaye</pre>
+    <div class="out">[10, 20, 30, 40]<br>[5, 10, 20, 30, 40]<br>[5, 10, 20, 30, 40, 50, 60]</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – remove / pop / del</h3>
+    <pre class="src">nums = [10, 20, 30, 20, 40]
+nums.remove(20)      # pehla 20 gaya
+print(nums)
+x = nums.pop()
+print(x)             # aakhri item mila
+print(nums)
+y = nums.pop(0)
+print(y)             # index 0 wala mila
+print(nums)
+del nums[1]
+print(nums)</pre>
+    <div class="out">[10, 30, 20, 40]<br>40<br>[10, 30, 20]<br>10<br>[30, 20]<br>[30]</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – sort / sorted / reverse</h3>
+    <pre class="src">marks = [78, 92, 65, 55]
+marks.sort()
+print(marks)                 # chhote se bade
+marks.reverse()
+print(marks)                 # bade se chhote
+print(sorted([3, 1, 2]))     # nayi sorted list
+nums = [5, 1, 4]
+print(sorted(nums))
+print(nums)                  # original safe!</pre>
+    <div class="out">[55, 65, 78, 92]<br>[92, 78, 65, 55]<br>[1, 2, 3]<br>[1, 4, 5]<br>[5, 1, 4]</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – index / count / in</h3>
+    <pre class="src">nums = [10, 20, 10, 30]
+print(nums.index(10))
+print(nums.count(10))
+print(30 in nums)
+print(99 in nums)</pre>
+    <div class="out">0<br>2<br>True<br>False</div>
+  </div>
+
+  <div class="card"><h3>Demo 7 – Nested List</h3>
+    <pre class="src">students = [["Amit", 85], ["Priya", 92]]
+print(students[0])
+print(students[1][0])
+print(students[1][1])</pre>
+    <div class="out">['Amit', 85]<br>Priya<br>92</div>
+    <p>Trace: <code>students[1]</code> → <code>["Priya", 92]</code> → uska <code>[0]</code> → "Priya". Do khidriyan kholni hain.</p>
+  </div>
+
+  <div class="card"><h3>Demo 8 – Copy vs Reference 🤯 (wow moment)</h3>
+    <pre class="src">a = [1, 2, 3]
+b = a              # reference — same list
+b.append(4)
+print(a)           # a mein bhi 4 aa gaya!
+c = a.copy()       # real copy
+c.append(99)
+print(a)           # a safe hai
+print(c)</pre>
+    <div class="out">[1, 2, 3, 4]<br>[1, 2, 3, 4]<br>[1, 2, 3, 4, 99]</div>
+  </div>
+
+  <div class="card"><h3>Program 1: Max / Min Without Builtins</h3>
+    <pre class="src">nums = [45, 12, 89, 33, 77]
+maximum = nums[0]
+for n in nums:
+    if n &gt; maximum:
+        maximum = n
+print("Maximum:", maximum)
+minimum = nums[0]
+for n in nums:
+    if n &lt; minimum:
+        minimum = n
+print("Minimum:", minimum)</pre>
+    <div class="out">Maximum: 89<br>Minimum: 12</div>
+    <div class="tip">🍬 Trick: pehle item ko hi "champion" banao, phir har naya player (n) se muqabla karao.</div>
+  </div>
+
+  <div class="card"><h3>Program 2: Remove Duplicates</h3>
+    <pre class="src">nums = [10, 20, 10, 30, 20, 40]
+unique = []
+for n in nums:
+    if n not in unique:
+        unique.append(n)
+print(unique)</pre>
+    <div class="out">[10, 20, 30, 40]</div>
+    <p>Ek aur list banate ho "dekha hua" register — jo pehli baar dikhe, wahi entry pae.</p>
+  </div>
+
+  <div class="card"><h3>Program 3: To-Do List App 📝</h3>
+    <pre class="src">todos = []
+while True:
+    print("1. Add  2. View  3. Remove  4. Exit")
+    choice = input("Choose: ")
+    if choice == "1":
+        task = input("Enter task: ")
+        todos.append(task)
+        print("Task added!")
+    elif choice == "2":
+        if len(todos) == 0:
+            print("No tasks!")
+        else:
+            for i in range(len(todos)):
+                print(i + 1, ".", todos[i])
+    elif choice == "3":
+        task = input("Task to remove: ")
+        if task in todos:
+            todos.remove(task)
+            print("Removed!")
+        else:
+            print("Not found!")
+    elif choice == "4":
+        print("Goodbye!")
+        break
+    else:
+        print("Invalid choice!")</pre>
+    <div class="out">1. Add&nbsp;&nbsp;2. View&nbsp;&nbsp;3. Remove&nbsp;&nbsp;4. Exit<br>Choose: 1<br>Enter task: Buy milk<br>Task added!</div>
+    <div class="tip">🍬 Day 3 (while + break) + Day 7 (list methods) — poora course ab tak ka ek app mein.</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>List aur string mein main difference?</td><td>List mutable hai (badal sakte hain), string immutable</td></tr>
+      <tr><td>2</td><td>append aur extend mein difference?</td><td>append ek item (list bhi ek item ban jati hai); extend saare items alag-alag jodta hai</td></tr>
+      <tr><td>3</td><td>pop() bina argument ke kya karta hai?</td><td>Aakhri item nikal kar wapas deta hai</td></tr>
+      <tr><td>4</td><td><code>b = a</code> se kya banta hai?</td><td>Naya list nahi — same list ka dusra naam (reference)</td></tr>
+      <tr><td>5</td><td>sort() aur sorted() mein difference?</td><td>sort() in-place (kuch return nahi); sorted() nayi list return karta hai</td></tr>
+      <tr><td>6</td><td>Nested list ke andar "Priya" kaise nikaloge?</td><td>Double index — <code>students[1][0]</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:55%">Code</th><th>Answer</th></tr>
+      <tr><td><code>print([1, 2, 3] + [4])</code></td><td><code>[1, 2, 3, 4]</code></td></tr>
+      <tr><td><code>print([1, 2, 3] * 2)</code></td><td><code>[1, 2, 3, 1, 2, 3]</code></td></tr>
+      <tr><td><code>nums = [1, 2]</code> → <code>nums.append([3, 4])</code> → <code>print(nums)</code></td><td><code>[1, 2, [3, 4]]</code> 😱 (list ek item ban gayi)</td></tr>
+      <tr><td><code>a = [1, 2, 3]</code> → <code>b = a</code> → <code>a[0] = 99</code> → <code>print(b[0])</code></td><td><code>99</code> (reference!)</td></tr>
+      <tr><td><code>nums = [3, 1, 2]</code> → <code>print(nums.sort())</code></td><td><code>None</code> (sort kuch return nahi karta)</td></tr>
+      <tr><td><code>print(len([10, 20, 30]))</code></td><td><code>3</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:42%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>nums = [10, 20]</code> → <code>nums.remove(99)</code></td><td>ValueError — pehle check karo: <code>if 99 in nums:</code></td></tr>
+      <tr><td><code>nums.append(4, 5)</code></td><td>append ek hi argument leta hai — do items ke liye <code>nums.extend([4, 5])</code></td></tr>
+      <tr><td><code>fruits = ["apple", "banana"]</code> → <code>print(fruits[2])</code></td><td>IndexError — index 0 aur 1 hi hain</td></tr>
+      <tr><td><code>nums = [1, 2, 3]</code> → <code>nums[3] = 9</code></td><td>Index 3 exist nahi karta — naya item add karne ke liye append()</td></tr>
+      <tr><td><code>nums = [1, 2, 3]</code> → <code>print(nums.sorted())</code></td><td>List ke paas sorted() method nahi — <code>sorted(nums)</code> function use karo</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 7 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a list?</td><td>An ordered collection of items inside square brackets, which can be changed (mutable).</td></tr>
+      <tr><td>2</td><td>List vs string — one difference?</td><td>Lists are mutable; strings are immutable.</td></tr>
+      <tr><td>3</td><td>append vs extend?</td><td>append adds one single item (even a whole list as one element); extend adds each element of another list separately.</td></tr>
+      <tr><td>4</td><td>sort vs sorted?</td><td>sort() sorts the list in place and returns None; sorted() returns a new sorted list.</td></tr>
+      <tr><td>5</td><td>pop vs remove?</td><td>pop removes by index (default: last) and returns the item; remove removes the first occurrence by value.</td></tr>
+      <tr><td>6</td><td><code>b = a</code> kya karta hai?</td><td>Creates a reference — both names point to the same list; changes through either name are visible in both.</td></tr>
+      <tr><td>7</td><td><code>.copy()</code> kya karta hai?</td><td>Makes an independent (shallow) copy — changes in the copy do not affect the original.</td></tr>
+      <tr><td>8</td><td>Nested list ki value kaise access karte hain?</td><td>Using double indexing: <code>lst[i][j]</code>.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: Sum without sum()
+nums = [10, 20, 30, 40]
+total = 0
+for n in nums:
+    total += n
+print("Sum:", total)
+
+# Q2: Average
+nums = [5, 10, 15, 20]
+total = 0
+for n in nums:
+    total += n
+print("Average:", total / len(nums))
+
+# Q3: Index ke saath print
+fruits = ["apple", "banana", "mango"]
+i = 0
+for f in fruits:
+    print(i, "-", f)
+    i += 1
+
+# Q4: Merge + sort
+a = [3, 1, 7]
+b = [8, 2, 5]
+a.extend(b)
+a.sort()
+print(a)
+
+# Q5: Even numbers count
+nums = [1, 4, 6, 7, 9, 12]
+count = 0
+for n in nums:
+    if n % 2 == 0:
+        count += 1
+print("Even numbers:", count)</pre>
+    <div class="out">Q4 output: [1, 2, 3, 5, 7, 8]&nbsp;&nbsp;Q5 output: Even numbers: 3</div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>User se <b>5 numbers input lo</b> list mein append karo, phir list, max aur min print karo (builtins allowed).</li>
+      <li>Ek list ke numbers ko <b>even aur odd — do alag lists</b> mein baanto.</li>
+      <li>List ko <b>reverse() ya slicing ke bina</b> reverse karo (loop se).</li>
+      <li>User se ek number poocho aur list mein <b>kitni baar hai</b> print karo.</li>
+      <li><b>Bonus:</b> Marks list se <b>average se upar wale students ke marks</b> ki nayi list banao.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. 5 numbers input
+nums = []
+for i in range(5):
+    n = int(input("Enter number: "))
+    nums.append(n)
+print("List:", nums)
+print("Max:", max(nums))
+print("Min:", min(nums))
+
+# 2. Even / Odd separator
+nums = [12, 7, 9, 24, 6, 15]
+evens = []
+odds = []
+for n in nums:
+    if n % 2 == 0:
+        evens.append(n)
+    else:
+        odds.append(n)
+print("Even list:", evens)
+print("Odd list:", odds)
+
+# 3. Reverse without reverse()/slicing
+nums = [1, 2, 3, 4, 5]
+rev = []
+for n in nums:
+    rev.insert(0, n)
+print("Reversed:", rev)
+
+# 4. Frequency count
+nums = [10, 20, 10, 30, 10, 40]
+target = int(input("Which number? "))
+print(target, "appears", nums.count(target), "times")
+
+# Bonus: Above average marks
+marks = [45, 67, 89, 55, 72]
+total = 0
+for m in marks:
+    total += m
+average = total / len(marks)
+print("Average:", average)
+toppers = []
+for m in marks:
+    if m &gt; average:
+        toppers.append(m)
+print("Above average:", toppers)</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Create + Index + Slice</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Mutability Demo</span></label>
+    <label><input type="checkbox" data-id="c3"><span>append / insert / extend</span></label>
+    <label><input type="checkbox" data-id="c4"><span>remove / pop / del</span></label>
+    <label><input type="checkbox" data-id="c5"><span>sort / sorted / reverse</span></label>
+    <label><input type="checkbox" data-id="c6"><span>index / count / in</span></label>
+    <label><input type="checkbox" data-id="c7"><span>Nested Lists</span></label>
+    <label><input type="checkbox" data-id="c8"><span>Copy vs Reference (WOW demo)</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Programs (Max/Min, Duplicates, To-Do)</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Student Test</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Copy vs reference ka demo sabse aakhri mein mat karo — wo aaj ka climax hai. b = a karke a ko badlo aur dono print karo.</div>
+  <div class="tip"><b>2.</b> append([3,4]) wala trap (list andar list) har batch mein hota hai — jaan boojh ke karwao aur extend se compare karwao.</div>
+  <div class="tip"><b>3.</b> sort() ka None return exam mein aata hai — "print(nums.sort())" kya dega? Ye drill repeat karo.</div>
+  <div class="tip"><b>4.</b> Max/min without builtins ka "champion" analogy pehle board pe samjhao, code baad mein.</div>
+  <div class="tip"><b>5.</b> To-do list app ka pura code student ko type karwao — Day 1 se Day 7 tak ka revision khud ho jata hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day6.html"><span class="dir">← PREV</span>Day 6: f-Strings &amp; Formatting</a>
+    <a href="day8.html"><span class="dir">NEXT →</span>Day 8: Tuples, Sets &amp; Dictionaries</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 7 of 45 • Kal "Bro Python Day 8" bolna 🔥</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d7-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 11 — Classes aur Objects — Access Specifiers | PyHero C++</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=cpp">C++ Course</a>
+  <a class="link active" href="day11.html">Day 11</a>
+  <span class="spacer"></span>
+  <span class="pill">C++ • Day 11 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 11</div>
+    <h1>Classes aur Objects — Access Specifiers</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🧑‍🎓 Intermediate (Phase 3 — OOP in C++)</span>
+      <span class="chip">🎯 Pehli class likhna + public/private control</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap Day 10 (references) + OOP kya hai aur kyu?</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Class vs Object — blueprint analogy</td><td>Board + Demo</td></tr>
+    <tr><td>25–40 min</td><td>Pehli class likhna — data members + member functions</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td><code>public</code> specifier + dot operator se access</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td><code>private</code> + getters/setters — encapsulation ki jhalak</td><td>Live coding</td></tr>
+    <tr><td>70–85 min</td><td>Functions bahar likhna (<code>::</code>) + Mini program: Book class</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Ab tak hum kya kar rahe the? 🧩</h3>
+    <div class="speak">"10 din se hum variables, arrays, functions — sab alag-alag dabbe mein saman rakhte the. Function ek jagah, data ek jagah. Aaj se hum saman aur us saman pe hone wale kaam — dono ko <b>ek hi dabbe</b> mein bandh karenge. Is style ko <b>Object Oriented Programming (OOP)</b> kehte hain."</div>
+    <p><b>Example se samjhao:</b> Student ka data — name, roll, marks. Student ke kaam — introduce karna, marks dikhana. Alag-alag variables mein ye sab toot-toota lagta hai; ek <b>Student</b> naam ke package mein poora bandh karo.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Class = Naksha, Object = Ghar 🏠</h3>
+    <div class="speak">"Class ek <b>ghar ka naksha (blueprint)</b> hai — paper pe bana, koi usme nahi reh sakta. Object us naksha se <b>bana hua asli ghar</b> hai — wahan log rehte hain. Ek hi naksha se tum sau ghar bana sakte ho — har ghar alag, lekin design same."</div>
+    <p>👉 Yaad rakho: <b>class memory nahi leti</b> jab tak object nahi banta. <code>Student s1;</code> likhne pe hi memory milti hai.</p>
+    <div class="tip">🍬 Ek naksha (class) → kitne bhi ghar (objects). <code>s1</code>, <code>s2</code>, <code>s3</code> — teeno alag students, same structure.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Pehli Class — Members aur Member Functions ✍️</h3>
+    <div class="speak">"Class ke andar do tarah ki cheezein hoti hain: <b>data members</b> (variables — ghar ka saman) aur <b>member functions</b> (methods — ghar ke kaam). Dono ko milakar class banate hain, aur class ke end pe <b>semicolon zaroori hai</b> — ye C++ ki sabse famous bhool hai."</div>
+    <p>Object ke members ko dot <code>.</code> se access karte hain: <code>s1.name</code>, <code>s1.introduce()</code>. Dot ka matlab — "<b>us object ke andar wali</b> cheez do mujhe."</p>
+    <div class="warn">⚠️ <code>};</code> — class ke closing brace ke baad semicolon. Bhoole toh compiler agla error pichli line pe dikhayega, confuse ho jaoge.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: public — Ghar ka Drawing Room 🚪</h3>
+    <div class="speak">"<code>public:</code> ke neeche likhi har cheez <b>ghar ka drawing room</b> hai — koi bhi bahar se aa sakta hai, use kar sakta hai. Bahar ka matlab — <code>main()</code> ya koi bhi dusra code. Isliye <code>s1.name = "Rahul"</code> chalta hai."</div>
+    <p>Access specifier ka scope agle specifier tak chalta hai — jaise drawing room ka area <b>kitchen ke gate tak</b> hota hai. Jo bhi <code>public:</code> ke baad likha, wo public hai jab tak naya specifier na aaye.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: private — Almari Jo Sirf Ghar Wale Khol Sakte Hain 🔒</h3>
+    <div class="speak">"Ab socho bank account ka balance drawing room mein pada ho — koi bhi aa ke badal de! Isliye important data <b>almari (private)</b> mein rakho. <code>private:</code> members ko class ke <b>bahar se koi touch nahi kar sakta</b> — sirf class ke apne member functions haath laga sakte hain."</div>
+    <p>Bahar se access chahiye? Do <b>gatekeeper functions</b> do — <code>setBalance()</code> (likhne ke liye) aur <code>getBalance()</code> (padhne ke liye). Gatekeeper check bhi kar sakta hai — negative balance nahi dalega. Isi idea ka naam hai <b>encapsulation</b> — data + uski suraksha, ek saath.</p>
+    <div class="tip">🍬 Class mein agar koi specifier nahi likha, toh <code>class</code> ke members <b>by default private</b> hote hain. Ye interview ka favourite sawaal hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Function Bahar Likhna — :: Scope Resolution 🚪➡️🏠</h3>
+    <div class="speak">"Badi classes mein sab functions andar likhne se code lamba ho jaata hai. Isliye C++ deta hai <code>::</code> — <b>scope resolution operator</b>. Matlab: 'ye function class ke andar <b>declare</b> hua hai, definition yahan likhi hai.' Jaise ghar ka naam board gate pe — <code>Rectangle::area()</code> — aur asli kamra andar kahin hai."</div>
+    <p>Class ke andar sirf prototype (sirf header) rakho, body class ke bahar <code>void Rectangle::area() { ... }</code> likho. Padhne mein saaf, manage karna aasan.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Class:</b> A user-defined data type that bundles data (members) and functions (methods) together — a blueprint.</li>
+      <li><b>Object:</b> An instance of a class — real memory created from the blueprint.</li>
+      <li><b>Access Specifier:</b> A keyword (<code>public</code>, <code>private</code>, <code>protected</code>) that controls who can access class members.</li>
+      <li><b>Encapsulation:</b> Binding data and methods together and restricting direct access to data.</li>
+      <li><b>Member Function:</b> A function declared inside a class; it can access private members directly.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Access Specifiers Table</h3>
+    <table>
+      <tr><th>Specifier</th><th>Class ke andar</th><th>Child class (Day 13 preview)</th><th>Bahar se (main)</th></tr>
+      <tr><td><code>private</code></td><td>✅</td><td>❌</td><td>❌</td></tr>
+      <tr><td><code>protected</code></td><td>✅</td><td>✅</td><td>❌</td></tr>
+      <tr><td><code>public</code></td><td>✅</td><td>✅</td><td>✅</td></tr>
+    </table>
+    <p>👉 Default (kuch na likho toh): <code>class</code> mein <b>private</b>, <code>struct</code> mein <b>public</b>.</p>
+  </div>
+
+  <div class="card">
+    <h3>C. Class Syntax Skeleton (ratta maar lo)</h3>
+    <pre class="src">class ClassName {
+private:
+    // data members (saman almari mein)
+public:
+    // member functions (dwar pe gatekeeper)
+};   // &lt;- ye semicolon bhoolna mat!</pre>
+    <ul>
+      <li>Object banana: <code>ClassName obj;</code></li>
+      <li>Access: <code>obj.member</code> ya <code>obj.function()</code></li>
+      <li>Bahar definition: <code>returnType ClassName::function() { }</code></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>D. Getter/Setter Pattern</h3>
+    <table>
+      <tr><th>Part</th><th>Kaam</th><th>Rule</th></tr>
+      <tr><td><code>setX(value)</code></td><td>Value likhna (validation ke saath)</td><td>Parameter accept karo, check karo, phir assign</td></tr>
+      <tr><td><code>getX()</code></td><td>Value padhna</td><td>Return karo, kuch mat badlo</td></tr>
+    </table>
+    <p>👉 Data hamesha <code>private</code>, duniya sirf <code>public</code> functions se baat kare — ye hi OOP ka pehla niyam hai.</p>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — har demo ke output asli hain:</p>
+
+  <div class="card"><h3>Demo 1 – Pehli Class: Student</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Student {
+public:                      // sab kuch drawing room mein
+    string name;
+    int age;
+
+    void introduce() {
+        cout &lt;&lt; "Hi, main " &lt;&lt; name &lt;&lt; " hoon, age " &lt;&lt; age &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Student s1;              // naksha se pehla ghar
+    s1.name = "Rahul";
+    s1.age = 20;
+    s1.introduce();
+
+    Student s2;              // wahi naksha, doosra ghar
+    s2.name = "Priya";
+    s2.age = 22;
+    s2.introduce();
+    return 0;
+}</pre>
+    <div class="out">Hi, main Rahul hoon, age 20
+Hi, main Priya hoon, age 22</div>
+    <p>👉 Dekho — <code>introduce()</code> ek hi baar likha, lekin har object apna data use kar raha hai. Function ke andar <code>name</code> ka matlab: "<b>jis object pe call hua, uska</b> name."</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – private + Getter/Setter (Bank Account)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+class BankAccount {
+private:
+    double balance;          // almari — bahar se band
+
+public:
+    void setBalance(double amount) {
+        if (amount &gt;= 0) {
+            balance = amount;      // gatekeeper ne check kiya, phir khola
+        } else {
+            cout &lt;&lt; "Invalid amount!" &lt;&lt; endl;
+        }
+    }
+
+    double getBalance() {
+        return balance;
+    }
+};
+
+int main() {
+    BankAccount acc;
+    acc.setBalance(5000);
+    cout &lt;&lt; "Balance: " &lt;&lt; acc.getBalance() &lt;&lt; endl;
+
+    acc.setBalance(-100);    // gatekeeper rokega
+    cout &lt;&lt; "Balance: " &lt;&lt; acc.getBalance() &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Balance: 5000
+Invalid amount!
+Balance: 5000</div>
+    <p>👉 <code>-100</code> andar ghusa hi nahi — gatekeeper ne rok liya. Yahi private ka fayda hai: <b>galat data kabhi andar nahi jaata</b>. Agar balance public hota, toh koi bhi <code>acc.balance = -100</code> kar deta.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – private ko Touch Karna = Error (jaan boojh ke karwao)</h3>
+    <pre class="src">BankAccount acc;
+acc.balance = 9999;   // ❌ compile error</pre>
+    <p>Error aisa dikhega:</p>
+    <pre class="src">error: 'double BankAccount::balance' is private within this context</pre>
+    <div class="speak">"Ye error dushman nahi, <b>security guard</b> hai. Compiler bol raha hai — 'ye almari hai, gatekeeper se baat karo.' Error padhte hi samajh jaana chahiye: private member ko bahar se chhua."</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Member Functions Bahar Likhna (::)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+class Rectangle {
+private:
+    int length;
+    int width;
+
+public:
+    void setData(int l, int w);   // sirf declaration
+    int area();                   // body nahi yahan
+};
+
+// :: bolta hai — "ye function Rectangle ka hai"
+void Rectangle::setData(int l, int w) {
+    length = l;
+    width = w;
+}
+
+int Rectangle::area() {
+    return length * width;
+}
+
+int main() {
+    Rectangle r;
+    r.setData(4, 5);
+    cout &lt;&lt; "Area = " &lt;&lt; r.area() &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Area = 20</div>
+    <p>👉 Bahar likhne pe bhi <code>area()</code> private <code>length</code> ko padh sakta hai — kyunki wo <b>class ka member hai</b>, chahe body bahar likhi ho. Private ki permission class ke kisi bhi member function ko milti hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Mini Program: Library Book</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Book {
+private:
+    string title;
+    double price;
+
+public:
+    void setDetails(string t, double p) {
+        title = t;
+        price = (p &gt; 0) ? p : 0;    // validation inline
+    }
+
+    void display() {
+        cout &lt;&lt; title &lt;&lt; " - Rs. " &lt;&lt; price &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Book b1, b2;
+    b1.setDetails("C++ Basics", 299);
+    b2.setDetails("DSA Guide", 499);
+    b1.display();
+    b2.display();
+    return 0;
+}</pre>
+    <div class="out">C++ Basics - Rs. 299
+DSA Guide - Rs. 499</div>
+    <p>👉 Ye poora OOP ka pattern hai: data private, kaam public. Isi pattern ko Day 12 (constructors), Day 13 (inheritance) aur Day 26-27 (projects) mein baar-baar use karenge.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Class aur object mein kya farq hai?</td><td>Class blueprint hai (memory nahi), object uska instance hai (real memory)</td></tr>
+      <tr><td>2</td><td><code>private</code> member ko bahar se access kar sakte hain?</td><td>Nahi — sirf class ke apne member functions access kar sakte hain</td></tr>
+      <tr><td>3</td><td>Class ke end pe kya lagana bhool jaate hain log?</td><td>Semicolon — <code>};</code></td></tr>
+      <tr><td>4</td><td>Default access <code>class</code> mein kya hai?</td><td><code>private</code> (struct mein public hota hai)</td></tr>
+      <tr><td>5</td><td>Getter/setter kyu banate hain jab public kar sakte the?</td><td>Control/validation — galat data andar ghusna nahi chahiye</td></tr>
+      <tr><td>6</td><td><code>::</code> ka kya matlab hai?</td><td>Scope resolution — ye function is class se belong karta hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td>Do objects <code>s1</code>, <code>s2</code> — <code>s1.name = "A"</code>, phir <code>s2.name</code> print?</td><td>Khali/garbage — har object ka apna data, share nahi hota</td></tr>
+      <tr><td><code>class X { int a; };</code> — bahar se <code>x.a = 5</code>?</td><td>Error — default private hai</td></tr>
+      <tr><td><code>struct X { int a; };</code> — bahar se <code>x.a = 5</code>?</td><td>Chalega — struct default public</td></tr>
+      <tr><td><code>public:</code> ke baad <code>int x;</code> likha, phir naya specifier nahi — <code>x</code> ka access?</td><td>Public — scope agle specifier tak chalta hai</td></tr>
+      <tr><td>Member function se apna private member access?</td><td>Allowed — class ke andar ki baat hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>class A { ... }</code> (semicolon missing)</td><td><code>};</code> chahiye — class definition ke baad semicolon</td></tr>
+      <tr><td><code>acc.balance = 100;</code> (balance private)</td><td>Setter use karo: <code>acc.setBalance(100);</code></td></tr>
+      <tr><td><code>void area() { ... }</code> bahar likha bina <code>Rectangle::</code> ke</td><td>Free function ban gaya — <code>Rectangle::area()</code> likho</td></tr>
+      <tr><td><code>Student.introduce();</code> (class naam pe call)</td><td>Class pe call nahi hota — object chahiye: <code>s1.introduce();</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 11 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is a class?</td><td>A user-defined blueprint that bundles data members and member functions together.</td></tr>
+      <tr><td>2</td><td>What is an object?</td><td>An instance of a class that occupies real memory.</td></tr>
+      <tr><td>3</td><td>Name the three access specifiers.</td><td><code>public</code>, <code>private</code>, <code>protected</code>.</td></tr>
+      <tr><td>4</td><td>Default access in class vs struct?</td><td>Class: private. Struct: public.</td></tr>
+      <tr><td>5</td><td>What is encapsulation?</td><td>Binding data with methods and hiding data behind public functions.</td></tr>
+      <tr><td>6</td><td>What does <code>::</code> do?</td><td>Scope resolution operator — defines a member function outside the class.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">// Q1: Employee class — name, salary (private), display
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Employee {
+private:
+    string name;
+    double salary;
+public:
+    void setDetails(string n, double s) {
+        name = n;
+        salary = (s &gt; 0) ? s : 0;
+    }
+    void display() {
+        cout &lt;&lt; name &lt;&lt; " earns Rs. " &lt;&lt; salary &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Employee e;
+    e.setDetails("Amit", 45000);
+    e.display();
+    return 0;
+}
+// Output: Amit earns Rs. 45000
+
+// Q2: Circle class — radius private, area() method
+class Circle {
+private:
+    double radius;
+public:
+    void setRadius(double r) { radius = (r &gt; 0) ? r : 0; }
+    double area() { return 3.14159 * radius * radius; }
+};
+
+// Q3: Two Book objects, dono display
+// Book b1, b2; b1.setDetails(...); b2.setDetails(...);
+// b1.display(); b2.display();</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek <b>Employee</b> class banao — <code>name</code>, <code>salary</code> private; setter mein salary <b>0 se kam ho toh 0</b> set ho; <code>display()</code> public.</li>
+      <li>Ek <b>Circle</b> class banao — radius private, <code>area()</code> aur <code>circumference()</code> public methods.</li>
+      <li><b>Rectangle</b> class ke member functions class ke <b>bahar</b> <code>::</code> se likho — <code>setData</code>, <code>area</code>, <code>perimeter</code>.</li>
+      <li>Ek <b>Mobile</b> class banao jisme <code>battery</code> private ho; <code>usePhone(int minutes)</code> battery ghataye aur 0 se neeche na jaaye.</li>
+      <li>Do <b>Student</b> objects bana ke unke marks compare karo — kaun top kiya, print karo.</li>
+      <li><b>Bonus:</b> <b>ATM</b> class — balance private; <code>deposit()</code>, <code>withdraw()</code> (balance se zyada withdrawal block ho), aur <code>checkBalance()</code>. Poora flow <code>main()</code> se test karo.</li>
+    </ol>
+    <div class="tip">🍬 Har class mein ek validation rule zaroor rakho — bina gatekeeper ke encapsulation adhoora hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">// 1. Employee
+class Employee {
+private:
+    string name;
+    double salary;
+public:
+    void setDetails(string n, double s) {
+        name = n;
+        salary = (s &lt; 0) ? 0 : s;
+    }
+    void display() {
+        cout &lt;&lt; name &lt;&lt; ": Rs. " &lt;&lt; salary &lt;&lt; endl;
+    }
+};
+
+// 4. Mobile — battery kabhi 0 se neeche nahi
+class Mobile {
+private:
+    int battery;    // 0-100
+public:
+    Mobile() { battery = 100; }
+    void usePhone(int minutes) {
+        battery -= minutes / 10;
+        if (battery &lt; 0) battery = 0;
+        cout &lt;&lt; "Battery: " &lt;&lt; battery &lt;&lt; "%" &lt;&lt; endl;
+    }
+};
+
+// 6. Bonus ATM (core logic)
+class ATM {
+private:
+    double balance;
+public:
+    ATM() { balance = 0; }
+    void deposit(double amt)  { if (amt &gt; 0) balance += amt; }
+    void withdraw(double amt) {
+        if (amt &gt; balance) cout &lt;&lt; "Insufficient balance!" &lt;&lt; endl;
+        else balance -= amt;
+    }
+    double checkBalance() { return balance; }
+};</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Class vs Object (naksha vs ghar) analogy samjha kisi ko</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Pehli Student class khud likhi — members + method</span></label>
+    <label><input type="checkbox" data-id="c3"><span>private member touch karke wala error khud dekha</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Getter/Setter wala BankAccount demo khud likha</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Ek member function <code>::</code> se bahar likha</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Book class ka mini program run kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Aaj OOP ka pehla din hai — speed mat badhao. Naksha-ghar analogy ko board pe chitra ke saath chhodo; Day 13-14 tak wahi wapas aayega.</div>
+  <div class="tip"><b>2.</b> Demo 3 (private error) jaan boojh ke karwao — students ko error se dosti karwani hai, error encapsulation ka proof hai, problem nahi.</div>
+  <div class="tip"><b>3.</b> Har student se poocho: "tumhare ghar mein kya public hai, kya private?" — real-life mapping se concept kabhi nahi bhoolta.</div>
+  <div class="tip"><b>4.</b> <code>};</code> wala semicolon aaj hi fix karwao — agle 4 din har class mein aayega, aadat aaj bane toh kal error nahi aayega.</div>
+  <div class="tip"><b>5.</b> struct vs class ka default access difference board pe ek line mein likh do — interview mein poocha jaata hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day10.html"><span class="dir">← PREV</span>Day 10: References aur Pass by Value vs Reference</a>
+    <a href="day12.html"><span class="dir">NEXT →</span>Day 12: Constructors, Destructors aur Initializer Lists</a>
+  </div>
+
+  <footer>🚀 PyHero • Day 11 of 30 • Kal objects ka "janm" aur "vida" — constructors aur destructors</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-cpp-d11-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certificate — Apna PyHero Certificate Banao</title>
+<meta name="description" content="Course complete karo aur apne naam ke saath PyHero completion certificate generate aur download karo — har course ka alag certificate.">
+<meta name="theme-color" content="#3b5bdb">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="index.html">Home</a>
+  <a class="link" href="dashboard.html">Dashboard</a>
+  <a class="link" href="quizzes.html">Quizzes</a>
+  <a class="link active" href="certificate.html">Certificate</a>
+  <span class="spacer"></span>
+  <button class="theme-toggle" id="theme-toggle" title="Theme badlo" aria-label="Toggle theme">◐</button>
+</nav>
+
+<div class="wrap">
+
+  <section class="hero-mini">
+    <div class="kicker">Achievement</div>
+    <h1>Completion Certificate</h1>
+    <p class="lead" style="margin-bottom:8px">Course ke 25+ tasks complete karo, phir apna naam daalo aur certificate download karo.</p>
+  </section>
+
+  <div class="flex" id="cert-course" style="gap:8px;flex-wrap:wrap;margin-bottom:20px"></div>
+  <div class="card" id="cert-status">
+    <h3 id="cert-status-title">Certificate abhi locked hai</h3>
+    <p class="muted small" id="cert-status-desc">Certificate unlock karne ke liye course ke <b>25 checklist tasks</b> complete karo (Dashboard pe progress dikhti hai).</p>
+    <div class="progress-bar mt-1"><div id="cert-bar" style="width:0%"></div></div>
+    <a class="btn btn-sm btn-ghost mt-2" href="dashboard.html">Dashboard pe jao</a>
+  </div>
+
+  <div id="cert-area" style="display:none">
+    <div class="cert-form">
+      <input type="text" id="cert-name" placeholder="Apna pura naam likho (e.g. Jatin Kumar)" maxlength="40">
+      <button class="btn" id="cert-generate">Generate Certificate</button>
+    </div>
+    <div class="cert-frame">
+      <canvas id="cert-canvas" class="cert-canvas" width="1400" height="990"></canvas>
+    </div>
+    <div class="flex mt-2">
+      <button class="btn" id="cert-download">PNG Download Karo</button>
+      <span class="muted small">Tip: certificate print karke ya LinkedIn pe share kar sakte ho.</span>
+    </div>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  <span>🐍 <b>PyHero</b> — Python Course Platform</span>
+  <span class="flex"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="quizzes.html">Quizzes</a></span>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

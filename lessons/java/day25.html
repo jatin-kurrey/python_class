@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 25 — Spring Boot Hello World — REST API Introduction | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day25.html">Day 25</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 25 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 25</div>
+    <h1>Spring Boot Hello World — REST API Introduction</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 25 min</span>
+      <span class="chip">🚀 Advanced — Phase 5</span>
+      <span class="chip">🎯 First API + @RestController + Browser se test</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>API kya hai? Real apps ka example</td><td>Discussion + Waiter analogy</td></tr>
+    <tr><td>10–20 min</td><td>REST, HTTP, JSON — teen shabd samjho</td><td>Board</td></tr>
+    <tr><td>20–35 min</td><td>Spring Boot project setup (start.spring.io + IDE)</td><td>Live setup</td></tr>
+    <tr><td>35–50 min</td><td>First endpoint: @RestController + @GetMapping</td><td>Live coding</td></tr>
+    <tr><td>50–65 min</td><td>@PathVariable — URL se data lena</td><td>Live coding</td></tr>
+    <tr><td>65–78 min</td><td>@RequestParam + ek chhota JSON response</td><td>Live coding</td></tr>
+    <tr><td>78–82 min</td><td>Browser vs Postman se testing</td><td>Discussion</td></tr>
+    <tr><td>Last 5 min</td><td>Test + Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+  <div class="card">
+    <h3>Step 1: API kya hai — Restaurant ka waiter 🍽️</h3>
+    <div class="speak">"Socho restaurant. Tum (app) kitchen (server/database) mein seedha ghus ke khana nahi bana sakte. Beech mein <b>waiter</b> hai — tum order dete ho, waiter kitchen tak le jata hai, khana lekar aata hai. <b>API wahi waiter hai</b> — apps ke beech ka messenger. Jab tum phone mein weather app kholte ho, wo apne server ke API se poochta hai: 'Delhi ka mausam?' — server jawab deta hai."</div>
+    <p>Yaad hai Day 24? Wahan user <b>button</b> dabata tha. Yahan app <b>URL</b> hit karta hai. Dono mein tumhara Java code react karta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: REST, HTTP, JSON — teen naye shabd</h3>
+    <div class="speak">"Teen shabd yaad karo. <b>HTTP</b> = baat karne ki bhasha (GET = 'mujhe data do', POST = 'ye naya data rakho'). <b>REST</b> = API design ka style — har cheez ka ek URL address hota hai. <b>JSON</b> = data ka packing format — <code>{"name": "Aarav"}</code> jaisa, jo har language samajhti hai. In teeno ke saath duniya ki saari apps ek doosre se baat karti hain."</div>
+    <ul>
+      <li><b>GET</b> — data <b>padhna</b> (browser URL kholna = GET hi hai)</li>
+      <li><b>POST</b> — naya data <b>banana</b></li>
+      <li><b>PUT</b> — data <b>badalna</b> &nbsp;•&nbsp; <b>DELETE</b> — data <b>hatana</b></li>
+    </ul>
+    <p> Dekho? CRUD wapas aa gaya — bas ab HTTP verbs ke roop mein. Day 23 ka JDBC aur aaj ka REST — same 4 kaam, naya darwaza.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Spring Boot kya hai — ready-made ghar 🏗️</h3>
+    <div class="speak">"Java se web server banana khud bahut kaam hai — wiring, configuration, security... Spring Boot ek <b>ready-made ghar</b> hai — walls, bijli, paani sab fitted aata hai. Tumhe sirf kamre sajane hain (apne endpoints likhne hain). Isliye duniya ki zyada tar Java companies Spring Boot hi use karti hain."</div>
+    <ul>
+      <li><b>Spring Framework</b> — Java ka sabse bada app framework (dependency injection, etc.)</li>
+      <li><b>Spring Boot</b> — uska shortcut version: kam configuration, built-in server (Tomcat)</li>
+      <li><b>Embedded server</b> — Tomcat program ke andar hi chalta hai; alag se Apache install karne ki zaroorat nahi</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Project setup — start.spring.io se 🚀</h3>
+    <div class="speak">"Spring Boot project banane ka aasan rasta: browser mein <b>start.spring.io</b> kholo. Project: Maven, Language: Java, Spring Boot: 3.x. Dependencies mein <b>Spring Web</b> add karo — yahi web server aur REST ka saman deta hai. Generate dabao → zip download → extract → IDE mein kholo. Bas — project ready!"</div>
+    <ul>
+      <li>Main class pehle se bana hota hai — <code>@SpringBootApplication</code> wali</li>
+      <li>Run karo → console mein Tomcat port <b>8080</b> pe start hota dikhega</li>
+      <li>Ab tumhara computer ek web server ban gaya — bas usse baat karne ka tareeka seekhna hai</li>
+    </ul>
+    <div class="warn">⚠️ Port 8080 pehle se busy ho toh error aayega — ya purana program band karo, ya <code>application.properties</code> mein <code>server.port=8081</code> likh do.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Annotations — Spring ki post-it notes 📌</h3>
+    <div class="speak">"Spring mein @ wale notes sabse important hain. <code>@RestController</code> kehta hai — 'ye class requests sune gi'. <code>@GetMapping("/hello")</code> kehta hai — 'jo bhi /hello URL pe GET aaye, is method ko chalao'. Tum method likhte ho, Spring khud URL ka mapping, server chalana, response bhejna — sab sambhal leta hai. Isi ko <b>framework ka magic</b> kehte hain."</div>
+    <p>Ek aur annotation aaj: <code>@ResponseBody</code> — par <code>@RestController</code> mein ye already included hai, isliye seedha String return kar sakte ho.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: URL se data — @PathVariable aur @RequestParam 📬</h3>
+    <div class="speak">"Ab user se data kaise aata hai? Do raste. <b>@PathVariable</b> — URL ke andar hi data: <code>/greet/Aarav</code>. Jaise post office mein ghar ka address hi pehchaan hai. <b>@RequestParam</b> — URL ke aage chipka hua sawal: <code>/greet?name=Aarav</code>. Jaise form mein blank bhar ke bhejna. Dono aaj seekhenge."</div>
+    <div class="tip">🍬 JSON response ke liye bas ek Map ya ek chhota class return kar do — Spring khud usko JSON bana deta hai. Ye magic aaj dikhayenge, detail agle course mein.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>API:</b> Application Programming Interface — do software ke beech baat karne ka contract/medium.</li>
+      <li><b>REST API:</b> HTTP ke upar bana API style — har resource ka URL, operations ke liye HTTP methods.</li>
+      <li><b>HTTP Method:</b> Request ka intent — GET (read), POST (create), PUT (update), DELETE (remove).</li>
+      <li><b>JSON:</b> JavaScript Object Notation — data exchange ka text format, key-value pairs mein.</li>
+      <li><b>Spring Boot:</b> Java framework jo production-ready applications kam configuration mein banata hai (embedded Tomcat server ke saath).</li>
+      <li><b>Endpoint:</b> API ka ek address — URL + method ka combination jo ek specific kaam karta hai.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Request → Response Flow (board pe draw karo)</h3>
+    <pre class="src"> Browser/Postman            Tomcat Server              Tumhara Code
+      |                           |                          |
+ GET /hello  ────────→  URL match karo  ────────→  @GetMapping("/hello")
+      |                           |                  wala method
+      |                           |                          |
+      |           ←────────────  response  ←────────  return "Hello!"
+      |                                                          |
+ JSON/String  ←────────  HTTP 200 OK  ←────────────────────┘</pre>
+    <p>Har request ka ye hi rasta hai — bas URL aur method badalte rehte hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>C. HTTP Methods vs CRUD Mapping</h3>
+    <table>
+      <tr><th>HTTP Method</th><th>CRUD kaunsa</th><th>Kab use</th><th>Example URL</th></tr>
+      <tr><td><code>GET</code></td><td>Read</td><td>Data nikalna</td><td><code>/students</code></td></tr>
+      <tr><td><code>POST</code></td><td>Create</td><td>Naya record</td><td><code>/students</code> (body mein data)</td></tr>
+      <tr><td><code>PUT</code></td><td>Update</td><td>Purana badalna</td><td><code>/students/3</code></td></tr>
+      <tr><td><code>DELETE</code></td><td>Delete</td><td>Hatana</td><td><code>/students/3</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Aaj ke Annotations + Setup Checklist</h3>
+    <table>
+      <tr><th>Annotation</th><th>Kya karta hai</th><th>Example</th></tr>
+      <tr><td><code>@SpringBootApplication</code></td><td>Main class ka marker — app yahin se start</td><td>main class pe (pehle se hota hai)</td></tr>
+      <tr><td><code>@RestController</code></td><td>Class ko API controller banata hai</td><td>class declaration pe</td></tr>
+      <tr><td><code>@GetMapping("/path")</code></td><td>GET request ko method se jodta hai</td><td>method pe</td></tr>
+      <tr><td><code>@PathVariable</code></td><td>URL ke hisse ko parameter banata hai</td><td><code>/greet/{name}</code></td></tr>
+      <tr><td><code>@RequestParam</code></td><td><code>?key=value</code> ko parameter banata hai</td><td><code>?name=Aarav</code></td></tr>
+    </table>
+    <ul>
+      <li>start.spring.io → Maven + Java + Spring Web dependency → Generate → IDE mein open</li>
+      <li>Run main class → console mein <code>Tomcat started on port 8080</code> dikhna chahiye</li>
+      <li>Test: browser mein <code>http://localhost:8080/hello</code> kholo</li>
+    </ul>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Spring Boot project pehle bana lo (start.spring.io) — phir ye order mein demos chalao:</p>
+  <div class="card"><h3>Demo 1 – Project Setup + Pehli Baar Run</h3>
+    <p>start.spring.io se project banao (Maven, Java, dependency: <b>Spring Web</b>), IDE mein kholo, main class run karo.</p>
+    <pre class="src">// DemoApplication.java — start.spring.io ye file khud bana ke deta hai
+package com.example.demo;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class DemoApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    }
+}</pre>
+    <div class="out">  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.x.x)
+
+...
+Tomcat started on port 8080 (http) with context path ''
+Started DemoApplication in 2.314 seconds</div>
+    <p>👉 Ye line dhoondo console mein: <b>"Tomcat started on port 8080"</b> — matlab tumhara computer ab ek web server hai. Browser kholo: <code>http://localhost:8080</code> — abhi 404 error aayega (koi endpoint nahi hai), ye normal hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – First Endpoint: /hello 🎉</h3>
+    <p>Nayi file: <code>HelloController.java</code> — same package (<code>com.example.demo</code>) mein banao.</p>
+    <pre class="src">package com.example.demo;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class HelloController {
+
+    @GetMapping("/hello")
+    public String sayHello() {
+        return "Hello from Spring Boot!";
+    }
+
+    @GetMapping("/about")
+    public String about() {
+        return "PyHero Java Course - Day 25";
+    }
+}</pre>
+    <p>Server chalu karke (ya restart karke) browser mein kholo:</p>
+    <div class="out">http://localhost:8080/hello  →  Hello from Spring Boot!<br>http://localhost:8080/about  →  PyHero Java Course - Day 25</div>
+    <p>👉 Bas 5 lines code — aur tumhara pehla REST API zinda hai. <code>@GetMapping("/hello")</code> ne URL ko method se jod diya, return value seedha browser mein pahunch gayi.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – @PathVariable: URL ke andar se data</h3>
+    <p><code>HelloController.java</code> mein ek aur method add karo:</p>
+    <pre class="src">import org.springframework.web.bind.annotation.PathVariable;
+
+    @GetMapping("/greet/{name}")
+    public String greet(@PathVariable String name) {
+        return "Namaste, " + name + "! Welcome to Spring Boot.";
+    }</pre>
+    <div class="out">http://localhost:8080/greet/Aarav  →  Namaste, Aarav! Welcome to Spring Boot.<br>http://localhost:8080/greet/Diya   →  Namaste, Diya! Welcome to Spring Boot.</div>
+    <p>👉 <code>{name}</code> URL ka ek <b>khaali dabba</b> hai — jo bhi us jagah likhoge, wahi <code>@PathVariable String name</code> mein aa jayega. Ek method, infinite greetings!</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – @RequestParam: ?key=value se data + 400 Error 🤯</h3>
+    <p>Do numbers ka sum — query parameters se:</p>
+    <pre class="src">import org.springframework.web.bind.annotation.RequestParam;
+
+    @GetMapping("/sum")
+    public String sum(@RequestParam int a, @RequestParam int b) {
+        return "Sum of " + a + " and " + b + " = " + (a + b);
+    }</pre>
+    <div class="out">http://localhost:8080/sum?a=10&amp;b=20  →  Sum of 10 and 20 = 30<br>http://localhost:8080/sum?a=5&amp;b=7    →  Sum of 5 and 7 = 12</div>
+    <p>Ab test karo: <code>http://localhost:8080/sum?a=10</code> (b bhool gaye):</p>
+    <div class="out">Whitelabel Error Page<br>This application has no explicit configuration for /error...<br><br>HTTP Status: 400 — Bad Request<br>(console mein: Required request parameter 'b' for method... is not present)</div>
+    <p>👉 <b>400 Bad Request</b> = tumhari request hi galat thi — parameter missing. Ye HTTP status codes ka pehla live deedar hai: 200 = OK, 400 = tumhari galti, 404 = URL nahi mila, 500 = server ki galti.</p>
+    <div class="tip">🍬 Optional parameter chahiye toh: <code>@RequestParam(defaultValue = "0") int b</code> — ab b na do toh 0 maan lega, error nahi aayega.</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – JSON Response: API ki asli language 📦</h3>
+    <p>Ab String ki jagah <b>Map</b> return karo — Spring khud JSON bana dega:</p>
+    <pre class="src">import java.util.HashMap;
+import java.util.Map;
+
+    @GetMapping("/student")
+    public Map&lt;String, Object&gt; student() {
+        Map&lt;String, Object&gt; student = new HashMap&lt;&gt;();
+        student.put("id", 1);
+        student.put("name", "Aarav");
+        student.put("marks", 82);
+        return student;
+    }</pre>
+    <div class="out">http://localhost:8080/student  →<br><br>{"id":1,"name":"Aarav","marks":82}</div>
+    <p>👉 Humne JSON ka ek shabd bhi nahi likha — sirf Map return kiya, aur Spring ne usko JSON bana diya. <b>Ye hai framework ka magic.</b> Mobile apps aur frontend websites isi JSON ko padhti hain.</p>
+    <div class="warn">⚠️ Ek hi URL pe do methods map mat karo (do baar <code>@GetMapping("/hello")</code>) — startup pe hi <code>IllegalStateException: Ambiguous mapping</code> aayega. Har URL unique hona chahiye.</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>API kya hai — apne shabdon mein?</td><td>Do software ke beech ka messenger/contract — ek data ya kaam maangta hai, doosra deliver karta hai</td></tr>
+      <tr><td>2</td><td>GET aur POST mein kya difference?</td><td>GET data padhne ke liye (URL mein sab dikhta hai), POST naya data bhejne ke liye (body mein jaata hai)</td></tr>
+      <tr><td>3</td><td>@PathVariable aur @RequestParam mein difference?</td><td>PathVariable URL ke path se aata hai (/greet/Aarav); RequestParam ?key=value se aata hai (/sum?a=10)</td></tr>
+      <tr><td>4</td><td>Port 8080 kya hai?</td><td>Server ka darwaza number — us machine pe chal rahe server se baat karne ka address hissa</td></tr>
+      <tr><td>5</td><td>404 aur 400 mein kya farak?</td><td>404 = jo URL maanga wo exist nahi karta; 400 = URL hai par request galat hai (parameter missing jaise)</td></tr>
+      <tr><td>6</td><td>Map return kiya, browser ko JSON mila — kaun banata hai JSON?</td><td>Spring Boot khud (Jackson library se) — hum sirf object return karte hain</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code / Situation</th><th>Answer</th></tr>
+      <tr><td><code>@GetMapping("/hi")</code> return "Hey" — browser: /hello kholo</td><td>404 Not Found — URL match nahi hua</td></tr>
+      <tr><td><code>/greet/{name}</code> pe <code>/greet/</code> kholo (khaali)</td><td>404 — {name} ke liye value hi nahi mili</td></tr>
+      <tr><td><code>@RequestParam int a</code>, browser ne <code>?a=abc</code> bheja</td><td>400 Bad Request — "abc" int mein convert nahi hua</td></tr>
+      <tr><td>Do methods, dono pe <code>@GetMapping("/same")</code></td><td>App start hi nahi hogi — Ambiguous mapping error</td></tr>
+      <tr><td>Method ne <code>List&lt;String&gt;</code> return kiya</td><td>JSON array ban ke aayega: ["a","b","c"] jaisa</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code / Situation</th><th>Error / Fix</th></tr>
+      <tr><td><code>@RestController</code> class pe lagana bhool gaye</td><td>URL hit pe 404 — Spring ko pata hi nahi ki ye controller hai</td></tr>
+      <tr><td>Port 8080 already in use</td><td>Purana process band karo ya <code>server.port=8081</code> application.properties mein</td></tr>
+      <tr><td><code>@PathVariable String name</code> par URL mein <code>{naam}</code> likha</td><td>Placeholder ka naam aur variable ka naam same hona chahiye — dono <code>name</code> karo</td></tr>
+      <tr><td>Spring Web dependency add nahi ki project banate waqt</td><td><code>spring-boot-starter-web</code> dependency pom.xml mein add karo</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <div class="card">
+    <h3>Quick Test — 5 marks (2 min theory + 3 min code)</h3>
+    <table>
+      <tr><th style="width:8%">Q</th><th style="width:52%">Question</th><th>Marks</th></tr>
+      <tr><td>1</td><td>REST API kya hai — ek line mein.</td><td>1</td></tr>
+      <tr><td>2</td><td>HTTP methods aur CRUD ka mapping likho.</td><td>1</td></tr>
+      <tr><td>3</td><td>200, 400, 404 status codes ka matlab?</td><td>1</td></tr>
+      <tr><td>4</td><td>Code likho: <code>/welcome/{city}</code> endpoint jo "Welcome to &lt;city&gt;!" return kare.</td><td>2</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Model Answers (Teacher Reference)</h3>
+    <ol>
+      <li>HTTP ke upar bana API style — har resource ka URL hota hai aur HTTP methods se operations hote hain.</li>
+      <li>GET → Read, POST → Create, PUT → Update, DELETE → Delete.</li>
+      <li>200 = OK (safal), 400 = Bad Request (client ki galti), 404 = Not Found (URL exist nahi karta).</li>
+      <li>
+        <pre class="src">@GetMapping("/welcome/{city}")
+public String welcome(@PathVariable String city) {
+    return "Welcome to " + city + "!";
+}</pre>
+      </li>
+    </ol>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>Naya endpoint <code>/time</code> banao jo current time return kare (<code>java.time.LocalTime.now()</code> use karo).</li>
+      <li><code>/double/{num}</code> endpoint banao jo number ka double return kare — <code>/double/21</code> → "Double of 21 is 42".</li>
+      <li><code>/area</code> endpoint banao <code>?length=</code> aur <code>?width=</code> params se rectangle ka area return kare.</li>
+      <li><code>/students</code> endpoint banao jo <b>3 students ki JSON list</b> return kare (List of Maps).</li>
+      <li><code>/greet</code> ko aisa banao ki <code>?name=</code> na do toh "Guest" greet kare (defaultValue use karo).</li>
+      <li><b>Bonus:</b> Ek <code>/even/{num}</code> endpoint banao jo JSON return kare: <code>{"number": 8, "isEven": true}</code>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solution Hints (Teacher Reference — Q4 aur Bonus ka core)</h3>
+    <pre class="src">// Q4: JSON list
+@GetMapping("/students")
+public List&lt;Map&lt;String, Object&gt;&gt; students() {
+    List&lt;Map&lt;String, Object&gt;&gt; list = new ArrayList&lt;&gt;();
+
+    Map&lt;String, Object&gt; s1 = new HashMap&lt;&gt;();
+    s1.put("id", 1); s1.put("name", "Aarav"); s1.put("marks", 82);
+    list.add(s1);
+
+    // s2, s3 same pattern se...
+    return list;   // JSON array ban ke aayega
+}
+// Output: [{"id":1,"name":"Aarav","marks":82}, {...}, {...}]
+
+// Bonus: boolean value Map mein daal do — JSON mein true/false ban jayega
+@GetMapping("/even/{num}")
+public Map&lt;String, Object&gt; even(@PathVariable int num) {
+    Map&lt;String, Object&gt; result = new HashMap&lt;&gt;();
+    result.put("number", num);
+    result.put("isEven", num % 2 == 0);
+    return result;
+}
+// Output: {"number":8,"isEven":true}</pre>
+    <p>Q5 ka hint: <code>@RequestParam(defaultValue = "Guest") String name</code> — ab <code>/greet</code> bina param bhi chalega.</p>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>API ka waiter analogy samjhaya aur HTTP methods (GET/POST/PUT/DELETE) board pe likhwaye</span></label>
+    <label><input type="checkbox" data-id="c2"><span>start.spring.io se project sabke laptop pe banaya aur run kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Tomcat started on port 8080 wali line sabko dikhayi</span></label>
+    <label><input type="checkbox" data-id="c4"><span>/hello endpoint browser se test karaya — pehla API zinda hua</span></label>
+    <label><input type="checkbox" data-id="c5"><span>@PathVariable aur @RequestParam dono demos chalaye (400 error bhi dikhaya)</span></label>
+    <label><input type="checkbox" data-id="c6"><span>JSON response demo karaya + student test + homework de diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Demo 1 ka Spring banner aur "Tomcat started on port 8080" — ye moment students ke liye magic hai. Ruk ke sabko console dikhao, aur bolo "tumhara laptop ab server hai".</div>
+  <div class="tip"><b>2.</b> Har endpoint browser mein khud se hit karwao, sirf dikhana nahi — URL bar mein type karne se URL ka structure haath mein aata hai.</div>
+  <div class="tip"><b>3.</b> 400 wala demo (parameter missing) zaroor karwao — error codes se darr nahi, dosti banwao. "404 matlab rasta nahi mila, 400 matlab rasta mila par tum galat sawal pooch rahe ho."</div>
+  <div class="tip"><b>4.</b> CRUD bridge repeat karo: Day 23 JDBC mein database CRUD kiya, aaj HTTP CRUD dekha — Day 26 ke banking project mein dono judenge (database + interface).</div>
+  <div class="tip"><b>5.</b> Career line zaroor bolna: "Spring Boot + REST API hi wo skill hai jispe Java jobs ki sabse badi demand hai — aaj tumne uski pehli seedhi chadhi." Motivation iske bina adhoora hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day24.html"><span class="dir">← PREV</span>Day 24: GUI Introduction — Swing Basics</a>
+    <a href="day26.html"><span class="dir">NEXT →</span>Day 26: Project — Console Banking Application</a>
+  </div>
+
+  <footer>☕ PyHero • Day 25 of 30 • Pehla API zinda hai — kal "banking project" bolna 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d25-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

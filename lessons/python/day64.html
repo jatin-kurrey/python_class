@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 64 — Async in Practice — aiohttp API Calls, gather(), Rate Limiting | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day64.html">Day 64</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 64 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 64</div>
+    <h1>Async in Practice — aiohttp API Calls, gather(), Rate Limiting</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20–30 min</span>
+      <span class="chip">🧠 Advanced (Phase 12)</span>
+      <span class="chip">🎯 Real APIs async fetch karna + Semaphore se speed control</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: event loop, await, gather</td><td>Discussion</td></tr>
+    <tr><td>10–15 min</td><td>aiohttp install + kyu <code>requests</code> async mein nahi chalega</td><td>Setup + Discussion</td></tr>
+    <tr><td>15–30 min</td><td>Pehli async request — session, response, json()</td><td>Live coding</td></tr>
+    <tr><td>30–50 min</td><td>Sequential vs gather — 5 real API calls ki timing</td><td>Live demo</td></tr>
+    <tr><td>50–65 min</td><td>Rate limiting — <code>asyncio.Semaphore</code></td><td>Live coding</td></tr>
+    <tr><td>65–75 min</td><td>Status codes aur errors handle karna</td><td>Live coding</td></tr>
+    <tr><td>75–85 min</td><td>Real-world checklist — retry, timeout, headers</td><td>Board</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Test + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Aaj theory se practice tak 🎬</h3>
+    <div class="speak">"Kal humne event loop seekha — waiter wali kahani. Aaj us waiter ko asli restaurant mein lagayenge. Hum <b>real APIs</b> ko call karenge — network pe jaake data laayenge — aur dekhenge ki asyncio se 5 calls 1 second mein kaise ho jaati hain jo sequentially 5 second leti. Sabse pehle naya tool: <code>aiohttp</code> — 'async input output http' — ye wo library hai jo HTTP requests ko <b>await-able</b> banati hai."</div>
+    <pre class="src">pip install aiohttp</pre>
+    <div class="warn">⚠️ Students ye zaroor poochenge: "requests library use kyu nahi ki?" Jawab ready rakho: <code>requests</code> <b>blocking</b> hai — jab tak response nahi aata, poora event loop ruk jata hai. Async code mein sirf async libraries (<code>aiohttp</code>, <code>httpx</code> ke async mode) use hoti hain. Blocking library + asyncio = single-threaded aur bhi slow.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: ClientSession — phone ka ek hi call 📱</h3>
+    <div class="speak">"<code>ClientSession</code> socho ek <b>phone line</b> hai jo humne server se khol li. Har request ke liye naya phone uthana (naya connection banana) mehenga hai — connection dobara banana, security check, sab repeat. Session ban jao, aur saari calls usi line pe karo. Isliye pattern hamesha yahi hai: <code>async with aiohttp.ClientSession() as session:</code> — ek baar kholo, saare kaam karo, band karo."</div>
+    <p>Pattern ko board pe likhwao — ye har aiohttp program ka skeleton hai:</p>
+    <pre class="src">async with aiohttp.ClientSession() as session:
+    async with session.get(url) as response:
+        data = await response.json()</pre>
+    <p>Do <code>async with</code> — pehla session (phone line), doosra response (is call ka receipt). Aur har wait wali jagah <code>await</code>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Real timing demo — 5 APIs ki kahani ⏱️</h3>
+    <div class="speak">"Ab wo demo jo kal ke gather() wale slide se aage le jata hai — <b>asli network</b> pe. 5 URLs, har ek server pe ~1 second leta hai. Sequential loop = ~5-6 second. <code>gather()</code> = ~2 second. Ye khud chalao screen pe, timer dikhao. Student khud dekhega ki network wait — jo pehle program ko rokta tha — ab overlap ho raha hai."</div>
+    <p><b>Poochne wala question:</b> Sequential 6.9 sec aaya jabki har call "1 second" ki thi — extra time kahan gaya?<br>
+    <b style="color:var(--green)">Answer:</b> Network latency — connect hone ka time, server ki asli load, response safar karne ka time. Delay/1 ka matlab "kam se kam 1 second", exact nahi.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Rate limiting — bina brake ke gaadi 🚦</h3>
+    <div class="speak">"Ab ek problem jo tumhe har real project mein milegi. Socho tumhe 10,000 products ke prices fetch karne hain. Tumne <code>gather()</code> se sab ek saath bheje — server ne dekha 10,000 requests ek second mein — aur tumhe <b>429 Too Many Requests</b> ya IP ban de diya. Server tumhe spammer samajh gaya. Isliye <b>rate limiting</b> — ek waqt pe kitni requests ja sakti hain, ye hum khud control karte hain. Tool: <code>asyncio.Semaphore(n)</code> — socho parking mein <b>n tokens</b>: request ko token chahiye tabhi aage badhne ka, kaam khatam toh token wapas."</div>
+    <pre class="src">sem = asyncio.Semaphore(3)     # sirf 3 tokens
+
+async def fetch(url):
+    async with sem:            # token lo (mile toh!)
+        ...                    # request karo
+    # token wapas chala gaya — agla wait kar raha ab ja sakta hai</pre>
+    <div class="tip">🍬 Semaphore ki analogy: disco ke andar "maximum 3 people at a time" wala board — ek nikla, tabhi agla andar. <code>with sem</code> ke andar ka code = disco ke andar ka time.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Status code — sab 200 nahi hota ⚠️</h3>
+    <div class="speak">"Real APIs mein har request successful nahi hoti — 404 (page nahi mila), 429 (bahut zyada requests), 500 (server ka apna problem). <code>aiohttp</code> in pe exception nahi deta by default — <b>tumhe <code>response.status</code> check karna padta hai</b>. Aur agar koi request poori tarah fail ho jaye (network down), toh <code>gather(..., return_exceptions=True)</code> — kal seekha tha, aaj use karenge."</div>
+    <p>Board pe ye 3-step discipline likhwao:</p>
+    <ol>
+      <li><code>resp.status == 200</code> check karo</li>
+      <li>Exceptions ko <code>return_exceptions=True</code> se collect karo</li>
+      <li>Har request ko <code>timeout</code> do — koi call hamesha ke liye atki na rahe</li>
+    </ol>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>aiohttp:</b> An async HTTP client/server library for Python — requests ko awaitable banata hai.</li>
+      <li><b>ClientSession:</b> An object that manages a pool of connections — reuse hota hai, isliye fast.</li>
+      <li><b>Rate Limiting:</b> Controlling how many requests go out per unit time — server ko protect karta hai aur bhi, aapko bhi.</li>
+      <li><b>Semaphore:</b> A counter-based lock that allows at most <code>n</code> tasks to enter a block at the same time.</li>
+      <li><b>HTTP Status Code:</b> Server ka jawab-number — 200 OK, 404 Not Found, 429 Too Many Requests, 5xx server error.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. aiohttp Skeleton (board pe poora likhwao)</h3>
+    <pre class="src">import asyncio, aiohttp
+
+async def fetch(session, url):
+    async with session.get(url) as resp:
+        resp.raise_for_status()          # 4xx/5xx pe exception
+        return await resp.json()
+
+async def main():
+    async with aiohttp.ClientSession() as session:
+        results = await asyncio.gather(*(fetch(session, u) for u in urls))
+
+asyncio.run(main())</pre>
+    <div class="warn">⚠️ Session ko <b>har request mein naya mat banao</b> — session reuse hi speed ka raaz hai. Ek session, kai requests.</div>
+  </div>
+
+  <div class="card">
+    <h3>C. Status Codes Cheat Sheet</h3>
+    <table>
+      <tr><th>Code</th><th>Matlab</th><th>Tumhara kaam</th></tr>
+      <tr><td><code>200</code></td><td>OK</td><td>Data process karo</td></tr>
+      <tr><td><code>404</code></td><td>Not Found</td><td>URL check karo, skip karo</td></tr>
+      <tr><td><code>429</code></td><td>Too Many Requests</td><td>Rate limit badhao, retry with delay</td></tr>
+      <tr><td><code>500/502/503</code></td><td>Server error</td><td>Retry (thoda wait karke)</td></tr>
+      <tr><td><code>401/403</code></td><td>Auth problem</td><td>API key / token check karo</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. Semaphore vs Lock — farak samjho</h3>
+    <table>
+      <tr><th></th><th>Lock (Day 61)</th><th>Semaphore (aaj)</th></tr>
+      <tr><td><b>Kitne andar</b></td><td>Sirf 1</td><td>n (hum decide karte hain)</td></tr>
+      <tr><td><b>Use</b></td><td>Shared data protect karna</td><td>Concurrency limit lagana</td></tr>
+      <tr><td><b>Example</b></td><td>Balance update</td><td>Max 3 API calls ek saath</td></tr>
+    </table>
+    <div class="tip">🍬 Lock = Semaphore(1) — ye line bol do, concept turant jud jata hai.</div>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+  <p class="sub">Demos httpbin.org pe hain — free test API server. Network timings har run mein thodi badalti hain — wo normal hai.</p>
+
+  <div class="card"><h3>Demo 1 – Pehli async HTTP request</h3>
+    <pre class="src">import asyncio
+import aiohttp
+
+async def main():
+    async with aiohttp.ClientSession() as session:
+        async with session.get("https://httpbin.org/get") as response:
+            print("Status code :", response.status)
+            data = await response.json()
+            print("URL         :", data["url"])
+            print("Content-Type:", response.headers["Content-Type"])
+
+asyncio.run(main())</pre>
+    <div class="out">Status code : 200<br>URL         : https://httpbin.org/get<br>Content-Type: application/json</div>
+    <p><b>Point out karo:</b> <code>await response.json()</code> — body bhi await hoti hai, kyunki data network se aata hai. <code>response.status</code> aur <code>response.headers</code> await nahi maangte — wo headers pehle hi aa chuke hote hain.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – 5 API calls: sequential vs gather (WOW moment 🤯)</h3>
+    <pre class="src">import asyncio, time
+import aiohttp
+
+URLS = [f"https://httpbin.org/delay/1?id={i}" for i in range(1, 6)]
+
+async def fetch(session, url):
+    async with session.get(url) as resp:
+        data = await resp.json()
+        return data["args"]["id"]
+
+async def main():
+    async with aiohttp.ClientSession() as session:
+        t0 = time.time()
+        for url in URLS:                      # ek ke baad ek
+            await fetch(session, url)
+        print(f"Sequential : {time.time() - t0:.2f} sec")
+
+        t0 = time.time()
+        results = await asyncio.gather(*(fetch(session, u) for u in URLS))
+        print(f"gather()   : {time.time() - t0:.2f} sec")
+        print("Results    :", results)
+
+asyncio.run(main())</pre>
+    <div class="out">Sequential : 6.93 sec<br>gather()   : 1.82 sec<br>Results    : ['1', '2', '3', '4', '5']</div>
+    <p><b>Samjhao:</b> 5 calls jo ek ke baad ek ~7 second leti thin — ek saath ~2 second mein. Network wait overlap ho gaya. Results input order mein hain (1,2,3,4,5) — gather ka rule yaad hai na? Timings har run mein badlengi — network ka mood hai, code ka nahi.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Semaphore se rate limiting 🚦</h3>
+    <pre class="src">import asyncio, time
+import aiohttp
+
+URLS = [f"https://httpbin.org/get?page={i}" for i in range(1, 11)]
+sem = asyncio.Semaphore(3)          # max 3 requests ek saath
+
+async def fetch(session, url):
+    async with sem:                 # token mila? tabhi aage badho
+        async with session.get(url) as resp:
+            body = await resp.json()
+            print(f"page {body['args']['page']} done")
+            return resp.status
+
+async def main():
+    async with aiohttp.ClientSession() as session:
+        t0 = time.time()
+        statuses = await asyncio.gather(*(fetch(session, u) for u in URLS))
+        print(f"\n10 requests, max 3 concurrent: {time.time() - t0:.2f} sec")
+        print("All success:", all(s == 200 for s in statuses))
+
+asyncio.run(main())</pre>
+    <div class="out">page 3 done<br>page 1 done<br>page 2 done<br>page 4 done<br>page 5 done<br>page 6 done<br>page 7 done<br>page 8 done<br>page 9 done<br>page 10 done<br><br>10 requests, max 3 concurrent: 1.62 sec<br>All success: True</div>
+    <p><b>Samjhao:</b> 10 requests thi, lekin kisi bhi waqt max 3 hi andar thi — baaki token ka wait kar rahi thin. Isliye server ne koi 429 nahi diya. Completion order (3, 1, 2, ...) dekho — predictable nahi, lekin limit hamesha respected.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Status codes handle karna</h3>
+    <pre class="src">import asyncio
+import aiohttp
+
+URLS = [
+    "https://httpbin.org/status/200",
+    "https://httpbin.org/status/404",
+    "https://httpbin.org/status/500",
+]
+
+async def fetch(session, url):
+    async with session.get(url) as resp:
+        return url.split("/")[-2] + "/" + url.split("/")[-1], resp.status
+
+async def main():
+    async with aiohttp.ClientSession() as session:
+        results = await asyncio.gather(*(fetch(session, u) for u in URLS))
+        for url_part, status in results:
+            mark = "OK " if status == 200 else "FAIL"
+            print(f"{mark}  /{url_part:&lt;10} -&gt; status {status}")
+
+asyncio.run(main())</pre>
+    <div class="out">OK   /status/200 -&gt; status 200<br>FAIL  /status/404 -&gt; status 404<br>FAIL  /status/500 -&gt; status 500</div>
+    <p><b>Samjhao:</b> httpbin ka <code>/status/N</code> endpoint jaan boojh ke N status code deta hai — testing ke liye perfect. 404 aur 500 pe exception nahi aaya — humne khud check kiya. Agar <code>resp.raise_for_status()</code> laga do, toh 4xx/5xx pe <code>ClientResponseError</code> aayega — jo <code>return_exceptions=True</code> ke saath handle hota hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td><code>requests</code> library async code mein kyu nahi?</td><td>Wo blocking hai — call ke waqt poora event loop ruk jata hai; async ke liye aiohttp/httpx(async) use karo</td></tr>
+      <tr><td>2</td><td>Session reuse kyu zaroori hai?</td><td>Naya connection banana (TCP + TLS handshake) mehenga hai; session connections ka pool reuse karta hai</td></tr>
+      <tr><td>3</td><td>Semaphore(3) ka exact matlab?</td><td>Ek waqt pe max 3 tasks us block ke andar — 4th token milene ka wait karega</td></tr>
+      <tr><td>4</td><td>429 aaya toh kya karoge?</td><td>Concurrency kam karo (Semaphore chhota), ya requests ke beech delay dalo, ya retry with backoff</td></tr>
+      <tr><td>5</td><td>gather mein ek request fail hui, baaki ka kya hoga?</td><td>Default: poora gather exception se ud jata hai; <code>return_exceptions=True</code> se errors bhi results list mein aate hain</td></tr>
+      <tr><td>6</td><td>10,000 URLs — kya sab gather mein daal dun?</td><td>Nahi — Semaphore ke saath batches mein, ya <code>asyncio.Queue</code> + worker pattern; unlimited concurrency server aur tum dono ke liye khatra hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>resp.status</code> ke liye <code>await</code> chahiye?</td><td>Nahi — status pehle hi aa chuka hota hai; <code>resp.json()</code>/<code>resp.text()</code> ko await chahiye</td></tr>
+      <tr><td><code>asyncio.Semaphore(1)</code> ≈ kya hai?</td><td><code>Lock</code> — ek waqt pe ek hi task</td></tr>
+      <tr><td>5 URLs × 1 sec delay, Semaphore(5) — total time?</td><td>~1-2 sec — sab ek saath chal sakte the</td></tr>
+      <tr><td>5 URLs × 1 sec delay, Semaphore(1) — total time?</td><td>~5+ sec — ek-ek karke (sequential jaisa)</td></tr>
+      <tr><td><code>raise_for_status()</code> kya karta hai?</td><td>4xx/5xx pe <code>ClientResponseError</code> raise karta hai</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 64 (Class End, Bina Help Ke) — 5 marks</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:38%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>ClientSession kya hai aur kyu use karte hain? (2 marks)</td><td>Connection pool manage karne wala object; connections reuse hote hain isliye har request naya handshake nahi karti — fast aur efficient.</td></tr>
+      <tr><td>2</td><td>Rate limiting kyu zaroori hai? (1 mark)</td><td>Server pe load na dalein aur khud 429/IP-ban se bachein — controlled concurrency se dono side safe.</td></tr>
+      <tr><td>3</td><td>Semaphore(3) ke saath 10 requests — max kitni ek saath? (1 mark)</td><td>3 — baaki token release hone ka wait karti hain.</td></tr>
+      <tr><td>4</td><td>404 aur 500 mein farak? (1 mark)</td><td>404 = client-side, resource nahi mila (URL galat); 500 = server-side, server ka internal error.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Question — Solution (Teacher Reference)</h3>
+    <pre class="src"># Q: 3 URLs fetch karo Semaphore(2) ke saath, har URL ka status aur
+#     title-length print karo, errors gracefully handle karo.
+import asyncio
+import aiohttp
+
+URLS = [
+    "https://httpbin.org/get?a=1",
+    "https://httpbin.org/status/404",
+    "https://httpbin.org/get?b=2",
+]
+sem = asyncio.Semaphore(2)
+
+async def fetch(session, url):
+    async with sem:
+        try:
+            async with session.get(url) as resp:
+                if resp.status == 200:
+                    return url, resp.status, "OK"
+                return url, resp.status, "FAIL"
+        except aiohttp.ClientError as e:
+            return url, None, f"ERROR: {e}"
+
+async def main():
+    async with aiohttp.ClientSession() as session:
+        for url, status, note in await asyncio.gather(
+                *(fetch(session, u) for u in URLS)):
+            print(f"{status}  {url}  {note}")
+
+asyncio.run(main())
+
+# Output (order vary ho sakta hai):
+# 200  https://httpbin.org/get?a=1  OK
+# 404  https://httpbin.org/status/404  FAIL
+# 200  https://httpbin.org/get?b=2  OK</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>httpbin.org ke <code>/delay/1</code> pe 8 requests — pehle <b>bina</b> Semaphore, phir <b>Semaphore(4)</b> ke saath — dono timings note karo aur 2-line analysis likho.</li>
+      <li>Ek program likho jo 5 alag <code>/get?name=X</code> URLs fetch kare aur har response se <code>args</code> nikal kar ek dictionary banao — <code>{"X": {...}}</code>.</li>
+      <li>Status-code checker: 10 URLs ki list do (kuch <code>/status/404</code>, kuch <code>/status/500</code>) — program har URL ka status print kare aur end mein summary: kitne OK, kitne FAIL.</li>
+      <li>Retry logic likho: ek request jo <code>/status/500</code> pe jaati hai — 3 baar retry karo, har try ke beech 1 second wait (asyncio.sleep) — final result report karo.</li>
+      <li><b>Bonus (challenging):</b> <code>aiohttp.ClientTimeout(total=2)</code> use karke ek request ko <code>/delay/5</code> pe bhejo — timeout exception ko catch karke "Request timed out" print karwao. Phir timeout badha kar 6 second aur dekho success hota hai ya nahi.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Hints (Teacher Reference)</h3>
+    <pre class="src"># Q4 ka core idea — retry with backoff:
+async def fetch_with_retry(session, url, tries=3):
+    for attempt in range(1, tries + 1):
+        async with session.get(url) as resp:
+            if resp.status == 200:
+                return "OK"
+            print(f"attempt {attempt}: status {resp.status}")
+        await asyncio.sleep(1)          # thoda ruk ke dobara
+    return "GAVE UP"
+
+# Q5 ka core:
+from aiohttp import ClientTimeout, ClientSession
+timeout = ClientTimeout(total=2)
+async with ClientSession(timeout=timeout) as session:
+    ...   # /delay/5 pe TimeoutError aayega — try/except mein pakdo</pre>
+    <div class="tip">Homework discussion mein ye poocho: "Retry har error pe karna chahiye?" — Jawab: 429/5xx pe retry theek hai, 404 pe retry bekaar hai (resource wapas nahi aayega). Smart retry = status code dekh ke decide karna.</div>
+  </div>
+
+
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span><code>pip install aiohttp</code> karke pehli async request chalayi</span></label>
+    <label><input type="checkbox" data-id="c2"><span><code>ClientSession</code> ka use samjha aur reuse kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Sequential vs <code>gather()</code> timing real APIs pe naapi</span></label>
+    <label><input type="checkbox" data-id="c4"><span><code>Semaphore</code> se 10 requests max-3-concurrent chalayi</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Status codes check karke errors handle kiye</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student test aur homework complete kiya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day63.html"><span class="dir">← PREV</span>Day 63: asyncio Introduction</a>
+    <a href="day65.html"><span class="dir">NEXT →</span>Day 65: GIL, Concurrency Patterns</a>
+  </div>
+
+  <footer>🐍 PyHero • Python Course • Day 64 of 90</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d64-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 78 — Hashing — Dictionaries &amp; Sets for Problem Solving | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day78.html">Day 78</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 78 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 78</div>
+    <h1>Hashing — Dictionaries &amp; Sets for Problem Solving</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧠 Advanced (DSA Phase 1)</span>
+      <span class="chip">🎯 O(1) lookup se 5 classic problems solve karna</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: kal ka two pointers + aaj ka promise — O(1) lookup</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Hashing kya hai — dict/set internals ka basic idea</td><td>Board + Discussion</td></tr>
+    <tr><td>25–40 min</td><td>Frequency counting pattern (dict + get)</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>Seen-set pattern — duplicates, two-sum</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td>Grouping pattern — anagrams + set operations</td><td>Board + Code</td></tr>
+    <tr><td>70–85 min</td><td>Prefix sum + hash (advanced) + Test</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Hashing kya hai — Locker Analogy 🔐</h3>
+    <div class="speak">"Socho gym ka locker system. Tum apna saman do, counter wala tumhe ek number deta hai, aur us number ke hisaab se seedha wahi locker khulta hai — poore 500 lockers ek-ek check karne ki zaroorat nahi. Hashing yehi karta hai: <b>key do → number milo → seedha wahan jao</b>. Python ka dict aur set isi engine pe chalte hain."</div>
+    <p>Isliye <code>d["key"]</code> aur <code>x in my_set</code> average O(1) hote hain — data 10 items ka ho ya 10 million ka, lookup ka time same rehta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: List vs Dict vs Set lookup 🥊</h3>
+    <div class="speak">"List mein koi cheez dhundhna jaise classroom mein roll number pooch ke har bachche se naam puchna. Dict/set mein dhundhna jaise attendance register kholna — naam dekho, seedha pata chal gaya. Dono kaam ho jaate hain, par ek mein n steps, doosre mein 1 step."</div>
+    <p>Yehi ek line DSA ka sabse bada cheat code hai: <b>"jab dhundhna ho baar-baar, hash mein daal do."</b></p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Pattern 1 — Frequency Counting 🔢</h3>
+    <div class="speak">"Sabse common pattern: har cheez kitni baar aayi. Jaise waiter sab orders yaad rakhta hai — 'Veg thali 3 baar, Paneer 2 baar'. Code mein: dict banao, har item aaye toh count badha do. <code>counts.get(x, 0) + 1</code> — yeh line ratna nahi, samajhna: agar pehli baar aaya toh 0 se shuru karo."</div>
+    <p>Isi pattern se banenge: first unique character, top-k frequent, anagram check — sab frequency ke khel hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Pattern 2 — Seen Set (Kya pehle aaya tha?) 👀</h3>
+    <div class="speak">"Doosra pattern: yaad rakhna ki kya <b>pehle aa chuka hai</b>. Jaise shaadi ki guest list pe check karte hain — 'aap aaye the kya?' Set mein daalte jao, har naye element se pehle poocho — 'tum pehle aaye the?' Ek sawaal, O(1) jawab."</div>
+    <p>Duplicates detection, cycle detection, two-sum — sab isi "seen" wale idea pe chalte hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Pattern 3 — Grouping (Same key, ek dabba) 🗂️</h3>
+    <div class="speak">"Teesra pattern: similar cheezon ko ek saath rakhna. School bag mein sab Science ke copies ek folder mein, sab Maths ke doosre mein. Dict ka key = folder ka naam, value = list of items. Anagram grouping isi se hoti hai — sorted word hi folder ka naam ban jaata hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Two-Sum — Aaj ka WOW moment 🤯</h3>
+    <div class="speak">"Kal two pointers se pair sum nikala tha — par wo sorted array mangta tha. Ab dekho magic: har number ke saath poocho — 'mera partner (target − main) pehle aa chuka hai kya?' Ek dict, ek pass, koi sorting nahi. O(n²) se seedha O(n). Interview mein yeh sabse zyada poocha jaane wala pattern hai."</div>
+    <p>Trade-off samjhao: hashing ne O(n) time diya, par O(n) extra space liya. Time-space tradeoff — ye phrase board pe likhwa lo.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Hash Function ka Basic Idea ⚙️</h3>
+    <div class="speak">"Hash function ek machine hai — jo bhi do, wo ek number nikalta hai. Jaise postal index: 'Jatin' → 42, toh Jatin ka data slot 42 pe. Same input hamesha same number deta hai, isliye dobara dhundhna sirf slot 42 ka safar hai. Collision (do cheezein ek slot pe) ho sakti hai — Python usko internally sambhal leta hai, humein bas O(1) <b>average</b> yaad rakhna hai."</div>
+    <div class="tip">🍬 Python mein <code>hash("hello")</code> try karwao — har run pe number badal sakta hai (randomization security ke liye), par ek run ke andar consistent rehta hai. Yeh detail curious students ko satisfy karti hai.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Hashing ki 3 Core Patterns</h3>
+    <ol>
+      <li><b>Frequency map:</b> "kitni baar aaya?" → <code>counts[x] = counts.get(x, 0) + 1</code></li>
+      <li><b>Seen set:</b> "pehle aaya tha kya?" → <code>if x in seen: ... ; seen.add(x)</code></li>
+      <li><b>Grouping:</b> "same wale ek saath" → <code>groups[key].append(item)</code> with <code>setdefault</code></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Complexity Comparison Table</h3>
+    <table>
+      <tr><th>Operation</th><th>list</th><th>dict / set (average)</th></tr>
+      <tr><td>Search (x hai kya?)</td><td>O(n)</td><td>O(1)</td></tr>
+      <tr><td>Insert</td><td>O(1) append / O(n) insert(0)</td><td>O(1)</td></tr>
+      <tr><td>Delete (by value)</td><td>O(n)</td><td>O(1)</td></tr>
+      <tr><td>Sorted order chahiye</td><td>✔ ready</td><td>❌ sort karna padega</td></tr>
+    </table>
+    <div class="warn">⚠️ Hash structures <b>unordered</b> hote hain (insertion order dict mein aajkal preserve hota hai, par "sorted by value" nahi). Sorted jawab chahiye toh <code>sorted()</code> lagao.</div>
+  </div>
+
+  <div class="card">
+    <h3>C. Dict &amp; Set Quick Syntax (Board pe likhwao)</h3>
+    <pre class="src">d = {}                       # empty dict
+d[key] = d.get(key, 0) + 1   # safe increment
+d.setdefault(key, []).append(x)   # grouping
+s = set()
+s.add(x); x in s; s.remove(x)
+set(a) &amp; set(b)   # intersection
+set(a) | set(b)   # union
+set(a) - set(b)   # difference</pre>
+  </div>
+
+  <div class="card">
+    <h3>D. Two-Sum ka Idea (Board Diagram)</h3>
+    <pre class="src">nums = [4, 7, 1, 9, 3]   target = 10
+
+i=0  num=4  need=6   seen={}          → store 4
+i=1  num=7  need=3   seen={4:0}       → store 7
+i=2  num=1  need=9   seen={4:0,7:1}   → store 1
+i=3  num=9  need=1   seen={...,1:2}   → store 9
+i=4  num=3  need=7   7 seen hai!  → (1, 4)</pre>
+    <p>Har element sirf ek baar dekha, har lookup O(1) → <b>O(n)</b> total, O(n) extra space.</p>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Frequency Counting: Word Counter</h3>
+    <pre class="src">def word_frequency(sentence):
+    counts = {}
+    for word in sentence.split():
+        counts[word] = counts.get(word, 0) + 1
+    return counts
+
+print(word_frequency("the quick brown fox jumps over the lazy dog the fox"))</pre>
+    <div class="out">{'the': 3, 'quick': 1, 'brown': 1, 'fox': 2, 'jumps': 1, 'over': 1, 'lazy': 1, 'dog': 1}</div>
+    <p>Ek pass, har word ek baar dekha — O(n). "the" 3 baar, "fox" 2 baar. Yehi logic search engines ke word indexes ka dil hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – First Non-Repeating Character</h3>
+    <pre class="src">def first_unique_char(s):
+    counts = {}
+    for ch in s:
+        counts[ch] = counts.get(ch, 0) + 1
+    for i, ch in enumerate(s):
+        if counts[ch] == 1:
+            return i
+    return -1
+
+print(first_unique_char("swiss"))</pre>
+    <div class="out">1</div>
+    <p>Index 1 = <code>w</code> (s 3 baar aaya, w sirf 1 baar). Do pass lagte hain par dono O(n) — total O(n). Interview favourite.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Two-Sum with Hash Map (WOW moment) 🤯</h3>
+    <pre class="src">def two_sum(nums, target):
+    seen = {}
+    for i, num in enumerate(nums):
+        need = target - num
+        if need in seen:
+            return (seen[need], i)
+        seen[num] = i
+    return None
+
+print(two_sum([4, 7, 1, 9, 3], 10))
+print(two_sum([4, 7, 1, 9, 3], 100))</pre>
+    <div class="out">(2, 3)<br>None</div>
+    <p>Unsorted array, no sorting, ek pass. Kal ke two-pointer version ko compare karwao: wo O(n log n) (sort) ya sorted input mangta tha, yeh kisi bhi order mein O(n).</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Seen Set: Duplicate Detection</h3>
+    <pre class="src">def has_duplicate(arr):
+    seen = set()
+    for x in arr:
+        if x in seen:
+            return True
+        seen.add(x)
+    return False
+
+print(has_duplicate([1, 4, 7, 4, 9]))
+print(has_duplicate([1, 4, 7, 9]))</pre>
+    <div class="out">True<br>False</div>
+    <p>Brute force har pair check karta — O(n²). Set se O(n). Ek line ka farak, 1000x speed ka farak bade data pe.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Grouping: Anagram Groups</h3>
+    <pre class="src">def group_anagrams(words):
+    groups = {}
+    for w in words:
+        key = ''.join(sorted(w))   # "eat" → "aet"
+        groups.setdefault(key, []).append(w)
+    return list(groups.values())
+
+print(group_anagrams(["eat", "tea", "tan", "ate", "nat", "bat"]))</pre>
+    <div class="out">[['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]</div>
+    <p>Sorted letters = anagrams ka fingerprint. "eat", "tea", "ate" sabka key "aet" — ek hi dabbe mein. Grouping pattern ka perfect example.</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – Set Operations: Common Elements</h3>
+    <pre class="src">a = [1, 2, 3, 4, 5]
+b = [4, 5, 6, 7]
+
+common = set(a) &amp; set(b)
+print(sorted(common))
+
+all_items = set(a) | set(b)
+only_a = set(a) - set(b)
+print(len(all_items), sorted(only_a))</pre>
+    <div class="out">[4, 5]<br>7 [1, 2, 3]</div>
+    <p><code>&amp;</code> = dono mein, <code>|</code> = kisi ek mein, <code>-</code> = sirf pehle mein. Nested loops se common elements nikalne se 100x faster jab lists badi hon.</p>
+  </div>
+
+  <div class="card"><h3>Demo 7 – Advanced: Equal Pairs — Brute vs Hash</h3>
+    <pre class="src">from collections import Counter
+
+def count_pairs_slow(arr):
+    count = 0
+    n = len(arr)
+    for i in range(n):
+        for j in range(i + 1, n):
+            if arr[i] == arr[j]:
+                count += 1
+    return count
+
+def count_pairs_fast(arr):
+    c = Counter(arr)
+    return sum(v * (v - 1) // 2 for v in c.values())
+
+data = [3, 1, 4, 1, 5, 9, 2, 6, 5, 3]
+print(count_pairs_slow(data), count_pairs_fast(data))</pre>
+    <div class="out">3 3</div>
+    <p>Equal pairs: (3,3), (1,1), (5,5) → 3. Dono ka jawab same, par pehla O(n²), doosra O(n). Formula: frequency f ke liye pairs = f×(f−1)/2 — 3 se 2, 1 se 0, 5 se 2 → 2+0+2+... total 3.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Dict lookup O(1) <b>average</b> kyun kehte hain, hamesha kyun nahi?</td><td>Collision hone pe worst case O(n) ho sakta hai — practical mein rare</td></tr>
+      <tr><td>2</td><td>Set aur dict mein kya common hai, kya alag?</td><td>Dono hashed O(1) lookup; dict mein key→value pair, set sirf membership</td></tr>
+      <tr><td>3</td><td><code>counts.get(x, 0)</code> ka 0 kyu?</td><td>Pehli baar aane pe KeyError na aaye — default 0 se shuru</td></tr>
+      <tr><td>4</td><td>Two-sum hashing ne kya diya, kya khoya?</td><td>Time O(n) mila, extra O(n) space gaya — time-space tradeoff</td></tr>
+      <tr><td>5</td><td>Key kya-kya ho sakta hai dict mein?</td><td>Sirf immutable (hashable) types — str, int, tuple; list nahi</td></tr>
+      <tr><td>6</td><td>Kab hashing use NAHI karein?</td><td>Jab order/sorting chahiye, ya memory bahut tight ho, ya range queries hon</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:55%">Code</th><th>Answer</th></tr>
+      <tr><td><code>len({1, 2, 2, 3, 3, 3})</code></td><td><code>3</code> — set duplicates hataata hai</td></tr>
+      <tr><td><code>{'a': 1} | {'a': 9, 'b': 2}</code> (Python 3.9+)</td><td><code>{'a': 9, 'b': 2}</code> — baad wali jeet ti hai</td></tr>
+      <tr><td><code>list(set([3, 1, 3, 2, 1]))</code></td><td>Koi bhi order — set unordered (elements 3 hain)</td></tr>
+      <tr><td><code>'ab' in {'ab', 'cd'}</code></td><td><code>True</code></td></tr>
+      <tr><td><code>d = {}; d[10] = 'x'; d[10.0]</code></td><td><code>'x'</code> — 10 == 10.0, same hash</td></tr>
+      <tr><td><code>Counter("aabbc").most_common(1)</code></td><td><code>[('a', 2)]</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Pattern</h3>
+    <table>
+      <tr><th style="width:50%">Problem</th><th>Kaunsa Hash Pattern?</th></tr>
+      <tr><td>"Sabse zyada baar aaya kaunsa word?"</td><td>Frequency map</td></tr>
+      <tr><td>"Koi element do baar toh nahi?"</td><td>Seen set</td></tr>
+      <tr><td>"Same anagram wale words ek saath"</td><td>Grouping (sorted key)</td></tr>
+      <tr><td>"Do numbers ka sum target"</td><td>Seen dict (need = target − num)</td></tr>
+      <tr><td>"Dono lists ke common elements"</td><td>Set intersection</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 78 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is hashing?</td><td>Mapping data to a numeric index via a hash function, so storage and lookup happen in O(1) average time.</td></tr>
+      <tr><td>2</td><td>Why is dict lookup O(1) on average?</td><td>The hash of the key directly points to the storage slot — no scanning needed.</td></tr>
+      <tr><td>3</td><td>When would you use a set instead of a dict?</td><td>When only membership/duplicate-checking matters and no associated value is needed.</td></tr>
+      <tr><td>4</td><td>What is the time-space tradeoff in two-sum?</td><td>We spend O(n) extra memory on the seen-map to reduce time from O(n²) to O(n).</td></tr>
+      <tr><td>5</td><td>Why can't a list be a dict key?</td><td>Lists are mutable and unhashable — their hash would change, breaking the storage slot.</td></tr>
+      <tr><td>6</td><td>How does the grouping pattern work?</td><td>Compute a canonical key (e.g., sorted letters), then append items to a list stored under that key using setdefault.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: Character frequency top 2
+from collections import Counter
+
+def top_chars(s, k):
+    return Counter(s).most_common(k)
+
+print(top_chars("programming", 2))
+# [('r', 2), ('g', 2)]
+
+# Q2: Check anagram in O(n)
+def is_anagram(a, b):
+    return Counter(a) == Counter(b)
+
+print(is_anagram("listen", "silent"))   # True
+print(is_anagram("hello", "world"))     # False
+
+# Q3: Union of two lists without duplicates (keep sorted)
+def merged_unique(a, b):
+    return sorted(set(a) | set(b))
+
+print(merged_unique([1, 2, 3], [3, 4, 5]))
+# [1, 2, 3, 4, 5]
+
+# Q4: First recurring element (seen set)
+def first_recurring(arr):
+    seen = set()
+    for x in arr:
+        if x in seen:
+            return x
+        seen.add(x)
+    return None
+
+print(first_recurring([2, 5, 1, 5, 3, 2]))   # 5
+
+# Q5: Missing number 0..n using set
+def missing_number(nums):
+    n = len(nums)
+    full = set(range(n + 1))
+    return (full - set(nums)).pop()
+
+print(missing_number([3, 0, 1]))    # 2
+print(missing_number([0, 1, 2, 4])) # 3</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek paragraph lo (koi bhi news article) aur uske <b>top 5 words</b> nikalo — punctuation ignore karo, case lowercase karo.</li>
+      <li><code>longest_consecutive(nums)</code> likho — sabse lambi lagataar numbers ki chain (jaise [100, 4, 200, 1, 3, 2] → 4, kyunki 1,2,3,4). Hint: set + sirf chain ke start se counting.</li>
+      <li><code>subarray_sum(nums, k)</code> — count subarrays jinka sum exactly k ho. Hint: prefix sum + dict (aaj ka advanced pattern).</li>
+      <li>Do CSV-jaise lists (names) mein common aur unique names nikalo — sirf set operations se, loop nahi.</li>
+      <li><b>Bonus:</b> <code>group_by_first_letter(words)</code> — pehle letter ke hisaab se words group karo, output sorted keys ke saath print ho.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Top 5 words
+import re
+from collections import Counter
+
+def top_words(text, k=5):
+    words = re.findall(r"[a-z]+", text.lower())
+    return Counter(words).most_common(k)
+
+# 2. Longest consecutive sequence — O(n)
+def longest_consecutive(nums):
+    num_set = set(nums)
+    best = 0
+    for x in num_set:
+        if x - 1 in num_set:      # chain ka start nahi hai
+            continue
+        length = 1
+        while x + length in num_set:
+            length += 1
+        best = max(best, length)
+    return best
+
+print(longest_consecutive([100, 4, 200, 1, 3, 2]))   # 4
+
+# 3. Subarray sum equals k — prefix sum + dict
+def subarray_sum(nums, k):
+    count = 0
+    prefix = 0
+    seen = {0: 1}          # prefix 0 ek baar "pehle se" hai
+    for num in nums:
+        prefix += num
+        count += seen.get(prefix - k, 0)
+        seen[prefix] = seen.get(prefix, 0) + 1
+    return count
+
+print(subarray_sum([1, 2, 3], 3))          # 2 → [1,2] aur [3]
+print(subarray_sum([1, 1, 1], 2))          # 2
+
+# 4. Set operations on names
+team_a = ["riya", "aman", "priya", "karan"]
+team_b = ["priya", "vivaan", "aman", "neha"]
+print(sorted(set(team_a) &amp; set(team_b)))   # ['aman', 'priya']
+print(sorted(set(team_a) - set(team_b)))   # ['karan', 'riya']
+print(sorted(set(team_a) ^ set(team_b)))   # sirf ek mein wale
+
+# 5. Bonus: group by first letter
+def group_by_first_letter(words):
+    groups = {}
+    for w in words:
+        groups.setdefault(w[0].lower(), []).append(w)
+    for key in sorted(groups):
+        print(key, "-&gt;", groups[key])
+
+group_by_first_letter(["apple", "banana", "avocado", "cherry", "blueberry"])
+# a -&gt; ['apple', 'avocado']
+# b -&gt; ['banana', 'blueberry']
+# c -&gt; ['cherry']</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Locker analogy se hashing ka core idea samjhaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Frequency counting pattern (dict.get) demo karwaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Two-sum ka O(n) hash solution + board trace karwaya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Seen-set duplicate detection aur set operations dikhaye</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Anagram grouping (setdefault pattern) samjhaya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student Test liya aur homework assign kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Har problem pe pehle poocho: "yeh kaunsa pattern hai — frequency, seen, ya grouping?" Pattern pehchanne ki aadat hi interview skill hai.</div>
+  <div class="tip"><b>2.</b> Two-sum ko kal ke two-pointer pair-sum se side-by-side compare karwao — same problem, do tools, alag tradeoffs. Yeh comparison sabse gehri learning deta hai.</div>
+  <div class="tip"><b>3.</b> <code>setdefault</code> vs <code>defaultdict</code> ka farak batao — dono theek hain, defaultdict thoda cleaner hai; students ko dono dikhana zaroori hai.</div>
+  <div class="tip"><b>4.</b> Prefix-sum wala homework (Q3) challenging hai — hint de do, solution next class pe khud banwao. Struggle wahi learning hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day77.html"><span class="dir">← PREV</span>Day 77: Arrays &amp; Strings — Two Pointers, Sliding Window</a>
+    <a href="day79.html"><span class="dir">NEXT →</span>Day 79: Stacks &amp; Queues — Implementation + Classic Problems</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 78 of 90 • Kal Stacks &amp; Queues — plates aur line 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d78-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

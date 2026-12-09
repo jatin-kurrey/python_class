@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 7 — Arrays aur Array Algorithms | PyHero C++</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=cpp">C++ Course</a>
+  <a class="link active" href="day7.html">Day 7</a>
+  <span class="spacer"></span>
+  <span class="pill">C++ • Day 7 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 7</div>
+    <h1>Arrays aur Array Algorithms</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🌱 Phase 2 — Core C++</span>
+      <span class="chip">🎯 1D + 2D arrays, sum, max/min, search, reverse</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Array kyu chahiye? 60 variables wali problem</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Declaration, initialization, index-0 concept</td><td>Board + Live coding</td></tr>
+    <tr><td>25–40 min</td><td>Loop se traversal + out of bounds error</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>Algorithms: total/average, max/min</td><td>Board + Code</td></tr>
+    <tr><td>55–70 min</td><td>Linear search + reverse (two-pointer idea)</td><td>Live coding</td></tr>
+    <tr><td>70–85 min</td><td>2D Arrays — rows, columns, nested loops</td><td>Board + Code</td></tr>
+    <tr><td>85–95 min</td><td>Student practice + Test</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Array kyu chahiye? 60 Variables Wali Problem 😫</h3>
+    <div class="speak">"Class ke 60 students ke marks store karne hain. Kya tum <code>m1</code>, <code>m2</code>, <code>m3</code> ... <code>m60</code> — chhiyan variables banaoge? Aur total nikalna ho toh chhiyan variables ko plus karoge? Nahi na! Isliye C++ ne ek system diya — <b>ek naam ke neeche poori list</b>: Array."</div>
+    <p><b>Board pe contrast karwao:</b></p>
+    <pre class="src">// bina array — 60 lines, 60 naam
+int m1 = 85; int m2 = 92; ... int m60 = 88;
+
+// array ke saath — 1 line, 1 naam
+int marks[60];</pre>
+    <p>👉 Definition bolo: <b>Array ek fixed-size collection hai jisme same type ke multiple values contiguous memory mein ek hi naam se store hoti hain.</b></p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: School Locker Analogy 🔐 — Index ka asli matlab</h3>
+    <div class="speak">"Array ek <b>school ke lockers ki row</b> hai. Har locker ka ek number hai — lekin dhyan se, school mein pehla locker <b>number 0</b> hota hai, 1 nahi! Har locker ka size bilkul same hai, isliye kisi bhi locker pe seedha pahunch sakte ho: <code>marks[3]</code> bolo aur seedha 4th locker khul jaata hai. Ye <b>random access</b> hai — array ki superpower."</div>
+    <p>Board pe draw karo:</p>
+    <pre class="src">index:    0     1     2     3     4
+        +-----+-----+-----+-----+-----+
+value:  | 85  | 92  | 78  | 90  | 88  |
+        +-----+-----+-----+-----+-----+
+        marks[0] marks[1] marks[2] ...</pre>
+    <p><b>Key line:</b> 5 elements ka array → valid indexes <b>0 se 4</b>. Pehla element <code>marks[0]</code>, aakhri <code>marks[4]</code> — aur <code>marks[5]</code> koi locker hai hi nahi.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Declaration + Initialization ke 3 Tareeke ✍️</h3>
+    <pre class="src">int a[5];                    // 1. khaali — sab 0 nahi, GARBAGE values
+int b[5] = {10, 20, 30, 40, 50};  // 2. poori list de di
+int c[]  = {2, 4, 6};        // 3. size compiler khud gin lega -> 3</pre>
+    <div class="speak">"Pehla tareeka ek <b>naya locker room</b> kholideta hai — lockers mil gaye, lekin andar kya hai koi nahi jaanta. Purane locker ka purana saman mil sakta hai — C++ mein isko <b>garbage value</b> kehte hain. Isliye yaad rakho: <b>declare kiya, toh initialize karo.</b>"</div>
+    <div class="warn">⚠️ <code>int a[5] = {10, 20};</code> — sirf 2 values di toh baaki 3 <b>0</b> ho jaati hain (partial initialization). Lekin bilkul khaali <code>int a[5];</code> garbage deta hai. Ye subtle difference exam mein aata hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Traversal — Loop aur Array ki Jodi 💞</h3>
+    <div class="speak">"Array aur for loop — ye do alag-alag nahi, ye <b>shadi-shuda couple</b> hain. Array mein data pada hai, loop uspe se ek-ek item guzarta hai. Index variable <code>i</code> locker ka number ban jaata hai: <code>marks[i]</code>. Isi jodi se aaj ke saare algorithms banenge."</div>
+    <p>Loop ki limit <b>kabhi 5 nahi, hamesha 5 se chhota</b> — <code>i &lt; 5</code>. <code>i &lt;= 5</code> likha toh 6th locker kholne ki koshish hogi jo exist nahi karta.</p>
+    <div class="warn">⚠️ C++ out of bounds pe Java jaisi exception <b>nahi</b> phekta — <code>marks[5]</code> chal sakta hai aur <b>galat jagah ki memory</b> padh lega! Isko <b>undefined behavior</b> kehte hain — kabhi garbage number, kabhi crash. Compiler chup rehta hai, isliye discipline apna hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Total & Max — Chai ke Glass Analogy ☕</h3>
+    <div class="speak">"Total nikalne ka tareeka socho — ek khaali ketli lo (<code>total = 0</code>), aur har locker se ek glass chai usme daalte jao (<code>total = total + marks[i]</code>). End mein ketli mein sab ka total hoga. <b>Max</b> bhi aise hi — pehla student maan lo ki wo topper hai (<code>mx = marks[0]</code>), phir baaki se poochho: 'tumse bada hai kya?' Jo bada ho, crown usko de do."</div>
+    <p><b>Important:</b> max ke liye 0 se start mat karwana — agar sab marks negative hote (temperature jaisa data) toh 0 hamesha jeet jaata. Hamesha <b>pehle element se</b> start karo, loop 1 se chalao.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Linear Search — Ghar Chhoone Wala Analogy 🚪</h3>
+    <div class="speak">"Tum ghar mein apni keys dhoondh rahe ho — ek-ek drawer kholte ho, jab mil jaaye band kar do. Ye <b>linear search</b> hai: index 0 se shuru karo, har element se poochho 'tum ho kya <code>key</code>?', milte hi <code>break</code>. Kahan mila ye yaad rakhne ke liye <code>pos</code> rakho — shuru mein <code>-1</code> rakho kyunki -1 valid index kabhi nahi hota. End tak <code>pos</code> abhi bhi -1 hai toh samjho mila hi nahi."</div>
+    <p><b>-1 ka convention</b> board pe likhwao — ye industry-wide signal hai "not found". Day 23 (Binary Search) mein yahi pattern wapas aayega, bas dhoondhne ka tareeka smart ho jaayega.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Reverse — Do Log Ek Hi Bag Swap Karein 🎒</h3>
+    <div class="speak">"Array reverse karne ke liye do dost chahiye — ek shuru se (<code>i = 0</code>), ek end se (<code>j = 4</code>). Dono apna-apna saman <b>temp bag</b> mein rakh ke exchange karte hain, phir ek kadam andar: <code>i++</code>, <code>j--</code>. Jab dono aapas mein mil jaayein ya cross kar jaayein — kaam khatam. Isko <b>two-pointer technique</b> kehte hain — interviews ka sabse pehla pattern."</div>
+    <pre class="src">temp = arr[i];   // pehle ka saman temp bag mein
+arr[i] = arr[j]; // piche wala aage aa gaya
+arr[j] = temp;   // temp bag se peeche wale ko de diya</pre>
+    <div class="tip">🍬 <b>Swap ke bina:</b> seedha <code>arr[i] = arr[j];</code> likha toh pehli value <b>hamesha ke liye kho</b> jaayegi — temp bag zaroori hai. Ye galti har naya student karta hai, pehle hi karwa do.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 8: 2D Arrays — Cinema Seat Chart 🎬</h3>
+    <div class="speak">"2D array ek <b>cinema hall ki seat chart</b> hai — rows aur columns. Seat dhoondhne ke liye dono batane padte hain: 'row 1, seat 3'. C++ mein: <code>seat[row][col]</code>. Poora hall ghoomna ho toh do loops chahiye — pehla rows ke liye, andar wala har row ke seats ke liye. Isko <b>nested loop</b> kehte hain — bahar wala loop ek baar ghumta hai, andar wala poori row ghoomta hai."</div>
+    <p><b>Memory hook:</b> 2D array bhi memory mein ek hi lambi line hai — rows ke rows jod ke. Isliye <code>int seat[2][3]</code> = 6 ints = 24 bytes (har int 4 bytes).</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Array:</b> A fixed-size collection of elements of the same type, stored in contiguous memory and accessed by index.</li>
+      <li><b>Index:</b> The position number of an element in an array; C++ arrays start at index 0.</li>
+      <li><b>Traversal:</b> Visiting every element of the array one by one, usually with a loop.</li>
+      <li><b>Linear Search:</b> Checking each element from index 0 until the target is found or the array ends.</li>
+      <li><b>Undefined Behavior:</b> Code that accesses memory it should not (like out-of-bounds index) — the result is unpredictable.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Declaration & Initialization Patterns</h3>
+    <pre class="src">int a[5];                        // garbage values — avoid
+int b[5] = {10, 20, 30, 40, 50}; // full initialization
+int c[5] = {10, 20};             // baaki elements 0 ho gaye
+int d[]  = {2, 4, 6};            // size auto = 3
+int e[100] = {0};                // sab 100 elements = 0 (classic trick)</pre>
+    <p><b>Size formula:</b> <code>sizeof(arr) / sizeof(arr[0])</code> — total bytes ÷ ek element ke bytes. 5 int array → 20 ÷ 4 = 5.</p>
+  </div>
+
+  <div class="card">
+    <h3>C. Aaj ke 4 Classic Algorithms (patterns yaad rakho)</h3>
+    <table>
+      <tr><th>Algorithm</th><th>Idea</th><th>Key Line</th></tr>
+      <tr><td>Sum / Average</td><td>Khaali ketli, ek-ek glass daalo</td><td><code>total = total + arr[i];</code></td></tr>
+      <tr><td>Max / Min</td><td>Pehle element ko champion maano</td><td><code>if (arr[i] &gt; mx) mx = arr[i];</code></td></tr>
+      <tr><td>Linear Search</td><td>Ek-ek drawer kholo, mile toh ruk jao</td><td><code>if (arr[i] == key) { pos = i; break; }</code></td></tr>
+      <tr><td>Reverse</td><td>Do pointer, temp bag, exchange</td><td><code>temp = arr[i]; arr[i] = arr[j]; arr[j] = temp;</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>D. 2D Array Memory Map</h3>
+    <pre class="src">int seat[2][3] = { {1, 2, 3},
+                   {4, 5, 6} };
+
+// row 0:  1  2  3
+// row 1:  4  5  6
+
+seat[1][2]  // row 1, col 2 -> 6
+seat[0][0]  // sabse pehla element -> 1</pre>
+    <table>
+      <tr><th>Expression</th><th>Meaning</th><th>Value</th></tr>
+      <tr><td><code>seat[0][1]</code></td><td>row 0, column 1</td><td><code>2</code></td></tr>
+      <tr><td><code>seat[1][0]</code></td><td>row 1, column 0</td><td><code>4</code></td></tr>
+      <tr><td><code>seat[2][0]</code></td><td>row 2 exist nahi karti</td><td>undefined behavior ❌</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>E. Array vs Single Variable — Kab Kya</h3>
+    <table>
+      <tr><th>Situation</th><th>Use</th></tr>
+      <tr><td>Ek hi value (age, price)</td><td>Normal variable</td></tr>
+      <tr><td>Same type ki list (marks, salaries)</td><td>1D array</td></tr>
+      <tr><td>Grid / table / matrix (seat chart, chess board)</td><td>2D array</td></tr>
+      <tr><td>Size baad mein badalna hai</td><td>Array nahi — Day 18 ka <code>vector</code> aayega</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo — sab outputs real hain:</p>
+
+  <div class="card"><h3>Demo 1 – Declaration + Traversal (Locker by Locker)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int marks[5] = {85, 92, 78, 90, 88};
+
+    for (int i = 0; i &lt; 5; i++) {
+        cout &lt;&lt; "Locker " &lt;&lt; i &lt;&lt; ": " &lt;&lt; marks[i] &lt;&lt; endl;
+    }
+    return 0;
+}</pre>
+    <div class="out">Locker 0: 85<br>Locker 1: 92<br>Locker 2: 78<br>Locker 3: 90<br>Locker 4: 88</div>
+    <p><b>Point out karo:</b> pehla locker 0 se shuru hua, aakhri 4 pe khatam — <code>i &lt; 5</code> ne boundary pakad li.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Total aur Average ☕</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int marks[5] = {85, 92, 78, 90, 88};
+    int total = 0;
+
+    for (int i = 0; i &lt; 5; i++) {
+        total = total + marks[i];
+    }
+
+    double average = total / 5.0;
+    cout &lt;&lt; "Total: " &lt;&lt; total &lt;&lt; endl;
+    cout &lt;&lt; "Average: " &lt;&lt; average &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Total: 433<br>Average: 86.6</div>
+    <p><b>Poocho:</b> "<code>5.0</code> kyu likha, 5 kyu nahi?" — <code>total / 5</code> integer division karta, answer <b>86</b> aata. <code>5.0</code> se poora expression double ban gaya.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Max aur Min (Champion wala idea)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int marks[5] = {85, 92, 78, 90, 88};
+    int mx = marks[0];
+    int mn = marks[0];
+
+    for (int i = 1; i &lt; 5; i++) {
+        if (marks[i] &gt; mx) mx = marks[i];
+        if (marks[i] &lt; mn) mn = marks[i];
+    }
+
+    cout &lt;&lt; "Highest: " &lt;&lt; mx &lt;&lt; endl;
+    cout &lt;&lt; "Lowest: " &lt;&lt; mn &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Highest: 92<br>Lowest: 78</div>
+    <p><b>Note:</b> loop <code>i = 1</code> se shuru — pehla element toh champion ban chuka hai, usse khud se compare karne ka point nahi.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Linear Search 🔍</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int arr[6] = {42, 17, 93, 56, 17, 8};
+    int key = 56;
+    int pos = -1;
+
+    for (int i = 0; i &lt; 6; i++) {
+        if (arr[i] == key) {
+            pos = i;
+            break;
+        }
+    }
+
+    if (pos != -1)
+        cout &lt;&lt; key &lt;&lt; " found at index " &lt;&lt; pos &lt;&lt; endl;
+    else
+        cout &lt;&lt; key &lt;&lt; " is not in the array" &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">56 found at index 3</div>
+    <p><b>Experiment karwao:</b> <code>key = 50</code> karo → "50 is not in the array". <code>break</code> hatao aur <code>key = 17</code> do — <code>pos</code> aakhri match (index 4) le lega. Duplicate ka behaviour samajh aayega.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Reverse Array (Two-Pointer + Temp Bag) 🎒</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int arr[5] = {10, 20, 30, 40, 50};
+
+    cout &lt;&lt; "Before: ";
+    for (int i = 0; i &lt; 5; i++) cout &lt;&lt; arr[i] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+
+    int i = 0, j = 4;
+    while (i &lt; j) {
+        int temp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = temp;
+        i++;
+        j--;
+    }
+
+    cout &lt;&lt; "After:  ";
+    for (int i = 0; i &lt; 5; i++) cout &lt;&lt; arr[i] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Before: 10 20 30 40 50 <br>After:  50 40 30 20 10 </div>
+    <p><b>Trace karwao:</b> swap(0,4) → swap(1,3) → beech ka 30 apni jagah hi hai, <code>i &lt; j</code> fail → loop ruk gaya. Sirf 2 swap mein kaam khatam.</p>
+  </div>
+
+  <div class="card"><h3>Demo 6 – 2D Array (Cinema Seat Chart) 🎬</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int seat[2][3] = { {1, 2, 3}, {4, 5, 6} };
+
+    for (int r = 0; r &lt; 2; r++) {
+        for (int c = 0; c &lt; 3; c++) {
+            cout &lt;&lt; seat[r][c] &lt;&lt; " ";
+        }
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</pre>
+    <div class="out">1 2 3 <br>4 5 6 </div>
+    <p><b>Explain karo:</b> bahar wala loop ek row pe aata hai, andar wala poori row print karke <code>endl</code> deta hai. Row change pe hi nayi line — yahi pattern har table/matrix print karne mein chalega.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>5 elements ka array — last valid index kya hai?</td><td><b>4</b> — index 0 se start hota hai</td></tr>
+      <tr><td>2</td><td><code>int a[5];</code> mein kya hoga?</td><td>Garbage values — declare ke saath initialize karo</td></tr>
+      <tr><td>3</td><td><code>arr[5]</code> access karne pe C++ kya karega?</td><td>Compiler rokega nahi — undefined behavior: garbage value ya crash</td></tr>
+      <tr><td>4</td><td>Max dhoondhne ke liye <code>mx = 0</code> kyu galat hai?</td><td>Sab values negative hon toh 0 galat answer dega — hamesha <code>arr[0]</code> se start karo</td></tr>
+      <tr><td>5</td><td>Search mein <code>pos = -1</code> kyu rakha?</td><td>-1 valid index nahi hai — iska matlab "not found" ka signal hai</td></tr>
+      <tr><td>6</td><td>2D array <code>int g[3][4]</code> mein kitne elements?</td><td>3 × 4 = 12 elements</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Answer</th></tr>
+      <tr><td><code>int a[3] = {5, 8};</code> → <code>cout &lt;&lt; a[2];</code></td><td><code>0</code> (partial init — baaki 0)</td></tr>
+      <tr><td><code>int a[4] = {1,2,3,4};</code> → <code>cout &lt;&lt; a[1] + a[3];</code></td><td><code>6</code></td></tr>
+      <tr><td><code>for (int i = 0; i &lt;= 3; i++) cout &lt;&lt; a[i];</code> (a = {1,2,3,4})</td><td><code>1234</code> — lekin size 4 pe <code>&lt;= 4</code> hota toh undefined behavior</td></tr>
+      <tr><td><code>int g[2][2] = {{1,2},{3,4}};</code> → <code>cout &lt;&lt; g[1][0];</code></td><td><code>3</code></td></tr>
+      <tr><td>Reverse loop mein <code>i &lt;= j</code> likha (5 elements)</td><td>Beech ka element khud se swap — same value, koi harm nahi, lekin <code>&lt;</code> clean hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:45%">Code</th><th>Error / Fix</th></tr>
+      <tr><td><code>int a[3]; a = {1, 2, 3};</code></td><td>Array ko baad mein poori list assign nahi kar sakte — initialization declaration ke waqt karo</td></tr>
+      <tr><td><code>int a[3] = {1, 2, 3, 4};</code></td><td>4 values 3 lockers mein nahi samaate — <code>too many initializers</code> error</td></tr>
+      <tr><td><code>int n; cin &gt;&gt; n; int a[n];</code></td><td>Standard C++ mein array size constant hona chahiye — variable-length array non-standard hai. Abhi ke liye fixed size lo; dynamic size Day 16/18 mein aayega</td></tr>
+      <tr><td><code>for (int i = 0; i &lt;= 5; i++) cout &lt;&lt; a[i];</code> (size 5)</td><td><code>i = 5</code> pe out of bounds — <code>i &lt; 5</code> karo</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 7 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is an array?</td><td>A fixed-size collection of same-type elements stored in contiguous memory, accessed by index.</td></tr>
+      <tr><td>2</td><td>Why do array indexes start at 0?</td><td>Index represents the offset from the first element — the first element is 0 steps away.</td></tr>
+      <tr><td>3</td><td>What happens on out-of-bounds access in C++?</td><td>No automatic check — undefined behavior: garbage values or a crash.</td></tr>
+      <tr><td>4</td><td>Explain linear search.</td><td>Check each element from index 0 until the key is found (record its index, break) or the array ends (pos stays -1).</td></tr>
+      <tr><td>5</td><td>Why is a temp variable needed while reversing?</td><td>Direct assignment overwrites one value permanently; temp holds it during the swap.</td></tr>
+      <tr><td>6</td><td>How is a 2D array accessed?</td><td><code>arr[row][col]</code> — row index first, then column index.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // Q1: 10 numbers ka input lo aur print karo
+    int a[10] = {3, 7, 1, 9, 4, 8, 2, 6, 5, 10};
+    for (int i = 0; i &lt; 10; i++) cout &lt;&lt; a[i] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+
+    // Q2: Even numbers ka sum
+    int evenSum = 0;
+    for (int i = 0; i &lt; 10; i++) {
+        if (a[i] % 2 == 0) evenSum = evenSum + a[i];
+    }
+    cout &lt;&lt; "Even sum: " &lt;&lt; evenSum &lt;&lt; endl;   // 30
+
+    // Q3: Kitne elements average se bade hain
+    int total = 0;
+    for (int i = 0; i &lt; 10; i++) total += a[i];
+    double avg = total / 10.0;                  // 5.5
+    int count = 0;
+    for (int i = 0; i &lt; 10; i++) {
+        if (a[i] &gt; avg) count++;
+    }
+    cout &lt;&lt; "Above average: " &lt;&lt; count &lt;&lt; endl; // 5
+
+    // Q4: Ek element ka frequency
+    int key = 7, freq = 0;
+    for (int i = 0; i &lt; 10; i++) {
+        if (a[i] == key) freq++;
+    }
+    cout &lt;&lt; key &lt;&lt; " appears " &lt;&lt; freq &lt;&lt; " time(s)" &lt;&lt; endl; // 1
+
+    // Q5: 2D array ka diagonal sum (3x3)
+    int g[3][3] = {{1,2,3},{4,5,6},{7,8,9}};
+    int diag = 0;
+    for (int i = 0; i &lt; 3; i++) diag += g[i][i];
+    cout &lt;&lt; "Diagonal sum: " &lt;&lt; diag &lt;&lt; endl;   // 15
+    return 0;
+}</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>10 elements ka array lo aur uska <b>second largest</b> element print karo (hint: max ke saath ek <code>second</code> variable maintain karo).</li>
+      <li>Array mein kitne <b>even</b> aur kitne <b>odd</b> numbers hain, dono gino.</li>
+      <li>Array ke elements ko <b>ultha print</b> karo — array change kiye bina (hint: loop <code>i = size-1</code> se 0 tak).</li>
+      <li>Ek array mein se <b>sabse zyada baar aane wala element</b> (mode) dhoondho — nested loops allowed hain.</li>
+      <li>2D array <code>int g[3][3]</code> ka <b>poora sum</b> aur <b>har row ka alag sum</b> print karo.</li>
+      <li><b>Bonus:</b> Do arrays lo — dono ke elements ko jod ke teesre array mein rakho (<code>c[i] = a[i] + b[i]</code>) aur result print karo.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a[8] = {12, 45, 7, 45, 23, 45, 9, 30};
+
+    // 1. Second largest
+    int mx = a[0], second = a[0];
+    for (int i = 1; i &lt; 8; i++) {
+        if (a[i] &gt; mx) { second = mx; mx = a[i]; }
+        else if (a[i] &gt; second &amp;&amp; a[i] != mx) second = a[i];
+    }
+    cout &lt;&lt; "Max: " &lt;&lt; mx &lt;&lt; ", Second: " &lt;&lt; second &lt;&lt; endl; // 45, 30
+
+    // 2. Even/odd count
+    int ev = 0, od = 0;
+    for (int i = 0; i &lt; 8; i++) (a[i] % 2 == 0) ? ev++ : od++;
+    cout &lt;&lt; "Even: " &lt;&lt; ev &lt;&lt; ", Odd: " &lt;&lt; od &lt;&lt; endl; // 2, 6
+
+    // 3. Ulta print (array same rehta hai)
+    for (int i = 7; i &gt;= 0; i--) cout &lt;&lt; a[i] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+
+    // 4. Mode — nested loop se frequency
+    int mode = a[0], bestCount = 0;
+    for (int i = 0; i &lt; 8; i++) {
+        int c = 0;
+        for (int j = 0; j &lt; 8; j++) {
+            if (a[j] == a[i]) c++;
+        }
+        if (c &gt; bestCount) { bestCount = c; mode = a[i]; }
+    }
+    cout &lt;&lt; "Mode: " &lt;&lt; mode &lt;&lt; " (" &lt;&lt; bestCount &lt;&lt; " times)" &lt;&lt; endl; // 45 (3)
+
+    // 5. 2D row sums + total
+    int g[3][3] = {{1,2,3},{4,5,6},{7,8,9}};
+    int grand = 0;
+    for (int r = 0; r &lt; 3; r++) {
+        int rowSum = 0;
+        for (int c = 0; c &lt; 3; c++) rowSum += g[r][c];
+        cout &lt;&lt; "Row " &lt;&lt; r &lt;&lt; " sum: " &lt;&lt; rowSum &lt;&lt; endl; // 6, 15, 24
+        grand += rowSum;
+    }
+    cout &lt;&lt; "Grand total: " &lt;&lt; grand &lt;&lt; endl; // 45
+
+    // 6. Bonus: element-wise addition
+    int b[8] = {1,1,1,1,1,1,1,1};
+    int c[8];
+    for (int i = 0; i &lt; 8; i++) c[i] = a[i] + b[i];
+    for (int i = 0; i &lt; 8; i++) cout &lt;&lt; c[i] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+    return 0;
+}</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>60-variables problem se array ki zaroorat samjhayi</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Locker analogy + index-0 board pe pakka karwaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Out of bounds / garbage value ka warning demo diya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Sum, max/min, linear search ke demos chalaye</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Reverse ka two-pointer + temp bag trace karwaya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>2D array + nested loop ka seat chart demo chalaya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Index-0 wali baat haath se pakad ke samjhao — locker numbers board pe likho aur 0 pe star banao. Ye ek baar pakka hua toh aadha C++ DSA aasan ho jaata hai.</div>
+  <div class="tip"><b>2.</b> Out of bounds <b>jaan boojh ke</b> karwao — <code>a[5]</code> print karwao aur garbage number dikhao. C++ mein compiler guard nahi hai, ye shock students ko kabhi nahi bhoolta.</div>
+  <div class="tip"><b>3.</b> Har algorithm ko pattern ke naam se rakho — "ketli pattern", "champion pattern", "drawer pattern", "temp bag pattern". Agle 20 din mein ye naam baar-baar kaam aayenge.</div>
+  <div class="tip"><b>4.</b> 2D array se pehle paper pe grid draw karwao — seat chart khud banao, phir code. Direct code se 2D confuse karta hai.</div>
+  <div class="tip"><b>5.</b> "Array fixed-size hai" wali line zaroor bolo aur Day 18 ka hook chhodo — "STL vector mein size apne aap badhta hai, wahan ye problem khatam."</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day6.html"><span class="dir">← PREV</span>Day 6: Functions, Parameters, Overloading aur Default Arguments</a>
+    <a href="day8.html"><span class="dir">NEXT →</span>Day 8: Strings — std::string Methods aur C-strings</a>
+  </div>
+
+  <footer>🅲 PyHero • Day 7 of 30 • Aaj ke algorithms DSA ka base hain — kal "std::string" bolna 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-cpp-d7-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

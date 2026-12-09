@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 21 — Time Complexity aur Big-O with C++ Examples | PyHero C++</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=cpp">C++ Course</a>
+  <a class="link active" href="day21.html">Day 21</a>
+  <span class="spacer"></span>
+  <span class="pill">C++ • Day 21 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 21</div>
+    <h1>Time Complexity aur Big-O with C++ Examples</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🧑‍🎓 DSA Phase 1 — Beginner friendly</span>
+      <span class="chip">🎯 Code ki speed measure karna seekhna</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Sawaal: "Do programs, kaunsa fast?" — stopwatch demo</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Time Complexity kya hai — operations ginna</td><td>Board + Discussion</td></tr>
+    <tr><td>25–40 min</td><td>O(1), O(n), O(n²) — loop se pehchanna</td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>O(log n) — aadha karte jao</td><td>Board + Code</td></tr>
+    <tr><td>55–70 min</td><td>Big-O table + growth comparison (n = 10 vs 10 lakh)</td><td>Board + Code</td></tr>
+    <tr><td>70–85 min</td><td>Practical: har demo ka complexity guess karna</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Recap + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Hook — "Do programs, kaunsa jeetega?" ⏱️</h3>
+    <div class="speak">"Socho do dost chai banate hain. Ek ek-ek cup garam karta hai, dusra poori kettle ek saath. Dono ko chai milti hai — lekin 100 guests aaye toh kaun pehle serve karega? Code bhi aisa hi hai. Aaj hum seekhenge ki code ki speed ka <b>mathematical naamak</b> kaise nikalte hain — bina stopwatch ke."</div>
+    <p>Class se poocho: "Agar main do programs likhoon jo same answer dein, toh kya dono equally achhe hain?" Jawab sun lo — phir batao ki <b>same result, different speed</b> ho sakta hai, aur interview mein yahi poocha jata hai.</p>
+    <div class="tip">🍬 Ek chhota stopwatch demo karo: 10 elements wale loop aur 10,000 elements wale loop ka time — students khud dekhenge ki slow wala kaunsa hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Time Complexity = "Steps ginti" 🧮</h3>
+    <div class="speak">"Time complexity ka matlab ye nahi ki watch mein kitne second lage. Matlab ye hai: <b>input badhne pe kaam kitna badhta hai</b>. Hum seconds nahi, <b>operations ginte</b> hain — kyunki seconds toh computer ke hisaab se badalte rehte hain, operations nahi."</div>
+    <p><b>Analogy — photocopy shop:</b> 10 pages ki file copy karwao toh machine 10 baar chalegi. 1000 pages ki file → 1000 baar. Yani kaam <b>input ke seedha proportional</b> hai. Isko hum likhte hain: <b>O(n)</b> — "order of n".</p>
+    <p>👉 Rule: loop har element pe ek baar chala → n operations. Do nested loops → n × n operations.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: O(1) — Chabi ka dabba 🔑</h3>
+    <div class="speak">"O(1) ka matlab: input kitna bhi bada ho, kaam <b>ek hi step</b> ka hai. Jaise hotel ke number lock wale locker mein — locker number 47 chahiye? Seedha 47 pe jao. 4700 lockers hon tab bhi ek hi kadam. Array ka <code>arr[5]</code> bilkul aisa hi hai — C++ address se seedha pahunch jata hai."</div>
+    <p>Examples jo board pe likho: <code>arr[i]</code> access, <code>a + b</code>, <code>push_back</code> (amortized), <code>map[key]</code> nahi — wo O(log n) hai, ye baad mein batana.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: O(n) aur O(n²) — Line aur Ladder 🪜</h3>
+    <div class="speak">"O(n) ek <b>line</b> hai — jitne log, utna time. O(n²) ek <b>ladder</b> hai — har bande ke liye poori line dobara check karni padti hai. 10 log → 100 kaam. 100 log → 10,000 kaam. Log double hue, kaam <b>4 guna</b>!"</div>
+    <p>Ye "4 guna" wala moment class ko feel karwao — yahi O(n²) ka danger hai. Nested loop dikhao aur ginte karwao: bahar wala loop 5 baar, andar wala 5 baar → 25.</p>
+    <div class="warn">⚠️ Students aksar sochte hain ki nested loop hamesha O(n²) hota hai. Batao: andar wala loop <code>n/2</code> ya <code>log n</code> baar chal raha ho toh answer alag hoga. Big-O loop ki <b>shape</b> se aata hai, count se.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: O(log n) — Aadha karte jao ✂️</h3>
+    <div class="speak">"Main ek number sochta hoon 1 se 100 ke beech. Tum guess karoge, main bolunga 'zyada' ya 'kam'. Best tarika? Har baar <b>range ko aadha</b> karo — 50, 25, 12... 7 guesses mein pakka. 100 mein 7 steps, 10 lakh mein sirf 20! Isi ko O(log n) kehte hain — aur Day 23 wala binary search isi pe khada hai."</div>
+    <p>Board pe likho: <code>100 → 50 → 25 → 12 → 6 → 3 → 1</code> = 6 cuts. Yani <code>log₂(100) ≈ 7</code>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: Growth Table — Aaj ka WOW moment 🤯</h3>
+    <p>Ye table board pe banao aur n = 10 lakh (10⁶) wali row pe ruk kar poocho: "kaunsa program real mein chalega, kaunsa hang karega?"</p>
+    <table>
+      <tr><th>Complexity</th><th>n = 10</th><th>n = 1,000</th><th>n = 10,00,000</th></tr>
+      <tr><td>O(1)</td><td>1</td><td>1</td><td>1</td></tr>
+      <tr><td>O(log n)</td><td>~3</td><td>~10</td><td>~20</td></tr>
+      <tr><td>O(n)</td><td>10</td><td>1,000</td><td>10,00,000</td></tr>
+      <tr><td>O(n log n)</td><td>~33</td><td>~10,000</td><td>~2 × 10⁷</td></tr>
+      <tr><td>O(n²)</td><td>100</td><td>10,00,000</td><td>10¹² 😱</td></tr>
+    </table>
+    <div class="speak">"10¹² operations matlab modern computer pe bhi kai ghante. Isliye interview mein sirf 'chalta hai' nahi, '<b>kitni der mein chalega</b>' poocha jata hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 7: Big-O padhna seekho — constants ignore 📏</h3>
+    <div class="speak">"Big-O mein hum bade bade constants chhod dete hain. O(2n) ko hum O(n) hi likhte hain, aur O(n + 500) bhi O(n). Kyun? Kyunki jab n 10 lakh pe pahunchega, 2n aur n mein farak sirf 'double' hai — lekin n aur n² mein farak <b>10 lakh guna</b> hai. Big-O <b>shape</b> dekhta hai, chhoti-moti details nahi."</div>
+    <p>Practice karwao: <code>for</code> loop + andar <code>while</code> jo n ko aadha karta hai → O(n log n). Ye aaj ka bonus concept hai.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Time Complexity:</b> The rate at which the number of operations grows as the input size (n) grows.</li>
+      <li><b>Big-O Notation:</b> An upper-bound description of an algorithm's growth — worst case ka formal naam.</li>
+      <li><b>O(1):</b> Constant time — input size se farak nahi padta.</li>
+      <li><b>O(n):</b> Linear time — har element pe ek baar kaam.</li>
+      <li><b>O(n²):</b> Quadratic time — har element ke liye har element (nested loops).</li>
+      <li><b>O(log n):</b> Logarithmic time — har step pe search space aadha.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Loop → Complexity Cheat Sheet</h3>
+    <table>
+      <tr><th>Code Pattern</th><th>Complexity</th><th>Kyun</th></tr>
+      <tr><td><code>arr[i]</code> ya <code>a + b</code></td><td>O(1)</td><td>Fixed steps, loop nahi</td></tr>
+      <tr><td>Single <code>for</code> loop 0 se n</td><td>O(n)</td><td>n baar chalega</td></tr>
+      <tr><td>Do nested loops 0 se n</td><td>O(n²)</td><td>n × n baar</td></tr>
+      <tr><td><code>while (n &gt; 1) n /= 2;</code></td><td>O(log n)</td><td>Har step pe aadha</td></tr>
+      <tr><td>Loop + andar halving loop</td><td>O(n log n)</td><td>n baar × log n cuts</td></tr>
+      <tr><td><code>sort()</code> on n elements</td><td>O(n log n)</td><td>STL ka guarantee (Day 22)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>C. Big-O Best → Worst Ladder (board pe seedha likho)</h3>
+    <pre class="src">O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(n³) &lt; O(2^n)</pre>
+    <p><b>Rule of thumb:</b> Jo ladder mein jitna neeche, utna slow. Interview mein "can you do better?" ka matlab hota hai — ek step upar chadh jao.</p>
+    <div class="tip">🍬 Yaad rakhne ka jugaad: <b>"1 Log N, N log N, N square — jitna square, utna fasad."</b></div>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – O(1): Ek hi step</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int arr[] = {10, 20, 30, 40, 50};
+    // Koi loop nahi — seedha index se uthao
+    cout &lt;&lt; "3rd element: " &lt;&lt; arr[2] &lt;&lt; endl;
+    cout &lt;&lt; "Sum of two numbers: " &lt;&lt; 7 + 8 &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">3rd element: 30<br>Sum of two numbers: 15</div>
+    <p><b>Point out karo:</b> Array 5 elements ka ho ya 5 million ka — <code>arr[2]</code> ka time same. Yahi O(1) hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – O(n): Ek loop, n operations</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int arr[] = {4, 9, 2, 7, 5};
+    int n = 5;
+    int sum = 0;
+    int ops = 0;
+    for (int i = 0; i &lt; n; i++) {
+        sum += arr[i];
+        ops++;
+    }
+    cout &lt;&lt; "Sum: " &lt;&lt; sum &lt;&lt; endl;
+    cout &lt;&lt; "Operations: " &lt;&lt; ops &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Sum: 27<br>Operations: 5</div>
+    <p><b>Live experiment:</b> <code>n = 5</code> ko <code>50</code> karke dobara chalao — operations exactly 50. Input double → operations double. Linear growth = O(n).</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – O(n²): Nested loop ka ladder 🪜</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n = 5;
+    int ops = 0;
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; n; j++) {
+            ops++;
+        }
+    }
+    cout &lt;&lt; "n = " &lt;&lt; n &lt;&lt; ", operations = " &lt;&lt; ops &lt;&lt; endl;
+
+    n = 10;
+    ops = 0;
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; n; j++) {
+            ops++;
+        }
+    }
+    cout &lt;&lt; "n = " &lt;&lt; n &lt;&lt; ", operations = " &lt;&lt; ops &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">n = 5, operations = 25<br>n = 10, operations = 100</div>
+    <div class="speak">"Dekho — n double hua, operations <b>4 guna</b> ho gaye (25 → 100). Yahi quadratic growth ka signature hai. Ab socho n = 1 lakh pe kya hoga!"</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – O(log n): Aadha karte jao ✂️</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n = 100;
+    int steps = 0;
+    while (n &gt; 1) {
+        n = n / 2;
+        steps++;
+        cout &lt;&lt; "Step " &lt;&lt; steps &lt;&lt; ": n = " &lt;&lt; n &lt;&lt; endl;
+    }
+    cout &lt;&lt; "Total steps: " &lt;&lt; steps &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">Step 1: n = 50<br>Step 2: n = 25<br>Step 3: n = 12<br>Step 4: n = 6<br>Step 5: n = 3<br>Step 6: n = 1<br>Total steps: 6</div>
+    <p><b>Point out karo:</b> n = 100 → sirf 6 steps. n = 10,00,000 hota toh bhi sirf ~20 steps. Yahi logarithmic magic hai — Day 23 ka binary search isi pe chalta hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Loop + halving = O(n log n)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n = 8;
+    int ops = 0;
+    for (int i = 0; i &lt; n; i++) {        // n baar
+        int j = n;
+        while (j &gt; 1) {                  // har baar log n cuts
+            j = j / 2;
+            ops++;
+        }
+    }
+    cout &lt;&lt; "n = " &lt;&lt; n &lt;&lt; ", operations = " &lt;&lt; ops &lt;&lt; endl;
+    cout &lt;&lt; "n * log2(n) is approx " &lt;&lt; n * 3 &lt;&lt; endl;
+    return 0;
+}</pre>
+    <div class="out">n = 8, operations = 24<br>n * log2(n) is approx 24</div>
+    <p><b>Explain karo:</b> Bahar wala loop n baar chala, aur har iteration mein andar wala loop log₂(8) = 3 cuts kiya. 8 × 3 = 24. Yahi pattern <code>std::sort</code> (Day 22) ke peeche chhupa hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Time complexity seconds measure karti hai?</td><td>Nahi — wo <b>operations ki growth</b> measure karti hai, input badhne pe</td></tr>
+      <tr><td>2</td><td><code>arr[7]</code> ki complexity kya hai?</td><td>O(1) — index se seedha access</td></tr>
+      <tr><td>3</td><td>Do nested loops hamesha O(n²) hote hain?</td><td>Nahi — dono loops n baar chalein tab. Andar wala aadha chal raha ho toh O(n log n) jaisa ho sakta hai</td></tr>
+      <tr><td>4</td><td>O(2n) ko kaise likhenge?</td><td>O(n) — constants ignore hote hain</td></tr>
+      <tr><td>5</td><td>O(n) vs O(log n) — 10 lakh elements pe kaunsa better?</td><td>O(log n) — ~20 operations vs 10 lakh</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Complexity (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:55%">Code</th><th>Answer</th></tr>
+      <tr><td><code>for (i = 0; i &lt; n; i++) cout &lt;&lt; i;</code></td><td>O(n)</td></tr>
+      <tr><td><code>for (i...) for (j...) x++;</code></td><td>O(n²)</td></tr>
+      <tr><td><code>while (n &gt; 0) n = n / 3;</code></td><td>O(log n) — base matter nahi karta Big-O mein</td></tr>
+      <tr><td><code>cout &lt;&lt; arr[n-1];</code></td><td>O(1)</td></tr>
+      <tr><td><code>for (i...) { j = n; while (j &gt; 1) j /= 2; }</code></td><td>O(n log n)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Mistake</h3>
+    <table>
+      <tr><th style="width:50%">Statement</th><th>Fix / Reality</th></tr>
+      <tr><td>"O(n²) wala program kabhi nahi chalega"</td><td>Chalega — chhote n (jaise 100) pe theek hai. Problem sirf bade n pe hai</td></tr>
+      <tr><td>"Time complexity = program ke run hone ka time"</td><td>Nahi — wo machine pe depend karta hai. Complexity <b>growth</b> batati hai</td></tr>
+      <tr><td>"O(n + 1000) is O(n + 1000)"</td><td>Big-O mein constants drop: O(n)</td></tr>
+      <tr><td>"Best case dekh kar complexity likh do"</td><td>Big-O <b>worst case</b> ka upper bound hai — worst pe likhna standard hai</td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 21 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is time complexity?</td><td>The rate at which the number of operations of an algorithm grows as the input size grows.</td></tr>
+      <tr><td>2</td><td>What does Big-O notation describe?</td><td>The upper bound (worst case) growth rate of an algorithm.</td></tr>
+      <tr><td>3</td><td>Complexity of accessing <code>arr[i]</code>?</td><td>O(1) — constant time, index-based direct access.</td></tr>
+      <tr><td>4</td><td>Why is a nested loop O(n²)?</td><td>Outer loop runs n times, inner loop runs n times for each — total n × n operations.</td></tr>
+      <tr><td>5</td><td>Order from best to worst: O(n²), O(1), O(n log n), O(log n), O(n)</td><td>O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src">// Q1: Is code O(1), O(n) ya O(n²)? (n = arr size)
+int total = 0;
+for (int i = 0; i &lt; n; i++) total += arr[i];
+// Answer: O(n) — single loop over n elements
+
+// Q2: Ye loop kitni baar chalega? (n = 64)
+int x = 64, count = 0;
+while (x &gt; 1) { x = x / 2; count++; }
+// Answer: 6 baar (64→32→16→8→4→2→1) = O(log n)
+
+// Q3: Dono loops ka combined complexity?
+for (int i = 0; i &lt; n; i++) cout &lt;&lt; i;      // O(n)
+for (int i = 0; i &lt; n; i++)
+    for (int j = 0; j &lt; n; j++) cout &lt;&lt; i + j;  // O(n²)
+// Answer: Sequential loops add hote hain → O(n + n²) = O(n²)
+
+// Q4: Print first element aur then loop — complexity?
+cout &lt;&lt; arr[0] &lt;&lt; endl;
+for (int i = 0; i &lt; n; i++) cout &lt;&lt; arr[i] &lt;&lt; " ";
+// Answer: O(1) + O(n) = O(n)</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek program likho jo <code>ops</code> counter ke saath single loop chalaye n = 10, 100, 1000 pe aur table print kare — prove karo ki growth linear hai.</li>
+      <li>Nested loop program likho aur n = 3, 5, 10 ke liye operations print karwao. Pattern <b>n²</b> verify karo.</li>
+      <li>Ek <code>while</code> loop likho jo n ko <b>3 se divide</b> kare aur steps gine — n = 81 ke liye answer predict karke phir run karo.</li>
+      <li>Neeche diye code snippets ki complexity likho (notebook mein): (a) <code>for</code> loop jo sirf even indices pe jaye, (b) loop jo <code>n/2</code> tak chale, (c) teen nested loops.</li>
+      <li><b>Bonus:</b> <code>chrono</code> library use karke O(n) loop aur O(n²) loop ka time n = 1000 aur n = 5000 pe measure karo — growth ratio dekho aur notebook mein likho.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solution Reference (Q1 aur Bonus ka core)</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;chrono&gt;
+using namespace std;
+
+int main() {
+    // Q1: linear growth proof
+    int sizes[] = {10, 100, 1000};
+    for (int k = 0; k &lt; 3; k++) {
+        int ops = 0;
+        for (int i = 0; i &lt; sizes[k]; i++) ops++;
+        cout &lt;&lt; "n = " &lt;&lt; sizes[k] &lt;&lt; " -&gt; ops = " &lt;&lt; ops &lt;&lt; endl;
+    }
+
+    // Bonus: chrono timing
+    int n = 5000;
+    long long total = 0;
+    auto start = chrono::high_resolution_clock::now();
+    for (int i = 0; i &lt; n; i++)
+        for (int j = 0; j &lt; n; j++)
+            total += 1;
+    auto end = chrono::high_resolution_clock::now();
+    auto ms = chrono::duration_cast&lt;chrono::milliseconds&gt;(end - start);
+    cout &lt;&lt; "O(n^2) loop with n = " &lt;&lt; n &lt;&lt; " took " &lt;&lt; ms.count() &lt;&lt; " ms" &lt;&lt; endl;
+    return 0;
+}</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>O(1), O(n), O(n²), O(log n) ki definitions notebook mein likhi</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Demo 2 chala ke n double karke linear growth verify ki</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Nested loop demo se 25 → 100 wala jump khud dekha</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Halving loop chala ke log n steps khud gine</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Growth table (n = 10 lakh wali row) board pe banayi</span></label>
+    <label><input type="checkbox" data-id="c6"><span>5 code snippets ki complexity khud guess karke check ki</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Aaj sirf "count the operations" pe focus karo — math notation se mat darao. Jab students ne khud 25 aur 100 gina, tab Big-O ka <code>O()</code> wrapper introduce karo.</div>
+  <div class="tip"><b>2.</b> Stopwatch comparison mat karwao complexity "prove" karne ke liye — chhote n pe O(n²) bhi fast dikhta hai. Operations counter hi sahi tool hai.</div>
+  <div class="tip"><b>3.</b> Har student se ek code snippet ki complexity poochho — ye aaj ka exit ticket hai. Jo galat bole, use loop shape dikhao, answer mat do.</div>
+  <div class="tip"><b>4.</b> Day 23 (binary search) ka teaser chhodo: "log n wala loop yaad rakhna, hum use search mein use karenge."</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day20.html"><span class="dir">← PREV</span>Day 20: File I/O — ifstream, ofstream</a>
+    <a href="day22.html"><span class="dir">NEXT →</span>Day 22: Sorting Algorithms — Bubble, Selection, Insertion + std::sort</a>
+  </div>
+
+  <footer>🚀 PyHero • Day 21 of 30 • Kal sorting ke 3 stars + 1 superhero (std::sort)</footer>
+</div>
+
+<footer>🚀 PyHero • Day 21 of 30</footer>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-cpp-d21-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

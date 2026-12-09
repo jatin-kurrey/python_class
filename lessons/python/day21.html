@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 21 — Inheritance  | PyHero</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link active" href="day21.html">Day 21</a>
+  <span class="spacer"></span>
+  <span class="pill">Day 21 of 45</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 21</div>
+    <h1>Inheritance — Virasat Ka System 🧬</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 OOP Level 4</span>
+      <span class="chip">🎯 super() • overriding • MRO • isinstance</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: class, self, private</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Single inheritance (Vehicle → Car)</td><td>Live coding</td></tr>
+    <tr><td>25–40 min</td><td><code>super().__init__()</code></td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>Method overriding (Person → Student/Teacher)</td><td>Board + Code</td></tr>
+    <tr><td>55–70 min</td><td>Multilevel + Multiple inheritance, MRO</td><td>Board + Code</td></tr>
+    <tr><td>70–85 min</td><td><code>isinstance</code>/<code>issubclass</code> + Test</td><td>Live coding</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Virasat analogy 👨‍👩‍👦</h3>
+    <div class="speak">"Beta ko papa se kya milta hai? Zameen, ghar, naam, shohrat — matlab <b>virasat (inheritance)</b> — bina mehnat kiye. Python mein bhi classes virasat leti hain: Child class (child) Parent class (parent) ke saare attributes aur methods <b>free mein</b> paati hai. Papa se kuch cheezein milti hain, aur beta apni khud ki cheezein bhi jod sakta hai."</div>
+    <ul>
+      <li><b>Parent / Base class</b> = jisko virasat di jaati hai (Person, Vehicle)</li>
+      <li><b>Child / Derived class</b> = jo virasat paati hai (Student, Car)</li>
+      <li>Syntax: <code>class Student(Person):</code> — bracket mein parent ka naam</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: super() — "pehle papa ka kaam karo" 🤝</h3>
+    <div class="speak">"Child ka apna <code>__init__</code> likha toh parent wala <b>chhup jaata hai</b> (replace ho jaata hai). Lekin papa ka kaam karna hi padega — warna naam, age koi set hi nahi karega. Tab aata hai <code>super().__init__(...)</code> — matlab '<b>pehle apne parent ka constructor chalao</b>, phir main apna kaam karunga.' Jaise shaadi ke baad naya ghar bhi banwao, par papa wale ghar ka hissa bhi sambhalo."</div>
+    <div class="warn">⚠️ super() ke through hi parent ka __init__ chalta hai — direct parent ka object nahi banate.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Method overriding — "mera jawab meri tarah" 🎤</h3>
+    <div class="speak">"Parent ne method likha <code>speak()</code>. Beta ne wahi naam se apna method likha — ab beta ka chalega. Ise <b>method overriding</b> bolte hain: same naam, naya behaviour. Har jaanwar bolta hai, lekin Dog 'Woof' bolta hai aur Cat 'Meow'. naam same, awaaz apni."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: MRO — "kaun pehle?" 📜</h3>
+    <div class="speak">"Jab ek method do jagah milein — parent aur child — toh Python kis ko sunega? Ek fixed order hota hai jise <b>MRO (Method Resolution Order)</b> bolte hain: pehle khud, phir parents left-to-right, sabse aakhir mein <code>object</code> (sab classes ka grandparent). Python print karwao <code>ClassName.mro()</code> se — poori line-up dikhegi."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: isinstance / issubclass — rishta-checker 🔍</h3>
+    <div class="speak">"<code>isinstance(obj, Class)</code> poochta hai — 'kya ye object is class ka (ya uski child ki) hai?' Aur <code>issubclass(Child, Parent)</code> poochta hai — 'kya ye class uski beti hai?' Dono ka jawab True/False. Exam aur real code dono mein kaam aata hai — pehle check, phir call."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Definitions (exact words)</h3>
+    <ol>
+      <li><b>Inheritance:</b> The mechanism by which a child class automatically gets the attributes and methods of its parent class.</li>
+      <li><b>Parent (Base) class:</b> The class being inherited from. <b>Child (Derived) class:</b> The class that inherits.</li>
+      <li><b>super():</b> A function used inside a child class to call the parent class's methods (mainly its constructor).</li>
+      <li><b>Method Overriding:</b> When a child class defines a method with the same name as in the parent, the child's version is used.</li>
+      <li><b>MRO (Method Resolution Order):</b> The order in which Python searches for a method: Child → Parent(s) left to right → object.</li>
+      <li><b>isinstance(obj, Class):</b> True if obj is an instance of Class (or its subclass). <b>issubclass(A, B):</b> True if A inherits from B.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. 3 Tarah ke Inheritance (diagram board pe)</h3>
+    <table>
+      <tr><th>Type</th><th>Structure</th><th>Example</th></tr>
+      <tr><td><b>Single</b></td><td>A → B</td><td><code>Vehicle → Car</code></td></tr>
+      <tr><td><b>Multilevel</b></td><td>A → B → C (dada → papa → beta)</td><td><code>Grandfather → Father → Child</code></td></tr>
+      <tr><td><b>Multiple</b></td><td>A + B → C (do parents)</td><td><code>Father + Mother → Child</code></td></tr>
+    </table>
+    <pre class="src">class Parent: ...                 # koi bhi class
+class Parent2: ...                # doosri parent
+
+class Car(Parent): ...            # single
+class Child(Parent, Parent2): ... # multiple
+class GrandChild(Car): ...        # multilevel chain</pre>
+  </div>
+
+  <div class="card">
+    <h3>C. MRO Order (multiple inheritance)</h3>
+    <p><code>class Child(Father, Mother):</code> ka MRO:</p>
+    <p><b>Child → Father → Mother → object</b></p>
+    <p>👉 Same naam ki method Father aur Mother dono mein ho toh <b>pehle Father</b> wali chalegi (left-to-right rule).</p>
+  </div>
+
+  <!-- 4. DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Practical Coding Examples (Live Demo Order)</h2>
+  <p class="sub">Ye exact order mein screen pe run karo:</p>
+
+  <div class="card"><h3>Demo 1 – Single inheritance: Vehicle → Car 🚗</h3>
+    <pre class="src">class Vehicle:
+    def __init__(self, brand):
+        self.brand = brand
+
+    def honk(self):
+        print(self.brand, "se awaaz aa rahi hai!")
+
+class Car(Vehicle):
+    def drive(self):
+        print(self.brand, "car chal rahi hai!")
+
+c = Car("Toyota")
+print(c.brand)    # parent ka attribute — free mein mila
+c.honk()          # parent ka method
+c.drive()         # apna method</pre>
+    <div class="out">Toyota<br>Toyota se awaaz aa rahi hai!<br>Toyota car chal rahi hai!</div>
+  </div>
+
+  <div class="card"><h3>Demo 2 – super() se parent ka __init__ 🤝</h3>
+    <pre class="src">class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+class Student(Person):
+    def __init__(self, name, age, roll):
+        super().__init__(name, age)   # papa ka kaam pehle
+        self.roll = roll              # apna kaam baad mein
+
+s = Student("Rahul", 20, 101)
+print(s.name, s.age, s.roll)</pre>
+    <div class="out">Rahul 20 101</div>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Method overriding 🎤 (Person → Student/Teacher)</h3>
+    <pre class="src">class Person:
+    def __init__(self, name):
+        self.name = name
+
+    def role(self):
+        print(self.name, "ek insaan hai")
+
+class Student(Person):
+    def role(self):                    # override!
+        print(self.name, "padh raha hai")
+
+class Teacher(Person):
+    def role(self):                    # override!
+        print(self.name, "padha raha hai")
+
+p = Person("Ashok")
+st = Student("Rahul")
+te = Teacher("Meena")
+p.role()
+st.role()
+te.role()</pre>
+    <div class="out">Ashok ek insaan hai<br>Rahul padh raha hai<br>Meena padha raha hai</div>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Multilevel: dada → papa → beta 👨‍👩‍👦</h3>
+    <pre class="src">class Grandfather:
+    def land(self):
+        print("Grandfather ki zameen")
+
+class Father(Grandfather):
+    def house(self):
+        print("Father ka ghar")
+
+class Child(Father):
+    def bike(self):
+        print("Child ki bike")
+
+c = Child()
+c.land()    # dada ki bhi mili!
+c.house()
+c.bike()</pre>
+    <div class="out">Grandfather ki zameen<br>Father ka ghar<br>Child ki bike</div>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Multiple inheritance + MRO 📜</h3>
+    <pre class="src">class Father:
+    def nature(self):
+        print("Father: shaant")
+
+class Mother:
+    def nature(self):
+        print("Mother: smart")
+
+class Child(Father, Mother):
+    pass
+
+c = Child()
+c.nature()    # dono mein hai — kiska chalega? MRO batayega
+print(Child.mro()[:3])</pre>
+    <div class="out">Father: shaant<br>[&lt;class '__main__.Child'&gt;, &lt;class '__main__.Father'&gt;, &lt;class '__main__.Mother'&gt;]</div>
+    <div class="speak">"Nature dono mein hai — Python ne Father ko suna kyunki MRO mein wo pehle hai (left-to-right). mro() se poori line-up dikh gayi."</div>
+  </div>
+
+  <div class="card"><h3>Demo 6 – isinstance / issubclass 🔍</h3>
+    <pre class="src">class Vehicle:
+    pass
+
+class Car(Vehicle):
+    pass
+
+c = Car()
+print(isinstance(c, Car))
+print(isinstance(c, Vehicle))
+print(isinstance(c, int))
+print(issubclass(Car, Vehicle))
+print(issubclass(Vehicle, Car))</pre>
+    <div class="out">True<br>True<br>False<br>True<br>False</div>
+    <div class="tip">🍬 Note: isinstance mein child ka object parent ka <b>maan</b> jaata hai — Car ek Vehicle hai. Ulta issubclass(Vehicle, Car) False.</div>
+  </div>
+
+  <div class="card"><h3>Demo 7 – Overriding + super() dono ek saath 🤩</h3>
+    <pre class="src">class Vehicle:
+    def info(self):
+        print("Ye ek vehicle hai")
+
+class Car(Vehicle):
+    def info(self):               # override + parent ka bhi chalao
+        super().info()
+        print("Ye ek car hai")
+
+c = Car()
+c.info()</pre>
+    <div class="out">Ye ek vehicle hai<br>Ye ek car hai</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Student Se Kya Questions Poochne Hain</h2>
+
+  <div class="card">
+    <h3>🗣️ Class ke beech mein (concept check)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th>Question</th><th style="width:48%">Expected Answer</th></tr>
+      <tr><td>1</td><td>Inheritance se kya fayda?</td><td>Parent ka code dobara na likhna — reuse (DRY principle)</td></tr>
+      <tr><td>2</td><td>Child class kaise banate hain?</td><td><code>class Child(Parent):</code> — bracket mein parent</td></tr>
+      <tr><td>3</td><td>super() kya karta hai?</td><td>Parent class ke methods (jaise __init__) ko call karta hai</td></tr>
+      <tr><td>4</td><td>Overriding kya hai?</td><td>Child mein same naam ka method likh kar parent wale ko replace karna</td></tr>
+      <tr><td>5</td><td>Multiple inheritance mein same method kis ki chalegi?</td><td>MRO pehle wale parent ki (left-to-right)</td></tr>
+      <tr><td>6</td><td>isinstance(c, Vehicle) True kab hoga?</td><td>Jab c Car (child) ka ho bhi — child object parent ka count hota hai</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Predict the Output (Rapid Fire)</h3>
+    <table>
+      <tr><th style="width:48%">Code</th><th>Answer</th></tr>
+      <tr><td><code>class A:</code> show→"A", <code>class B(A):</code> show→"B" → <code>B().show()</code></td><td><code>B</code> (child ki override)</td></tr>
+      <tr><td>Same setup, par <code>class B(A): pass</code> → <code>B().show()</code></td><td><code>A</code> — inherit hua as-is</td></tr>
+      <tr><td>Demo 7 wala <code>c.info()</code></td><td><code>Ye ek vehicle hai</code> + <code>Ye ek car hai</code> (dono lines)</td></tr>
+      <tr><td>Demo 5: <code>c.nature()</code> agar Child(Mother, Father) hota?</td><td><code>Mother: smart</code> — order badla, MRO badla</td></tr>
+      <tr><td><code>print(issubclass(Car, object))</code></td><td><code>True</code> — sab classes object se hi aati hain</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Find the Error</h3>
+    <table>
+      <tr><th style="width:48%">Code</th><th>Error / Fix</th></tr>
+      <tr><td>Child ka apna <code>__init__(self, brand, price)</code> likha, <code>self.price</code> set kiya, parent ka <code>__init__</code> call <b>nahi</b> kiya → <code>print(c.brand)</code></td><td><b>AttributeError: 'Car' object has no attribute 'brand'</b> — parent ka __init__ chala hi nahi. Fix: <code>super().__init__(brand)</code></td></tr>
+      <tr><td><code>super.__init__(brand)</code> (brackets nahi)</td><td><code>super()</code> ko call karna zaroori hai — <code>super().__init__(brand)</code></td></tr>
+      <tr><td><code>class Car Vehicle:</code> (bracket bhool gaye)</td><td>SyntaxError — <code>class Car(Vehicle):</code></td></tr>
+      <tr><td><code>print(isinstance(Vehicle, Car))</code></td><td>Ulta likh diya — class ko pehla, object ko dusra: <code>isinstance(c, Vehicle)</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 6. TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test – Day 21 (Class End, Bina Help Ke)</h2>
+
+  <div class="card">
+    <h3>Theory Questions — Model Answers (Teacher Reference)</h3>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:35%">Question</th><th>Model Answer</th></tr>
+      <tr><td>1</td><td>What is inheritance?</td><td>The mechanism by which a child class automatically acquires the attributes and methods of its parent class.</td></tr>
+      <tr><td>2</td><td>What is super()?</td><td>A function to call the parent class's methods (mainly its constructor) from the child class.</td></tr>
+      <tr><td>3</td><td>What is method overriding?</td><td>Defining a method in the child class with the same name as in the parent, so the child's version runs.</td></tr>
+      <tr><td>4</td><td>Types of inheritance (any 3)?</td><td>Single (A→B), Multilevel (A→B→C), Multiple (A+B→C).</td></tr>
+      <tr><td>5</td><td>What is MRO?</td><td>Method Resolution Order — the search order for a method: child first, then parents left-to-right, then object.</td></tr>
+      <tr><td>6</td><td>isinstance vs issubclass?</td><td>isinstance checks an object against a class; issubclass checks a class against a class.</td></tr>
+      <tr><td>7</td><td>Why call super().__init__()?</td><td>So the parent's attributes also get initialised; otherwise child loses the parent's setup.</td></tr>
+      <tr><td>8</td><td>Can a child add its own methods?</td><td>Yes — inherited cheezein + apni nayi cheezein dono rakh sakta hai.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Practical Questions — Solutions</h3>
+    <pre class="src"># Q1: Shape → Circle (area override ke saath)
+class Shape:
+    def area(self):
+        print("Shape ka area undefined hai")
+
+class Circle(Shape):
+    def __init__(self, radius):
+        self.radius = radius
+
+    def area(self):                    # override
+        return 3.14 * self.radius ** 2
+
+s = Shape()
+c = Circle(5)
+s.area()                 # Shape ka area undefined hai
+print(c.area())          # 78.5
+
+# Q2: Employee → Manager (bonus override + super)
+class Employee:
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+
+    def bonus(self):
+        return self.salary * 0.05
+
+class Manager(Employee):
+    def bonus(self):                   # override
+        return self.salary * 0.20
+
+e = Employee("Amit", 50000)
+m = Manager("Priya", 50000)
+print(e.name, "-", e.bonus())    # Amit - 2500.0
+print(m.name, "-", m.bonus())    # Priya - 10000.0
+
+# Q3: Multilevel — Device → Phone → Smartphone
+class Device:
+    def power(self):
+        print("Power on!")
+
+class Phone(Device):
+    def call(self):
+        print("Calling...")
+
+class Smartphone(Phone):
+    def browse(self):
+        print("Browsing internet")
+
+sp = Smartphone()
+sp.power()
+sp.call()
+sp.browse()
+
+# Q4: isinstance se check
+print(isinstance(sp, Phone))       # True
+print(isinstance(sp, Device))      # True
+print(issubclass(Smartphone, Phone))   # True</pre>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+
+  <div class="card">
+    <ol>
+      <li><b>Animal</b> class banao jisme <code>sound()</code> "Some generic sound" print kare. <b>Dog</b> aur <b>Cow</b> child classes isse override karein. Teeno ke objects se call karwao.</li>
+      <li><b>BankAccount</b> (owner, balance) → child <b>SavingsAccount</b> (extra: <code>min_balance = 500</code>) — savings mein withdraw method override kare jo min_balance ke neeche jaane na de.</li>
+      <li><b>Person</b> → <b>Student</b> aur <b>Teacher</b>: super() use karke common attributes parent se set karwao, apne attributes child mein.</li>
+      <li>Multilevel banao: <b>Vehicle → Car → SportsCar</b>. SportsCar se teeno generation ke methods call karwao.</li>
+      <li><b>Bonus:</b> Multiple inheritance: <b>Swimmer</b> aur <b>Flyer</b> classes → <b>Duck</b> (dono se inherit). Ek <code>move()</code> dono mein ho — predict karo Duck kis ka chalega, phir run karke check karo.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference — sirf check karne ke liye)</h3>
+    <pre class="src"># 1. Animal override
+class Animal:
+    def sound(self):
+        print("Some generic sound")
+
+class Dog(Animal):
+    def sound(self):
+        print("Woof! Woof!")
+
+class Cow(Animal):
+    def sound(self):
+        print("Moo!")
+
+Animal().sound()   # Some generic sound
+Dog().sound()      # Woof! Woof!
+Cow().sound()      # Moo!
+
+# 2. SavingsAccount min balance
+class BankAccount:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.balance = balance
+
+    def withdraw(self, amount):
+        if amount > self.balance:
+            print("Kam paise hai!")
+        else:
+            self.balance = self.balance - amount
+            print("Withdrawn:", amount, "- Balance:", self.balance)
+
+class SavingsAccount(BankAccount):
+    min_balance = 500
+
+    def withdraw(self, amount):
+        if self.balance - amount &lt; self.min_balance:
+            print("Min balance 500 rakhna zaroori hai!")
+        else:
+            super().withdraw(amount)
+
+s = SavingsAccount("Rahul", 1000)
+s.withdraw(600)    # Min balance 500 rakhna zaroori hai!
+s.withdraw(400)    # Withdrawn: 400 - Balance: 600
+
+# 3. Person → Student/Teacher with super()
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+class Student(Person):
+    def __init__(self, name, age, roll):
+        super().__init__(name, age)
+        self.roll = roll
+
+class Teacher(Person):
+    def __init__(self, name, age, subject):
+        super().__init__(name, age)
+        self.subject = subject
+
+st = Student("Rahul", 20, 101)
+te = Teacher("Meena", 40, "Python")
+print(st.name, st.age, st.roll)     # Rahul 20 101
+print(te.name, te.age, te.subject)  # Meena 40 Python
+
+# 4. Multilevel
+class Vehicle:
+    def general(self):
+        print("Sab vehicles ka common kaam")
+
+class Car(Vehicle):
+    def drive(self):
+        print("Car chal rahi hai")
+
+class SportsCar(Car):
+    def speed(self):
+        print("300 km/h!")
+
+sp = SportsCar()
+sp.general()   # Sab vehicles ka common kaam
+sp.drive()     # Car chal rahi hai
+sp.speed()     # 300 km/h!
+
+# 5. Bonus: Duck(Swimmer, Flyer) -> move() Swimmer ka chalega
+# kyunki MRO: Duck -> Swimmer -> Flyer -> object</pre>
+  </div>
+
+  <!-- CHECKLIST -->
+  <h2 class="sec" id="checklist">✅ Teacher's Final Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Virasat analogy + syntax</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Single inheritance (Vehicle → Car)</span></label>
+    <label><input type="checkbox" data-id="c3"><span>super().__init__()</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Method overriding</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Multilevel inheritance</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Multiple inheritance + MRO</span></label>
+    <label><input type="checkbox" data-id="c7"><span>isinstance / issubclass</span></label>
+    <label><input type="checkbox" data-id="c8"><span>super() + override combo demo</span></label>
+    <label><input type="checkbox" data-id="c9"><span>Predict the Output practice</span></label>
+    <label><input type="checkbox" data-id="c10"><span>Student Test</span></label>
+    <label><input type="checkbox" data-id="c11"><span>Homework Diya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Dada-papa-beta wala diagram board pe arrow ke saath banao — MRO ka seedh isi diagram se samajh aayega.</div>
+  <div class="tip"><b>2.</b> super() bhoolne wala error (AttributeError: no attribute 'brand') jaan boojh ke karwao — ye interview ka favourite sawaal hai.</div>
+  <div class="tip"><b>3.</b> "Overriding = same naam, naya jawab" — bolwao 3 baar. Overloading se confuse hona common hai, clearly bolna: Python mein overriding hoti hai jo humne seekhi.</div>
+  <div class="tip"><b>4.</b> MRO ko race ki line batao: pehle khud, phir left wala parent, phir right, sabke peeche object.</div>
+  <div class="tip"><b>5.</b> Kal Day 22 polymorphism hai — bol do: "aaj har child apni awaaz nikal raha tha — kal isi ko apna official naam milega."</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day20.html"><span class="dir">← PREV</span>Day 20: Encapsulation</a>
+    <a href="day22.html"><span class="dir">NEXT →</span>Day 22: Polymorphism</a>
+  </div>
+
+  <footer>🐍 PyHero • Day 21 of 45 • Virasat mil gayi — ab super() se pyaar ho gaya 🧬</footer>
+</div>
+
+<script>
+// Simple syntax highlighting for code blocks
+document.querySelectorAll('pre.src').forEach(function(el) {
+  el.innerHTML = el.innerHTML.replace(
+    /("[^"\n]*")|(#.*$)|\b(print|input|int|float|str|bool|type|True|False)\b|\b(\d+(?:\.\d+)?)\b/gm,
+    function(m, s, c, k, n) {
+      if (s) return '<span class="s">' + s + '</span>';
+      if (c) return '<span class="c">' + c + '</span>';
+      if (k) return '<span class="k">' + k + '</span>';
+      return '<span class="n">' + n + '</span>';
+    }
+  );
+});
+
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-d21-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script></body>
+</html>

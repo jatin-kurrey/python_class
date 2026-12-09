@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 9 — CASE Statements aur Conditional Logic | PyHero SQL</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=sql">SQL Course</a>
+  <a class="link active" href="day9.html">Day 9</a>
+  <span class="spacer"></span>
+  <span class="pill">SQL • Day 9 of 20</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 9</div>
+    <h1>CASE Statements aur Conditional Logic 🔀</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15 min</span>
+      <span class="chip">🧑‍🎓 Intermediate</span>
+      <span class="chip">🎯 SQL mein if-else logic likhna, grades aur pivot tables banana</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–8 min</td><td>Recap: Functions + Problem: "Marks ke basis pe Grade A/B/C kaise dein?"</td><td>Discussion</td></tr>
+    <tr><td>8–25 min</td><td><code>CASE WHEN ... THEN ... ELSE ... END</code> syntax &amp; order of evaluation</td><td>Board + Live coding</td></tr>
+    <tr><td>25–42 min</td><td><code>CASE</code> inside <code>GROUP BY</code> (Bucketing / Segmentation)</td><td>Live coding</td></tr>
+    <tr><td>42–58 min</td><td>Conditional Aggregation: <code>SUM(CASE WHEN ... THEN 1 ELSE 0 END)</code> (Pivot Trick!)</td><td>WOW Demo</td></tr>
+    <tr><td>58–68 min</td><td>Student Test (5 min) + Common Mistakes</td><td>Written test</td></tr>
+    <tr><td>Last 7 min</td><td>Homework + Preview of Views</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: SQL ka if-else = CASE WHEN 🚦</h3>
+    <div class="speak">"Python mein humne <code>if / elif / else</code> padha tha. SQL mein bhi wahi decision-making chahiye! Jaise school marksheet mein 90+ ko 'A', 75+ ko 'B', baaki ko 'C' dena hai, ya Zomato pe ₹500+ order ko 'Free Delivery' aur usse kam ko '₹40 Delivery' bolna hai. SQL mein ye kaam <b>CASE WHEN</b> karta hai."</div>
+    <p>👉 Har <code>CASE</code> block hamesha <code>END</code> keyword pe khatam hota hai — ye sabse common syntax mistake hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Order Matter Karta Hai! (Top-to-Bottom) ⬇️</h3>
+    <div class="speak">"<code>CASE</code> upar se neeche check karta hai. Jaise hi pehli condition TRUE hoti hai, wo wahi value return karke <b>bahar nikal aata hai</b> — neeche wali conditions check hi nahi hoti! Agar tumne <code>WHEN marks &gt;= 60</code> pehle likh diya aur <code>WHEN marks &gt;= 90</code> baad mein, toh 95 marks wala bhi 60+ mein fass kar 'Pass' ho jayega, 'Topper' kabhi nahi banega!"</div>
+    <div class="warn">⚠️ Hamesha <b>sabse strict / badi condition</b> upar rakho (90 → 75 → 60), ya <code>ELSE</code> mein default value daalo. Agar <code>ELSE</code> nahi likha aur koi condition match nahi hui toh result <code>NULL</code> aata hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Conditional Aggregation = Pivot Table Magic ✨</h3>
+    <div class="speak">"Interview mein ek classic sawal aata hai: 'Ek hi row mein dikhao ki kitne students Pass hue aur kitne Fail — alag-alag columns mein!' Iska jaadu hai <code>SUM(CASE WHEN marks &gt;= 75 THEN 1 ELSE 0 END)</code>. Har pass student ke liye 1 jodo, fail ke liye 0 — aur <code>SUM</code> poora count de dega!"</div>
+    <div class="tip">💡 <b>Pro Tip:</b> <code>COUNT(CASE WHEN ... THEN 1 END)</code> bhi same kaam karta hai kyunki <code>ELSE</code> na likhne par NULL aata hai aur <code>COUNT</code> NULL ko ignore karta hai!</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>CASE Statement Syntax (Two Forms)</h3>
+    <pre class="src">-- 1. Searched CASE (Most flexible — conditions &gt;, &lt;, AND, IS NULL)
+CASE
+  WHEN condition1 THEN result1
+  WHEN condition2 THEN result2
+  ELSE default_result
+END AS alias_name
+
+-- 2. Simple CASE (Exact equality checks)
+CASE city
+  WHEN 'Delhi' THEN 'North'
+  WHEN 'Mumbai' THEN 'West'
+  ELSE 'Other'
+END AS region</pre>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Marks se Grade + Status Column Banana</h3>
+    <pre class="src">SELECT
+  name,
+  marks,
+  CASE
+    WHEN marks IS NULL THEN 'Absent'
+    WHEN marks &gt;= 90 THEN 'A+'
+    WHEN marks &gt;= 80 THEN 'A'
+    WHEN marks &gt;= 70 THEN 'B'
+    ELSE 'C'
+  END AS grade
+FROM students
+ORDER BY marks DESC;</pre>
+    <div class="out">+-------+-------+--------+<br>| name  | marks | grade  |<br>+-------+-------+--------+<br>| Priya |    92 | A+     |<br>| Aarav |    88 | A      |<br>| Sneha |    81 | A      |<br>| Rohan |    75 | B      |<br>| Kabir |    64 | C      |<br>| Meera |  NULL | Absent |<br>+-------+-------+--------+</div>
+    <p><b>Notice:</b> <code>WHEN marks IS NULL</code> sabse pehle rakha taaki Meera cleanly 'Absent' mark ho jaye.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: Bucketing + GROUP BY (Har Grade Mein Kitne Students?)</h3>
+    <pre class="src">SELECT
+  CASE
+    WHEN marks IS NULL THEN 'Absent'
+    WHEN marks &gt;= 80 THEN 'High (80+)'
+    ELSE 'Needs Focus (&lt;80)'
+  END AS performance_tier,
+  COUNT(*) AS student_count
+FROM students
+GROUP BY performance_tier;</pre>
+    <div class="out">+--------------------+---------------+<br>| performance_tier   | student_count |<br>+--------------------+---------------+<br>| High (80+)         |             3 |<br>| Needs Focus (&lt;80)  |             2 |<br>| Absent             |             1 |<br>+--------------------+---------------+</div>
+    <p><code>CASE</code> se humne numerical marks ko 3 clean business categories mein baant diya aur count nikal liya!</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: Conditional Aggregation (Pivot Report in 1 Query)</h3>
+    <pre class="src">SELECT
+  COUNT(*) AS total_students,
+  SUM(CASE WHEN marks &gt;= 80 THEN 1 ELSE 0 END) AS distinction_count,
+  SUM(CASE WHEN marks &lt; 80 THEN 1 ELSE 0 END) AS below_80_count,
+  SUM(CASE WHEN marks IS NULL THEN 1 ELSE 0 END) AS absent_count
+FROM students;</pre>
+    <div class="out">+----------------+-------------------+----------------+--------------+<br>| total_students | distinction_count | below_80_count | absent_count |<br>+----------------+-------------------+----------------+--------------+<br>|              6 |                 3 |              2 |            1 |<br>+----------------+-------------------+----------------+--------------+</div>
+    <p>Ek hi row mein poori class ka dashboard! Ye pattern data analytics dashboards mein har roz use hota hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 4: CASE inside ORDER BY (Custom Sorting)</h3>
+    <pre class="src">-- Mumbai sabse upar chahiye, baaki cities alphabetically
+SELECT name, city, marks
+FROM students
+ORDER BY
+  CASE WHEN city = 'Mumbai' THEN 0 ELSE 1 END,
+  city ASC;</pre>
+    <div class="out">+-------+--------+-------+<br>| name  | city   | marks |<br>+-------+--------+-------+<br>| Priya | Mumbai |    92 |<br>| Meera | Mumbai |  NULL |<br>| Aarav | Delhi  |    88 |<br>| Rohan | Delhi  |    75 |<br>| Kabir | Jaipur |    64 |<br>| Sneha | Pune   |    81 |<br>+-------+--------+-------+</div>
+    <p>Mumbai ko priority <code>0</code> mili aur baaki sabko <code>1</code>, isliye Mumbai top pe aa gaya!</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> Kya <code>CASE</code> ko <code>WHERE</code> clause mein bhi likh sakte hain?<br>
+    <b style="color:var(--green)">A:</b> Haan likh sakte hain, par zyada readable aur fast tarika hota hai simple <code>AND / OR</code> conditions use karna <code>WHERE</code> mein.</p>
+
+    <p><b>Q:</b> Agar <code>ELSE</code> bhool jayein toh error aayega kya?<br>
+    <b style="color:var(--green)">A:</b> Error nahi aayega, par jab koi bhi <code>WHEN</code> match nahi hoga toh <code>NULL</code> return hoga. Safe rehne ke liye hamesha <code>ELSE</code> likhna chahiye.</p>
+
+    <p><b>Q:</b> Kya <code>CASE</code> ke andar <code>UPDATE</code> bhi kar sakte hain?<br>
+    <b style="color:var(--green)">A:</b> Bilkul! Jaise ek hi <code>UPDATE</code> query mein Delhi walon ko +5 grace marks aur Mumbai walon ko +3 grace marks dena: <code>SET marks = marks + CASE WHEN city='Delhi' THEN 5 ELSE 3 END</code>.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <div class="card">
+    <p><b>Total Marks: 10 (Har sawal 2.5 marks)</b></p>
+    <ol>
+      <li><code>CASE</code> block kis keyword pe khatam hota hai?</li>
+      <li>Agar <code>marks = 95</code> hai aur pehle <code>WHEN marks &gt;= 50 THEN 'Pass'</code> likha hai aur baad mein <code>WHEN marks &gt;= 90 THEN 'A+'</code>, toh output kya aayega?</li>
+      <li><code>ELSE</code> na likhne par unmatched row ke liye kya return hota hai?</li>
+      <li><code>SUM(CASE WHEN city = 'Delhi' THEN 1 ELSE 0 END)</code> kya count karega?</li>
+    </ol>
+    <div class="tip"><b>Answers (Teacher Check):</b><br>
+    1. <code>END</code>.<br>
+    2. <code>'Pass'</code> (first match wins!).<br>
+    3. <code>NULL</code>.<br>
+    4. Delhi ke total students ki ginti.</div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li><code>books</code> table mein price ke hisaab se <code>price_tag</code> column banao: 300+ = 'Premium', 200–299 = 'Standard', &lt;200 = 'Budget'.</li>
+      <li>Har <code>price_tag</code> mein kitni books hain, <code>GROUP BY</code> se count nikalo.</li>
+      <li><code>orders</code> table mein ek hi row mein dikhao: kitne orders ₹1000+ ('High Value') aur kitne &lt; ₹1000 ('Regular') hain (Conditional Aggregation).</li>
+      <li><b>Bonus:</b> <code>customers</code> table ko sort karo jisme 'Delhi' sabse pehle aaye, phir 'Pune', aur baaki sab last mein (<code>CASE</code> in <code>ORDER BY</code>).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference)</h3>
+    <pre class="src">-- 1. Price tag
+SELECT title, price,
+  CASE
+    WHEN price &gt;= 300 THEN 'Premium'
+    WHEN price &gt;= 200 THEN 'Standard'
+    ELSE 'Budget'
+  END AS price_tag
+FROM books;
+
+-- 3. Conditional aggregation on orders
+SELECT
+  SUM(CASE WHEN amount &gt;= 1000 THEN 1 ELSE 0 END) AS high_value_orders,
+  SUM(CASE WHEN amount &lt; 1000 THEN 1 ELSE 0 END) AS regular_orders
+FROM orders;
+
+-- 4. Bonus: Custom sort
+SELECT name, city FROM customers
+ORDER BY CASE
+  WHEN city = 'Delhi' THEN 1
+  WHEN city = 'Pune' THEN 2
+  ELSE 3
+END, name ASC;</pre>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>CASE WHEN ... THEN ... ELSE ... END syntax khud likha</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Top-to-bottom condition order ka importance samjha</span></label>
+    <label><input type="checkbox" data-id="c3"><span>CASE ke saath GROUP BY se custom buckets banaye</span></label>
+    <label><input type="checkbox" data-id="c4"><span>SUM(CASE WHEN ...) se single-row pivot summary banayi</span></label>
+    <label><input type="checkbox" data-id="c5"><span>ORDER BY mein CASE se custom priority sorting ki</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day8.html"><span class="dir">← PREV</span>Day 8: String, Date aur Math Functions</a>
+    <a href="day10.html"><span class="dir">NEXT →</span>Day 10: Views — Reusable Queries</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-sql-d9-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 12 — Polymorphism — Runtime vs Compile Time | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day12.html">Day 12</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 12 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 12</div>
+    <h1>Polymorphism — Runtime vs Compile Time</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 25 min</span>
+      <span class="chip">🚀 Phase 3 — OOP Deep Dive</span>
+      <span class="chip">🎯 Overloading vs Overriding, Upcasting, Dynamic Dispatch</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap Day 11 + "Ek naam, multiple roop"</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Polymorphism meaning + 2 types overview</td><td>Board + Analogy</td></tr>
+    <tr><td>25–40 min</td><td>Compile-time Polymorphism (Method Overloading)</td><td>Live coding</td></tr>
+    <tr><td>40–60 min</td><td>Upcasting: <code>Parent p = new Child();</code> + Runtime Dispatch</td><td>Board + Demo</td></tr>
+    <tr><td>60–75 min</td><td>Polymorphic arrays &amp; real-world Payment demo</td><td>Live coding</td></tr>
+    <tr><td>75–85 min</td><td><code>instanceof</code> &amp; Downcasting safety + Quick Test</td><td>Discussion + Test</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Poly + Morph = "Ek Cheez, Kai Roop" 🎭</h3>
+    <div class="speak">"Ek hi insaan ghar pe beta hai, office mein developer hai, aur dost ke saath cricketer. Insaan ek hi hai, par situation ke hisaab se roop badalta hai. Isi ko <b>Polymorphism</b> kehte hain — <i>Poly</i> matlab many, <i>Morph</i> matlab forms. Java mein ek hi method call alag-alag kaam kar sakta hai!"</div>
+    <p>Board pe do branches banao: <b>Compile-Time (Static)</b> aur <b>Runtime (Dynamic)</b>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Compile-Time Polymorphism (Method Overloading) ⚡</h3>
+    <div class="speak">"Yaad hai Day 8 mein humne <code>add(int, int)</code> aur <code>add(double, double)</code> banaya tha? Jab tum code compile karte ho, Java compiler arguments dekh ke <b>pehle hi decide</b> kar leta hai kaunsa method chalega. Isliye isko Compile-Time Polymorphism kehte hain."</div>
+    <div class="tip">🍬 Rule: Same method name, different parameter list (count, type, ya order). Return type akela change karne se overloading nahi hoti!</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Upcasting — "Remote Control Analogy" 📺</h3>
+    <div class="speak">"Ye aaj ka sabse important concept hai! Likho: <code>Animal a = new Dog();</code>. Yahan <code>Animal</code> ek <b>TV remote</b> hai (reference type), aur <code>Dog</code> asli <b>Smart TV</b> hai (actual object). Remote pe sirf Animal ke buttons hain, par jab tum <code>a.sound()</code> dabate ho, toh awaz asli object (Dog) ki aati hai — 'Bhow bhow!'."</div>
+    <pre class="src">Animal a = new Dog();  // Upcasting (Parent reference, Child object)
+a.sound();             // Runtime pe Dog ka sound() chalega!</pre>
+    <div class="warn">⚠️ Agar <code>Dog</code> mein koi naya method <code>fetch()</code> hai jo <code>Animal</code> mein nahi hai, toh <code>a.fetch()</code> compile error dega — kyunki remote (reference) pe wo button hi nahi hai!</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Runtime Polymorphism (Dynamic Method Dispatch) 🔄</h3>
+    <div class="speak">"Compiler ko nahi pata ki runtime pe <code>a</code> ke andar <code>Dog</code> aayega ya <code>Cat</code>. Jab program chalta hai, tab JVM actual object check karke sahi overridden method chalati hai. Isi ko <b>Dynamic Method Dispatch</b> ya Runtime Polymorphism kehte hain."</div>
+    <p>Iska sabse bada fayda: tum ek <code>Payment[]</code> array bana sakte ho aur bina <code>if-else</code> likhe UPI, Card, Cash sabko ek loop mein <code>pay()</code> bol sakte ho!</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: instanceof &amp; Safe Downcasting 🛡️</h3>
+    <div class="speak">"Kabhi-kabhi humein parent reference ko wapas child mein badalna padta hai (Downcasting), par agar <code>Animal</code> mein <code>Cat</code> tha aur tumne zabardasti <code>(Dog) a</code> kiya toh crash (<code>ClassCastException</code>) hoga! Pehle <code>if (a instanceof Dog)</code> check karo, phir cast karo."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>Compile-Time vs Runtime Polymorphism</h3>
+    <table>
+      <tr><th>Feature</th><th>Compile-Time</th><th>Runtime</th></tr>
+      <tr><td>Kaise hota hai?</td><td>Method Overloading</td><td>Method Overriding + Upcasting</td></tr>
+      <tr><td>Decision kab?</td><td>Compile time pe</td><td>Runtime pe (JVM)</td></tr>
+      <tr><td>Class relation</td><td>Same class mein</td><td>Parent-Child classes mein</td></tr>
+      <tr><td>Speed</td><td>Slightly faster</td><td>Flexible &amp; extensible</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Compile-Time Polymorphism (Printer Overloading)</h3>
+    <pre class="src">class Printer {
+    void print(String text) {
+        System.out.println("Text: " + text);
+    }
+    void print(int number) {
+        System.out.println("Number: " + number);
+    }
+    void print(String text, int copies) {
+        System.out.println("Printing '" + text + "' x" + copies + " copies");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Printer p = new Printer();
+        p.print("Hello Java");
+        p.print(42);
+        p.print("Notes", 3);
+    }
+}</pre>
+    <div class="out">Text: Hello Java
+Number: 42
+Printing 'Notes' x3 copies</div>
+    <p>Compiler arguments ke type aur count dekh kar sahi <code>print()</code> choose kar leta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: Runtime Polymorphism — Payment Gateway</h3>
+    <pre class="src">class Payment {
+    void pay(double amount) {
+        System.out.println("Paying ₹" + amount);
+    }
+}
+
+class UpiPayment extends Payment {
+    @Override
+    void pay(double amount) {
+        System.out.println("Paid ₹" + amount + " via UPI 📱");
+    }
+}
+
+class CardPayment extends Payment {
+    @Override
+    void pay(double amount) {
+        System.out.println("Paid ₹" + amount + " via Credit Card 💳");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Payment[] orders = { new UpiPayment(), new CardPayment(), new UpiPayment() };
+        double[] bills = { 499.0, 1250.5, 199.0 };
+
+        for (int i = 0; i &lt; orders.length; i++) {
+            orders[i].pay(bills[i]);
+        }
+    }
+}</pre>
+    <div class="out">Paid ₹499.0 via UPI 📱
+Paid ₹1250.5 via Credit Card 💳
+Paid ₹199.0 via UPI 📱</div>
+    <p>Dekho! Loop ko nahi pata kaunsa UPI hai aur kaunsa Card — bas <code>orders[i].pay(...)</code> bola aur har object ne apna kaam kiya.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: instanceof aur Safe Downcasting</h3>
+    <pre class="src">class Animal {
+    void sound() { System.out.println("Animal sound"); }
+}
+
+class Dog extends Animal {
+    @Override
+    void sound() { System.out.println("Bhow!"); }
+    void fetch() { System.out.println("Ball le aaya 🎾"); }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Animal pet = new Dog(); // Upcasting
+        pet.sound();
+
+        if (pet instanceof Dog) {
+            Dog d = (Dog) pet;  // Safe Downcasting
+            d.fetch();
+        }
+    }
+}</pre>
+    <div class="out">Bhow!
+Ball le aaya 🎾</div>
+    <p><code>instanceof</code> check karne ke baad downcast karne se runtime crash ka dar khatam ho jata hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> Kya variables (fields) bhi override hote hain runtime polymorphism mein?<br>
+    <b style="color:var(--green)">A:</b> Nahi! Variables reference type ke hisaab se resolve hote hain, object ke hisaab se nahi. Sirf instance methods mein runtime polymorphism hota hai.</p>
+
+    <p><b>Q:</b> <code>Dog d = new Dog();</code> aur <code>Animal d = new Dog();</code> mein kya farak hai?<br>
+    <b style="color:var(--green)">A:</b> <code>Animal d = new Dog();</code> flexible hai — kal ko tum <code>d = new Cat();</code> bhi kar sakte ho, ya methods mein <code>processAnimal(Animal a)</code> likh ke sabhi animals accept kar sakte ho.</p>
+
+    <p><b>Q:</b> Kya constructor overload ho sakte hain? Kya override ho sakte hain?<br>
+    <b style="color:var(--green)">A:</b> Constructors overload bilkul ho sakte hain (Day 10), par override <b>nahi</b> ho sakte kyunki constructor inherit hi nahi hote.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min — Total 10 Marks)</h2>
+  <div class="card">
+    <ol>
+      <li>Method Overloading kis type ka polymorphism hai? (2 marks)</li>
+      <li><code>Parent p = new Child();</code> ko kya kehte hain — Upcasting ya Downcasting? (2 marks)</li>
+      <li>Agar <code>Parent</code> mein <code>greet()</code> hai aur <code>Child</code> usko override karta hai, toh <code>p.greet()</code> kya print karega? (3 marks)</li>
+      <li>Downcasting se pehle kaunsa operator use karna safe hota hai? (3 marks)</li>
+    </ol>
+    <details>
+      <summary style="cursor:pointer;color:var(--accent);font-weight:600;margin-top:8px">Answers Dekho</summary>
+      <p style="margin-top:8px"><b>1.</b> Compile-time (Static) polymorphism. <b>2.</b> Upcasting. <b>3.</b> Child ka overridden <code>greet()</code>. <b>4.</b> <code>instanceof</code>.</p>
+    </details>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>Ek <code>Notification</code> class banao with <code>send(String msg)</code>. Uske 3 subclasses banao: <code>EmailNotification</code>, <code>SmsNotification</code>, <code>PushNotification</code>. Ek <code>Notification[]</code> array mein teeno rakh kar loop se sabko send karo.</li>
+      <li><code>Calculator</code> class mein 3 overloaded <code>multiply()</code> methods likho: 2 ints, 3 ints, aur 2 doubles.</li>
+      <li><b>Bonus Challenge:</b> Ek method <code>checkout(Payment p, double amt)</code> likho jo kisi bhi Payment subclass ko accept kare aur agar <code>CardPayment</code> ho toh extra "2% cashback applied!" message print kare using <code>instanceof</code>.</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Compile-time vs Runtime polymorphism ka farak samjha</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Upcasting (<code>Parent p = new Child()</code>) ka demo chalaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Polymorphic array (Payment example) khud likha</span></label>
+    <label><input type="checkbox" data-id="c4"><span><code>instanceof</code> aur safe downcasting practice ki</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Reference type vs Object type ka rule clear hai</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day11.html"><span class="dir">← PREV</span>Day 11: Inheritance — extends, super, Method Overriding</a>
+    <a href="day13.html"><span class="dir">NEXT →</span>Day 13: Abstraction — Abstract Classes aur Interfaces</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d12-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

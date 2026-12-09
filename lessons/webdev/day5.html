@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 5 — Semantic HTML, SEO Basics + Project: Personal Profile Page | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day5.html">Day 5</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 5 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 5 • PHASE 1 PROJECT</div>
+    <h1>Semantic HTML, SEO Basics + Project: Personal Profile Page 🚀</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🧑‍🎓 Beginner (HTML Finale)</span>
+      <span class="chip">🎯 Semantic Tags + Meta SEO + Personal Profile Project</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Day 4 Recap + "Div Soup" Problem</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Semantic HTML Tags: <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>footer</code></td><td>Board + Diagram</td></tr>
+    <tr><td>25–40 min</td><td>SEO &amp; Accessibility Basics (<code>meta description</code>, <code>alt</code>, <code>h1</code> rule)</td><td>Live Demo</td></tr>
+    <tr><td>40–75 min</td><td><b>Project Build:</b> Personal Profile Page (Day 1–5 ke saare concepts)</td><td>Guided Coding</td></tr>
+    <tr><td>75–85 min</td><td>Code Review + 5-min Test</td><td>Student Demo</td></tr>
+    <tr><td>Last 5 min</td><td>Phase 1 Wrap-up + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: "Div Soup" kya hai aur Semantic HTML kyu? 🍲</h3>
+    <div class="speak">"Socho tumhare ghar mein 10 dabbe rakhe hain, aur kisi pe label nahi likha. Bahar se sab ek jaise lagte hain! Jab log har jagah sirf <code>&lt;div&gt;</code> likh dete hain, toh usko <b>Div Soup</b> kehte hain. Insaan toh dekh ke samajh jaata hai, par Google aur blind users ke screen readers confuse ho jaate hain. <b>Semantic</b> ka matlab hai: <i>naam se hi kaam samajh aaye</i>."</div>
+    <ul>
+      <li><code>&lt;div id="header"&gt;</code> ❌ purana tarika → <code>&lt;header&gt;</code> ✔️ modern semantic tag</li>
+      <li><code>&lt;div id="nav"&gt;</code> ❌ → <code>&lt;nav&gt;</code> ✔️</li>
+      <li><code>&lt;div id="footer"&gt;</code> ❌ → <code>&lt;footer&gt;</code> ✔️</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: 6 Most Important Semantic Tags 🧱</h3>
+    <ul>
+      <li><code>&lt;header&gt;</code> — Page ya section ka top part (logo, title).</li>
+      <li><code>&lt;nav&gt;</code> — Navigation links ka group (Home, About, Contact).</li>
+      <li><code>&lt;main&gt;</code> — Page ka sabse zaroori aur unique content (ek page pe ek hi <code>&lt;main&gt;</code>).</li>
+      <li><code>&lt;section&gt;</code> — Kisi ek topic ka hissa (e.g., Skills section, Projects section).</li>
+      <li><code>&lt;article&gt;</code> — Aisa content jo akele bhi complete sense banaye (e.g., Blog post, News card).</li>
+      <li><code>&lt;aside&gt;</code> — Side info / sidebar / related links.</li>
+      <li><code>&lt;footer&gt;</code> — Sabse niche wala hissa (copyright, social links).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: SEO Basics — Google ko Apna Page Pasand Karwana 🔍</h3>
+    <div class="speak">"<b>SEO (Search Engine Optimization)</b> ka matlab hai apni website ko Google ke liye easy-to-read banana taaki wo search results mein upar aaye."</div>
+    <p>4 Golden HTML SEO Rules:</p>
+    <ol>
+      <li><code>&lt;title&gt;</code> clear aur descriptive rakho (e.g., "Aarav Verma — Web Developer Portfolio").</li>
+      <li><code>&lt;meta name="description" content="..."&gt;</code> lagao — Google search mein title ke niche yahi 2 lines dikhti hain!</li>
+      <li>Ek page pe sirf <b>ek</b> <code>&lt;h1&gt;</code> rakho, aur headings sequence mein (<code>h1</code> → <code>h2</code> → <code>h3</code>).</li>
+      <li>Har <code>&lt;img&gt;</code> mein meaningful <code>alt</code> text likho.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Phase 1 Capstone Project — Personal Profile Page 🎯</h3>
+    <div class="speak">"Aaj hum bina CSS ke apna pehla complete webpage banayenge — aur kal Day 6 se jab CSS seekhenge, tab isi page ko sundar banayenge!"</div>
+    <p>Project mein kya-kya hoga: Header + Nav links, About Me (with photo), Skills List, Education Table, Contact Form, aur Footer.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>Semantic Page Layout Blueprint</h3>
+    <pre class="src">+-----------------------------------------+
+|               &lt;header&gt;                  |
+|         &lt;nav&gt; Home | Skills | Contact   |
++-----------------------------------------+
+|  &lt;main&gt;                                 |
+|    +-------------------------------+    |
+|    | &lt;section id="about"&gt; ...      |    |
+|    +-------------------------------+    |
+|    | &lt;section id="skills"&gt; ...     |    |
+|    +-------------------------------+    |
+|  &lt;/main&gt;                                |
++-----------------------------------------+
+|               &lt;footer&gt;                  |
++-----------------------------------------+</pre>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: SEO Meta Tags in &lt;head&gt;</h3>
+    <pre class="src">&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;meta name="description" content="Riya Sharma ka Personal Portfolio — HTML, CSS aur JS Projects."&gt;
+  &lt;title&gt;Riya Sharma | Web Developer&lt;/title&gt;
+&lt;/head&gt;</pre>
+    <div class="out">Google Search Preview:
+Riya Sharma | Web Developer
+Riya Sharma ka Personal Portfolio — HTML, CSS aur JS Projects.</div>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: Project — Personal Profile Page (Complete Structure)</h3>
+    <pre class="src">&lt;!DOCTYPE html&gt;
+&lt;html lang="hi"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;meta name="description" content="Riya Sharma — Beginner Web Developer Portfolio"&gt;
+  &lt;title&gt;Riya Sharma — Profile&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Riya Sharma&lt;/h1&gt;
+    &lt;p&gt;&lt;strong&gt;Aspiring Web Developer&lt;/strong&gt; | Jaipur, India&lt;/p&gt;
+    &lt;nav&gt;
+      &lt;a href="#about"&gt;About&lt;/a&gt; |
+      &lt;a href="#skills"&gt;Skills&lt;/a&gt; |
+      &lt;a href="#education"&gt;Education&lt;/a&gt; |
+      &lt;a href="#contact"&gt;Contact&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+  &lt;hr&gt;
+  &lt;main&gt;
+    &lt;section id="about"&gt;
+      &lt;h2&gt;About Me&lt;/h2&gt;
+      &lt;img src="images/profile.jpg" alt="Riya Sharma photo" width="150"&gt;
+      &lt;p&gt;Namaste! Main Web Development seekh rahi hoon aur mujhe clean websites banana pasand hai.&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;section id="skills"&gt;
+      &lt;h2&gt;My Skills&lt;/h2&gt;
+      &lt;ul&gt;
+        &lt;li&gt;HTML5 &amp;amp; Semantic Markup&lt;/li&gt;
+        &lt;li&gt;Problem Solving&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/section&gt;
+
+    &lt;section id="education"&gt;
+      &lt;h2&gt;Education&lt;/h2&gt;
+      &lt;table border="1"&gt;
+        &lt;tr&gt;&lt;th&gt;Course&lt;/th&gt;&lt;th&gt;Year&lt;/th&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;B.Tech CS&lt;/td&gt;&lt;td&gt;2025&lt;/td&gt;&lt;/tr&gt;
+      &lt;/table&gt;
+    &lt;/section&gt;
+
+    &lt;section id="contact"&gt;
+      &lt;h2&gt;Contact Me&lt;/h2&gt;
+      &lt;form&gt;
+        &lt;label for="email"&gt;Email:&lt;/label&gt;
+        &lt;input type="email" id="email" name="email" required&gt;
+        &lt;button type="submit"&gt;Send&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+  &lt;hr&gt;
+  &lt;footer&gt;
+    &lt;p&gt;&amp;copy; 2026 Riya Sharma. Built with pure HTML.&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+    <div class="out">[Header: Riya Sharma + Nav Links: About | Skills | Education | Contact]
+--------------------------------------------------
+About Me: [Photo] + Bio paragraph
+My Skills: • HTML5 &amp; Semantic Markup  • Problem Solving
+Education: Table (Course | Year)
+Contact Me: Email [        ] [Send]
+--------------------------------------------------
+© 2026 Riya Sharma. Built with pure HTML.</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> <code>&lt;section&gt;</code> aur <code>&lt;div&gt;</code> browser mein toh bilkul same dikhte hain, phir farq kya hai?<br>
+    <b style="color:var(--green)">A:</b> Dikhne mein dono block elements hain, lekin <code>&lt;section&gt;</code> ka matlab hai "ye ek meaningful hissa hai". Search engines (Google) aur screen readers <code>&lt;section&gt;</code> ko samajhte hain, <code>&lt;div&gt;</code> ko sirf ek khali box maante hain.</p>
+
+    <p><b>Q:</b> Kya ek page par ek se zyada <code>&lt;header&gt;</code> ya <code>&lt;footer&gt;</code> ho sakte hain?<br>
+    <b style="color:var(--green)">A:</b> Haan! Page ka main header/footer ke alawa, har <code>&lt;article&gt;</code> ke andar bhi apna chhota <code>&lt;header&gt;</code> aur <code>&lt;footer&gt;</code> ho sakta hai. Lekin <code>&lt;main&gt;</code> poore page pe sirf <b>ek</b> hona chahiye.</p>
+
+    <p><b>Q:</b> <code>&amp;copy;</code> kya cheez hai?<br>
+    <b style="color:var(--green)">A:</b> Isko <b>HTML Entity</b> kehte hain — keyboard pe © symbol nahi hota, isliye <code>&amp;copy;</code> likhne se browser © dikha deta hai.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min — Total 10 Marks)</h2>
+  <div class="card">
+    <ol>
+      <li>Semantic HTML ka kya matlab hai? <b>(2 marks)</b></li>
+      <li>Page ke navigation links kis semantic tag ke andar hone chahiye? <b>(2 marks)</b></li>
+      <li>Ek HTML page par kitne <code>&lt;main&gt;</code> tags hone chahiye? <b>(2 marks)</b></li>
+      <li>Google search mein page ke niche jo description dikhti hai wo kis tag se aati hai? <b>(2 marks)</b></li>
+      <li>Copyright symbol (©) dikhane ke liye kaunsi HTML entity use hoti hai? <b>(2 marks)</b></li>
+    </ol>
+    <div class="tip"><b>Answers:</b> 1) Tags jo apne naam se apna meaning batayein · 2) <code>&lt;nav&gt;</code> · 3) Sirf ek · 4) <code>&lt;meta name="description" content="..."&gt;</code> · 5) <code>&amp;copy;</code></div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>Apna khud ka complete <b>Personal Profile Page</b> (<code>profile.html</code>) banao jisme Demo 2 ke saare sections hon — apni asli details, skills, aur kam se kam 3 projects/hobbies ke saath.</li>
+      <li>Page ko <b>W3C HTML Validator</b> (validator.w3.org) pe check karo aur agar koi error/warning aaye toh fix karo.</li>
+      <li><b>Bonus:</b> Apne profile page mein ek <code>&lt;aside&gt;</code> section add karo jisme "Currently Learning" ya "Favorite Quote" likha ho.</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Semantic tags (<code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>footer</code>) ka use samjha</span></label>
+    <label><input type="checkbox" data-id="c2"><span><code>&lt;meta name="description"&gt;</code> aur single <code>&lt;h1&gt;</code> SEO rule apply kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Personal Profile Page project bina <code>div</code> soup ke banaya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Nav links ko section IDs (<code>#about</code>, <code>#contact</code>) se connect kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Profile page mein table aur contact form dono include kiye</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Phase 1 (HTML) test mein 7+ score kiya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day4.html"><span class="dir">← PREV</span>Day 4: Tables aur Forms — Input Types, Validation</a>
+    <a href="day6.html"><span class="dir">NEXT →</span>Day 6: CSS Introduction — Selectors, Colors, Specificity</a>
+  </div>
+
+  <footer>🚀 PyHero Web Dev • Day 5 of 30 • Phase 1 Complete! Kal se CSS Mastery shuru hogi 🎨</footer>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d5-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 14 — Encapsulation, static, final aur Access Modifiers | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day14.html">Day 14</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 14 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 14</div>
+    <h1>Encapsulation, static, final aur Access Modifiers</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🚀 Phase 3 — OOP Deep Dive</span>
+      <span class="chip">🎯 Getters/Setters, 4 modifiers, static vs instance, final</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap Day 13 + "Koi bhi mere bank balance ko -5000 kar de toh?"</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Encapsulation — <code>private</code> fields + Getters/Setters</td><td>Live coding</td></tr>
+    <tr><td>25–40 min</td><td>4 Access Modifiers (<code>private</code>, default, <code>protected</code>, <code>public</code>)</td><td>Board table</td></tr>
+    <tr><td>40–55 min</td><td><code>static</code> keyword — variables, methods, static block</td><td>Analogy + Demo</td></tr>
+    <tr><td>55–70 min</td><td><code>final</code> keyword — variable, method, class</td><td>Live coding</td></tr>
+    <tr><td>70–85 min</td><td>Practice + Quiz</td><td>Student test</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Encapsulation — "Medicine Capsule &amp; Bank Guard" 💊</h3>
+    <div class="speak">"Socho <code>acc.balance = -99999;</code> koi bhi bahar se likh sakta hai agar <code>balance</code> public hai! Isliye hum data ko <code>private</code> bana ke chhupa dete hain aur sirf <b>Getter/Setter</b> methods ke through access dete hain — jahan validation guard lag sake (jaise 'negative amount reject'). Data + Methods ko ek capsule mein band karna hi <b>Encapsulation</b> hai."</div>
+    <div class="tip">🍬 Encapsulation = Data Hiding + Controlled Access.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: 4 Access Modifiers — "Ghar Ke Kamre" 🏠</h3>
+    <div class="speak">"Java mein 4 visibility levels hain: <b>1) <code>private</code></b> = sirf aapka personal diary (sirf same class). <b>2) default (kuch mat likho)</b> = aapka ghar (same package). <b>3) <code>protected</code></b> = ghar + rishtedaar (same package + subclasses). <b>4) <code>public</code></b> = main road (kahin se bhi access)."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: static Keyword — "Class Ka Shared Notice Board" 📌</h3>
+    <div class="speak">"Har student ka apna alag <code>name</code> hota hai (instance variable), par sabhi students ka <code>schoolName</code> toh ek hi hai na! Har object mein 'PyHero School' ki 100 copies kyun banani? <code>static</code> lagane se wo variable <b>class ka</b> ban jata hai — memory mein sirf 1 copy, sab objects share karte hain. <code>static</code> methods bina object banaye <code>ClassName.method()</code> se call hote hain."</div>
+    <div class="warn">⚠️ Static method ke andar se aap non-static (instance) variable ko direct access nahi kar sakte — kyunki static method ko nahi pata kis object ka variable chahiye!</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: final Keyword — "Lock Laga Do" 🔒</h3>
+    <div class="speak">"<code>final</code> matlab 'bas, ab badal nahi sakte!' Teen jagah lagta hai: <b>1) <code>final</code> variable</b> = constant, value reassign nahi hogi (jaise <code>PI = 3.14</code>). <b>2) <code>final</code> method</b> = child class isko override nahi kar sakti. <b>3) <code>final</code> class</b> = koi isko <code>extends</code> nahi kar sakta (jaise Java ki <code>String</code> class!)."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>Access Modifiers Visibility Matrix</h3>
+    <table>
+      <tr><th>Modifier</th><th>Same Class</th><th>Same Package</th><th>Subclass (Diff Pkg)</th><th>Everywhere</th></tr>
+      <tr><td><code>private</code></td><td>✅</td><td>❌</td><td>❌</td><td>❌</td></tr>
+      <tr><td><i>default</i></td><td>✅</td><td>✅</td><td>❌</td><td>❌</td></tr>
+      <tr><td><code>protected</code></td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr>
+      <tr><td><code>public</code></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Encapsulation with Validation in Setter</h3>
+    <pre class="src">class BankAccount {
+    private String owner;
+    private double balance;
+
+    public BankAccount(String owner, double balance) {
+        this.owner = owner;
+        setBalance(balance);
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+
+    public void setBalance(double amount) {
+        if (amount &gt;= 0) {
+            this.balance = amount;
+        } else {
+            System.out.println("Error: Negative balance allowed nahi hai!");
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        BankAccount acc = new BankAccount("Kabir", 5000);
+        acc.setBalance(-200); // Guard pakad lega
+        System.out.println("Current Balance: ₹" + acc.getBalance());
+    }
+}</pre>
+    <div class="out">Error: Negative balance allowed nahi hai!
+Current Balance: ₹5000.0</div>
+    <p><code>balance</code> private hone se koi bhi galat value direct assign nahi kar sakta.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: static Counter &amp; final Constant</h3>
+    <pre class="src">class Student {
+    String name;
+    static String college = "PyHero Tech";
+    static int totalStudents = 0;
+    final int MAX_CREDITS = 24;
+
+    Student(String name) {
+        this.name = name;
+        totalStudents++;
+    }
+
+    static void showCount() {
+        System.out.println("College: " + college + " | Total: " + totalStudents);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Student s1 = new Student("Aarav");
+        Student s2 = new Student("Meera");
+        Student.showCount(); // Class name se call!
+        // s1.MAX_CREDITS = 30; // Compile Error: final variable
+    }
+}</pre>
+    <div class="out">College: PyHero Tech | Total: 2</div>
+    <p><code>totalStudents</code> har naye object ke saath badha kyunki wo sabhi objects ke liye shared hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> <code>public static void main(String[] args)</code> mein <code>static</code> kyun hota hai?<br>
+    <b style="color:var(--green)">A:</b> Kyunki JVM program start karte waqt bina object banaye seedha <code>Main.main()</code> call karta hai. Agar static na hota toh pehle JVM ko Main ka object banana padta!</p>
+
+    <p><b>Q:</b> Kya <code>private</code> aur <code>static</code> saath mein likh sakte hain?<br>
+    <b style="color:var(--green)">A:</b> Haan! Jaise <code>private static int count = 0;</code> — ye class-level variable hoga par sirf usi class ke andar visible rahega.</p>
+
+    <p><b>Q:</b> <code>final</code> aur <code>finally</code> (ya <code>finalize</code>) same hain kya?<br>
+    <b style="color:var(--green)">A:</b> Bilkul nahi! <code>final</code> ek modifier hai (constant/lock ke liye), jabki <code>finally</code> Exception Handling (Day 16) ka block hai.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min — Total 10 Marks)</h2>
+  <div class="card">
+    <ol>
+      <li>Encapsulation achieve karne ke liye class ke fields ko kis access modifier se mark karte hain? (2 marks)</li>
+      <li><code>protected</code> aur <code>default</code> access modifier mein kya farak hai? (3 marks)</li>
+      <li>Agar ek class ko <code>final</code> bana dein toh kya hota hai? (2 marks)</li>
+      <li>Static method ko call karne ka best tarika kya hai? (3 marks)</li>
+    </ol>
+    <details>
+      <summary style="cursor:pointer;color:var(--accent);font-weight:600;margin-top:8px">Answers Dekho</summary>
+      <p style="margin-top:8px"><b>1.</b> <code>private</code>. <b>2.</b> <code>protected</code> different package ki subclass mein bhi accessible hota hai, <code>default</code> sirf same package tak limited hai. <b>3.</b> Usko koi inherit (<code>extends</code>) nahi kar sakta. <b>4.</b> <code>ClassName.methodName()</code>.</p>
+    </details>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>Ek <code>Product</code> class banao with private <code>name</code>, <code>price</code>, <code>discount</code>. Setter mein check lagao ki price &gt; 0 ho aur discount 0 se 50% ke beech ho.</li>
+      <li>Ek <code>Ticket</code> class banao jo <code>static int ticketCounter = 1000</code> use karke har naye ticket ko automatic unique ID (1001, 1002...) de.</li>
+      <li><b>Bonus Challenge:</b> Ek <code>final class MathConstants</code> banao with <code>public static final double PI = 3.14159;</code> aur ek <code>static double circleCircumference(double r)</code> method.</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Private fields + Getters/Setters se Encapsulation implement kiya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Charon access modifiers ka visibility chart samjha</span></label>
+    <label><input type="checkbox" data-id="c3"><span><code>static</code> variable aur method ka demo chalaya</span></label>
+    <label><input type="checkbox" data-id="c4"><span><code>final</code> variable, method aur class ka use samjha</span></label>
+    <label><input type="checkbox" data-id="c5"><span><code>main()</code> method static kyun hota hai ye clear hai</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day13.html"><span class="dir">← PREV</span>Day 13: Abstraction — Abstract Classes aur Interfaces</a>
+    <a href="day15.html"><span class="dir">NEXT →</span>Day 15: Packages, Imports aur Mini Project: Employee Management</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d14-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

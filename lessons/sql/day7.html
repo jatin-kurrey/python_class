@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 7 — Subqueries — Nested Queries aur Derived Tables | PyHero SQL</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=sql">SQL Course</a>
+  <a class="link active" href="day7.html">Day 7</a>
+  <span class="spacer"></span>
+  <span class="pill">SQL • Day 7 of 20</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 7</div>
+    <h1>Subqueries — Nested Queries aur Derived Tables 🎯</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🧑‍🎓 Intermediate</span>
+      <span class="chip">🎯 Ek query ke andar doosri query likhna (dynamic filtering aur temp tables)</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: JOINs + Problem: "Average se zyada marks wale students kaise nikalein?"</td><td>Discussion</td></tr>
+    <tr><td>10–24 min</td><td>Scalar Subquery (Single value) in <code>WHERE</code> &amp; <code>SELECT</code></td><td>Analogy + Live coding</td></tr>
+    <tr><td>24–38 min</td><td>Multi-row Subquery: <code>IN</code>, <code>NOT IN</code> (NULL trap!), <code>ANY</code>, <code>ALL</code></td><td>Live coding</td></tr>
+    <tr><td>38–52 min</td><td>Derived Tables (Subquery in <code>FROM</code>) + Mandatory Alias rule</td><td>Board + Code</td></tr>
+    <tr><td>52–65 min</td><td>Correlated Subquery + <code>EXISTS</code> / <code>NOT EXISTS</code></td><td>Live coding</td></tr>
+    <tr><td>65–72 min</td><td>Student Test (5 min)</td><td>Written test</td></tr>
+    <tr><td>Last 8 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Ek Sawal ke Liye Do Baar Query Kyu Chalayein? 🔄</h3>
+    <div class="speak">"Agar main poochu: 'Class ke average marks se zyada lane wale students dikhao', toh tum pehle karoge <code>SELECT AVG(marks) FROM students;</code> — jawab aayega <code>80</code>. Phir likhoge <code>SELECT * FROM students WHERE marks &gt; 80;</code>. Par kal agar ek naya student aaya aur average <code>82</code> ho gaya, toh tumhari hardcoded query galat ho jayegi! Isliye hum pehli query ko bracket <code>(...)</code> mein daal kar doosri query ke andar fit kar dete hain. Yahi <b>Subquery</b> (Nested Query) hai!"</div>
+    <p>👉 Inner query pehle chalti hai, apna result outer query ko deti hai, phir outer query chalti hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Subquery Kahan-Kahan Lag Sakti Hai? 📍</h3>
+    <ul>
+      <li><b>1. WHERE mein (Sabse common):</b> Dynamic filter — <code>WHERE marks &gt; (SELECT AVG(marks) ...)</code></li>
+      <li><b>2. FROM mein (Derived Table):</b> Ek query ke output ko temporary table maan kar uske upar doosri query chalana! (Alias dena zaroori hai).</li>
+      <li><b>3. SELECT mein:</b> Har row ke saath class average ya max dikhana — <code>SELECT name, marks, (SELECT AVG(marks) FROM students) AS class_avg</code>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Scalar vs Multi-Row Subquery 🔢</h3>
+    <div class="speak">"Agar inner query sirf <b>ek single number</b> de (jaise <code>80</code>), toh <code>=</code>, <code>&gt;</code>, <code>&lt;</code> use karo. Par agar inner query <b>ek list</b> de (jaise <code>(1, 2)</code>), toh <code>=</code> fail ho jayega! Wahan <code>IN</code> ya <code>NOT IN</code> lagana padta hai."</div>
+    <div class="warn">⚠️ <b>NOT IN + NULL Trap (Interview Killer!):</b> Agar inner query ke result mein ek bhi <code>NULL</code> aa gaya, toh <code>WHERE id NOT IN (1, 2, NULL)</code> hamesha <b>0 rows</b> return karega! Kyunki <code>id != NULL</code> UNKNOWN hota hai. Safe tarika: <code>NOT EXISTS</code> use karo ya inner query mein <code>WHERE col IS NOT NULL</code> lagao.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Derived Table aur Correlated Subquery 🧩</h3>
+    <div class="speak">"<b>Derived Table</b> matlab: 'Pehle ek summary table banao, phir us summary table pe filter ya average lagao.' Jaise pehle har city ka average nikalo, phir un averages ka max nikalo!
+    <br>Aur <b>Correlated Subquery</b> wo hai jisme inner query, outer query ki har row pe depend karti hai — jaise: 'Apni hi city ke average se zyada marks wale students dikhao'."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>Subquery Types Quick Reference</h3>
+    <table>
+      <tr><th>Type</th><th>Inner Output</th><th>Operators Used</th></tr>
+      <tr><td>Scalar Subquery</td><td>1 row, 1 column (single value)</td><td><code>=</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code></td></tr>
+      <tr><td>Multi-Row Subquery</td><td>N rows, 1 column (list)</td><td><code>IN</code>, <code>NOT IN</code>, <code>ANY</code>, <code>ALL</code></td></tr>
+      <tr><td>Derived Table (<code>FROM</code>)</td><td>N rows, M columns (virtual table)</td><td>Must have an alias: <code>AS sub</code></td></tr>
+      <tr><td>Correlated / <code>EXISTS</code></td><td>Checks row-by-row existence</td><td><code>EXISTS (...)</code>, <code>NOT EXISTS (...)</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Scalar Subquery — Above Average &amp; Topper Name</h3>
+    <pre class="src">-- 1. Class average se zyada marks wale students
+SELECT name, marks
+FROM students
+WHERE marks &gt; (SELECT AVG(marks) FROM students);
+
+-- 2. Highest marks wale student ka naam (Day 4 ka problem solved!)
+SELECT name, marks
+FROM students
+WHERE marks = (SELECT MAX(marks) FROM students);</pre>
+    <div class="out">+-------+-------+<br>| name  | marks |<br>+-------+-------+<br>| Aarav |    88 |<br>| Priya |    92 |<br>| Sneha |    81 |<br>+-------+-------+<br><br>+-------+-------+<br>| name  | marks |<br>+-------+-------+<br>| Priya |    92 |<br>+-------+-------+</div>
+    <p>Day 4 mein hum <code>SELECT name, MAX(marks)</code> nahi likh paa rahe the — Subquery ne wo problem cleanly solve kar di!</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: Multi-Row Subquery (IN) — Customers Who Ordered</h3>
+    <pre class="src">-- Jin customers ne kam se kam ek order kiya hai
+SELECT name, city
+FROM customers
+WHERE cust_id IN (SELECT DISTINCT cust_id FROM orders);</pre>
+    <div class="out">+-------+--------+<br>| name  | city   |<br>+-------+--------+<br>| Aarav | Delhi  |<br>| Priya | Mumbai |<br>+-------+--------+</div>
+    <p>Inner query ne <code>(1, 2, 99)</code> diya, outer query ne match hone wale customers Aarav aur Priya dikha diye.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: Derived Table (Subquery in FROM)</h3>
+    <pre class="src">-- Har city ka average nikalo, phir dekho kis city ka avg &gt; 80 hai
+SELECT city, avg_marks
+FROM (
+  SELECT city, ROUND(AVG(marks), 1) AS avg_marks
+  FROM students
+  GROUP BY city
+) AS city_summary
+WHERE avg_marks &gt; 80
+ORDER BY avg_marks DESC;</pre>
+    <div class="out">+--------+-----------+<br>| city   | avg_marks |<br>+--------+-----------+<br>| Mumbai |      92.0 |<br>| Delhi  |      81.5 |<br>| Pune   |      81.0 |<br>+--------+-----------+</div>
+    <p><b>Rule:</b> <code>AS city_summary</code> hatane pe MySQL <code>Error 1248: Every derived table must have its own alias</code> dega!</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 4: Correlated Subquery + EXISTS</h3>
+    <pre class="src">-- Apni city ke average se zyada marks wale students
+SELECT s1.name, s1.city, s1.marks
+FROM students s1
+WHERE s1.marks &gt; (
+  SELECT AVG(s2.marks)
+  FROM students s2
+  WHERE s2.city = s1.city
+);
+
+-- EXISTS: Customers jinka koi order nahi (NULL-safe!)
+SELECT c.name
+FROM customers c
+WHERE NOT EXISTS (
+  SELECT 1 FROM orders o WHERE o.cust_id = c.cust_id
+);</pre>
+    <div class="out">+-------+-------+-------+<br>| name  | city  | marks |<br>+-------+-------+-------+<br>| Aarav | Delhi |    88 |<br>+-------+-------+-------+<br><br>+-------+<br>| name  |<br>+-------+<br>| Rohan |<br>| Sneha |<br>+-------+</div>
+    <p>Delhi ka average 81.5 hai, isliye Aarav (88) qualify hua. Mumbai (92), Pune (81), Jaipur (64) mein single non-null student hone se marks = city avg, isliye strictly greater mein nahi aaye.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> Subquery aur JOIN mein kab kya use karna chahiye?<br>
+    <b style="color:var(--green)">A:</b> Jab dono tables se columns dikhane hon toh <code>JOIN</code> use karo. Jab sirf ek table se data chahiye aur doosre table se sirf filter/existence check karna ho (ya aggregate se compare karna ho) toh Subquery clean lagti hai.</p>
+
+    <p><b>Q:</b> Kya subquery ke andar <code>ORDER BY</code> ya <code>LIMIT</code> use kar sakte hain?<br>
+    <b style="color:var(--green)">A:</b> Haan, <code>FROM (...) AS t</code> mein use kar sakte ho. Par older MySQL versions mein <code>IN (SELECT ... LIMIT 3)</code> error deta hai — wahan Derived Table ya JOIN use karte hain.</p>
+
+    <p><b>Q:</b> <code>EXISTS</code> mein <code>SELECT 1</code> kyu likhte hain, <code>SELECT *</code> kyu nahi?<br>
+    <b style="color:var(--green)">A:</b> <code>EXISTS</code> sirf check karta hai ki kam se kam ek row mili ya nahi — column values matter nahi kartin. <code>SELECT 1</code> likhna ek clean convention hai.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <div class="card">
+    <p><b>Total Marks: 10 (Har sawal 2.5 marks)</b></p>
+    <ol>
+      <li><code>students</code> table se 2nd highest marks nikalne ki Subquery likho (bina <code>LIMIT</code> ke!).</li>
+      <li>Derived table (<code>FROM</code> ke andar subquery) ko alias dena kyu zaroori hai?</li>
+      <li><code>NOT IN</code> mein agar inner query <code>NULL</code> return kare toh kya problem hoti hai?</li>
+      <li>Scalar subquery aur Multi-row subquery mein operator ka kya farak hai?</li>
+    </ol>
+    <div class="tip"><b>Answers (Teacher Check):</b><br>
+    1. <code>SELECT MAX(marks) FROM students WHERE marks &lt; (SELECT MAX(marks) FROM students);</code><br>
+    2. MySQL syntax rule — har derived table ka apna naam (alias) hona chahiye.<br>
+    3. Poora <code>NOT IN</code> empty result (0 rows) deta hai.<br>
+    4. Scalar ke saath <code>=, &gt;, &lt;</code>; Multi-row ke saath <code>IN, NOT IN, ANY, ALL</code>.</div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li><code>books</code> table se un books ka title aur price nikalo jinki price average book price se zyada hai.</li>
+      <li>Subquery use karke sabse sasti kitab ka <code>title</code> aur <code>author</code> nikalo.</li>
+      <li><code>customers</code> aur <code>orders</code> mein <code>NOT EXISTS</code> use karke wo customers dikhao jinhone koi order nahi kiya.</li>
+      <li><b>Bonus:</b> Bina <code>LIMIT</code> use kiye, <code>books</code> table se 2nd sabse mehengi kitab ki price aur title nikalo (nested subquery!).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference)</h3>
+    <pre class="src">-- 1. Above average books
+SELECT title, price FROM books
+WHERE price &gt; (SELECT AVG(price) FROM books);
+
+-- 2. Cheapest book
+SELECT title, author, price FROM books
+WHERE price = (SELECT MIN(price) FROM books);
+
+-- 3. Customers with no orders
+SELECT c.name FROM customers c
+WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.cust_id = c.cust_id);
+
+-- 4. Bonus: 2nd most expensive book without LIMIT
+SELECT title, price FROM books
+WHERE price = (
+  SELECT MAX(price) FROM books
+  WHERE price &lt; (SELECT MAX(price) FROM books)
+);</pre>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>WHERE mein Scalar Subquery (AVG, MAX) chala kar dekha</span></label>
+    <label><input type="checkbox" data-id="c2"><span>IN aur NOT IN ke saath Multi-row Subquery likhi</span></label>
+    <label><input type="checkbox" data-id="c3"><span>FROM mein Derived Table alias ke saath banayi</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Correlated Subquery aur EXISTS ka difference samjha</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Bina LIMIT ke 2nd highest value subquery se nikali</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day6.html"><span class="dir">← PREV</span>Day 6: JOINs — INNER, LEFT, RIGHT, FULL</a>
+    <a href="day8.html"><span class="dir">NEXT →</span>Day 8: String, Date aur Math Functions</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-sql-d7-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

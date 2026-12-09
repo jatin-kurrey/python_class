@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 14 — Stored Procedures aur Functions | PyHero SQL</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=sql">SQL Course</a>
+  <a class="link active" href="day14.html">Day 14</a>
+  <span class="spacer"></span>
+  <span class="pill">SQL • Day 14 of 20</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 14</div>
+    <h1>Stored Procedures aur Functions ⚙️</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🚀 Advanced — Phase 3</span>
+      <span class="chip">🎯 Reusable SQL blocks DB mein save karo</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: Indexes + EXPLAIN, aaj ka topic — reusable SQL code</td><td>Discussion</td></tr>
+    <tr><td>10–22 min</td><td>Stored Procedure kya hai — speed-dial button analogy + DELIMITER</td><td>Board + Analogy</td></tr>
+    <tr><td>22–38 min</td><td><code>IN</code>, <code>OUT</code>, <code>INOUT</code> parameters ke saath procedure</td><td>Live coding</td></tr>
+    <tr><td>38–50 min</td><td>Control flow: <code>IF-ELSE</code> aur <code>WHILE</code> loop inside procedure</td><td>Live coding</td></tr>
+    <tr><td>50–65 min</td><td>User-Defined Functions (UDF) — <code>CREATE FUNCTION</code> + <code>RETURNS</code></td><td>Live coding</td></tr>
+    <tr><td>65–75 min</td><td>Procedure vs Function — kab kaunsa use karein</td><td>Board + Comparison</td></tr>
+    <tr><td>Last 5 min</td><td>Test + Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Problem — Roz Wahi 10-Line Query Type Karna 🔁</h3>
+    <div class="speak">"Socho roz subah 9 baje boss poochta hai: 'IT department ka salary report nikaalo.' Tum roz 10 line ka SELECT + JOIN + GROUP BY likhte ho. Galat typo hua toh report galat. Kya aisa ho sakta hai ki ek baar 10 line database ke andar <b>save</b> kar do, aur roz sirf likho <code>CALL dept_report('IT')</code>? Yahi Stored Procedure hai — database ka apna <b>speed-dial button</b>!"</div>
+    <p>Board pe likho: <b>Stored Procedure = database ke andar saved SQL statements ka ek named block, jise <code>CALL</code> karke baar-baar chalaya jata hai.</b></p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: DELIMITER Kyun Badalna Padta Hai? 🚧</h3>
+    <div class="speak">"MySQL mein har command semicolon <code>;</code> pe khatam hoti hai. Par procedure ke andar toh 5–6 SQL statements hote hain, har ek ke end mein <code>;</code> lagta hai! Agar MySQL pehle hi <code>;</code> pe ruk gaya, toh poora procedure adhoora toot jayega. Isliye hum MySQL ko bolte hain: 'Bhai, thodi der ke liye command khatam karne ka symbol <code>;</code> se badal ke <code>//</code> kar de.' Procedure likh ke wapas <code>DELIMITER ;</code> kar dete hain."</div>
+    <div class="warn">⚠️ Sabse common mistake: procedure banate waqt <code>DELIMITER //</code> lagana bhool jana — MySQL pehle hi <code>;</code> pe Syntax Error de deta hai!</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Parameters — IN, OUT, INOUT 📦</h3>
+    <div class="speak">"Vending machine socho: tum andar paisa aur button number daalte ho (<b>IN</b>), machine andar se cold drink nikaal ke deti hai (<b>OUT</b>). Aur kabhi-kabhi tum apna cup dete ho, machine usme coffee bhar ke wahi cup wapas deti hai (<b>INOUT</b>). SQL procedure mein bhi yahi teen parameter modes hote hain."</div>
+    <ul>
+      <li><b>IN:</b> Caller value bhejta hai, procedure sirf padhta hai (default mode).</li>
+      <li><b>OUT:</b> Procedure result wapas caller ke <code>@variable</code> mein bhejta hai.</li>
+      <li><b>INOUT:</b> Caller value bhejta hai, procedure modify karke wapas deta hai.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Stored Function — Calculator Button 🧮</h3>
+    <div class="speak">"Procedure ek poora kaam karta hai (jaise report print karna ya rows update karna). Function ek <b>calculator formula</b> jaisa hota hai — input lo, ek single value calculate karo, aur <code>RETURN</code> karo. Sabse bada fayda? Function ko tum seedha <code>SELECT</code> ke andar use kar sakte ho, jaise <code>SELECT name, calc_tax(salary) FROM employees;</code> — procedure ko SELECT ke andar nahi likh sakte!"</div>
+    <div class="tip">💡 <b>MySQL Rule:</b> Function banate waqt <code>DETERMINISTIC</code> (same input = same output) ya <code>READS SQL DATA</code> likhna padta hai, warna MySQL binary logging error (1418) de sakta hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Procedure vs Function — Ek Nazar Mein ⚖️</h3>
+    <p>Student ko clear difference table dikhao taaki interview mein confuse na hon:</p>
+    <ul>
+      <li><b>Call karne ka tarika:</b> Procedure <code>CALL proc_name()</code> se chalta hai; Function <code>SELECT func_name()</code> ya <code>WHERE</code> mein use hota hai.</li>
+      <li><b>Return value:</b> Procedure 0, 1, ya multiple values (via OUT / result sets) de sakta hai; Function hamesha <b>exact 1 value</b> return karta hai.</li>
+      <li><b>DML (INSERT/UPDATE/DELETE):</b> Procedure mein allowed hai; Function mein allowed nahi (sirf calculation/reading).</li>
+    </ul>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+
+  <div class="card">
+    <h3>A. Syntax Skeleton (Board pe likhwao)</h3>
+    <pre class="src">-- Stored Procedure Skeleton
+DELIMITER //
+CREATE PROCEDURE proc_name(IN p_id INT, OUT p_total INT)
+BEGIN
+    SELECT COUNT(*) INTO p_total FROM orders WHERE cust_id = p_id;
+END //
+DELIMITER ;
+
+-- Stored Function Skeleton
+DELIMITER //
+CREATE FUNCTION func_name(p_sal DECIMAL(10,2))
+RETURNS DECIMAL(10,2)
+DETERMINISTIC
+BEGIN
+    RETURN p_sal * 0.10;
+END //
+DELIMITER ;</pre>
+  </div>
+
+  <div class="card">
+    <h3>B. Stored Procedure vs Stored Function</h3>
+    <table>
+      <tr><th>Feature</th><th>Stored Procedure</th><th>Stored Function</th></tr>
+      <tr><td>Execution</td><td><code>CALL name(args)</code></td><td>Inside <code>SELECT</code>, <code>WHERE</code>, expressions</td></tr>
+      <tr><td>Return</td><td>Optional (0, 1, or many via OUT/SELECT)</td><td>Mandatory — exactly 1 value (<code>RETURNS</code>)</td></tr>
+      <tr><td>INSERT / UPDATE / DELETE</td><td>Allowed</td><td>Not allowed (read-only / pure logic)</td></tr>
+      <tr><td>Transactions (COMMIT/ROLLBACK)</td><td>Allowed inside procedure</td><td>Not allowed</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card"><h3>Demo 1 – Simple Stored Procedure (IN parameter)</h3>
+    <pre class="src">DELIMITER //
+CREATE PROCEDURE get_dept_employees(IN p_dept VARCHAR(30))
+BEGIN
+    SELECT id, name, salary
+    FROM employees
+    WHERE dept = p_dept
+    ORDER BY salary DESC;
+END //
+DELIMITER ;
+
+CALL get_dept_employees('IT');</pre>
+    <div class="out">+----+-------+--------+
+| id | name  | salary |
++----+-------+--------+
+|  4 | Meera |  90000 |
+|  2 | Rohan |  78000 |
+|  1 | Amit  |  65000 |
++----+-------+--------+</div>
+    <p>Ek baar save ho gaya, ab koi bhi developer sirf <code>CALL get_dept_employees('HR')</code> likh ke report nikaal sakta hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Procedure with OUT Parameter</h3>
+    <pre class="src">DELIMITER //
+CREATE PROCEDURE count_dept_staff(
+    IN p_dept VARCHAR(30),
+    OUT p_count INT
+)
+BEGIN
+    SELECT COUNT(*) INTO p_count
+    FROM employees
+    WHERE dept = p_dept;
+END //
+DELIMITER ;
+
+CALL count_dept_staff('IT', @total);
+SELECT @total AS it_headcount;</pre>
+    <div class="out">+--------------+
+| it_headcount |
++--------------+
+|            3 |
++--------------+</div>
+    <p><code>INTO p_count</code> result ko OUT parameter mein daalta hai, aur bahar <code>@total</code> session variable usse catch karta hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – IF-ELSE aur WHILE Loop Inside Procedure</h3>
+    <pre class="src">DELIMITER //
+CREATE PROCEDURE salary_grade(IN p_emp_id INT, OUT p_grade VARCHAR(20))
+BEGIN
+    DECLARE v_sal DECIMAL(10,2);
+    SELECT salary INTO v_sal FROM employees WHERE id = p_emp_id;
+
+    IF v_sal &gt;= 80000 THEN
+        SET p_grade = 'Senior';
+    ELSEIF v_sal &gt;= 50000 THEN
+        SET p_grade = 'Mid-Level';
+    ELSE
+        SET p_grade = 'Junior';
+    END IF;
+END //
+DELIMITER ;
+
+CALL salary_grade(4, @g);
+SELECT @g AS grade;</pre>
+    <div class="out">+--------+
+| grade  |
++--------+
+| Senior |
++--------+</div>
+    <p><code>DECLARE</code> se procedure ke andar local variable banate hain — yaad rakho, <code>DECLARE</code> hamesha <code>BEGIN</code> ke turant baad aata hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – User-Defined Function (Tax Calculator)</h3>
+    <pre class="src">DELIMITER //
+CREATE FUNCTION calc_bonus(p_sal DECIMAL(10,2), p_dept VARCHAR(30))
+RETURNS DECIMAL(10,2)
+DETERMINISTIC
+BEGIN
+    IF p_dept = 'Sales' THEN
+        RETURN p_sal * 0.15;
+    ELSE
+        RETURN p_sal * 0.10;
+    END IF;
+END //
+DELIMITER ;
+
+SELECT name, dept, salary, calc_bonus(salary, dept) AS bonus
+FROM employees
+LIMIT 4;</pre>
+    <div class="out">+-------+-------+--------+----------+
+| name  | dept  | salary | bonus    |
++-------+-------+--------+----------+
+| Amit  | IT    |  65000 |  6500.00 |
+| Priya | Sales |  61000 |  9150.00 |
+| Kabir | HR    |  48000 |  4800.00 |
+| Meera | IT    |  90000 |  9000.00 |
++-------+-------+--------+----------+</div>
+    <p>Dekho kaise <code>calc_bonus()</code> seedha <code>SELECT</code> query ke andar har row pe apply ho gaya! Management ke liye <code>SHOW PROCEDURE STATUS</code> aur <code>DROP PROCEDURE IF EXISTS</code> use karte hain.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <p><b>Q:</b> Stored Procedure aur View mein kya fark hai?<br>
+    <b style="color:var(--green)">A:</b> View sirf ek saved <code>SELECT</code> query hai (virtual table). Stored Procedure ek poora program block hai jisme parameters, <code>IF-ELSE</code>, loops, aur <code>INSERT/UPDATE/DELETE</code> sab ho sakta hai.</p>
+
+    <p><b>Q:</b> Kya ek procedure ke andar doosre procedure ko CALL kar sakte hain?<br>
+    <b style="color:var(--green)">A:</b> Haan, bilkul! Ek procedure ke andar <code>CALL another_proc()</code> likhna modular design mein kaafi common hai.</p>
+
+    <p><b>Q:</b> Procedure fast kyun hota hai normal query se?<br>
+    <b style="color:var(--green)">A:</b> Kyunki database server procedure ka execution plan cache kar leta hai aur client-server ke beech baar-baar lambi queries bhejne ka network traffic bach jata hai.</p>
+
+    <p><b>Q:</b> Function mein <code>DETERMINISTIC</code> na likhein toh kya hota hai?<br>
+    <b style="color:var(--green)">A:</b> Agar MySQL mein binary logging ON hai, toh MySQL error 1418 deta hai jab tak aap <code>DETERMINISTIC</code>, <code>NO SQL</code>, ya <code>READS SQL DATA</code> declare na karein.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min) — 10 Marks</h2>
+
+  <div class="card">
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:42%">Question</th><th>Model Answer</th><th style="width:10%">Marks</th></tr>
+      <tr><td>1</td><td>Procedure banate waqt <code>DELIMITER //</code> kyun likhte hain?</td><td>Taaki MySQL procedure ke andar ke semicolons <code>;</code> pe prematurely command end na kare.</td><td>2</td></tr>
+      <tr><td>2</td><td><code>IN</code>, <code>OUT</code>, aur <code>INOUT</code> parameter mein ek line ka fark likho.</td><td>IN input leta hai, OUT value wapas bhejta hai, INOUT dono karta hai.</td><td>3</td></tr>
+      <tr><td>3</td><td>Kya Stored Function ke andar <code>UPDATE</code> query likh sakte hain?</td><td>Nahi, functions mein table modify (DML) karna allowed nahi hai; uske liye Procedure use hota hai.</td><td>2</td></tr>
+      <tr><td>4</td><td>Procedure chalane ka aur delete karne ka command likho.</td><td>Chalane ke liye: <code>CALL proc_name();</code> | Delete: <code>DROP PROCEDURE IF EXISTS proc_name;</code></td><td>2</td></tr>
+      <tr><td>5</td><td><code>SELECT my_func(salary)</code> valid hai ya <code>SELECT my_proc(salary)</code>?</td><td><code>SELECT my_func(salary)</code> valid hai — procedure SELECT ke andar nahi chal sakta.</td><td>1</td></tr>
+    </table>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek Stored Procedure <code>give_increment(IN p_dept VARCHAR(30), IN p_pct DECIMAL(5,2))</code> banao jo us department ke sabhi employees ki salary <code>p_pct</code> percent badha de.</li>
+      <li>Ek procedure <code>dept_summary(IN p_dept VARCHAR(30), OUT p_avg DECIMAL(10,2), OUT p_max DECIMAL(10,2))</code> likho jo average aur max salary OUT parameters mein return kare.</li>
+      <li>Ek Stored Function <code>tax_slab(p_sal DECIMAL(10,2))</code> banao jo <code>'No Tax'</code> (&lt;50k), <code>'10%'</code> (50k–80k), aur <code>'20%'</code> (&gt;80k) return kare, aur use <code>SELECT</code> mein chalao.</li>
+      <li><b>Bonus:</b> Ek procedure <code>print_numbers(IN p_limit INT)</code> banao jo <code>WHILE</code> loop se 1 se <code>p_limit</code> tak numbers ek temporary table mein insert karke return kare.</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>DELIMITER // lagake apna pehla Stored Procedure banaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>IN aur OUT parameters ke saath CALL aur @var test kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Procedure ke andar DECLARE aur IF-ELSE logic likha</span></label>
+    <label><input type="checkbox" data-id="c4"><span>DETERMINISTIC Stored Function banake SELECT mein use kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Procedure vs Function ke 3 main differences yaad kiye</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Pehla procedure bina parameters ke banwao, phir <code>IN</code> add karo, phir <code>OUT</code>. Teeno ek saath daalne se syntax overwhelming lagta hai.</div>
+  <div class="tip"><b>2.</b> Jaan boojh ke ek baar <code>DELIMITER //</code> hata ke error dikhao — student ko hamesha ke liye yaad rahega ki delimiter kyun badalte hain.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day13.html"><span class="dir">← PREV</span>Day 13: Indexes aur Query Performance (EXPLAIN)</a>
+    <a href="day15.html"><span class="dir">NEXT →</span>Day 15: Transactions, ACID aur Triggers</a>
+  </div>
+
+  <footer>⚙️ PyHero SQL • Day 14 of 20 • Kal bank transfer fail hone se bachayenge — Transactions &amp; Triggers! 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-sql-d14-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

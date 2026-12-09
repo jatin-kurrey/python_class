@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 18 — Project: Sales Analytics — Real Business Queries | PyHero SQL</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=sql">SQL Course</a>
+  <a class="link active" href="day18.html">Day 18</a>
+  <span class="spacer"></span>
+  <span class="pill">SQL • Day 18 of 20</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 18</div>
+    <h1>Project: Sales Analytics — Real Business Queries 📊</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🏆 Projects &amp; Career — Phase 4</span>
+      <span class="chip">🎯 End-to-end e-commerce KPIs (MoM, RFM, Top-N)</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Project brief: Flipkart/Amazon CEO ke 5 business sawal</td><td>Discussion</td></tr>
+    <tr><td>10–20 min</td><td>Schema walkthrough: <code>customers</code>, <code>products</code>, <code>orders</code>, <code>order_items</code></td><td>Board + SQL setup</td></tr>
+    <tr><td>20–35 min</td><td>KPI 1 &amp; 2: Monthly Revenue + Month-over-Month (MoM) Growth % (<code>LAG</code>)</td><td>Live coding</td></tr>
+    <tr><td>35–50 min</td><td>KPI 3: Category-wise Top-2 Products (CTE + <code>DENSE_RANK</code>)</td><td>Live coding</td></tr>
+    <tr><td>50–62 min</td><td>KPI 4: Customer Segmentation — VIP / Regular / New (<code>CASE</code> + <code>GROUP BY</code>)</td><td>Live coding</td></tr>
+    <tr><td>62–75 min</td><td>KPI 5: Repeat Purchase Rate &amp; Inactive Customers (<code>LEFT JOIN</code> / <code>DATEDIFF</code>)</td><td>Live coding</td></tr>
+    <tr><td>Last 5 min</td><td>Test + Homework + Portfolio tips</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Company Mein Koi "JOIN Likho" Nahi Bolta! 💼</h3>
+    <div class="speak">"Job pe manager kabhi nahi bolega: 'Jaao ek LEFT JOIN aur CTE likho.' Manager bolega: <b>'Pichle mahine ke mukable is mahine sales kitni percent badhi?'</b> ya <b>'Kaunse top 20% customers humein 80% revenue de rahe hain?'</b> Aaj hum aise hi 5 real business questions ko SQL mein translate karenge — jo kuch Day 1 se 17 tak seekha hai, sab ek saath use hoga!"</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Business Question Ko SQL Mein Todne Ka 4-Step Framework 🧩</h3>
+    <div class="speak">"Koi bhi bada business question aaye, seedha code mat likho. 4 sawal khud se poochho:"</div>
+    <ol>
+      <li><b>Kaunse tables chahiye?</b> (<code>FROM</code> + <code>JOIN</code>)</li>
+      <li><b>Kaunsi rows filter karni hain?</b> (<code>WHERE status = 'Delivered'</code> — cancelled orders revenue mein mat gino!)</li>
+      <li><b>Kis level pe group karna hai?</b> (<code>GROUP BY month</code> / <code>category</code> / <code>customer_id</code>)</li>
+      <li><b>Kya ranking ya pichle mahine se comparison chahiye?</b> (CTE + Window Functions: <code>LAG</code>, <code>DENSE_RANK</code>, <code>SUM() OVER</code>)</li>
+    </ol>
+    <div class="warn">⚠️ <b>Real-world trap:</b> Sales analytics mein <code>WHERE status = 'Delivered'</code> lagana bhool jana! Cancelled ya returned orders ko total revenue mein jod diya toh CEO ko galat number dikhega.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Portfolio Gold — GitHub README Mein Kaise Dikhao 🌟</h3>
+    <div class="speak">"Ye aaj ka project aapke resume aur GitHub ka star ban sakta hai. Bas queries mat daalo — har query ke upar <b>Business Question</b> likho, neeche <b>SQL Query</b>, aur uske neeche <b>Key Insight</b> (jaise 'Electronics generates 62% of revenue, while Repeat Rate is 40%')."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+
+  <div class="card">
+    <h3>A. 5 Core Business KPIs &amp; Unke SQL Tools</h3>
+    <table>
+      <tr><th>Business KPI</th><th>Formula / Logic</th><th>SQL Features Used</th></tr>
+      <tr><td><b>MoM Growth %</b></td><td><code>(Curr - Prev) / Prev * 100</code></td><td><code>DATE_FORMAT</code>, CTE, <code>LAG() OVER()</code></td></tr>
+      <tr><td><b>Top-N per Category</b></td><td>Rank products inside each category</td><td><code>SUM()</code>, CTE, <code>DENSE_RANK() OVER (PARTITION BY)</code></td></tr>
+      <tr><td><b>Customer Tiers</b></td><td>Total spend ke hisaab se VIP / Regular / New</td><td><code>LEFT JOIN</code>, <code>COALESCE</code>, <code>CASE WHEN</code></td></tr>
+      <tr><td><b>Running Total Revenue</b></td><td>Cumulative sales day-by-day</td><td><code>SUM(rev) OVER (ORDER BY month)</code></td></tr>
+      <tr><td><b>Churn / Inactive Alert</b></td><td>Customers jinhone 60+ din se order nahi kiya</td><td><code>MAX(order_date)</code>, <code>HAVING DATEDIFF()</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card"><h3>Demo 1 – Monthly Revenue &amp; MoM Growth % (LAG + CTE)</h3>
+    <pre class="src">WITH monthly_sales AS (
+    SELECT DATE_FORMAT(o.order_date, '%Y-%m') AS month,
+           SUM(oi.qty * oi.unit_price) AS revenue
+    FROM orders o
+    JOIN order_items oi ON o.order_id = oi.order_id
+    WHERE o.status = 'Delivered'
+    GROUP BY DATE_FORMAT(o.order_date, '%Y-%m')
+)
+SELECT month,
+       revenue,
+       LAG(revenue) OVER (ORDER BY month) AS prev_month,
+       ROUND((revenue - LAG(revenue) OVER (ORDER BY month))
+             / LAG(revenue) OVER (ORDER BY month) * 100, 1) AS mom_growth_pct
+FROM monthly_sales
+ORDER BY month;</pre>
+    <div class="out">+---------+-----------+------------+----------------+
+| month   | revenue   | prev_month | mom_growth_pct |
++---------+-----------+------------+----------------+
+| 2026-01 | 120000.00 |       NULL |           NULL |
+| 2026-02 | 150000.00 |  120000.00 |           25.0 |
+| 2026-03 | 135000.00 |  150000.00 |          -10.0 |
++---------+-----------+------------+----------------+</div>
+    <p>January mein <code>prev_month</code> NULL hai kyunki usse pehle koi mahina nahi; February mein +25.0% growth aur March mein -10.0% dip — ek query mein poora executive chart!</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Top 2 Best-Selling Products Per Category</h3>
+    <pre class="src">WITH prod_rev AS (
+    SELECT p.category,
+           p.title,
+           SUM(oi.qty * oi.unit_price) AS total_sales,
+           DENSE_RANK() OVER (
+               PARTITION BY p.category
+               ORDER BY SUM(oi.qty * oi.unit_price) DESC
+           ) AS rnk
+    FROM products p
+    JOIN order_items oi ON p.product_id = oi.product_id
+    JOIN orders o ON oi.order_id = o.order_id
+    WHERE o.status = 'Delivered'
+    GROUP BY p.category, p.product_id, p.title
+)
+SELECT category, rnk, title, total_sales
+FROM prod_rev
+WHERE rnk &lt;= 2
+ORDER BY category, rnk;</pre>
+    <div class="out">+-------------+-----+--------------+-------------+
+| category    | rnk | title        | total_sales |
++-------------+-----+--------------+-------------+
+| Accessories |   1 | Mech Keybd   |    45000.00 |
+| Accessories |   2 | Wireless Mouse|   28000.00 |
+| Electronics |   1 | Pro Laptop   |   220000.00 |
+| Electronics |   2 | 4K Monitor   |    96000.00 |
++-------------+-----+--------------+-------------+</div>
+    <p>Note karo: <code>DENSE_RANK()</code> use karne se agar do products ki sales tie ho jaye, toh dono rank 1 pe dikhenge aur agla rank 2 skip nahi hoga.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Customer Lifetime Value (CLV) &amp; Tiering</h3>
+    <pre class="src">SELECT c.customer_id,
+       c.name,
+       COUNT(DISTINCT o.order_id) AS total_orders,
+       COALESCE(SUM(oi.qty * oi.unit_price), 0) AS lifetime_spend,
+       CASE
+           WHEN COALESCE(SUM(oi.qty * oi.unit_price), 0) &gt;= 50000 THEN 'VIP'
+           WHEN COALESCE(SUM(oi.qty * oi.unit_price), 0) &gt;= 15000 THEN 'Regular'
+           WHEN COUNT(o.order_id) = 0 THEN 'No Orders'
+           ELSE 'New'
+       END AS customer_tier
+FROM customers c
+LEFT JOIN orders o ON c.customer_id = o.customer_id AND o.status = 'Delivered'
+LEFT JOIN order_items oi ON o.order_id = oi.order_id
+GROUP BY c.customer_id, c.name
+ORDER BY lifetime_spend DESC;</pre>
+    <div class="out">+-------------+-------+--------------+----------------+---------------+
+| customer_id | name  | total_orders | lifetime_spend | customer_tier |
++-------------+-------+--------------+----------------+---------------+
+|           1 | Aarav |            4 |       92000.00 | VIP           |
+|           3 | Meera |            2 |       24500.00 | Regular       |
+|           2 | Priya |            1 |        3200.00 | New           |
+|           4 | Kabir |            0 |           0.00 | No Orders     |
++-------------+-------+--------------+----------------+---------------+</div>
+    <p>Dekho kaise <code>o.status = 'Delivered'</code> ko <code>LEFT JOIN</code> ke <code>ON</code> clause mein rakha (<code>WHERE</code> mein nahi), taaki Kabir (0 orders) list se gayab na ho!</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – Repeat Customer Rate (%)</h3>
+    <pre class="src">WITH cust_orders AS (
+    SELECT customer_id, COUNT(DISTINCT order_id) AS ord_cnt
+    FROM orders
+    WHERE status = 'Delivered'
+    GROUP BY customer_id
+)
+SELECT COUNT(*) AS active_customers,
+       SUM(CASE WHEN ord_cnt &gt;= 2 THEN 1 ELSE 0 END) AS repeat_customers,
+       ROUND(SUM(CASE WHEN ord_cnt &gt;= 2 THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 1) AS repeat_rate_pct
+FROM cust_orders;</pre>
+    <div class="out">+------------------+------------------+-----------------+
+| active_customers | repeat_customers | repeat_rate_pct |
++------------------+------------------+-----------------+
+|               10 |                4 |            40.0 |
++------------------+------------------+-----------------+</div>
+    <p><code>SUM(CASE WHEN ... THEN 1 ELSE 0 END)</code> conditional counting ka sabse powerful pattern hai — Data Analyst interviews mein roz aata hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <p><b>Q:</b> Demo 3 mein <code>o.status = 'Delivered'</code> ko <code>WHERE</code> mein kyun nahi likha?<br>
+    <b style="color:var(--green)">A:</b> Agar <code>LEFT JOIN</code> ke baad <code>WHERE o.status = 'Delivered'</code> likh doge, toh jinka koi order nahi (<code>o.status IS NULL</code>) wo filter out ho jayenge aur <code>LEFT JOIN</code> kaam mein <code>INNER JOIN</code> ban jayega!</p>
+
+    <p><b>Q:</b> MoM growth mein agar pichle mahine revenue 0 ho toh kya hoga?<br>
+    <b style="color:var(--green)">A:</b> Division by zero error/NULL aa sakta hai — isliye production mein <code>NULLIF(prev_month, 0)</code> use karte hain taaki crash na ho.</p>
+
+    <p><b>Q:</b> Average Order Value (AOV) kaise nikaalte hain?<br>
+    <b style="color:var(--green)">A:</b> <code>SUM(qty * unit_price) / COUNT(DISTINCT order_id)</code> — dhyan rahe <code>COUNT(*)</code> nahi, <code>COUNT(DISTINCT order_id)</code> kyunki ek order mein multiple items ho sakte hain!</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min) — 10 Marks</h2>
+
+  <div class="card">
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:42%">Question</th><th>Model Answer</th><th style="width:10%">Marks</th></tr>
+      <tr><td>1</td><td>MoM Growth % nikaalne ke liye kaunsa Window Function use hota hai?</td><td><code>LAG()</code> — pichle mahine ki row ka revenue lane ke liye.</td><td>2</td></tr>
+      <tr><td>2</td><td><code>LEFT JOIN</code> ke saath right table pe filter kahan lagana chahiye?</td><td><code>ON</code> clause mein (<code>WHERE</code> mein lagane se NULL rows hat jati hain).</td><td>3</td></tr>
+      <tr><td>3</td><td>AOV (Average Order Value) mein <code>COUNT(DISTINCT order_id)</code> kyun lagate hain?</td><td>Kyunki <code>order_items</code> join karne par ek order ke multiple rows hote hain.</td><td>2</td></tr>
+      <tr><td>4</td><td>Conditional counting ka SQL pattern likho.</td><td><code>SUM(CASE WHEN condition THEN 1 ELSE 0 END)</code></td><td>2</td></tr>
+      <tr><td>5</td><td><code>NULLIF(x, 0)</code> kis liye use hota hai?</td><td>Division by zero se bachne ke liye (0 ko NULL bana deta hai).</td><td>1</td></tr>
+    </table>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+
+  <div class="card">
+    <ol>
+      <li>Apne Sales database mein <b>City-wise Revenue Share %</b> nikaalo (hint: <code>SUM(rev) * 100.0 / SUM(SUM(rev)) OVER ()</code>).</li>
+      <li><b>Running Total Revenue:</b> January se December tak har mahine ka cumulative revenue dikhao.</li>
+      <li><b>Inactive Customers:</b> Aise customers ki list nikaalo jinhone pichle 60 dinon mein koi Delivered order nahi kiya.</li>
+      <li><b>Bonus (Portfolio):</b> Is project ki saari queries ek <code>sales_analytics.sql</code> file mein save karke GitHub repo pe upload karo with Business Questions &amp; Insights!</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>4-step framework se business question ko SQL mein toda</span></label>
+    <label><input type="checkbox" data-id="c2"><span>LAG() + CTE se MoM Growth % query likhi</span></label>
+    <label><input type="checkbox" data-id="c3"><span>DENSE_RANK() se Category-wise Top-2 products nikale</span></label>
+    <label><input type="checkbox" data-id="c4"><span>LEFT JOIN + CASE WHEN se Customer Tiers banaye</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Conditional SUM() se Repeat Purchase Rate calculate kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Aaj ki class mein syntax mat ratwao — pehle whiteboard pe 3-4 sample rows draw karo aur haath se MoM ya Repeat Rate calculate karwao. Logic clear ho gaya toh SQL khud nikal aata hai.</div>
+  <div class="tip"><b>2.</b> AOV mein <code>COUNT(*)</code> vs <code>COUNT(DISTINCT order_id)</code> wali galti zaroor dikhao — real analytics jobs mein sabse zyada bugs isi "fan-out join" se aate hain.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day17.html"><span class="dir">← PREV</span>Day 17: Python + SQL — sqlite3/MySQL Connector Integration</a>
+    <a href="day19.html"><span class="dir">NEXT →</span>Day 19: SQL Interview Questions — Top 30 Patterns</a>
+  </div>
+
+  <footer>📊 PyHero SQL • Day 18 of 20 • Kal interviews crack karne wale Top 30 SQL Patterns! 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-sql-d18-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 5 — GROUP BY aur HAVING — Data Summarization | PyHero SQL</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=sql">SQL Course</a>
+  <a class="link active" href="day5.html">Day 5</a>
+  <span class="spacer"></span>
+  <span class="pill">SQL • Day 5 of 20</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 5</div>
+    <h1>GROUP BY aur HAVING — Data Summarization 📦</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🧑‍🎓 Beginner → Intermediate</span>
+      <span class="chip">🎯 Har category ka alag summary nikalna aur groups filter karna</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: Aggregates (Day 4) + Problem: "Har city ka average kaise nikalein?"</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td><code>GROUP BY</code> — Buckets Analogy + Single column grouping</td><td>Board + Live coding</td></tr>
+    <tr><td>25–38 min</td><td>Golden Rule of <code>GROUP BY</code> + Multi-column <code>GROUP BY</code></td><td>Live coding</td></tr>
+    <tr><td>38–55 min</td><td><code>HAVING</code> vs <code>WHERE</code> — Sabse zaroori difference!</td><td>Board + Demo</td></tr>
+    <tr><td>55–68 min</td><td>Full Query: <code>SELECT + FROM + WHERE + GROUP BY + HAVING + ORDER BY + LIMIT</code></td><td>Capstone demo</td></tr>
+    <tr><td>68–75 min</td><td>Student Test (5 min)</td><td>Written test</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Phase 1 Wrap-up</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Ek Saath Sabka Total vs Har City ka Total 🪣</h3>
+    <div class="speak">"Kal humne poore table ka ek <code>AVG(marks)</code> nikala. Par aaj manager poochta hai: 'Mujhe poore India ka nahi, <b>har ek city ka alag-alag average</b> batao — Delhi ka alag, Mumbai ka alag, Pune ka alag!' Kya hum 50 cities ke liye 50 alag <code>WHERE city = ...</code> queries likhenge? Bilkul nahi! Hum MySQL ko bolenge: pehle city ke hisaab se <b>alag-alag buckets (balti)</b> banao, phir har bucket pe <code>AVG()</code> chalao. Yahi <b>GROUP BY</b> hai."</div>
+    <p><b>3-Step Mental Model:</b> Split (buckets banao) → Apply (har bucket pe aggregate chalao) → Combine (ek table mein dikhao).</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: GROUP BY ka Golden Rule 📏</h3>
+    <div class="speak">"Ek rule patthar ki lakeer samajh lo: <code>SELECT</code> mein sirf do hi cheezein aa sakti hain — ya toh wo column jo <code>GROUP BY</code> mein likha hai, ya phir koi <b>Aggregate Function</b> (<code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, etc.). Beech ka koi random column nahi aa sakta!"</div>
+    <div class="warn">⚠️ Agar tumne likha <code>SELECT city, name, COUNT(*) FROM students GROUP BY city;</code> toh MySQL bolega Error! Kyunki Delhi bucket mein 2 names hain (Aarav, Rohan) — ek row mein kaunsa dikhaye?</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: WHERE vs HAVING — Dukaan ke Do Gate 🚪</h3>
+    <div class="speak">"Ye SQL ka sabse famous interview question hai. Socho ek school competition hai:
+    <br>1. <b>WHERE</b> = Entry Gate pe checking: 'Sirf 10th class ke bacche andar aao' (<b>rows filter</b> hoti hain, grouping se <b>pehle</b>).
+    <br>2. Phir sabko City ke buckets (<b>GROUP BY</b>) mein baanta jata hai.
+    <br>3. <b>HAVING</b> = Stage Gate pe checking: 'Sirf wohi city team stage pe aayegi jisme kam se kam 2 bacche hain' (<b>groups filter</b> hote hain, grouping ke <b>baad</b>)."</div>
+    <p>👉 Simple yaad rakhne ka formula: <code>WHERE</code> row pe lagta hai (<code>marks &gt;= 70</code>), <code>HAVING</code> aggregate pe lagta hai (<code>COUNT(*) &gt;= 2</code> ya <code>AVG(marks) &gt; 80</code>).</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>Full SQL Query Execution Pipeline (Day 5 Complete!)</h3>
+    <pre class="src">SELECT city, COUNT(*) AS cnt, ROUND(AVG(marks), 1) AS avg_m
+FROM students
+WHERE marks IS NOT NULL       -- 1. Pehle NULL rows hatao
+GROUP BY city                 -- 2. City ke buckets banao
+HAVING COUNT(*) &gt;= 2          -- 3. Chhote buckets hatao
+ORDER BY avg_m DESC           -- 4. Results sort karo
+LIMIT 5;                      -- 5. Top 5 dikhao</pre>
+    <ul>
+      <li><b>Order of Execution:</b> <code>FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT</code></li>
+      <li>Notice: <code>WHERE</code> pehle chalta hai (fast, kam data group karna padta hai). <code>HAVING</code> <code>GROUP BY</code> ke baad chalta hai.</li>
+    </ul>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: City-wise Student Count aur Average Marks</h3>
+    <pre class="src">SELECT
+  city,
+  COUNT(*) AS total_students,
+  ROUND(AVG(marks), 1) AS avg_marks,
+  MAX(marks) AS top_score
+FROM students
+GROUP BY city
+ORDER BY avg_marks DESC;</pre>
+    <div class="out">+--------+----------------+-----------+-----------+<br>| city   | total_students | avg_marks | top_score |<br>+--------+----------------+-----------+-----------+<br>| Mumbai |              2 |      92.0 |        92 |<br>| Delhi  |              2 |      81.5 |        88 |<br>| Pune   |              1 |      81.0 |        81 |<br>| Jaipur |              1 |      64.0 |        64 |<br>+--------+----------------+-----------+-----------+</div>
+    <p><b>Dekho:</b> Mumbai mein 2 rows thin (Priya 92, Meera NULL), toh <code>COUNT(*)</code> 2 aaya aur <code>AVG(marks)</code> 92.0 aaya.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: HAVING — Sirf Wahi Cities Jahan 2+ Students Hain</h3>
+    <pre class="src">SELECT city, COUNT(*) AS total_students
+FROM students
+GROUP BY city
+HAVING COUNT(*) &gt;= 2;</pre>
+    <div class="out">+--------+----------------+<br>| city   | total_students |<br>+--------+----------------+<br>| Delhi  |              2 |<br>| Mumbai |              2 |<br>+--------+----------------+</div>
+    <p>Pune aur Jaipur mein sirf 1-1 student tha, isliye <code>HAVING COUNT(*) &gt;= 2</code> ne unhe hata diya.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: WHERE + GROUP BY + HAVING Ek Saath</h3>
+    <pre class="src">-- 70+ marks wale students ko city-wise group karo,
+-- aur sirf wohi city dikhao jahan avg &gt; 85 ho
+SELECT city, COUNT(*) AS good_scorers, ROUND(AVG(marks), 1) AS avg_marks
+FROM students
+WHERE marks &gt;= 70
+GROUP BY city
+HAVING AVG(marks) &gt; 85;</pre>
+    <div class="out">+--------+--------------+-----------+<br>| city   | good_scorers | avg_marks |<br>+--------+--------------+-----------+<br>| Mumbai |            1 |      92.0 |<br>+--------+--------------+-----------+</div>
+    <p><b>Step-by-step trace:</b> Pehle <code>WHERE marks &gt;= 70</code> ne Kabir (64) aur Meera (NULL) ko hataya. Phir Delhi (81.5), Mumbai (92.0), Pune (81.0) ke groups bane. Phir <code>HAVING AVG(marks) &gt; 85</code> ne sirf Mumbai rakha!</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 4: Duplicate Finder (Real Production Trick!)</h3>
+    <pre class="src">-- Kis city mein ek se zyada students hain?
+SELECT city, COUNT(*) AS occurrences
+FROM students
+GROUP BY city
+HAVING COUNT(*) &gt; 1;</pre>
+    <div class="out">+--------+-------------+<br>| city   | occurrences |<br>+--------+-------------+<br>| Delhi  |           2 |<br>| Mumbai |           2 |<br>+--------+-------------+</div>
+    <p>Real projects mein duplicate emails ya duplicate phone numbers pakadne ke liye yahi 4-line query har roz use hoti hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> Kya <code>HAVING</code> bina <code>GROUP BY</code> ke chal sakta hai?<br>
+    <b style="color:var(--green)">A:</b> Haan, MySQL mein agar poora table ek hi group maana jaye toh chal jata hai, par real life mein <code>HAVING</code> hamesha <code>GROUP BY</code> ke saath hi use hota hai.</p>
+
+    <p><b>Q:</b> Agar kisi condition ko <code>WHERE</code> aur <code>HAVING</code> dono mein likh sakte hon (jaise <code>city != 'Jaipur'</code>), toh kahan likhna chahiye?<br>
+    <b style="color:var(--green)">A:</b> Hamesha <code>WHERE</code> mein! Kyunki <code>WHERE</code> grouping se pehle unwanted rows ko hata deta hai — isse query <b>zyada fast</b> chalti hai.</p>
+
+    <p><b>Q:</b> Kya <code>GROUP BY</code> do columns pe ek saath lag sakta hai?<br>
+    <b style="color:var(--green)">A:</b> Bilkul! Jaise <code>GROUP BY department, city</code> — har (department, city) pair ka ek alag bucket banega.</p>
+
+    <p><b>Q:</b> Kya <code>HAVING</code> mein <code>SELECT</code> wala alias (jaise <code>HAVING total &gt; 2</code>) use kar sakte hain?<br>
+    <b style="color:var(--green)">A:</b> MySQL mein ye chal jata hai, par standard SQL (PostgreSQL, Oracle) mein nahi chalta. Interview aur portability ke liye <code>HAVING COUNT(*) &gt; 2</code> likhna best hai.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <div class="card">
+    <p><b>Total Marks: 10 (Har sawal 2.5 marks)</b></p>
+    <ol>
+      <li><code>WHERE</code> aur <code>HAVING</code> mein ek main difference batao.</li>
+      <li>Query execution order mein pehle kya chalta hai: <code>GROUP BY</code> ya <code>WHERE</code>?</li>
+      <li>Har city ke highest marks dikhane ki query likho.</li>
+      <li>Ye query kyu fail hogi: <code>SELECT city, AVG(marks) FROM students WHERE AVG(marks) &gt; 80 GROUP BY city;</code>?</li>
+    </ol>
+    <div class="tip"><b>Answers (Teacher Check):</b><br>
+    1. <code>WHERE</code> individual rows ko grouping se pehle filter karta hai; <code>HAVING</code> groups ko grouping ke baad filter karta hai.<br>
+    2. <code>WHERE</code> pehle chalta hai.<br>
+    3. <code>SELECT city, MAX(marks) FROM students GROUP BY city;</code><br>
+    4. <code>WHERE</code> mein aggregate function (<code>AVG</code>) use nahi ho sakta — <code>HAVING AVG(marks) &gt; 80</code> likhna chahiye.</div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li><code>books</code> table mein har <code>author</code> ki kitni kitabein hain aur unki average price kya hai, dikhao.</li>
+      <li>Sirf un authors ko dikhao jinki <b>1 se zyada</b> kitabein hain (<code>HAVING</code> use karo).</li>
+      <li><code>books</code> mein ₹200 se mehengi books ko author-wise count karo aur descending order mein sort karo.</li>
+      <li><code>employees</code> table mein department-wise total salary aur employee count nikalo (agar department column nahi hai toh <code>ALTER TABLE employees ADD department VARCHAR(30);</code> karke 4-5 rows daalo).</li>
+      <li><b>Bonus:</b> Duplicate email detector query likho: ek <code>users(id, name, email)</code> table soch ke wo query likho jo sab duplicate emails aur unka count dikhaye.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference)</h3>
+    <pre class="src">-- 1. Author summary
+SELECT author, COUNT(*) AS book_count, ROUND(AVG(price), 2) AS avg_price
+FROM books
+GROUP BY author;
+
+-- 2. Authors with &gt; 1 book
+SELECT author, COUNT(*) AS book_count
+FROM books
+GROUP BY author
+HAVING COUNT(*) &gt; 1;
+
+-- 3. Expensive books per author
+SELECT author, COUNT(*) AS cnt
+FROM books
+WHERE price &gt; 200
+GROUP BY author
+ORDER BY cnt DESC;
+
+-- 5. Bonus: Duplicate email detector
+SELECT email, COUNT(*) AS dup_count
+FROM users
+GROUP BY email
+HAVING COUNT(*) &gt; 1;</pre>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>GROUP BY se category-wise summary (COUNT, AVG, MAX) nikala</span></label>
+    <label><input type="checkbox" data-id="c2"><span>GROUP BY ka Golden Rule samjha (non-grouped column error dekha)</span></label>
+    <label><input type="checkbox" data-id="c3"><span>HAVING se groups ko filter kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>WHERE + GROUP BY + HAVING + ORDER BY ek saath chalaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Duplicate values dhundhne ki query khud likhi</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day4.html"><span class="dir">← PREV</span>Day 4: Aggregate Functions — COUNT, SUM, AVG, MIN, MAX</a>
+    <a href="day6.html"><span class="dir">NEXT →</span>Day 6: JOINs — INNER, LEFT, RIGHT, FULL</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-sql-d5-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

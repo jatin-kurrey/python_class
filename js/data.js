@@ -472,7 +472,7 @@ var COURSES = {
       "title": "Recursion Mastery — Base Cases, Call Stack, Classic Problems",
       "desc": "Factorial se Tower of Hanoi tak.",
       "h1": "Recursion Mastery — Base Cases, Call Stack, Classic Problems",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day47.html",
@@ -481,7 +481,7 @@ var COURSES = {
       "title": "Lambda Functions, map(), filter(), reduce()",
       "desc": "Functional toolkit.",
       "h1": "Lambda Functions, map(), filter(), reduce()",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day48.html",
@@ -489,8 +489,8 @@ var COURSES = {
       "n": 48,
       "title": "Closures, First-Class Functions aur LEGB Scope Rules",
       "desc": "Functions jo functions return karte hain.",
-      "h1": "Closures, First-Class Functions aur LEGB Scope Rules",
-      "exists": false
+      "h1": "Closures, First-Class Functions & scope (LEGB)",
+      "exists": true
      },
      {
       "file": "day49.html",
@@ -498,8 +498,8 @@ var COURSES = {
       "n": 49,
       "title": "Decorators — Function Wrappers aur @syntax",
       "desc": "Code bina modify kiye extend karna.",
-      "h1": "Decorators — Function Wrappers aur @syntax",
-      "exists": false
+      "h1": "Decorators — Function Wrappers, @syntax, functools.wraps",
+      "exists": true
      },
      {
       "file": "day50.html",
@@ -507,8 +507,8 @@ var COURSES = {
       "n": 50,
       "title": "Decorators with Arguments + Real Patterns (timing, logging, auth)",
       "desc": "Production-grade decorators.",
-      "h1": "Decorators with Arguments + Real Patterns (timing, logging, auth)",
-      "exists": false
+      "h1": "Decorators with Arguments + Real-World Patterns (timing, logging, auth)",
+      "exists": true
      }
     ]
    },
@@ -523,7 +523,7 @@ var COURSES = {
       "title": "Class vs Instance Attributes, classmethod & staticmethod",
       "desc": "Class-level behavior.",
       "h1": "Class vs Instance Attributes, classmethod & staticmethod",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day52.html",
@@ -531,8 +531,8 @@ var COURSES = {
       "n": 52,
       "title": "Properties, Getters/Setters — Pythonic Encapsulation",
       "desc": "@property magic.",
-      "h1": "Properties, Getters/Setters — Pythonic Encapsulation",
-      "exists": false
+      "h1": "Properties, Getters/Setters aur Encapsulation the Python Way",
+      "exists": true
      },
      {
       "file": "day53.html",
@@ -540,8 +540,8 @@ var COURSES = {
       "n": 53,
       "title": "Dunder Methods — __str__, __len__, __add__, Operator Overloading",
       "desc": "Objects ko Python-native banana.",
-      "h1": "Dunder Methods — __str__, __len__, __add__, Operator Overloading",
-      "exists": false
+      "h1": "Dunder/Magic Methods — __str__, __len__, __add__, Operator Overloading",
+      "exists": true
      },
      {
       "file": "day54.html",
@@ -549,8 +549,8 @@ var COURSES = {
       "n": 54,
       "title": "Composition vs Inheritance — Sahi Design Decisions",
       "desc": "HAS-A vs IS-A.",
-      "h1": "Composition vs Inheritance — Sahi Design Decisions",
-      "exists": false
+      "h1": "Composition vs Inheritance — Correct Design Decisions",
+      "exists": true
      },
      {
       "file": "day55.html",
@@ -558,8 +558,8 @@ var COURSES = {
       "n": 55,
       "title": "Abstract Base Classes + Mini Project: Shape Hierarchy",
       "desc": "Interfaces aur contracts.",
-      "h1": "Abstract Base Classes + Mini Project: Shape Hierarchy",
-      "exists": false
+      "h1": "Abstract Base Classes, Interfaces aur Mini Project: Shape Hierarchy",
+      "exists": true
      }
     ]
    },
@@ -573,8 +573,8 @@ var COURSES = {
       "n": 56,
       "title": "Memory Management, Garbage Collection aur Mutability Internals",
       "desc": "Objects memory mein kaise rehte hain.",
-      "h1": "Memory Management, Garbage Collection aur Mutability Internals",
-      "exists": false
+      "h1": "Memory Management, Garbage Collection aur mutability internals 🧠",
+      "exists": true
      },
      {
       "file": "day57.html",
@@ -582,8 +582,8 @@ var COURSES = {
       "n": 57,
       "title": "collections Module — Counter, defaultdict, deque, namedtuple",
       "desc": "Power-packed data structures.",
-      "h1": "collections Module — Counter, defaultdict, deque, namedtuple",
-      "exists": false
+      "h1": "collections Module — Counter, defaultdict, deque, namedtuple 🧰",
+      "exists": true
      },
      {
       "file": "day58.html",
@@ -591,8 +591,8 @@ var COURSES = {
       "n": 58,
       "title": "Time Complexity & Big-O for Python Developers",
       "desc": "Code kitna fast hai?",
-      "h1": "Time Complexity & Big-O for Python Developers",
-      "exists": false
+      "h1": "Time Complexity & Big-O for Python Developers 📈",
+      "exists": true
      },
      {
       "file": "day59.html",
@@ -600,8 +600,8 @@ var COURSES = {
       "n": 59,
       "title": "Efficient Python — Comprehensions vs Loops, Sets, String Building",
       "desc": "Speed differences practically.",
-      "h1": "Efficient Python — Comprehensions vs Loops, Sets, String Building",
-      "exists": false
+      "h1": "Efficient Code — List Comprehensions vs Loops, string building, sets ⚡",
+      "exists": true
      },
      {
       "file": "day60.html",
@@ -609,8 +609,8 @@ var COURSES = {
       "n": 60,
       "title": "Profiling & Optimization — timeit, cProfile",
       "desc": "Measure karo, phir optimize karo.",
-      "h1": "Profiling & Optimization — timeit, cProfile",
-      "exists": false
+      "h1": "Profiling & Optimization — timeit, cProfile, practical speedups 🔬",
+      "exists": true
      }
     ]
    },
@@ -625,7 +625,7 @@ var COURSES = {
       "title": "Threading — Threads, Locks, Race Conditions",
       "desc": "Concurrency basics.",
       "h1": "Threading — Threads, Locks, Race Conditions",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day62.html",
@@ -634,7 +634,7 @@ var COURSES = {
       "title": "Multiprocessing — Process Pools, CPU-bound Work",
       "desc": "True parallelism.",
       "h1": "Multiprocessing — Process Pools, CPU-bound Work",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day63.html",
@@ -643,7 +643,7 @@ var COURSES = {
       "title": "asyncio Introduction — Event Loop, async/await",
       "desc": "Modern async Python.",
       "h1": "asyncio Introduction — Event Loop, async/await",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day64.html",
@@ -651,8 +651,8 @@ var COURSES = {
       "n": 64,
       "title": "Async in Practice — aiohttp, gather(), Rate Limiting",
       "desc": "Real async API calls.",
-      "h1": "Async in Practice — aiohttp, gather(), Rate Limiting",
-      "exists": false
+      "h1": "Async in Practice — aiohttp API Calls, gather(), Rate Limiting",
+      "exists": true
      },
      {
       "file": "day65.html",
@@ -660,8 +660,8 @@ var COURSES = {
       "n": 65,
       "title": "GIL aur Concurrency Patterns — Kab Kya Use Karein",
       "desc": "Decision framework.",
-      "h1": "GIL aur Concurrency Patterns — Kab Kya Use Karein",
-      "exists": false
+      "h1": "GIL, Concurrency Patterns aur kaunsa model kab use karein",
+      "exists": true
      }
     ]
    },
@@ -676,7 +676,7 @@ var COURSES = {
       "title": "unittest — Test Cases, Assertions, Test Discovery",
       "desc": "Testing foundation.",
       "h1": "unittest — Test Cases, Assertions, Test Discovery",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day67.html",
@@ -685,7 +685,7 @@ var COURSES = {
       "title": "pytest — Fixtures, Parametrize, Better Assertions",
       "desc": "Modern testing.",
       "h1": "pytest — Fixtures, Parametrize, Better Assertions",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day68.html",
@@ -693,8 +693,8 @@ var COURSES = {
       "n": 68,
       "title": "Mocking & Patching — External Dependencies Test Karna",
       "desc": "Isolated tests.",
-      "h1": "Mocking & Patching — External Dependencies Test Karna",
-      "exists": false
+      "h1": "Mocking & Patching — Testing External Dependencies",
+      "exists": true
      },
      {
       "file": "day69.html",
@@ -702,8 +702,8 @@ var COURSES = {
       "n": 69,
       "title": "Debugging Like a Pro — pdb, Breakpoints, Tracebacks",
       "desc": "Bugs efficiently pakadna.",
-      "h1": "Debugging Like a Pro — pdb, Breakpoints, Tracebacks",
-      "exists": false
+      "h1": "Debugging Like a Pro — pdb, breakpoints, reading tracebacks",
+      "exists": true
      },
      {
       "file": "day70.html",
@@ -711,8 +711,8 @@ var COURSES = {
       "n": 70,
       "title": "Logging, PEP 8 aur Linters (flake8, black)",
       "desc": "Clean, maintainable code.",
-      "h1": "Logging, PEP 8 aur Linters (flake8, black)",
-      "exists": false
+      "h1": "Logging, Code Style (PEP 8) aur Linters (flake8/black)",
+      "exists": true
      }
     ]
    },
@@ -726,8 +726,8 @@ var COURSES = {
       "n": 71,
       "title": "SQLite from Python — sqlite3 aur CRUD Operations",
       "desc": "Database programming.",
-      "h1": "SQLite from Python — sqlite3 aur CRUD Operations",
-      "exists": false
+      "h1": "SQLite from Python — sqlite3, CRUD Operations 🗄️",
+      "exists": true
      },
      {
       "file": "day72.html",
@@ -735,8 +735,8 @@ var COURSES = {
       "n": 72,
       "title": "CSV, JSON aur Real Data Processing Pipelines",
       "desc": "Data transformation workflows.",
-      "h1": "CSV, JSON aur Real Data Processing Pipelines",
-      "exists": false
+      "h1": "CSV, JSON aur Real Data Processing Pipelines 📊",
+      "exists": true
      },
      {
       "file": "day73.html",
@@ -744,8 +744,8 @@ var COURSES = {
       "n": 73,
       "title": "Web Scraping — requests + BeautifulSoup",
       "desc": "Web se data nikalna, ethically.",
-      "h1": "Web Scraping — requests + BeautifulSoup",
-      "exists": false
+      "h1": "Web Scraping — requests + BeautifulSoup, Ethics & robots.txt 🕸️",
+      "exists": true
      },
      {
       "file": "day74.html",
@@ -753,8 +753,8 @@ var COURSES = {
       "n": 74,
       "title": "REST APIs — Consumption, Authentication, Pagination",
       "desc": "Real-world API integration.",
-      "h1": "REST APIs — Consumption, Authentication, Pagination",
-      "exists": false
+      "h1": "REST APIs — Consuming APIs, Authentication, Pagination 🔌",
+      "exists": true
      },
      {
       "file": "day75.html",
@@ -762,8 +762,8 @@ var COURSES = {
       "n": 75,
       "title": "Building Your Own API — FastAPI Introduction",
       "desc": "Modern Python web APIs.",
-      "h1": "Building Your Own API — FastAPI Introduction",
-      "exists": false
+      "h1": "Building Your Own API — FastAPI Introduction 🚀",
+      "exists": true
      }
     ]
    },
@@ -778,7 +778,7 @@ var COURSES = {
       "title": "Big-O Notation Deep Dive with Python Examples",
       "desc": "Algorithm analysis.",
       "h1": "Big-O Notation Deep Dive with Python Examples",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day77.html",
@@ -787,7 +787,7 @@ var COURSES = {
       "title": "Arrays & Strings — Two Pointers, Sliding Window",
       "desc": "Classic techniques.",
       "h1": "Arrays & Strings — Two Pointers, Sliding Window",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day78.html",
@@ -795,8 +795,8 @@ var COURSES = {
       "n": 78,
       "title": "Hashing — Dictionaries aur Sets se Problem Solving",
       "desc": "O(1) lookups ki power.",
-      "h1": "Hashing — Dictionaries aur Sets se Problem Solving",
-      "exists": false
+      "h1": "Hashing — Dictionaries & Sets for Problem Solving",
+      "exists": true
      },
      {
       "file": "day79.html",
@@ -805,7 +805,7 @@ var COURSES = {
       "title": "Stacks & Queues — Implementation + Classic Problems",
       "desc": "LIFO/FIFO mastery.",
       "h1": "Stacks & Queues — Implementation + Classic Problems",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day80.html",
@@ -813,8 +813,8 @@ var COURSES = {
       "n": 80,
       "title": "Linked Lists — Singly, Doubly, Interview Problems",
       "desc": "Pointer manipulation.",
-      "h1": "Linked Lists — Singly, Doubly, Interview Problems",
-      "exists": false
+      "h1": "Linked Lists — Singly, Doubly, Common Interview Problems",
+      "exists": true
      }
     ]
    },
@@ -829,7 +829,7 @@ var COURSES = {
       "title": "Trees & Binary Search Trees — Traversals",
       "desc": "Hierarchical data.",
       "h1": "Trees & Binary Search Trees — Traversals",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day82.html",
@@ -838,7 +838,7 @@ var COURSES = {
       "title": "Graphs — BFS, DFS, Adjacency Lists",
       "desc": "Networks aur connections.",
       "h1": "Graphs — BFS, DFS, Adjacency Lists",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day83.html",
@@ -846,8 +846,8 @@ var COURSES = {
       "n": 83,
       "title": "Sorting & Binary Search — Implementation + Applications",
       "desc": "Fundamental algorithms.",
-      "h1": "Sorting & Binary Search — Implementation + Applications",
-      "exists": false
+      "h1": "Sorting & Binary Search — Implementation + When to Use",
+      "exists": true
      },
      {
       "file": "day84.html",
@@ -855,8 +855,8 @@ var COURSES = {
       "n": 84,
       "title": "Dynamic Programming Introduction — Memoization",
       "desc": "Optimization technique.",
-      "h1": "Dynamic Programming Introduction — Memoization",
-      "exists": false
+      "h1": "Dynamic Programming Introduction — Memoization, Fibonacci to Coins",
+      "exists": true
      },
      {
       "file": "day85.html",
@@ -864,8 +864,8 @@ var COURSES = {
       "n": 85,
       "title": "Greedy Algorithms + Practice Contest (10 Problems)",
       "desc": "Speed building.",
-      "h1": "Greedy Algorithms + Practice Contest (10 Problems)",
-      "exists": false
+      "h1": "Greedy Algorithms + Practice Contest (10 problems)",
+      "exists": true
      }
     ]
    },
@@ -879,8 +879,8 @@ var COURSES = {
       "n": 86,
       "title": "Git & GitHub Pro — Branching, Pull Requests, Collaboration",
       "desc": "Team workflows.",
-      "h1": "Git & GitHub Pro — Branching, Pull Requests, Collaboration",
-      "exists": false
+      "h1": "Git & GitHub Pro — Branching, PRs, Collaboration",
+      "exists": true
      },
      {
       "file": "day87.html",
@@ -888,8 +888,8 @@ var COURSES = {
       "n": 87,
       "title": "Packaging — Apni Python Library banake Distribute Karna",
       "desc": "pip install your-own-lib.",
-      "h1": "Packaging — Apni Python Library banake Distribute Karna",
-      "exists": false
+      "h1": "Packaging — Apni Python Library banana aur PyPI pe publish karna",
+      "exists": true
      },
      {
       "file": "day88.html",
@@ -897,8 +897,8 @@ var COURSES = {
       "n": 88,
       "title": "Virtual Environments aur Dependency Management",
       "desc": "Project isolation.",
-      "h1": "Virtual Environments aur Dependency Management",
-      "exists": false
+      "h1": "Virtual Environments, pip-tools aur Dependency Management",
+      "exists": true
      },
      {
       "file": "day89.html",
@@ -906,8 +906,8 @@ var COURSES = {
       "n": 89,
       "title": "Capstone Project — Full Application, Planning to Deployment",
       "desc": "Portfolio centerpiece.",
-      "h1": "Capstone Project — Full Application, Planning to Deployment",
-      "exists": false
+      "h1": "Capstone Project — Full Application (planning to deployment)",
+      "exists": true
      },
      {
       "file": "day90.html",
@@ -916,7 +916,7 @@ var COURSES = {
       "title": "Career Roadmap — Portfolio, Resume, Interview Prep, Specializations",
       "desc": "Python se career tak.",
       "h1": "Career Roadmap — Portfolio, Resume, Interview Prep, Specializations",
-      "exists": false
+      "exists": true
      }
     ]
    }
@@ -940,8 +940,8 @@ var COURSES = {
       "n": 1,
       "title": "Web Kaise Kaam Karta Hai + HTML Introduction",
       "desc": "Browsers, servers, aur pehla HTML page.",
-      "h1": "Web Kaise Kaam Karta Hai + HTML Introduction",
-      "exists": false
+      "h1": "Web Kaise Kaam Karta Hai + HTML Introduction 🌐",
+      "exists": true
      },
      {
       "file": "day2.html",
@@ -949,8 +949,8 @@ var COURSES = {
       "n": 2,
       "title": "HTML Tags, Attributes aur Document Structure",
       "desc": "Elements, nesting, head/body.",
-      "h1": "HTML Tags, Attributes aur Document Structure",
-      "exists": false
+      "h1": "HTML Tags, Attributes aur Document Structure 🏗️",
+      "exists": true
      },
      {
       "file": "day3.html",
@@ -958,8 +958,8 @@ var COURSES = {
       "n": 3,
       "title": "Lists, Links, Images aur Media",
       "desc": "Content types aur navigation.",
-      "h1": "Lists, Links, Images aur Media",
-      "exists": false
+      "h1": "Lists, Links, Images aur Media 🔗",
+      "exists": true
      },
      {
       "file": "day4.html",
@@ -967,8 +967,8 @@ var COURSES = {
       "n": 4,
       "title": "Tables aur Forms — Input Types, Validation",
       "desc": "User se data lena.",
-      "h1": "Tables aur Forms — Input Types, Validation",
-      "exists": false
+      "h1": "Tables aur Forms — Input Types, Validation 📋",
+      "exists": true
      },
      {
       "file": "day5.html",
@@ -976,8 +976,8 @@ var COURSES = {
       "n": 5,
       "title": "Semantic HTML, SEO Basics + Project: Personal Profile Page",
       "desc": "Meaningful markup + pehla project.",
-      "h1": "Semantic HTML, SEO Basics + Project: Personal Profile Page",
-      "exists": false
+      "h1": "Semantic HTML, SEO Basics + Project: Personal Profile Page 🚀",
+      "exists": true
      }
     ]
    },
@@ -991,8 +991,8 @@ var COURSES = {
       "n": 6,
       "title": "CSS Introduction — Selectors, Colors, Specificity",
       "desc": "Styling rules aur cascade.",
-      "h1": "CSS Introduction — Selectors, Colors, Specificity",
-      "exists": false
+      "h1": "CSS Introduction — Selectors, Colors, Specificity 🎨",
+      "exists": true
      },
      {
       "file": "day7.html",
@@ -1000,8 +1000,8 @@ var COURSES = {
       "n": 7,
       "title": "Box Model, Display aur Positioning",
       "desc": "Layout fundamentals.",
-      "h1": "Box Model, Display aur Positioning",
-      "exists": false
+      "h1": "Box Model, Display aur Positioning 📦",
+      "exists": true
      },
      {
       "file": "day8.html",
@@ -1009,8 +1009,8 @@ var COURSES = {
       "n": 8,
       "title": "Typography, Google Fonts aur Units (px, em, rem)",
       "desc": "Professional text styling.",
-      "h1": "Typography, Google Fonts aur Units (px, em, rem)",
-      "exists": false
+      "h1": "Typography, Google Fonts aur Units 🔤",
+      "exists": true
      },
      {
       "file": "day9.html",
@@ -1018,8 +1018,8 @@ var COURSES = {
       "n": 9,
       "title": "Flexbox Complete Guide",
       "desc": "One-dimensional layouts.",
-      "h1": "Flexbox Complete Guide",
-      "exists": false
+      "h1": "Flexbox Complete Guide 🧲",
+      "exists": true
      },
      {
       "file": "day10.html",
@@ -1027,8 +1027,8 @@ var COURSES = {
       "n": 10,
       "title": "CSS Grid + Responsive Design + Project: Landing Page",
       "desc": "Two-dimensional layouts + project.",
-      "h1": "CSS Grid + Responsive Design + Project: Landing Page",
-      "exists": false
+      "h1": "CSS Grid + Responsive Design + Project: Landing Page 🏁",
+      "exists": true
      }
     ]
    },
@@ -1042,8 +1042,8 @@ var COURSES = {
       "n": 11,
       "title": "JavaScript Introduction — Variables, Types, Console",
       "desc": "Programming in the browser.",
-      "h1": "JavaScript Introduction — Variables, Types, Console",
-      "exists": false
+      "h1": "JavaScript Introduction — Variables, Types, Console ⚡",
+      "exists": true
      },
      {
       "file": "day12.html",
@@ -1051,8 +1051,8 @@ var COURSES = {
       "n": 12,
       "title": "Conditionals, Loops aur Functions",
       "desc": "Logic aur repetition.",
-      "h1": "Conditionals, Loops aur Functions",
-      "exists": false
+      "h1": "Conditionals, Loops aur Functions 🧠",
+      "exists": true
      },
      {
       "file": "day13.html",
@@ -1060,8 +1060,8 @@ var COURSES = {
       "n": 13,
       "title": "Arrays aur Objects — Data Handling",
       "desc": "Complex data structures.",
-      "h1": "Arrays aur Objects — Data Handling",
-      "exists": false
+      "h1": "Arrays aur Objects — Data Handling 📦",
+      "exists": true
      },
      {
       "file": "day14.html",
@@ -1069,8 +1069,8 @@ var COURSES = {
       "n": 14,
       "title": "DOM Manipulation — Select, Change, Create",
       "desc": "Page ko live control karna.",
-      "h1": "DOM Manipulation — Select, Change, Create",
-      "exists": false
+      "h1": "DOM Manipulation — Elements Select, Change, Create",
+      "exists": true
      },
      {
       "file": "day15.html",
@@ -1078,8 +1078,8 @@ var COURSES = {
       "n": 15,
       "title": "Events + Project: Interactive Quiz App",
       "desc": "User interactions + project.",
-      "h1": "Events + Project: Interactive Quiz App",
-      "exists": false
+      "h1": "Events — Click, Input, Forms + Project: Interactive Quiz App",
+      "exists": true
      }
     ]
    },
@@ -1094,7 +1094,7 @@ var COURSES = {
       "title": "ES6+ — Arrow Functions, Template Literals, Destructuring",
       "desc": "Modern syntax.",
       "h1": "ES6+ — Arrow Functions, Template Literals, Destructuring",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day17.html",
@@ -1103,7 +1103,7 @@ var COURSES = {
       "title": "Array Methods — map, filter, reduce, find",
       "desc": "Functional data processing.",
       "h1": "Array Methods — map, filter, reduce, find",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day18.html",
@@ -1112,7 +1112,7 @@ var COURSES = {
       "title": "Fetch API, JSON aur Network Requests",
       "desc": "Server se data.",
       "h1": "Fetch API, JSON aur Network Requests",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day19.html",
@@ -1121,7 +1121,7 @@ var COURSES = {
       "title": "localStorage aur State Management Basics",
       "desc": "Data persistence in browser.",
       "h1": "localStorage aur State Management Basics",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day20.html",
@@ -1129,8 +1129,8 @@ var COURSES = {
       "n": 20,
       "title": "ES6 Modules + Project: Todo App",
       "desc": "Code organization + project.",
-      "h1": "ES6 Modules + Project: Todo App",
-      "exists": false
+      "h1": "ES6 Modules + Project: Todo App with localStorage",
+      "exists": true
      }
     ]
    },
@@ -1145,7 +1145,7 @@ var COURSES = {
       "title": "CSS Animations, Transitions aur Micro-interactions",
       "desc": "Polished user experience.",
       "h1": "CSS Animations, Transitions aur Micro-interactions",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day22.html",
@@ -1154,7 +1154,7 @@ var COURSES = {
       "title": "Form Validation — UX aur Security Basics",
       "desc": "Robust inputs.",
       "h1": "Form Validation — UX aur Security Basics",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day23.html",
@@ -1163,7 +1163,7 @@ var COURSES = {
       "title": "Responsive Navigation — Hamburger Menu, Mobile First",
       "desc": "Mobile-first design.",
       "h1": "Responsive Navigation — Hamburger Menu, Mobile First",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day24.html",
@@ -1172,7 +1172,7 @@ var COURSES = {
       "title": "Working with Real APIs — Weather App Project",
       "desc": "Live data integration.",
       "h1": "Working with Real APIs — Weather App Project",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day25.html",
@@ -1181,7 +1181,7 @@ var COURSES = {
       "title": "Portfolio Website — Complete Build",
       "desc": "Career asset banate hue seekhna.",
       "h1": "Portfolio Website — Complete Build",
-      "exists": false
+      "exists": true
      }
     ]
    },
@@ -1196,7 +1196,7 @@ var COURSES = {
       "title": "Git & GitHub for Web Developers",
       "desc": "Version control.",
       "h1": "Git & GitHub for Web Developers",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day27.html",
@@ -1205,7 +1205,7 @@ var COURSES = {
       "title": "Hosting — GitHub Pages, Netlify, Vercel",
       "desc": "Free deployment.",
       "h1": "Hosting — GitHub Pages, Netlify, Vercel",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day28.html",
@@ -1214,7 +1214,7 @@ var COURSES = {
       "title": "Tailwind CSS Introduction — Utility-First Workflow",
       "desc": "Modern styling.",
       "h1": "Tailwind CSS Introduction — Utility-First Workflow",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day29.html",
@@ -1222,8 +1222,8 @@ var COURSES = {
       "n": 29,
       "title": "React Introduction — Components, Props, State",
       "desc": "Framework preview.",
-      "h1": "React Introduction — Components, Props, State",
-      "exists": false
+      "h1": "React Introduction — Components, Props, State (Preview)",
+      "exists": true
      },
      {
       "file": "day30.html",
@@ -1232,7 +1232,7 @@ var COURSES = {
       "title": "Final Project + Web Development Career Roadmap",
       "desc": "Capstone + aage ka plan.",
       "h1": "Final Project + Web Development Career Roadmap",
-      "exists": false
+      "exists": true
      }
     ]
    }
@@ -1256,8 +1256,8 @@ var COURSES = {
       "n": 1,
       "title": "Java Introduction, JVM/JDK/JRE aur Setup",
       "desc": "Java ecosystem samajhna.",
-      "h1": "Java Introduction, JVM/JDK/JRE aur Setup",
-      "exists": false
+      "h1": "Java Introduction, JVM/JDK/JRE aur Setup ☕",
+      "exists": true
      },
      {
       "file": "day2.html",
@@ -1266,7 +1266,7 @@ var COURSES = {
       "title": "Variables, Data Types aur Type Casting",
       "desc": "Strong typing ki duniya.",
       "h1": "Variables, Data Types aur Type Casting",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day3.html",
@@ -1275,7 +1275,7 @@ var COURSES = {
       "title": "Operators aur User Input (Scanner)",
       "desc": "Calculations aur interaction.",
       "h1": "Operators aur User Input (Scanner)",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day4.html",
@@ -1283,8 +1283,8 @@ var COURSES = {
       "n": 4,
       "title": "Conditional Statements — if, else, switch",
       "desc": "Decision making.",
-      "h1": "Conditional Statements — if, else, switch",
-      "exists": false
+      "h1": "Conditional Statements — if, else, switch 🔀",
+      "exists": true
      },
      {
       "file": "day5.html",
@@ -1292,8 +1292,8 @@ var COURSES = {
       "n": 5,
       "title": "Loops — for, while, do-while + Patterns",
       "desc": "Iteration mastery.",
-      "h1": "Loops — for, while, do-while + Patterns",
-      "exists": false
+      "h1": "Loops — for, while, do-while + Patterns 🔁",
+      "exists": true
      }
     ]
    },
@@ -1308,7 +1308,7 @@ var COURSES = {
       "title": "Arrays — 1D, 2D aur Array Algorithms",
       "desc": "Data collections.",
       "h1": "Arrays — 1D, 2D aur Array Algorithms",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day7.html",
@@ -1317,7 +1317,7 @@ var COURSES = {
       "title": "Strings aur String Methods",
       "desc": "Text processing.",
       "h1": "Strings aur String Methods",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day8.html",
@@ -1326,7 +1326,7 @@ var COURSES = {
       "title": "Methods, Parameters, Return Types aur Overloading",
       "desc": "Code organization.",
       "h1": "Methods, Parameters, Return Types aur Overloading",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day9.html",
@@ -1335,7 +1335,7 @@ var COURSES = {
       "title": "OOP Introduction — Classes aur Objects",
       "desc": "Object-oriented thinking.",
       "h1": "OOP Introduction — Classes aur Objects",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day10.html",
@@ -1344,7 +1344,7 @@ var COURSES = {
       "title": "Constructors, this keyword aur Object Lifecycle",
       "desc": "Object creation patterns.",
       "h1": "Constructors, this keyword aur Object Lifecycle",
-      "exists": false
+      "exists": true
      }
     ]
    },
@@ -1359,7 +1359,7 @@ var COURSES = {
       "title": "Inheritance — extends, super, Method Overriding",
       "desc": "Hierarchical reuse.",
       "h1": "Inheritance — extends, super, Method Overriding",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day12.html",
@@ -1368,7 +1368,7 @@ var COURSES = {
       "title": "Polymorphism — Runtime vs Compile Time",
       "desc": "Dynamic behavior.",
       "h1": "Polymorphism — Runtime vs Compile Time",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day13.html",
@@ -1377,7 +1377,7 @@ var COURSES = {
       "title": "Abstraction — Abstract Classes aur Interfaces",
       "desc": "Contracts aur blueprints.",
       "h1": "Abstraction — Abstract Classes aur Interfaces",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day14.html",
@@ -1386,7 +1386,7 @@ var COURSES = {
       "title": "Encapsulation, static, final aur Access Modifiers",
       "desc": "Control aur protection.",
       "h1": "Encapsulation, static, final aur Access Modifiers",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day15.html",
@@ -1394,8 +1394,8 @@ var COURSES = {
       "n": 15,
       "title": "Packages, Imports + Mini Project: Employee Management",
       "desc": "Organization + project.",
-      "h1": "Packages, Imports + Mini Project: Employee Management",
-      "exists": false
+      "h1": "Packages, Imports aur Mini Project: Employee Management",
+      "exists": true
      }
     ]
    },
@@ -1409,8 +1409,8 @@ var COURSES = {
       "n": 16,
       "title": "Exception Handling — try, catch, finally, throw",
       "desc": "Robust programs.",
-      "h1": "Exception Handling — try, catch, finally, throw",
-      "exists": false
+      "h1": "Exception Handling — try, catch, finally, throw 🛡️",
+      "exists": true
      },
      {
       "file": "day17.html",
@@ -1418,8 +1418,8 @@ var COURSES = {
       "n": 17,
       "title": "Collections — ArrayList, LinkedList, List Interface",
       "desc": "Dynamic data.",
-      "h1": "Collections — ArrayList, LinkedList, List Interface",
-      "exists": false
+      "h1": "Collections — ArrayList, LinkedList, List Interface 📚",
+      "exists": true
      },
      {
       "file": "day18.html",
@@ -1427,8 +1427,8 @@ var COURSES = {
       "n": 18,
       "title": "Collections — HashMap, HashSet aur Map Interface",
       "desc": "Key-value data.",
-      "h1": "Collections — HashMap, HashSet aur Map Interface",
-      "exists": false
+      "h1": "Collections — HashMap, HashSet aur Map Interface 🔑",
+      "exists": true
      },
      {
       "file": "day19.html",
@@ -1436,8 +1436,8 @@ var COURSES = {
       "n": 19,
       "title": "Generics Introduction",
       "desc": "Type-safe collections.",
-      "h1": "Generics Introduction",
-      "exists": false
+      "h1": "Generics Introduction 🏷️",
+      "exists": true
      },
      {
       "file": "day20.html",
@@ -1445,8 +1445,8 @@ var COURSES = {
       "n": 20,
       "title": "File I/O — Reading aur Writing Files",
       "desc": "Persistence.",
-      "h1": "File I/O — Reading aur Writing Files",
-      "exists": false
+      "h1": "File I/O — Reading aur Writing Files 📁",
+      "exists": true
      }
     ]
    },
@@ -1461,7 +1461,7 @@ var COURSES = {
       "title": "Lambda Expressions aur Stream API",
       "desc": "Functional Java.",
       "h1": "Lambda Expressions aur Stream API",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day22.html",
@@ -1470,7 +1470,7 @@ var COURSES = {
       "title": "Multithreading Basics — Threads, Runnable, Synchronization",
       "desc": "Concurrent programming.",
       "h1": "Multithreading Basics — Threads, Runnable, Synchronization",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day23.html",
@@ -1478,8 +1478,8 @@ var COURSES = {
       "n": 23,
       "title": "JDBC — MySQL Connection, CRUD Operations",
       "desc": "Database programming.",
-      "h1": "JDBC — MySQL Connection, CRUD Operations",
-      "exists": false
+      "h1": "JDBC — MySQL Database Connection, CRUD",
+      "exists": true
      },
      {
       "file": "day24.html",
@@ -1488,7 +1488,7 @@ var COURSES = {
       "title": "GUI Introduction — Swing Basics",
       "desc": "Desktop apps.",
       "h1": "GUI Introduction — Swing Basics",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day25.html",
@@ -1497,7 +1497,7 @@ var COURSES = {
       "title": "Spring Boot Hello World — REST API Introduction",
       "desc": "Industry framework.",
       "h1": "Spring Boot Hello World — REST API Introduction",
-      "exists": false
+      "exists": true
      }
     ]
    },
@@ -1512,7 +1512,7 @@ var COURSES = {
       "title": "Project: Console Banking Application",
       "desc": "Full OOP project.",
       "h1": "Project: Console Banking Application",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day27.html",
@@ -1521,7 +1521,7 @@ var COURSES = {
       "title": "Project: Library Management System",
       "desc": "Real-world CRUD.",
       "h1": "Project: Library Management System",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day28.html",
@@ -1530,7 +1530,7 @@ var COURSES = {
       "title": "DSA in Java — Arrays, Strings, Common Patterns",
       "desc": "Interview prep.",
       "h1": "DSA in Java — Arrays, Strings, Common Patterns",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day29.html",
@@ -1539,7 +1539,7 @@ var COURSES = {
       "title": "Git, GitHub aur Java Projects Portfolio",
       "desc": "Professional workflow.",
       "h1": "Git, GitHub aur Java Projects Portfolio",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day30.html",
@@ -1547,8 +1547,8 @@ var COURSES = {
       "n": 30,
       "title": "Java Interview Prep + Career Roadmap",
       "desc": "Placement ready.",
-      "h1": "Java Interview Prep + Career Roadmap",
-      "exists": false
+      "h1": "Java Interview Prep + Career Roadmap 🎓",
+      "exists": true
      }
     ]
    }
@@ -1573,7 +1573,7 @@ var COURSES = {
       "title": "C++ Introduction, Compiler aur Setup (g++/VS Code)",
       "desc": "Build process samajhna.",
       "h1": "C++ Introduction, Compiler aur Setup (g++/VS Code)",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day2.html",
@@ -1582,7 +1582,7 @@ var COURSES = {
       "title": "Variables, Data Types aur const",
       "desc": "Memory-level thinking.",
       "h1": "Variables, Data Types aur const",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day3.html",
@@ -1591,7 +1591,7 @@ var COURSES = {
       "title": "Operators, Input/Output (cin/cout)",
       "desc": "I/O streams.",
       "h1": "Operators, Input/Output (cin/cout)",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day4.html",
@@ -1600,7 +1600,7 @@ var COURSES = {
       "title": "Conditionals — if, else, switch",
       "desc": "Decision making.",
       "h1": "Conditionals — if, else, switch",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day5.html",
@@ -1609,7 +1609,7 @@ var COURSES = {
       "title": "Loops — for, while, do-while + Patterns",
       "desc": "Iteration mastery.",
       "h1": "Loops — for, while, do-while + Patterns",
-      "exists": false
+      "exists": true
      }
     ]
    },
@@ -1623,8 +1623,8 @@ var COURSES = {
       "n": 6,
       "title": "Functions, Overloading aur Default Arguments",
       "desc": "Abstraction basics.",
-      "h1": "Functions, Overloading aur Default Arguments",
-      "exists": false
+      "h1": "Functions, Parameters, Overloading aur Default Arguments",
+      "exists": true
      },
      {
       "file": "day7.html",
@@ -1633,7 +1633,7 @@ var COURSES = {
       "title": "Arrays aur Array Algorithms",
       "desc": "Contiguous data.",
       "h1": "Arrays aur Array Algorithms",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day8.html",
@@ -1641,8 +1641,8 @@ var COURSES = {
       "n": 8,
       "title": "Strings — std::string Methods",
       "desc": "Text handling.",
-      "h1": "Strings — std::string Methods",
-      "exists": false
+      "h1": "Strings — std::string Methods aur C-strings",
+      "exists": true
      },
      {
       "file": "day9.html",
@@ -1651,7 +1651,7 @@ var COURSES = {
       "title": "Pointers — Memory Addresses, Pointer Arithmetic",
       "desc": "C++ ka sabse powerful concept.",
       "h1": "Pointers — Memory Addresses, Pointer Arithmetic",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day10.html",
@@ -1660,7 +1660,7 @@ var COURSES = {
       "title": "References aur Pass by Value vs Reference",
       "desc": "Function parameter mastery.",
       "h1": "References aur Pass by Value vs Reference",
-      "exists": false
+      "exists": true
      }
     ]
    },
@@ -1675,7 +1675,7 @@ var COURSES = {
       "title": "Classes aur Objects — Access Specifiers",
       "desc": "Encapsulation.",
       "h1": "Classes aur Objects — Access Specifiers",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day12.html",
@@ -1684,7 +1684,7 @@ var COURSES = {
       "title": "Constructors, Destructors aur Initializer Lists",
       "desc": "Object lifecycle.",
       "h1": "Constructors, Destructors aur Initializer Lists",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day13.html",
@@ -1693,7 +1693,7 @@ var COURSES = {
       "title": "Inheritance aur protected",
       "desc": "Hierarchical design.",
       "h1": "Inheritance aur protected",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day14.html",
@@ -1702,7 +1702,7 @@ var COURSES = {
       "title": "Polymorphism — virtual Functions, Abstract Classes",
       "desc": "Runtime polymorphism.",
       "h1": "Polymorphism — virtual Functions, Abstract Classes",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day15.html",
@@ -1711,7 +1711,7 @@ var COURSES = {
       "title": "Templates — Function aur Class Templates",
       "desc": "Generic programming.",
       "h1": "Templates — Function aur Class Templates",
-      "exists": false
+      "exists": true
      }
     ]
    },
@@ -1726,7 +1726,7 @@ var COURSES = {
       "title": "Dynamic Memory — new, delete, Memory Leaks",
       "desc": "Manual memory management.",
       "h1": "Dynamic Memory — new, delete, Memory Leaks",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day17.html",
@@ -1735,7 +1735,7 @@ var COURSES = {
       "title": "Smart Pointers — unique_ptr, shared_ptr",
       "desc": "Modern memory safety.",
       "h1": "Smart Pointers — unique_ptr, shared_ptr",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day18.html",
@@ -1744,7 +1744,7 @@ var COURSES = {
       "title": "STL — vector aur string Deep Dive",
       "desc": "Essential containers.",
       "h1": "STL — vector aur string Deep Dive",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day19.html",
@@ -1752,8 +1752,8 @@ var COURSES = {
       "n": 19,
       "title": "STL — map, set, unordered_map + Algorithms",
       "desc": "Associative containers.",
-      "h1": "STL — map, set, unordered_map + Algorithms",
-      "exists": false
+      "h1": "STL — map, set, unordered_map + Algorithms (sort, find)",
+      "exists": true
      },
      {
       "file": "day20.html",
@@ -1762,7 +1762,7 @@ var COURSES = {
       "title": "File I/O — ifstream, ofstream",
       "desc": "File persistence.",
       "h1": "File I/O — ifstream, ofstream",
-      "exists": false
+      "exists": true
      }
     ]
    },
@@ -1777,7 +1777,7 @@ var COURSES = {
       "title": "Time Complexity aur Big-O with C++ Examples",
       "desc": "Efficiency analysis.",
       "h1": "Time Complexity aur Big-O with C++ Examples",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day22.html",
@@ -1786,7 +1786,7 @@ var COURSES = {
       "title": "Sorting Algorithms — Bubble, Selection, Insertion + std::sort",
       "desc": "Sorting mastery.",
       "h1": "Sorting Algorithms — Bubble, Selection, Insertion + std::sort",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day23.html",
@@ -1795,7 +1795,7 @@ var COURSES = {
       "title": "Searching — Linear aur Binary Search",
       "desc": "Fast lookups.",
       "h1": "Searching — Linear aur Binary Search",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day24.html",
@@ -1804,7 +1804,7 @@ var COURSES = {
       "title": "Recursion — Call Stack, Classic Problems",
       "desc": "Recursive thinking.",
       "h1": "Recursion — Call Stack, Classic Problems",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day25.html",
@@ -1813,7 +1813,7 @@ var COURSES = {
       "title": "Stacks, Queues (STL) aur Linked List Introduction",
       "desc": "Linear data structures.",
       "h1": "Stacks, Queues (STL) aur Linked List Introduction",
-      "exists": false
+      "exists": true
      }
     ]
    },
@@ -1828,7 +1828,7 @@ var COURSES = {
       "title": "Project: Tic-Tac-Toe (OOP Design)",
       "desc": "Game logic + OOP.",
       "h1": "Project: Tic-Tac-Toe (OOP Design)",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day27.html",
@@ -1837,7 +1837,7 @@ var COURSES = {
       "title": "Project: Bank Account Manager (File Storage)",
       "desc": "CRUD + persistence.",
       "h1": "Project: Bank Account Manager (File Storage)",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day28.html",
@@ -1846,7 +1846,7 @@ var COURSES = {
       "title": "Competitive Programming Introduction — Fast I/O, Templates",
       "desc": "CP setup.",
       "h1": "Competitive Programming Introduction — Fast I/O, Templates",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day29.html",
@@ -1855,7 +1855,7 @@ var COURSES = {
       "title": "Practice Contest — 10 Problems (Arrays, Strings, Math)",
       "desc": "Problem solving speed.",
       "h1": "Practice Contest — 10 Problems (Arrays, Strings, Math)",
-      "exists": false
+      "exists": true
      },
      {
       "file": "day30.html",
@@ -1863,8 +1863,8 @@ var COURSES = {
       "n": 30,
       "title": "Interview Patterns + DSA Roadmap",
       "desc": "Aage ka plan.",
-      "h1": "Interview Patterns + DSA Roadmap",
-      "exists": false
+      "h1": "Interview Patterns + DSA Roadmap Aage Ke Liye 🎓",
+      "exists": true
      }
     ]
    }
@@ -1888,8 +1888,8 @@ var COURSES = {
       "n": 1,
       "title": "Databases Introduction + MySQL Setup",
       "desc": "RDBMS concepts aur setup.",
-      "h1": "Databases Introduction + MySQL Setup",
-      "exists": false
+      "h1": "Databases Introduction + MySQL Setup 🗄️",
+      "exists": true
      },
      {
       "file": "day2.html",
@@ -1897,8 +1897,8 @@ var COURSES = {
       "n": 2,
       "title": "SELECT, WHERE, Operators — Data Filtering",
       "desc": "Data retrieval basics.",
-      "h1": "SELECT, WHERE, Operators — Data Filtering",
-      "exists": false
+      "h1": "SELECT, WHERE, Operators — Data Filtering 🔍",
+      "exists": true
      },
      {
       "file": "day3.html",
@@ -1906,8 +1906,8 @@ var COURSES = {
       "n": 3,
       "title": "ORDER BY, LIMIT, DISTINCT — Results Control",
       "desc": "Query refinement.",
-      "h1": "ORDER BY, LIMIT, DISTINCT — Results Control",
-      "exists": false
+      "h1": "ORDER BY, LIMIT, DISTINCT — Results Control 📊",
+      "exists": true
      },
      {
       "file": "day4.html",
@@ -1915,8 +1915,8 @@ var COURSES = {
       "n": 4,
       "title": "Aggregate Functions — COUNT, SUM, AVG, MIN, MAX",
       "desc": "Data summarization.",
-      "h1": "Aggregate Functions — COUNT, SUM, AVG, MIN, MAX",
-      "exists": false
+      "h1": "Aggregate Functions — COUNT, SUM, AVG, MIN, MAX 🧮",
+      "exists": true
      },
      {
       "file": "day5.html",
@@ -1924,8 +1924,8 @@ var COURSES = {
       "n": 5,
       "title": "GROUP BY aur HAVING — Grouped Analysis",
       "desc": "Aggregation power.",
-      "h1": "GROUP BY aur HAVING — Grouped Analysis",
-      "exists": false
+      "h1": "GROUP BY aur HAVING — Data Summarization 📦",
+      "exists": true
      }
     ]
    },
@@ -1939,8 +1939,8 @@ var COURSES = {
       "n": 6,
       "title": "JOINs — INNER, LEFT, RIGHT, FULL",
       "desc": "Multi-table queries.",
-      "h1": "JOINs — INNER, LEFT, RIGHT, FULL",
-      "exists": false
+      "h1": "JOINs — INNER, LEFT, RIGHT, FULL 🔗",
+      "exists": true
      },
      {
       "file": "day7.html",
@@ -1948,8 +1948,8 @@ var COURSES = {
       "n": 7,
       "title": "Subqueries — Nested Queries aur Derived Tables",
       "desc": "Query within query.",
-      "h1": "Subqueries — Nested Queries aur Derived Tables",
-      "exists": false
+      "h1": "Subqueries — Nested Queries aur Derived Tables 🎯",
+      "exists": true
      },
      {
       "file": "day8.html",
@@ -1957,8 +1957,8 @@ var COURSES = {
       "n": 8,
       "title": "String, Date aur Math Functions",
       "desc": "Data manipulation.",
-      "h1": "String, Date aur Math Functions",
-      "exists": false
+      "h1": "String, Date aur Math Functions 🛠️",
+      "exists": true
      },
      {
       "file": "day9.html",
@@ -1966,8 +1966,8 @@ var COURSES = {
       "n": 9,
       "title": "CASE Statements aur Conditional Logic",
       "desc": "If-else in SQL.",
-      "h1": "CASE Statements aur Conditional Logic",
-      "exists": false
+      "h1": "CASE Statements aur Conditional Logic 🔀",
+      "exists": true
      },
      {
       "file": "day10.html",
@@ -1975,8 +1975,8 @@ var COURSES = {
       "n": 10,
       "title": "Views — Reusable Queries",
       "desc": "Virtual tables.",
-      "h1": "Views — Reusable Queries",
-      "exists": false
+      "h1": "Views — Reusable Queries 🪟",
+      "exists": true
      }
     ]
    },
@@ -1990,8 +1990,8 @@ var COURSES = {
       "n": 11,
       "title": "Window Functions — ROW_NUMBER, RANK, OVER",
       "desc": "Analytics queries.",
-      "h1": "Window Functions — ROW_NUMBER, RANK, OVER",
-      "exists": false
+      "h1": "Window Functions — ROW_NUMBER, RANK, OVER 🪟",
+      "exists": true
      },
      {
       "file": "day12.html",
@@ -1999,8 +1999,8 @@ var COURSES = {
       "n": 12,
       "title": "CTEs — WITH Clause, Recursive Queries",
       "desc": "Readable complex queries.",
-      "h1": "CTEs — WITH Clause, Recursive Queries",
-      "exists": false
+      "h1": "CTEs — WITH Clause, Recursive Queries 🧩",
+      "exists": true
      },
      {
       "file": "day13.html",
@@ -2008,8 +2008,8 @@ var COURSES = {
       "n": 13,
       "title": "Indexes aur Query Performance (EXPLAIN)",
       "desc": "Speed optimization.",
-      "h1": "Indexes aur Query Performance (EXPLAIN)",
-      "exists": false
+      "h1": "Indexes aur Query Performance (EXPLAIN) ⚡",
+      "exists": true
      },
      {
       "file": "day14.html",
@@ -2017,8 +2017,8 @@ var COURSES = {
       "n": 14,
       "title": "Stored Procedures aur Functions",
       "desc": "Database programming.",
-      "h1": "Stored Procedures aur Functions",
-      "exists": false
+      "h1": "Stored Procedures aur Functions ⚙️",
+      "exists": true
      },
      {
       "file": "day15.html",
@@ -2026,8 +2026,8 @@ var COURSES = {
       "n": 15,
       "title": "Transactions, ACID aur Triggers",
       "desc": "Data integrity.",
-      "h1": "Transactions, ACID aur Triggers",
-      "exists": false
+      "h1": "Transactions, ACID aur Triggers 🔒",
+      "exists": true
      }
     ]
    },
@@ -2041,8 +2041,8 @@ var COURSES = {
       "n": 16,
       "title": "Database Design — ER Diagrams, Normalization",
       "desc": "Schema design.",
-      "h1": "Database Design — ER Diagrams, Normalization",
-      "exists": false
+      "h1": "Database Design — ER Diagrams, Normalization 📐",
+      "exists": true
      },
      {
       "file": "day17.html",
@@ -2050,8 +2050,8 @@ var COURSES = {
       "n": 17,
       "title": "Python + SQL Integration",
       "desc": "Programming + data.",
-      "h1": "Python + SQL Integration",
-      "exists": false
+      "h1": "Python + SQL — sqlite3 / MySQL Connector Integration 🐍",
+      "exists": true
      },
      {
       "file": "day18.html",
@@ -2059,8 +2059,8 @@ var COURSES = {
       "n": 18,
       "title": "Project: Sales Analytics — Real Business Queries",
       "desc": "Portfolio project.",
-      "h1": "Project: Sales Analytics — Real Business Queries",
-      "exists": false
+      "h1": "Project: Sales Analytics — Real Business Queries 📊",
+      "exists": true
      },
      {
       "file": "day19.html",
@@ -2068,8 +2068,8 @@ var COURSES = {
       "n": 19,
       "title": "SQL Interview Questions — Top 30 Patterns",
       "desc": "Interview prep.",
-      "h1": "SQL Interview Questions — Top 30 Patterns",
-      "exists": false
+      "h1": "SQL Interview Questions — Top 30 Patterns 🎯",
+      "exists": true
      },
      {
       "file": "day20.html",
@@ -2077,8 +2077,8 @@ var COURSES = {
       "n": 20,
       "title": "Career Roadmap — Data Analyst/Engineer Paths",
       "desc": "Next steps.",
-      "h1": "Career Roadmap — Data Analyst/Engineer Paths",
-      "exists": false
+      "h1": "Career Roadmap — Data Analyst / Engineer Paths 🎓",
+      "exists": true
      }
     ]
    }

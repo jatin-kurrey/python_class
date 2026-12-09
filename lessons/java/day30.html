@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 30 — Java Interview Prep + Career Roadmap | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day30.html">Day 30</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 30 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 30</div>
+    <h1>Java Interview Prep + Career Roadmap 🎓</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🏆 Phase 6 — Projects &amp; Career</span>
+      <span class="chip">🎯 Top 10 Java Interview Qs, Spring Boot/Android Paths, Next 90 Days</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–15 min</td><td>30-Day Journey Celebration &amp; Recap</td><td>Discussion</td></tr>
+    <tr><td>15–40 min</td><td>Top Java Interview Questions (Core + OOP + Collections)</td><td>Mock Q&amp;A</td></tr>
+    <tr><td>40–55 min</td><td>Live Coding Interview Trick Questions (String pool, equals vs ==)</td><td>Live coding</td></tr>
+    <tr><td>55–75 min</td><td>Career Paths: Backend (Spring Boot) vs Android vs SDET</td><td>Board roadmap</td></tr>
+    <tr><td>75–85 min</td><td>Next 90-Day Action Plan + Resume tips</td><td>Discussion</td></tr>
+    <tr><td>Last 5 min</td><td>Final Graduation Checklist &amp; Farewell</td><td>Wrap-up</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: 30 Din Mein Kya-Kya Seekha! 🎉</h3>
+    <div class="speak">"Day 1 pe aapne <code>Hello World</code> aur JVM samjha tha. Aaj aap OOP, Collections, Exceptions, Streams, Multithreading, JDBC, Spring Boot aur 2 full projects bana chuke ho! Ab aap beginner nahi rahe — ab aap ek <b>Java Developer</b> ki bhasha bolte ho."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Interview Mindset — "Ratta Nahi, Why Samjhao" 💡</h3>
+    <div class="speak">"Interviewer jab poochhta hai 'Interface aur Abstract Class mein kya farak hai?', toh sirf definition mat sunao — ek example do! Jab poochhe 'HashMap kaise kaam karta hai?', toh hashing aur O(1) lookup ki baat karo. Clear thinking + short example = Instant selection!"</div>
+    <div class="tip">🍬 Agar kisi question ka answer nahi aata, toh bluff mat karo. Bolo: "Mujhe exact syntax yaad nahi aa raha, par mera approach ye hoga..." — honesty aur problem-solving attitude sabse zyada matter karta hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: 3 Career Tracks After Core Java 🚀</h3>
+    <div class="speak">"Core Java aapki strong foundation hai. Ab aage 3 main raste hain:
+    <br><b>1) Java Backend Developer:</b> Spring Boot + REST APIs + MySQL/PostgreSQL + Docker. (Sabse zyada jobs!)
+    <br><b>2) Android Developer:</b> Java/Kotlin + Android Studio + Jetpack Compose.
+    <br><b>3) Automation / SDET:</b> Java + Selenium + TestNG + API Testing."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>Next 90-Day Career Roadmap</h3>
+    <table>
+      <tr><th>Month</th><th>Focus</th><th>Target</th></tr>
+      <tr><td>Month 1</td><td>Core Java Revision + DSA (Arrays, Strings, Map)</td><td>50 LeetCode Easy/Medium</td></tr>
+      <tr><td>Month 2</td><td>Spring Boot + Spring Data JPA + MySQL</td><td>1 CRUD REST API Project</td></tr>
+      <tr><td>Month 3</td><td>GitHub Polish + Resume + Mock Interviews</td><td>Apply to 30+ Internships/Jobs</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Classic Interview Trap Questions)</h2>
+
+  <div class="card">
+    <h3>Demo 1: == vs .equals() in Strings (Most Asked!)</h3>
+    <pre class="src">public class InterviewTrap1 {
+    public static void main(String[] args) {
+        String s1 = "Java";
+        String s2 = "Java";
+        String s3 = new String("Java");
+
+        System.out.println("s1 == s2      : " + (s1 == s2));       // Same String Pool ref
+        System.out.println("s1 == s3      : " + (s1 == s3));       // Different heap object!
+        System.out.println("s1.equals(s3) : " + s1.equals(s3));    // Content compare
+    }
+}</pre>
+    <div class="out">s1 == s2      : true
+s1 == s3      : false
+s1.equals(s3) : true</div>
+    <p><code>==</code> memory reference compare karta hai, jabki <code>.equals()</code> actual characters compare karta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: String Immutability Trap</h3>
+    <pre class="src">public class InterviewTrap2 {
+    public static void main(String[] args) {
+        String lang = "Java";
+        lang.concat(" 21"); // Result store nahi kiya!
+        System.out.println("Without assign: " + lang);
+
+        lang = lang.concat(" 21");
+        System.out.println("With assign   : " + lang);
+    }
+}</pre>
+    <div class="out">Without assign: Java
+With assign   : Java 21</div>
+    <p><code>String</code> immutable hota hai — <code>concat()</code> naya object banata hai, purane ko nahi badalta.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Top Interview Questions (Quick Revision)</h2>
+  <div class="card">
+    <p><b>Q:</b> JDK, JRE aur JVM mein kya difference hai?<br>
+    <b style="color:var(--green)">A:</b> JVM bytecode run karta hai; JRE = JVM + libraries (run karne ke liye); JDK = JRE + compiler/tools (develop karne ke liye).</p>
+
+    <p><b>Q:</b> <code>ArrayList</code> vs <code>LinkedList</code> kab use karein?<br>
+    <b style="color:var(--green)">A:</b> Fast random access/reading ke liye <code>ArrayList</code> (O(1) get); frequent beech mein insert/delete ke liye <code>LinkedList</code>.</p>
+
+    <p><b>Q:</b> <code>final</code>, <code>finally</code>, aur <code>finalize()</code> mein kya farak hai?<br>
+    <b style="color:var(--green)">A:</b> <code>final</code> = constant/lock modifier; <code>finally</code> = exception block jo hamesha chalta hai; <code>finalize()</code> = GC se pehle cleanup method (deprecated in modern Java).</p>
+
+    <p><b>Q:</b> Kya ek <code>try</code> block ke saath multiple <code>catch</code> blocks ho sakte hain?<br>
+    <b style="color:var(--green)">A:</b> Haan, bas specific exception (jaise <code>ArithmeticException</code>) pehle aur general (<code>Exception</code>) baad mein hona chahiye.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Final Mock Interview Test (5 min — Total 10 Marks)</h2>
+  <div class="card">
+    <ol>
+      <li>Strings compare karne ke liye <code>==</code> kyun nahi use karna chahiye? (2 marks)</li>
+      <li>Java mein 4 OOP pillars ke naam batao. (2 marks)</li>
+      <li><code>HashMap</code> aur <code>HashSet</code> mein kya difference hai? (3 marks)</li>
+      <li>Backend Java developer banne ke liye Core Java ke baad kaunsa framework seekhna best hai? (3 marks)</li>
+    </ol>
+    <details>
+      <summary style="cursor:pointer;color:var(--accent);font-weight:600;margin-top:8px">Answers Dekho</summary>
+      <p style="margin-top:8px"><b>1.</b> Kyunki <code>==</code> memory address compare karta hai, content nahi (use <code>.equals()</code>). <b>2.</b> Encapsulation, Inheritance, Polymorphism, Abstraction. <b>3.</b> <code>HashMap</code> key-value pairs store karta hai; <code>HashSet</code> sirf unique elements store karta hai. <b>4.</b> Spring Boot.</p>
+    </details>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Final Action Plan (Post-Course)</h2>
+  <div class="card">
+    <ol>
+      <li>Apne resume mein "Skills: Core Java, OOP, Collections, Exception Handling, Git/GitHub" aur dono projects (Banking App + Library System) add karo.</li>
+      <li>Roz kam se kam 1 DSA problem aur 30 min Spring Boot practice ka routine banao.</li>
+      <li><b>Bonus Challenge:</b> Ek 5-minute video/presentation record karo jisme aap apna Console Banking App explain kar rahe ho — LinkedIn pe post karo!</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist (Course Complete!)</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span><code>==</code> vs <code>.equals()</code> aur String immutability revise kiya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Top Java interview questions ke answers clear hain</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Apna career track (Spring Boot / Android / SDET) choose kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Next 90-day roadmap note kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>30-Day PyHero Java Course successfully complete kiya 🎉</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day29.html"><span class="dir">← PREV</span>Day 29: Git, GitHub aur Java Projects Portfolio</a>
+    <a class="disabled" href="day30.html"><span class="dir">NEXT →</span>Course complete 🎓</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d30-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

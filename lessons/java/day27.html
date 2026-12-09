@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 27 — Project: Library Management System | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day27.html">Day 27</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 27 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 27</div>
+    <h1>Project: Library Management System</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 45 min</span>
+      <span class="chip">🏆 Phase 6 — Projects &amp; Career</span>
+      <span class="chip">🎯 Book, Member, LibraryService, Streams Search, Issue/Return</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap Day 26 + Library System ke core entities</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Entities: <code>Book</code>, <code>Member</code>, <code>Library</code> design</td><td>Board diagram</td></tr>
+    <tr><td>25–45 min</td><td><code>Book</code> &amp; <code>Member</code> classes with borrow limit</td><td>Live coding</td></tr>
+    <tr><td>45–75 min</td><td><code>Library</code> class: Add, Issue, Return, Search (Streams API!)</td><td>Live coding</td></tr>
+    <tr><td>75–95 min</td><td>Testing edge cases (already issued, max limit, invalid ID)</td><td>Student practice</td></tr>
+    <tr><td>Last 10 min</td><td>Test + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Real-World Entities Ko Classes Mein Badalna 📚</h3>
+    <div class="speak">"Library mein 3 main cheezein hoti hain: <b>1) Book</b> (ID, title, author, available hai ya nahi), <b>2) Member</b> (memberId, name, kaunsi books li hain), aur <b>3) Library</b> (jo books aur members ko manage karti hai). Kal ke Banking project mein 2 classes thi; aaj <b>multi-entity relationships</b> dekhenge!"</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Business Rules — "Real Software Yahi Hai" 📋</h3>
+    <div class="speak">"Library ke rules code mein likhne honge:
+    <br>• Agar book pehle se issued hai, toh dobara issue nahi ho sakti.
+    <br>• Ek member ek baar mein maximum <b>3 books</b> hi le sakta hai.
+    <br>• Return karne par book wapas <code>isAvailable = true</code> ho jayegi aur member ki list se hat jayegi."</div>
+    <div class="tip">🍬 Day 21 ki Stream API yahan kaam aayegi! Title ya Author se book search karne ke liye <code>books.values().stream().filter(...)</code> use karenge.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>System Design</h3>
+    <ul>
+      <li><b>Book:</b> <code>id</code>, <code>title</code>, <code>author</code>, <code>boolean isAvailable</code></li>
+      <li><b>Member:</b> <code>memberId</code>, <code>name</code>, <code>List&lt;String&gt; borrowedBookIds</code> (max 3)</li>
+      <li><b>Library:</b> <code>Map&lt;String, Book&gt; books</code>, <code>Map&lt;String, Member&gt; members</code></li>
+      <li><b>Operations:</b> <code>addBook()</code>, <code>registerMember()</code>, <code>issueBook()</code>, <code>returnBook()</code>, <code>searchByTitle()</code></li>
+    </ul>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Book aur Member Models</h3>
+    <pre class="src">import java.util.*;
+
+class Book {
+    private String id, title, author;
+    private boolean available = true;
+
+    public Book(String id, String title, String author) {
+        this.id = id;
+        this.title = title;
+        this.author = author;
+    }
+
+    public String getId() { return id; }
+    public String getTitle() { return title; }
+    public String getAuthor() { return author; }
+    public boolean isAvailable() { return available; }
+    public void setAvailable(boolean available) { this.available = available; }
+
+    @Override
+    public String toString() {
+        return "[" + id + "] " + title + " by " + author + (available ? " (Available)" : " (Issued)");
+    }
+}
+
+class Member {
+    private String memberId, name;
+    private List&lt;String&gt; borrowedBooks = new ArrayList&lt;&gt;();
+    public static final int MAX_BOOKS = 3;
+
+    public Member(String memberId, String name) {
+        this.memberId = memberId;
+        this.name = name;
+    }
+
+    public String getMemberId() { return memberId; }
+    public String getName() { return name; }
+    public List&lt;String&gt; getBorrowedBooks() { return borrowedBooks; }
+    public boolean canBorrow() { return borrowedBooks.size() &lt; MAX_BOOKS; }
+}</pre>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: Library Service (Issue, Return &amp; Stream Search)</h3>
+    <pre class="src">public class LibraryApp {
+    private Map&lt;String, Book&gt; books = new HashMap&lt;&gt;();
+    private Map&lt;String, Member&gt; members = new HashMap&lt;&gt;();
+
+    public void addBook(Book b) { books.put(b.getId(), b); }
+    public void addMember(Member m) { members.put(m.getMemberId(), m); }
+
+    public void issueBook(String bookId, String memberId) {
+        Book b = books.get(bookId);
+        Member m = members.get(memberId);
+        if (b == null || m == null) {
+            System.out.println("❌ Invalid Book or Member ID");
+            return;
+        }
+        if (!b.isAvailable()) {
+            System.out.println("⚠️ Book '" + b.getTitle() + "' pehle se issued hai!");
+            return;
+        }
+        if (!m.canBorrow()) {
+            System.out.println("⚠️ " + m.getName() + " ne max limit (" + Member.MAX_BOOKS + ") poori kar li hai!");
+            return;
+        }
+        b.setAvailable(false);
+        m.getBorrowedBooks().add(bookId);
+        System.out.println("✅ Issued '" + b.getTitle() + "' to " + m.getName());
+    }
+
+    public void returnBook(String bookId, String memberId) {
+        Book b = books.get(bookId);
+        Member m = members.get(memberId);
+        if (b != null &amp;&amp; m != null &amp;&amp; m.getBorrowedBooks().remove(bookId)) {
+            b.setAvailable(true);
+            System.out.println("🔄 Returned '" + b.getTitle() + "' by " + m.getName());
+        } else {
+            System.out.println("❌ Return failed: record nahi mila.");
+        }
+    }
+
+    public void search(String keyword) {
+        System.out.println("🔍 Search results for '" + keyword + "':");
+        books.values().stream()
+            .filter(b -&gt; b.getTitle().toLowerCase().contains(keyword.toLowerCase()))
+            .forEach(System.out::println);
+    }
+
+    public static void main(String[] args) {
+        LibraryApp lib = new LibraryApp();
+        lib.addBook(new Book("B1", "Clean Code", "Robert Martin"));
+        lib.addBook(new Book("B2", "Effective Java", "Joshua Bloch"));
+        lib.addBook(new Book("B3", "Head First Java", "Kathy Sierra"));
+        lib.addMember(new Member("M1", "Neha"));
+
+        lib.issueBook("B2", "M1");
+        lib.issueBook("B2", "M1"); // Already issued test
+        lib.search("Java");
+        lib.returnBook("B2", "M1");
+    }
+}</pre>
+    <div class="out">✅ Issued 'Effective Java' to Neha
+⚠️ Book 'Effective Java' pehle se issued hai!
+🔍 Search results for 'Java':
+[B2] Effective Java by Joshua Bloch (Issued)
+[B3] Head First Java by Kathy Sierra (Available)
+🔄 Returned 'Effective Java' by Neha</div>
+    <p><code>toString()</code> override karne ki wajah se <code>forEach(System.out::println)</code> ne book details cleanly print kar di!</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> Agar ek hi book ki 5 physical copies library mein hon toh kaise handle karenge?<br>
+    <b style="color:var(--green)">A:</b> <code>boolean available</code> ki jagah <code>int totalCopies</code> aur <code>int availableCopies</code> rakh lo! Issue pe <code>availableCopies--</code> aur return pe <code>availableCopies++</code>.</p>
+
+    <p><b>Q:</b> Late return pe fine calculate karna ho toh?<br>
+    <b style="color:var(--green)">A:</b> <code>java.time.LocalDate</code> use karke issue date store karo, aur return karte waqt <code>ChronoUnit.DAYS.between(issueDate, LocalDate.now())</code> se extra days * ₹5 fine nikal lo.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min — Total 10 Marks)</h2>
+  <div class="card">
+    <ol>
+      <li><code>Book</code> class mein <code>toString()</code> override karne ka kya fayda hai? (2 marks)</li>
+      <li>Case-insensitive search karne ke liye humne <code>search()</code> mein kaunsa String method use kiya? (2 marks)</li>
+      <li><code>issueBook()</code> mein kaunsi 3 conditions check karni zaroori hain? (3 marks)</li>
+      <li><code>MAX_BOOKS</code> ko <code>public static final</code> kyun banaya gaya? (3 marks)</li>
+    </ol>
+    <details>
+      <summary style="cursor:pointer;color:var(--accent);font-weight:600;margin-top:8px">Answers Dekho</summary>
+      <p style="margin-top:8px"><b>1.</b> Object ko print karne par memory address ke bajaye readable details milti hain. <b>2.</b> <code>toLowerCase()</code>. <b>3.</b> Book &amp; Member valid hon, book available ho, aur member ne max limit cross na ki ho. <b>4.</b> Kyunki ye sabhi members ke liye ek shared constant rule hai.</p>
+    </details>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li><code>Book</code> mein <code>int availableCopies</code> add karo taaki ek book ki multiple copies manage ho sakein.</li>
+      <li><code>searchByAuthor(String author)</code> method add karo using Java Streams.</li>
+      <li><b>Bonus Challenge:</b> <code>LocalDate</code> use karke 14 days ke baad return karne par ₹10/day late fee calculate karne ka feature jodo.</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Multi-entity design (Book, Member, Library) samjha</span></label>
+    <label><input type="checkbox" data-id="c2"><span><code>toString()</code> override karke clean output print kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Issue aur Return ke saare edge cases handle kiye</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Java Streams se case-insensitive search implement kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Library Management System run aur test kiya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day26.html"><span class="dir">← PREV</span>Day 26: Project: Console Banking Application</a>
+    <a href="day28.html"><span class="dir">NEXT →</span>Day 28: DSA in Java — Arrays, Strings, Common Patterns</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d27-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 4 — Aggregate Functions — COUNT, SUM, AVG, MIN, MAX | PyHero SQL</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=sql">SQL Course</a>
+  <a class="link active" href="day4.html">Day 4</a>
+  <span class="spacer"></span>
+  <span class="pill">SQL • Day 4 of 20</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 4</div>
+    <h1>Aggregate Functions — COUNT, SUM, AVG, MIN, MAX 🧮</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15 min</span>
+      <span class="chip">🧑‍🎓 Beginner</span>
+      <span class="chip">🎯 Poore table ka summary ek single number mein nikalna</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: <code>ORDER BY</code>, <code>LIMIT</code>, <code>DISTINCT</code></td><td>Quick check</td></tr>
+    <tr><td>10–22 min</td><td>Aggregate kya hota hai? 5 Functions overview</td><td>Analogy + Board</td></tr>
+    <tr><td>22–38 min</td><td><code>COUNT(*)</code> vs <code>COUNT(col)</code> vs <code>COUNT(DISTINCT col)</code></td><td>Live coding (NULL trap!)</td></tr>
+    <tr><td>38–52 min</td><td><code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code> + <code>ROUND()</code></td><td>Live coding</td></tr>
+    <tr><td>52–65 min</td><td>Aggregates with <code>WHERE</code> + Common Error (Non-aggregated column)</td><td>Error demo</td></tr>
+    <tr><td>65–70 min</td><td>Student Test (5 min)</td><td>Written test</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Preview of <code>GROUP BY</code></td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Manager ko Report chahiye, List nahi 📋</h3>
+    <div class="speak">"Socho tum Swiggy mein Data Analyst ho. Manager aake poochta hai: 'Aaj total kitne orders aaye? Total revenue kitna hua? Average order value kya thi?' Agar tum 50,000 rows ki Excel bhej doge toh manager gussa ho jayega. Unhe 50,000 rows ko nichod ke <b>ek single summary number</b> chahiye. Yahi kaam <b>Aggregate Functions</b> karte hain."</div>
+    <p>👉 <b>Aggregate</b> ka matlab hai: bahut saari values ko mila kar <b>ek value</b> banana.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Paanch (5) Golden Functions ⭐</h3>
+    <ul>
+      <li><code>COUNT()</code> → Kitni rows / values hain? (Ginti)</li>
+      <li><code>SUM()</code> → Sabka jod kitna hai? (Total)</li>
+      <li><code>AVG()</code> → Average kitna hai? (Sum / Count)</li>
+      <li><code>MIN()</code> → Sabse chhoti value kaunsi hai?</li>
+      <li><code>MAX()</code> → Sabse badi value kaunsi hai?</li>
+    </ul>
+    <div class="tip">💡 <b>Excel connection:</b> Ye bilkul Excel ke <code>=COUNT()</code>, <code>=SUM()</code>, <code>=AVERAGE()</code>, <code>=MIN()</code>, <code>=MAX()</code> jaise hi hain — bas SQL mein <code>AVERAGE</code> nahi, <code>AVG</code> likhte hain!</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: COUNT(*) vs COUNT(column) — NULL ka Jadoo ⚠️</h3>
+    <div class="speak">"Ye interview ka sabse bada trap hai! Maan lo class mein 6 students hain, par Meera ne exam nahi diya toh uske <code>marks</code> NULL hain. Agar main poochu 'Class mein kitne students hain?' toh jawab 6 hai — ye <code>COUNT(*)</code> deta hai. Agar poochu 'Kitne logon ne exam diya?' toh jawab 5 hai — ye <code>COUNT(marks)</code> deta hai kyunki <b>aggregate functions NULL ko ignore karte hain</b>!"</div>
+    <p>👉 Aur agar poochu 'Kitni alag-alag cities se students hain?' → <code>COUNT(DISTINCT city)</code>!</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Aggregate + Normal Column Ek Saath Mat Likho! 🚫</h3>
+    <div class="speak">"Agar tum likhoge <code>SELECT name, MAX(marks) FROM students;</code> toh MySQL confuse ho jayega — <code>MAX(marks)</code> toh ek row hai (92), par <code>name</code> mein 6 log hain! Ek dabbe mein 6 naam kaise daalein? Isliye bina <code>GROUP BY</code> ke normal column aur aggregate ek saath nahi likh sakte."</div>
+    <div class="warn">⚠️ Strict SQL mode mein <code>Error 1140: In aggregated query without GROUP BY...</code> aata hai. Agar 92 wale student ka naam chahiye toh Day 3 ka <code>ORDER BY marks DESC LIMIT 1</code> ya Day 7 ki Subquery use karo!</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>NULL Behaviour Comparison Table</h3>
+    <table>
+      <tr><th>Function</th><th>NULL ko kya karta hai?</th><th>Non-numeric (Text/Date) pe chalta hai?</th></tr>
+      <tr><td><code>COUNT(*)</code></td><td>Count karta hai (poori row ginta hai)</td><td>Haan</td></tr>
+      <tr><td><code>COUNT(col)</code></td><td>Ignore karta hai</td><td>Haan</td></tr>
+      <tr><td><code>SUM(col)</code></td><td>Ignore karta hai</td><td>Nahi (sirf numbers)</td></tr>
+      <tr><td><code>AVG(col)</code></td><td>Ignore karta hai (denominator mein bhi nahi!)</td><td>Nahi (sirf numbers)</td></tr>
+      <tr><td><code>MIN(col)</code> / <code>MAX(col)</code></td><td>Ignore karta hai</td><td>Haan! (A-Z aur oldest/latest date)</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: COUNT(*) vs COUNT(marks) vs COUNT(DISTINCT city)</h3>
+    <pre class="src">SELECT
+  COUNT(*) AS total_students,
+  COUNT(marks) AS exam_given,
+  COUNT(DISTINCT city) AS unique_cities
+FROM students;</pre>
+    <div class="out">+----------------+------------+---------------+<br>| total_students | exam_given | unique_cities |<br>+----------------+------------+---------------+<br>|              6 |          5 |             4 |<br>+----------------+------------+---------------+</div>
+    <p><b>Dekho:</b> Ek hi query mein teeno counts aa gaye! <code>total_students = 6</code>, par <code>exam_given = 5</code> kyunki Meera ka marks NULL hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: SUM, AVG, MIN, MAX + ROUND()</h3>
+    <pre class="src">SELECT
+  SUM(marks) AS total_marks,
+  ROUND(AVG(marks), 2) AS avg_marks,
+  MIN(marks) AS lowest,
+  MAX(marks) AS highest
+FROM students;</pre>
+    <div class="out">+-------------+-----------+--------+---------+<br>| total_marks | avg_marks | lowest | highest |<br>+-------------+-----------+--------+---------+<br>|         400 |     80.00 |     64 |      92 |<br>+-------------+-----------+--------+---------+</div>
+    <p><b>Samjhao:</b> <code>400 / 5 = 80.00</code> (400 / 6 nahi hua, kyunki <code>AVG</code> ne Meera ke NULL ko ignore kiya!). Agar NULL ko 0 maanna ho toh <code>AVG(COALESCE(marks, 0))</code> use karte hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: Aggregates with WHERE (Filtered Summary)</h3>
+    <pre class="src">-- Sirf Delhi ke students ka summary
+SELECT
+  COUNT(*) AS delhi_students,
+  AVG(marks) AS delhi_avg,
+  MAX(marks) AS delhi_topper
+FROM students
+WHERE city = 'Delhi';</pre>
+    <div class="out">+----------------+-----------+--------------+<br>| delhi_students | delhi_avg | delhi_topper |<br>+----------------+-----------+--------------+<br>|              2 |   81.5000 |           88 |<br>+----------------+-----------+--------------+</div>
+    <p>Pehle <code>WHERE city = 'Delhi'</code> ne 2 rows filter ki (Aarav 88, Rohan 75), phir unhi 2 rows pe aggregate chala!</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 4: MIN / MAX on Text aur Dates</h3>
+    <pre class="src">SELECT
+  MIN(name) AS first_alphabetical,
+  MAX(name) AS last_alphabetical
+FROM students;</pre>
+    <div class="out">+--------------------+-------------------+<br>| first_alphabetical | last_alphabetical |<br>+--------------------+-------------------+<br>| Aarav              | Sneha             |<br>+--------------------+-------------------+</div>
+    <p><code>MIN</code> aur <code>MAX</code> text pe A-to-Z order mein aur dates pe oldest-to-newest order mein kaam karte hain.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> Kya <code>WHERE marks &gt; AVG(marks)</code> likh sakte hain?<br>
+    <b style="color:var(--green)">A:</b> Nahi! Kyunki <code>WHERE</code> row-by-row chalta hai aur tab tak poore table ka <code>AVG</code> calculate hi nahi hua hota. Iske liye Day 7 mein <b>Subquery</b> use karenge: <code>WHERE marks &gt; (SELECT AVG(marks) FROM students)</code>.</p>
+
+    <p><b>Q:</b> Agar table bilkul khali ho toh <code>COUNT(*)</code> aur <code>SUM(marks)</code> kya return karenge?<br>
+    <b style="color:var(--green)">A:</b> <code>COUNT(*)</code> return karega <code>0</code>, jabki <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code> return karenge <code>NULL</code>!</p>
+
+    <p><b>Q:</b> <code>COUNT(1)</code> aur <code>COUNT(*)</code> mein kya farak hai?<br>
+    <b style="color:var(--green)">A:</b> Modern SQL optimizers (MySQL, PostgreSQL) mein dono bilkul same speed aur same result dete hain — <code>COUNT(*)</code> standard aur zyada readable hai.</p>
+
+    <p><b>Q:</b> Kya ek hi query mein <code>SUM(marks) / COUNT(*)</code> likh sakte hain?<br>
+    <b style="color:var(--green)">A:</b> Haan! Agar NULL ko 0 treat karke average nikalna ho toh <code>SUM(marks) / COUNT(*)</code> likh sakte ho.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <div class="card">
+    <p><b>Total Marks: 10 (Har sawal 2.5 marks)</b></p>
+    <ol>
+      <li><code>COUNT(*)</code> aur <code>COUNT(marks)</code> mein kya difference hai?</li>
+      <li>Agar 4 rows mein marks hain <code>[10, 20, NULL, 30]</code>, toh <code>AVG(marks)</code> kya aayega?</li>
+      <li><code>students</code> table mein Pune ke kitne students hain — ek query likho.</li>
+      <li>Kya ye query sahi hai: <code>SELECT name, MIN(marks) FROM students;</code>? Kyu ya kyu nahi?</li>
+    </ol>
+    <div class="tip"><b>Answers (Teacher Check):</b><br>
+    1. <code>COUNT(*)</code> NULL rows bhi ginta hai; <code>COUNT(marks)</code> NULL skip karta hai.<br>
+    2. <code>(10 + 20 + 30) / 3 = 20</code> (NULL ignore hota hai).<br>
+    3. <code>SELECT COUNT(*) FROM students WHERE city = 'Pune';</code><br>
+    4. Galat — bina <code>GROUP BY</code> ke normal column aur aggregate saath nahi aa sakte.</div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li><code>books</code> table se total kitni books hain, unki total price, aur average price (2 decimal tak) nikalo.</li>
+      <li><code>books</code> table mein kitne unique authors hain (<code>COUNT(DISTINCT author)</code>)?</li>
+      <li>Sirf ₹250 se sasti books ka <code>COUNT</code> aur <code>AVG(price)</code> nikalo.</li>
+      <li><code>employees</code> table mein highest salary aur lowest salary ka difference (<code>MAX - MIN</code>) ek query mein dikhao.</li>
+      <li><b>Bonus:</b> Bina <code>AVG()</code> use kiye <code>SUM(marks) / COUNT(marks)</code> likh kar verify karo ki dono ka result exact same aata hai ya nahi.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference)</h3>
+    <pre class="src">-- 1. Books summary
+SELECT COUNT(*) AS total_books, SUM(price) AS total_value,
+       ROUND(AVG(price), 2) AS avg_price
+FROM books;
+
+-- 2. Unique authors count
+SELECT COUNT(DISTINCT author) AS unique_authors FROM books;
+
+-- 3. Cheap books summary
+SELECT COUNT(*) AS cheap_count, ROUND(AVG(price), 2) AS cheap_avg
+FROM books WHERE price &lt; 250;
+
+-- 4. Salary range
+SELECT MAX(salary) - MIN(salary) AS salary_gap FROM employees;
+
+-- 5. Bonus
+SELECT AVG(marks) AS using_avg,
+       SUM(marks) / COUNT(marks) AS manual_avg
+FROM students;</pre>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>5 Aggregate Functions (COUNT, SUM, AVG, MIN, MAX) chalaye</span></label>
+    <label><input type="checkbox" data-id="c2"><span>COUNT(*) aur COUNT(column) ka NULL difference test kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>COUNT(DISTINCT column) se unique count nikala</span></label>
+    <label><input type="checkbox" data-id="c4"><span>WHERE ke saath aggregate filter karke dekha</span></label>
+    <label><input type="checkbox" data-id="c5"><span>ROUND(AVG(...), 2) se clean decimal output banaya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day3.html"><span class="dir">← PREV</span>Day 3: ORDER BY, LIMIT, DISTINCT</a>
+    <a href="day5.html"><span class="dir">NEXT →</span>Day 5: GROUP BY aur HAVING</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-sql-d4-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 23 — Responsive Navigation — Hamburger Menu, Mobile First | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day23.html">Day 23</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 23 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 23</div>
+    <h1>Responsive Navigation — Hamburger Menu, Mobile First</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🧑‍🎓 Phase 5: Real-World Skills</span>
+      <span class="chip">🎯 Mobile-First + Hamburger + ARIA</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Mobile-First Approach kya hai? (<code>min-width</code> vs <code>max-width</code>)</td><td>Board + Analogy</td></tr>
+    <tr><td>10–25 min</td><td>Navbar HTML Structure (Semantic <code>&lt;nav&gt;</code> + Accessibility)</td><td>Live coding</td></tr>
+    <tr><td>25–45 min</td><td>Mobile Drawer &amp; Animated Hamburger Icon (CSS)</td><td>Live coding</td></tr>
+    <tr><td>45–65 min</td><td>JS Toggle + Outside Click + Escape Key Close</td><td>Live coding</td></tr>
+    <tr><td>65–80 min</td><td>Sticky Navbar &amp; Smooth Scroll Offset</td><td>Demo + Tips</td></tr>
+    <tr><td>80–85 min</td><td>Student Test</td><td>Quick Quiz</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Mobile-First — Chhote Ghar se Bada Ghar</h3>
+    <div class="speak">"70% se zyada log websites mobile par kholte hain. Agar aap pehle 1400px desktop navbar banakar phir usse mobile mein dabane ki koshish karoge, toh layout toot jaata hai. <b>Mobile-First</b> ka matlab hai: pehle chhoti screen (320px–480px) ke liye default CSS likho, aur phir <code>@media (min-width: 768px)</code> se tablet/desktop ke liye layout expand karo."</div>
+    <p><b>Rule of Thumb:</b></p>
+    <ul>
+      <li>Default CSS = Mobile layout (stacked ya hamburger drawer)</li>
+      <li><code>@media (min-width: 768px)</code> = Desktop layout (horizontal links, hamburger hidden)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Semantic Navbar &amp; Accessibility (ARIA)</h3>
+    <div class="speak">"Hamburger button ke liye kabhi <code>&lt;div&gt;</code> mat banao! Keyboard users aur screen readers ke liye asli <code>&lt;button&gt;</code> use karo, aur us par <code>aria-label</code> aur <code>aria-expanded</code> lagao."</div>
+    <ul>
+      <li><code>&lt;button class="menu-btn" aria-label="Toggle menu" aria-expanded="false"&gt;</code></li>
+      <li>Jab menu khule, JS se <code>aria-expanded="true"</code> update karo.</li>
+    </ul>
+    <div class="tip">💡 <b>Pro Tip:</b> Agar <code>&lt;button&gt;</code> use karoge toh browser free mein Tab focus aur Enter/Space key support de deta hai — <code>&lt;div&gt;</code> mein yeh sab missing hota hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Hamburger to Cross (X) Animation</h3>
+    <div class="speak">"Teen patli lines (<code>&lt;span class="bar"&gt;</code>) se hamburger banta hai. Jab menu open ho (<code>.open</code> class lage), toh upar wali line 45deg ghumegi, beech wali gayab hogi (<code>opacity: 0</code>), aur neeche wali -45deg ghumegi — aur ban gaya smooth X!"</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Complete UX — Sirf Toggle Nahi, Smart Close</h3>
+    <div class="speak">"Ek amateur menu sirf button click par khulta-band hota hai. Ek pro menu teen jagah band hota hai: 1) Kisi nav link par click karne par, 2) Menu ke bahar click karne par, aur 3) Keyboard par <code>Escape</code> key dabane par."</div>
+    <div class="warn">⚠️ <b>Common Mistake:</b> Sticky navbar (<code>position: sticky; top: 0</code>) lagane par jab user anchor link (<code>#about</code>) par click karta hai, toh section ka heading navbar ke peeche chhup jaata hai! Solution: CSS mein <code>html { scroll-padding-top: 72px; scroll-behavior: smooth; }</code> lagao.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>Mobile-First Breakpoints &amp; Navbar States</h3>
+    <pre class="src">/* 1. Base (Mobile: 0px - 767px) */
+.nav-links { display: none; flex-direction: column; }
+.nav-links.open { display: flex; }
+.hamburger { display: flex; }
+
+/* 2. Desktop (768px and up) */
+@media (min-width: 768px) {
+  .nav-links { display: flex; flex-direction: row; }
+  .hamburger { display: none; }
+}</pre>
+    <ul>
+      <li><b>Mobile-First:</b> <code>min-width</code> media queries</li>
+      <li><b>Desktop-First:</b> <code>max-width</code> media queries (avoid when starting fresh)</li>
+    </ul>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Complete Mobile-First Responsive Navbar</h3>
+    <pre class="src">&lt;style&gt;
+  .site-nav {
+    position: sticky; top: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 20px; background: #0f172a; color: white;
+  }
+  .menu-btn {
+    background: none; border: none; cursor: pointer;
+    display: flex; flex-direction: column; gap: 5px;
+  }
+  .bar { width: 24px; height: 3px; background: white; transition: 0.3s; }
+  .nav-links {
+    display: none; position: absolute; top: 56px; left: 0; right: 0;
+    background: #1e293b; flex-direction: column; padding: 16px; gap: 12px;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { color: white; text-decoration: none; }
+
+  @media (min-width: 768px) {
+    .menu-btn { display: none; }
+    .nav-links {
+      display: flex; position: static; flex-direction: row;
+      background: transparent; padding: 0; gap: 20px;
+    }
+  }
+&lt;/style&gt;
+
+&lt;header class="site-nav"&gt;
+  &lt;a href="#" style="color:white;font-weight:bold"&gt;Brand&lt;/a&gt;
+  &lt;button class="menu-btn" id="menu-btn" aria-label="Toggle menu" aria-expanded="false"&gt;
+    &lt;span class="bar"&gt;&lt;/span&gt;&lt;span class="bar"&gt;&lt;/span&gt;&lt;span class="bar"&gt;&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;nav class="nav-links" id="nav-links"&gt;
+    &lt;a href="#home"&gt;Home&lt;/a&gt;
+    &lt;a href="#projects"&gt;Projects&lt;/a&gt;
+    &lt;a href="#contact"&gt;Contact&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</pre>
+    <div class="out">Mobile width (&lt;768px) par hamburger icon dikhta hai aur links dropdown drawer mein khulte hain. Desktop (&gt;=768px) par links seedhe ek row mein aa jaate hain aur hamburger gayab ho jaata hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: Smart JS Toggle (Click + Link Close + Escape Key)</h3>
+    <pre class="src">&lt;script&gt;
+  const btn = document.querySelector("#menu-btn");
+  const links = document.querySelector("#nav-links");
+
+  function closeMenu() {
+    links.classList.remove("open");
+    btn.setAttribute("aria-expanded", "false");
+  }
+
+  btn.addEventListener("click", function() {
+    const isOpen = links.classList.toggle("open");
+    btn.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  // Link click par mobile menu band karo
+  links.querySelectorAll("a").forEach(function(link) {
+    link.addEventListener("click", closeMenu);
+  });
+
+  // Escape key par band karo
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") closeMenu();
+  });
+&lt;/script&gt;</pre>
+    <div class="out">Button click par menu toggle hota hai aur <code>aria-expanded</code> update hota hai; kisi link par click ya Escape dabane par menu cleanly band ho jaata hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: Hamburger to X Cross Animation CSS</h3>
+    <pre class="src">&lt;style&gt;
+  .menu-btn.active .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  .menu-btn.active .bar:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-btn.active .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+&lt;/style&gt;</pre>
+    <div class="out">Jab JS se <code>btn.classList.toggle("active")</code> chalta hai, toh 3 bars smoothly X icon mein badal jaate hain.</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> Mobile-first mein <code>min-width</code> kyu use karte hain, <code>max-width</code> kyu nahi?<br>
+    <b style="color:var(--green)">A:</b> <code>min-width</code> ka matlab hai "is width aur usse badi screens ke liye". Isse mobile devices ko kam CSS parse karni padti hai aur code clean hierarchy mein rehta hai (Mobile → Tablet → Desktop).</p>
+
+    <p><b>Q:</b> Jab main mobile menu khol ke window ko desktop size tak bada karta hoon toh kya problem aa sakti hai?<br>
+    <b style="color:var(--green)">A:</b> Agar aapne <code>@media (min-width: 768px)</code> mein <code>.nav-links { display: flex; }</code> likha hai toh desktop par woh sahi dikhega. Lekin best practice hai ki <code>resize</code> par ya CSS se <code>.open</code> state desktop layout ko break na kare.</p>
+
+    <p><b>Q:</b> Kya bina JS ke sirf CSS checkbox hack se hamburger menu bana sakte hain?<br>
+    <b style="color:var(--green)">A:</b> Haan ban sakta hai, lekin usme Escape key close, outside click close, aur proper <code>aria-expanded</code> accessibility nahi milti. Real projects mein JS toggle hi standard hai.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <div class="card">
+    <p><b>Total Marks: 5</b> (Har sahi jawab = 1 mark)</p>
+    <ol>
+      <li>Mobile-first CSS mein kaunsi media query condition use hoti hai? <br><i>(Ans: <code>min-width</code>)</i></li>
+      <li>Hamburger button ke liye <code>&lt;div&gt;</code> ki jagah kaunsa HTML tag use karna chahiye? <br><i>(Ans: <code>&lt;button&gt;</code>)</i></li>
+      <li>Screen reader ko batane ke liye ki menu khula hai ya band, kaunsa ARIA attribute use hota hai? <br><i>(Ans: <code>aria-expanded</code>)</i></li>
+      <li>Sticky navbar ke neeche anchor section heading chhupne se rokne ki CSS property kya hai? <br><i>(Ans: <code>scroll-padding-top</code>)</i></li>
+      <li>Hamburger ke beech wali line ko X banate waqt kaise hide karte hain? <br><i>(Ans: <code>opacity: 0</code>)</i></li>
+    </ol>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>Ek 4-section landing page banao jisme sticky mobile-first navbar ho (Brand logo + 4 links + CTA button).</li>
+      <li>Hamburger button par smooth X animation add karo aur Escape key + link click par menu close karo.</li>
+      <li><code>html { scroll-behavior: smooth; scroll-padding-top: 70px; }</code> lagakar test karo ki har section heading navbar ke neeche clean dikhe.</li>
+      <li><b>Bonus Challenge:</b> Mobile menu ko upar se drop karne ke bajaye right side se slide-in drawer banao (<code>transform: translateX(100%)</code> se <code>translateX(0)</code>) ek dark backdrop overlay ke sath!</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Mobile-first CSS (<code>min-width: 768px</code>) se navbar layout banaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Accessible <code>&lt;button&gt;</code> aur <code>aria-expanded</code> use kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Hamburger se X cross transition animation banayi</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Link click aur Escape key par menu auto-close kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>DevTools Mobile View (375px) aur Desktop (1280px) dono par test kiya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day22.html"><span class="dir">← PREV</span>Form Validation — UX aur Security Basics</a>
+    <a href="day24.html"><span class="dir">NEXT →</span>Working with Real APIs — Weather App Project</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d23-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

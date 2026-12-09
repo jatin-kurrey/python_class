@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 2 — HTML Tags, Attributes aur Document Structure | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day2.html">Day 2</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 2 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 2</div>
+    <h1>HTML Tags, Attributes aur Document Structure 🏗️</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Beginner</span>
+      <span class="chip">🎯 Boilerplate + Attributes + Text Formatting + Nesting</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Day 1 Recap + Homework Check</td><td>Quick Q&amp;A</td></tr>
+    <tr><td>10–25 min</td><td>HTML5 Boilerplate (<code>! + Tab</code>) — har line ka matlab</td><td>Board + VS Code</td></tr>
+    <tr><td>25–40 min</td><td>HTML Attributes (<code>lang</code>, <code>id</code>, <code>class</code>, <code>title</code>, <code>style</code>)</td><td>Analogy + Live Code</td></tr>
+    <tr><td>40–55 min</td><td>Text Formatting Tags (<code>strong</code>, <code>em</code>, <code>mark</code>, <code>del</code>, <code>sub</code>, <code>sup</code>)</td><td>Live Coding</td></tr>
+    <tr><td>55–70 min</td><td>Block vs Inline Elements + Proper Nesting + Comments</td><td>Board + Demo</td></tr>
+    <tr><td>70–85 min</td><td>Practice + 5-min Test</td><td>Student Exercise</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: HTML5 Boilerplate — Ghar ka Blueprint 📐</h3>
+    <div class="speak">"Har baar jab tum naya HTML page banaoge, toh kuch basic lines hamesha likhni padti hain — jaise kisi bhi letter mein upar 'To, Subject' likhte hain. VS Code mein sirf <code>!</code> (exclamation mark) likh ke <b>Enter / Tab</b> dabao — Emmet poora skeleton khud likh dega!"</div>
+    <p>Har line ka matlab samjhao:</p>
+    <ul>
+      <li><code>&lt;!DOCTYPE html&gt;</code> — Browser ko batata hai ki ye modern <b>HTML5</b> document hai.</li>
+      <li><code>&lt;html lang="en"&gt;</code> — Root tag; <code>lang="en"</code> screen readers aur Google search ko language batata hai.</li>
+      <li><code>&lt;meta charset="UTF-8"&gt;</code> — Isse Hindi, emojis, aur special symbols sahi dikhte hain (gibberish nahi banta).</li>
+      <li><code>&lt;meta name="viewport" ...&gt;</code> — Mobile phone pe website sahi zoom aur width mein khulne ke liye.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: HTML Attributes — Tag ki Extra Jaankari 🪪</h3>
+    <div class="speak">"Socho ek tag hai 'Car' (<code>&lt;car&gt;</code>). Par kaunsi car? Lal rang ki? Honda ki? Ye extra details hi <b>Attributes</b> hain! Attribute hamesha <b>opening tag ke andar</b> likha jaata hai, <code>name="value"</code> format mein."</div>
+    <p>Common attributes jo har jagah kaam aayenge:</p>
+    <ul>
+      <li><code>id="hero"</code> — Unique pehchan (jaise Aadhaar number — ek page pe ek hi baar).</li>
+      <li><code>class="btn"</code> — Group ka naam (ek hi class kai tags pe lag sakti hai, jaise school uniform).</li>
+      <li><code>title="Hover text"</code> — Mouse le jaane pe tooltip dikhata hai!</li>
+    </ul>
+    <div class="warn">⚠️ Attribute ki value hamesha <b>double quotes</b> <code>"..."</code> mein rakho, aur attribute ko kabhi closing tag mein mat likho.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Text Formatting Tags — Highlighter &amp; Pen 🖍️</h3>
+    <div class="speak">"Notebook mein hum important words ko bold karte hain, underline karte hain, ya highlighter se mark karte hain. HTML mein iske liye dedicated tags hain."</div>
+    <ul>
+      <li><code>&lt;strong&gt;</code> — Important bold text (aur <code>&lt;b&gt;</code> sirf visual bold).</li>
+      <li><code>&lt;em&gt;</code> — Emphasized italic text (aur <code>&lt;i&gt;</code> sirf visual italic).</li>
+      <li><code>&lt;mark&gt;</code> — Yellow highlight!</li>
+      <li><code>&lt;del&gt;</code> — Kati hui line (e.g., purana price <s>₹999</s>).</li>
+      <li><code>&lt;sub&gt;</code> &amp; <code>&lt;sup&gt;</code> — H<sub>2</sub>O aur x<sup>2</sup> likhne ke liye.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Block vs Inline Elements 📦</h3>
+    <div class="speak">"Class mein kuch bachche poori bench akela gher lete hain — wo <b>Block elements</b> hain (<code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;div&gt;</code>). Wo hamesha nayi line se shuru hote hain aur poori width lete hain. Kuch bachche ek hi bench pe adjust ho jaate hain — wo <b>Inline elements</b> hain (<code>&lt;strong&gt;</code>, <code>&lt;span&gt;</code>, <code>&lt;a&gt;</code>). Wo sirf utni hi jagah lete hain jitni zaroorat ho."</div>
+    <div class="tip">💡 <b>Nesting Rule (Matryoshka Dolls):</b> Jo tag pehle khulega, wo sabse baad mein band hoga. Jaise: <code>&lt;p&gt;&lt;strong&gt;Text&lt;/strong&gt;&lt;/p&gt;</code> ✔️, na ki <code>&lt;p&gt;&lt;strong&gt;Text&lt;/p&gt;&lt;/strong&gt;</code> ❌.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Tag + Attribute Anatomy</h3>
+    <pre class="src">&lt;p id="intro" title="Welcome message"&gt;Namaste Students!&lt;/p&gt;
+ ^     ^            ^
+ |     |            |
+Tag  Attribute    Value</pre>
+    <ol>
+      <li><b>HTML Comment:</b> <code>&lt;!-- Ye browser pe nahi dikhega --&gt;</code> (notes likhne ya code temporarily chhupane ke liye).</li>
+      <li><b>Block Elements:</b> Poori width lete hain, nayi line se start hote hain (<code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>, <code>&lt;div&gt;</code>).</li>
+      <li><b>Inline Elements:</b> Same line mein rehte hain (<code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;mark&gt;</code>, <code>&lt;span&gt;</code>).</li>
+    </ol>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Complete HTML5 Boilerplate</h3>
+    <pre class="src">&lt;!DOCTYPE html&gt;
+&lt;html lang="hi"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Day 2 — Structure&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Main heading --&gt;
+  &lt;h1 title="Course Title"&gt;PyHero Web Development&lt;/h1&gt;
+  &lt;p&gt;Aaj hum HTML5 ka standard structure seekh rahe hain.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+    <div class="out">PyHero Web Development   (Mouse hover karne par "Course Title" tooltip dikhega)
+Aaj hum HTML5 ka standard structure seekh rahe hain.</div>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: E-Commerce Product Offer (Formatting Tags)</h3>
+    <pre class="src">&lt;h2&gt;Wireless Headphones 🎧&lt;/h2&gt;
+&lt;p&gt;
+  Price: &lt;del&gt;₹2,999&lt;/del&gt; &lt;strong&gt;₹1,499&lt;/strong&gt;
+  &lt;mark&gt;50% OFF Today!&lt;/mark&gt;
+&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Limited stock available.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;Science Formula: H&lt;sub&gt;2&lt;/sub&gt;O aur Math: (a + b)&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt;</pre>
+    <div class="out">Wireless Headphones 🎧
+Price: [strikethrough: ₹2,999] ₹1,499 (bold) [yellow highlight: 50% OFF Today!]
+Limited stock available. (italic)
+Science Formula: H₂O aur Math: (a + b)²</div>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: Block (div) vs Inline (span)</h3>
+    <pre class="src">&lt;div style="background:lightblue;"&gt;Main ek Block (div) hoon — poori line meri!&lt;/div&gt;
+&lt;span style="background:lightgreen;"&gt;Main Inline (span) 1&lt;/span&gt;
+&lt;span style="background:yellow;"&gt;Main Inline (span) 2&lt;/span&gt;</pre>
+    <div class="out">[================ Main ek Block (div) hoon — poori line meri! ================]
+[Main Inline (span) 1] [Main Inline (span) 2]</div>
+    <p><code>&lt;div&gt;</code> aur <code>&lt;span&gt;</code> generic containers hain — CSS ke saath sabse zyada yahi use hote hain.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> <code>&lt;b&gt;</code> aur <code>&lt;strong&gt;</code> dono text ko bold karte hain, toh dono kyu hain?<br>
+    <b style="color:var(--green)">A:</b> <code>&lt;b&gt;</code> sirf dikhne mein bold karta hai. <code>&lt;strong&gt;</code> browser aur screen reader ko batata hai ki ye text <b>actually important</b> hai (accessibility + SEO ke liye <code>&lt;strong&gt;</code> better hai). Same farq <code>&lt;i&gt;</code> aur <code>&lt;em&gt;</code> mein hai.</p>
+
+    <p><b>Q:</b> Kya <code>&lt;meta charset="UTF-8"&gt;</code> hatane se page chalega?<br>
+    <b style="color:var(--green)">A:</b> English text chal jayega, lekin agar aap ₹ symbol, emoji, ya Hindi text likhoge toh browser pe ajeeb symbols (mojibake) dikh sakte hain. Isliye UTF-8 hamesha rakhna chahiye.</p>
+
+    <p><b>Q:</b> Ek element pe ek se zyada attributes laga sakte hain?<br>
+    <b style="color:var(--green)">A:</b> Haan! Space deke jitne chahe attributes likh sakte ho, jaise: <code>&lt;p id="p1" class="box" title="Info"&gt;</code>.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min — Total 10 Marks)</h2>
+  <div class="card">
+    <ol>
+      <li>VS Code mein HTML5 boilerplate lane ka shortcut kya hai? <b>(2 marks)</b></li>
+      <li>Attribute kahan likha jaata hai — opening tag mein ya closing tag mein? <b>(2 marks)</b></li>
+      <li><code>H2O</code> aur <code>10th</code> mein <code>2</code> aur <code>th</code> likhne ke liye kaunse tags use honge? <b>(2 marks)</b></li>
+      <li>HTML mein comment kaise likhte hain? <b>(2 marks)</b></li>
+      <li>Ek block element aur ek inline element ka naam batao. <b>(2 marks)</b></li>
+    </ol>
+    <div class="tip"><b>Answers:</b> 1) <code>!</code> + Tab/Enter · 2) Opening tag mein · 3) <code>&lt;sub&gt;</code> aur <code>&lt;sup&gt;</code> · 4) <code>&lt;!-- comment --&gt;</code> · 5) Block: <code>&lt;p&gt;</code>/<code>&lt;div&gt;</code>, Inline: <code>&lt;span&gt;</code>/<code>&lt;strong&gt;</code></div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li><code>day2-science.html</code> banao jisme 5 chemistry formulas (H<sub>2</sub>O, CO<sub>2</sub>, H<sub>2</sub>SO<sub>4</sub>) aur 3 math identities ((a+b)<sup>2</sup>, x<sup>3</sup>) likhe hon.</li>
+      <li>Ek <b>Sale Poster</b> HTML mein banao jisme kam se kam 3 products ke purane price <code>&lt;del&gt;</code> mein aur naye price <code>&lt;strong&gt;</code> + <code>&lt;mark&gt;</code> mein hon.</li>
+      <li>Apne har heading aur paragraph pe <code>title="..."</code> attribute add karo taaki mouse hover karne par extra info dikhe.</li>
+      <li><b>Bonus:</b> Proper nesting aur comments ke saath ek chhota "Book Index" page banao.</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>VS Code mein <code>! + Tab</code> se HTML5 boilerplate generate kiya</span></label>
+    <label><input type="checkbox" data-id="c2"><span><code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;head&gt;</code>, <code>meta</code> tags ka role samjha</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Attributes (<code>id</code>, <code>class</code>, <code>title</code>) opening tag mein use kiye</span></label>
+    <label><input type="checkbox" data-id="c4"><span><code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;mark&gt;</code>, <code>&lt;del&gt;</code>, <code>&lt;sub&gt;</code>, <code>&lt;sup&gt;</code> test kiye</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Block (<code>div</code>) aur Inline (<code>span</code>) ka farq practically dekha</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student test 10 mein se 7+ score kiya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day1.html"><span class="dir">← PREV</span>Day 1: Web Kaise Kaam Karta Hai + HTML Introduction</a>
+    <a href="day3.html"><span class="dir">NEXT →</span>Day 3: Lists, Links, Images aur Media</a>
+  </div>
+
+  <footer>🏗️ PyHero Web Dev • Day 2 of 30 • Kal Lists, Links aur Images se website ko interactive banayenge!</footer>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d2-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

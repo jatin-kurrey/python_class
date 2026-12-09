@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 83 — Sorting &amp; Binary Search — Implementation + When to Use | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day83.html">Day 83</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 83 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 83</div>
+    <h1>Sorting &amp; Binary Search — Implementation + When to Use</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20–30 min</span>
+      <span class="chip">⚡ Advanced (DSA Phase 2)</span>
+      <span class="chip">🎯 Merge Sort, Quick Sort, Timsort + Binary Search Templates</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Kyu sort karte hain? O(N²) vs O(N log N) ka asli farq</td><td>Discussion</td></tr>
+    <tr><td>10–30 min</td><td>Merge Sort — Divide &amp; Conquer (guaranteed O(N log N))</td><td>Board + Live coding</td></tr>
+    <tr><td>30–45 min</td><td>Quick Sort + Python ka built-in <code>Timsort</code> (<code>sort</code>/<code>sorted</code>)</td><td>Live coding</td></tr>
+    <tr><td>45–65 min</td><td>Binary Search — Standard + Lower Bound (First Occurrence)</td><td>Board + Live coding</td></tr>
+    <tr><td>65–75 min</td><td>"Binary Search on Answer" pattern — kab use karein?</td><td>Analogy + Discussion</td></tr>
+    <tr><td>75–85 min</td><td>Student Test (5 min) + Quick doubts</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Kal ke Dynamic Programming ka teaser</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: O(N²) vs O(N log N) — 1 Lakh Items Pe Race 🏎️</h3>
+    <div class="speak">"Socho tumhare paas 1,00,000 students ke marks hain. Bubble Sort (O(N²)) karega 10,000,000,000 (10 Arab!) operations — laptop garam ho jayega aur 10 second lagenge. Merge Sort (O(N log N)) karega sirf ~17,00,000 operations — 0.05 second mein kaam khatam! Isliye Divide &amp; Conquer interviews aur real systems ki jaan hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Merge Sort — Taash Ki Gaddi Baantna 🃏</h3>
+    <div class="speak">"Merge Sort teen steps ka jaadu hai:
+    <br>1. Array ko beech se <b>aadha-aadha baanto</b> jab tak 1-1 element na bache (1 element toh already sorted hota hai!).
+    <br>2. Do sorted halves ko <b>merge</b> karo — bilkul Day 80 mein do sorted linked lists jodne jaisa!
+    <br>Iska worst case bhi hamesha O(N log N) rehta hai — koi dhokha nahi. Bas extra O(N) memory lagti hai."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Quick Sort &amp; Python's Timsort 🐍</h3>
+    <div class="speak">"Quick Sort mein ek <b>Pivot</b> chunte hain: usse chhote left mein, bade right mein. Average O(N log N) aur in-place (kam memory), par agar pivot hamesha sabse chhota/bada nikle toh worst case O(N²).
+    <br>Aur Python ke built-in <code>list.sort()</code> aur <code>sorted()</code> kya use karte hain? <b>Timsort</b> — Merge Sort + Insertion Sort ka hybrid! Real projects mein hamesha Python ka built-in sort hi use karna hai, interview mein concept samjhane ke liye Merge/Quick likhte hain."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Binary Search — Dictionary Kholne Ka Tareeka 📖</h3>
+    <div class="speak">"Agar tumhe 1000-page ki dictionary mein 'Python' dhoondhna hai, toh page 1 se shuru karte ho kya? Nahi! Beech mein kholte ho — 'M' aaya, matlab 'P' right mein hoga — left ke 500 pages ek jhatke mein gayab! Har step pe search space aadha hota hai, toh 10 lakh elements mein bhi sirf <b>20 comparisons</b> lagte hain!"</div>
+    <div class="warn">⚠️ <b>Common Mistake:</b> Binary Search ke liye data ka <b>sorted (ya monotonic)</b> hona zaroori hai! Unsorted array pe Binary Search galat answer dega. Saath hi <code>while left &lt;= right</code> aur <code>mid = left + (right - left) // 2</code> dhyan se likho.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+
+  <div class="card">
+    <h3>A. Sorting Algorithms Comparison</h3>
+    <table>
+      <tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th><th>Stable?</th></tr>
+      <tr><td>Merge Sort</td><td>O(N log N)</td><td>O(N log N)</td><td>O(N log N)</td><td>O(N)</td><td>Yes</td></tr>
+      <tr><td>Quick Sort</td><td>O(N log N)</td><td>O(N log N)</td><td>O(N²)</td><td>O(log N)</td><td>No</td></tr>
+      <tr><td>Timsort (Python)</td><td>O(N)</td><td>O(N log N)</td><td>O(N log N)</td><td>O(N)</td><td>Yes</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>B. Binary Search Kab Use Karein?</h3>
+    <ul>
+      <li><b>Direct:</b> Sorted array mein target dhoondhna, ya first/last occurrence nikalna.</li>
+      <li><b>Rotated Sorted Array:</b> Jaise <code>[4, 5, 6, 7, 0, 1, 2]</code> — ek half hamesha sorted hota hai!</li>
+      <li><b>Binary Search on Answer:</b> Jab answer ek range <code>[low, high]</code> mein ho aur "kya X possible hai?" monotonic ho (jaise Koko Eating Bananas, Ship Packages).</li>
+    </ul>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Merge Sort Implementation</h3>
+    <pre class="src">def merge(left, right):
+    res = []
+    i = j = 0
+    while i &lt; len(left) and j &lt; len(right):
+        if left[i] &lt;= right[j]:
+            res.append(left[i])
+            i += 1
+        else:
+            res.append(right[j])
+            j += 1
+    res.extend(left[i:])
+    res.extend(right[j:])
+    return res
+
+def merge_sort(arr):
+    if len(arr) &lt;= 1:
+        return arr
+    mid = len(arr) // 2
+    left = merge_sort(arr[:mid])
+    right = merge_sort(arr[mid:])
+    return merge(left, right)
+
+nums = [38, 27, 43, 3, 9, 82, 10]
+print("Original:", nums)
+print("Sorted  :", merge_sort(nums))</pre>
+    <div class="out">Original: [38, 27, 43, 3, 9, 82, 10]
+Sorted  : [3, 9, 10, 27, 38, 43, 82]</div>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: Quick Sort (Clean Pythonic Version)</h3>
+    <pre class="src">def quick_sort(arr):
+    if len(arr) &lt;= 1:
+        return arr
+    pivot = arr[len(arr) // 2]
+    less = [x for x in arr if x &lt; pivot]
+    equal = [x for x in arr if x == pivot]
+    greater = [x for x in arr if x &gt; pivot]
+    return quick_sort(less) + equal + quick_sort(greater)
+
+print("Quick Sort:", quick_sort([10, 7, 8, 9, 1, 5]))</pre>
+    <div class="out">Quick Sort: [1, 5, 7, 8, 9, 10]</div>
+    <p>Middle element ko pivot lene se already-sorted arrays pe O(N²) worst-case se kaafi had tak bacha ja sakta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: Binary Search — Standard &amp; First Occurrence</h3>
+    <pre class="src">def binary_search(arr, target):
+    left, right = 0, len(arr) - 1
+    while left &lt;= right:
+        mid = left + (right - left) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] &lt; target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return -1
+
+def first_occurrence(arr, target):
+    left, right = 0, len(arr) - 1
+    ans = -1
+    while left &lt;= right:
+        mid = left + (right - left) // 2
+        if arr[mid] == target:
+            ans = mid          # answer save karo, par aur left mein check karo!
+            right = mid - 1
+        elif arr[mid] &lt; target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return ans
+
+data = [1, 2, 2, 2, 5, 8, 10]
+print("Any index of 2  :", binary_search(data, 2))
+print("First index of 2:", first_occurrence(data, 2))
+print("Search 7        :", binary_search(data, 7))</pre>
+    <div class="out">Any index of 2  : 3
+First index of 2: 1
+Search 7        : -1</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> "Stable" sorting ka kya matlab hota hai?<br>
+    <b style="color:var(--green)">A:</b> Agar do items ki value barabar ho (jaise do students ke 90 marks), toh stable sort unka original order maintain rakhta hai. Merge Sort aur Timsort stable hain; standard Quick Sort nahi.</p>
+
+    <p><b>Q:</b> Python mein <code>bisect</code> module kya karta hai?<br>
+    <b style="color:var(--green)">A:</b> Python ke standard library mein <code>bisect.bisect_left</code> aur <code>bisect_right</code> built-in Binary Search functions hain! CP aur interviews mein time bachane ke liye bahut useful hain.</p>
+
+    <p><b>Q:</b> Agar array sorted nahi hai, toh kya pehle sort karke Binary Search karna chahiye?<br>
+    <b style="color:var(--green)">A:</b> Agar sirf 1 baar search karna hai, toh seedha Linear Search O(N) karo (sort karne mein O(N log N) lag jayega!). Agar hazaaron queries aani hain, toh ek baar sort O(N log N) karo aur har query O(log N) mein answer karo.</p>
+
+    <p><b>Q:</b> <code>(left + right) // 2</code> aur <code>left + (right - left) // 2</code> mein kya farq hai?<br>
+    <b style="color:var(--green)">A:</b> Python mein integers overflow nahi hote, par C++/Java mein <code>left + right</code> overflow ho sakta hai. Good habit ke liye <code>left + (right - left) // 2</code> likhna best practice hai.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min — 8 Marks)</h2>
+  <div class="card">
+    <ol>
+      <li>Merge Sort ki worst-case Time aur Space complexity kya hai? (2 marks)</li>
+      <li>10 lakh (10⁶) sorted numbers mein Binary Search maximum kitne steps lega? (1 mark)</li>
+      <li>Python ka built-in <code>sorted()</code> kaunsa algorithm use karta hai? (1 mark)</li>
+      <li><code>first_occurrence</code> ko modify karke <code>last_occurrence</code> mein kaunsi ek line badlegi? (4 marks)</li>
+    </ol>
+    <details>
+      <summary><b>Answers (Teacher / Self-Check)</b></summary>
+      <p>1. Time: O(N log N), Space: O(N).<br>
+      2. Lagbhag 20 steps (kyunki 2²⁰ ≈ 10⁶).<br>
+      3. Timsort.<br>
+      4. Jab <code>arr[mid] == target</code> mile, toh <code>ans = mid</code> ke baad <code>left = mid + 1</code> karo (right mein aur aage dhoondhne ke liye).</p>
+    </details>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+  <div class="card">
+    <ol>
+      <li><code>last_occurrence(arr, target)</code> likho aur <code>count_occurrences(arr, target)</code> nikalo O(log N) mein (<code>last - first + 1</code>).</li>
+      <li><code>search_insert_position(arr, target)</code> likho — agar target mile toh index, nahi toh wo index jahan insert karne pe array sorted rahe.</li>
+      <li>Custom sorting in Python: <code>students = [("Aman", 85), ("Riya", 92), ("Kabir", 85)]</code> ko marks descending aur tie hone par naam ascending mein sort karo using <code>key=lambda</code>.</li>
+      <li><b>Bonus:</b> <code>search_rotated(arr, target)</code> likho — rotated sorted array <code>[4, 5, 6, 7, 0, 1, 2]</code> mein O(log N) mein target dhoondho!</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Merge Sort ka divide-and-conquer code khud likha</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Quick Sort aur Python Timsort ka farq samjha</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Standard Binary Search bina bug ke implement kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>First/Last occurrence variation solve kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Student Test aur Homework attempt kiya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day82.html"><span class="dir">← PREV</span>Day 82: Graphs — BFS, DFS, Adjacency Lists</a>
+    <a href="day84.html"><span class="dir">NEXT →</span>Day 84: Dynamic Programming Introduction — Memoization, Fibonacci to Coins</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d83-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

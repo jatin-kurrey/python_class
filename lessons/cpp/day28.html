@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 28 — Competitive Programming Introduction — Fast I/O, Templates | PyHero C++</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=cpp">C++ Course</a>
+  <a class="link active" href="day28.html">Day 28</a>
+  <span class="spacer"></span>
+  <span class="pill">C++ • Day 28 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 28 — PHASE 6: PROJECTS &amp; COMPETITIVE PROGRAMMING</div>
+    <h1>Competitive Programming Introduction — Fast I/O, Templates</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">⚡ Competitive Programming</span>
+      <span class="chip">🎯 Fast I/O + CP Template + Constraints &amp; Overflow</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Competitive Programming (CP) kya hai? Codeforces/CodeChef/LeetCode</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Fast I/O: <code>ios::sync_with_stdio(false)</code> + <code>'\n'</code> vs <code>endl</code></td><td>Board + Demo</td></tr>
+    <tr><td>25–45 min</td><td>Apna CP Template banana: macros, <code>long long</code>, <code>bits/stdc++.h</code></td><td>Live coding</td></tr>
+    <tr><td>45–60 min</td><td>Constraints padhna: 1 Second Rule (10⁸ operations) &amp; Overflow</td><td>Board + Examples</td></tr>
+    <tr><td>60–75 min</td><td>Multiple Test Cases (<code>while(t--)</code>) + Sample CP Problem solve</td><td>Live coding</td></tr>
+    <tr><td>75–85 min</td><td>Student Test (5 min) + Doubts</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Kal ke 10-Problem Practice Contest ki taiyari</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: C++ CP Ka King Kyun Hai? 👑</h3>
+    <div class="speak">"Duniya ke 90% top Competitive Programmers C++ use karte hain — kyun? Kyunki C++ <b>rocket ki speed</b> se chalta hai aur STL (<code>vector</code>, <code>map</code>, <code>sort</code>) ke paas har tool ready hai. Par contest mein sirf sahi logic kaafi nahi — tumhara code <b>1 second</b> ke andar run hona chahiye, warna milta hai darawna <b>TLE (Time Limit Exceeded)</b>!"</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Fast I/O — Chalti Gaadi Ka Brake Hatana 🚀</h3>
+    <div class="speak">"By default C++ apne <code>cin/cout</code> ko C ke <code>scanf/printf</code> ke saath sync rakhta hai — taaki dono mix karein toh gadbad na ho. Is chakkar mein <code>cin/cout</code> slow ho jaate hain! Jab humein 1 lakh numbers read karne hon, toh hum yeh sync tod dete hain:
+    <br><code>ios::sync_with_stdio(false); cin.tie(nullptr);</code>
+    <br>Aur ek aur bada villain: <code>endl</code>! Har baar <code>endl</code> buffer flush karta hai (disk/screen ko force karta hai). Contest mein hamesha <code>'\n'</code> use karo!"</div>
+    <div class="warn">⚠️ <b>Common Mistake:</b> Agar tumne <code>sync_with_stdio(false)</code> likh diya, toh uske baad kabhi <code>scanf/printf</code> ko <code>cin/cout</code> ke saath mix mat karna — output ulta-pulta ho jayega!</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: 10⁸ Operations Rule &amp; Integer Overflow 💣</h3>
+    <div class="speak">"Contest mein problem ke neeche likha hota hai: <code>N ≤ 10^5</code>, Time Limit: 1 sec. C++ 1 second mein lagbhag <b>10⁸ (10 crore)</b> simple operations kar sakta hai.
+    <br>• Agar <code>N = 10^5</code> hai aur tumne O(N²) nested loop lagaya = <code>10^10</code> operations → <b>Guaranteed TLE!</b> Tumhe O(N) ya O(N log N) sochna padega.
+    <br>• Doosra villain: <code>int</code> ki max limit ~2 × 10⁹ hoti hai. Do <code>10^5</code> numbers ko multiply kiya toh <code>10^10</code> — <code>int</code> overflow hoke negative number ban jayega! Isliye CP mein <code>long long</code> (<code>ll</code>) dost bana lo."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: CP Template — Har Match Ki Taiyari 🧰</h3>
+    <div class="speak">"Har contest mein baar-baar <code>#include &lt;iostream&gt;</code>, <code>#include &lt;vector&gt;</code>, <code>#include &lt;algorithm&gt;</code> likhne mein time waste nahi karte. Hum apna ek clean <b>CP Template</b> ready rakhte hain — copy-paste karo aur seedha <code>solve()</code> function mein logic likho!"</div>
+    <div class="tip">💡 <b>Note on <code>&lt;bits/stdc++.h&gt;</code>:</b> GCC (Codeforces/CodeChef/LeetCode) mein yeh ek header saari STL libraries le aata hai. Par Mac ke Clang/MSVC pe kabhi-kabhi yeh nahi milta, toh standard headers (<code>iostream, vector, algorithm, string, map</code>) rakhna sabse safe hai.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+
+  <div class="card">
+    <h3>A. Constraints → Allowed Time Complexity Cheat Sheet</h3>
+    <table>
+      <tr><th>Input Size (N)</th><th>Max Allowed Complexity</th><th>Typical Approach</th></tr>
+      <tr><td>N ≤ 20</td><td>O(2ⁿ) ya O(N!)</td><td>Recursion / Backtracking</td></tr>
+      <tr><td>N ≤ 1,000</td><td>O(N²)</td><td>Nested loops</td></tr>
+      <tr><td>N ≤ 10⁵</td><td>O(N log N) ya O(N)</td><td>Sorting, Binary Search, Hashing, Two Pointers</td></tr>
+      <tr><td>N ≤ 10⁹</td><td>O(√N) ya O(log N) ya O(1)</td><td>Math formula, Binary Search</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>B. Contest Verdicts (Matlab Kya Hai?)</h3>
+    <ul>
+      <li><b>AC (Accepted):</b> Sab test cases pass! 🎉</li>
+      <li><b>WA (Wrong Answer):</b> Logic ya edge case galat (overflow check karo!).</li>
+      <li><b>TLE (Time Limit Exceeded):</b> Algorithm slow hai ya <code>endl</code>/slow I/O use kiya.</li>
+      <li><b>RE (Runtime Error):</b> Array out-of-bounds, divide by zero, ya null pointer.</li>
+    </ul>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Standard Clean CP Template</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+using ll = long long;
+
+void solve() {
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;ll&gt; a(n);
+    ll sum = 0;
+    for (int i = 0; i &lt; n; i++) {
+        cin &gt;&gt; a[i];
+        sum += a[i];
+    }
+    cout &lt;&lt; sum &lt;&lt; '\n';
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int t = 1;
+    cin &gt;&gt; t;
+    while (t--) {
+        solve();
+    }
+    return 0;
+}</pre>
+    <div class="out">// Input:
+2
+3
+1000000000 1000000000 1000000000
+2
+5 10
+
+// Output:
+3000000000
+15</div>
+    <p>Dekho! Agar <code>int sum</code> hota toh <code>3000000000</code> overflow hoke negative number print karta. <code>ll</code> ne bacha liya!</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: Integer Overflow Trap &amp; Safe Multiplication</h3>
+    <pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a = 100000;
+    int b = 100000;
+
+    int wrong_prod = a * b;              // Overflow!
+    long long still_wrong = a * b;       // Pehle int * int hota hai, phir assign!
+    long long right_prod = 1LL * a * b;  // 1LL se promotion!
+
+    cout &lt;&lt; "Wrong       : " &lt;&lt; wrong_prod &lt;&lt; '\n';
+    cout &lt;&lt; "Still Wrong : " &lt;&lt; still_wrong &lt;&lt; '\n';
+    cout &lt;&lt; "Right (1LL) : " &lt;&lt; right_prod &lt;&lt; '\n';
+    return 0;
+}</pre>
+    <div class="out">Wrong       : 1410065408
+Still Wrong : 1410065408
+Right (1LL) : 10000000000</div>
+    <p>Yeh <code>still_wrong</code> wala bug 90% beginners ke WA ka karan banta hai — <code>1LL * a * b</code> hamesha yaad rakho!</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: Prefix Sum — O(N²) Se O(N + Q) Tak</h3>
+    <pre class="src">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    vector&lt;int&gt; arr = {2, 4, 6, 8, 10};
+    int n = arr.size();
+    vector&lt;long long&gt; pref(n + 1, 0);
+    for (int i = 0; i &lt; n; i++) {
+        pref[i + 1] = pref[i] + arr[i];
+    }
+
+    // Query: sum from index l to r (0-based, inclusive) in O(1)!
+    int l = 1, r = 3; // 4 + 6 + 8
+    cout &lt;&lt; "Sum [1..3] = " &lt;&lt; pref[r + 1] - pref[l] &lt;&lt; '\n';
+    return 0;
+}</pre>
+    <div class="out">Sum [1..3] = 18</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> <code>cin.tie(nullptr)</code> kya karta hai?<br>
+    <b style="color:var(--green)">A:</b> Normally har <code>cin</code> se pehle <code>cout</code> automatically flush hota hai (taaki interactive prompt pehle dikhe). <code>cin.tie(nullptr)</code> is tie ko tod deta hai, jisse I/O bahut fast ho jaata hai.</p>
+
+    <p><b>Q:</b> Interactive problems mein bhi <code>'\n'</code> use karein kya?<br>
+    <b style="color:var(--green)">A:</b> Nahi! Interactive problems mein judge ko turant output chahiye hota hai, toh wahan <code>endl</code> (ya <code>cout.flush()</code>) zaroori hota hai. Normal problems mein <code>'\n'</code>.</p>
+
+    <p><b>Q:</b> <code>#define int long long</code> use karna sahi hai kya?<br>
+    <b style="color:var(--green)">A:</b> Contest mein quick fix ke liye log karte hain (with <code>signed main()</code>), par clean habit hai jahan zaroorat ho wahan <code>using ll = long long;</code> likhna taaki memory waste na ho.</p>
+
+    <p><b>Q:</b> Modulo <code>1000000007</code> (10⁹ + 7) kyun diya hota hai?<br>
+    <b style="color:var(--green)">A:</b> Jab answer <code>long long</code> mein bhi fit na ho, toh problem bolti hai answer <code>% 1000000007</code> print karo. Yeh ek bada prime number hai aur do aise numbers ka product <code>long long</code> mein fit ho jaata hai.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min — 8 Marks)</h2>
+  <div class="card">
+    <ol>
+      <li>Fast I/O enable karne wali do lines likho. (2 marks)</li>
+      <li>Contest mein <code>endl</code> ki jagah <code>'\n'</code> kyun use karte hain? (2 marks)</li>
+      <li>Agar <code>N = 2 × 10⁵</code> hai aur 1 second time limit hai, toh kya O(N²) solution pass hoga? Kyun? (2 marks)</li>
+      <li><code>int x = 100000; long long y = x * x;</code> mein kya bug hai aur kaise fix karoge? (2 marks)</li>
+    </ol>
+    <details>
+      <summary><b>Answers (Teacher / Self-Check)</b></summary>
+      <p>1. <code>ios::sync_with_stdio(false); cin.tie(nullptr);</code><br>
+      2. Kyunki <code>endl</code> har baar output buffer flush karta hai jo bahut slow hai.<br>
+      3. Nahi (TLE aayega), kyunki (2 × 10⁵)² = 4 × 10¹⁰ operations &gt; 10⁸ (1 sec limit).<br>
+      4. <code>x * x</code> pehle <code>int</code> mein calculate hoke overflow ho jayega. Fix: <code>1LL * x * x</code>.</p>
+    </details>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+  <div class="card">
+    <ol>
+      <li>Apne editor (VS Code / CLion) mein apna personal CP template save karo aur snippet banao.</li>
+      <li><b>Range Sum Queries:</b> N elements ka array aur Q queries <code>(l, r)</code> input lo using Fast I/O aur Prefix Sum se O(1) per query mein answer print karo.</li>
+      <li><b>Missing Number:</b> 1 se N tak ke numbers mein se ek missing hai (<code>N ≤ 10⁵</code>). <code>long long</code> sum formula <code>N*(N+1)/2</code> se O(N) time, O(1) space mein nikalo.</li>
+      <li><b>Bonus:</b> Codeforces ya LeetCode pe ek "800-rated" / Easy problem apne naye CP template se submit karke <b>AC</b> lao!</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Fast I/O (<code>sync_with_stdio</code> + <code>cin.tie</code> + <code>'\n'</code>) samjha</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Apna reusable C++ CP template likh ke compile kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>10⁸ operations rule aur constraints reading seekhi</span></label>
+    <label><input type="checkbox" data-id="c4"><span><code>1LL * a * b</code> overflow trap test kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Student Test aur Prefix Sum homework solve kiya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day27.html"><span class="dir">← PREV</span>Day 27: Project: Bank Account Manager (File Storage)</a>
+    <a href="day29.html"><span class="dir">NEXT →</span>Day 29: Practice Contest — 10 Problems (Arrays, Strings, Math)</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-cpp-d28-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

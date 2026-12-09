@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 13 — Abstraction — Abstract Classes aur Interfaces | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day13.html">Day 13</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 13 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 13</div>
+    <h1>Abstraction — Abstract Classes aur Interfaces</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🚀 Phase 3 — OOP Deep Dive</span>
+      <span class="chip">🎯 abstract keyword, interface, implements, multiple interfaces</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap Day 12 + "Car chalate waqt engine dekhna zaroori hai?"</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Abstraction kya hai — What vs How</td><td>Analogy + Board</td></tr>
+    <tr><td>25–45 min</td><td>Abstract Class &amp; Abstract Methods (0–100% abstraction)</td><td>Live coding</td></tr>
+    <tr><td>45–65 min</td><td>Interface &amp; <code>implements</code> + Multiple Interfaces</td><td>Live coding</td></tr>
+    <tr><td>65–75 min</td><td>Java 8+ <code>default</code> aur <code>static</code> methods in interface</td><td>Demo</td></tr>
+    <tr><td>75–85 min</td><td>Abstract Class vs Interface comparison + Test</td><td>Board + Test</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Car Steering Analogy — "Sirf Zaroori Cheez Dikhao" 🚗</h3>
+    <div class="speak">"Jab tum car chalate ho, toh tumhe steering, brake, accelerator dikhta hai. Kya tumhe pata hai andar piston kaise ghoom raha hai ya fuel kaise inject ho raha hai? Nahi! Complex details chhupa kar sirf zaroori controls dikhane ko <b>Abstraction</b> kehte hain — <i>'Kya karna hai'</i> dikhao, <i>'Kaise karna hai'</i> chhupao."</div>
+    <p>Java mein Abstraction achieve karne ke 2 tarike hain: <b>Abstract Class</b> aur <b>Interface</b>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Abstract Class — "Adhoora Blueprint" 📐</h3>
+    <div class="speak">"Socho ek <code>Shape</code> class hai. Kya tum kisi generic Shape ka <code>area()</code> calculate kar sakte ho? Nahi, jab tak pata na ho ki wo Circle hai ya Square! Toh hum <code>abstract void area();</code> likhte hain — bina body ke. Jis class mein ek bhi abstract method ho, us class ko <code>abstract</code> banana padta hai, aur uska direct <code>new Shape()</code> object nahi ban sakta."</div>
+    <div class="warn">⚠️ Abstract class ka direct object nahi ban sakta (<code>new Shape()</code> error dega), par uska reference (<code>Shape s = new Circle();</code>) aur constructor dono ho sakte hain!</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Interface — "100% Contract / Agreement" 📜</h3>
+    <div class="speak">"Interface ek pakka contract hai. Jaise USB port — koi bhi company mouse banaye ya pendrive, agar USB rules follow karegi toh har laptop mein chalegi. Interface mein methods sirf rules hote hain (by default <code>public abstract</code>), aur variables constants hote hain (<code>public static final</code>). Class interface ko <code>implements</code> karti hai."</div>
+    <div class="tip">🍬 Yaad hai Day 11 mein classes mein multiple inheritance mana tha? Interfaces mein tum <code>class SmartPhone implements Camera, MusicPlayer, GPS</code> likh sakte ho — yahan koi ambiguity nahi kyunki body child khud likhta hai!</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Abstract Class vs Interface Kab Use Karein? 🤔</h3>
+    <div class="speak">"Simple rule: Agar classes ke beech <b>IS-A</b> relation hai aur kuch common code/fields share karne hain (jaise <code>Employee</code> → <code>Developer</code>), toh <b>Abstract Class</b> lo. Agar unrelated classes ko ek <b>capability (CAN-DO)</b> deni hai (jaise <code>Bird</code> aur <code>Airplane</code> dono <code>Flyable</code> hain), toh <b>Interface</b> lo!"</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>Abstract Class vs Interface</h3>
+    <table>
+      <tr><th>Point</th><th>Abstract Class</th><th>Interface</th></tr>
+      <tr><td>Keyword</td><td><code>abstract class</code> + <code>extends</code></td><td><code>interface</code> + <code>implements</code></td></tr>
+      <tr><td>Methods</td><td>Abstract + Normal (concrete) dono</td><td>Abstract (+ Java 8 <code>default</code>/<code>static</code>)</td></tr>
+      <tr><td>Variables</td><td>Normal, static, final — sab allowed</td><td>Sirf <code>public static final</code> (constants)</td></tr>
+      <tr><td>Constructors</td><td>Hote hain</td><td>Nahi hote</td></tr>
+      <tr><td>Multiple Inheritance</td><td>Nahi (ek hi parent)</td><td>Haan (kitne bhi interfaces)</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Abstract Class — Shape Area</h3>
+    <pre class="src">abstract class Shape {
+    String color;
+    Shape(String color) {
+        this.color = color;
+    }
+    abstract double area(); // No body!
+
+    void showColor() {      // Concrete method
+        System.out.println("Color: " + color);
+    }
+}
+
+class Circle extends Shape {
+    double radius;
+    Circle(String color, double radius) {
+        super(color);
+        this.radius = radius;
+    }
+    @Override
+    double area() {
+        return 3.14 * radius * radius;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        // Shape s = new Shape("Red"); // Compile Error!
+        Shape c = new Circle("Blue", 5);
+        c.showColor();
+        System.out.println("Area: " + c.area());
+    }
+}</pre>
+    <div class="out">Color: Blue
+Area: 78.5</div>
+    <p><code>Shape</code> ne <code>showColor()</code> ka common code diya aur <code>area()</code> ko child ke liye compulsory kar diya.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: Multiple Interfaces — SmartWatch</h3>
+    <pre class="src">interface StepTracker {
+    void countSteps(int steps);
+}
+
+interface HeartMonitor {
+    void checkHeartRate();
+    default void alert() {
+        System.out.println("Health check normal ❤️");
+    }
+}
+
+class SmartWatch implements StepTracker, HeartMonitor {
+    @Override
+    public void countSteps(int steps) {
+        System.out.println("Aaj ke steps: " + steps);
+    }
+    @Override
+    public void checkHeartRate() {
+        System.out.println("Heart rate: 72 BPM");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        SmartWatch watch = new SmartWatch();
+        watch.countSteps(6500);
+        watch.checkHeartRate();
+        watch.alert();
+    }
+}</pre>
+    <div class="out">Aaj ke steps: 6500
+Heart rate: 72 BPM
+Health check normal ❤️</div>
+    <p><code>SmartWatch</code> ne ek saath 2 interfaces implement kiye, aur <code>HeartMonitor</code> ka <code>default</code> method bina likhe mil gaya.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> Agar child class abstract parent ke saare abstract methods implement na kare toh?<br>
+    <b style="color:var(--green)">A:</b> Toh us child class ko bhi <code>abstract</code> declare karna padega, warna compile error aayega.</p>
+
+    <p><b>Q:</b> Kya abstract class mein 0 abstract methods ho sakte hain?<br>
+    <b style="color:var(--green)">A:</b> Haan! Agar aap chahte ho ki koi is class ka direct object na banaye, sirf inherit kare, toh aap bina abstract method ke bhi class ko <code>abstract</code> bana sakte ho.</p>
+
+    <p><b>Q:</b> Interface ke methods implement karte waqt <code>public</code> likhna kyun zaroori hai?<br>
+    <b style="color:var(--green)">A:</b> Kyunki interface mein har method by default <code>public</code> hota hai. Java mein override karte waqt aap visibility kam (jaise default/protected) nahi kar sakte.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min — Total 10 Marks)</h2>
+  <div class="card">
+    <ol>
+      <li>Kya hum <code>abstract class</code> ka direct object <code>new</code> se bana sakte hain? (2 marks)</li>
+      <li>Interface ko class mein implement karne ke liye kaunsa keyword use hota hai? (2 marks)</li>
+      <li>Interface mein variables by default kis modifiers ke saath hote hain? (3 marks)</li>
+      <li>Abstract class aur Interface kab use karna chahiye — ek-ek example do. (3 marks)</li>
+    </ol>
+    <details>
+      <summary style="cursor:pointer;color:var(--accent);font-weight:600;margin-top:8px">Answers Dekho</summary>
+      <p style="margin-top:8px"><b>1.</b> Nahi. <b>2.</b> <code>implements</code>. <b>3.</b> <code>public static final</code>. <b>4.</b> Abstract class: <code>Vehicle</code> → <code>Car</code> (IS-A + shared fields). Interface: <code>Flyable</code> for <code>Bird</code> &amp; <code>Drone</code> (CAN-DO capability).</p>
+    </details>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>Ek <code>Appliance</code> abstract class banao with abstract method <code>turnOn()</code> aur concrete method <code>brandInfo()</code>. <code>Fan</code> aur <code>AC</code> classes se isko extend karo.</li>
+      <li>Do interfaces banao: <code>Playable</code> (<code>play()</code>) aur <code>Recordable</code> (<code>record()</code>). Ek <code>StudioMic</code> class banao jo dono ko implement kare.</li>
+      <li><b>Bonus Challenge:</b> Ek <code>RemoteControl</code> interface banao with <code>powerOn()</code>, <code>powerOff()</code>, aur ek <code>default void mute()</code> method. <code>TV</code> aur <code>Projector</code> classes mein implement karo.</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Abstraction ka matlab (What vs How) samjha</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Abstract class aur abstract method ka code likha</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Interface aur <code>implements</code> ka use kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Ek class mein multiple interfaces implement kiye</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Abstract Class vs Interface ka difference clear hai</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day12.html"><span class="dir">← PREV</span>Day 12: Polymorphism — Runtime vs Compile Time</a>
+    <a href="day14.html"><span class="dir">NEXT →</span>Day 14: Encapsulation, static, final aur Access Modifiers</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d13-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

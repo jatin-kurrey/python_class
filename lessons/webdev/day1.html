@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 1 — Web Kaise Kaam Karta Hai + HTML Introduction | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day1.html">Day 1</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 1 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 1</div>
+    <h1>Web Kaise Kaam Karta Hai + HTML Introduction 🌐</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Beginner (zero se)</span>
+      <span class="chip">🎯 Client-Server + VS Code Setup + Pehla Webpage</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–15 min</td><td>Internet vs Web, Client-Server Model, Browser ka role</td><td>Discussion + Diagram</td></tr>
+    <tr><td>15–25 min</td><td>HTML, CSS, JS ka role (Ghar / Insaan analogy)</td><td>Board + Examples</td></tr>
+    <tr><td>25–40 min</td><td>VS Code Setup, Live Server Extension, <code>index.html</code></td><td>Live Setup</td></tr>
+    <tr><td>40–55 min</td><td>HTML Syntax: Tags, Opening/Closing, Elements</td><td>Board + Code</td></tr>
+    <tr><td>55–70 min</td><td>Pehla Webpage: Headings, Paragraphs, Line Breaks</td><td>Live Coding</td></tr>
+    <tr><td>70–85 min</td><td>Student Practice + 5-min Test</td><td>Hands-on</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Web Kaise Kaam Karta Hai? (Restaurant Analogy) 🍽️</h3>
+    <div class="speak">"Socho tum ek restaurant gaye ho. Tum (<b>Client / Browser</b>) menu dekh ke waiter ko order dete ho. Waiter order leke kitchen (<b>Server</b>) mein jaata hai. Kitchen mein khana banta hai aur waiter wapas tumhari table pe laata hai. Internet pe jab tum <code>google.com</code> type karte ho, tumhara browser waiter ki tarah server se page maangta hai — isko <b>HTTP Request</b> kehte hain — aur server wapas HTML file bhejta hai — isko <b>HTTP Response</b> kehte hain."</div>
+    <p><b>3 Cheezein clear karo:</b></p>
+    <ul>
+      <li><b>Client (Browser):</b> Chrome, Firefox, Edge, Safari — jo request bhejta hai aur page dikhata hai.</li>
+      <li><b>Server:</b> Ek powerful computer jo 24×7 chalta hai aur website ki files store karta hai.</li>
+      <li><b>URL (Address):</b> Jaise ghar ka address hota hai, waise har website ka ek address hota hai (e.g., <code>https://pyhero.in</code>).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: HTML, CSS, JavaScript — Teen Dost 🏗️</h3>
+    <div class="speak">"Ek insaan ya ghar ko teen hisson mein samjho. <b>HTML</b> hai haddiyan (skeleton) — bina iske kuch khada nahi ho sakta. <b>CSS</b> hai kapde aur look (styling) — rang, design, sundarta. <b>JavaScript</b> hai dimaag aur muscles (action) — button dabane pe kya hoga, menu kaise khulega."</div>
+    <p>Aaj se Day 5 tak hum sirf <b>HTML</b> seekhenge — matlab strong skeleton banana.</p>
+    <div class="tip">💡 <b>Live trick:</b> Kisi bhi website (jaise Wikipedia) pe right-click → <b>Inspect</b> → CSS disable karke dikhao. Students turant dekh lenge ki bina CSS ke har website sirf plain HTML text aur links hoti hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Setup — VS Code aur Pehli File ⚙️</h3>
+    <ul>
+      <li>Editor: <b>Visual Studio Code (VS Code)</b> open karo.</li>
+      <li>Ek naya folder banao: <code>webdev-course</code>, aur uske andar <code>day1.html</code> ya <code>index.html</code> file banao.</li>
+      <li>Extension install karwao: <b>Live Server</b> (Ritwick Dey) — isse save karte hi browser auto-refresh hota hai.</li>
+    </ul>
+    <div class="warn">⚠️ <b>Common Mistake:</b> Students file ka naam <code>index.html.txt</code> rakh dete hain ya <code>.html</code> bhool jaate hain. File icon pe browser/code symbol dikhna chahiye, notepad nahi.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: HTML kya hai? Tags aur Elements 🏷️</h3>
+    <div class="speak">"HTML ka full form hai <b>HyperText Markup Language</b>. Ye koi programming language nahi hai (isme if-else ya loops nahi hote), ye ek <b>markup language</b> hai — matlab browser ko batane ka tarika ki kaunsa text heading hai, kaunsa paragraph hai, kaunsi image hai."</div>
+    <p>Har instruction <b>angle brackets</b> <code>&lt; &gt;</code> mein likha jaata hai, jise <b>Tag</b> kehte hain:</p>
+    <ul>
+      <li><b>Opening tag:</b> <code>&lt;h1&gt;</code></li>
+      <li><b>Content:</b> <code>Namaste Duniya</code></li>
+      <li><b>Closing tag:</b> <code>&lt;/h1&gt;</code> (forward slash <code>/</code> zaroori!)</li>
+      <li>Teeno milkar ek <b>HTML Element</b> banate hain.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Headings (h1 to h6) aur Paragraphs (p) 📰</h3>
+    <div class="speak">"Jaise akhbar (newspaper) mein sabse upar badi headline hoti hai, uske niche chhoti sub-headings aur phir khabar ke paragraphs — bilkul waise hi HTML mein <code>&lt;h1&gt;</code> se <code>&lt;h6&gt;</code> tak 6 headings hoti hain aur text ke liye <code>&lt;p&gt;</code> tag."</div>
+    <p><b>Important Rule:</b> Ek page par main title ke liye <code>&lt;h1&gt;</code> sirf <b>ek baar</b> use karna best practice hai (SEO ke liye bhi accha hota hai).</p>
+    <div class="warn">⚠️ HTML mein agar tum code mein 5 baar Enter dabao, tab bhi browser sab text ek hi line mein dikhayega! Nayi line ke liye <code>&lt;p&gt;</code> ya <code>&lt;br&gt;</code> tag lagana padta hai.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Client-Server Flow &amp; Definitions</h3>
+    <pre class="src">[User Browser]  --- (1) HTTP Request ---&gt;  [Web Server]
+[User Browser]  &lt;-- (2) HTML/CSS/JS ----   [Web Server]</pre>
+    <ol>
+      <li><b>HTML:</b> HyperText Markup Language — webpage ka structure aur content define karta hai.</li>
+      <li><b>Tag:</b> Angle brackets <code>&lt; &gt;</code> ke andar likha keyword jo browser ko instruction deta hai.</li>
+      <li><b>Element:</b> Opening tag + Content + Closing tag (e.g., <code>&lt;p&gt;Hello&lt;/p&gt;</code>).</li>
+      <li><b>Void / Self-closing Tag:</b> Jinka closing tag nahi hota (e.g., <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>B. Heading Hierarchy</h3>
+    <ul>
+      <li><code>&lt;h1&gt;</code> — Sabse badi heading (Main Title)</li>
+      <li><code>&lt;h2&gt;</code> — Section heading</li>
+      <li><code>&lt;h3&gt;</code> — Sub-section heading</li>
+      <li><code>&lt;h4&gt;</code>, <code>&lt;h5&gt;</code>, <code>&lt;h6&gt;</code> — Chhoti headings (<code>&lt;h6&gt;</code> sabse chhoti)</li>
+    </ul>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Sabse Pehla HTML Page</h3>
+    <pre class="src">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;Mera Pehla Webpage&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Namaste Duniya!&lt;/h1&gt;
+    &lt;p&gt;Ye meri pehli website hai jo maine HTML se banayi hai.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+    <div class="out">Browser Tab Title: Mera Pehla Webpage
+----------------------------------------
+Namaste Duniya!   (Bade bold letters mein)
+Ye meri pehli website hai jo maine HTML se banayi hai.</div>
+    <p>Explain karo: <code>&lt;head&gt;</code> browser ki settings aur tab title ke liye hota hai (page pe nahi dikhta), aur <code>&lt;body&gt;</code> ke andar jo likhte hain wahi screen pe dikhta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: Headings h1 se h6 tak</h3>
+    <pre class="src">&lt;h1&gt;Heading 1 — Main Title&lt;/h1&gt;
+&lt;h2&gt;Heading 2 — Chapter&lt;/h2&gt;
+&lt;h3&gt;Heading 3 — Topic&lt;/h3&gt;
+&lt;h4&gt;Heading 4 — Sub-topic&lt;/h4&gt;
+&lt;h5&gt;Heading 5 — Note&lt;/h5&gt;
+&lt;h6&gt;Heading 6 — Footnote&lt;/h6&gt;</pre>
+    <div class="out">Heading 1 — Main Title   (32px approx, bold)
+Heading 2 — Chapter      (24px approx, bold)
+Heading 3 — Topic        (18.7px approx, bold)
+Heading 4 — Sub-topic    (16px approx, bold)
+Heading 5 — Note         (13.2px approx, bold)
+Heading 6 — Footnote     (10.7px approx, bold)</div>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: Whitespace Ignore + br aur hr Tags</h3>
+    <pre class="src">&lt;p&gt;
+  Line 1
+  Line 2       extra spaces
+&lt;/p&gt;
+
+&lt;p&gt;Pehli line&lt;br&gt;Doosri line&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;Horizontal line ke niche naya paragraph.&lt;/p&gt;</pre>
+    <div class="out">Line 1 Line 2 extra spaces
+
+Pehli line
+Doosri line
+--------------------------------------------------
+Horizontal line ke niche naya paragraph.</div>
+    <p><code>&lt;br&gt;</code> = Line Break (nayi line), <code>&lt;hr&gt;</code> = Horizontal Rule (seedhi divider line). Dono void tags hain.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> Kya HTML ek programming language hai?<br>
+    <b style="color:var(--green)">A:</b> Nahi, HTML ek <b>Markup Language</b> hai. Ye logic ya calculation nahi karti, sirf content ko structure aur meaning deti hai. Logic ke liye hum JavaScript use karte hain.</p>
+
+    <p><b>Q:</b> Agar main closing tag lagana bhool jaun toh kya hoga?<br>
+    <b style="color:var(--green)">A:</b> Browser error nahi dikhayega (HTML forgiving hai), lekin layout kharab ho sakta hai — jaise poora page bold ya bada dikhne lagega. Isliye har pair tag ko close karna zaroori hai.</p>
+
+    <p><b>Q:</b> Kya tags CAPITAL letters mein likh sakte hain jaise <code>&lt;H1&gt;</code>?<br>
+    <b style="color:var(--green)">A:</b> Browser samajh lega kyunki HTML case-insensitive hai, lekin industry standard aur clean code rule ke hisaab se hamesha <b>lowercase</b> (<code>&lt;h1&gt;</code>) hi likhna chahiye.</p>
+
+    <p><b>Q:</b> Website chalane ke liye internet zaroori hai kya?<br>
+    <b style="color:var(--green)">A:</b> Jab aap khud ki HTML file apne computer pe banate ho, toh wo bina internet ke bhi browser mein khul jaati hai! Internet tab chahiye jab doosron ke server se files mangwani hon.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min — Total 10 Marks)</h2>
+  <div class="card">
+    <ol>
+      <li>HTML ka full form kya hai? <b>(2 marks)</b></li>
+      <li>Browser aur Server ke beech data lene-dene ko kya kehte hain? <b>(2 marks)</b></li>
+      <li>HTML mein sabse badi aur sabse chhoti heading tag kaunsi hai? <b>(2 marks)</b></li>
+      <li><code>&lt;head&gt;</code> aur <code>&lt;body&gt;</code> mein kya farq hai? <b>(2 marks)</b></li>
+      <li>Nayi line mein jaane ke liye aur ek horizontal line khinchne ke liye kaunse tags use hote hain? <b>(2 marks)</b></li>
+    </ol>
+    <div class="tip"><b>Answers:</b> 1) HyperText Markup Language · 2) HTTP Request &amp; Response · 3) <code>&lt;h1&gt;</code> aur <code>&lt;h6&gt;</code> · 4) <code>&lt;head&gt;</code> mein metadata/title hota hai, <code>&lt;body&gt;</code> mein visible content · 5) <code>&lt;br&gt;</code> aur <code>&lt;hr&gt;</code></div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>VS Code mein <code>about-me.html</code> file banao jisme aapka naam <code>&lt;h1&gt;</code> mein ho, aur 2 paragraphs apne hobbies aur goals ke baare mein likho.</li>
+      <li>Ek <b>Favorite Movie / Book Review</b> page banao jisme <code>&lt;h1&gt;</code>, <code>&lt;h2&gt;</code>, <code>&lt;h3&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;br&gt;</code> aur <code>&lt;hr&gt;</code> sabka use ho.</li>
+      <li>Kisi bhi pasandida website (e.g., Wikipedia ya Amazon) ko browser mein kholo, Right Click → <b>View Page Source</b> dekho aur usme <code>&lt;head&gt;</code> aur <code>&lt;body&gt;</code> dhundho.</li>
+      <li><b>Bonus:</b> Ek 4-line ki poem likho jisme har line ke baad <code>&lt;br&gt;</code> ho aur do stanzas ke beech <code>&lt;hr&gt;</code> ho.</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Client, Server aur HTTP Request/Response ka concept samajh liya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>VS Code aur Live Server extension install aur test kar liya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Apna pehla <code>index.html</code> page browser mein run kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span><code>&lt;h1&gt;</code> se <code>&lt;h6&gt;</code> aur <code>&lt;p&gt;</code> tags ka difference practically dekha</span></label>
+    <label><input type="checkbox" data-id="c5"><span><code>&lt;br&gt;</code> aur <code>&lt;hr&gt;</code> void tags use kiye</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student test 10 mein se 7+ score kiya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a class="disabled" href="day1.html"><span class="dir">← PREV</span>Course start</a>
+    <a href="day2.html"><span class="dir">NEXT →</span>Day 2: HTML Tags, Attributes aur Document Structure</a>
+  </div>
+
+  <footer>🌐 PyHero Web Dev • Day 1 of 30 • Kal HTML Boilerplate aur Attributes seekhenge!</footer>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d1-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

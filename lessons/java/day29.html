@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 29 — Git, GitHub aur Java Projects Portfolio | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day29.html">Day 29</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 29 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 29</div>
+    <h1>Git, GitHub aur Java Projects Portfolio</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 25 min</span>
+      <span class="chip">🏆 Phase 6 — Projects &amp; Career</span>
+      <span class="chip">🎯 git init, commit, push, .gitignore, README.md, Portfolio</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap Day 28 + "Code laptop mein rakha hai toh recruiter kaise dekhega?"</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Git vs GitHub — Version Control ki zaroorat</td><td>Analogy + Board</td></tr>
+    <tr><td>25–45 min</td><td>Core Git workflow: <code>init</code>, <code>add</code>, <code>commit</code>, <code>status</code>, <code>log</code></td><td>Live Terminal</td></tr>
+    <tr><td>45–65 min</td><td>GitHub repo + <code>git push</code> + Java <code>.gitignore</code></td><td>Live Demo</td></tr>
+    <tr><td>65–80 min</td><td>Professional <code>README.md</code> &amp; Portfolio tips</td><td>Template + Practice</td></tr>
+    <tr><td>Last 5 min</td><td>Test + Homework</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Git = "Game Ka Save Point" 🎮</h3>
+    <div class="speak">"Socho aap ek project pe kaam kar rahe ho aur aapne files ka naam rakha: <code>BankApp_final.java</code>, <code>BankApp_final2.java</code>, <code>BankApp_pakka_final.java</code>! Kitna ganda lagta hai! <b>Git</b> ek time-machine hai jo har change ka snapshot (commit) save karta hai — galti ho toh turant purane save point pe wapas jao. Aur <b>GitHub</b> wo cloud website hai jahan aap apna code duniya aur recruiters ko dikhate ho."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Java .gitignore — "Kachra Mat Push Karo!" 🧹</h3>
+    <div class="speak">"Jab hum Java compile karte hain, toh <code>.class</code> files banti hain. Agar IDE (IntelliJ/Eclipse) use kar rahe ho toh <code>.idea/</code> ya <code>target/</code> folders bante hain. Ye sab GitHub pe upload <b>nahi</b> karne hote! Ek <code>.gitignore</code> file banao jo Git ko bataye ki sirf <code>.java</code> source code push karna hai, compiled <code>.class</code> files nahi."</div>
+    <div class="warn">⚠️ Kabhi bhi database passwords, API keys, ya <code>.class</code> binaries GitHub pe commit mat karo!</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Recruiter-Ready README.md 📄</h3>
+    <div class="speak">"Ek achhe GitHub repo mein <code>README.md</code> zaroor hota hai. Usmein 4 cheezein likho: <b>1)</b> Project kya karta hai, <b>2)</b> Tech stack (Java, OOP, Collections), <b>3)</b> Kaise run karein (<code>javac</code> / <code>java</code> commands), <b>4)</b> Sample output ya screenshot!"</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>Git 3-Stage Workflow</h3>
+    <ul>
+      <li><b>Working Directory:</b> Jahan aap code edit karte ho.</li>
+      <li><b>Staging Area (<code>git add .</code>):</b> Jo files agle snapshot mein dalni hain.</li>
+      <li><b>Repository (<code>git commit -m "..."</code>):</b> Permanent snapshot saved!</li>
+      <li><b>Remote (<code>git push origin main</code>):</b> GitHub cloud pe upload.</li>
+    </ul>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Commands + Files)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Java .gitignore File</h3>
+    <pre class="src"># Compiled class files
+*.class
+
+# Package / Build folders
+target/
+out/
+build/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.DS_Store</pre>
+    <p>Is file ko project ke root folder mein <code>.gitignore</code> naam se save karo.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: Terminal Se First GitHub Push</h3>
+    <pre class="src">git init
+git status
+git add .
+git commit -m "Add Console Banking Application in Java"
+git branch -M main
+git remote add origin https://github.com/username/java-banking-app.git
+git push -u origin main</pre>
+    <div class="out">[main (root-commit) a1b2c3d] Add Console Banking Application in Java
+ 3 files changed, 145 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 README.md
+ create mode 100644 BankApp.java
+Branch 'main' set up to track remote branch 'main' from 'origin'.</div>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: Sample README.md Template</h3>
+    <pre class="src"># Console Banking Application (Java)
+
+A menu-driven Java banking system demonstrating OOP, HashMap lookup,
+custom exceptions, and transaction history.
+
+## Features
+- Create account &amp; check balance
+- Deposit, Withdraw, and Fund Transfer
+- Mini-statement with transaction history
+
+## How to Run
+```bash
+javac BankApp.java
+java BankApp
+```</pre>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> Git aur GitHub ek hi cheez hai kya?<br>
+    <b style="color:var(--green)">A:</b> Nahi! Git ek local tool hai jo aapke computer pe versions track karta hai. GitHub ek online website/hosting service hai jahan aap Git repositories store aur share karte ho.</p>
+
+    <p><b>Q:</b> Commit message mein kya likhna chahiye?<br>
+    <b style="color:var(--green)">A:</b> Clear aur short message likho, jaise <code>"Add transfer validation"</code>. Kabhi <code>"asdf"</code> ya <code>"final changes"</code> mat likho!</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min — Total 10 Marks)</h2>
+  <div class="card">
+    <ol>
+      <li>Naya Git repository initialize karne ki command kya hai? (2 marks)</li>
+      <li>Java projects mein <code>.gitignore</code> mein <code>*.class</code> kyun dalte hain? (3 marks)</li>
+      <li><code>git add .</code> aur <code>git commit -m "..."</code> mein kya farak hai? (3 marks)</li>
+      <li>GitHub project ke root mein kaunsi file project ka description aur run steps batati hai? (2 marks)</li>
+    </ol>
+    <details>
+      <summary style="cursor:pointer;color:var(--accent);font-weight:600;margin-top:8px">Answers Dekho</summary>
+      <p style="margin-top:8px"><b>1.</b> <code>git init</code>. <b>2.</b> Taaki compiled bytecode binaries repo mein na jayein, sirf source code jaye. <b>3.</b> <code>add</code> staging area mein dalta hai, <code>commit</code> permanent snapshot save karta hai. <b>4.</b> <code>README.md</code>.</p>
+    </details>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>Apna GitHub account banao (agar nahi hai) aur Day 26 ka <b>Console Banking App</b> push karo with <code>.gitignore</code> aur <code>README.md</code>.</li>
+      <li>Day 27 ka <b>Library Management System</b> bhi ek alag repo mein push karo.</li>
+      <li><b>Bonus Challenge:</b> Apne GitHub profile ke liye ek <code>username/username</code> profile README banao jisme aapki Java skills aur top 2 projects pinned hon.</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Git vs GitHub ka difference samjha</span></label>
+    <label><input type="checkbox" data-id="c2"><span><code>git init</code>, <code>add</code>, <code>commit</code>, <code>push</code> commands chalayi</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Java ke liye <code>.gitignore</code> file banayi</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Clean <code>README.md</code> likha</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Kam se kam 1 Java project GitHub pe live push kiya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day28.html"><span class="dir">← PREV</span>Day 28: DSA in Java — Arrays, Strings, Common Patterns</a>
+    <a href="day30.html"><span class="dir">NEXT →</span>Day 30: Java Interview Prep + Career Roadmap</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d29-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

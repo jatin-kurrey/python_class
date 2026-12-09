@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 15 — Packages, Imports aur Mini Project: Employee Management | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day15.html">Day 15</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 15 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 15</div>
+    <h1>Packages, Imports aur Mini Project: Employee Management</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 40 min</span>
+      <span class="chip">🚀 Phase 3 — OOP Deep Dive</span>
+      <span class="chip">🎯 package, import, Phase 3 Capstone Mini Project</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Phase 3 Recap (Inheritance, Polymorphism, Abstraction, Encapsulation)</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Packages kya hote hain + Folder structure + <code>import</code></td><td>Board + Demo</td></tr>
+    <tr><td>25–40 min</td><td>Mini Project Architecture: Employee Management System</td><td>Board design</td></tr>
+    <tr><td>40–70 min</td><td>Live Coding: <code>Employee</code>, <code>FullTimeEmployee</code>, <code>PartTimeEmployee</code></td><td>Live coding</td></tr>
+    <tr><td>70–90 min</td><td>Menu-driven <code>Main</code> runner + Payroll calculation</td><td>Student practice</td></tr>
+    <tr><td>90–95 min</td><td>Quick Review Test</td><td>Quiz</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Phase 4 Preview</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Packages — "Folders in Your Computer" 📁</h3>
+    <div class="speak">"Socho aapke laptop mein 500 files hain aur sab Desktop pe padi hain — kitna mess hoga! Isliye hum folders banate hain: <code>Photos/</code>, <code>Docs/</code>, <code>Music/</code>. Java mein unhi folders ko <b>Packages</b> kehte hain! Jaise <code>java.util.Scanner</code> mein <code>java.util</code> ek package hai aur <code>Scanner</code> uske andar ki class."</div>
+    <p>Do fayde batao: <b>1)</b> Code organized rehta hai, <b>2)</b> Naming conflict nahi hota (do alag packages mein <code>Date</code> class ho sakti hai).</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: package &amp; import Rules 📦</h3>
+    <div class="speak">"File ke bilkul <b>top (line 1)</b> pe likhte hain <code>package com.pyhero.model;</code>. Jab doosre package ki class use karni ho, toh <code>import com.pyhero.model.Employee;</code> likhte hain. Aur haan, <code>java.lang</code> package (jisme <code>String</code>, <code>System</code>, <code>Math</code> hain) automatically import hota hai — usko likhne ki zaroorat nahi."</div>
+    <div class="warn">⚠️ <code>import java.util.*;</code> sirf current folder ki classes lata hai, sub-packages nahi! Aur <code>package</code> statement hamesha imports se upar aata hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Mini Project Design — Charon Pillars Ek Saath! 🏛️</h3>
+    <div class="speak">"Aaj hum Phase 3 ke charon OOP pillars ko ek real mini project mein jodne wale hain: <b>Employee Management System</b>.
+    <br>• <b>Encapsulation:</b> Employee ki ID aur name <code>private</code> honge.
+    <br>• <b>Abstraction:</b> <code>Employee</code> ek <code>abstract</code> class hogi with <code>abstract double calculateSalary();</code>.
+    <br>• <b>Inheritance:</b> <code>FullTimeEmployee</code> aur <code>PartTimeEmployee</code> isko extend karenge.
+    <br>• <b>Polymorphism:</b> Ek <code>Employee[]</code> array mein dono types rakh kar ek loop se sabki salary nikalenge!"</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>Project Folder Structure</h3>
+    <pre class="src">src/
+ ├── model/
+ │    ├── Employee.java          (abstract class)
+ │    ├── FullTimeEmployee.java  (extends Employee)
+ │    └── PartTimeEmployee.java  (extends Employee)
+ └── app/
+      └── PayrollApp.java        (main method + imports)</pre>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Package aur Import Syntax</h3>
+    <pre class="src">// File: model/Employee.java
+package model;
+
+public abstract class Employee {
+    private int id;
+    private String name;
+
+    public Employee(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    public int getId() { return id; }
+    public String getName() { return name; }
+
+    public abstract double calculateSalary();
+
+    public void displayInfo() {
+        System.out.println("ID: " + id + " | Name: " + name + " | Salary: ₹" + calculateSalary());
+    }
+}</pre>
+    <p>Notice karo <code>public</code> modifiers lagaye hain taaki <code>app</code> package se ye classes aur methods access ho sakein!</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: Subclasses (FullTime &amp; PartTime)</h3>
+    <pre class="src">// File: model/FullTimeEmployee.java
+package model;
+
+public class FullTimeEmployee extends Employee {
+    private double monthlySalary;
+    private double bonus;
+
+    public FullTimeEmployee(int id, String name, double monthlySalary, double bonus) {
+        super(id, name);
+        this.monthlySalary = monthlySalary;
+        this.bonus = bonus;
+    }
+
+    @Override
+    public double calculateSalary() {
+        return monthlySalary + bonus;
+    }
+}
+
+// File: model/PartTimeEmployee.java
+package model;
+
+public class PartTimeEmployee extends Employee {
+    private int hoursWorked;
+    private double hourlyRate;
+
+    public PartTimeEmployee(int id, String name, int hoursWorked, double hourlyRate) {
+        super(id, name);
+        this.hoursWorked = hoursWorked;
+        this.hourlyRate = hourlyRate;
+    }
+
+    @Override
+    public double calculateSalary() {
+        return hoursWorked * hourlyRate;
+    }
+}</pre>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: Main Payroll App (app/PayrollApp.java)</h3>
+    <pre class="src">package app;
+
+import model.Employee;
+import model.FullTimeEmployee;
+import model.PartTimeEmployee;
+
+public class PayrollApp {
+    public static void main(String[] args) {
+        Employee[] staff = {
+            new FullTimeEmployee(101, "Ananya", 55000, 5000),
+            new PartTimeEmployee(102, "Rohan", 80, 400),
+            new FullTimeEmployee(103, "Vikram", 70000, 8000)
+        };
+
+        double totalPayroll = 0;
+        System.out.println("=== Monthly Payroll ===");
+        for (Employee emp : staff) {
+            emp.displayInfo();
+            totalPayroll += emp.calculateSalary();
+        }
+        System.out.println("Total Company Payroll: ₹" + totalPayroll);
+    }
+}</pre>
+    <div class="out">=== Monthly Payroll ===
+ID: 101 | Name: Ananya | Salary: ₹60000.0
+ID: 102 | Name: Rohan | Salary: ₹32000.0
+ID: 103 | Name: Vikram | Salary: ₹78000.0
+Total Company Payroll: ₹170000.0</div>
+    <p>Compile &amp; Run command terminal mein: <code>javac -d . model/*.java app/*.java &amp;&amp; java app.PayrollApp</code>.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> Agar main ek hi file mein sab classes likh doon bina packages ke, toh kya galat hai?<br>
+    <b style="color:var(--green)">A:</b> Chhote demos ke liye theek hai, par real projects (Spring Boot, Android) mein 100+ classes hoti hain — packages ke bina project maintain karna namumkin hai.</p>
+
+    <p><b>Q:</b> <code>import java.util.*;</code> use karne se program slow hota hai kya?<br>
+    <b style="color:var(--green)">A:</b> Nahi! Runtime performance pe koi farak nahi padta. Sirf compile time pe thoda sa lookup badhta hai, aur readability ke liye specific imports behtar maane jate hain.</p>
+
+    <p><b>Q:</b> Package name hamesha lowercase mein kyun likhte hain?<br>
+    <b style="color:var(--green)">A:</b> Ye Java ka standard convention hai taaki class names (PascalCase) aur package names (lowercase) mein confusion na ho.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min — Total 10 Marks)</h2>
+  <div class="card">
+    <ol>
+      <li>Java file mein <code>package</code> statement kis line pe hona chahiye? (2 marks)</li>
+      <li>Kaunsa Java package har program mein automatically import hota hai? (2 marks)</li>
+      <li>Employee Management project mein humne <code>Employee</code> ko <code>abstract</code> kyun banaya? (3 marks)</li>
+      <li>Agar <code>PayrollApp</code> doosre package mein hai, toh <code>Employee</code> class pe kaunsa access modifier hona zaroori hai? (3 marks)</li>
+    </ol>
+    <details>
+      <summary style="cursor:pointer;color:var(--accent);font-weight:600;margin-top:8px">Answers Dekho</summary>
+      <p style="margin-top:8px"><b>1.</b> Sabse pehli non-comment line pe (<code>import</code> se bhi pehle). <b>2.</b> <code>java.lang</code>. <b>3.</b> Kyunki har employee type ki salary calculation alag hoti hai, aur koi generic Employee object nahi banna chahiye. <b>4.</b> <code>public</code>.</p>
+    </details>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>Employee Management System mein ek teesra type add karo: <code>Intern</code> (stipend fixed) aur usko <code>PayrollApp</code> mein test karo.</li>
+      <li><code>PayrollApp</code> ko <code>Scanner</code> se interactive banao: User se poochho "1. Add FullTime, 2. Add PartTime, 3. Show All, 4. Exit".</li>
+      <li><b>Bonus Challenge:</b> Ek <code>Taxable</code> interface banao with <code>double calculateTax()</code> (10% if salary &gt; 50,000) aur sirf <code>FullTimeEmployee</code> ko isse implement karwao!</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span><code>package</code> aur <code>import</code> ke rules samjhe</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Alag folders (<code>model/</code>, <code>app/</code>) mein classes organize ki</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Employee Management Mini Project compile &amp; run kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Charon OOP pillars ka real-world use dekha</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Phase 3 poora — kal Phase 4 (Exceptions &amp; Collections) ke liye ready</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day14.html"><span class="dir">← PREV</span>Day 14: Encapsulation, static, final aur Access Modifiers</a>
+    <a href="day16.html"><span class="dir">NEXT →</span>Day 16: Exception Handling — try, catch, finally, throw</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d15-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

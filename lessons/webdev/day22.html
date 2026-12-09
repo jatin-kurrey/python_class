@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 22 — Form Validation — UX aur Security Basics | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day22.html">Day 22</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 22 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 22</div>
+    <h1>Form Validation — UX aur Security Basics</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🧑‍🎓 Phase 5: Real-World Skills</span>
+      <span class="chip">🎯 HTML5 Validation + Custom JS + XSS Safety</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Validation kyu zaroori hai? UX vs Security</td><td>Analogy + Discussion</td></tr>
+    <tr><td>10–25 min</td><td>HTML5 Built-in Validation + CSS <code>:valid</code> / <code>:invalid</code></td><td>Live coding</td></tr>
+    <tr><td>25–45 min</td><td>Custom JS Validation + Inline Error Messages</td><td>Live coding</td></tr>
+    <tr><td>45–60 min</td><td>Regex Basics (Email / Phone / Password strength)</td><td>Board + Demo</td></tr>
+    <tr><td>60–75 min</td><td>Security Basics: Client vs Server, XSS prevention</td><td>Explanation + Demo</td></tr>
+    <tr><td>75–85 min</td><td>Student Test</td><td>Quick Quiz</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Validation kya hai? — Airport Security Analogy</h3>
+    <div class="speak">"Socho aap airport par jaate ho. Gate par guard aapka ticket aur ID check karta hai (Client-side validation) taaki galat gate par time waste na ho. Lekin andar boarding par system phir se verify karta hai (Server-side validation) kyunki koi bhi fake ticket print karke gate par dikha sakta hai!"</div>
+    <p><b>Two Golden Rules:</b></p>
+    <ul>
+      <li><b>Client-side (HTML/JS)</b> = Good UX (turant feedback, bina server wait kiye).</li>
+      <li><b>Server-side (Backend)</b> = Real Security (kyunki browser ka JS koi bhi DevTools se bypass kar sakta hai).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: HTML5 Validation — Free ka Guard</h3>
+    <div class="speak">"Sabse pehle HTML5 ke built-in attributes use karo — bina ek line JS likhe browser basic checks kar deta hai."</div>
+    <ul>
+      <li><code>required</code> — field khali nahi chhod sakte</li>
+      <li><code>type="email"</code> — <code>@</code> aur domain format check</li>
+      <li><code>minlength="8"</code> / <code>maxlength="20"</code> — length limit</li>
+      <li><code>pattern="[0-9]{10}"</code> — exact 10 digits</li>
+    </ul>
+    <p>CSS mein <code>input:invalid</code> aur <code>input:valid</code> se green/red border bhi dikha sakte hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Custom JS Validation — Better UX</h3>
+    <div class="speak">"Default browser popup ('Please fill out this field') har browser mein alag dikhta hai aur ugly hota hai. Real websites mein hum <code>&lt;form novalidate&gt;</code> lagakar apna clean inline error message dikhate hain."</div>
+    <p><b>Good UX Rules:</b></p>
+    <ul>
+      <li>Error usi input ke theek neeche red text mein dikhao (top par alert box mat feko).</li>
+      <li><code>trim()</code> zaroor lagao — warna user sirf space dabakar form submit kar dega!</li>
+      <li>User jab type karne lage (<code>input</code> event), tab purana error hata do.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Regex Basics (Darne ki zaroorat nahi!)</h3>
+    <div class="speak">"Regex (Regular Expression) ek pattern matching rule hai. Poora regex yaad nahi karna hota, bas basic syntax samajhna hota hai ki email ya strong password kaise check karte hain."</div>
+    <ul>
+      <li><code>/^[^\s@]+@[^\s@]+\.[^\s@]+$/</code> — basic email pattern</li>
+      <li><code>/^\d{10}$/</code> — exact 10 digits</li>
+      <li><code>regex.test(value)</code> — <code>true</code> ya <code>false</code> deta hai.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Security Basics — XSS aur Data Safety</h3>
+    <div class="speak">"Agar aapke form ka data page par wapas dikhaya jaata hai (jaise comment ya username), aur aapne <code>innerHTML</code> use kiya, toh attacker <code>&lt;img src=x onerror=alert('Hacked')&gt;</code> daal sakta hai. Ise <b>XSS (Cross-Site Scripting)</b> kehte hain."</div>
+    <div class="warn">⚠️ <b>Security Rule:</b> User input ko render karne ke liye hamesha <code>textContent</code> use karo, kabhi <code>innerHTML</code> nahi. Aur password fields par hamesha <code>type="password"</code> aur HTTPS use karo.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>Form Validation Checklist</h3>
+    <ul>
+      <li><b>HTML5:</b> <code>required</code>, <code>type</code>, <code>minlength</code>, <code>pattern</code></li>
+      <li><b>JS Clean-up:</b> <code>input.value.trim()</code> (spaces hatao)</li>
+      <li><b>UX:</b> Inline error text + <code>aria-invalid="true"</code> (accessibility ke liye)</li>
+      <li><b>Security:</b> Client = UX only | Server = Source of truth | <code>textContent</code> = XSS safe</li>
+    </ul>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Signup Form with Custom Inline Errors</h3>
+    <pre class="src">&lt;form id="signup-form" novalidate&gt;
+  &lt;input id="email" type="email" placeholder="Email"&gt;
+  &lt;small id="email-err" style="color:red;display:block"&gt;&lt;/small&gt;
+
+  &lt;input id="pass" type="password" placeholder="Password (min 8 chars)"&gt;
+  &lt;small id="pass-err" style="color:red;display:block"&gt;&lt;/small&gt;
+
+  &lt;button type="submit"&gt;Create Account&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+  const form = document.querySelector("#signup-form");
+  const email = document.querySelector("#email");
+  const pass = document.querySelector("#pass");
+  const emailErr = document.querySelector("#email-err");
+  const passErr = document.querySelector("#pass-err");
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    let isValid = true;
+    const emailVal = email.value.trim();
+    const passVal = pass.value;
+
+    emailErr.textContent = "";
+    passErr.textContent = "";
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+      emailErr.textContent = "Sahi email address daalein (e.g. name@domain.com)";
+      isValid = false;
+    }
+    if (passVal.length &lt; 8) {
+      passErr.textContent = "Password kam se kam 8 characters ka hona chahiye";
+      isValid = false;
+    }
+
+    if (isValid) {
+      alert("Account ready for: " + emailVal);
+      form.reset();
+    }
+  });
+&lt;/script&gt;</pre>
+    <div class="out">Galat email aur chhota password dalne par dono fields ke neeche clean red error text dikhta hai. Sahi data dalne par submit success hota hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: Live Password Strength Meter</h3>
+    <pre class="src">&lt;input id="pwd" type="password" placeholder="Strong password banao"&gt;
+&lt;p id="strength"&gt;Strength: —&lt;/p&gt;
+
+&lt;script&gt;
+  const pwd = document.querySelector("#pwd");
+  const strength = document.querySelector("#strength");
+
+  pwd.addEventListener("input", function(e) {
+    const val = e.target.value;
+    let score = 0;
+    if (val.length &gt;= 8) score++;
+    if (/[A-Z]/.test(val)) score++;
+    if (/[0-9]/.test(val)) score++;
+    if (/[^A-Za-z0-9]/.test(val)) score++;
+
+    const labels = ["Weak", "Weak", "Medium", "Strong", "Very Strong"];
+    const colors = ["gray", "red", "orange", "blue", "green"];
+    strength.textContent = "Strength: " + labels[score];
+    strength.style.color = colors[score];
+  });
+&lt;/script&gt;</pre>
+    <div class="out">Type karte waqt: "abc" → Weak (red), "Abc12345" → Strong (blue), "Abc12345@" → Very Strong (green).</div>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: XSS Demo — Kyu textContent Use Karein</h3>
+    <pre class="src">&lt;p id="safe-out"&gt;&lt;/p&gt;
+&lt;script&gt;
+  const userComment = "&lt;img src=x onerror=alert('XSS')&gt; Nice post!";
+  // Safe: HTML ko plain text ki tarah dikhayega
+  document.querySelector("#safe-out").textContent = userComment;
+&lt;/script&gt;</pre>
+    <div class="out">Screen par literal text dikhta hai: &lt;img src=x onerror=alert('XSS')&gt; Nice post! (Koi alert popup run nahi hota).</div>
+    <p>Agar yahan <code>innerHTML</code> hota toh script execute ho jaati!</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> Agar maine JS se validation laga di toh kya backend par validation ki zaroorat nahi hai?<br>
+    <b style="color:var(--green)">A:</b> Zaroorat 100% hai! Koi bhi user browser ka JS disable kar sakta hai ya Postman/curl se seedha backend API par galat data bhej sakta hai. Backend validation mandatory hai.</p>
+
+    <p><b>Q:</b> <code>novalidate</code> attribute form par kyu lagate hain?<br>
+    <b style="color:var(--green)">A:</b> Jab aap apna custom JS error UI dikhana chahte ho aur browser ke default popup bubbles ko band karna chahte ho, tab <code>&lt;form novalidate&gt;</code> lagate hain.</p>
+
+    <p><b>Q:</b> Kya password par <code>.trim()</code> lagana chahiye?<br>
+    <b style="color:var(--green)">A:</b> Generally nahi! Kuch log password mein space rakhna pasand karte hain. <code>.trim()</code> email, username, aur name fields par lagana chahiye.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <div class="card">
+    <p><b>Total Marks: 5</b> (Har sahi jawab = 1 mark)</p>
+    <ol>
+      <li>Sirf spaces dalne par form submit hone se rokne ke liye kaunsa string method use karte hain? <br><i>(Ans: <code>.trim()</code>)</i></li>
+      <li>Browser ki default HTML5 validation popups band karne ka form attribute kya hai? <br><i>(Ans: <code>novalidate</code>)</i></li>
+      <li>Client-side validation security ke liye kaafi kyu nahi hai? <br><i>(Ans: User DevTools/Postman se JS bypass kar sakta hai)</i></li>
+      <li>User ke input ko page par dikhate waqt XSS se bachne ke liye kya use karein? <br><i>(Ans: <code>textContent</code>, na ki <code>innerHTML</code>)</i></li>
+      <li>Regex pattern ko string ke against check karne ka JS method kya hai? <br><i>(Ans: <code>regex.test(str)</code>)</i></li>
+    </ol>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>Ek Registration Form banao: Name (min 3 chars), Email (valid format), Phone (exact 10 digits), Password (min 8 chars), aur Confirm Password (dono match hone chahiye).</li>
+      <li>Har field ke neeche inline error message dikhao aur input par typing start hote hi error clear kar do.</li>
+      <li>Sahi submit hone par submit button ko 2 seconds ke liye disable karke "Submitting..." dikhao (double-submit prevention).</li>
+      <li><b>Bonus Challenge:</b> Password input ke bagal mein ek "Show / Hide" eye button banao jo <code>type="password"</code> aur <code>type="text"</code> ke beech toggle kare.</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>HTML5 validation attributes (<code>required</code>, <code>pattern</code>) use kiye</span></label>
+    <label><input type="checkbox" data-id="c2"><span><code>novalidate</code> ke sath custom inline error messages banaye</span></label>
+    <label><input type="checkbox" data-id="c3"><span><code>.trim()</code> aur Regex <code>.test()</code> se input validate kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Live password strength indicator banaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Client vs Server validation aur XSS safety (<code>textContent</code>) samjha</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day21.html"><span class="dir">← PREV</span>CSS Animations, Transitions aur Micro-interactions</a>
+    <a href="day23.html"><span class="dir">NEXT →</span>Responsive Navigation — Hamburger Menu, Mobile First</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d22-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

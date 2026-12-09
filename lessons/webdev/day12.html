@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 12 — Conditionals, Loops aur Functions | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day12.html">Day 12</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 12 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 12</div>
+    <h1>Conditionals, Loops aur Functions 🧠</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Beginner</span>
+      <span class="chip">🎯 if/else + === + for/while Loops + Reusable Functions</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Day 11 Recap + Homework Check</td><td>Quick Q&amp;A</td></tr>
+    <tr><td>10–28 min</td><td>Conditionals: <code>if</code>, <code>else if</code>, <code>else</code> + Comparison (<code>===</code> vs <code>==</code>)</td><td>Board + Code</td></tr>
+    <tr><td>28–45 min</td><td>Logical Operators (<code>&amp;&amp;</code>, <code>||</code>, <code>!</code>)</td><td>Real-life Examples</td></tr>
+    <tr><td>45–60 min</td><td>Loops: <code>for</code> loop aur <code>while</code> loop</td><td>Live Coding</td></tr>
+    <tr><td>60–75 min</td><td>Functions: Declaration, Parameters, <code>return</code> keyword</td><td>Analogy + Demo</td></tr>
+    <tr><td>75–85 min</td><td>Practice + 5-min Test</td><td>Hands-on</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: if / else — Traffic Light Analogy 🚦</h3>
+    <div class="speak">"Zindagi mein har faisla condition pe hota hai: <i>Agar barish ho rahi hai toh chhata le jao, warna dhoop ka chashma lagao.</i> Code mein bhi yahi <code>if / else</code> hai! Aur agar 2 se zyada options hon (Red, Yellow, Green), toh <code>else if</code> lagate hain."</div>
+    <p><b>Comparison Operators:</b> <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>===</code> (strict equal), <code>!==</code> (not equal).</p>
+    <div class="warn">⚠️ <b>JS ka Golden Rule:</b> Hamesha triple equals <code>===</code> use karo, double <code>==</code> nahi! Kyunki <code>5 == "5"</code> JS mein <code>true</code> deta hai (type ignore karta hai), jabki <code>5 === "5"</code> sahi se <code>false</code> deta hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Logical Operators (&amp;&amp;, ||, !) 🔗</h3>
+    <ul>
+      <li><code>&amp;&amp;</code> (AND): Dono conditions true honi chahiye (e.g., Email sahi <b>aur</b> Password sahi → Login!).</li>
+      <li><code>||</code> (OR): Koi ek bhi true ho toh chalega (e.g., Cash <b>ya</b> UPI → Payment done!).</li>
+      <li><code>!</code> (NOT): Ulta kar deta hai (<code>!true</code> becomes <code>false</code>).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Loops — Ek hi Kaam Baar-Baar 🔁</h3>
+    <div class="speak">"Agar tumhe console mein 1 se 100 tak print karna ho, toh kya 100 baar <code>console.log()</code> likhoge? Nahi! Computer repeat kaam karne ke liye bana hai. <code>for</code> loop mein 3 cheezein hoti hain: <b>Start</b>, <b>Condition (kab tak)</b>, aur <b>Step (kitna badhana hai)</b>."</div>
+    <div class="warn">⚠️ <b>Infinite Loop Warning:</b> Agar condition hamesha true rahi (e.g., <code>i++</code> likhna bhool gaye), toh browser tab hang ho jayega!</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Functions — Juice Machine Analogy 🥤</h3>
+    <div class="speak">"Function ek juice machine jaisa hai. Tum andar fal daalte ho (<b>Parameters / Input</b>), machine andar kaam karti hai (<b>Function Body</b>), aur tumhe glass mein juice wapas milta hai (<b><code>return</code> / Output</b>). Ek baar machine bana lo, phir jitni baar chaho call karo!"</div>
+    <p><code>console.log()</code> sirf screen pe dikhata hai, jabki <code>return</code> value ko wapas bhejta hai taaki hum usse kisi variable mein save kar sakein.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>Syntax Blueprints</h3>
+    <pre class="src">// 1. Conditional
+if (condition) { ... } else if (cond2) { ... } else { ... }
+
+// 2. For Loop
+for (let i = 1; i &lt;= 5; i++) {
+  console.log(i);
+}
+
+// 3. Function
+function add(a, b) {
+  return a + b;
+}</pre>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Grade Checker (if / else if / else)</h3>
+    <pre class="src">const marks = 82;
+
+if (marks &gt;= 90) {
+  console.log("Grade A+");
+} else if (marks &gt;= 75) {
+  console.log("Grade A");
+} else if (marks &gt;= 50) {
+  console.log("Pass");
+} else {
+  console.log("Needs Improvement");
+}</pre>
+    <div class="out">Grade A</div>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: Multiplication Table with for Loop</h3>
+    <pre class="src">const num = 5;
+for (let i = 1; i &lt;= 5; i++) {
+  console.log(`${num} x ${i} = ${num * i}`);
+}</pre>
+    <div class="out">5 x 1 = 5
+5 x 2 = 10
+5 x 3 = 15
+5 x 4 = 20
+5 x 5 = 25</div>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: Reusable Discount Function</h3>
+    <pre class="src">function applyDiscount(price, percent) {
+  const saved = (price * percent) / 100;
+  return price - saved;
+}
+
+const final1 = applyDiscount(1000, 20);
+const final2 = applyDiscount(2500, 10);
+
+console.log("Final 1:", final1);
+console.log("Final 2:", final2);</pre>
+    <div class="out">Final 1: 800
+Final 2: 2250</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> <code>for</code> loop aur <code>while</code> loop kab use karte hain?<br>
+    <b style="color:var(--green)">A:</b> Jab aapko pehle se pata ho ki kitni baar chalana hai (jaise 1 se 10 tak), toh <code>for</code> loop best hai. Jab pata na ho (jaise "jab tak user sahi password na daale"), toh <code>while</code> loop use karte hain.</p>
+
+    <p><b>Q:</b> Function ke andar <code>return</code> ke baad koi code likhein toh chalega?<br>
+    <b style="color:var(--green)">A:</b> Nahi! <code>return</code> execute hote hi function wahin khatam ho jaata hai aur caller ke paas wapas aa jaata hai.</p>
+
+    <p><b>Q:</b> <code>===</code> aur <code>=</code> mein kya farq hai?<br>
+    <b style="color:var(--green)">A:</b> Single <code>=</code> value assign karne ke liye hai (<code>let x = 5</code>). Triple <code>===</code> do values compare karne ke liye hai (<code>x === 5</code>).</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min — Total 10 Marks)</h2>
+  <div class="card">
+    <ol>
+      <li><code>10 == "10"</code> aur <code>10 === "10"</code> ka result kya aayega? <b>(2 marks)</b></li>
+      <li>Agar dono conditions true honi zaroori hon, toh kaunsa logical operator lagate hain? <b>(2 marks)</b></li>
+      <li><code>for (let i = 0; i &lt; 3; i++)</code> loop kitni baar chalega? <b>(2 marks)</b></li>
+      <li>Function se koi value bahar bhejne ke liye kaunsa keyword use hota hai? <b>(2 marks)</b></li>
+      <li><code>console.log(true &amp;&amp; false)</code> ka output kya hoga? <b>(2 marks)</b></li>
+    </ol>
+    <div class="tip"><b>Answers:</b> 1) <code>true</code> aur <code>false</code> · 2) <code>&amp;&amp;</code> (AND) · 3) 3 baar (0, 1, 2) · 4) <code>return</code> · 5) <code>false</code></div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li><b>Even/Odd Checker Function:</b> Ek function <code>isEven(num)</code> likho jo check kare ki number even hai ya odd aur result return kare.</li>
+      <li><b>1 se 50 tak FizzBuzz Lite:</b> Loop chalao; jo numbers 3 se divide hon unke liye "Fizz" aur baaki numbers khud print karo.</li>
+      <li><b>Voting &amp; License Checker:</b> Age aur <code>hasID</code> boolean leke <code>if/else</code> aur <code>&amp;&amp;</code> se check karo ki user vote kar sakta hai ya nahi.</li>
+      <li><b>Bonus:</b> Ek function <code>findMax(a, b, c)</code> likho jo teen numbers mein se sabse bada number return kare.</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span><code>if / else if / else</code> aur <code>===</code> comparison use kiya</span></label>
+    <label><input type="checkbox" data-id="c2"><span><code>&amp;&amp;</code>, <code>||</code>, <code>!</code> logical operators test kiye</span></label>
+    <label><input type="checkbox" data-id="c3"><span><code>for</code> loop se table ya counting print ki</span></label>
+    <label><input type="checkbox" data-id="c4"><span><code>while</code> loop ka ek basic example likha</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Parameters aur <code>return</code> ke saath reusable function banaya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student test 10 mein se 7+ score kiya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day11.html"><span class="dir">← PREV</span>Day 11: JavaScript Introduction — Variables, Types, Console</a>
+    <a href="day13.html"><span class="dir">NEXT →</span>Day 13: Arrays aur Objects — Data Handling</a>
+  </div>
+
+  <footer>🧠 PyHero Web Dev • Day 12 of 30 • Kal Arrays aur Objects se real-world data handle karna seekhenge!</footer>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d12-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 26 — Project: Console Banking Application | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day26.html">Day 26</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 26 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 26</div>
+    <h1>Project: Console Banking Application</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 45 min</span>
+      <span class="chip">🏆 Phase 6 — Projects &amp; Career</span>
+      <span class="chip">🎯 OOP + HashMap + Custom Exceptions + Transaction History</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Phase 6 Kickoff: Real projects kyun zaroori hain?</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Requirements &amp; Architecture design (Account, Bank, Exceptions)</td><td>Board design</td></tr>
+    <tr><td>25–45 min</td><td>Custom Exception (<code>InsufficientFundsException</code>) + <code>Account</code> class</td><td>Live coding</td></tr>
+    <tr><td>45–70 min</td><td><code>BankService</code> with <code>HashMap&lt;String, Account&gt;</code> &amp; Transfer logic</td><td>Live coding</td></tr>
+    <tr><td>70–95 min</td><td>Interactive <code>Scanner</code> menu + Live run &amp; edge cases</td><td>Student practice</td></tr>
+    <tr><td>Last 10 min</td><td>Test + Homework + Code review</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Project Goal — "Sirf Print Nahi, Real Logic" 🏦</h3>
+    <div class="speak">"Ab tak humne OOP, Collections (<code>HashMap</code>, <code>ArrayList</code>), aur Exceptions alag-alag padhe. Aaj un sabko milakar ek <b>Console Banking Application</b> banayenge! User account khol sakega, paise deposit/withdraw kar sakega, doosre account mein transfer kar sakega, aur mini-statement (transaction history) dekh sakega."</div>
+    <p>Board pe features list karo: Create Account, Deposit, Withdraw, Transfer, Check Balance, Transaction History.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Data Structure Choice — ArrayList vs HashMap 🗺️</h3>
+    <div class="speak">"Agar 10,000 accounts hain aur user apna account number <code>ACC1042</code> dalta hai, toh <code>ArrayList</code> mein loop chalane se behtar kya hai? <code>HashMap&lt;String, Account&gt;</code>! Seedha O(1) mein account mil jayega. Aur har account ke andar ek <code>ArrayList&lt;String&gt;</code> hogi jo uski transaction history store karegi."</div>
+    <div class="tip">🍬 Interviewers ko ye design choice explain karna bahut pasand aata hai: "Why HashMap for accounts, ArrayList for history?"</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Safety Guards — Custom Exceptions 🛡️</h3>
+    <div class="speak">"Banking app mein negative deposit ya balance se zyada withdrawal kabhi allow nahi hona chahiye! Hum ek custom checked/unchecked exception banayenge: <code>InsufficientFundsException</code>. Aur <code>transfer()</code> mein dhyan rakhenge ki agar withdraw fail ho toh receiver ko paise credit na hon!"</div>
+    <div class="warn">⚠️ <code>Scanner</code> mein <code>nextInt()</code> ke baad <code>nextLine()</code> skip hone wala bug aata hai! Ya toh <code>Integer.parseInt(sc.nextLine())</code> use karo ya extra <code>sc.nextLine()</code> lo.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>Class Diagram &amp; Flow</h3>
+    <ul>
+      <li><b>InsufficientFundsException</b> (extends RuntimeException): custom error message.</li>
+      <li><b>Account</b>: <code>accNo</code>, <code>holderName</code>, <code>balance</code> (private), <code>List&lt;String&gt; history</code>, <code>deposit()</code>, <code>withdraw()</code>.</li>
+      <li><b>BankApp</b>: <code>Map&lt;String, Account&gt; accounts</code> + <code>while(true)</code> menu loop with <code>try-catch</code>.</li>
+    </ul>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Custom Exception &amp; Account Class</h3>
+    <pre class="src">import java.util.*;
+
+class InsufficientFundsException extends RuntimeException {
+    public InsufficientFundsException(String msg) {
+        super(msg);
+    }
+}
+
+class Account {
+    private String accNo;
+    private String holderName;
+    private double balance;
+    private List&lt;String&gt; history = new ArrayList&lt;&gt;();
+
+    public Account(String accNo, String holderName, double initialDeposit) {
+        this.accNo = accNo;
+        this.holderName = holderName;
+        this.balance = initialDeposit;
+        history.add("Account opened with ₹" + initialDeposit);
+    }
+
+    public String getAccNo() { return accNo; }
+    public String getHolderName() { return holderName; }
+    public double getBalance() { return balance; }
+
+    public void deposit(double amount) {
+        if (amount &lt;= 0) throw new IllegalArgumentException("Amount positive hona chahiye!");
+        balance += amount;
+        history.add("Deposited: +₹" + amount + " | Bal: ₹" + balance);
+    }
+
+    public void withdraw(double amount) {
+        if (amount &lt;= 0) throw new IllegalArgumentException("Amount positive hona chahiye!");
+        if (amount &gt; balance) {
+            throw new InsufficientFundsException("Balance kam hai! Available: ₹" + balance);
+        }
+        balance -= amount;
+        history.add("Withdrawn: -₹" + amount + " | Bal: ₹" + balance);
+    }
+
+    public void printStatement() {
+        System.out.println("--- Statement for " + holderName + " (" + accNo + ") ---");
+        for (String entry : history) {
+            System.out.println("  • " + entry);
+        }
+    }
+}</pre>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: BankService &amp; Interactive Flow</h3>
+    <pre class="src">public class BankApp {
+    private static Map&lt;String, Account&gt; accounts = new HashMap&lt;&gt;();
+
+    static void transfer(String fromAcc, String toAcc, double amount) {
+        Account src = accounts.get(fromAcc);
+        Account dest = accounts.get(toAcc);
+        if (src == null || dest == null) {
+            throw new IllegalArgumentException("Invalid account number!");
+        }
+        src.withdraw(amount); // Agar fail hua toh yahin exception aayega
+        dest.deposit(amount);
+        System.out.println("Transfer successful: ₹" + amount + " (" + fromAcc + " -&gt; " + toAcc + ")");
+    }
+
+    public static void main(String[] args) {
+        accounts.put("ACC101", new Account("ACC101", "Aarav", 5000));
+        accounts.put("ACC102", new Account("ACC102", "Priya", 2000));
+
+        try {
+            accounts.get("ACC101").deposit(1500);
+            transfer("ACC101", "ACC102", 2500);
+            accounts.get("ACC101").withdraw(10000); // Exception trigger hoga
+        } catch (Exception e) {
+            System.out.println("⚠️ Error: " + e.getMessage());
+        }
+
+        accounts.get("ACC101").printStatement();
+        accounts.get("ACC102").printStatement();
+    }
+}</pre>
+    <div class="out">Transfer successful: ₹2500.0 (ACC101 -&gt; ACC102)
+⚠️ Error: Balance kam hai! Available: ₹4000.0
+--- Statement for Aarav (ACC101) ---
+  • Account opened with ₹5000.0
+  • Deposited: +₹1500.0 | Bal: ₹6500.0
+  • Withdrawn: -₹2500.0 | Bal: ₹4000.0
+--- Statement for Priya (ACC102) ---
+  • Account opened with ₹2000.0
+  • Deposited: +₹2500.0 | Bal: ₹4500.0</div>
+    <p>Dekho kaise <code>try-catch</code> ne program ko crash hone se bachaya aur statement bilkul accurate raha!</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> Agar program band ho jaye toh kya saara data gayab ho jayega?<br>
+    <b style="color:var(--green)">A:</b> Haan, kyunki abhi data RAM (<code>HashMap</code>) mein hai. Isko permanent banane ke liye aap Day 20 ka File I/O (CSV/serialization) ya Day 23 ka JDBC (MySQL) jodein!</p>
+
+    <p><b>Q:</b> <code>transfer()</code> mein agar <code>src.withdraw()</code> chal jaye aur kisi reason se <code>dest.deposit()</code> fail ho jaye toh?<br>
+    <b style="color:var(--green)">A:</b> Real banking mein isko <b>Rollback / Transaction</b> kehte hain. Agar deposit fail ho toh <code>catch</code> block mein <code>src.deposit(amount)</code> wapas kar dena chahiye.</p>
+
+    <p><b>Q:</b> Account number automatically generate kaise karein?<br>
+    <b style="color:var(--green)">A:</b> Day 14 wala <code>static int counter = 100;</code> use karo aur <code>"ACC" + (++counter)</code> bana lo!</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min — Total 10 Marks)</h2>
+  <div class="card">
+    <ol>
+      <li>Accounts store karne ke liye <code>HashMap</code> kyun use kiya gaya? (2 marks)</li>
+      <li><code>InsufficientFundsException</code> kis class ko extend karta hai? (2 marks)</li>
+      <li><code>transfer()</code> method mein pehle <code>withdraw()</code> call karna kyun zaroori hai <code>deposit()</code> se? (3 marks)</li>
+      <li>Transaction history store karne ke liye humne kaunsa collection use kiya? (3 marks)</li>
+    </ol>
+    <details>
+      <summary style="cursor:pointer;color:var(--accent);font-weight:600;margin-top:8px">Answers Dekho</summary>
+      <p style="margin-top:8px"><b>1.</b> Account number se O(1) fast lookup ke liye. <b>2.</b> <code>RuntimeException</code> (ya <code>Exception</code>). <b>3.</b> Taaki agar sender ke paas paise na hon toh exception aa jaye aur receiver ko galti se paise credit na hon. <b>4.</b> <code>ArrayList&lt;String&gt;</code>.</p>
+    </details>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>Upar wale <code>BankApp</code> mein <code>Scanner</code> ke saath ek poora <code>while</code> menu jodo (1. Create Account, 2. Deposit, 3. Withdraw, 4. Transfer, 5. Statement, 6. Exit).</li>
+      <li>Har account ke liye 4-digit PIN set karo aur withdraw/transfer se pehle PIN verify karo.</li>
+      <li><b>Bonus Challenge:</b> File I/O (Day 20) use karke exit karte waqt saare accounts aur balances <code>accounts.txt</code> mein save karo!</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Banking project ka class design samjha</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Custom exception <code>InsufficientFundsException</code> banaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span><code>HashMap</code> mein accounts aur <code>ArrayList</code> mein history store ki</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Safe <code>transfer()</code> logic implement aur test kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Interactive Scanner menu khud run kiya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day25.html"><span class="dir">← PREV</span>Day 25: Spring Boot Hello World — REST API Introduction</a>
+    <a href="day27.html"><span class="dir">NEXT →</span>Day 27: Project: Library Management System</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d26-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

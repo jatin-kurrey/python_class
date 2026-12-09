@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 4 — Tables aur Forms — Input Types, Validation | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day4.html">Day 4</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 4 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 4</div>
+    <h1>Tables aur Forms — Input Types, Validation 📋</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Beginner</span>
+      <span class="chip">🎯 HTML Tables + Forms + Input Types + Built-in Validation</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Day 3 Recap + Homework Review</td><td>Quick Q&amp;A</td></tr>
+    <tr><td>10–25 min</td><td>HTML Tables: <code>table</code>, <code>tr</code>, <code>th</code>, <code>td</code>, <code>thead</code>/<code>tbody</code></td><td>Board + Code</td></tr>
+    <tr><td>25–40 min</td><td>Forms Intro: <code>&lt;form&gt;</code>, <code>&lt;label&gt;</code>, <code>&lt;input&gt;</code>, <code>name</code> attribute</td><td>Live Coding</td></tr>
+    <tr><td>40–58 min</td><td>Input Types: text, email, password, number, date, radio, checkbox</td><td>Live Demo</td></tr>
+    <tr><td>58–70 min</td><td><code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code>, aur HTML5 Validation (<code>required</code>, <code>minlength</code>)</td><td>Live Coding</td></tr>
+    <tr><td>70–85 min</td><td>Student Registration Form Practice + 5-min Test</td><td>Hands-on</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: HTML Tables — Excel Sheet jaisa 📊</h3>
+    <div class="speak">"Jab hume marksheet, time table, ya price list dikhani ho — toh rows aur columns chahiye hote hain. HTML mein poora dabba hai <code>&lt;table&gt;</code>. Har row hai <code>&lt;tr&gt;</code> (Table Row). Row ke andar agar heading cell hai toh <code>&lt;th&gt;</code> (bold aur centered), aur normal data cell hai toh <code>&lt;td&gt;</code> (Table Data)."</div>
+    <p><b>Structure clean rakho:</b> Header rows ko <code>&lt;thead&gt;</code> mein aur data rows ko <code>&lt;tbody&gt;</code> mein rakhna best practice hai.</p>
+    <div class="warn">⚠️ Kabhi bhi poori website ka layout banane ke liye <code>&lt;table&gt;</code> use mat karo (ye 1990s ka purana tarika tha). Table sirf tabular data ke liye hai!</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Forms — User se Data Lena 📝</h3>
+    <div class="speak">"Ab tak hum website pe sirf data <b>dikha</b> rahe the. Lekin login karne, signup karne, ya search karne ke liye user se data <b>lena</b> padta hai. Iska kaam karta hai <code>&lt;form&gt;</code>."</div>
+    <ul>
+      <li><code>&lt;label for="email"&gt;</code> — Input box ke upar ka naam. <code>for</code> aur input ka <code>id</code> match karne se label pe click karne par cursor khud box mein chala jaata hai!</li>
+      <li><code>name="username"</code> — Sabse zaroori attribute! Server ko isi naam se pata chalta hai ki kaunsa data aaya hai.</li>
+      <li><code>placeholder="Apna naam likho"</code> — Box ke andar halka hint text.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Input Types — Har Kaam ke Liye Alag Box 🎛️</h3>
+    <div class="speak">"Ek hi <code>&lt;input&gt;</code> tag apna roop badal leta hai sirf <code>type</code> attribute change karne se!"</div>
+    <ul>
+      <li><code>type="text"</code> — Normal text (Naam, Shehar)</li>
+      <li><code>type="email"</code> — Email format (<code>@</code> check karta hai)</li>
+      <li><code>type="password"</code> — Dots (••••) dikhata hai</li>
+      <li><code>type="number"</code> — Sirf numbers + up/down arrows</li>
+      <li><code>type="date"</code> — Calendar picker khud aa jaata hai!</li>
+      <li><code>type="radio"</code> — Kai options mein se <b>sirf ek</b> chunna (e.g., Gender) — sabka <code>name</code> same hona chahiye!</li>
+      <li><code>type="checkbox"</code> — Ek se zyada options chunna (e.g., Skills)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Built-in HTML5 Validation 🛡️</h3>
+    <div class="speak">"Bina ek bhi line JavaScript likhe, HTML khud galat form submit hone se rok sakta hai!"</div>
+    <ul>
+      <li><code>required</code> — Khali chhoda toh submit nahi hoga.</li>
+      <li><code>minlength="6"</code> — Kam se kam 6 characters (password ke liye).</li>
+      <li><code>min="18" max="60"</code> — Number range check.</li>
+    </ul>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Table &amp; Form Core Tags</h3>
+    <ol>
+      <li><b>Table Tags:</b> <code>&lt;table&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tr&gt;</code> (Row), <code>&lt;th&gt;</code> (Header cell), <code>&lt;td&gt;</code> (Data cell).</li>
+      <li><b>Colspan / Rowspan:</b> Ek cell ko 2 columns mein failane ke liye <code>colspan="2"</code>.</li>
+      <li><b>Form Tags:</b> <code>&lt;form&gt;</code>, <code>&lt;label&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;select&gt;</code> + <code>&lt;option&gt;</code>, <code>&lt;button type="submit"&gt;</code>.</li>
+      <li><b>Radio Rule:</b> Ek group ke sabhi radio buttons ka <code>name</code> attribute <b>same</b> hona chahiye tabhi ek select hoga.</li>
+    </ol>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Student Marks Table</h3>
+    <pre class="src">&lt;table border="1"&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Naam&lt;/th&gt;
+      &lt;th&gt;Subject&lt;/th&gt;
+      &lt;th&gt;Marks&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Aarav&lt;/td&gt;
+      &lt;td&gt;HTML&lt;/td&gt;
+      &lt;td&gt;92&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Priya&lt;/td&gt;
+      &lt;td&gt;CSS&lt;/td&gt;
+      &lt;td&gt;95&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</pre>
+    <div class="out">+--------+---------+-------+
+| Naam   | Subject | Marks |
++--------+---------+-------+
+| Aarav  | HTML    | 92    |
+| Priya  | CSS     | 95    |
++--------+---------+-------+</div>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: Registration Form with Validation</h3>
+    <pre class="src">&lt;form&gt;
+  &lt;label for="uname"&gt;Full Name:&lt;/label&gt;&lt;br&gt;
+  &lt;input type="text" id="uname" name="uname" placeholder="Rahul Sharma" required&gt;&lt;br&gt;&lt;br&gt;
+
+  &lt;label for="uemail"&gt;Email:&lt;/label&gt;&lt;br&gt;
+  &lt;input type="email" id="uemail" name="uemail" required&gt;&lt;br&gt;&lt;br&gt;
+
+  &lt;label for="upass"&gt;Password (min 6 chars):&lt;/label&gt;&lt;br&gt;
+  &lt;input type="password" id="upass" name="upass" minlength="6" required&gt;&lt;br&gt;&lt;br&gt;
+
+  &lt;label for="age"&gt;Age:&lt;/label&gt;&lt;br&gt;
+  &lt;input type="number" id="age" name="age" min="12" max="99"&gt;&lt;br&gt;&lt;br&gt;
+
+  &lt;button type="submit"&gt;Register Karein&lt;/button&gt;
+&lt;/form&gt;</pre>
+    <div class="out">Full Name: [ Rahul Sharma         ]
+Email:     [                      ]
+Password:  [ ••••••               ]
+Age:       [ 18 ↕ ]
+[ Register Karein ]  (Khali chhodne pe browser "Please fill out this field" popup dega)</div>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: Radio, Checkbox, Select Dropdown aur Textarea</h3>
+    <pre class="src">&lt;form&gt;
+  &lt;p&gt;Course Mode:&lt;/p&gt;
+  &lt;input type="radio" id="online" name="mode" value="online"&gt;
+  &lt;label for="online"&gt;Online&lt;/label&gt;
+  &lt;input type="radio" id="offline" name="mode" value="offline"&gt;
+  &lt;label for="offline"&gt;Offline&lt;/label&gt;&lt;br&gt;&lt;br&gt;
+
+  &lt;label for="city"&gt;City:&lt;/label&gt;
+  &lt;select id="city" name="city"&gt;
+    &lt;option value="delhi"&gt;Delhi&lt;/option&gt;
+    &lt;option value="mumbai"&gt;Mumbai&lt;/option&gt;
+    &lt;option value="jaipur"&gt;Jaipur&lt;/option&gt;
+  &lt;/select&gt;&lt;br&gt;&lt;br&gt;
+
+  &lt;label for="bio"&gt;Message:&lt;/label&gt;&lt;br&gt;
+  &lt;textarea id="bio" name="bio" rows="3" cols="30" placeholder="Kuch likhein..."&gt;&lt;/textarea&gt;
+&lt;/form&gt;</pre>
+    <div class="out">Course Mode: (•) Online   ( ) Offline
+City: [ Delhi ▼ ]
+Message: [ Kuch likhein...          ]</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> Mere radio buttons mein dono select ho rahe hain, ek hi kyu nahi ho raha?<br>
+    <b style="color:var(--green)">A:</b> Kyunki aapne dono radio inputs ka <code>name</code> attribute alag-alag likha hai ya likhna bhool gaye. Dono mein <code>name="mode"</code> same likho.</p>
+
+    <p><b>Q:</b> <code>&lt;th&gt;</code> aur <code>&lt;td&gt;</code> mein kya farq hai?<br>
+    <b style="color:var(--green)">A:</b> <code>&lt;th&gt;</code> (Table Header) column/row ki heading hoti hai — default mein bold aur center hoti hai. <code>&lt;td&gt;</code> (Table Data) normal cell hota hai — left-aligned aur regular text.</p>
+
+    <p><b>Q:</b> Form submit karne par page reload kyu ho jaata hai?<br>
+    <b style="color:var(--green)">A:</b> Ye HTML form ka default behaviour hai — wo data server pe bhej ke page refresh karta hai. Aage JavaScript mein hum <code>preventDefault()</code> se isko control karna seekhenge.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min — Total 10 Marks)</h2>
+  <div class="card">
+    <ol>
+      <li>Table mein ek nayi row add karne ke liye kaunsa tag use hota hai? <b>(2 marks)</b></li>
+      <li><code>&lt;label&gt;</code> ke <code>for</code> attribute ko input ke kis attribute se match kiya jaata hai? <b>(2 marks)</b></li>
+      <li>Password chhupane ke liye <code>&lt;input&gt;</code> ka <code>type</code> kya hona chahiye? <b>(2 marks)</b></li>
+      <li>Dropdown menu banane ke liye kaunse 2 tags use hote hain? <b>(2 marks)</b></li>
+      <li>Kisi input field ko mandatory (zaroori) banane ke liye kaunsa attribute lagate hain? <b>(2 marks)</b></li>
+    </ol>
+    <div class="tip"><b>Answers:</b> 1) <code>&lt;tr&gt;</code> · 2) <code>id</code> · 3) <code>type="password"</code> · 4) <code>&lt;select&gt;</code> aur <code>&lt;option&gt;</code> · 5) <code>required</code></div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>Apni class ka <b>Weekly Time Table</b> HTML <code>&lt;table&gt;</code> mein banao (kam se kam 5 days × 4 periods).</li>
+      <li>Ek <b>College Admission Form</b> banao jisme: Name, Email, Phone (<code>type="tel"</code>), DOB (<code>type="date"</code>), Gender (Radio), Course (Select dropdown), aur Hobbies (Checkboxes) hon — sabhi mein proper <code>label</code> aur <code>required</code> laga ho.</li>
+      <li><b>Bonus:</b> Table mein <code>colspan="2"</code> ka use karke "Lunch Break" ko poore row mein merge karke dikhao.</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span><code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code> se data table banaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span><code>&lt;label for="..."&gt;</code> ko input ke <code>id</code> se connect kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Text, email, password, number aur date input types test kiye</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Radio buttons mein same <code>name</code> use karke single-choice test kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span><code>required</code> aur <code>minlength</code> validation browser mein check kiya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student test 10 mein se 7+ score kiya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day3.html"><span class="dir">← PREV</span>Day 3: Lists, Links, Images aur Media</a>
+    <a href="day5.html"><span class="dir">NEXT →</span>Day 5: Semantic HTML, SEO Basics + Project: Personal Profile Page</a>
+  </div>
+
+  <footer>📋 PyHero Web Dev • Day 4 of 30 • Kal Semantic HTML seekh ke Phase 1 ka pehla Project banayenge!</footer>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d4-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

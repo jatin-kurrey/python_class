@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 3 — Lists, Links, Images aur Media | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day3.html">Day 3</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 3 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 3</div>
+    <h1>Lists, Links, Images aur Media 🔗</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Beginner</span>
+      <span class="chip">🎯 Lists + Anchor Links + Images + Audio/Video</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Day 2 Recap + Boilerplate Warmup</td><td>Quick Check</td></tr>
+    <tr><td>10–25 min</td><td>HTML Lists: <code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, <code>&lt;li&gt;</code> aur Nested Lists</td><td>Live Coding</td></tr>
+    <tr><td>25–42 min</td><td>Links (<code>&lt;a&gt;</code>): External, Internal, <code>target="_blank"</code>, Section Jump</td><td>Board + Demo</td></tr>
+    <tr><td>42–58 min</td><td>Images (<code>&lt;img&gt;</code>): <code>src</code>, <code>alt</code>, Relative vs Absolute Paths</td><td>Live Coding</td></tr>
+    <tr><td>58–70 min</td><td>Media: <code>&lt;audio&gt;</code>, <code>&lt;video&gt;</code>, aur YouTube <code>&lt;iframe&gt;</code></td><td>Live Demo</td></tr>
+    <tr><td>70–85 min</td><td>Mini Multi-Page Practice + 5-min Test</td><td>Student Exercise</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Lists — Shopping List vs Recipe Steps 📝</h3>
+    <div class="speak">"Socho tum bazaar ja rahe ho: doodh, bread, ande — inka order zaroori nahi, bas bullet points chahiye. Ye hai <b>Unordered List (<code>&lt;ul&gt;</code>)</b>. Par agar tum chai banane ke steps likho: 1) Paani ubalo, 2) Patti daalo — yahan order zaroori hai. Ye hai <b>Ordered List (<code>&lt;ol&gt;</code>)</b>. Dono ke andar har item <code>&lt;li&gt;</code> (List Item) mein likha jaata hai."</div>
+    <p>Navbar menus aur todo lists web pe isi <code>&lt;ul&gt;</code> se bante hain!</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Anchor Tag (&lt;a&gt;) — Web ka Jaadu 🔗</h3>
+    <div class="speak">"HTML mein 'HyperText' ka matlab hi hai ek page se doosre page pe jump karna! <code>&lt;a&gt;</code> (Anchor) tag ek darwaza hai. <code>href</code> (Hypertext Reference) attribute batata hai ki darwaza kholne pe kahan jaana hai."</div>
+    <ul>
+      <li><b>External link:</b> <code>href="https://google.com"</code></li>
+      <li><b>New tab mein kholna:</b> <code>target="_blank" rel="noopener noreferrer"</code></li>
+      <li><b>Apne hi doosre page pe:</b> <code>href="about.html"</code></li>
+      <li><b>Same page ke kisi section pe:</b> <code>href="#contact"</code> (us element pe <code>id="contact"</code> hona chahiye)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Images (&lt;img&gt;) aur File Paths 🖼️</h3>
+    <div class="speak">"<code>&lt;img&gt;</code> ek void tag hai (iska closing tag nahi hota). Isme 2 zaroori attributes hote hain: <code>src</code> (photo kahan rakhi hai) aur <code>alt</code> (agar photo load na ho ya blind user screen reader use kare, toh kya text dikhe)."</div>
+    <p><b>Relative vs Absolute Path:</b></p>
+    <ul>
+      <li><b>Absolute Path:</b> Poora internet URL (e.g., <code>https://example.com/pic.jpg</code>).</li>
+      <li><b>Relative Path:</b> Apne folder ke hisaab se (e.g., <code>images/photo.jpg</code> ya ek folder piche jaane ke liye <code>../pic.jpg</code>).</li>
+    </ul>
+    <div class="warn">⚠️ <b>Sabse badi galti:</b> Student <code>C:\Users\Rahul\Desktop\pic.jpg</code> path daal dete hain. Ye sirf unke laptop pe chalega, kisi aur ke computer ya server pe nahi! Hamesha project folder ke andar <code>images/</code> folder banao aur relative path use karo.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Audio, Video aur Embeds 🎬</h3>
+    <div class="speak">"HTML5 mein video aur audio chalana bahut aasan hai — bina kisi extra plugin ke sirf <code>&lt;video&gt;</code> aur <code>&lt;audio&gt;</code> tag lagao aur <code>controls</code> attribute likh do taaki Play/Pause button dikhe."</div>
+    <p>YouTube video lagane ke liye YouTube pe Share → Embed → <code>&lt;iframe&gt;</code> code copy karke paste karna dikhao.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Essential Tags Summary</h3>
+    <ol>
+      <li><code>&lt;ul&gt;</code> + <code>&lt;li&gt;</code>: Bullet list (Unordered).</li>
+      <li><code>&lt;ol&gt;</code> + <code>&lt;li&gt;</code>: Numbered list (Ordered, <code>type="A"</code> ya <code>start="5"</code> bhi de sakte hain).</li>
+      <li><code>&lt;a href="url" target="_blank"&gt;Text&lt;/a&gt;</code>: Hyperlink.</li>
+      <li><code>&lt;img src="path" alt="description" width="300"&gt;</code>: Image (no closing tag).</li>
+      <li><code>&lt;video src="clip.mp4" controls width="400"&gt;&lt;/video&gt;</code>: Video player.</li>
+    </ol>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Unordered, Ordered aur Nested Lists</h3>
+    <pre class="src">&lt;h3&gt;Web Dev Skills (Unordered)&lt;/h3&gt;
+&lt;ul&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+  &lt;li&gt;JavaScript
+    &lt;ol&gt;
+      &lt;li&gt;Variables&lt;/li&gt;
+      &lt;li&gt;DOM&lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</pre>
+    <div class="out">Web Dev Skills (Unordered)
+• HTML
+• CSS
+• JavaScript
+   1. Variables
+   2. DOM</div>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: Links — External, Email aur Phone</h3>
+    <pre class="src">&lt;p&gt;
+  Search on &lt;a href="https://www.google.com" target="_blank" rel="noopener"&gt;Google&lt;/a&gt;
+&lt;/p&gt;
+&lt;p&gt;
+  &lt;a href="mailto:hello@pyhero.in"&gt;Email Bhejo&lt;/a&gt; |
+  &lt;a href="tel:+919876543210"&gt;Call Karein&lt;/a&gt;
+&lt;/p&gt;</pre>
+    <div class="out">Search on Google (blue underlined link — new tab mein khulega)
+Email Bhejo | Call Karein</div>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: Image (Clickable Image Link) + Video</h3>
+    <pre class="src">&lt;!-- Clickable Image --&gt;
+&lt;a href="https://pyhero.in" target="_blank"&gt;
+  &lt;img src="images/hero.jpg" alt="PyHero Banner" width="320"&gt;
+&lt;/a&gt;
+
+&lt;!-- Local Video --&gt;
+&lt;video width="320" controls&gt;
+  &lt;source src="media/intro.mp4" type="video/mp4"&gt;
+  Aapka browser video support nahi karta.
+&lt;/video&gt;</pre>
+    <div class="out">[Image: PyHero Banner — 320px wide, click karne pe pyhero.in khulega]
+[Video Player with Play/Pause, Volume, Fullscreen controls]</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> Meri image page pe nahi dikh rahi, bas ek toota hua icon aa raha hai. Kyu?<br>
+    <b style="color:var(--green)">A:</b> 99% cases mein file path ya spelling galat hoti hai (jaise <code>pic.jpg</code> vs <code>pic.png</code>, ya folder ka naam galat). <code>alt</code> text isiliye zaroori hai taaki user ko pata chale wahan kya tha.</p>
+
+    <p><b>Q:</b> Kya image ko clickable link bana sakte hain?<br>
+    <b style="color:var(--green)">A:</b> Haan! Bas <code>&lt;img&gt;</code> tag ko <code>&lt;a href="..."&gt; ... &lt;/a&gt;</code> ke andar rakh do (Demo 3 dekho).</p>
+
+    <p><b>Q:</b> Video autoplay kyu nahi hota browser mein?<br>
+    <b style="color:var(--green)">A:</b> Chrome/Safari user experience bachane ke liye aawaz wale autoplay videos block karte hain. Agar <code>autoplay</code> chalana ho toh saath mein <code>muted</code> attribute lagana padta hai.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min — Total 10 Marks)</h2>
+  <div class="card">
+    <ol>
+      <li>Numbered list banane ke liye kaunsa tag use hota hai? <b>(2 marks)</b></li>
+      <li>Link ko naye tab mein kholne ke liye kaunsa attribute lagate hain? <b>(2 marks)</b></li>
+      <li><code>&lt;img&gt;</code> tag mein <code>alt</code> attribute ka kya kaam hai? <b>(2 marks)</b></li>
+      <li>Relative path aur Absolute path mein ek difference batao. <b>(2 marks)</b></li>
+      <li><code>&lt;video&gt;</code> tag mein Play/Pause buttons dikhane ke liye kaunsa attribute zaroori hai? <b>(2 marks)</b></li>
+    </ol>
+    <div class="tip"><b>Answers:</b> 1) <code>&lt;ol&gt;</code> · 2) <code>target="_blank"</code> · 3) Image load na hone par fallback text aur accessibility ke liye · 4) Relative project folder se path leta hai, Absolute poora URL hota hai · 5) <code>controls</code></div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li><b>2-Page Mini Website:</b> <code>index.html</code> aur <code>contact.html</code> banao. Dono pages pe ek navigation list (<code>&lt;ul&gt;</code>) ho jisse aap ek page se doosre page pe jaa sako.</li>
+      <li>Apni pasand ki <b>Recipe Page</b> banao: Ingredients <code>&lt;ul&gt;</code> mein, Steps <code>&lt;ol&gt;</code> mein, aur dish ki ek photo <code>&lt;img&gt;</code> tag se lagao.</li>
+      <li><b>Bonus:</b> Kisi educational YouTube video ko <code>&lt;iframe&gt;</code> se apne page pe embed karo aur niche ek "Back to Top" link (<code>href="#top"</code>) lagao.</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span><code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code> aur nested list khud likh ke dekha</span></label>
+    <label><input type="checkbox" data-id="c2"><span>External link, <code>target="_blank"</code>, aur internal page link test kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span><code>&lt;img&gt;</code> tag mein relative path aur <code>alt</code> attribute use kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Ek image ko clickable link banaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span><code>&lt;video&gt;</code> ya <code>&lt;audio&gt;</code> tag <code>controls</code> ke saath test kiya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student test 10 mein se 7+ score kiya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day2.html"><span class="dir">← PREV</span>Day 2: HTML Tags, Attributes aur Document Structure</a>
+    <a href="day4.html"><span class="dir">NEXT →</span>Day 4: Tables aur Forms — Input Types, Validation</a>
+  </div>
+
+  <footer>🔗 PyHero Web Dev • Day 3 of 30 • Kal Tables aur Interactive Forms banayenge!</footer>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d3-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 19 — SQL Interview Questions — Top 30 Patterns | PyHero SQL</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=sql">SQL Course</a>
+  <a class="link active" href="day19.html">Day 19</a>
+  <span class="spacer"></span>
+  <span class="pill">SQL • Day 19 of 20</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 19</div>
+    <h1>SQL Interview Questions — Top 30 Patterns 🎯</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🏆 Projects &amp; Career — Phase 4</span>
+      <span class="chip">🎯 FAANG/Service company ke most-asked SQL patterns</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Interview mindset: 300 questions nahi, 6–8 core patterns hote hain</td><td>Discussion</td></tr>
+    <tr><td>10–24 min</td><td>Pattern 1–5: Nth Highest Salary, Top-N per group, Ties handling</td><td>Live coding</td></tr>
+    <tr><td>24–38 min</td><td>Pattern 6–12: Duplicate rows find &amp; delete, Self-Join comparisons</td><td>Live coding</td></tr>
+    <tr><td>38–52 min</td><td>Pattern 13–20: Consecutive days/logins, Gaps &amp; Islands trick</td><td>Board + Live coding</td></tr>
+    <tr><td>52–65 min</td><td>Pattern 21–30: Pivot with CASE, Anti-Join, SQL Execution Order</td><td>Board + Rapid fire</td></tr>
+    <tr><td>65–75 min</td><td>Live Mock Interview: 2 timed problems bina IDE help ke</td><td>Mock practice</td></tr>
+    <tr><td>Last 5 min</td><td>Test + Homework + Prep strategy</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: 300 Questions Nahi, Sirf 8 Master Patterns! 🧠</h3>
+    <div class="speak">"LeetCode aur StrataScratch pe log 300 SQL sawal ratte hain aur interview mein naya table dekh ke blank ho jate hain. Sach ye hai ki 90% SQL interviews sirf <b>8 patterns</b> ke aas-paas ghoomte hain — bas table ka naam kabhi <code>employees</code>, kabhi <code>orders</code>, toh kabhi <code>tweets</code> ho jata hai!"</div>
+    <p>Board pe likho: <b>Pattern pehchano, syntax apne aap yaad aayega.</b></p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: SQL Order of Execution — Sabse Famous Theory Question ⚡</h3>
+    <div class="speak">"Hum likhte hain <code>SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY ... LIMIT</code>. Par SQL engine is order mein nahi chalata! Sabse pehle <code>FROM / JOIN</code> chalta hai, phir <code>WHERE</code>, phir <code>GROUP BY</code>, phir <code>HAVING</code>, phir <code>SELECT</code> (tab alias banta hai!), phir <code>ORDER BY</code>, aur aakhir mein <code>LIMIT</code>. Isi wajah se <code>WHERE</code> mein SELECT ka alias use nahi kar sakte, par <code>ORDER BY</code> mein kar sakte ho!"</div>
+    <div class="warn">⚠️ Interview trap: "Kya <code>WHERE</code> mein alias use kar sakte hain?" Jawab: <b>Nahi</b>, kyunki <code>WHERE</code> <code>SELECT</code> se pehle execute hota hai!</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Gaps &amp; Islands (Consecutive Streaks) 🏝️</h3>
+    <div class="speak">"Agar poochein '3 din lagatar login karne wale users nikalo' — toh ya toh <code>LEAD/LAG</code> se next/prev date check karo, ya <code>date - ROW_NUMBER()</code> trick lagao! Agar dates consecutive hain (10, 11, 12) aur row_number hai (1, 2, 3), toh unka difference hamesha <b>constant</b> (9, 9, 9) aayega! Ye trick senior interviews mein bhi impress kar deti hai."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+
+  <div class="card">
+    <h3>A. Top 30 Interview Patterns — Master Map (Groupings)</h3>
+    <table>
+      <tr><th>Category (Patterns)</th><th>Core Technique</th><th>Classic Questions</th></tr>
+      <tr><td><b>1–5: Ranking &amp; Nth Highest</b></td><td><code>DENSE_RANK()</code>, <code>ROW_NUMBER()</code>, <code>LIMIT OFFSET</code></td><td>2nd highest salary, Top 3 per dept, Median salary</td></tr>
+      <tr><td><b>6–10: Duplicates &amp; Cleanup</b></td><td><code>GROUP BY HAVING COUNT &gt; 1</code>, Self-Delete / CTE</td><td>Find duplicate emails, Delete duplicates keep lowest id</td></tr>
+      <tr><td><b>11–15: Self-Joins &amp; Hierarchies</b></td><td>Self <code>JOIN</code>, Recursive CTE</td><td>Emp earning &gt; manager, Rising temp vs yesterday</td></tr>
+      <tr><td><b>16–20: Anti-Joins &amp; Sets</b></td><td><code>LEFT JOIN ... WHERE IS NULL</code>, <code>NOT EXISTS</code></td><td>Customers who never ordered, Unmatched records</td></tr>
+      <tr><td><b>21–25: Streaks &amp; Windows</b></td><td><code>LAG()</code>, <code>LEAD()</code>, Running <code>SUM()</code></td><td>3 consecutive logins, MoM %, Cumulative sum</td></tr>
+      <tr><td><b>26–30: Pivots, Ratios &amp; Theory</b></td><td><code>SUM(CASE WHEN...)</code>, Execution order</td><td>Rows to columns pivot, Conversion rate, WHERE vs HAVING</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card"><h3>Demo 1 – Nth Highest Salary (Handling Ties &amp; NULL)</h3>
+    <pre class="src">-- 2nd Highest Distinct Salary (Works even if ties exist!)
+WITH ranked AS (
+    SELECT salary,
+           DENSE_RANK() OVER (ORDER BY salary DESC) AS dr
+    FROM employees
+)
+SELECT MAX(salary) AS second_highest_salary
+FROM ranked
+WHERE dr = 2;</pre>
+    <div class="out">+-----------------------+
+| second_highest_salary |
++-----------------------+
+|                 78000 |
++-----------------------+</div>
+    <p><code>MAX(salary)</code> lagane ka fayda? Agar table mein sirf 1 row ho (koi 2nd highest nahi), toh empty result ke bajaye clean <code>NULL</code> return hota hai — LeetCode #176 ka exact requirement!</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – Find &amp; Delete Duplicate Emails (Keep Lowest ID)</h3>
+    <pre class="src">-- Step 1: Find duplicates
+SELECT email, COUNT(*) AS cnt
+FROM users
+GROUP BY email
+HAVING COUNT(*) &gt; 1;
+
+-- Step 2: Delete duplicates keeping smallest id
+DELETE u1
+FROM users u1
+JOIN users u2
+  ON u1.email = u2.email AND u1.id &gt; u2.id;</pre>
+    <div class="out">+------------------+-----+
+| email            | cnt |
++------------------+-----+
+| amit@example.com |   2 |
++------------------+-----+
+Query OK, 1 row affected (duplicate deleted)</div>
+    <p>Self-join <code>u1.id &gt; u2.id</code> se sirf badi ID wali duplicate row delete hoti hai, aur sabse purani (lowest ID) safe rehti hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Employees Earning More Than Their Manager</h3>
+    <pre class="src">SELECT e.name AS employee,
+       e.salary AS emp_salary,
+       m.name AS manager,
+       m.salary AS mgr_salary
+FROM employees e
+JOIN employees m ON e.manager_id = m.id
+WHERE e.salary &gt; m.salary;</pre>
+    <div class="out">+----------+------------+---------+------------+
+| employee | emp_salary | manager | mgr_salary |
++----------+------------+---------+------------+
+| Rohan    |   78000.00 | Amit    |   65000.00 |
++----------+------------+---------+------------+</div>
+    <p>Classic Self-Join! Ek hi table ko do roles (<code>e</code> = employee, <code>m</code> = manager) deke compare karte hain.</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – 3 Consecutive Days Login (LAG Trick)</h3>
+    <pre class="src">WITH dedup AS (
+    SELECT DISTINCT user_id, login_date FROM logins
+),
+streaks AS (
+    SELECT user_id,
+           login_date,
+           LAG(login_date, 1) OVER (PARTITION BY user_id ORDER BY login_date) AS prev1,
+           LAG(login_date, 2) OVER (PARTITION BY user_id ORDER BY login_date) AS prev2
+    FROM dedup
+)
+SELECT DISTINCT user_id
+FROM streaks
+WHERE DATEDIFF(login_date, prev1) = 1
+  AND DATEDIFF(prev1, prev2) = 1;</pre>
+    <div class="out">+---------+
+| user_id |
++---------+
+|     101 |
++---------+</div>
+    <p>Pehle <code>DISTINCT</code> se same-day multiple logins hataye, phir <code>LAG(..., 1)</code> aur <code>LAG(..., 2)</code> se 3 lagatar din check kiye!</p>
+  </div>
+
+  <div class="card"><h3>Demo 5 – Pivot Table Using Conditional Aggregation</h3>
+    <pre class="src">SELECT dept,
+       SUM(CASE WHEN gender = 'M' THEN 1 ELSE 0 END) AS male_count,
+       SUM(CASE WHEN gender = 'F' THEN 1 ELSE 0 END) AS female_count,
+       COUNT(*) AS total
+FROM employees
+GROUP BY dept;</pre>
+    <div class="out">+-------+------------+--------------+-------+
+| dept  | male_count | female_count | total |
++-------+------------+--------------+-------+
+| HR    |          1 |            1 |     2 |
+| IT    |          2 |            1 |     3 |
+| Sales |          0 |            2 |     2 |
++-------+------------+--------------+-------+</div>
+    <p>MySQL mein built-in <code>PIVOT</code> keyword nahi hota — <code>SUM(CASE WHEN ...)</code> se har interview mein clean pivot table ban jata hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <p><b>Q:</b> <code>WHERE</code> aur <code>HAVING</code> mein main differences kya hain?<br>
+    <b style="color:var(--green)">A:</b> <code>WHERE</code> grouping se pehle individual rows filter karta hai (aggregates allowed nahi). <code>HAVING</code> <code>GROUP BY</code> ke baad groups filter karta hai (<code>COUNT</code>, <code>SUM</code> allowed).</p>
+
+    <p><b>Q:</b> <code>UNION</code> aur <code>UNION ALL</code> mein kaunsa fast hai aur kyun?<br>
+    <b style="color:var(--green)">A:</b> <code>UNION ALL</code> fast hai kyunki wo duplicates remove karne ke liye sorting/hashing nahi karta. Jab pata ho duplicates nahi hain (ya chahiye), toh hamesha <code>UNION ALL</code> use karo.</p>
+
+    <p><b>Q:</b> <code>DELETE</code>, <code>TRUNCATE</code>, aur <code>DROP</code> mein kya fark hai?<br>
+    <b style="color:var(--green)">A:</b> <code>DELETE</code> (DML) rows hatata hai aur rollback ho sakta hai; <code>TRUNCATE</code> (DDL) saari rows ek saath hatata hai aur auto-increment reset karta hai; <code>DROP</code> poora table structure hi mita deta hai.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min) — 10 Marks</h2>
+
+  <div class="card">
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:42%">Question</th><th>Model Answer</th><th style="width:10%">Marks</th></tr>
+      <tr><td>1</td><td>SQL Execution Order mein pehle kaun chalta hai: <code>WHERE</code> ya <code>SELECT</code>?</td><td><code>WHERE</code> pehle chalta hai, <code>SELECT</code> baad mein.</td><td>2</td></tr>
+      <tr><td>2</td><td>Nth highest salary ke liye <code>ROW_NUMBER()</code> se better <code>DENSE_RANK()</code> kyun hai?</td><td>Kyunki duplicate (tie) salaries hone par <code>DENSE_RANK()</code> same rank deta hai aur rank skip nahi karta.</td><td>2</td></tr>
+      <tr><td>3</td><td>"Customers who never placed an order" ke liye 2 tarike batao.</td><td><code>LEFT JOIN ... WHERE o.id IS NULL</code> ya <code>WHERE NOT EXISTS (...)</code>.</td><td>2</td></tr>
+      <tr><td>4</td><td><code>COUNT(*)</code> vs <code>COUNT(col)</code> mein kya fark hai?</td><td><code>COUNT(*)</code> saari rows (NULL samet) ginta hai; <code>COUNT(col)</code> NULL values skip karta hai.</td><td>2</td></tr>
+      <tr><td>5</td><td>MySQL mein rows ko columns mein convert (Pivot) kaise karte hain?</td><td><code>SUM(CASE WHEN ... THEN 1 ELSE 0 END)</code> + <code>GROUP BY</code>.</td><td>2</td></tr>
+    </table>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+
+  <div class="card">
+    <ol>
+      <li>LeetCode / StrataScratch pe ye 4 classic problems solve karo: <b>Second Highest Salary</b>, <b>Employees Earning More Than Their Managers</b>, <b>Duplicate Emails</b>, aur <b>Department Top Three Salaries</b>.</li>
+      <li>Ek table <code>weather(id, recordDate, temperature)</code> pe query likho jo wo dates dikhaye jahan temperature pichle din se zyada tha (Self-Join ya <code>LAG</code> se).</li>
+      <li><code>SELECT</code> execution order ka diagram apni notebook mein 7 steps mein likho aur har step pe ek example note karo.</li>
+      <li><b>Bonus:</b> <code>NOT IN</code> ke saath <code>NULL</code> values aane par kya bug aata hai, ye test karke dekho aur samjho ki <code>NOT EXISTS</code> kyun safe hai!</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>SQL Execution Order (FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY) yaad kiya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>DENSE_RANK() se Nth highest salary (ties + NULL safe) likhi</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Self-Join se duplicate delete aur manager comparison kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>LAG() se consecutive days streak query likhi</span></label>
+    <label><input type="checkbox" data-id="c5"><span>CASE WHEN se Pivot query aur Anti-Join solve kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Mock interview ke dauran student ko bina syntax autocomplete ke paper ya plain notepad pe query likhne ko kaho — interviews mein Aksar whiteboarding ya plain editor milta hai.</div>
+  <div class="tip"><b>2.</b> <code>NOT IN</code> vs <code>NOT EXISTS</code> with NULLs wala edge case zaroor batana — ye ek line ka point interview mein senior-level clarity dikhata hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day18.html"><span class="dir">← PREV</span>Day 18: Project: Sales Analytics — Real Business Queries</a>
+    <a href="day20.html"><span class="dir">NEXT →</span>Day 20: Career Roadmap — Data Analyst/Engineer Paths</a>
+  </div>
+
+  <footer>🎯 PyHero SQL • Day 19 of 20 • Kal Grand Finale: Career Roadmap, Resume &amp; Next Steps! 🎓</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-sql-d19-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

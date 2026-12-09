@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 3 — ORDER BY, LIMIT, DISTINCT — Results Control | PyHero SQL</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=sql">SQL Course</a>
+  <a class="link active" href="day3.html">Day 3</a>
+  <span class="spacer"></span>
+  <span class="pill">SQL • Day 3 of 20</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 3</div>
+    <h1>ORDER BY, LIMIT, DISTINCT — Results Control 📊</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15 min</span>
+      <span class="chip">🧑‍🎓 Beginner</span>
+      <span class="chip">🎯 Results ko sort karna, top-N nikalna aur duplicates hatana</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: <code>SELECT</code> + <code>WHERE</code> + <code>IS NULL</code></td><td>Quick oral quiz</td></tr>
+    <tr><td>10–25 min</td><td><code>ORDER BY</code> — ASC, DESC, Multi-column sorting</td><td>Analogy + Live coding</td></tr>
+    <tr><td>25–38 min</td><td><code>LIMIT</code> aur <code>OFFSET</code> — Top-N aur Pagination</td><td>Live coding</td></tr>
+    <tr><td>38–50 min</td><td><code>DISTINCT</code> — Unique values nikalna</td><td>Board + Code</td></tr>
+    <tr><td>50–62 min</td><td>Execution Order: <code>FROM → WHERE → SELECT → ORDER BY → LIMIT</code></td><td>Board diagram</td></tr>
+    <tr><td>62–70 min</td><td>Student Test (5 min) + Common doubts</td><td>Written test</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Next day preview</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Bina Order ke Data = Bikhra Hua Wardrobe 👕</h3>
+    <div class="speak">"Kal humne <code>WHERE</code> se data filter karna seekha. Par ek dikkat hai — agar table mein 10,000 rows hain, toh MySQL kis order mein data dikhayega? Koi guarantee nahi! Socho Amazon pe 'phone' search kiya aur results random price mein aa rahe hain — ₹80,000, phir ₹7,000, phir ₹45,000. Tum turant 'Sort: Price Low to High' click karte ho. SQL mein wahi button <b>ORDER BY</b> hai."</div>
+    <p><b>Key rule:</b> <code>ORDER BY</code> default mein <code>ASC</code> (Ascending: chhote se bada, A to Z) hota hai. Ulta chahiye toh <code>DESC</code> (Descending: bade se chhota, Z to A) likhna padta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Multi-Column Sorting = School Merit List 🏆</h3>
+    <div class="speak">"Maan lo do students ke marks barabar hain — Aarav ke bhi 88 aur Diya ke bhi 88. Ab merit list mein pehle kaun aayega? Teacher bolti hai: 'Marks ke hisaab se descending lagao, aur agar marks tie ho jayein toh naam ke hisaab se A to Z lagao.' SQL mein bas comma laga ke do columns likh do: <code>ORDER BY marks DESC, name ASC</code>."</div>
+    <p>👉 Pehla column primary sort karta hai; sirf <b>tie</b> hone par doosra column kaam karta hai.</p>
+    <div class="warn">⚠️ <b>Common Mistake:</b> Students likhte hain <code>ORDER BY marks, name DESC</code> aur sochte hain dono DESC ho gaye. Galat! <code>DESC</code> sirf <code>name</code> pe laga, <code>marks</code> abhi bhi <code>ASC</code> hai. Har column ka direction alag likhna hota hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: LIMIT aur OFFSET = Page 1, Page 2 📄</h3>
+    <div class="speak">"YouTube pe search karne par 50 lakh videos milti hain, par screen pe sirf pehli 10 dikhti hain. Neeche jaake 'Next' dabate ho toh 11 se 20 dikhti hain. SQL mein <b>LIMIT</b> batata hai 'kitni rows chahiye', aur <b>OFFSET</b> batata hai 'shuru ki kitni rows chhodni hain'."</div>
+    <ul>
+      <li><code>LIMIT 3</code> → Sirf pehli 3 rows dikhao.</li>
+      <li><code>LIMIT 3 OFFSET 3</code> → Pehli 3 chhod ke agli 3 rows dikhao (Page 2).</li>
+      <li>Shortcut syntax MySQL mein: <code>LIMIT 3, 3</code> (pehle offset, phir count — par <code>LIMIT ... OFFSET ...</code> zyada readable hai).</li>
+    </ul>
+    <div class="tip">💡 <b>Interview favourite:</b> "2nd highest marks kaise nikaloge?" → <code>ORDER BY marks DESC LIMIT 1 OFFSET 1</code>! Ye sawal har fresher interview mein aata hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: DISTINCT = Attendance mein Unique Cities 🏙️</h3>
+    <div class="speak">"Class mein 60 bacche hain aur teacher poochti hai: 'Hamari class mein kitne alag-alag cities se bacche aaye hain?' Agar 20 bacche Delhi se hain, toh Delhi 20 baar nahi bolna — sirf ek baar bolna hai! <b>DISTINCT</b> duplicate values ko hata ke sirf unique list deta hai."</div>
+    <p>👉 <code>SELECT DISTINCT city FROM students;</code> — ab har city sirf ek baar dikhegi.</p>
+    <div class="warn">⚠️ <b>NULL aur DISTINCT:</b> Agar table mein 3 rows mein <code>city</code> NULL hai, toh <code>DISTINCT</code> sab NULLs ko mila ke <b>ek NULL</b> dikhata hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Clause Order vs Execution Order 🚦</h3>
+    <div class="speak">"SQL likhne ka order alag hai aur MySQL ke chalane ka order alag! Likhne mein <code>SELECT</code> sabse pehle aata hai, par MySQL pehle <code>FROM</code> se table uthata hai, phir <code>WHERE</code> se filter karta hai, phir <code>SELECT</code> columns chunta hai, phir <code>ORDER BY</code> sort karta hai, aur aakhir mein <code>LIMIT</code> kaat-ta hai."</div>
+    <p>Isi wajah se tum <code>ORDER BY</code> mein column alias (<code>AS total</code>) use kar sakte ho, par <code>WHERE</code> mein nahi!</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>Clause Order Cheat Sheet (Likhne ka Pakka Order)</h3>
+    <pre class="src">SELECT DISTINCT column1, column2
+FROM table_name
+WHERE condition
+ORDER BY column1 ASC|DESC, column2 ASC|DESC
+LIMIT count OFFSET skip;</pre>
+    <ul>
+      <li><b>Written Order:</b> <code>SELECT → FROM → WHERE → ORDER BY → LIMIT</code></li>
+      <li><b>Execution Order:</b> <code>FROM → WHERE → SELECT → DISTINCT → ORDER BY → LIMIT</code></li>
+      <li><b>Pagination Formula:</b> Page <code>P</code> (with <code>N</code> items/page) = <code>LIMIT N OFFSET (P - 1) * N</code></li>
+    </ul>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: ORDER BY — Single aur Multi-Column Sorting</h3>
+    <pre class="src">-- Marks ke hisaab se Topper upar (DESC)
+SELECT name, city, marks FROM students
+ORDER BY marks DESC;
+
+-- Tie-breaker: pehle city A-Z, phir marks high-to-low
+SELECT name, city, marks FROM students
+ORDER BY city ASC, marks DESC;</pre>
+    <div class="out">+-------+--------+-------+<br>| name  | city   | marks |<br>+-------+--------+-------+<br>| Priya | Mumbai |    92 |<br>| Aarav | Delhi  |    88 |<br>| Sneha | Pune   |    81 |<br>| Rohan | Delhi  |    75 |<br>| Kabir | Jaipur |    64 |<br>| Meera | Mumbai |  NULL |<br>+-------+--------+-------+<br><br>+-------+--------+-------+<br>| name  | city   | marks |<br>+-------+--------+-------+<br>| Aarav | Delhi  |    88 |<br>| Rohan | Delhi  |    75 |<br>| Kabir | Jaipur |    64 |<br>| Priya | Mumbai |    92 |<br>| Meera | Mumbai |  NULL |<br>| Sneha | Pune   |    81 |<br>+-------+--------+-------+</div>
+    <p><b>Notice karo:</b> <code>DESC</code> sort mein <code>NULL</code> sabse neeche aata hai (aur <code>ASC</code> mein sabse upar). Delhi ke do students (Aarav 88, Rohan 75) second query mein marks ke hisaab se sort hue.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: LIMIT aur OFFSET — Top 3 aur 2nd Topper</h3>
+    <pre class="src">-- Top 3 scorers
+SELECT name, marks FROM students
+WHERE marks IS NOT NULL
+ORDER BY marks DESC
+LIMIT 3;
+
+-- Sirf 2nd highest scorer
+SELECT name, marks FROM students
+WHERE marks IS NOT NULL
+ORDER BY marks DESC
+LIMIT 1 OFFSET 1;</pre>
+    <div class="out">+-------+-------+<br>| name  | marks |<br>+-------+-------+<br>| Priya |    92 |<br>| Aarav |    88 |<br>| Sneha |    81 |<br>+-------+-------+<br><br>+-------+-------+<br>| name  | marks |<br>+-------+-------+<br>| Aarav |    88 |<br>+-------+-------+</div>
+    <p><b>Samjhao:</b> Bina <code>ORDER BY</code> ke <code>LIMIT 3</code> chalana bekar hai — wo koi bhi random 3 rows de dega.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: DISTINCT — Unique Cities aur Multi-Column DISTINCT</h3>
+    <pre class="src">-- Unique cities
+SELECT DISTINCT city FROM students
+ORDER BY city ASC;
+
+-- Unique (city, marks &gt;= 80) combinations
+SELECT DISTINCT city FROM students
+WHERE marks &gt;= 80;</pre>
+    <div class="out">+--------+<br>| city   |<br>+--------+<br>| Delhi  |<br>| Jaipur |<br>| Mumbai |<br>| Pune   |<br>+--------+<br><br>+--------+<br>| city   |<br>+--------+<br>| Delhi  |<br>| Mumbai |<br>| Pune   |<br>+--------+</div>
+    <p>Delhi aur Mumbai do-do baar the table mein, par <code>DISTINCT</code> ne unhe sirf ek baar dikhaya.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 4: Alias + ORDER BY (Execution Order Proof)</h3>
+    <pre class="src">SELECT name, marks, (100 - marks) AS marks_lost
+FROM students
+WHERE marks IS NOT NULL
+ORDER BY marks_lost ASC
+LIMIT 3;</pre>
+    <div class="out">+-------+-------+------------+<br>| name  | marks | marks_lost |<br>+-------+-------+------------+<br>| Priya |    92 |          8 |<br>| Aarav |    88 |         12 |<br>| Sneha |    81 |         19 |<br>+-------+-------+------------+</div>
+    <p><code>marks_lost</code> alias <code>SELECT</code> mein bana aur <code>ORDER BY</code> mein use ho gaya kyunki <code>ORDER BY</code>, <code>SELECT</code> ke baad chalta hai!</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> Agar <code>ORDER BY</code> ke baad <code>ASC</code> ya <code>DESC</code> na likhein toh kya hota hai?<br>
+    <b style="color:var(--green)">A:</b> Default <code>ASC</code> (Ascending) hota hai — chhote se bada, ya A se Z.</p>
+
+    <p><b>Q:</b> Kya <code>DISTINCT</code> ko do columns pe ek saath laga sakte hain, jaise <code>SELECT DISTINCT city, marks</code>?<br>
+    <b style="color:var(--green)">A:</b> Haan! Tab SQL dono columns ka <b>combination</b> unique rakhta hai. Agar (Delhi, 88) aur (Delhi, 75) hai toh dono aayenge, par (Delhi, 88) do baar ho toh ek baar aayega.</p>
+
+    <p><b>Q:</b> <code>LIMIT 1 OFFSET 1</code> mein agar do logon ke marks tie ho jayein (dono 92) toh kya hoga?<br>
+    <b style="color:var(--green)">A:</b> Ye ek limitation hai <code>LIMIT/OFFSET</code> ki — wo doosre 92 wale ko hi 2nd row maan lega. Iske liye Day 11 mein <code>DENSE_RANK()</code> seekhenge!</p>
+
+    <p><b>Q:</b> Kya <code>ORDER BY 2 DESC</code> likhna sahi hai (column number se sort)?<br>
+    <b style="color:var(--green)">A:</b> Chal toh jata hai (2nd selected column pe sort), par production code mein column ka naam likhna best practice hai taaki query padhne mein clear rahe.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <div class="card">
+    <p><b>Total Marks: 10 (Har sawal 2.5 marks)</b></p>
+    <ol>
+      <li><code>students</code> table se sabse kam marks wale 2 students dikhao (NULL chhod ke).</li>
+      <li><code>ORDER BY city, marks DESC</code> mein <code>city</code> kis order mein sort hogi?</li>
+      <li>Page 3 dikhane ke liye (har page pe 5 rows) <code>LIMIT</code> aur <code>OFFSET</code> kya hoga?</li>
+      <li>Unique cities alphabetically Z to A dikhane ki query likho.</li>
+    </ol>
+    <div class="tip"><b>Answers (Teacher Check):</b><br>
+    1. <code>SELECT * FROM students WHERE marks IS NOT NULL ORDER BY marks ASC LIMIT 2;</code><br>
+    2. <code>ASC</code> (A to Z), kyunki <code>DESC</code> sirf <code>marks</code> pe hai.<br>
+    3. <code>LIMIT 5 OFFSET 10</code> (Page 1: 0, Page 2: 5, Page 3: 10).<br>
+    4. <code>SELECT DISTINCT city FROM students ORDER BY city DESC;</code></div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li><code>library</code> database ki <code>books</code> table se sabse mehengi 3 kitabein dikhao.</li>
+      <li>Unique authors ki list alphabetically (A to Z) nikalo.</li>
+      <li><code>books</code> ko pehle <code>author ASC</code> aur phir <code>price DESC</code> ke hisaab se sort karo.</li>
+      <li>2nd sabse sasti kitab nikalne ki query likho (<code>LIMIT</code> + <code>OFFSET</code>).</li>
+      <li><b>Bonus:</b> <code>employees</code> table mein jin ki salary 40,000 se zyada hai, unhe salary descending order mein sort karke 2nd aur 3rd employee dikhao.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference)</h3>
+    <pre class="src">-- 1. Top 3 expensive books
+SELECT title, price FROM books ORDER BY price DESC LIMIT 3;
+
+-- 2. Unique authors A-Z
+SELECT DISTINCT author FROM books ORDER BY author ASC;
+
+-- 3. Multi-column sort
+SELECT title, author, price FROM books ORDER BY author ASC, price DESC;
+
+-- 4. 2nd cheapest book
+SELECT title, price FROM books ORDER BY price ASC LIMIT 1 OFFSET 1;
+
+-- 5. Bonus
+SELECT emp_name, salary FROM employees
+WHERE salary &gt; 40000
+ORDER BY salary DESC
+LIMIT 2 OFFSET 1;</pre>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>ORDER BY ASC aur DESC khud chala kar dekha</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Multi-column sorting (tie-breaker) ka demo test kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>LIMIT aur OFFSET se 2nd highest value nikali</span></label>
+    <label><input type="checkbox" data-id="c4"><span>DISTINCT se duplicate values hatayin</span></label>
+    <label><input type="checkbox" data-id="c5"><span>SQL execution order (FROM → WHERE → SELECT → ORDER BY → LIMIT) yaad kiya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day2.html"><span class="dir">← PREV</span>Day 2: SELECT, WHERE, Operators</a>
+    <a href="day4.html"><span class="dir">NEXT →</span>Day 4: Aggregate Functions — COUNT, SUM, AVG, MIN, MAX</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-sql-d3-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

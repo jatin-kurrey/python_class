@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 14 — DOM Manipulation — Elements Select, Change, Create | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day14.html">Day 14</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 14 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 14</div>
+    <h1>DOM Manipulation — Elements Select, Change, Create</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🧑‍🎓 Phase 3: JS Basics</span>
+      <span class="chip">🎯 querySelector + textContent + createElement</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>DOM kya hota hai? HTML Tree Structure</td><td>Analogy + Board</td></tr>
+    <tr><td>10–25 min</td><td>Selecting Elements: <code>getElementById</code> vs <code>querySelector</code></td><td>Live coding</td></tr>
+    <tr><td>25–40 min</td><td>Content change karna: <code>textContent</code> vs <code>innerHTML</code></td><td>Board + Demo</td></tr>
+    <tr><td>40–55 min</td><td>Styles &amp; Classes: <code>style</code> aur <code>classList</code></td><td>Live coding</td></tr>
+    <tr><td>55–75 min</td><td>Elements Create &amp; Remove: <code>createElement</code>, <code>appendChild</code></td><td>Live coding</td></tr>
+    <tr><td>75–85 min</td><td>Mini Exercise + Student Test</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Quick Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: DOM kya hai? — Family Tree Analogy</h3>
+    <div class="speak">"Abhi tak humne JavaScript sirf console mein chalayi hai. Aaj pehli baar JS ko HTML page se baat karna sikhayenge. Jab browser aapka HTML load karta hai, woh uska ek live map ya family tree banata hai — isi ko <b>DOM (Document Object Model)</b> kehte hain."</div>
+    <p><b>Tree Analogy samjhao:</b> Sabse upar <code>document</code> (dada ji), uske andar <code>&lt;html&gt;</code>, phir <code>&lt;head&gt;</code> aur <code>&lt;body&gt;</code>, aur <code>&lt;body&gt;</code> ke andar <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;button&gt;</code>.</p>
+    <p>👉 JS is tree ke kisi bhi node ko pakad kar uska text, color, ya structure live badal sakti hai — bina page reload kiye!</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Elements Select Karna — Remote Control</h3>
+    <div class="speak">"Agar aapko TV ka volume badhana hai toh pehle remote se TV select karna padta hai. Waise hi kisi HTML tag ko badalne se pehle usko JS mein pakadna (select karna) padta hai."</div>
+    <ul>
+      <li><code>document.getElementById("title")</code> — sirf ID ke liye, bina <code>#</code> ke.</li>
+      <li><code>document.querySelector(".card")</code> — CSS selector use karta hai (<code>#id</code>, <code>.class</code>, <code>tag</code>), aur <b>pehla</b> matching element deta hai.</li>
+      <li><code>document.querySelectorAll(".item")</code> — saare matching elements ki list (NodeList) deta hai, jis par <code>forEach</code> chalta hai.</li>
+    </ul>
+    <div class="tip">💡 <b>Pro Tip:</b> Modern JS mein <code>querySelector</code> aur <code>querySelectorAll</code> sabse zyada use hote hain kyunki inme CSS selectors ka full power milta hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Content Change — textContent vs innerHTML</h3>
+    <div class="speak">"Element pakad liya, ab uske andar likha text badalna hai. Yahan do raste hain: <code>textContent</code> aur <code>innerHTML</code>. Dono mein farak samajhna bahut zaroori hai."</div>
+    <ul>
+      <li><code>el.textContent = "Naya Text"</code> — sirf plain text dalta hai. Safe hai, fast hai.</li>
+      <li><code>el.innerHTML = "&lt;b&gt;Naya&lt;/b&gt; Text"</code> — HTML tags ko parse karke render karta hai.</li>
+    </ul>
+    <div class="warn">⚠️ <b>Common Mistake / Security:</b> User ke input ko kabhi seedha <code>innerHTML</code> mein mat daalo! Agar user ne <code>&lt;script&gt;</code> tag daal diya toh XSS attack ho sakta hai. Plain text ke liye hamesha <code>textContent</code> use karo.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Styling aur classList — Kapde Badalna</h3>
+    <div class="speak">"JS se inline CSS lagane ke liye <code>el.style.color = "red"</code> likh sakte ho — dhyan rahe CSS ke hyphen wale properties JS mein camelCase ban jaate hain (<code>background-color</code> → <code>backgroundColor</code>)."</div>
+    <p>Lekin har property JS mein likhna messy hota hai. Isliye better tareeka hai CSS mein class banao (e.g. <code>.dark-mode</code>) aur JS se sirf class toggle karo:</p>
+    <ul>
+      <li><code>el.classList.add("active")</code> — class jodo</li>
+      <li><code>el.classList.remove("active")</code> — class hatao</li>
+      <li><code>el.classList.toggle("active")</code> — hai toh hatao, nahi hai toh lagao</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Naye Elements Banana aur Hatana</h3>
+    <div class="speak">"Socho aap ek chat app ya todo list bana rahe ho. Naya message aane par HTML pehle se nahi likha hota — JS khud naya <code>&lt;li&gt;</code> ya <code>&lt;div&gt;</code> banati hai!"</div>
+    <p><b>3-Step Recipe:</b></p>
+    <ol>
+      <li><code>const li = document.createElement("li");</code> (Naya tag memory mein bana)</li>
+      <li><code>li.textContent = "Learn DOM";</code> (Usme content dala)</li>
+      <li><code>list.appendChild(li);</code> (Page ke parent element mein chipka diya)</li>
+    </ol>
+    <p>Hatane ke liye seedha <code>li.remove()</code> call kar sakte hain.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>DOM Tree &amp; Cheat Sheet</h3>
+    <pre class="src">document
+ └── html
+      ├── head (title, link, meta)
+      └── body
+           ├── h1#heading
+           ├── p.intro
+           └── ul#todo-list
+                ├── li.item
+                └── li.item</pre>
+    <ul>
+      <li><b>Select:</b> <code>querySelector(".box")</code>, <code>querySelectorAll("li")</code>, <code>getElementById("id")</code></li>
+      <li><b>Read/Write:</b> <code>el.textContent</code>, <code>el.innerHTML</code>, <code>el.value</code> (inputs ke liye)</li>
+      <li><b>Attributes:</b> <code>el.getAttribute("src")</code>, <code>el.setAttribute("src", "pic.png")</code></li>
+      <li><b>Classes:</b> <code>el.classList.add()</code> / <code>remove()</code> / <code>toggle()</code> / <code>contains()</code></li>
+      <li><b>Create/Delete:</b> <code>document.createElement("tag")</code> → <code>parent.appendChild(child)</code> / <code>el.remove()</code></li>
+    </ul>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Element Select aur Text Update</h3>
+    <pre class="src">&lt;h1 id="main-title"&gt;Welcome Student&lt;/h1&gt;
+&lt;p class="subtitle"&gt;Aaj hum HTML padhenge.&lt;/p&gt;
+
+&lt;script&gt;
+  const title = document.getElementById("main-title");
+  const sub = document.querySelector(".subtitle");
+
+  title.textContent = "Welcome to DOM Magic!";
+  title.style.color = "#2563eb";
+  sub.innerHTML = "Aaj hum &lt;strong&gt;JavaScript DOM&lt;/strong&gt; padhenge.";
+&lt;/script&gt;</pre>
+    <div class="out">Screen par H1 blue color mein "Welcome to DOM Magic!" ban jaata hai, aur paragraph mein "JavaScript DOM" bold dikhta hai.</div>
+    <p>Students ko dikhao ki HTML file mein abhi bhi purana text likha hai, lekin browser memory mein DOM update ho gaya.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: querySelectorAll + Loop se Multiple Items Style Karna</h3>
+    <pre class="src">&lt;ul&gt;
+  &lt;li class="task"&gt;HTML Revise&lt;/li&gt;
+  &lt;li class="task"&gt;CSS Flexbox&lt;/li&gt;
+  &lt;li class="task"&gt;DOM Practice&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;script&gt;
+  const tasks = document.querySelectorAll(".task");
+  tasks.forEach(function(item, index) {
+    item.textContent = (index + 1) + ". " + item.textContent;
+    if (index === 0) {
+      item.style.textDecoration = "line-through";
+      item.style.color = "gray";
+    }
+  });
+&lt;/script&gt;</pre>
+    <div class="out">1. HTML Revise (strikethrough + gray)<br>2. CSS Flexbox<br>3. DOM Practice</div>
+    <p><code>querySelectorAll</code> ek list deta hai, isliye ek saath sab par <code>.style</code> nahi lag sakta — <code>forEach</code> zaroori hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: classList.toggle se Theme Switch</h3>
+    <pre class="src">&lt;style&gt;
+  .card-box { padding: 16px; border: 1px solid #ccc; }
+  .highlight { background: #fef08a; border-color: #eab308; font-weight: bold; }
+&lt;/style&gt;
+
+&lt;div id="notice" class="card-box"&gt;Kal class 10 AM par hai.&lt;/div&gt;
+
+&lt;script&gt;
+  const box = document.querySelector("#notice");
+  box.classList.toggle("highlight");
+  console.log("Has highlight?", box.classList.contains("highlight"));
+&lt;/script&gt;</pre>
+    <div class="out">Notice box yellow background aur bold text ke sath highlight ho jaata hai.<br>Console: Has highlight? true</div>
+    <p><code>toggle()</code> check karta hai: agar class lagi hai toh hata deta hai, nahi lagi toh laga deta hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 4: Dynamically Naye Elements Create Karna</h3>
+    <pre class="src">&lt;ul id="fruit-list"&gt;&lt;/ul&gt;
+
+&lt;script&gt;
+  const fruits = ["Mango", "Apple", "Banana"];
+  const ul = document.querySelector("#fruit-list");
+
+  fruits.forEach(function(name) {
+    const li = document.createElement("li");
+    li.textContent = name;
+    li.classList.add("fruit-item");
+    ul.appendChild(li);
+  });
+&lt;/script&gt;</pre>
+    <div class="out">• Mango<br>• Apple<br>• Banana</div>
+    <p>Real websites mein backend se array aata hai aur frontend isi tarah loop chalakar cards ya list items banata hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> <code>script</code> tag <code>&lt;head&gt;</code> mein likhne par <code>null</code> error kyu aata hai?<br>
+    <b style="color:var(--green)">A:</b> Kyunki browser upar se neeche HTML padhta hai. Agar script <code>&lt;head&gt;</code> mein hai toh <code>&lt;body&gt;</code> ke elements abhi bane hi nahi hote, isliye <code>querySelector</code> ko <code>null</code> milta hai. Script hamesha <code>&lt;/body&gt;</code> ke theek pehle lagao ya <code>defer</code> attribute use karo.</p>
+
+    <p><b>Q:</b> <code>getElementById</code> aur <code>querySelector</code> mein kaunsa fast hai aur kaunsa use karein?<br>
+    <b style="color:var(--green)">A:</b> <code>getElementById</code> thoda fast hai lekin real apps mein difference negligible hota hai. <code>querySelector</code> zyada flexible hai kyunki ID, class, tag, attribute sab select kar sakta hai.</p>
+
+    <p><b>Q:</b> <code>innerText</code> aur <code>textContent</code> mein kya antar hai?<br>
+    <b style="color:var(--green)">A:</b> <code>textContent</code> hidden elements (<code>display: none</code>) ka text bhi deta hai aur fast hota hai. <code>innerText</code> CSS layout check karta hai aur sirf visible text deta hai.</p>
+
+    <p><b>Q:</b> <code>append()</code> aur <code>appendChild()</code> mein kya farak hai?<br>
+    <b style="color:var(--green)">A:</b> <code>appendChild()</code> sirf ek DOM node accept karta hai, jabki modern <code>append()</code> multiple nodes aur plain text strings bhi ek saath add kar sakta hai.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <div class="card">
+    <p><b>Total Marks: 5</b> (Har sahi jawab = 1 mark)</p>
+    <ol>
+      <li><code>document.querySelector(".btn")</code> kitne elements return karta hai agar page par 5 <code>.btn</code> hon? <br><i>(Ans: Sirf pehla matching element)</i></li>
+      <li><code>background-color</code> ko JS mein <code>el.style</code> se kaise likhenge? <br><i>(Ans: <code>el.style.backgroundColor</code>)</i></li>
+      <li>User ka input display karne ke liye <code>textContent</code> safe hai ya <code>innerHTML</code>? <br><i>(Ans: <code>textContent</code>)</i></li>
+      <li>Naya <code>&lt;p&gt;</code> tag banane ka JS method kya hai? <br><i>(Ans: <code>document.createElement("p")</code>)</i></li>
+      <li>Kisi element par class lagane aur hatane ka ek-line shortcut method kya hai? <br><i>(Ans: <code>el.classList.toggle("className")</code>)</i></li>
+    </ol>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>Ek HTML page banao jisme ek <code>&lt;h1&gt;</code>, ek <code>&lt;p&gt;</code>, aur ek <code>&lt;img&gt;</code> ho. JS se teeno ko select karke unka text, color, aur image <code>src</code> change karo.</li>
+      <li>Ek array banao 5 doston ke naam ka aur <code>createElement</code> + <code>forEach</code> use karke unhe ek <code>&lt;ul&gt;</code> list mein render karo.</li>
+      <li>Ek profile card banao aur JS se <code>classList.add()</code> use karke us par <code>.featured</code> class lagao (jisme border aur shadow ho).</li>
+      <li><b>Bonus Challenge:</b> Ek 4x4 table ya 6 product cards ka grid sirf JavaScript (<code>createElement</code>) se generate karo — HTML mein sirf ek empty <code>&lt;div id="container"&gt;&lt;/div&gt;</code> hona chahiye!</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>DOM tree structure samjha aur console mein <code>document</code> inspect kiya</span></label>
+    <label><input type="checkbox" data-id="c2"><span><code>querySelector</code> aur <code>querySelectorAll</code> se elements select kiye</span></label>
+    <label><input type="checkbox" data-id="c3"><span><code>textContent</code> aur <code>innerHTML</code> ka difference practical karke dekha</span></label>
+    <label><input type="checkbox" data-id="c4"><span><code>classList.add</code>, <code>remove</code>, aur <code>toggle</code> use kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span><code>createElement</code> aur <code>appendChild</code> se naya list item page par add kiya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day13.html"><span class="dir">← PREV</span>Arrays aur Objects — Data Handling</a>
+    <a href="day15.html"><span class="dir">NEXT →</span>Events — Click, Input, Forms + Project: Interactive Quiz App</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d14-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

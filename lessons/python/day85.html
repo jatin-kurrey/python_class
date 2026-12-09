@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 85 — Greedy Algorithms + Practice Contest (10 problems) | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day85.html">Day 85</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 85 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 85</div>
+    <h1>Greedy Algorithms + Practice Contest (10 problems)</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🏆 Advanced (DSA Phase 2 Finale)</span>
+      <span class="chip">🎯 Greedy Choice + Activity Selection + 10-Problem Mini Contest</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Greedy kya hai? "Abhi jo best lage, wo uthao" + DP se farq</td><td>Discussion + Analogy</td></tr>
+    <tr><td>10–25 min</td><td>Classic Greedy 1: Activity Selection (End time se sort!)</td><td>Board + Live coding</td></tr>
+    <tr><td>25–40 min</td><td>Classic Greedy 2: Jump Game &amp; Assign Cookies</td><td>Live coding</td></tr>
+    <tr><td>40–75 min</td><td><b>Practice Contest:</b> 10 Mixed DSA Problems (Timed Sprint)</td><td>Hands-on coding</td></tr>
+    <tr><td>75–85 min</td><td>Contest Solutions Discussion + Student Test</td><td>Review</td></tr>
+    <tr><td>Last 5 min</td><td>DSA Phase Wrap-up + Kal se Git/Capstone Phase 17!</td><td>Motivation</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Greedy = "Aaj Ka Best Choice" 🍕</h3>
+    <div class="speak">"Kal humne DP mein dekha ki poori future possibilities check karni padti hain. Par kuch problems aisi hoti hain jahan future ki tension lene ki zaroorat hi nahi — har step pe jo <b>abhi sabse best (greedy)</b> lag raha hai wo utha lo, aur wahi global best answer ban jaata hai! Jaise buffet mein sabse pehle apni favourite dish plate mein rakhna."</div>
+    <p>90% Greedy problems ka pehla step hota hai: <b>Sorting!</b> Sahi order mein sort karo, phir ek single <code>for</code> loop mein greedy choice lo.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Activity Selection — Ek Room, Maximum Meetings 📅</h3>
+    <div class="speak">"Maan lo tumhare paas ek conference room hai aur 5 meetings ki request aayi hai (start, end time ke saath). Tum maximum kitni meetings kara sakte ho?
+    <br>Agar tum <b>sabse chhoti meeting</b> ya <b>sabse pehle start hone wali meeting</b> chunoge, toh phans sakte ho (kya pata subah 9 se shaam 5 tak ek hi meeting chal jaye!).
+    <br>Sahi greedy rule: <b>Jo meeting sabse JALDI KHATAM (earliest end time) ho, use chuno!</b> Kyunki jitni jaldi room khali hoga, utni zyada aage ki meetings fit ho payengi."</div>
+    <div class="warn">⚠️ <b>Common Mistake:</b> Har problem mein Greedy kaam nahi karta! Kal ka Coin Change <code>[1, 3, 4]</code> for <code>6</code> yaad rakho — jahan Greedy fail ho, wahan DP lagta hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: 10-Problem DSA Practice Contest — Interview Simulation 🏁</h3>
+    <div class="speak">"Aaj DSA Phase 2 ka aakhri din hai! Day 76 se Day 85 tak humne Arrays, Hashing, Stacks, Linked Lists, Trees, Graphs, Binary Search, DP, aur Greedy sab seekh liya. Ab 35 minute ka mini-contest karenge — 10 problems, easy se medium. Pehle khud try karo, phir hum top solutions discuss karenge!"</div>
+    <div class="tip">💡 <b>Contest Strategy:</b> Pehle aasaan problems (1–4) jaldi solve karke confidence banao, phir medium (5–8) pe jao, aur aakhri mein hard/bonus (9–10) try karo.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+
+  <div class="card">
+    <h3>A. Greedy vs Dynamic Programming</h3>
+    <table>
+      <tr><th>Feature</th><th>Greedy</th><th>Dynamic Programming</th></tr>
+      <tr><td>Kaise sochta hai?</td><td>Har step pe locally best choice</td><td>Saari choices try karke best select</td></tr>
+      <tr><td>Subproblems</td><td>Sirf ek choice aage badhati hai</td><td>Overlapping subproblems solve karta hai</td></tr>
+      <tr><td>Speed</td><td>Usually O(N log N) (sorting)</td><td>Usually O(N²) ya O(N × W)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>B. Practice Contest — 10 Problems List (Board pe / Screen pe rakho)</h3>
+    <ol>
+      <li><b>Two Sum</b> (Hashing — O(N))</li>
+      <li><b>Valid Parentheses</b> (Stack)</li>
+      <li><b>Best Time to Buy &amp; Sell Stock</b> (Greedy / Min-so-far)</li>
+      <li><b>Binary Search in Sorted Array</b> (O(log N))</li>
+      <li><b>Maximum Subarray Sum (Kadane's Algorithm)</b> (Greedy/DP — O(N))</li>
+      <li><b>Merge Two Sorted Lists</b> (Two Pointers)</li>
+      <li><b>Maximum Depth of Binary Tree</b> (Tree DFS)</li>
+      <li><b>Number of Connected Components</b> (Graph BFS/DFS)</li>
+      <li><b>Activity Selection / Non-overlapping Intervals</b> (Greedy Sorting)</li>
+      <li><b>Coin Change (Min Coins)</b> (DP Tabulation)</li>
+    </ol>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Activity Selection (Earliest End Time Greedy)</h3>
+    <pre class="src">def max_meetings(intervals):
+    # End time ke hisaab se sort karo
+    intervals.sort(key=lambda x: x[1])
+    selected = []
+    last_end = -1
+
+    for start, end in intervals:
+        if start &gt;= last_end:
+            selected.append((start, end))
+            last_end = end
+    return selected
+
+meetings = [(1, 4), (3, 5), (0, 6), (5, 7), (8, 9), (5, 9)]
+ans = max_meetings(meetings)
+print("Max meetings count:", len(ans))
+print("Selected:", ans)</pre>
+    <div class="out">Max meetings count: 3
+Selected: [(1, 4), (5, 7), (8, 9)]</div>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: Jump Game (Greedy Max Reach)</h3>
+    <pre class="src">def can_jump(nums):
+    max_reach = 0
+    for i, jump in enumerate(nums):
+        if i &gt; max_reach:
+            return False  # Yahan tak pahunch hi nahi sakte!
+        max_reach = max(max_reach, i + jump)
+    return True
+
+print("[2, 3, 1, 1, 4] -&gt;", can_jump([2, 3, 1, 1, 4]))
+print("[3, 2, 1, 0, 4] -&gt;", can_jump([3, 2, 1, 0, 4]))</pre>
+    <div class="out">[2, 3, 1, 1, 4] -&gt; True
+[3, 2, 1, 0, 4] -&gt; False</div>
+    <p>Har index pe bas yeh track karna hai ki sabse door kahan tak chhalang lagayi ja sakti hai — O(N) time, O(1) space!</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: Kadane's Algorithm (Contest Problem #5 — Max Subarray Sum)</h3>
+    <pre class="src">def max_subarray(nums):
+    curr_sum = nums[0]
+    best_sum = nums[0]
+    for x in nums[1:]:
+        # Pichla subarray continue karein ya naya start karein?
+        curr_sum = max(x, curr_sum + x)
+        best_sum = max(best_sum, curr_sum)
+    return best_sum
+
+arr = [-2, 1, -3, 4, -1, 2, 1, -5, 4]
+print("Max Subarray Sum:", max_subarray(arr))</pre>
+    <div class="out">Max Subarray Sum: 6</div>
+    <p>Subarray <code>[4, -1, 2, 1]</code> ka sum <code>6</code> sabse bada hai. Agar pichla sum negative ho raha hai toh use chhod ke naya start karna hi greedy choice hai!</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> Greedy algorithm sahi hai ya nahi, yeh test kaise karein?<br>
+    <b style="color:var(--green)">A:</b> Ek chhota <b>counter-example</b> dhoondhne ki koshish karo (jaise Coin Change mein <code>[1, 3, 4]</code> for <code>6</code>). Agar ek bhi counter-example mil jaye jahan greedy fail ho, toh DP use karo.</p>
+
+    <p><b>Q:</b> Contest mein agar ek problem pe 10 minute atak jayein toh kya karein?<br>
+    <b style="color:var(--green)">A:</b> Turant aage badho! Easy/medium problems pehle solve karo, baad mein wapas aana. Time management coding interviews aur contests mein aadhi jeet hai.</p>
+
+    <p><b>Q:</b> Kya Python mein Greedy problems mein <code>heapq</code> (Priority Queue) bhi use hota hai?<br>
+    <b style="color:var(--green)">A:</b> Bilkul! Jab har step pe dynamically minimum ya maximum element chahiye (jaise Huffman Coding, Minimum Cost to Connect Ropes, ya Meeting Rooms II), wahan <code>heapq</code> use hota hai.</p>
+
+    <p><b>Q:</b> DSA Phase 2 khatam hone ke baad practice kaise continue rakhein?<br>
+    <b style="color:var(--green)">A:</b> Roz kam se kam 1–2 problems LeetCode / NeetCode 150 se solve karo — patterns repeat hote hain!</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min — 8 Marks)</h2>
+  <div class="card">
+    <ol>
+      <li>Activity Selection problem mein intervals ko kis cheez ke basis pe sort karte hain? (2 marks)</li>
+      <li>Indian currency coins <code>[1, 2, 5, 10, 20, 50, 100]</code> pe Greedy kyun kaam karta hai, par <code>[1, 3, 4]</code> pe kyun nahi? (2 marks)</li>
+      <li>Kadane's Algorithm ki Time aur Space complexity kya hai? (2 marks)</li>
+      <li>Best Time to Buy &amp; Sell Stock: <code>prices = [7, 1, 5, 3, 6, 4]</code> ka max profit kya hoga? (2 marks)</li>
+    </ol>
+    <details>
+      <summary><b>Answers (Teacher / Self-Check)</b></summary>
+      <p>1. Earliest End Time (<code>x[1]</code>) ke basis pe.<br>
+      2. Standard currency denominations canonical hoti hain; arbitrary coins mein greedy local optimum pe phans sakta hai.<br>
+      3. Time: O(N), Space: O(1).<br>
+      4. <code>5</code> (Day 2 pe 1 mein kharido, Day 5 pe 6 mein becho).</p>
+    </details>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+  <div class="card">
+    <ol>
+      <li>Practice Contest ke jo bhi problems class mein bache hain (total 10 mein se), un sab ko complete karo aur test cases run karo.</li>
+      <li><b>Assign Cookies:</b> Children ki greed list <code>g</code> aur cookies ki size list <code>s</code> di hai — maximum kitne bacchon ko khush kar sakte ho? (Dono sort karke Two Pointers greedy lagao).</li>
+      <li><b>Gas Station:</b> Circular route pe gas stations hain — pata lagao kis index se start karke poora chakkar lagaya ja sakta hai.</li>
+      <li><b>Bonus:</b> <b>Merge Intervals</b> solve karo — overlapping intervals ko merge karke clean list return karo (sort by start time!).</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Greedy vs DP ka difference clear kiya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Activity Selection (sort by end time) khud code kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Jump Game aur Kadane's Algorithm implement kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>10-Problem Practice Contest mein kam se kam 6+ problems solve kiye</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Student Test aur bache hue contest problems homework mein liye</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day84.html"><span class="dir">← PREV</span>Day 84: Dynamic Programming Introduction — Memoization, Fibonacci to Coins</a>
+    <a href="day86.html"><span class="dir">NEXT →</span>Day 86: Git &amp; GitHub Pro — Branching, PRs, Collaboration</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d85-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 25 — Portfolio Website — Complete Build | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day25.html">Day 25</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 25 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 25</div>
+    <h1>Portfolio Website — Complete Build</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 2 hr</span>
+      <span class="chip">🧑‍🎓 Phase 5 Capstone</span>
+      <span class="chip">🎯 Design System + Projects Grid + Dark Mode</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–15 min</td><td>Portfolio Anatomy: Recruiter 10 seconds mein kya dekhta hai?</td><td>Discussion + Wireframe</td></tr>
+    <tr><td>15–30 min</td><td>Folder Structure &amp; CSS Variables Design System</td><td>Live setup</td></tr>
+    <tr><td>30–50 min</td><td>Responsive Navbar + Hero Section with CTA</td><td>Live coding</td></tr>
+    <tr><td>50–75 min</td><td>Dynamic Projects Grid (JS Array → DOM Cards)</td><td>Live coding</td></tr>
+    <tr><td>75–95 min</td><td>Contact Form Validation + Dark/Light Theme Toggle</td><td>Live coding</td></tr>
+    <tr><td>95–110 min</td><td>SEO Meta Tags, Performance &amp; Student Test</td><td>Review + Quiz</td></tr>
+    <tr><td>Last 10 min</td><td>Homework + Phase 6 Deploy Preview</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Portfolio Kyu &amp; Kya? — Digital Visiting Card</h3>
+    <div class="speak">"Resume sirf text ka kagaz hai, lekin Portfolio aapka live proof hai! Jab koi recruiter ya client aapki site kholta hai, uske paas sirf 10 seconds hote hain. Usko turant 3 cheezein dikhni chahiye: 1) Aap kaun ho aur kya banate ho, 2) Aapke best 3–4 live projects, aur 3) Aapse contact karne ka aasan rasta."</div>
+    <p><b>5 Essential Sections:</b> Navbar → Hero → Skills → Projects → Contact &amp; Footer.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: CSS Variables Design System</h3>
+    <div class="speak">"Har jagah <code>#2563eb</code> ya <code>#0f172a</code> repeat karne ke bajaye <code>:root</code> mein CSS variables banao. Iska sabse bada fayda? Ek line mein Dark Mode add ho jaata hai aur poori website ka color theme consistent rehta hai!"</div>
+    <p><code>--bg</code>, <code>--surface</code>, <code>--text</code>, <code>--accent</code>, <code>--border</code> — bas 5 variables kaafi hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Projects Grid — Data-Driven HTML</h3>
+    <div class="speak">"Socho aapne 3 projects banaye (Quiz App, Todo App, Weather App). Agar HTML mein 3 baar same card copy-paste karoge toh baad mein 4th project add karne mein dikkat hogi. Isliye projects ko ek JS array mein rakho aur loop se render karo — bilkul real React/web apps ki tarah!"</div>
+    <div class="tip">💡 <b>Pro Tip:</b> Har project card mein 3 cheezein zaroor rakho: <b>Title + 1-line problem solved</b>, <b>Tech Stack tags</b> (HTML/CSS/JS), aur <b>Live Demo + GitHub buttons</b>.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Combining Phase 5 Skills Together</h3>
+    <div class="speak">"Aaj ka portfolio hamare pichle 4 dinon ka sangam hai: Day 21 ki smooth hover transitions, Day 22 ka validated contact form, Day 23 ka responsive hamburger navbar, aur Day 19 ka <code>localStorage</code> Dark Mode!"</div>
+    <div class="warn">⚠️ <b>Common Mistake:</b> Portfolio mein fake "90% HTML, 85% CSS" progress bars mat lagao! Recruiters ko percentages pasand nahi aate — uski jagah clean skill pills/badges aur real projects dikhao.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>Portfolio Project Folder Structure</h3>
+    <pre class="src">my-portfolio/
+├── index.html          (Semantic HTML + SEO meta tags)
+├── css/
+│   └── style.css       (CSS Variables, Mobile-First Grid/Flex, Animations)
+├── js/
+│   └── app.js          (Navbar toggle, Theme switch, Projects render, Form check)
+└── assets/
+    └── profile.jpg     (Optimized &lt; 200KB image)</pre>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: CSS Variables + Dark Theme Setup</h3>
+    <pre class="src">&lt;style&gt;
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --accent: #2563eb;
+  }
+  body.dark {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f1f5f9;
+    --accent: #60a5fa;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s, color 0.3s;
+    font-family: system-ui, sans-serif;
+  }
+  .proj-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .proj-card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 12px;
+    transition: transform 0.25s ease;
+  }
+  .proj-card:hover { transform: translateY(-4px); }
+&lt;/style&gt;</pre>
+    <div class="out">Sirf <code>body.dark</code> class lagate hi poori site smoothly dark mode mein switch ho jaati hai, aur <code>auto-fit</code> grid bina extra media queries ke responsive cards banata hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: Dynamic Projects Rendering + Filter</h3>
+    <pre class="src">&lt;div id="projects-grid" class="proj-grid"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+  const projects = [
+    {
+      title: "Interactive Quiz App",
+      desc: "Timed MCQ quiz with live score tracking.",
+      tech: ["HTML", "CSS", "JS DOM"],
+      demoUrl: "#"
+    },
+    {
+      title: "Live Weather App",
+      desc: "Real-time weather using Open-Meteo API.",
+      tech: ["Fetch API", "Async/Await", "CSS"],
+      demoUrl: "#"
+    },
+    {
+      title: "Todo App with Storage",
+      desc: "Persistent task manager using localStorage.",
+      tech: ["ES6 Modules", "localStorage"],
+      demoUrl: "#"
+    }
+  ];
+
+  const grid = document.querySelector("#projects-grid");
+  projects.forEach(function(p) {
+    const card = document.createElement("article");
+    card.className = "proj-card";
+    card.innerHTML = `
+      &lt;h3&gt;${p.title}&lt;/h3&gt;
+      &lt;p&gt;${p.desc}&lt;/p&gt;
+      &lt;p&gt;&lt;small&gt;${p.tech.join(" • ")}&lt;/small&gt;&lt;/p&gt;
+      &lt;a href="${p.demoUrl}"&gt;View Live →&lt;/a&gt;
+    `;
+    grid.appendChild(card);
+  });
+&lt;/script&gt;</pre>
+    <div class="out">3 responsive cards render hote hain: Interactive Quiz App, Live Weather App, aur Todo App with Storage — hover karne par smoothly upar uthte hain.</div>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: Persistent Dark Mode Toggle (localStorage)</h3>
+    <pre class="src">&lt;button id="theme-btn"&gt;Toggle Theme&lt;/button&gt;
+
+&lt;script&gt;
+  const themeBtn = document.querySelector("#theme-btn");
+  if (localStorage.getItem("portfolio-theme") === "dark") {
+    document.body.classList.add("dark");
+  }
+
+  themeBtn.addEventListener("click", function() {
+    const isDark = document.body.classList.toggle("dark");
+    localStorage.setItem("portfolio-theme", isDark ? "dark" : "light");
+  });
+&lt;/script&gt;</pre>
+    <div class="out">Theme toggle karne par page refresh ke baad bhi user ki pasand (dark/light) yaad rehti hai.</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> Mere paas abhi sirf course ke projects hain, kya main unhe portfolio mein daal sakta hoon?<br>
+    <b style="color:var(--green)">A:</b> Bilkul! Quiz App, Todo App, aur Weather App teeno real interactive apps hain. Bas unhe thoda customize karke apna design do aur clean screenshots/live links lagao.</p>
+
+    <p><b>Q:</b> Contact form se email kaise jayega jab hamare paas backend nahi hai?<br>
+    <b style="color:var(--green)">A:</b> Static portfolio ke liye aap <b>Formspree</b> ya <b>Web3Forms</b> jaisi free services ka action URL use kar sakte ho, ya simple <code>mailto:you@email.com</code> link de sakte ho.</p>
+
+    <p><b>Q:</b> Kya portfolio mein animations zyada lagani chahiye?<br>
+    <b style="color:var(--green)">A:</b> Bilkul nahi! Subtle hover lift aur smooth scroll kaafi hai. Over-animation se site slow aur unprofessional lagti hai.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <div class="card">
+    <p><b>Total Marks: 5</b> (Har sahi jawab = 1 mark)</p>
+    <ol>
+      <li>CSS variables ko globally define karne ke liye kaunsa pseudo-class selector use hota hai? <br><i>(Ans: <code>:root</code>)</i></li>
+      <li>Responsive card grid bina media query ke banane ka CSS Grid pattern kya hai? <br><i>(Ans: <code>repeat(auto-fit, minmax(260px, 1fr))</code>)</i></li>
+      <li>User ki dark/light theme preference browser mein save karne ke liye kya use karte hain? <br><i>(Ans: <code>localStorage</code>)</i></li>
+      <li>Portfolio ke Hero section mein sabse zaroori button kya hota hai? <br><i>(Ans: Clear Call-To-Action / CTA button jaise "View Projects" ya "Hire Me")</i></li>
+      <li>HTML mein project data ko JS array mein rakhne ka kya fayda hai? <br><i>(Ans: Naya project add karna aasan hota hai aur HTML duplicate nahi hota)</i></li>
+    </ol>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>Apna complete Portfolio Website folder (<code>index.html</code>, <code>css/style.css</code>, <code>js/app.js</code>) finish karo — apne asli naam, bio, skills, aur ab tak ke 3+ projects ke sath.</li>
+      <li>Validated Contact Form (Day 22) aur Mobile-First Hamburger Navbar (Day 23) ko isme integrate karo.</li>
+      <li>SEO ke liye <code>&lt;title&gt;</code> aur <code>&lt;meta name="description"&gt;</code> tags add karo.</li>
+      <li><b>Bonus Challenge:</b> Projects section mein filter buttons lagao ("All", "JavaScript", "API") jo click karne par <code>.filter()</code> use karke matching projects hi dikhayein!</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>CSS variables (<code>:root</code>) aur Dark Mode toggle setup kiya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Mobile-first responsive navbar aur Hero section banaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Projects ko JS array se dynamically grid mein render kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Contact form validation aur smooth micro-interactions add kiye</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Portfolio mobile aur desktop dono par test karke ready rakha (kal GitHub par push karenge!)</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day24.html"><span class="dir">← PREV</span>Working with Real APIs — Weather App Project</a>
+    <a href="day26.html"><span class="dir">NEXT →</span>Git &amp; GitHub for Web Developers</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d25-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

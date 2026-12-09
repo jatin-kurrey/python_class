@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 11 — Inheritance — extends, super, Method Overriding | PyHero Java</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=java">Java Course</a>
+  <a class="link active" href="day11.html">Day 11</a>
+  <span class="spacer"></span>
+  <span class="pill">Java • Day 11 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 11</div>
+    <h1>Inheritance — extends, super, Method Overriding</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🚀 Phase 3 — OOP Deep Dive</span>
+      <span class="chip">🎯 extends, super(), @Override, IS-A relationship</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap Day 10 + "Code copy-paste kyun galat hai?"</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Inheritance kya hai — Parent/Child + <code>extends</code> keyword</td><td>Analogy + Board</td></tr>
+    <tr><td>25–40 min</td><td>Types of Inheritance in Java (Single, Multilevel, Hierarchical)</td><td>Board diagram</td></tr>
+    <tr><td>40–55 min</td><td><code>super</code> keyword — parent constructor aur method call</td><td>Live coding</td></tr>
+    <tr><td>55–70 min</td><td>Method Overriding + <code>@Override</code> annotation</td><td>Live coding</td></tr>
+    <tr><td>70–85 min</td><td>Multiple inheritance in classes kyun nahi? (Diamond problem)</td><td>Discussion + Test</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Copy-Paste Problem — "Alag-alag classes mein wahi fields?" 🔁</h3>
+    <div class="speak">"Socho tum ek school app bana rahe ho. <code>Student</code> ke paas <code>name</code>, <code>age</code>, <code>eat()</code>, <code>sleep()</code> hai. <code>Teacher</code> ke paas bhi <code>name</code>, <code>age</code>, <code>eat()</code>, <code>sleep()</code> hai. Kya dono mein wahi 20 lines copy-paste karoge? Nahi! Ek common <code>Person</code> class banao, aur <code>Student</code> + <code>Teacher</code> ko bolo: 'Person se sab virasat mein le lo.' Isi ko <b>Inheritance</b> kehte hain."</div>
+    <p>Board pe likho: <b>IS-A relationship:</b> Student IS-A Person. Car IS-A Vehicle. Dog IS-A Animal.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: extends Keyword — Virasat Lena 🧬</h3>
+    <div class="speak">"Jaise bache apne parents se surname ya ghar ka haq paate hain, waise hi Java mein ek class doosri class ki properties aur methods le sakti hai using <code>extends</code>. Jis class se milta hai wo <b>Parent (Superclass)</b>, aur jo leti hai wo <b>Child (Subclass)</b>."</div>
+    <pre class="src">class Animal {
+    void eat() {
+        System.out.println("Khana kha raha hai...");
+    }
+}
+
+class Dog extends Animal {
+    void bark() {
+        System.out.println("Bhow bhow!");
+    }
+}</pre>
+    <div class="tip">🍬 <code>Dog</code> ke object pe ab <code>d.eat()</code> aur <code>d.bark()</code> dono chalenge, bina <code>eat()</code> ko dobara likhe!</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: super Keyword — "Parent Ko Bulao" 📣</h3>
+    <div class="speak">"Agar child class ka constructor chal raha hai, toh pehle parent ko ready hona padega na? Ghar ki neev (foundation) pehle banti hai, phir upar ka floor! <code>super()</code> se child constructor parent ke constructor ko call karta hai. Aur <code>super.methodName()</code> ya <code>super.field</code> se parent ka version access hota hai."</div>
+    <div class="warn">⚠️ Constructor mein <code>super(...)</code> hamesha <b>sabse pehli line</b> honi chahiye! Doosri line pe likha toh turant compile error aayega.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Method Overriding — "Apna Style" 🎨</h3>
+    <div class="speak">"Parent <code>Animal</code> ke paas <code>sound()</code> method hai jo kehta hai 'Some sound'. Par <code>Dog</code> aur <code>Cat</code> apna alag sound nikalte hain! Jab child class parent ke method ko <b>same naam aur same parameters</b> ke saath dobara likhti hai apne hisaab se, usko <b>Method Overriding</b> kehte hain. Upar <code>@Override</code> zaroor lagao — ye compiler ko batata hai ki galti se spelling galat ho toh pakad le."</div>
+    <p>Overloading (Day 8) vs Overriding ka farak clear karo: Overloading = same class, different parameters. Overriding = parent-child, exact same signature.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Multiple Inheritance Kyun Nahi? — Diamond Problem 💎</h3>
+    <div class="speak">"Students aksar poochte hain: kya <code>class C extends A, B</code> likh sakte hain? Java mein <b>nahi</b>! Socho A aur B dono mein <code>show()</code> method hai. C confuse ho jayega — A wala chalau ya B wala? Is confusion ko <b>Diamond Problem</b> kehte hain. Isliye Java ek class ko sirf ek hi parent extend karne deta hai (interfaces ke saath multiple allowed hai — Day 13 mein dekhenge)."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>Inheritance Family Tree &amp; Rules</h3>
+    <ul>
+      <li><b>Syntax:</b> <code>class Child extends Parent { }</code></li>
+      <li><b>Supported in Java (Classes):</b>
+        <ul>
+          <li>Single: <code>A → B</code></li>
+          <li>Multilevel: <code>A → B → C</code></li>
+          <li>Hierarchical: <code>A → B</code> and <code>A → C</code></li>
+        </ul>
+      </li>
+      <li><b>Not supported (Classes):</b> Multiple (<code>A, B → C</code>) — Diamond Problem.</li>
+      <li><b>What is NOT inherited?</b> <code>private</code> members aur constructors (par <code>super()</code> se call ho sakte hain).</li>
+    </ul>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Basic Inheritance (Single &amp; Multilevel)</h3>
+    <pre class="src">class Vehicle {
+    String brand = "Generic";
+    void start() {
+        System.out.println("Vehicle start ho rahi hai...");
+    }
+}
+
+class Car extends Vehicle {
+    int wheels = 4;
+    void drive() {
+        System.out.println(brand + " car " + wheels + " wheels pe chal rahi hai.");
+    }
+}
+
+class ElectricCar extends Car {
+    void charge() {
+        System.out.println("Battery charge ho rahi hai ⚡");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        ElectricCar tesla = new ElectricCar();
+        tesla.brand = "Tesla";
+        tesla.start();
+        tesla.drive();
+        tesla.charge();
+    }
+}</pre>
+    <div class="out">Vehicle start ho rahi hai...
+Tesla car 4 wheels pe chal rahi hai.
+Battery charge ho rahi hai ⚡</div>
+    <p><code>ElectricCar</code> ko <code>Vehicle</code> aur <code>Car</code> dono ke features free mein mil gaye — ye Multilevel Inheritance hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: super() Constructor Chaining aur super.field</h3>
+    <pre class="src">class Person {
+    String name;
+    Person(String name) {
+        this.name = name;
+        System.out.println("Person constructor chala");
+    }
+    void info() {
+        System.out.println("Naam: " + name);
+    }
+}
+
+class Student extends Person {
+    int rollNo;
+    Student(String name, int rollNo) {
+        super(name); // Parent constructor pehli line pe
+        this.rollNo = rollNo;
+        System.out.println("Student constructor chala");
+    }
+    @Override
+    void info() {
+        super.info(); // Parent ka info() bhi chalaya
+        System.out.println("Roll No: " + rollNo);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Student s = new Student("Riya", 101);
+        s.info();
+    }
+}</pre>
+    <div class="out">Person constructor chala
+Student constructor chala
+Naam: Riya
+Roll No: 101</div>
+    <p>Notice karo: pehle <code>Person</code> constructor chala, phir <code>Student</code>. Aur <code>super.info()</code> se parent ka logic reuse hua.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: Method Overriding + @Override</h3>
+    <pre class="src">class Bank {
+    double getInterestRate() {
+        return 4.0;
+    }
+}
+
+class SBI extends Bank {
+    @Override
+    double getInterestRate() {
+        return 6.5;
+    }
+}
+
+class HDFC extends Bank {
+    @Override
+    double getInterestRate() {
+        return 7.0;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        SBI sbi = new SBI();
+        HDFC hdfc = new HDFC();
+        System.out.println("SBI Rate: " + sbi.getInterestRate() + "%");
+        System.out.println("HDFC Rate: " + hdfc.getInterestRate() + "%");
+    }
+}</pre>
+    <div class="out">SBI Rate: 6.5%
+HDFC Rate: 7.0%</div>
+    <p>Har child class ne <code>getInterestRate()</code> ko apne hisaab se override kiya.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> Kya parent ke <code>private</code> variables child class mein direct access hote hain?<br>
+    <b style="color:var(--green)">A:</b> Nahi! <code>private</code> sirf apni hi class ke andar dikhta hai. Child ko access karne ke liye public/protected getter methods use karne padte hain.</p>
+
+    <p><b>Q:</b> Agar main child constructor mein <code>super()</code> na likhun toh kya hoga?<br>
+    <b style="color:var(--green)">A:</b> Java khud automatically bina-parameter wala <code>super()</code> pehli line pe daal deta hai. Par agar parent mein sirf parameterized constructor hai, toh tumhe khud <code>super(arg)</code> likhna hi padega warna compile error aayega.</p>
+
+    <p><b>Q:</b> <code>@Override</code> likhna zaroori hai kya? Bina uske bhi toh override hota hai!<br>
+    <b style="color:var(--green)">A:</b> Haan, chalta bina uske bhi hai, par <code>@Override</code> ek safety net hai. Agar method ka naam galat type hua (jaise <code>getIntrestRate()</code>), toh compiler turant error dega instead of naya method banane ke.</p>
+
+    <p><b>Q:</b> Kya <code>static</code> methods override ho sakte hain?<br>
+    <b style="color:var(--green)">A:</b> Nahi! Static methods class se jude hote hain, object se nahi. Agar child mein same static method likho toh usko <b>Method Hiding</b> kehte hain, overriding nahi.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min — Total 10 Marks)</h2>
+  <div class="card">
+    <ol>
+      <li>Java mein ek class doosri class ko inherit karne ke liye kaunsa keyword use karti hai? (2 marks)</li>
+      <li>Constructor ke andar <code>super()</code> kis line par hona chahiye? (2 marks)</li>
+      <li>Kya Java mein ek class ek saath do classes ko <code>extends</code> kar sakti hai? Kyun/Kyun nahi? (3 marks)</li>
+      <li>Overloading aur Overriding mein ek main difference batao. (3 marks)</li>
+    </ol>
+    <details>
+      <summary style="cursor:pointer;color:var(--accent);font-weight:600;margin-top:8px">Answers Dekho</summary>
+      <p style="margin-top:8px"><b>1.</b> <code>extends</code>. <b>2.</b> Sabse pehli line pe. <b>3.</b> Nahi, Diamond Problem (ambiguity) ki wajah se. <b>4.</b> Overloading same class mein different parameters ke saath hota hai; Overriding parent-child mein exact same method signature ke saath hota hai.</p>
+    </details>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>Ek <code>Shape</code> class banao with method <code>area()</code> (prints 0). Usse <code>Circle</code> (radius) aur <code>Rectangle</code> (length, width) extend karo aur <code>area()</code> override karo.</li>
+      <li><code>Employee</code> parent class (name, baseSalary) banao, aur <code>Manager</code> child class (bonus) jo <code>super(name, baseSalary)</code> call kare aur total salary print kare.</li>
+      <li><b>Bonus Challenge:</b> 3-level hierarchy banao: <code>LivingBeing</code> → <code>Animal</code> → <code>Dog</code>. Har level pe constructor print statement lagao aur dekho kis order mein chalte hain.</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>IS-A relationship aur <code>extends</code> ka concept samjha</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Single aur Multilevel inheritance ka demo khud likha</span></label>
+    <label><input type="checkbox" data-id="c3"><span><code>super()</code> se parent constructor call karna seekha</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Method Overriding aur <code>@Override</code> use kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Diamond problem kyun hota hai ye clear hua</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day10.html"><span class="dir">← PREV</span>Day 10: Constructors, this keyword aur Object Lifecycle</a>
+    <a href="day12.html"><span class="dir">NEXT →</span>Day 12: Polymorphism — Runtime vs Compile Time</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-java-d11-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

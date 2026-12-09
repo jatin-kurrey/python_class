@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 13 — Arrays aur Objects — Data Handling | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day13.html">Day 13</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 13 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 13</div>
+    <h1>Arrays aur Objects — Data Handling 📦</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Beginner</span>
+      <span class="chip">🎯 Arrays + Push/Pop + Objects + Array of Objects</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Day 12 Recap + Multiple values store karne ki zaroorat</td><td>Discussion</td></tr>
+    <tr><td>10–28 min</td><td>Arrays: Creation, Zero-based Indexing, <code>.length</code></td><td>Board + Code</td></tr>
+    <tr><td>28–42 min</td><td>Array Methods: <code>push</code>, <code>pop</code>, <code>includes</code> + Loop over Array</td><td>Live Coding</td></tr>
+    <tr><td>42–60 min</td><td>Objects: Key-Value Pairs, Dot vs Bracket Notation, Update/Add</td><td>Analogy + Code</td></tr>
+    <tr><td>60–75 min</td><td>Real-world Pattern: Array of Objects (e.g., Products / Students)</td><td>Live Demo</td></tr>
+    <tr><td>75–85 min</td><td>Practice + 5-min Test</td><td>Student Exercise</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Arrays — Train ke Dibbe 🚆</h3>
+    <div class="speak">"Socho tumhe 50 students ke naam store karne hain. Kya <code>student1</code>, <code>student2</code>... 50 variables banaoge? Nahi! Ek hi variable mein ek <b>list</b> bana lo — isko <b>Array</b> kehte hain. Square brackets <code>[ ]</code> mein likhte hain, aur counting <b>0 se shuru</b> hoti hai (zero-based indexing)!"</div>
+    <ul>
+      <li><code>const fruits = ["Apple", "Mango", "Banana"];</code></li>
+      <li><code>fruits[0]</code> → <code>"Apple"</code> (Pehla item index 0 pe!)</li>
+      <li><code>fruits.length</code> → <code>3</code> (Total items)</li>
+    </ul>
+    <div class="warn">⚠️ <b>Common Mistake:</b> Aakhri element access karne ke liye <code>fruits[fruits.length]</code> likhna ❌ (ye <code>undefined</code> dega). Sahi tarika hai <code>fruits[fruits.length - 1]</code> ✔️.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Array Methods — Add aur Remove 🛠️</h3>
+    <ul>
+      <li><code>push("Orange")</code> — End mein naya item add karta hai.</li>
+      <li><code>pop()</code> — End se aakhri item hata deta hai.</li>
+      <li><code>includes("Mango")</code> — Check karta hai ki item list mein hai ya nahi (<code>true/false</code>).</li>
+    </ul>
+    <div class="tip">💡 <b>const Array Fact:</b> <code>const arr = [1, 2];</code> mein tum <code>arr.push(3)</code> kar sakte ho! <code>const</code> sirf naya array reassign (<code>arr = [4, 5]</code>) karne se rokta hai, andar ke items badalne se nahi.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Objects — Student ID Card 🪪</h3>
+    <div class="speak">"Array mein cheezein number (0, 1, 2) se milti hain. Par agar ek student ka naam, age, aur city store karna ho, toh index 0 aur 1 yaad rakhna mushkil hai. Iske liye aata hai <b>Object</b> — curly braces <code>{ }</code> mein <b>key: value</b> pairs! Jaise dictionary mein word aur uska meaning."</div>
+    <ul>
+      <li><b>Dot notation:</b> <code>student.name</code> (sabse common aur clean)</li>
+      <li><b>Bracket notation:</b> <code>student["name"]</code> (jab key mein space ho ya variable se access karna ho)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Array of Objects — Asli Web Data 🌐</h3>
+    <div class="speak">"Amazon pe products ki list, Instagram pe posts, ya WhatsApp chats — har jagah data ek hi format mein hota hai: <b>Array of Objects</b> <code>[ { ... }, { ... } ]</code>. Har object ek item hai, aur array sabko ek saath rakhta hai."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>Array vs Object Quick Comparison</h3>
+    <ol>
+      <li><b>Array <code>[ ]</code>:</b> Ordered list, index numbers (0, 1, 2...) se access hota hai. Use when: list of similar items (names, prices, scores).</li>
+      <li><b>Object <code>{ }</code>:</b> Key-value pairs, property name (<code>user.age</code>) se access hota hai. Use when: ek cheez ki alag-alag details (ek user, ek product).</li>
+    </ol>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Array Operations + Loop</h3>
+    <pre class="src">const tasks = ["HTML", "CSS"];
+tasks.push("JavaScript");
+console.log("Tasks:", tasks);
+console.log("Total:", tasks.length);
+console.log("Has CSS?", tasks.includes("CSS"));
+
+for (let i = 0; i &lt; tasks.length; i++) {
+  console.log(`Task ${i + 1}: ${tasks[i]}`);
+}</pre>
+    <div class="out">Tasks: ["HTML", "CSS", "JavaScript"]
+Total: 3
+Has CSS? true
+Task 1: HTML
+Task 2: CSS
+Task 3: JavaScript</div>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: Object Create, Read, Update</h3>
+    <pre class="src">const user = {
+  name: "Ananya",
+  age: 20,
+  city: "Pune"
+};
+
+console.log(user.name);      // Read
+user.age = 21;               // Update
+user.isAdmin = false;        // Add new property
+console.log(user);</pre>
+    <div class="out">Ananya
+{ name: "Ananya", age: 21, city: "Pune", isAdmin: false }</div>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: Array of Objects (Mini Shopping Cart)</h3>
+    <pre class="src">const cart = [
+  { item: "Notebook", price: 120 },
+  { item: "Pen", price: 30 },
+  { item: "Bag", price: 850 }
+];
+
+let total = 0;
+for (let i = 0; i &lt; cart.length; i++) {
+  console.log(`${cart[i].item} — ₹${cart[i].price}`);
+  total += cart[i].price;
+}
+console.log("Total Cart Value: ₹" + total);</pre>
+    <div class="out">Notebook — ₹120
+Pen — ₹30
+Bag — ₹850
+Total Cart Value: ₹1000</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> Kya ek array mein alag-alag data types rakh sakte hain (jaise string aur number saath mein)?<br>
+    <b style="color:var(--green)">A:</b> Haan, JavaScript allow karti hai (e.g., <code>["Rahul", 25, true]</code>), lekin clean code ke liye ek array mein ek hi tarah ka data rakhna best practice hai.</p>
+
+    <p><b>Q:</b> Agar kisi object mein aisi property access karein jo exist hi nahi karti, toh kya hoga?<br>
+    <b style="color:var(--green)">A:</b> Error nahi aayega, JavaScript <code>undefined</code> return karegi.</p>
+
+    <p><b>Q:</b> Array aur Object mein se kab kaunsa use karein?<br>
+    <b style="color:var(--green)">A:</b> Jab order aur list zaroori ho (e.g., Top 5 Movies) → <b>Array</b>. Jab kisi ek entity ke properties batane hon (e.g., ek Movie ka title, director, rating) → <b>Object</b>.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min — Total 10 Marks)</h2>
+  <div class="card">
+    <ol>
+      <li><code>const colors = ["red", "green", "blue"];</code> mein <code>colors[1]</code> kya return karega? <b>(2 marks)</b></li>
+      <li>Array ke end mein naya element add karne aur hatane ke methods ka naam batao. <b>(2 marks)</b></li>
+      <li>Object mein data kis format mein store hota hai? <b>(2 marks)</b></li>
+      <li><code>const car = { brand: "Tata", year: 2024 };</code> se <code>"Tata"</code> kaise print karoge? <b>(2 marks)</b></li>
+      <li><code>cart[0].price</code> ka matlab kya hai jab <code>cart</code> ek array of objects ho? <b>(2 marks)</b></li>
+    </ol>
+    <div class="tip"><b>Answers:</b> 1) <code>"green"</code> · 2) <code>push()</code> aur <code>pop()</code> · 3) Key-Value pairs · 4) <code>car.brand</code> (ya <code>car["brand"]</code>) · 5) Pehle object ki <code>price</code> property</div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>Apni 5 favorite movies ka ek <b>Array</b> banao, usme <code>push()</code> se 1 aur add karo, <code>pop()</code> se aakhri hatao, aur loop se sab print karo.</li>
+      <li>Ek <b>Book Object</b> banao jisme <code>title</code>, <code>author</code>, <code>pages</code>, aur <code>isRead</code> (boolean) properties hon. Baad mein <code>isRead</code> ko update karke print karo.</li>
+      <li><b>Students Marks List:</b> 3 student objects ka ek array banao (har object mein <code>name</code> aur <code>marks</code>). Loop chala ke sirf un students ke naam print karo jinke marks 75 se zyada hain!</li>
+      <li><b>Bonus:</b> Demo 3 ke shopping cart mein har item pe <code>qty</code> property bhi add karo aur sahi total bill calculate karo.</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Array banaya aur zero-based index (<code>arr[0]</code>) se items access kiye</span></label>
+    <label><input type="checkbox" data-id="c2"><span><code>push()</code>, <code>pop()</code>, <code>includes()</code> aur <code>.length</code> test kiye</span></label>
+    <label><input type="checkbox" data-id="c3"><span><code>for</code> loop se array ke sabhi elements print kiye</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Object banaya aur dot notation se properties read/update ki</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Array of Objects pe loop chala ke total/filtering kiya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student test 10 mein se 7+ score kiya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day12.html"><span class="dir">← PREV</span>Day 12: Conditionals, Loops aur Functions</a>
+    <a href="day14.html"><span class="dir">NEXT →</span>Day 14: DOM Manipulation — Elements Select, Change, Create</a>
+  </div>
+
+  <footer>📦 PyHero Web Dev • Day 13 of 30 • Kal DOM Manipulation se HTML ko JavaScript se control karenge!</footer>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d13-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

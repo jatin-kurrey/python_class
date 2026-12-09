@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 82 — Graphs — BFS, DFS, Adjacency Lists | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day82.html">Day 82</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 82 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 82</div>
+    <h1>Graphs — BFS, DFS, Adjacency Lists</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20–30 min</span>
+      <span class="chip">🕸️ Advanced (DSA Phase 2)</span>
+      <span class="chip">🎯 Nodes, Edges, Adjacency List + BFS/DFS + Connected Components</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: Tree vs Graph (Cycles aur Multiple Connections)</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Graph types (Directed/Undirected, Weighted) + Adjacency List</td><td>Board + Analogy</td></tr>
+    <tr><td>25–45 min</td><td>BFS on Graph — <code>visited</code> set kyun zaroori hai</td><td>Live coding</td></tr>
+    <tr><td>45–60 min</td><td>DFS on Graph (Recursive) + Path Finding</td><td>Live coding</td></tr>
+    <tr><td>60–75 min</td><td>Classic Problem: Number of Connected Components</td><td>Live coding</td></tr>
+    <tr><td>75–85 min</td><td>Student Test (5 min) + Doubt clearing</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Kal ke Sorting &amp; Binary Search ka preview</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Tree Bina Rules = Graph 🕸️</h3>
+    <div class="speak">"Kal humne Trees padha jahan ek hi Root hota hai aur koi loop (cycle) nahi hota. Par Google Maps socho, ya Instagram followers socho! Delhi se Jaipur, Jaipur se Agra, Agra se wapas Delhi — yahan loop hai! Koi ek 'Root' nahi hai. Jab tree ke rules hata do aur koi bhi node kisi se bhi jud sake, toh wo ban jaata hai <b>Graph</b>."</div>
+    <p>Graph mein do cheezein hoti hain: <b>Vertices (Nodes)</b> aur <b>Edges (Connections)</b>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Graph Kaise Store Karein? — Adjacency List 📋</h3>
+    <div class="speak">"Python mein graph store karne ka sabse pyaara tareeka hai <b>Dictionary of Lists</b> (jise Adjacency List kehte hain). Har city key ban jaati hai, aur uske value mein ek list hoti hai un saari cities ki jahan seedhi road jaati hai. Simple, fast, aur kam memory!"</div>
+    <ul>
+      <li><b>Undirected Graph:</b> A–B road hai toh <code>graph[A].append(B)</code> aur <code>graph[B].append(A)</code> dono likhenge.</li>
+      <li><b>Directed Graph:</b> Sirf ek taraf ka rasta (Instagram follow) — sirf <code>graph[A].append(B)</code>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: <code>visited</code> Set — Gol-Gol Ghoomne Se Bacho 🔄</h3>
+    <div class="speak">"Tree mein hum hamesha neeche jaate the toh kabhi wapas purane node pe nahi aate the. Graph mein cycle hoti hai! Agar tumne yaad nahi rakha ki 'main Delhi already dekh chuka hoon', toh Delhi → Jaipur → Agra → Delhi infinite loop mein phans jaoge! Isliye Graph traversal ka pehla rule: hamesha ek <code>visited = set()</code> rakho."</div>
+    <div class="warn">⚠️ <b>Common Mistake:</b> BFS mein node ko <code>visited</code> mein tabhi add karo jab use <b>queue mein daal rahe ho</b> (queue se nikalte waqt nahi), warna ek hi node queue mein multiple baar chala jayega!</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: BFS vs DFS — Paani Failna vs Bhool-Bhulaiya 🌊</h3>
+    <div class="speak">"<b>BFS (Breadth-First Search)</b> paani ki lehar jaisa hai — pehle 1 kadam door wale sab neighbours, phir 2 kadam door wale. Unweighted graph mein <b>shortest path</b> nikalne ke liye BFS king hai!
+    <br><b>DFS (Depth-First Search)</b> bhool-bhulaiya (maze) solve karne jaisa hai — ek rasta pakdo aur jab tak dead-end na aaye chalte jao, phir backtrack karo."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+
+  <div class="card">
+    <h3>A. Sample Graph &amp; Adjacency List</h3>
+    <pre class="src">  0 --- 1
+  |     |
+  2 --- 3 --- 4
+
+Adjacency List (Python dict):
+{
+  0: [1, 2],
+  1: [0, 3],
+  2: [0, 3],
+  3: [1, 2, 4],
+  4: [3]
+}</pre>
+    <ul>
+      <li><b>BFS from 0:</b> <code>0 → 1 → 2 → 3 → 4</code></li>
+      <li><b>DFS from 0:</b> <code>0 → 1 → 3 → 2 → 4</code> (order neighbours pe depend karta hai)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>B. Adjacency Matrix vs Adjacency List</h3>
+    <table>
+      <tr><th>Feature</th><th>Adjacency Matrix (2D Grid)</th><th>Adjacency List (Dict of Lists)</th></tr>
+      <tr><td>Space</td><td>O(V²) — zyada memory</td><td>O(V + E) — efficient</td></tr>
+      <tr><td>Edge check (u-v?)</td><td>O(1)</td><td>O(degree)</td></tr>
+      <tr><td>Kab use karein?</td><td>Dense graph (bahut edges)</td><td>Sparse graph (90% interviews!)</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Graph Banana &amp; BFS Shortest Path</h3>
+    <pre class="src">from collections import defaultdict, deque
+
+def build_graph(edges, directed=False):
+    graph = defaultdict(list)
+    for u, v in edges:
+        graph[u].append(v)
+        if not directed:
+            graph[v].append(u)
+    return graph
+
+def bfs_shortest_path(graph, start, target):
+    visited = {start}
+    q = deque([(start, 0)])  # (node, distance)
+    while q:
+        node, dist = q.popleft()
+        if node == target:
+            return dist
+        for nei in graph[node]:
+            if nei not in visited:
+                visited.add(nei)
+                q.append((nei, dist + 1))
+    return -1
+
+edges = [(0, 1), (0, 2), (1, 3), (2, 3), (3, 4)]
+g = build_graph(edges)
+print("Adjacency List:", dict(g))
+print("Shortest 0 -&gt; 4:", bfs_shortest_path(g, 0, 4))</pre>
+    <div class="out">Adjacency List: {0: [1, 2], 1: [0, 3], 2: [0, 3], 3: [1, 2, 4], 4: [3]}
+Shortest 0 -&gt; 4: 3</div>
+    <p><code>bfs_shortest_path</code> mein har edge ki distance 1 hai, isliye pehli baar jab <code>target</code> milta hai, wahi sabse chhota rasta hota hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: DFS Traversal (Recursive) &amp; Path Check</h3>
+    <pre class="src">def dfs(graph, node, visited, order):
+    visited.add(node)
+    order.append(node)
+    for nei in graph[node]:
+        if nei not in visited:
+            dfs(graph, nei, visited, order)
+
+order = []
+dfs(g, 0, set(), order)
+print("DFS from 0:", order)</pre>
+    <div class="out">DFS from 0: [0, 1, 3, 2, 4]</div>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: Connected Components (Kitne Alag Islands Hain?)</h3>
+    <pre class="src">def count_components(n, edges):
+    graph = build_graph(edges)
+    visited = set()
+    components = 0
+
+    for node in range(n):
+        if node not in visited:
+            components += 1
+            # Is poore component ko mark kar do
+            dfs(graph, node, visited, [])
+    return components
+
+# 5 nodes (0..4): {0,1,2} ek group, {3,4} doosra group
+island_edges = [(0, 1), (1, 2), (3, 4)]
+print("Connected Components:", count_components(5, island_edges))</pre>
+    <div class="out">Connected Components: 2</div>
+    <p>Yehi logic LeetCode ke famous "Number of Islands" aur "Number of Provinces" problems mein use hota hai!</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> BFS aur DFS ki Time Complexity kya hoti hai?<br>
+    <b style="color:var(--green)">A:</b> Dono ki Time Complexity <b>O(V + E)</b> hoti hai (V = vertices, E = edges), kyunki har node aur har edge maximum ek-do baar hi visit hoti hai.</p>
+
+    <p><b>Q:</b> Agar graph mein edges pe weights hon (jaise 5 km, 12 km), toh kya BFS shortest path dega?<br>
+    <b style="color:var(--green)">A:</b> Nahi! Normal BFS sirf unweighted graphs mein shortest path deta hai. Weighted graphs ke liye <b>Dijkstra's Algorithm</b> (Priority Queue / heapq) use hota hai.</p>
+
+    <p><b>Q:</b> Kya ek Tree bhi Graph hota hai?<br>
+    <b style="color:var(--green)">A:</b> Haan! Tree ek special graph hai jo <b>connected</b> hota hai aur jisme <b>koi cycle nahi</b> hoti (N nodes ke liye exactly N - 1 edges).</p>
+
+    <p><b>Q:</b> <code>defaultdict(list)</code> ki jagah normal <code>dict</code> use kar sakte hain?<br>
+    <b style="color:var(--green)">A:</b> Kar sakte ho, par har baar <code>if u not in graph: graph[u] = []</code> likhna padega. <code>defaultdict(list)</code> code ko clean rakhta hai aur isolated nodes ke liye crash nahi hota.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min — 8 Marks)</h2>
+  <div class="card">
+    <ol>
+      <li>Graph traversal mein <code>visited</code> set kyun zaroori hai, jabki Tree traversal mein nahi tha? (2 marks)</li>
+      <li>Unweighted graph mein shortest path nikalne ke liye BFS better hai ya DFS? (1 mark)</li>
+      <li>Adjacency List ka space complexity kitna hota hai? (2 marks)</li>
+      <li>Agar 4 nodes hain (0, 1, 2, 3) aur edges hain <code>[(0,1), (2,3)]</code>, toh kitne connected components honge? (3 marks)</li>
+    </ol>
+    <details>
+      <summary><b>Answers (Teacher / Self-Check)</b></summary>
+      <p>1. Kyunki graphs mein cycles (loops) ho sakte hain — bina <code>visited</code> ke infinite loop chal jayega.<br>
+      2. BFS.<br>
+      3. O(V + E).<br>
+      4. 2 connected components: {0, 1} aur {2, 3}.</p>
+    </details>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+  <div class="card">
+    <ol>
+      <li><code>has_path(graph, src, dst)</code> likho DFS ya BFS use karke — return <code>True</code> agar <code>src</code> se <code>dst</code> tak rasta hai.</li>
+      <li><code>find_degree(graph, node)</code> likho jo bataye kisi node ke kitne direct neighbours hain.</li>
+      <li><code>detect_cycle_undirected(n, edges)</code> likho — DFS mein <code>parent</code> track karke check karo ki graph mein cycle hai ya nahi.</li>
+      <li><b>Bonus:</b> 2D Grid "Number of Islands" solve karo — <code>1</code> matlab land, <code>0</code> matlab water. Har <code>1</code> pe DFS chalao aur 4 directions (up, down, left, right) mein flood-fill karo!</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Directed vs Undirected graph aur Adjacency List samjhi</span></label>
+    <label><input type="checkbox" data-id="c2"><span><code>visited</code> set ke saath BFS shortest path likh ke run kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Recursive DFS traversal implement kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Connected Components problem solve kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Student Test aur Homework attempt kiya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day81.html"><span class="dir">← PREV</span>Day 81: Trees &amp; Binary Search Trees — Traversals</a>
+    <a href="day83.html"><span class="dir">NEXT →</span>Day 83: Sorting &amp; Binary Search — Implementation + When to Use</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d82-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

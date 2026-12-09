@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 11 — JavaScript Introduction — Variables, Types, Console | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day11.html">Day 11</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 11 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 11 • PHASE 3 START</div>
+    <h1>JavaScript Introduction — Variables, Types, Console ⚡</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15–30 min</span>
+      <span class="chip">🧑‍🎓 Beginner (JS Day 1)</span>
+      <span class="chip">🎯 script.js + console.log + let/const + Data Types</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Phase 2 Recap + JavaScript kyu chahiye?</td><td>Discussion</td></tr>
+    <tr><td>10–22 min</td><td>Browser Console + HTML se <code>script.js</code> jodna</td><td>Live Setup</td></tr>
+    <tr><td>22–40 min</td><td>Variables: <code>let</code>, <code>const</code> (aur <code>var</code> kyu avoid karein)</td><td>Board + Code</td></tr>
+    <tr><td>40–58 min</td><td>Data Types: String, Number, Boolean, Undefined, Null + <code>typeof</code></td><td>Live Coding</td></tr>
+    <tr><td>58–70 min</td><td>Basic Operators + String Concatenation / Template Literals</td><td>Live Demo</td></tr>
+    <tr><td>70–85 min</td><td>Console Practice + 5-min Test</td><td>Student Exercise</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: JavaScript kya hai? (Car Engine Analogy) 🚗</h3>
+    <div class="speak">"HTML thi car ki body, CSS tha car ka paint aur seats — par car chalegi kaise? <b>JavaScript</b> car ka <b>engine</b> hai! Button click karne par popup khulna, form check hona, Instagram pe like badhna — ye sab JavaScript karti hai."</div>
+    <p>HTML mein JS jodne ke liye <code>&lt;body&gt;</code> ke bilkul end mein likhte hain: <code>&lt;script src="script.js"&gt;&lt;/script&gt;</code> (taaki pehle HTML load ho jaaye, phir JS chale).</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Browser Console — Developer ka X-Ray Machine 🔍</h3>
+    <div class="speak">"Right click → Inspect → <b>Console</b> tab. Ye hamara playground aur debugging tool hai. Code mein jo bhi check karna ho, <code>console.log()</code> se yahan print karke dekh sakte hain!"</div>
+    <div class="tip">💡 Shortcut yaad karwao: Windows pe <code>Ctrl + Shift + J</code>, Mac pe <code>Cmd + Option + J</code> se seedha Console khul jaata hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Variables — let vs const (Tiffin Box Analogy) 📦</h3>
+    <div class="speak">"Data store karne ke liye hum dabbe banate hain. Modern JS mein 2 tarike hain: <code>const</code> (permanent dabba — ek baar value daal di toh badal nahi sakte, jaise Birth Date) aur <code>let</code> (changeable dabba — value update kar sakte hain, jaise Game Score)."</div>
+    <ul>
+      <li><code>const pi = 3.14;</code> → Dobara assign karne pe Error aayega!</li>
+      <li><code>let score = 0;</code> → Baad mein <code>score = 10;</code> kar sakte ho.</li>
+      <li><code>var</code> → Purana tarika (2015 se pehle ka), bugs lata hai — modern code mein <b>use nahi karna</b>.</li>
+    </ul>
+    <div class="warn">⚠️ Rule: Hamesha pehle <code>const</code> use karo; sirf tab <code>let</code> use karo jab value sach mein badalni ho.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Primitive Data Types + typeof 🏷️</h3>
+    <p>JS mein 5 main basic types samjhao:</p>
+    <ul>
+      <li><b>String:</b> Text quotes mein — <code>"PyHero"</code>, <code>'Delhi'</code></li>
+      <li><b>Number:</b> Integer ya decimal dono — <code>25</code>, <code>99.5</code></li>
+      <li><b>Boolean:</b> Sirf 2 values — <code>true</code> ya <code>false</code> (switch ON/OFF)</li>
+      <li><b>Undefined:</b> Dabba banaya par kuch rakha nahi — <code>let x;</code></li>
+      <li><b>Null:</b> Jaan-boojh kar khali rakha — <code>let user = null;</code></li>
+    </ul>
+    <p><code>typeof</code> operator se kisi bhi variable ka type check kar sakte hain.</p>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board / Notebook Mein Kya Likhwana Hai</h2>
+
+  <div class="card">
+    <h3>A. Variable Naming Rules &amp; Types</h3>
+    <ol>
+      <li>Names mein letters, digits, <code>_</code>, <code>$</code> aa sakte hain (number se start nahi ho sakta).</li>
+      <li><b>camelCase</b> follow karo: <code>firstName</code>, <code>totalPrice</code>, <code>isLoggedIn</code>.</li>
+      <li>JS <b>Case-Sensitive</b> hai: <code>age</code> aur <code>Age</code> alag variables hain.</li>
+      <li><b>3 Quotes rule:</b> Double <code>"..."</code>, Single <code>'...'</code>, aur Backticks <code>`...`</code> (variables inject karne ke liye: <code>`Hi ${name}`</code>).</li>
+    </ol>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Variables aur Console Output</h3>
+    <pre class="src">const studentName = "Kabir";
+let marks = 78;
+console.log("Student:", studentName);
+console.log("Initial Marks:", marks);
+
+marks = 85; // let hai isliye update ho gaya
+console.log("Updated Marks:", marks);</pre>
+    <div class="out">Student: Kabir
+Initial Marks: 78
+Updated Marks: 85</div>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: Data Types aur typeof Check</h3>
+    <pre class="src">const city = "Jaipur";
+const age = 21;
+const isOnline = true;
+let score;
+const selectedItem = null;
+
+console.log(typeof city);         // "string"
+console.log(typeof age);          // "number"
+console.log(typeof isOnline);     // "boolean"
+console.log(typeof score);        // "undefined"
+console.log(typeof selectedItem); // "object" (JS ka famous quirk!)</pre>
+    <div class="out">string
+number
+boolean
+undefined
+object</div>
+    <p><code>typeof null === "object"</code> JavaScript ka 1995 se chala aa raha ek famous bug/quirk hai — students ko ye fun fact zaroor batao!</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: Math Operators + Template Literals</h3>
+    <pre class="src">const price = 500;
+const qty = 3;
+const total = price * qty;
+const discount = total - 150;
+
+console.log(`Total bill for ${qty} items is ₹${discount}`);
+console.log("10 % 3 =", 10 % 3); // Remainder</pre>
+    <div class="out">Total bill for 3 items is ₹1350
+10 % 3 = 1</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> Kya Java aur JavaScript ek hi language hain?<br>
+    <b style="color:var(--green)">A:</b> Bilkul nahi! Dono alag languages hain — "Car" aur "Carpet" mein jo rishta hai, wahi Java aur JavaScript mein hai. Naam sirf marketing ki wajah se milta-julta rakha gaya tha.</p>
+
+    <p><b>Q:</b> Semicolon (<code>;</code>) har line ke end mein lagana zaroori hai kya?<br>
+    <b style="color:var(--green)">A:</b> JS khud bhi laga leti hai (Automatic Semicolon Insertion), lekin clean code aur bugs se bachne ke liye har statement ke baad <code>;</code> lagana acchi aadat hai.</p>
+
+    <p><b>Q:</b> <code>"10" + 5</code> karne par <code>105</code> kyu aata hai, <code>15</code> kyu nahi?<br>
+    <b style="color:var(--green)">A:</b> Jab ek taraf String (<code>"10"</code>) ho aur <code>+</code> lagao, toh JS doosre number ko bhi string bana ke jod (concatenate) deti hai. Isliye calculation ke liye numbers ko bina quotes ke likho.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min — Total 10 Marks)</h2>
+  <div class="card">
+    <ol>
+      <li><code>let</code> aur <code>const</code> mein kya difference hai? <b>(2 marks)</b></li>
+      <li>HTML file mein external JS file jodne ka tag likho. <b>(2 marks)</b></li>
+      <li><code>typeof true</code> aur <code>typeof "true"</code> ka output kya hoga? <b>(2 marks)</b></li>
+      <li><code>let a; console.log(a);</code> kya print karega? <b>(2 marks)</b></li>
+      <li><code>camelCase</code> ka ek valid variable name example do. <b>(2 marks)</b></li>
+    </ol>
+    <div class="tip"><b>Answers:</b> 1) <code>let</code> ki value change ho sakti hai, <code>const</code> ki nahi · 2) <code>&lt;script src="script.js"&gt;&lt;/script&gt;</code> · 3) <code>boolean</code> aur <code>string</code> · 4) <code>undefined</code> · 5) <code>userAge</code> / <code>totalMarks</code></div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>Ek <code>index.html</code> aur <code>script.js</code> connect karo. Apna naam, age, city, aur <code>isStudent</code> (boolean) variables bana ke console mein print karo.</li>
+      <li><b>Simple Bill Calculator:</b> 3 items ke prices aur quantities <code>const</code> mein store karo, total aur 18% GST calculate karke template literal (<code>`...`</code>) se console mein dikhao.</li>
+      <li><b>Bonus:</b> Temperature Converter — Celsius variable lo aur Formula <code>(C * 9/5) + 32</code> se Fahrenheit console mein print karo.</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span><code>script.js</code> ko HTML ke saath link karke browser console mein run kiya</span></label>
+    <label><input type="checkbox" data-id="c2"><span><code>let</code> aur <code>const</code> ka difference practically test kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>String, Number, Boolean, Undefined, Null teeno-paancho types dekhe</span></label>
+    <label><input type="checkbox" data-id="c4"><span><code>typeof</code> operator se har variable ka type check kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Backticks <code>`...${var}`</code> se formatted output print kiya</span></label>
+    <label><input type="checkbox" data-id="c6"><span>Student test 10 mein se 7+ score kiya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day10.html"><span class="dir">← PREV</span>Day 10: CSS Grid + Responsive Design + Project</a>
+    <a href="day12.html"><span class="dir">NEXT →</span>Day 12: Conditionals, Loops aur Functions</a>
+  </div>
+
+  <footer>⚡ PyHero Web Dev • Day 11 of 30 • Kal JS mein Decision Making (if/else), Loops aur Functions seekhenge!</footer>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d11-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

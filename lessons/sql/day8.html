@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 8 — String, Date aur Math Functions | PyHero SQL</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=sql">SQL Course</a>
+  <a class="link active" href="day8.html">Day 8</a>
+  <span class="spacer"></span>
+  <span class="pill">SQL • Day 8 of 20</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 8</div>
+    <h1>String, Date aur Math Functions 🛠️</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15 min</span>
+      <span class="chip">🧑‍🎓 Intermediate</span>
+      <span class="chip">🎯 Messy text saaf karna, dates pe calculations aur numbers round karna</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–8 min</td><td>Recap: Subqueries + Data Cleaning kyu zaroori hai?</td><td>Discussion</td></tr>
+    <tr><td>8–25 min</td><td>String Functions: <code>UPPER</code>, <code>LOWER</code>, <code>TRIM</code>, <code>LENGTH</code>, <code>CONCAT</code>, <code>SUBSTRING</code>, <code>REPLACE</code></td><td>Live coding</td></tr>
+    <tr><td>25–45 min</td><td>Date Functions: <code>NOW()</code>, <code>CURDATE()</code>, <code>YEAR/MONTH/DAY</code>, <code>DATEDIFF</code>, <code>DATE_ADD</code>, <code>DATE_FORMAT</code></td><td>Board + Code</td></tr>
+    <tr><td>45–58 min</td><td>Math Functions: <code>ROUND</code>, <code>CEIL</code>, <code>FLOOR</code>, <code>ABS</code>, <code>MOD</code> + <code>COALESCE</code></td><td>Live coding</td></tr>
+    <tr><td>58–68 min</td><td>Student Test (5 min) + Doubts</td><td>Written test</td></tr>
+    <tr><td>Last 7 min</td><td>Homework + Preview of <code>CASE</code></td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Real World Data Ganda Hota Hai! 🧹</h3>
+    <div class="speak">"Real company database mein log form bharte waqt kachra likhte hain — koi apna naam <code>'  aarav sharma '</code> extra spaces ke saath likhta hai, koi email CAPS mein dalta hai, aur dates <code>2026-03-01</code> format mein hoti hain par client ko <code>01 Mar 2026</code> chahiye. SQL ke <b>Built-in Functions</b> hamare Data Cleaning ke tools hain!"</div>
+    <p><b>Important difference:</b> Day 4 ke Aggregate Functions (<code>SUM</code>, <code>AVG</code>) 100 rows ko 1 row banate the. Aaj ke <b>Scalar Functions</b> har row pe alag-alag chalte hain — 100 rows input toh 100 rows output.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: String Functions — Text ka Doctor ✂️</h3>
+    <ul>
+      <li><code>UPPER(s)</code> / <code>LOWER(s)</code> → Case normalize karna (e.g. email lowercase mein).</li>
+      <li><code>TRIM(s)</code> → Aage-peeche ke faltu spaces hatana.</li>
+      <li><code>CONCAT(a, ' ', b)</code> → Do strings ko jodna (First Name + Last Name).</li>
+      <li><code>SUBSTRING(s, start, len)</code> → Text ka tukda kaatna (1-indexed hai SQL mein!).</li>
+      <li><code>REPLACE(s, old, new)</code> → Kisi word/character ko badalna.</li>
+    </ul>
+    <div class="warn">⚠️ <b>Python vs SQL Index:</b> Python mein string index <code>0</code> se start hota hai, par SQL mein <code>SUBSTRING('PyHero', 1, 2)</code> <b>1 se start</b> hota hai (`'Py'`)!</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Date Functions — Expiry, Age aur Monthly Reports 📅</h3>
+    <div class="speak">"E-commerce aur banking mein har kaam date pe chalta hai: 'Kitne din pehle order hua?' (<code>DATEDIFF</code>), '7 din baad delivery date kya hogi?' (<code>DATE_ADD</code>), 'March 2026 ki total sales nikalo' (<code>YEAR()</code> aur <code>MONTH()</code>)."</div>
+    <div class="tip">💡 <b>COALESCE Bonus:</b> Jab bhi kisi calculation mein <code>NULL</code> aa sakta ho (jaise <code>marks</code>), <code>COALESCE(marks, 0)</code> NULL ko <code>0</code> bana deta hai — reporting mein life-saver!</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>Top Functions Cheat Sheet</h3>
+    <table>
+      <tr><th>Category</th><th>Must-Know Functions</th></tr>
+      <tr><td><b>String</b></td><td><code>UPPER</code>, <code>LOWER</code>, <code>TRIM</code>, <code>LENGTH</code>, <code>CONCAT</code>, <code>SUBSTRING</code>, <code>REPLACE</code></td></tr>
+      <tr><td><b>Date</b></td><td><code>NOW()</code>, <code>CURDATE()</code>, <code>YEAR()</code>, <code>MONTH()</code>, <code>DATEDIFF(d1, d2)</code>, <code>DATE_ADD(d, INTERVAL 7 DAY)</code>, <code>DATE_FORMAT()</code></td></tr>
+      <tr><td><b>Math</b></td><td><code>ROUND(x, n)</code>, <code>CEIL(x)</code>, <code>FLOOR(x)</code>, <code>ABS(x)</code>, <code>MOD(a, b)</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: String Cleaning &amp; Formatting</h3>
+    <pre class="src">SELECT
+  TRIM('  Aarav Sharma  ') AS clean_name,
+  UPPER(city) AS city_caps,
+  CONCAT(name, ' (', city, ')') AS label,
+  SUBSTRING(name, 1, 3) AS short_name,
+  LENGTH(name) AS name_len
+FROM students
+LIMIT 3;</pre>
+    <div class="out">+--------------+-----------+----------------+------------+----------+<br>| clean_name   | city_caps | label          | short_name | name_len |<br>+--------------+-----------+----------------+------------+----------+<br>| Aarav Sharma | DELHI     | Aarav (Delhi)  | Aar        |        5 |<br>| Aarav Sharma | MUMBAI    | Priya (Mumbai) | Pri        |        5 |<br>| Aarav Sharma | DELHI     | Rohan (Delhi)  | Roh        |        5 |<br>+--------------+-----------+----------------+------------+----------+</div>
+    <p><code>CONCAT</code> mein agar koi ek argument <code>NULL</code> ho toh poora result <code>NULL</code> ho jata hai — usse bachne ke liye <code>CONCAT_WS(', ', name, city)</code> use hota hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: Date Functions — Age, Delivery aur Monthly Grouping</h3>
+    <pre class="src">SELECT
+  CURDATE() AS today,
+  DATE_ADD(CURDATE(), INTERVAL 7 DAY) AS delivery_date,
+  DATEDIFF('2026-12-31', '2026-03-01') AS days_left,
+  DATE_FORMAT('2026-03-01', '%d %b %Y') AS pretty_date;</pre>
+    <div class="out">+------------+---------------+-----------+-------------+<br>| today      | delivery_date | days_left | pretty_date |<br>+------------+---------------+-----------+-------------+<br>| 2026-04-15 | 2026-04-22    |       305 | 01 Mar 2026 |<br>+------------+---------------+-----------+-------------+</div>
+    <p><b>Notice:</b> <code>DATEDIFF(date1, date2)</code> hamesha <code>date1 - date2</code> return karta hai — badi date pehle rakho positive result ke liye!</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: Math Functions — Rounding aur Modulo</h3>
+    <pre class="src">SELECT
+  ROUND(81.567, 2) AS rounded,
+  CEIL(81.1) AS ceiling_val,
+  FLOOR(81.9) AS floor_val,
+  ABS(-25) AS absolute,
+  MOD(17, 5) AS remainder;</pre>
+    <div class="out">+---------+-------------+-----------+----------+-----------+<br>| rounded | ceiling_val | floor_val | absolute | remainder |<br>+---------+-------------+-----------+----------+-----------+<br>|   81.57 |          82 |        81 |       25 |         2 |<br>+---------+-------------+-----------+----------+-----------+</div>
+    <p><b>Real use:</b> <code>CEIL</code> cab/delivery pricing mein upar round karne ke liye, aur <code>MOD(id, 2) = 0</code> even IDs nikalne ke liye use hota hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 4: Practical — Email Masking &amp; Clean Output</h3>
+    <pre class="src">SELECT
+  name,
+  COALESCE(marks, 0) AS safe_marks,
+  REPLACE(LOWER(CONCAT(name, '@pyhero.in')), ' ', '') AS student_email
+FROM students;</pre>
+    <div class="out">+-------+------------+------------------+<br>| name  | safe_marks | student_email    |<br>+-------+------------+------------------+<br>| Aarav |         88 | aarav@pyhero.in  |<br>| Priya |         92 | priya@pyhero.in  |<br>| Rohan |         75 | rohan@pyhero.in  |<br>| Sneha |         81 | sneha@pyhero.in  |<br>| Kabir |         64 | kabir@pyhero.in  |<br>| Meera |          0 | meera@pyhero.in  |<br>+-------+------------+------------------+</div>
+    <p>Meera ke NULL marks <code>COALESCE</code> se <code>0</code> ban gaye aur har student ka clean lowercase email generate ho gaya!</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> Kya String/Date functions chalane se table ka original data badal jata hai?<br>
+    <b style="color:var(--green)">A:</b> Nahi! <code>SELECT</code> sirf display badalta hai, table mein stored data untouched rehta hai. Permanently badalne ke liye <code>UPDATE</code> chalana padta hai.</p>
+
+    <p><b>Q:</b> <code>NOW()</code> aur <code>CURDATE()</code> mein kya farak hai?<br>
+    <b style="color:var(--green)">A:</b> <code>NOW()</code> date + time dono deta hai (`2026-04-15 14:30:00`), jabki <code>CURDATE()</code> sirf date deta hai (`2026-04-15`).</p>
+
+    <p><b>Q:</b> <code>LENGTH()</code> aur <code>CHAR_LENGTH()</code> mein koi farak hai?<br>
+    <b style="color:var(--green)">A:</b> English text ke liye dono same hain. Hindi/Emoji jaise multi-byte characters ke liye <code>LENGTH()</code> bytes ginta hai aur <code>CHAR_LENGTH()</code> actual characters ginta hai.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <div class="card">
+    <p><b>Total Marks: 10 (Har sawal 2.5 marks)</b></p>
+    <ol>
+      <li><code>SUBSTRING('Database', 1, 4)</code> ka output kya hoga?</li>
+      <li><code>CEIL(4.2)</code> aur <code>FLOOR(4.9)</code> ke outputs batao.</li>
+      <li>Aaj ki date se 30 din baad ki date nikalne ka SQL function likho.</li>
+      <li><code>CONCAT('Hello', NULL)</code> ka output kya aayega?</li>
+    </ol>
+    <div class="tip"><b>Answers (Teacher Check):</b><br>
+    1. <code>'Data'</code> (SQL 1-indexed hai).<br>
+    2. <code>CEIL(4.2) = 5</code>, <code>FLOOR(4.9) = 4</code>.<br>
+    3. <code>DATE_ADD(CURDATE(), INTERVAL 30 DAY)</code>.<br>
+    4. <code>NULL</code> (kisi bhi NULL ke saath CONCAT NULL deta hai).</div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li><code>books</code> table ke har <code>title</code> ko UPPERCASE mein aur uski character length dikhao.</li>
+      <li><code>CONCAT(title, ' by ', author)</code> se ek <code>book_label</code> column banao.</li>
+      <li><code>employees</code> table se har employee ki <code>joining_date</code> ka <code>YEAR</code>, <code>MONTH</code> aur aaj tak kitne din hue (<code>DATEDIFF(CURDATE(), joining_date)</code>) nikalo.</li>
+      <li><b>Bonus:</b> Even <code>book_id</code> wali books nikalne ke liye <code>MOD(book_id, 2) = 0</code> use karo aur <code>price</code> ko <code>CEIL()</code> se round up karo.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference)</h3>
+    <pre class="src">-- 1. Uppercase title &amp; length
+SELECT UPPER(title) AS title_caps, CHAR_LENGTH(title) AS len FROM books;
+
+-- 2. Book label
+SELECT CONCAT(title, ' by ', author) AS book_label FROM books;
+
+-- 3. Employee tenure in days
+SELECT emp_name, YEAR(joining_date) AS join_year,
+       MONTH(joining_date) AS join_month,
+       DATEDIFF(CURDATE(), joining_date) AS days_worked
+FROM employees;
+
+-- 4. Bonus
+SELECT book_id, title, CEIL(price) AS rounded_up
+FROM books
+WHERE MOD(book_id, 2) = 0;</pre>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>UPPER, LOWER, TRIM, CONCAT, SUBSTRING chalaye</span></label>
+    <label><input type="checkbox" data-id="c2"><span>DATEDIFF, DATE_ADD aur DATE_FORMAT se date calculations kiye</span></label>
+    <label><input type="checkbox" data-id="c3"><span>ROUND, CEIL, FLOOR, MOD ka difference test kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>COALESCE se NULL values ko default value di</span></label>
+    <label><input type="checkbox" data-id="c5"><span>1-based indexing in SQL SUBSTRING yaad rakha</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day7.html"><span class="dir">← PREV</span>Day 7: Subqueries — Nested Queries aur Derived Tables</a>
+    <a href="day9.html"><span class="dir">NEXT →</span>Day 9: CASE Statements aur Conditional Logic</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-sql-d8-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

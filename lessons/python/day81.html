@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 81 — Trees &amp; Binary Search Trees — Traversals | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day81.html">Day 81</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 81 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 81</div>
+    <h1>Trees &amp; Binary Search Trees — Traversals</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20–30 min</span>
+      <span class="chip">🌳 Advanced (DSA Phase 2)</span>
+      <span class="chip">🎯 Binary Tree + BST + Inorder/Preorder/Postorder/Level-order</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: Linked List (1 pointer) se Tree (2 pointers) pe jump</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Tree terminology: Root, Leaf, Height, Depth, Binary Tree</td><td>Board + Analogy</td></tr>
+    <tr><td>25–45 min</td><td>DFS Traversals: Preorder, Inorder, Postorder (Recursion)</td><td>Live coding + Dry run</td></tr>
+    <tr><td>45–60 min</td><td>BFS / Level-order Traversal using <code>collections.deque</code></td><td>Live coding</td></tr>
+    <tr><td>60–75 min</td><td>Binary Search Tree (BST): Insert, Search, aur Inorder = Sorted!</td><td>Live coding</td></tr>
+    <tr><td>75–85 min</td><td>Student Test (5 min) + Quick doubt clearing</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework assign + Kal ke Graphs ka teaser</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Linear se Hierarchical Soch — Ulta Ped 🌳</h3>
+    <div class="speak">"Ab tak humne arrays, stacks, queues, aur linked lists dekhe — sab ek seedhi line (linear) mein the. Par asli duniya hamesha line mein nahi hoti! Apne computer ke folders dekho, ya apni family tree dekho: ek Dada-ji, unke do bete, unke aage bacche. Computer Science mein ped ulta ugta hai — <b>Root upar</b> hoti hai aur <b>Leaves neeche</b>!"</div>
+    <p>Linked List ke <code>Node</code> mein sirf <code>next</code> tha; Binary Tree ke <code>Node</code> mein <code>left</code> aur <code>right</code> do pointers hote hain. Bas itna hi farq hai!</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Terminology — 5 Shabd Jo Har Interview Mein Aate Hain 📌</h3>
+    <div class="speak">"Board pe ek chhota tree banao aur 5 shabd fix kar lo: sabse upar wala <b>Root</b>, jiske neeche koi nahi wo <b>Leaf</b>, ek node ke seedhe neeche wale <b>Children</b>, upar wala <b>Parent</b>, aur root se sabse door leaf tak ki lambai <b>Height</b>. Agar har node ke zyada se zyada 2 children hon, toh use <b>Binary Tree</b> kehte hain."</div>
+    <div class="tip">💡 <b>Memory hook:</b> Depth = upar (root) se neeche kitna gaye; Height = neeche (leaf) se upar kitna ooncha hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: 3 DFS Traversals — Root Kab Print Hoga? 🧭</h3>
+    <div class="speak">"Tree ko ghoomne (traverse karne) ke teen famous tareeke hain. Confuse mat hona — teeno mein <code>left</code> hamesha <code>right</code> se pehle aata hai! Farq sirf is baat ka hai ki <b>Root</b> kab bolega:
+    <br>• <b>Pre</b>order: Root <b>pehle</b> (Root → Left → Right)
+    <br>• <b>In</b>order: Root <b>beech mein</b> (Left → Root → Right)
+    <br>• <b>Post</b>order: Root <b>baad mein</b> (Left → Right → Root)"</div>
+    <p>Teeno recursive functions sirf 4 lines ke hain — bas <code>print(node.val)</code> ki position upar, beech, ya neeche shift karni hoti hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Level-Order (BFS) — Floor by Floor Lift 🏢</h3>
+    <div class="speak">"Recursion seedha gehrai (depth) mein jaata hai. Par agar humein tree floor-by-floor print karna ho — pehle Ground floor (Root), phir 1st floor, phir 2nd floor — toh kaunsa data structure kaam aayega? Day 79 yaad karo: <b>Queue</b>! Line mein lagao, ek nikalo, aur uske bacchon ko line ke peeche bhej do."</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Binary Search Tree (BST) — Smart Dictionary 📖</h3>
+    <div class="speak">"Normal Binary Tree mein koi rule nahi — koi bhi number kahin bhi rakh do. Search karne mein O(N) lagta hai. Par agar ek rule laga dein: <b>Left mein hamesha chhote numbers, Right mein hamesha bade numbers</b> — toh ban jaata hai <b>BST</b>! Har step pe aadha tree reject ho jaata hai, bilkul dictionary mein word dhoondhne jaisa — average O(log N)!"</div>
+    <div class="warn">⚠️ <b>Common Mistake:</b> Agar tumne sorted numbers [1, 2, 3, 4, 5] ek ke baad ek BST mein insert kiye, toh wo right-skewed chain (Linked List!) ban jayega, aur search O(log N) se gir ke O(N) ho jayega.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+
+  <div class="card">
+    <h3>A. Sample BST &amp; Traversals (Board pe draw karo)</h3>
+    <pre class="src">        10          &lt;-- Root (Height = 2)
+       /  \
+      5    15       &lt;-- Internal Nodes
+     / \     \
+    2   7     20    &lt;-- Leaves: 2, 7, 20</pre>
+    <ul>
+      <li><b>Preorder (Root, L, R):</b> 10, 5, 2, 7, 15, 20</li>
+      <li><b>Inorder (L, Root, R):</b> 2, 5, 7, 10, 15, 20 ← <i>Dekho! BST ka Inorder hamesha SORTED hota hai!</i></li>
+      <li><b>Postorder (L, R, Root):</b> 2, 7, 5, 20, 15, 10</li>
+      <li><b>Level-order (BFS):</b> 10, 5, 15, 2, 7, 20</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>B. BST Complexity Cheat Sheet</h3>
+    <table>
+      <tr><th>Operation</th><th>Balanced BST (Average)</th><th>Skewed BST (Worst Case)</th></tr>
+      <tr><td>Search</td><td>O(log N)</td><td>O(N)</td></tr>
+      <tr><td>Insert</td><td>O(log N)</td><td>O(N)</td></tr>
+      <tr><td>Traversal (All)</td><td>O(N)</td><td>O(N)</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: TreeNode &amp; 3 DFS Traversals (Pre, In, Post)</h3>
+    <pre class="src">class TreeNode:
+    def __init__(self, val):
+        self.val = val
+        self.left = None
+        self.right = None
+
+def preorder(root):
+    if not root:
+        return []
+    return [root.val] + preorder(root.left) + preorder(root.right)
+
+def inorder(root):
+    if not root:
+        return []
+    return inorder(root.left) + [root.val] + inorder(root.right)
+
+def postorder(root):
+    if not root:
+        return []
+    return postorder(root.left) + postorder(root.right) + [root.val]
+
+# Board wala tree banate hain
+root = TreeNode(10)
+root.left = TreeNode(5)
+root.right = TreeNode(15)
+root.left.left = TreeNode(2)
+root.left.right = TreeNode(7)
+root.right.right = TreeNode(20)
+
+print("Preorder :", preorder(root))
+print("Inorder  :", inorder(root))
+print("Postorder:", postorder(root))</pre>
+    <div class="out">Preorder : [10, 5, 2, 7, 15, 20]
+Inorder  : [2, 5, 7, 10, 15, 20]
+Postorder: [2, 7, 5, 20, 15, 10]</div>
+    <p>Har function mein base case <code>if not root: return []</code> hai — jaise hi None mile, wapas mud jao.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: Level-Order Traversal (BFS) with deque</h3>
+    <pre class="src">from collections import deque
+
+def level_order(root):
+    if not root:
+        return []
+    q = deque([root])
+    levels = []
+    while q:
+        level_size = len(q)
+        current_level = []
+        for _ in range(level_size):
+            node = q.popleft()
+            current_level.append(node.val)
+            if node.left:
+                q.append(node.left)
+            if node.right:
+                q.append(node.right)
+        levels.append(current_level)
+    return levels
+
+print("Level Order:", level_order(root))</pre>
+    <div class="out">Level Order: [[10], [5, 15], [2, 7, 20]]</div>
+    <p><code>level_size = len(q)</code> save karne se har floor alag list mein milta hai — yeh pattern LeetCode pe bahut baar poochha jaata hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: Binary Search Tree — Insert, Search &amp; Height</h3>
+    <pre class="src">def bst_insert(root, val):
+    if not root:
+        return TreeNode(val)
+    if val &lt; root.val:
+        root.left = bst_insert(root.left, val)
+    elif val &gt; root.val:
+        root.right = bst_insert(root.right, val)
+    return root
+
+def bst_search(root, target):
+    if not root:
+        return False
+    if root.val == target:
+        return True
+    if target &lt; root.val:
+        return bst_search(root.left, target)
+    return bst_search(root.right, target)
+
+def tree_height(root):
+    if not root:
+        return 0
+    return 1 + max(tree_height(root.left), tree_height(root.right))
+
+bst = None
+for x in [10, 5, 15, 2, 7, 20, 12]:
+    bst = bst_insert(bst, x)
+
+print("Sorted Inorder:", inorder(bst))
+print("Search 12:", bst_search(bst, 12))
+print("Search 99:", bst_search(bst, 99))
+print("Tree Height:", tree_height(bst))</pre>
+    <div class="out">Sorted Inorder: [2, 5, 7, 10, 12, 15, 20]
+Search 12: True
+Search 99: False
+Tree Height: 3</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> Binary Tree aur Binary Search Tree (BST) mein kya farq hai?<br>
+    <b style="color:var(--green)">A:</b> Har BST ek Binary Tree hai (max 2 children), par har Binary Tree BST nahi hota. BST mein strict rule hota hai: <code>left &lt; root &lt; right</code>.</p>
+
+    <p><b>Q:</b> Recursion use karne par agar tree bahut gehra ho toh stack overflow hoga?<br>
+    <b style="color:var(--green)">A:</b> Haan! Python ki default recursion limit ~1000 hai. Agar 2000 nodes ka skewed tree ho, toh iterative stack ya queue (BFS) use karna better hota hai.</p>
+
+    <p><b>Q:</b> Duplicate values BST mein aayein toh kya karein?<br>
+    <b style="color:var(--green)">A:</b> Do options hain: ya toh duplicates ignore karo (jaise Demo 3 mein kiya), ya node mein ek <code>count</code> variable rakho, ya rule banao ki <code>&lt;=</code> left mein jayega.</p>
+
+    <p><b>Q:</b> Tree height empty tree ki 0 hoti hai ya -1?<br>
+    <b style="color:var(--green)">A:</b> Dono conventions exist karti hain — agar aap nodes count kar rahe ho toh empty = 0 aur single root = 1; agar edges count kar rahe ho toh empty = -1 aur single root = 0. Interview mein clarify kar lena accha rehta hai.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min — 8 Marks)</h2>
+  <div class="card">
+    <ol>
+      <li>Ek Binary Tree ke maximum kitne children ho sakte hain? (1 mark)</li>
+      <li>Is tree ka Inorder traversal kya hoga: Root = 8, Left = 3, Right = 10, 3 ka Left = 1? (2 marks)</li>
+      <li>Level-order traversal (BFS) mein kaunsa data structure use hota hai aur kyun? (2 marks)</li>
+      <li>Ek function <code>count_nodes(root)</code> likho jo tree ke total nodes return kare. (3 marks)</li>
+    </ol>
+    <details>
+      <summary><b>Answers (Teacher / Self-Check)</b></summary>
+      <p>1. Maximum 2 children (left aur right).<br>
+      2. <code>[1, 3, 8, 10]</code><br>
+      3. Queue (<code>deque</code>), kyunki FIFO order mein pehle aaye hue level ke nodes pehle process hote hain.<br>
+      4. <code>def count_nodes(root): return 0 if not root else 1 + count_nodes(root.left) + count_nodes(root.right)</code></p>
+    </details>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+  <div class="card">
+    <ol>
+      <li><code>min_value(root)</code> aur <code>max_value(root)</code> functions likho BST ke liye — bina poora tree traverse kiye (hint: sirf left-most aur right-most jao).</li>
+      <li><code>invert_tree(root)</code> likho — har node ke left aur right child ko swap karo (mirror image banana hai).</li>
+      <li><code>has_path_sum(root, target)</code> likho — check karo ki root se kisi bhi leaf tak ka sum <code>target</code> ke barabar hai ya nahi.</li>
+      <li><b>Bonus:</b> <code>is_valid_bst(root)</code> likho — check karo ki diya gaya Binary Tree valid BST hai ya nahi (hint: har node ke liye <code>(min_bound, max_bound)</code> pass karo).</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Tree terminology (Root, Leaf, Height, Depth) board pe samjhi</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Preorder, Inorder, Postorder recursion khud likh ke run kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Level-order traversal (BFS) <code>deque</code> se implement kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>BST mein insert aur search likha aur Inorder sorted dekha</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Student Test aur Homework attempt kiya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day80.html"><span class="dir">← PREV</span>Day 80: Linked Lists — Singly, Doubly, Common Interview Problems</a>
+    <a href="day82.html"><span class="dir">NEXT →</span>Day 82: Graphs — BFS, DFS, Adjacency Lists</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d81-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

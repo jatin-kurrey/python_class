@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 17 — Python + SQL — sqlite3/MySQL Connector Integration | PyHero SQL</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=sql">SQL Course</a>
+  <a class="link active" href="day17.html">Day 17</a>
+  <span class="spacer"></span>
+  <span class="pill">SQL • Day 17 of 20</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 17</div>
+    <h1>Python + SQL — sqlite3 / MySQL Connector Integration 🐍</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🏆 Projects &amp; Career — Phase 4</span>
+      <span class="chip">🎯 Python scripts se real DB CRUD + SQL injection safety</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: 3NF schema design, aaj ka bridge — Python + SQL</td><td>Discussion</td></tr>
+    <tr><td>10–22 min</td><td>Connection lifecycle: Connect → Cursor → Execute → Commit → Close</td><td>Board + Analogy</td></tr>
+    <tr><td>22–38 min</td><td><code>sqlite3</code> (built-in) se table create, INSERT, SELECT</td><td>Live coding</td></tr>
+    <tr><td>38–52 min</td><td>SQL Injection attack demo + Parameterized Queries (<code>?</code> / <code>%s</code>)</td><td>Live hack + Fix</td></tr>
+    <tr><td>52–65 min</td><td><code>mysql-connector-python</code> setup aur MySQL se connect karna</td><td>Live coding</td></tr>
+    <tr><td>65–75 min</td><td>Mini CLI app: Student Expense Tracker (Add + View)</td><td>Live coding</td></tr>
+    <tr><td>Last 5 min</td><td>Test + Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Workbench Se Bahar Niklo — Real Apps Kaise Chalti Hain? 🌐</h3>
+    <div class="speak">"Abhi tak hum MySQL Workbench ya terminal mein queries likh rahe the. Par Zomato ya Instagram pe user toh button dabata hai — wahan koi engineer baith ke Workbench nahi chalata! Peechhe <b>Python backend</b> baitha hota hai jo user ka data leta hai, SQL query banata hai, database ko bhejta hai, aur result screen pe dikhata hai."</div>
+    <p>Board pe 5-step flow likho: <b>1. Connect → 2. Cursor → 3. Execute → 4. Commit (writes) / Fetch (reads) → 5. Close</b>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Connection aur Cursor — Phone Call Analogy 📞</h3>
+    <div class="speak">"Database se baat karna phone call jaisa hai. <code>connect()</code> matlab number dial karke call connect karna. <code>cursor()</code> matlab wo aadmi jo line ke doosri taraf aapka order likh ke le jata hai aur result wapas laata hai. Kaam hone ke baad <code>conn.commit()</code> (changes save karo) aur <code>conn.close()</code> (call kaato) zaroori hai!"</div>
+    <div class="tip">💡 <b>sqlite3 vs MySQL:</b> Python mein <code>sqlite3</code> built-in aata hai (zero install, ek <code>.db</code> file mein poora database) — practice aur prototypes ke liye best. Production apps ke liye <code>pip install mysql-connector-python</code> use hota hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: SQL Injection — Duniya Ka Sabse Famous Hack 🕵️</h3>
+    <div class="speak">"Agar tumne Python f-string se query banayi: <code>f"SELECT * FROM users WHERE name = '{user_input}'"</code> — toh ek hacker input mein daal dega: <code>' OR '1'='1</code>! Ab poori query ban jayegi <code>WHERE name = '' OR '1'='1'</code> — jo hamesha TRUE hai, aur bina password ke poora database leak!"</div>
+    <div class="warn">⚠️ <b>GOLDEN RULE:</b> Kabhi bhi SQL query mein Python f-string ya <code>+</code> concatenation se user input mat jodo! Hamesha <b>Parameterized Queries</b> use karo: <code>sqlite3</code> mein <code>?</code> aur MySQL connector mein <code>%s</code>.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Context Manager (`with`) — Safai Apne Aap 🧹</h3>
+    <div class="speak">"Agar code mein beech mein error aa gaya aur <code>conn.close()</code> nahi chala, toh connections leak ho jate hain. Python ka <code>with sqlite3.connect(...) as conn:</code> use karne se error aane pe bhi transaction safely rollback hota hai aur normal exit pe commit ho jata hai."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+
+  <div class="card">
+    <h3>A. sqlite3 vs mysql-connector-python Cheat Sheet</h3>
+    <table>
+      <tr><th>Feature</th><th>sqlite3 (Built-in)</th><th>mysql-connector-python</th></tr>
+      <tr><td>Install</td><td>Built-in (<code>import sqlite3</code>)</td><td><code>pip install mysql-connector-python</code></td></tr>
+      <tr><td>Connect</td><td><code>sqlite3.connect('app.db')</code></td><td><code>mysql.connector.connect(host=..., user=..., password=..., database=...)</code></td></tr>
+      <tr><td>Placeholder</td><td><code>?</code> (e.g. <code>WHERE id = ?</code>)</td><td><code>%s</code> (e.g. <code>WHERE id = %s</code>)</td></tr>
+      <tr><td>Fetch methods</td><td colspan="2"><code>fetchone()</code> (1 row), <code>fetchall()</code> (list of tuples), <code>fetchmany(n)</code></td></tr>
+    </table>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card"><h3>Demo 1 – sqlite3: Create Table, Insert &amp; Select</h3>
+    <pre class="src">import sqlite3
+
+conn = sqlite3.connect("shop.db")
+cur = conn.cursor()
+
+cur.execute("""
+CREATE TABLE IF NOT EXISTS products (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    price REAL NOT NULL
+)
+""")
+
+# Parameterized INSERT (safe!)
+items = [("Mouse", 699.0), ("Keyboard", 1499.0), ("USB Hub", 899.0)]
+cur.executemany("INSERT INTO products (name, price) VALUES (?, ?)", items)
+conn.commit()
+
+cur.execute("SELECT id, name, price FROM products WHERE price &gt; ?", (700,))
+for row in cur.fetchall():
+    print(row)
+
+conn.close()</pre>
+    <div class="out">(2, 'Keyboard', 1499.0)
+(3, 'USB Hub', 899.0)</div>
+    <p><code>executemany()</code> ek hi baar mein multiple rows fast insert karta hai — aur <code>(700,)</code> mein trailing comma zaroori hai kyunki Python mein 1-element tuple mein comma lagta hai!</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – SQL Injection: Unsafe vs Safe</h3>
+    <pre class="src">import sqlite3
+conn = sqlite3.connect(":memory:")
+cur = conn.cursor()
+cur.execute("CREATE TABLE users (username TEXT, role TEXT)")
+cur.execute("INSERT INTO users VALUES ('admin', 'superuser'), ('ravi', 'user')")
+
+malicious_input = "' OR '1'='1"
+
+# ❌ UNSAFE (f-string)
+unsafe_sql = f"SELECT * FROM users WHERE username = '{malicious_input}'"
+print("UNSAFE:", cur.execute(unsafe_sql).fetchall())
+
+# ✅ SAFE (parameterized ?)
+safe_sql = "SELECT * FROM users WHERE username = ?"
+print("SAFE:  ", cur.execute(safe_sql, (malicious_input,)).fetchall())</pre>
+    <div class="out">UNSAFE: [('admin', 'superuser'), ('ravi', 'user')]
+SAFE:   []</div>
+    <p>Live screen pe dikhao: f-string ne <code>admin</code> tak leak kar diya, jabki <code>?</code> placeholder ne attacker ke input ko sirf ek plain text string maana aur kuch leak nahi hua!</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – MySQL Connector Pattern (Production Style)</h3>
+    <pre class="src">import mysql.connector
+
+try:
+    conn = mysql.connector.connect(
+        host="localhost",
+        user="root",
+        password="your_password",
+        database="company_db"
+    )
+    cur = conn.cursor(dictionary=True)  # rows as dicts instead of tuples!
+    cur.execute("SELECT name, dept, salary FROM employees WHERE dept = %s", ("IT",))
+    for emp in cur.fetchall():
+        print(f"{emp['name']} ({emp['dept']}) -&gt; Rs.{emp['salary']}")
+except mysql.connector.Error as err:
+    print("DB Error:", err)
+finally:
+    if conn.is_connected():
+        cur.close()
+        conn.close()</pre>
+    <div class="out">Amit (IT) -&gt; Rs.65000.00
+Rohan (IT) -&gt; Rs.78000.00
+Meera (IT) -&gt; Rs.90000.00</div>
+    <p><code>dictionary=True</code> pass karne se tuples ke bajaye Python dictionaries milti hain — <code>emp['name']</code> padhne mein bahut clean lagta hai!</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <p><b>Q:</b> Maine <code>INSERT</code> chalaya, par program band hone ke baad table khaali dikh rahi hai — kyun?<br>
+    <b style="color:var(--green)">A:</b> Kyunki aapne <code>conn.commit()</code> nahi likha! Python DB-API mein autocommit OFF hota hai — bina <code>commit()</code> ke changes save nahi hote.</p>
+
+    <p><b>Q:</b> Single parameter pass karte waqt <code>(val,)</code> mein comma kyun lagate hain?<br>
+    <b style="color:var(--green)">A:</b> Python mein <code>("IT")</code> sirf ek string hai, tuple nahi. <code>("IT",)</code> tuple hai — aur <code>execute()</code> ko second argument mein tuple ya list chahiye hota hai.</p>
+
+    <p><b>Q:</b> <code>sqlite3</code> mein <code>?</code> aur MySQL mein <code>%s</code> — aisa kyun?<br>
+    <b style="color:var(--green)">A:</b> Har DB driver apna placeholder style follow karta hai (<code>qmark</code> vs <code>pyformat</code>). Dono ka kaam same hai: SQL injection se bachana.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min) — 10 Marks</h2>
+
+  <div class="card">
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:42%">Question</th><th>Model Answer</th><th style="width:10%">Marks</th></tr>
+      <tr><td>1</td><td>Python mein SQLite use karne ke liye kya <code>pip install</code> karna padta hai?</td><td>Nahi, <code>sqlite3</code> Python standard library mein built-in aata hai.</td><td>2</td></tr>
+      <tr><td>2</td><td><code>INSERT/UPDATE</code> ke baad kaunsa method call karna zaroori hai?</td><td><code>conn.commit()</code> — warna changes database mein save nahi honge.</td><td>2</td></tr>
+      <tr><td>3</td><td>SQL queries mein f-string use karna dangerous kyun hai?</td><td>SQL Injection attack ho sakta hai jisse unauthorized data leak ya delete ho sakta hai.</td><td>3</td></tr>
+      <tr><td>4</td><td><code>fetchone()</code> aur <code>fetchall()</code> mein kya fark hai?</td><td><code>fetchone()</code> ek row (ya None) deta hai; <code>fetchall()</code> saari remaining rows ki list deta hai.</td><td>2</td></tr>
+      <tr><td>5</td><td><code>cur.execute("SELECT * FROM emp WHERE id = ?", (5,))</code> mein comma kyun hai?</td><td>1-element tuple banane ke liye (bina comma ke wo sirf int <code>5</code> ban jayega).</td><td>1</td></tr>
+    </table>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+
+  <div class="card">
+    <ol>
+      <li>Python + <code>sqlite3</code> use karke ek <b>CLI Expense Tracker</b> banao jo <code>expenses(id, category, amount, note)</code> table mein user input se expense add kare aur total kharch print kare.</li>
+      <li>Upar wale program mein ek search option add karo: category ke hisaab se filter (using parameterized <code>?</code> query).</li>
+      <li><code>try / except / finally</code> lagao taaki galat input ya DB error pe program crash na ho aur connection hamesha close ho.</li>
+      <li><b>Bonus:</b> Ek Python function likho jo SQLite table ka saara data <code>csv</code> module se <code>expenses_report.csv</code> file mein export kare!</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Python sqlite3 se DB file banake table create kiya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>executemany() aur commit() se data insert kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>SQL Injection ka live demo dekh ke ? / %s use kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>fetchone() aur fetchall() dono test kiye</span></label>
+    <label><input type="checkbox" data-id="c5"><span>try/except/finally ke saath safe connection close kiya</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Demo 2 (SQL Injection) class ka highlight hai — pehle f-string se hack karke dikhao, phir <code>?</code> se fix karo. Students ko security ka matlab life-time yaad rahega.</div>
+  <div class="tip"><b>2.</b> Agar kisi student ke laptop pe MySQL server install issue de, toh <code>sqlite3</code> pe bilkul na rukein — saare concepts same hain, bas placeholder <code>?</code> vs <code>%s</code> hai.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day16.html"><span class="dir">← PREV</span>Day 16: Database Design — ER Diagrams, Normalization</a>
+    <a href="day18.html"><span class="dir">NEXT →</span>Day 18: Project: Sales Analytics — Real Business Queries</a>
+  </div>
+
+  <footer>🐍 PyHero SQL • Day 17 of 20 • Kal poora Capstone Project: Sales Analytics &amp; Business KPIs! 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-sql-d17-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

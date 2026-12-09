@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 6 — JOINs — INNER, LEFT, RIGHT, FULL | PyHero SQL</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=sql">SQL Course</a>
+  <a class="link active" href="day6.html">Day 6</a>
+  <span class="spacer"></span>
+  <span class="pill">SQL • Day 6 of 20</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 6</div>
+    <h1>JOINs — INNER, LEFT, RIGHT, FULL 🔗</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🧑‍🎓 Intermediate</span>
+      <span class="chip">🎯 Multiple tables ko ek common key se jodna</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Alag-alag tables kyu banate hain? (Customers + Orders)</td><td>Analogy + Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Primary Key &amp; Foreign Key + <code>INNER JOIN</code></td><td>Board + Setup tables</td></tr>
+    <tr><td>25–42 min</td><td><code>LEFT JOIN</code> — Missing matches (NULLs) + "Kisne order nahi kiya?"</td><td>Live coding</td></tr>
+    <tr><td>42–55 min</td><td><code>RIGHT JOIN</code> &amp; <code>FULL OUTER JOIN</code> (MySQL <code>UNION</code> trick)</td><td>Board + Code</td></tr>
+    <tr><td>55–70 min</td><td><code>SELF JOIN</code> + <code>JOIN</code> with <code>GROUP BY</code></td><td>Live coding</td></tr>
+    <tr><td>70–82 min</td><td>Student Test (5 min) + Doubts</td><td>Written test</td></tr>
+    <tr><td>Last 8 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Ek hi Table mein Sab Kuch Kyu Nahi Rakhte? 🛒</h3>
+    <div class="speak">"Socho Amazon pe Aarav ne 50 orders kiye. Agar hum ek hi table mein har order ke saath Aarav ka naam, phone, address 50 baar likhenge, toh space waste hogi aur agar Aarav ne phone number badla toh 50 jagah update karna padega! Isliye hum data do tables mein todte hain: <b>customers</b> (Aarav ki details ek baar) aur <b>orders</b> (har order mein sirf <code>customer_id</code>). Report banate waqt inhe wapas jodne ka kaam <b>JOIN</b> karta hai."</div>
+    <p>👉 <b>Primary Key</b> (customers.id) + <b>Foreign Key</b> (orders.customer_id) = do tables ke beech ka pul (bridge).</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: 4 Types of JOIN — Shaadi ke Cards Analogy 💌</h3>
+    <div class="speak">"Do tables hain: Left Table = <b>Customers</b>, Right Table = <b>Orders</b>.
+    <br>• <b>INNER JOIN:</b> Sirf wo log jinka match dono taraf mile (jin customers ne kam se kam ek order kiya).
+    <br>• <b>LEFT JOIN:</b> Left table (Customers) ke <b>sab log</b> aayenge — jisne order nahi kiya uske order columns mein <code>NULL</code> dikhega!
+    <br>• <b>RIGHT JOIN:</b> Right table (Orders) ke sab records aayenge, chahe customer missing ho.
+    <br>• <b>FULL OUTER JOIN:</b> Dono tables ka sab kuch! (MySQL mein direct keyword nahi hota, hum <code>LEFT JOIN UNION RIGHT JOIN</code> se karte hain)."</div>
+    <div class="tip">💡 <b>Industry Truth:</b> 95% real-world queries mein sirf <code>INNER JOIN</code> aur <code>LEFT JOIN</code> use hote hain. <code>RIGHT JOIN</code> ko log simply tables swap karke <code>LEFT JOIN</code> likh dete hain!</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Table Aliases Zaroori Hain 🏷️</h3>
+    <div class="speak">"Jab do tables mein same naam ka column ho (jaise dono mein <code>id</code> ya <code>name</code>), toh MySQL poochta hai: 'Kaunsi table ka <code>id</code> chahiye?' Isliye hum tables ko chhote nicknames dete hain: <code>customers c</code> aur <code>orders o</code>, aur likhte hain <code>c.id = o.customer_id</code>."</div>
+    <div class="warn">⚠️ <b>Cartesian Product Trap:</b> Agar tumne <code>ON</code> condition bhool kar <code>JOIN</code> chalaya (ya <code>CROSS JOIN</code> kiya), toh 4 customers × 5 orders = 20 rows ban jayengi! Hamesha <code>ON</code> check karo.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>Venn Diagram Summary (Text Visual)</h3>
+    <ul>
+      <li><b>INNER JOIN:</b> A ∩ B (sirf matching rows)</li>
+      <li><b>LEFT JOIN:</b> All of A + matching B (unmatched B = <code>NULL</code>)</li>
+      <li><b>RIGHT JOIN:</b> Matching A + All of B (unmatched A = <code>NULL</code>)</li>
+      <li><b>Anti-Join (Left Only):</b> <code>LEFT JOIN ... WHERE B.id IS NULL</code> → "Customers with ZERO orders"</li>
+      <li><b>Syntax:</b> <code>SELECT ... FROM tableA a [INNER|LEFT|RIGHT] JOIN tableB b ON a.key = b.key;</code></li>
+    </ul>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Setup Customers aur Orders Tables</h3>
+    <pre class="src">CREATE TABLE customers (
+  cust_id INT PRIMARY KEY,
+  name    VARCHAR(50),
+  city    VARCHAR(30)
+);
+INSERT INTO customers VALUES
+  (1, 'Aarav', 'Delhi'),
+  (2, 'Priya', 'Mumbai'),
+  (3, 'Rohan', 'Delhi'),
+  (4, 'Sneha', 'Pune');
+
+CREATE TABLE orders (
+  order_id INT PRIMARY KEY,
+  cust_id  INT,
+  amount   DECIMAL(8,2)
+);
+INSERT INTO orders VALUES
+  (101, 1, 500.00),
+  (102, 1, 1200.00),
+  (103, 2, 850.00),
+  (104, 99, 300.00); -- cust_id 99 exist nahi karta!</pre>
+    <div class="out">Query OK, 4 rows affected (customers)<br>Query OK, 4 rows affected (orders)</div>
+    <p>Notice: Rohan (3) aur Sneha (4) ne koi order nahi kiya, aur order 104 ka customer (99) table mein nahi hai — perfect test data!</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: INNER JOIN vs LEFT JOIN</h3>
+    <pre class="src">-- INNER JOIN: Sirf matching
+SELECT c.name, o.order_id, o.amount
+FROM customers c
+INNER JOIN orders o ON c.cust_id = o.cust_id;
+
+-- LEFT JOIN: Sab customers + unke orders (ya NULL)
+SELECT c.name, o.order_id, o.amount
+FROM customers c
+LEFT JOIN orders o ON c.cust_id = o.cust_id;</pre>
+    <div class="out">+-------+----------+---------+<br>| name  | order_id | amount  |<br>+-------+----------+---------+<br>| Aarav |      101 |  500.00 |<br>| Aarav |      102 | 1200.00 |<br>| Priya |      103 |  850.00 |<br>+-------+----------+---------+<br><br>+-------+----------+---------+<br>| name  | order_id | amount  |<br>+-------+----------+---------+<br>| Aarav |      101 |  500.00 |<br>| Aarav |      102 | 1200.00 |<br>| Priya |      103 |  850.00 |<br>| Rohan |     NULL |    NULL |<br>| Sneha |     NULL |    NULL |<br>+-------+----------+---------+</div>
+    <p><b>Magic:</b> <code>LEFT JOIN</code> mein Rohan aur Sneha bhi dikhe (NULL ke saath)!</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: Anti-Join + FULL JOIN (MySQL UNION Trick)</h3>
+    <pre class="src">-- Kis customer ne ek bhi order nahi kiya?
+SELECT c.name
+FROM customers c
+LEFT JOIN orders o ON c.cust_id = o.cust_id
+WHERE o.order_id IS NULL;
+
+-- FULL OUTER JOIN in MySQL
+SELECT c.name, o.order_id, o.amount
+FROM customers c LEFT JOIN orders o ON c.cust_id = o.cust_id
+UNION
+SELECT c.name, o.order_id, o.amount
+FROM customers c RIGHT JOIN orders o ON c.cust_id = o.cust_id;</pre>
+    <div class="out">+-------+<br>| name  |<br>+-------+<br>| Rohan |<br>| Sneha |<br>+-------+<br><br>+-------+----------+---------+<br>| name  | order_id | amount  |<br>+-------+----------+---------+<br>| Aarav |      101 |  500.00 |<br>| Aarav |      102 | 1200.00 |<br>| Priya |      103 |  850.00 |<br>| Rohan |     NULL |    NULL |<br>| Sneha |     NULL |    NULL |<br>| NULL  |      104 |  300.00 |<br>+-------+----------+---------+</div>
+    <p><code>FULL JOIN</code> mein Rohan/Sneha bhi aaye aur orphan order <code>104</code> bhi aaya!</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 4: JOIN + GROUP BY (Real Business Report)</h3>
+    <pre class="src">-- Har customer ka total spend (jinhone order nahi kiya unka 0)
+SELECT
+  c.name,
+  COUNT(o.order_id) AS total_orders,
+  COALESCE(SUM(o.amount), 0) AS total_spent
+FROM customers c
+LEFT JOIN orders o ON c.cust_id = o.cust_id
+GROUP BY c.cust_id, c.name
+ORDER BY total_spent DESC;</pre>
+    <div class="out">+-------+--------------+-------------+<br>| name  | total_orders | total_spent |<br>+-------+--------------+-------------+<br>| Aarav |            2 |     1700.00 |<br>| Priya |            1 |      850.00 |<br>| Rohan |            0 |        0.00 |<br>| Sneha |            0 |        0.00 |<br>+-------+--------------+-------------+</div>
+    <p><b>Dhyan do:</b> Yahan <code>COUNT(*)</code> nahi, <code>COUNT(o.order_id)</code> likha — tabhi Rohan aur Sneha ka count <code>0</code> aaya (1 nahi!).</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> Sirf <code>JOIN</code> likhne pe kaunsa join hota hai?<br>
+    <b style="color:var(--green)">A:</b> Default <code>INNER JOIN</code> hota hai. Par clarity ke liye <code>INNER JOIN</code> poora likhna achhi aadat hai.</p>
+
+    <p><b>Q:</b> Kya 3 ya 4 tables ko ek saath join kar sakte hain?<br>
+    <b style="color:var(--green)">A:</b> Haan! Bas ek ke baad ek <code>JOIN ... ON ...</code> jodte jao: <code>FROM orders o JOIN customers c ON ... JOIN products p ON ...</code>.</p>
+
+    <p><b>Q:</b> <code>LEFT JOIN</code> mein agar main <code>WHERE o.amount &gt; 500</code> laga du toh kya Rohan aur Sneha dikhenge?<br>
+    <b style="color:var(--green)">A:</b> Nahi! Kyunki <code>WHERE</code> baad mein chalega aur unka <code>o.amount</code> NULL hai, toh <code>NULL &gt; 500</code> false ho jayega — wo <code>INNER JOIN</code> jaisa behave karne lagega! Condition ko <code>ON</code> mein rakhna hoga: <code>ON c.cust_id = o.cust_id AND o.amount &gt; 500</code>.</p>
+
+    <p><b>Q:</b> <code>SELF JOIN</code> kya hota hai?<br>
+    <b style="color:var(--green)">A:</b> Ek hi table ko khud se join karna — jaise <code>employees</code> table mein <code>emp.manager_id = mgr.emp_id</code> se har employee ke manager ka naam nikalna.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <div class="card">
+    <p><b>Total Marks: 10 (Har sawal 2.5 marks)</b></p>
+    <ol>
+      <li><code>INNER JOIN</code> aur <code>LEFT JOIN</code> mein kya difference hai?</li>
+      <li>Aise customers kaise nikaloge jinhone kabhi koi order nahi kiya?</li>
+      <li><code>LEFT JOIN</code> ke baad <code>COUNT(*)</code> aur <code>COUNT(o.order_id)</code> mein kya farak aayega?</li>
+      <li>MySQL mein <code>FULL OUTER JOIN</code> kaise likhte hain?</li>
+    </ol>
+    <div class="tip"><b>Answers (Teacher Check):</b><br>
+    1. INNER sirf matching rows deta hai; LEFT left table ki sab rows deta hai (unmatched ke liye NULL).<br>
+    2. <code>LEFT JOIN orders o ON c.cust_id = o.cust_id WHERE o.order_id IS NULL</code>.<br>
+    3. Unmatched row ke liye <code>COUNT(*)</code> 1 dega, jabki <code>COUNT(o.order_id)</code> 0 dega.<br>
+    4. <code>LEFT JOIN ... UNION RIGHT JOIN ...</code> se.</div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li><code>customers</code> aur <code>orders</code> tables bana ke <code>INNER JOIN</code>, <code>LEFT JOIN</code>, aur <code>RIGHT JOIN</code> teeno chalao.</li>
+      <li>City-wise total revenue dikhao (<code>JOIN</code> + <code>GROUP BY c.city</code>).</li>
+      <li>Wo orders dikhao jinka koi valid customer exist nahi karta (orphan orders).</li>
+      <li><b>Bonus (SELF JOIN):</b> Ek <code>staff(id, name, manager_id)</code> table banao aur har employee ke saamne uske manager ka naam print karo.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference)</h3>
+    <pre class="src">-- 2. City-wise revenue
+SELECT c.city, COALESCE(SUM(o.amount), 0) AS revenue
+FROM customers c
+LEFT JOIN orders o ON c.cust_id = o.cust_id
+GROUP BY c.city;
+
+-- 3. Orphan orders
+SELECT o.order_id, o.cust_id, o.amount
+FROM orders o
+LEFT JOIN customers c ON o.cust_id = c.cust_id
+WHERE c.cust_id IS NULL;
+
+-- 4. Bonus: SELF JOIN
+SELECT e.name AS employee, m.name AS manager
+FROM staff e
+LEFT JOIN staff m ON e.manager_id = m.id;</pre>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>customers aur orders tables bana kar INNER JOIN chalaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>LEFT JOIN se NULL rows dekhi aur zero-order customers nikale</span></label>
+    <label><input type="checkbox" data-id="c3"><span>UNION se FULL OUTER JOIN simulate kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>JOIN + GROUP BY se customer-wise total spend nikala</span></label>
+    <label><input type="checkbox" data-id="c5"><span>COUNT(*) vs COUNT(o.order_id) ka trap samjha</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day5.html"><span class="dir">← PREV</span>Day 5: GROUP BY aur HAVING</a>
+    <a href="day7.html"><span class="dir">NEXT →</span>Day 7: Subqueries — Nested Queries aur Derived Tables</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-sql-d6-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

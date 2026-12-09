@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 16 — Database Design — ER Diagrams, Normalization | PyHero SQL</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=sql">SQL Course</a>
+  <a class="link active" href="day16.html">Day 16</a>
+  <span class="spacer"></span>
+  <span class="pill">SQL • Day 16 of 20</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 16</div>
+    <h1>Database Design — ER Diagrams, Normalization 📐</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🏆 Projects &amp; Career — Phase 4</span>
+      <span class="chip">🎯 Clean schema design: 1NF, 2NF, 3NF</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Phase 4 welcome: Query likhna aata hai, ab schema design seekho</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>ER Diagram basics: Entities, Attributes, Relationships (1:1, 1:N, M:N)</td><td>Board + Diagram</td></tr>
+    <tr><td>25–38 min</td><td>Bad table design ke 3 anomalies (Insert, Update, Delete)</td><td>Board + Example</td></tr>
+    <tr><td>38–55 min</td><td>Normalization: 1NF, 2NF, 3NF step-by-step</td><td>Board + Live SQL</td></tr>
+    <tr><td>55–70 min</td><td>E-commerce schema ko 3NF mein convert karke tables banana</td><td>Live coding</td></tr>
+    <tr><td>70–75 min</td><td>Denormalization kab karte hain (Analytics vs OLTP)</td><td>Discussion</td></tr>
+    <tr><td>Last 5 min</td><td>Test + Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Ghar Banane Se Pehle Naksha (ER Diagram) 🏗️</h3>
+    <div class="speak">"Ghar banate waqt seedha eent-patthar nahi rakhte — pehle architect <b>blueprint (naksha)</b> banata hai. Database mein wahi blueprint <b>ER Diagram (Entity-Relationship Diagram)</b> hai. Entity = table (jaise <code>Customer</code>, <code>Order</code>, <code>Product</code>). Attribute = columns (<code>name</code>, <code>price</code>). Relationship = tables aapas mein kaise jude hain."</div>
+    <ul>
+      <li><b>1:1 (One-to-One):</b> Ek User → Ek Passport / Profile.</li>
+      <li><b>1:N (One-to-Many):</b> Ek Customer → Kai Orders (sabse common, Foreign Key 'Many' side pe lagti hai).</li>
+      <li><b>M:N (Many-to-Many):</b> Ek Order mein kai Products, aur ek Product kai Orders mein → iske liye beech mein ek <b>Junction Table</b> (jaise <code>order_items</code>) banti hai!</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Ek Hi Table Mein Sab Daalne Ki Saza (Anomalies) 💥</h3>
+    <div class="speak">"Socho kisi ne ek hi Excel-jaisi table banayi: <code>orders(order_id, cust_name, cust_city, product_names, total)</code>. Isme 3 badi gadbad hongi:"</div>
+    <ul>
+      <li><b>Update Anomaly:</b> Rahul ne 50 orders kiye aur wo Delhi se Pune shift hua — ab 50 rows update karni padengi! Ek chhoot gayi toh data galat.</li>
+      <li><b>Insert Anomaly:</b> Naya customer aaya par abhi order nahi kiya — usko save hi nahi kar sakte kyunki <code>order_id</code> NULL nahi ho sakta!</li>
+      <li><b>Delete Anomaly:</b> Kisi ek order ko delete kiya toh us customer ka poora record bhi delete ho gaya!</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Normalization — 1NF, 2NF, 3NF (Teen Golden Rules) ✨</h3>
+    <div class="speak">"In anomalies ko khatam karne ka process hai <b>Normalization</b> — yani bade messy table ko chhote, saaf, connected tables mein todna. Yaad karne ka sabse aasan mantra:"</div>
+    <div class="tip">💡 <b>Interview Mantra:</b> "Every non-key column must depend on <b>the key</b> (1NF/2NF), <b>the whole key</b> (2NF), and <b>nothing but the key</b> (3NF) — so help me Codd!"</div>
+    <ul>
+      <li><b>1NF (First Normal Form):</b> Har cell mein sirf <b>ek single (atomic) value</b> ho — comma-separated list (<code>"Mouse, Keyboard"</code>) nahi, aur koi repeating columns (<code>item1, item2</code>) nahi.</li>
+      <li><b>2NF (Second Normal Form):</b> 1NF mein ho + koi <b>partial dependency</b> na ho. Agar composite PK <code>(order_id, product_id)</code> hai, toh <code>product_name</code> sirf <code>product_id</code> pe depend karta hai — use alag <code>products</code> table mein bhejo.</li>
+      <li><b>3NF (Third Normal Form):</b> 2NF mein ho + koi <b>transitive dependency</b> na ho (ek non-key column doosre non-key column pe depend na kare — jaise <code>emp_id → dept_id → dept_location</code>).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Kya Hamesha 3NF Best Hai? (Denormalization) 🤔</h3>
+    <div class="speak">"Banking aur E-commerce apps (OLTP) mein 3NF best hai kyunki data fast aur clean update hota hai. Par jab Data Analyst ko crore rows pe dashboard chalana hota hai (OLAP / Data Warehouse), toh 10 JOINs slow ho sakte hain — wahan jaan boojh ke thoda duplicate data rakhte hain, jise <b>Denormalization</b> kehte hain."</div>
+    <div class="warn">⚠️ Pehle 3NF seekho, phir zaroorat padne pe denormalize karo — bina soche-samjhe sab ek table mein daalna design nahi, laziness hai!</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+
+  <div class="card">
+    <h3>A. E-Commerce ER Diagram (Text Representation)</h3>
+    <pre class="src">[customers] (1) ──────&lt; (N) [orders] (1) ──────&lt; (N) [order_items] (N) &gt;────── (1) [products]
+  - customer_id (PK)          - order_id (PK)          - item_id (PK)                - product_id (PK)
+  - name                      - customer_id (FK)       - order_id (FK)               - title
+  - city                      - order_date             - product_id (FK)             - category
+                                                       - qty, unit_price             - price</pre>
+  </div>
+
+  <div class="card">
+    <h3>B. Normalization Quick Reference</h3>
+    <table>
+      <tr><th>Form</th><th>Rule</th><th>Bad Example</th><th>Fix</th></tr>
+      <tr><td><b>1NF</b></td><td>Atomic values, no repeating groups</td><td><code>items = 'Pen, Book'</code></td><td>Har item ki alag row banao</td></tr>
+      <tr><td><b>2NF</b></td><td>No partial dependency on composite PK</td><td><code>(order_id, prod_id) → prod_name</code></td><td><code>prod_name</code> ko <code>products</code> table mein daalo</td></tr>
+      <tr><td><b>3NF</b></td><td>No transitive dependency (A → B → C)</td><td><code>order_id → cust_id → cust_city</code></td><td><code>cust_city</code> ko <code>customers</code> table mein daalo</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card"><h3>Demo 1 – Unnormalized Table (0NF) Problem</h3>
+    <pre class="src">CREATE TABLE messy_orders (
+    order_id INT,
+    cust_name VARCHAR(50),
+    cust_city VARCHAR(50),
+    items VARCHAR(200)
+);
+
+INSERT INTO messy_orders VALUES
+(101, 'Aarav', 'Delhi', 'Laptop, Mouse'),
+(102, 'Aarav', 'Delhi', 'Keyboard');
+
+SELECT * FROM messy_orders;</pre>
+    <div class="out">+----------+-----------+-----------+---------------+
+| order_id | cust_name | cust_city | items         |
++----------+-----------+-----------+---------------+
+|      101 | Aarav     | Delhi     | Laptop, Mouse |
+|      102 | Aarav     | Delhi     | Keyboard      |
++----------+-----------+-----------+---------------+</div>
+    <p>Dekho <code>'Laptop, Mouse'</code> ek hi cell mein hai (1NF violation) aur <code>Aarav, Delhi</code> repeat ho raha hai (3NF violation).</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – 3NF Normalized Schema (DDL)</h3>
+    <pre class="src">CREATE TABLE customers (
+    customer_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(50) NOT NULL,
+    city VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE products (
+    product_id INT PRIMARY KEY AUTO_INCREMENT,
+    title VARCHAR(80) NOT NULL,
+    price DECIMAL(10,2) NOT NULL
+);
+
+CREATE TABLE orders (
+    order_id INT PRIMARY KEY AUTO_INCREMENT,
+    customer_id INT NOT NULL,
+    order_date DATE NOT NULL,
+    FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
+);
+
+CREATE TABLE order_items (
+    item_id INT PRIMARY KEY AUTO_INCREMENT,
+    order_id INT NOT NULL,
+    product_id INT NOT NULL,
+    qty INT NOT NULL CHECK (qty &gt; 0),
+    FOREIGN KEY (order_id) REFERENCES orders(order_id),
+    FOREIGN KEY (product_id) REFERENCES products(product_id)
+);</pre>
+    <div class="out">Query OK, 0 rows affected (4 tables created in 3NF)</div>
+    <p>Har entity apni table mein hai, M:N relationship <code>order_items</code> junction table se solve hua, aur koi data repeat nahi ho raha!</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – Clean Query on 3NF Schema</h3>
+    <pre class="src">SELECT o.order_id, c.name AS customer, c.city,
+       p.title AS product, oi.qty, (oi.qty * p.price) AS line_total
+FROM orders o
+JOIN customers c ON o.customer_id = c.customer_id
+JOIN order_items oi ON o.order_id = oi.order_id
+JOIN products p ON oi.product_id = p.product_id
+ORDER BY o.order_id;</pre>
+    <div class="out">+----------+----------+-------+----------+-----+------------+
+| order_id | customer | city  | product  | qty | line_total |
++----------+----------+-------+----------+-----+------------+
+|      101 | Aarav    | Delhi | Laptop   |   1 |   55000.00 |
+|      101 | Aarav    | Delhi | Mouse    |   2 |    1400.00 |
+|      102 | Aarav    | Delhi | Keyboard |   1 |    1800.00 |
++----------+----------+-------+----------+-----+------------+</div>
+    <p>Ab agar Aarav Mumbai shift ho, toh sirf <code>customers</code> ki <b>1 row</b> update hogi — aur saare orders mein Mumbai dikhega!</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <p><b>Q:</b> Many-to-Many (M:N) relationship ko database mein kaise banate hain?<br>
+    <b style="color:var(--green)">A:</b> Seedha FK se M:N nahi ban sakta — beech mein ek teesri <b>Junction / Bridge table</b> banate hain jisme dono tables ki Primary Keys as Foreign Keys hoti hain (jaise <code>students</code> ↔ <code>enrollments</code> ↔ <code>courses</code>).</p>
+
+    <p><b>Q:</b> Kya har table mein Primary Key hona zaroori hai?<br>
+    <b style="color:var(--green)">A:</b> Haan! Bina Primary Key ke 1NF/2NF bhi properly define nahi hota aur rows ko uniquely identify/update karna mushkil hota hai.</p>
+
+    <p><b>Q:</b> 2NF aur 3NF mein confuse ho jate hain — simple trick?<br>
+    <b style="color:var(--green)">A:</b> 2NF tab check karo jab Primary Key <b>2+ columns</b> (composite) ki ho. 3NF tab check karo jab ek non-key column doosre non-key column ko determine kare (<code>zip_code → city</code>).</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min) — 10 Marks</h2>
+
+  <div class="card">
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:42%">Question</th><th>Model Answer</th><th style="width:10%">Marks</th></tr>
+      <tr><td>1</td><td>1NF ka main rule kya hai?</td><td>Har column mein atomic (single) value honi chahiye, no comma-separated lists or repeating columns.</td><td>2</td></tr>
+      <tr><td>2</td><td>1:N relationship mein Foreign Key kis side lagti hai?</td><td>'Many' (N) side wali table mein (e.g., <code>orders.customer_id</code>).</td><td>2</td></tr>
+      <tr><td>3</td><td>Ek table mein <code>student_id, course_id, course_name</code> hai (PK = <code>student_id + course_id</code>). Kaunsa NF violate hua?</td><td>2NF — kyunki <code>course_name</code> sirf <code>course_id</code> pe depend karta hai (partial dependency).</td><td>3</td></tr>
+      <tr><td>4</td><td>M:N relationship solve karne ke liye kya banate hain?</td><td>Ek Junction / Bridge table jisme dono tables ki Foreign Keys hoti hain.</td><td>2</td></tr>
+      <tr><td>5</td><td>Denormalization kis type ke system mein zyada use hota hai?</td><td>Analytics / Data Warehouse (OLAP) mein read/JOIN speed badhane ke liye.</td><td>1</td></tr>
+    </table>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek <b>Hospital Management System</b> ka ER diagram paper/text pe banao: <code>Patients</code>, <code>Doctors</code>, <code>Appointments</code>, aur <code>Prescriptions</code>.</li>
+      <li>Upar wale design ko 3NF mein check karke MySQL mein <code>CREATE TABLE</code> queries likho (PK, FK, NOT NULL ke saath).</li>
+      <li>Ek <b>School Library</b> ka M:N relationship design karo: <code>Students</code> aur <code>Books</code> (junction table: <code>borrowed_books</code> with <code>issue_date</code>, <code>return_date</code>).</li>
+      <li><b>Bonus:</b> Identify karo ki <code>employees(emp_id, name, zip_code, city, state)</code> mein kaunsa Normal Form violate ho raha hai aur ise 3NF mein split karo.</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>1:1, 1:N aur M:N relationships ke real examples samjhe</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Insert, Update aur Delete anomalies explain kar sakte hain</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Messy table ko 1NF → 2NF → 3NF mein convert kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Junction table ke saath E-commerce 3NF schema banaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>OLTP (3NF) vs OLAP (Denormalized) ka fark samjha</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Normalization theory mat ratwao — ek ganda Excel sheet board pe likho aur student se hi poochho "isme kya dikkat aayegi?" Jab wo khud problems bolenge, 1NF/2NF/3NF apne aap samajh aa jayega.</div>
+  <div class="tip"><b>2.</b> M:N junction table pe 10 min extra do — freshers sabse zyada yahin atakte hain jab project design karte hain.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day15.html"><span class="dir">← PREV</span>Day 15: Transactions, ACID aur Triggers</a>
+    <a href="day17.html"><span class="dir">NEXT →</span>Day 17: Python + SQL — sqlite3/MySQL Connector Integration</a>
+  </div>
+
+  <footer>📐 PyHero SQL • Day 16 of 20 • Kal Python aur SQL ko milayenge — real app backend shuru! 🔥</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-sql-d16-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

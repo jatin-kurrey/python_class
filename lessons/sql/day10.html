@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 10 — Views — Reusable Queries | PyHero SQL</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=sql">SQL Course</a>
+  <a class="link active" href="day10.html">Day 10</a>
+  <span class="spacer"></span>
+  <span class="pill">SQL • Day 10 of 20</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 10</div>
+    <h1>Views — Reusable Queries 🪟</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 15 min</span>
+      <span class="chip">🧑‍🎓 Intermediate</span>
+      <span class="chip">🎯 Complex queries ko virtual table ki tarah save aur reuse karna</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: CASE + Problem: "25-line JOIN+CASE query roz type karni padti hai!"</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>View kya hai? Virtual Table Analogy + <code>CREATE VIEW</code></td><td>Analogy + Live coding</td></tr>
+    <tr><td>25–40 min</td><td><code>CREATE OR REPLACE VIEW</code>, <code>SHOW FULL TABLES</code>, <code>DROP VIEW</code></td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>Security Use-Case (Hiding columns) + Dynamic live-data proof</td><td>Live demo</td></tr>
+    <tr><td>55–65 min</td><td>Updatable Views vs Read-Only Views (Rules)</td><td>Board + Discussion</td></tr>
+    <tr><td>65–70 min</td><td>Student Test (5 min)</td><td>Written test</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Phase 2 Wrap-up</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Saved Shortcut / Virtual Table Analogy 🪟</h3>
+    <div class="speak">"Socho tumne ek 20-line ki complex query likhi — usme 3 <code>JOIN</code>, <code>CASE WHEN</code>, aur <code>GROUP BY</code> laga hai. Ab tumhara manager, HR team, aur Python backend developer teeno ko wahi report roz chahiye. Kya sab log 20 line likhenge? Nahi! Hum us query ko ek naam de kar database mein save kar dete hain — jaise desktop pe <b>Shortcut</b> banate hain. Is saved query ko <b>VIEW</b> kehte hain. Ab koi bhi bas <code>SELECT * FROM customer_summary;</code> chalaye aur kaam ho gaya!"</div>
+    <p><b>Sabse important baat:</b> View khud koi data store <b>nahi</b> karta — ye sirf ek <b>stored SELECT query</b> hai (Virtual Table). Jab bhi tum View ko query karte ho, MySQL andar ki original query live table pe chalata hai!</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Views ke 3 Bade Fayde 🌟</h3>
+    <ul>
+      <li><b>1. Simplicity &amp; Reusability:</b> Complex <code>JOIN + GROUP BY + CASE</code> ko ek simple naam mein chhupa do.</li>
+      <li><b>2. Security (Column Hiding):</b> Intern ko <code>employees</code> table ka <code>salary</code> aur <code>phone</code> nahi dikhana? Ek View banao jisme sirf <code>emp_id, name, department</code> ho, aur intern ko sirf us View ka access do!</li>
+      <li><b>3. Consistency:</b> "Active Customer" ki definition ek jagah View mein fix kar do — poori company wahi definition use karegi.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: View Live Data Dikhata Hai! ⚡</h3>
+    <div class="speak">"Students aksar sochte hain ki View ek static copy (screenshot) hai. Galat! Agar main base table <code>orders</code> mein ek naya order <code>INSERT</code> karu, toh bina View ko touch kiye agle hi second View mein naya total dikhne lagega — kyunki View ek <b>khidki (window)</b> hai jo seedha base table ke andar jhaankti hai."</div>
+    <div class="warn">⚠️ <b>Performance Myth:</b> View query ko fast nahi banata! Ye sirf code ko clean aur reusable banata hai. Performance ke liye Day 13 mein <b>Indexes</b> padhenge.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>View Lifecycle Commands</h3>
+    <pre class="src">-- Create or Update a View
+CREATE OR REPLACE VIEW view_name AS
+SELECT col1, col2 FROM ... WHERE ...;
+
+-- Use it just like a table
+SELECT * FROM view_name WHERE ...;
+
+-- Inspect &amp; Delete
+SHOW FULL TABLES WHERE Table_type = 'VIEW';
+DROP VIEW IF EXISTS view_name;</pre>
+    <ul>
+      <li><b>Updatable View Rule:</b> Agar View mein <code>GROUP BY</code>, <code>DISTINCT</code>, <code>JOIN</code>, ya <code>SUM/AVG</code> ho, toh usme <code>INSERT/UPDATE</code> nahi kar sakte (Read-only hota hai).</li>
+    </ul>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Complex JOIN + GROUP BY ko View Mein Save Karna</h3>
+    <pre class="src">CREATE OR REPLACE VIEW customer_spend_view AS
+SELECT
+  c.cust_id,
+  c.name,
+  c.city,
+  COUNT(o.order_id) AS total_orders,
+  COALESCE(SUM(o.amount), 0) AS total_spent
+FROM customers c
+LEFT JOIN orders o ON c.cust_id = o.cust_id
+GROUP BY c.cust_id, c.name, c.city;
+
+-- Ab bas ek line mein query karo!
+SELECT name, total_spent FROM customer_spend_view
+WHERE total_spent &gt; 500
+ORDER BY total_spent DESC;</pre>
+    <div class="out">Query OK, 0 rows affected<br><br>+-------+-------------+<br>| name  | total_spent |<br>+-------+-------------+<br>| Aarav |     1700.00 |<br>| Priya |      850.00 |<br>+-------+-------------+</div>
+    <p><b>Magic:</b> Complex <code>LEFT JOIN + COALESCE + GROUP BY</code> ek clean virtual table <code>customer_spend_view</code> ban gaya!</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: Live Data Proof (Base Table Update → View Updates)</h3>
+    <pre class="src">-- Rohan (cust_id 3) ne naya order kiya:
+INSERT INTO orders VALUES (105, 3, 2000.00);
+
+-- View ko dobara query karo (bina recreate kiye):
+SELECT name, total_orders, total_spent
+FROM customer_spend_view
+WHERE name = 'Rohan';</pre>
+    <div class="out">+-------+--------------+-------------+<br>| name  | total_orders | total_spent |<br>+-------+--------------+-------------+<br>| Rohan |            1 |     2000.00 |<br>+-------+--------------+-------------+</div>
+    <p>Rohan turant 0 se <code>2000.00</code> pe update ho gaya — proof ki View hamesha fresh live data dikhata hai!</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: Security View (Sensitive Columns Chhupana)</h3>
+    <pre class="src">-- Public directory view: marks aur personal details hide karke sirf topper status dikhao
+CREATE OR REPLACE VIEW student_public_view AS
+SELECT
+  name,
+  city,
+  CASE WHEN marks &gt;= 80 THEN 'Merit' ELSE 'Standard' END AS category
+FROM students
+WHERE marks IS NOT NULL;
+
+SELECT * FROM student_public_view;</pre>
+    <div class="out">+-------+--------+----------+<br>| name  | city   | category |<br>+-------+--------+----------+<br>| Aarav | Delhi  | Merit    |<br>| Priya | Mumbai | Merit    |<br>| Rohan | Delhi  | Standard |<br>| Sneha | Pune   | Merit    |<br>| Kabir | Jaipur | Standard |<br>+-------+--------+----------+</div>
+    <p>Ab kisi ko exact marks nahi dikhenge, sirf category dikhegi — real projects mein PII (Phone, Email, Salary) aise hi hide ki jati hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 4: Views List Dekhna aur Drop Karna</h3>
+    <pre class="src">SHOW FULL TABLES WHERE Table_type = 'VIEW';
+DROP VIEW IF EXISTS student_public_view;</pre>
+    <div class="out">+---------------------+------------+<br>| Tables_in_school_db | Table_type |<br>+---------------------+------------+<br>| customer_spend_view | VIEW       |<br>| student_public_view | VIEW       |<br>+---------------------+------------+<br><br>Query OK, 0 rows affected</div>
+    <p><code>DROP VIEW</code> karne se base table ka data delete <b>nahi</b> hota — sirf virtual shortcut hat-ta hai.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> Kya View memory/disk space leta hai?<br>
+    <b style="color:var(--green)">A:</b> Normal View sirf apni SQL definition save karta hai (kuch bytes) — koi duplicate data store nahi karta.</p>
+
+    <p><b>Q:</b> Kya ek View ke andar doosre View ko use kar sakte hain?<br>
+    <b style="color:var(--green)">A:</b> Haan, par zyada deep nesting (View ke andar View ke andar View) queries ko slow aur debug karne mein mushkil bana deti hai.</p>
+
+    <p><b>Q:</b> Agar base table ko <code>DROP</code> ya column rename kar dein toh View ka kya hoga?<br>
+    <b style="color:var(--green)">A:</b> View toot (invalidate) jayega aur usse query karne par error aayega. Isliye base schema badalte waqt Views bhi update karne padte hain.</p>
+
+    <p><b>Q:</b> Materialized View kya hota hai?<br>
+    <b style="color:var(--green)">A:</b> PostgreSQL/Oracle mein Materialized View query ka result <b>disk pe store</b> kar leta hai taaki fast chale (aur manually refresh hota hai). MySQL mein built-in Materialized Views nahi hote.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <div class="card">
+    <p><b>Total Marks: 10 (Har sawal 2.5 marks)</b></p>
+    <ol>
+      <li>View data store karta hai ya sirf query?</li>
+      <li><code>DROP VIEW my_view;</code> chalane par base table ke data ko kya hoga?</li>
+      <li>View banane ke do main fayde likho.</li>
+      <li>Kya hum <code>GROUP BY</code> wale View mein <code>INSERT</code> kar sakte hain?</li>
+    </ol>
+    <div class="tip"><b>Answers (Teacher Check):</b><br>
+    1. Sirf SQL query store karta hai (Virtual Table).<br>
+    2. Base table ka data bilkul safe rehta hai.<br>
+    3. Reusability/Simplicity (complex queries chhupana) aur Security (sensitive columns hide karna).<br>
+    4. Nahi, aggregate/GROUP BY wale views read-only hote hain.</div>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li><code>books</code> table se ek <code>expensive_books_view</code> banao jo sirf ₹250+ books dikhaye, aur usse <code>SELECT *</code> se test karo.</li>
+      <li><code>books</code> mein ek nayi ₹400 ki book <code>INSERT</code> karo aur verify karo ki <code>expensive_books_view</code> mein wo automatically dikh rahi hai.</li>
+      <li><code>author_summary_view</code> banao jo har author ki total books aur average price dikhaye.</li>
+      <li><b>Bonus:</b> <code>CREATE OR REPLACE VIEW</code> use karke <code>expensive_books_view</code> mein ek extra column <code>price_after_10pct_discount</code> add karo.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Homework Solutions (Teacher Reference)</h3>
+    <pre class="src">-- 1. Expensive books view
+CREATE OR REPLACE VIEW expensive_books_view AS
+SELECT book_id, title, author, price
+FROM books WHERE price &gt;= 250;
+
+SELECT * FROM expensive_books_view;
+
+-- 3. Author summary view
+CREATE OR REPLACE VIEW author_summary_view AS
+SELECT author, COUNT(*) AS book_count, ROUND(AVG(price), 2) AS avg_price
+FROM books
+GROUP BY author;
+
+-- 4. Bonus: Update view with discount column
+CREATE OR REPLACE VIEW expensive_books_view AS
+SELECT book_id, title, author, price,
+       ROUND(price * 0.90, 2) AS price_after_10pct_discount
+FROM books WHERE price &gt;= 250;</pre>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>CREATE OR REPLACE VIEW se reusable query banayi</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Base table mein INSERT karke View ka live-data behaviour dekha</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Security View bana kar sensitive columns hide kiye</span></label>
+    <label><input type="checkbox" data-id="c4"><span>SHOW FULL TABLES aur DROP VIEW chalaya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Phase 2 (Intermediate SQL) complete kiya!</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day9.html"><span class="dir">← PREV</span>Day 9: CASE Statements aur Conditional Logic</a>
+    <a href="day11.html"><span class="dir">NEXT →</span>Day 11: Window Functions — ROW_NUMBER, RANK, OVER</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-sql-d10-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

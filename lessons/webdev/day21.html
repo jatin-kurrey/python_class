@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 21 — CSS Animations, Transitions aur Micro-interactions | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day21.html">Day 21</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 21 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 21</div>
+    <h1>CSS Animations, Transitions aur Micro-interactions</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 30 min</span>
+      <span class="chip">🧑‍🎓 Phase 5: Real-World Skills</span>
+      <span class="chip">🎯 transition + transform + @keyframes</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Static vs Motion UI: Micro-interactions kya hain?</td><td>Discussion + Examples</td></tr>
+    <tr><td>10–30 min</td><td>CSS <code>transition</code> (property, duration, timing-function)</td><td>Live coding</td></tr>
+    <tr><td>30–45 min</td><td><code>transform</code>: translate, scale, rotate</td><td>Board + Demo</td></tr>
+    <tr><td>45–65 min</td><td><code>@keyframes</code> aur <code>animation</code> property</td><td>Live coding</td></tr>
+    <tr><td>65–80 min</td><td>Performance Rules &amp; <code>prefers-reduced-motion</code></td><td>Best Practices</td></tr>
+    <tr><td>80–85 min</td><td>Student Test</td><td>Quick Quiz</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Micro-interactions — Lifeless vs Alive UI</h3>
+    <div class="speak">"Socho aap kisi button par hover karte ho aur woh jhatke se neela ho jaata hai — yeh robotic lagta hai. Lekin agar woh smoothly 0.2 seconds mein color badle aur thoda sa upar uthe, toh website <b>premium</b> feel hoti hai. Chhoti-chhoti motion feedback ko hi <b>Micro-interactions</b> kehte hain."</div>
+    <p><b>Examples:</b> Instagram heart like bounce, button press effect, loading spinner, card hover lift.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: CSS Transition — A se B tak Smooth Safar</h3>
+    <div class="speak">"<code>transition</code> ko ek car ki tarah samjho jo A point se B point tak jaati hai. Iske liye do states chahiye — ek normal state, ek <code>:hover</code> ya <code>.active</code> state. Transition sirf beech ka safar smooth banata hai."</div>
+    <p>Syntax: <code>transition: transform 0.25s ease, background-color 0.25s ease;</code></p>
+    <ul>
+      <li><b>Property:</b> kya badalna hai (e.g. <code>transform</code>, <code>opacity</code>)</li>
+      <li><b>Duration:</b> kitni der mein (e.g. <code>0.3s</code> ya <code>300ms</code>)</li>
+      <li><b>Timing Function:</b> speed curve (<code>ease</code>, <code>ease-in-out</code>, <code>linear</code>)</li>
+    </ul>
+    <div class="warn">⚠️ <b>Common Mistake:</b> Students <code>transition</code> ko <code>:hover</code> ke andar likh dete hain. Isse hover karne par smooth aata hai, lekin mouse hatane par jhatke se wapas jaata hai! <code>transition</code> hamesha <b>base element</b> par lagao.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Transform — Bina Layout Tode Hilana</h3>
+    <div class="speak">"Agar aap hover par <code>margin-top: -5px</code> karoge toh neeche wale saare elements hil jayenge. Lekin <code>transform: translateY(-5px)</code> use karne se element apni jagah se upar uthega bina baaki page ko disturb kiye!"</div>
+    <ul>
+      <li><code>translateX()</code> / <code>translateY()</code> — aage-peeche / upar-neeche</li>
+      <li><code>scale(1.05)</code> — thoda bada karna (zoom)</li>
+      <li><code>rotate(45deg)</code> — ghumana</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: @keyframes — Khud Chalne Wali Animation</h3>
+    <div class="speak">"<code>transition</code> ko trigger chahiye (jaise hover ya click). Lekin agar koi cheez apne aap chalti rahe — jaise loading spinner ya pulsing badge — toh hum <code>@keyframes</code> use karte hain. Yeh ek movie script ki tarah hai: 0% par kya hoga, 50% par kya, aur 100% par kya."</div>
+    <div class="tip">💡 <b>Performance Pro Tip:</b> Browser ke liye sirf <code>transform</code> aur <code>opacity</code> animate karna sabse fast (60 FPS, GPU-accelerated) hota hai. <code>width</code>, <code>height</code>, ya <code>top/left</code> animate karne se page lag kar sakta hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Accessibility — Motion Sensitivity</h3>
+    <div class="speak">"Kuch users ko tez animations se chakkar ya discomfort hota hai. Professional developers hamesha <code>@media (prefers-reduced-motion: reduce)</code> likh kar unke liye animations band ya minimal rakhte hain."</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>Transition vs Animation</h3>
+    <table>
+      <tr><th>Feature</th><th>transition</th><th>@keyframes animation</th></tr>
+      <tr><td>Trigger</td><td>State change chahiye (hover/class)</td><td>Automatic chal sakti hai</td></tr>
+      <tr><td>Steps</td><td>Sirf Start → End (2 states)</td><td>Multiple steps (0%, 50%, 100%)</td></tr>
+      <tr><td>Loop</td><td>Nahi (ek baar chalta hai)</td><td><code>infinite</code> loop possible</td></tr>
+    </table>
+    <p style="margin-top:12px"><b>Golden Rule for 60fps:</b> Animate <code>transform</code> &amp; <code>opacity</code>. Avoid animating <code>width</code>, <code>height</code>, <code>margin</code>.</p>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Premium Tactile Button (Hover + Active Press)</h3>
+    <pre class="src">&lt;style&gt;
+  .cta-btn {
+    padding: 12px 24px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+  .cta-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+  }
+  .cta-btn:active {
+    transform: translateY(0) scale(0.97);
+  }
+&lt;/style&gt;
+&lt;button class="cta-btn"&gt;Enroll Now&lt;/button&gt;</pre>
+    <div class="out">Hover par button smoothly 3px upar uthta hai aur neeche blue shadow aati hai. Click karne par halke se dabta (scale 0.97) feel hota hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: CSS Loading Spinner (@keyframes + infinite)</h3>
+    <pre class="src">&lt;style&gt;
+  .spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #e5e7eb;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+&lt;/style&gt;
+&lt;div class="spinner"&gt;&lt;/div&gt;</pre>
+    <div class="out">Ek circular blue-gray loader bina ruke smoothly 360 degree ghumta rehta hai.</div>
+    <p>Yahan <code>linear</code> timing zaroori hai, warna har rotation ke end mein spinner slow-fast hota dikhega.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: Fade-In Slide Card + Reduced Motion Support</h3>
+    <pre class="src">&lt;style&gt;
+  .toast {
+    padding: 12px 18px;
+    background: #10b981;
+    color: white;
+    border-radius: 8px;
+    animation: slideIn 0.4s ease-out forwards;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .toast { animation: none; }
+  }
+&lt;/style&gt;
+&lt;div class="toast"&gt;Profile saved successfully!&lt;/div&gt;</pre>
+    <div class="out">Toast notification neeche se smoothly fade-in hokar apni jagah par set ho jaata hai; reduced-motion users ko seedha static dikhta hai.</div>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> <code>transition: all 0.3s;</code> likhna sahi hai kya?<br>
+    <b style="color:var(--green)">A:</b> Chhote demos mein chal jaata hai, lekin production mein avoid karo. <code>all</code> browser ko har property watch karne par majboor karta hai. Specific properties likho jaise <code>transition: transform 0.3s, opacity 0.3s;</code>.</p>
+
+    <p><b>Q:</b> <code>animation-fill-mode: forwards;</code> kya karta hai?<br>
+    <b style="color:var(--green)">A:</b> Animation khatam hone ke baad element apni purani state par wapas jump na kare, balki <code>100%</code> (last keyframe) par hi ruka rahe — iske liye <code>forwards</code> lagate hain.</p>
+
+    <p><b>Q:</b> Kya <code>display: none</code> se <code>display: block</code> par transition kaam karta hai?<br>
+    <b style="color:var(--green)">A:</b> Nahi, <code>display</code> discrete property hai (beech mein koi value nahi hoti). Smooth fade ke liye <code>opacity: 0</code> aur <code>visibility: hidden</code> (ya <code>pointer-events: none</code>) use karte hain.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <div class="card">
+    <p><b>Total Marks: 5</b> (Har sahi jawab = 1 mark)</p>
+    <ol>
+      <li><code>transition</code> property base selector par lagani chahiye ya <code>:hover</code> par? <br><i>(Ans: Base selector par)</i></li>
+      <li>Kaunsi do CSS properties animate karne ke liye sabse zyada performant (60fps) hain? <br><i>(Ans: <code>transform</code> aur <code>opacity</code>)</i></li>
+      <li>Infinite ghumne wale spinner ke liye kaunsi timing function best hai? <br><i>(Ans: <code>linear</code>)</i></li>
+      <li>Animation ko hamesha chalane ke liye kaunsa keyword lagate hain? <br><i>(Ans: <code>infinite</code>)</i></li>
+      <li>Motion-sensitive users ke liye kaunsi media query use hoti hai? <br><i>(Ans: <code>@media (prefers-reduced-motion: reduce)</code>)</i></li>
+    </ol>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>3 pricing cards banao jisme hover karne par card <code>scale(1.03)</code> ho aur shadow gehri ho (0.25s ease transition).</li>
+      <li>Ek "Live" notification dot banao jo <code>@keyframes pulse</code> use karke dheere-dheere bada aur fade ho (infinite).</li>
+      <li>Ek button banao jisme hover karne par uske andar ka arrow icon (<code>→</code>) right ki taraf 5px slide kare.</li>
+      <li><b>Bonus Challenge:</b> Ek skeleton loading card banao jisme gray box ke upar light shimmer wave left-to-right chalti rahe (<code>linear-gradient</code> + <code>@keyframes</code>).</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Button hover aur active press micro-interaction banaya</span></label>
+    <label><input type="checkbox" data-id="c2"><span><code>transform</code> (translate, scale, rotate) practice kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span><code>@keyframes</code> se loading spinner ya fade-in animation banayi</span></label>
+    <label><input type="checkbox" data-id="c4"><span><code>transform</code> aur <code>opacity</code> performance rule samjha</span></label>
+    <label><input type="checkbox" data-id="c5"><span><code>prefers-reduced-motion</code> media query add ki</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day20.html"><span class="dir">← PREV</span>ES6 Modules + Project: Todo App with localStorage</a>
+    <a href="day22.html"><span class="dir">NEXT →</span>Form Validation — UX aur Security Basics</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d21-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

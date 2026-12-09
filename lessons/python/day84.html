@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 84 — Dynamic Programming Introduction — Memoization, Fibonacci to Coins | PyHero Python</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=python">Python Course</a>
+  <a class="link active" href="day84.html">Day 84</a>
+  <span class="spacer"></span>
+  <span class="pill">Python • Day 84 of 90</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 84</div>
+    <h1>Dynamic Programming Introduction — Memoization, Fibonacci to Coins</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 25–35 min</span>
+      <span class="chip">🧠 Advanced (DSA Phase 2)</span>
+      <span class="chip">🎯 Overlapping Subproblems + Top-Down Memoization + Bottom-Up Tabulation</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>DP ka dar khatam karna: "DP = Recursion + Yaad Rakhna"</td><td>Discussion + Analogy</td></tr>
+    <tr><td>10–25 min</td><td>Fibonacci: Plain Recursion O(2ⁿ) kyun slow hai?</td><td>Board tree + Live timing</td></tr>
+    <tr><td>25–45 min</td><td>Top-Down Memoization (<code>dict</code> + <code>@lru_cache</code>)</td><td>Live coding</td></tr>
+    <tr><td>45–60 min</td><td>Bottom-Up Tabulation (<code>dp[]</code> array) + Climbing Stairs</td><td>Board + Live coding</td></tr>
+    <tr><td>60–75 min</td><td>Classic Problem: Coin Change (Minimum Coins)</td><td>Live coding</td></tr>
+    <tr><td>75–85 min</td><td>Student Test (5 min) + Doubts</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Kal ke Greedy &amp; Practice Contest ka info</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: DP Koi Rocket Science Nahi — Notebook Pe Likho! 📓</h3>
+    <div class="speak">"Agar main poochhun <code>1 + 1 + 1 + 1 + 1</code> kitna hota hai, tum 5 sec mein gin ke bologe 5. Ab agar main uske aage <code>+ 1</code> aur likh doon, toh kya shuru se ginooge? Nahi! Turant bologe 6 — kyunki tumne pichla answer <b>yaad rakha</b>! Bas, <b>Dynamic Programming = Recursion + Answers ko ek notebook (cache/table) mein yaad rakhna</b> taaki same kaam baar-baar na karna pade."</div>
+    <p>DP lagane ke liye sirf 2 conditions chahiye: <b>Overlapping Subproblems</b> (same sawal baar-baar aaye) aur <b>Optimal Substructure</b> (chhote answers se bada answer bane).</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Fibonacci Ka Jaadu — 2ⁿ Se N Tak ⚡</h3>
+    <div class="speak">"Plain recursive <code>fib(5)</code> mein <code>fib(3)</code> 2 baar aur <code>fib(2)</code> 3 baar calculate hota hai. <code>fib(40)</code> pe computer 10 second se zyada atak jata hai kyunki calls O(2ⁿ) mein phat jaati hain! Par jaise hi hum ek <code>memo = {}</code> dictionary lagate hain, har <code>fib(k)</code> zindagi mein sirf <b>EK baar</b> calculate hota hai — time seedha O(N)!"</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Top-Down vs Bottom-Up — Do Raaste 🪜</h3>
+    <div class="speak">"DP likhne ke do style hain:
+    <br>• <b>Top-Down (Memoization):</b> Badi problem se shuru karo (<code>fib(n)</code>), recursion se chhoti pe jao, aur cache mein save karte jao. Likhna bahut aasan!
+    <br>• <b>Bottom-Up (Tabulation):</b> Base case se shuru karo (<code>dp[0], dp[1]</code>) aur <code>for</code> loop chala ke <code>dp[n]</code> tak pahunch jao. Isme recursion overhead bhi nahi hota!"</div>
+    <div class="tip">💡 <b>Python Superpower:</b> <code>from functools import lru_cache</code> — bas function ke upar <code>@lru_cache(None)</code> likho aur tumhara normal recursion automatic Memoized DP ban jaata hai!</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Coin Change — Asli Interview Problem 🪙</h3>
+    <div class="speak">"Maan lo tumhare paas coins hain <code>[1, 3, 4]</code> aur tumhe <code>6</code> rupaye banane hain kam se kam coins mein. Greedy soch bolega: sabse bada coin 4 lo, phir 1 + 1 = 3 coins. Galat! Asli best answer hai <code>3 + 3 = 2 coins</code>! Jab greedy fail ho aur saare options try karne padein, wahan DP chamakta hai."</div>
+    <div class="warn">⚠️ <b>Common Mistake:</b> Tabulation mein <code>dp</code> array ko <code>float('inf')</code> (ya <code>amount + 1</code>) se initialize karna mat bhoolna jab minimum dhoondh rahe ho, warna <code>min()</code> hamesha 0 hi deta rahega!</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+
+  <div class="card">
+    <h3>A. Overlapping Subproblems in fib(5)</h3>
+    <pre class="src">              fib(5)
+            /        \
+        fib(4)        fib(3)   &lt;-- fib(3) dobara!
+       /     \       /     \
+   fib(3)   fib(2) fib(2)  fib(1)
+   /   \
+fib(2) fib(1)                  &lt;-- fib(2) 3 baar!</pre>
+    <p>Memoization ke baad har node sirf <b>ek baar</b> compute hota hai, baaki calls O(1) dictionary lookup hain.</p>
+  </div>
+
+  <div class="card">
+    <h3>B. DP Solve Karne Ka 4-Step Formula</h3>
+    <ol>
+      <li><b>State define karo:</b> <code>dp[i]</code> ka kya matlab hai? (e.g., <code>i</code> rupaye banane ke min coins)</li>
+      <li><b>Base case:</b> Sabse chhota answer kya hai? (e.g., <code>dp[0] = 0</code>)</li>
+      <li><b>Transition (Recurrence):</b> <code>dp[i] = min(dp[i], 1 + dp[i - coin])</code></li>
+      <li><b>Final answer:</b> <code>dp[amount]</code></li>
+    </ol>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Plain Recursion vs Memoization (Speed Test)</h3>
+    <pre class="src">import time
+
+def fib_slow(n):
+    if n &lt;= 1:
+        return n
+    return fib_slow(n - 1) + fib_slow(n - 2)
+
+def fib_memo(n, memo=None):
+    if memo is None:
+        memo = {}
+    if n in memo:
+        return memo[n]
+    if n &lt;= 1:
+        return n
+    memo[n] = fib_memo(n - 1, memo) + fib_memo(n - 2, memo)
+    return memo[n]
+
+t1 = time.time()
+ans1 = fib_slow(33)
+t2 = time.time()
+ans2 = fib_memo(33)
+t3 = time.time()
+
+print(f"Slow fib(33) = {ans1} in {t2 - t1:.4f}s")
+print(f"Memo fib(33) = {ans2} in {t3 - t2:.6f}s")</pre>
+    <div class="out">Slow fib(33) = 3524578 in 0.8421s
+Memo fib(33) = 3524578 in 0.000035s</div>
+    <p>20,000x se zyada speed boost — sirf ek dictionary add karne se!</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: Climbing Stairs (Bottom-Up Tabulation)</h3>
+    <pre class="src">def climb_stairs(n):
+    if n &lt;= 2:
+        return n
+    dp = [0] * (n + 1)
+    dp[1] = 1
+    dp[2] = 2
+    for i in range(3, n + 1):
+        dp[i] = dp[i - 1] + dp[i - 2]
+    return dp[n]
+
+for steps in [2, 3, 5, 10]:
+    print(f"Stairs={steps} -&gt; Ways={climb_stairs(steps)}")</pre>
+    <div class="out">Stairs=2 -&gt; Ways=2
+Stairs=3 -&gt; Ways=3
+Stairs=5 -&gt; Ways=8
+Stairs=10 -&gt; Ways=89</div>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: Coin Change (Minimum Coins Needed)</h3>
+    <pre class="src">def coin_change(coins, amount):
+    dp = [amount + 1] * (amount + 1)
+    dp[0] = 0
+
+    for a in range(1, amount + 1):
+        for c in coins:
+            if a - c &gt;= 0:
+                dp[a] = min(dp[a], 1 + dp[a - c])
+
+    return dp[amount] if dp[amount] != amount + 1 else -1
+
+print("Coins [1,3,4], Amount 6:", coin_change([1, 3, 4], 6))
+print("Coins [2], Amount 3    :", coin_change([2], 3))</pre>
+    <div class="out">Coins [1,3,4], Amount 6: 2
+Coins [2], Amount 3    : -1</div>
+    <p><code>dp[6]</code> ke liye usne 4+1+1 (3) aur 3+3 (2) dono check kiye aur minimum <code>2</code> chuna!</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> Mujhe kaise pata chalega ki kisi problem mein DP lagega?<br>
+    <b style="color:var(--green)">A:</b> Teen clues dekho: (1) "Minimum / Maximum / Total ways" poochha ho, (2) Har step pe choices hon (pick ya skip), aur (3) Same subproblem baar-baar repeat ho raha ho.</p>
+
+    <p><b>Q:</b> Memoization (Top-Down) aur Tabulation (Bottom-Up) mein se kaunsa better hai?<br>
+    <b style="color:var(--green)">A:</b> Dono ki Time Complexity same hoti hai. Memoization sochna aur likhna aasan hai; Tabulation memory optimize karne (O(1) space) aur recursion limit avoid karne ke liye better hai.</p>
+
+    <p><b>Q:</b> <code>@lru_cache(None)</code> use karne se koi nuksan hai?<br>
+    <b style="color:var(--green)">A:</b> Sirf tab jab function arguments unhashable hon (jaise <code>list</code> ya <code>dict</code>). Tab integer indices ya tuple pass karne chahiye.</p>
+
+    <p><b>Q:</b> Coin Change ki Time Complexity kya hai?<br>
+    <b style="color:var(--green)">A:</b> Outer loop <code>amount</code> baar aur inner loop <code>len(coins)</code> baar chalta hai, toh Time = <b>O(amount × len(coins))</b> aur Space = <b>O(amount)</b>.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min — 8 Marks)</h2>
+  <div class="card">
+    <ol>
+      <li>Dynamic Programming lagane ke liye kaunsi do properties zaroori hain? (2 marks)</li>
+      <li>Plain recursive Fibonacci ki Time Complexity kya hoti hai vs Memoized Fibonacci? (2 marks)</li>
+      <li>Coin Change mein agar koi amount banana possible hi na ho (jaise coins=[2], amount=3), toh <code>dp[amount]</code> mein kya bachega? (1 mark)</li>
+      <li><code>climb_stairs(n)</code> ko bina <code>dp[]</code> array ke sirf 2 variables (<code>a, b</code>) se O(1) space mein likho. (3 marks)</li>
+    </ol>
+    <details>
+      <summary><b>Answers (Teacher / Self-Check)</b></summary>
+      <p>1. Overlapping Subproblems aur Optimal Substructure.<br>
+      2. Plain: O(2ⁿ), Memoized: O(N).<br>
+      3. Initialized sentinel value (<code>amount + 1</code> ya infinity), jise check karke hum <code>-1</code> return karte hain.<br>
+      4. <code>a, b = 1, 2</code> phir loop <code>for _ in range(3, n+1): a, b = b, a + b</code>, return <code>b</code>.</p>
+    </details>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework 📝</h2>
+  <div class="card">
+    <ol>
+      <li><b>House Robber:</b> Ek array <code>nums</code> mein har ghar ka paisa hai. Tum do adjacent (lagatar) gharon mein chori nahi kar sakte. Maximum kitna paisa chura sakte ho? (Hint: <code>dp[i] = max(dp[i-1], nums[i] + dp[i-2])</code>).</li>
+      <li><b>Min Cost Climbing Stairs:</b> Har stair pe chadhne ki cost hai <code>cost[i]</code>. Tum 1 ya 2 step le sakte ho — top tak pahunchne ki minimum cost nikalo.</li>
+      <li><b>Tribonacci:</b> <code>T(n) = T(n-1) + T(n-2) + T(n-3)</code> with <code>T(0)=0, T(1)=1, T(2)=1</code> — Tabulation se solve karo.</li>
+      <li><b>Bonus:</b> <b>0/1 Knapsack</b> (or Subset Sum): Items ke weights aur values diye hain, bag ki capacity <code>W</code> hai — maximum value nikalo using 2D DP ya <code>@lru_cache</code>!</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>Overlapping Subproblems aur Optimal Substructure samjha</span></label>
+    <label><input type="checkbox" data-id="c2"><span>Plain Fibonacci vs Memoized Fibonacci ka time difference dekha</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Climbing Stairs Bottom-Up Tabulation se solve kiya</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Coin Change problem dry-run aur run kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Student Test aur House Robber homework attempt kiya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day83.html"><span class="dir">← PREV</span>Day 83: Sorting &amp; Binary Search — Implementation + When to Use</a>
+    <a href="day85.html"><span class="dir">NEXT →</span>Day 85: Greedy Algorithms + Practice Contest (10 problems)</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-python-d84-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

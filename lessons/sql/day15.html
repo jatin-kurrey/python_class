@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 15 — Transactions, ACID aur Triggers | PyHero SQL</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=sql">SQL Course</a>
+  <a class="link active" href="day15.html">Day 15</a>
+  <span class="spacer"></span>
+  <span class="pill">SQL • Day 15 of 20</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 15</div>
+    <h1>Transactions, ACID aur Triggers 🔒</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 20 min</span>
+      <span class="chip">🚀 Advanced — Phase 3</span>
+      <span class="chip">🎯 Data safety, COMMIT/ROLLBACK &amp; auto-triggers</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Recap: Stored Procedures, aaj ka hook — UPI money transfer fail</td><td>Discussion</td></tr>
+    <tr><td>10–25 min</td><td>Transaction kya hai: <code>START TRANSACTION</code>, <code>COMMIT</code>, <code>ROLLBACK</code></td><td>Board + Live coding</td></tr>
+    <tr><td>25–35 min</td><td><code>SAVEPOINT</code> — partial undo ka concept</td><td>Live coding</td></tr>
+    <tr><td>35–50 min</td><td>ACID Properties (Atomicity, Consistency, Isolation, Durability)</td><td>Board + Analogies</td></tr>
+    <tr><td>50–65 min</td><td>Triggers: <code>BEFORE</code> vs <code>AFTER</code>, <code>OLD</code> vs <code>NEW</code></td><td>Board + Live coding</td></tr>
+    <tr><td>65–75 min</td><td>Real use case: Salary change ka Audit Log trigger</td><td>Live coding</td></tr>
+    <tr><td>Last 5 min</td><td>Test + Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Hook — UPI Transfer Beech Mein Ruk Gaya! 💸</h3>
+    <div class="speak">"Socho tumne dost ko UPI se ₹5000 bheje. Step 1: tumhare account se ₹5000 kat gaye. Step 2: dost ke account mein ₹5000 add hone wale the — aur bijli chali gayi / server crash ho gaya! Agar database ne Step 1 save kar liya aur Step 2 bhool gaya, toh ₹5000 hawa mein gayab! Isi ko rokne ke liye <b>Transaction</b> hota hai: ya toh dono steps poore honge (<b>COMMIT</b>), ya dono cancel honge (<b>ROLLBACK</b>)."</div>
+    <p>Board pe likho: <b>Transaction = SQL statements ka ek group jo ek single unit ki tarah chalta hai — All or Nothing!</b></p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: COMMIT, ROLLBACK aur SAVEPOINT 🎮</h3>
+    <div class="speak">"Video game khelte ho? Boss fight se pehle tum <b>Checkpoint (SAVEPOINT)</b> banate ho. Agar fight haar gaye, toh poore game ke shuru mein nahi jate — bas checkpoint pe <b>ROLLBACK TO</b> kar lete ho. Aur jab mission complete ho jaye, tab <b>COMMIT</b> dabate ho — ab progress permanently save ho gayi, ab undo nahi ho sakta."</div>
+    <div class="warn">⚠️ MySQL mein default <code>AUTOCOMMIT = 1</code> hota hai! Matlab bina <code>START TRANSACTION</code> likhe har UPDATE/DELETE turant permanent ho jata hai — ROLLBACK kaam nahi karega.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: ACID Properties — Bank Vault ke 4 Taale 🔐</h3>
+    <div class="speak">"Har interview mein ACID poochte hain. Isko 4 simple lines mein yaad rakho:"</div>
+    <ul>
+      <li><b>A — Atomicity (All or Nothing):</b> Ya poora transaction hoga, ya kuch nahi (₹5000 kat ke gayab nahi ho sakte).</li>
+      <li><b>C — Consistency (Rules Valid):</b> Transaction se pehle aur baad mein DB ke saare rules/constraints valid rahenge (balance negative nahi hoga).</li>
+      <li><b>I — Isolation (No Interference):</b> Do log ek hi samay pe ticket book karein toh ek doosre ka aadha kaam nahi dekhenge.</li>
+      <li><b>D — Durability (Permanent Save):</b> Ek baar COMMIT ho gaya, toh power cut ke baad bhi data safe rahega.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Triggers — Database ka CCTV Camera / Auto-Alarm 🚨</h3>
+    <div class="speak">"Trigger ek aisa code hai jo tumhe <code>CALL</code> nahi karna padta — wo <b>automatically fire</b> hota hai jab kisi table pe <code>INSERT</code>, <code>UPDATE</code>, ya <code>DELETE</code> hota hai. Jaise dukaan ke gate pe ghanti lagi hoti hai — koi bhi andar aaye, ghanti apne aap bajti hai. Bank mein jab bhi kisi ki salary badhti hai, ek trigger automatically <code>audit_log</code> table mein likh deta hai: 'Kisne, kab, kitni salary badhayi.'"</div>
+    <div class="tip">💡 <b>OLD vs NEW:</b> <code>INSERT</code> mein sirf <code>NEW</code> hota hai; <code>DELETE</code> mein sirf <code>OLD</code> hota hai; <code>UPDATE</code> mein dono (<code>OLD.salary</code> aur <code>NEW.salary</code>) milte hain!</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+
+  <div class="card">
+    <h3>A. Transaction Flow</h3>
+    <pre class="src">START TRANSACTION;
+  -- SQL operations (INSERT / UPDATE / DELETE)
+  SAVEPOINT sp1;
+  -- More operations
+  ROLLBACK TO sp1;   -- partial undo
+COMMIT;              -- permanent save (ya ROLLBACK for full undo)</pre>
+  </div>
+
+  <div class="card">
+    <h3>B. Trigger Timing &amp; Events Matrix</h3>
+    <table>
+      <tr><th>Event</th><th>BEFORE Trigger Use Case</th><th>AFTER Trigger Use Case</th><th>Available Rows</th></tr>
+      <tr><td><code>INSERT</code></td><td>Validate / format data (e.g. uppercase)</td><td>Welcome email queue / counter update</td><td><code>NEW</code> only</td></tr>
+      <tr><td><code>UPDATE</code></td><td>Block negative salary / check rules</td><td>Write old &amp; new value to audit log</td><td><code>OLD</code> &amp; <code>NEW</code></td></tr>
+      <tr><td><code>DELETE</code></td><td>Prevent deleting admin user</td><td>Archive deleted row to backup table</td><td><code>OLD</code> only</td></tr>
+    </table>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card"><h3>Demo 1 – Bank Transfer with ROLLBACK</h3>
+    <pre class="src">SELECT id, holder, balance FROM accounts;
+
+START TRANSACTION;
+UPDATE accounts SET balance = balance - 5000 WHERE id = 1;
+UPDATE accounts SET balance = balance + 5000 WHERE id = 2;
+-- Maan lo yahan kuch galat ho gaya!
+ROLLBACK;
+
+SELECT id, holder, balance FROM accounts;</pre>
+    <div class="out">+----+--------+---------+
+| id | holder | balance |
++----+--------+---------+
+|  1 | Aarav  |   20000 |
+|  2 | Diya   |   15000 |
++----+--------+---------+</div>
+    <p><code>ROLLBACK</code> chalte hi dono <code>UPDATE</code> undo ho gaye — Aarav aur Diya ka balance bilkul pehle jaisa safe hai.</p>
+  </div>
+
+  <div class="card"><h3>Demo 2 – SAVEPOINT aur COMMIT</h3>
+    <pre class="src">START TRANSACTION;
+UPDATE accounts SET balance = balance - 2000 WHERE id = 1;
+SAVEPOINT after_debit;
+UPDATE accounts SET balance = balance + 2000 WHERE id = 99; -- galat id!
+ROLLBACK TO after_debit;
+UPDATE accounts SET balance = balance + 2000 WHERE id = 2;
+COMMIT;
+
+SELECT id, holder, balance FROM accounts;</pre>
+    <div class="out">+----+--------+---------+
+| id | holder | balance |
++----+--------+---------+
+|  1 | Aarav  |   18000 |
+|  2 | Diya   |   17000 |
++----+--------+---------+</div>
+    <p>Galat step ko <code>ROLLBACK TO after_debit</code> se hataya, sahi account mein credit kiya, aur <code>COMMIT</code> se permanently save kiya.</p>
+  </div>
+
+  <div class="card"><h3>Demo 3 – AFTER UPDATE Trigger (Audit Log)</h3>
+    <pre class="src">CREATE TABLE salary_audit (
+    audit_id INT AUTO_INCREMENT PRIMARY KEY,
+    emp_id INT,
+    old_sal DECIMAL(10,2),
+    new_sal DECIMAL(10,2),
+    changed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+DELIMITER //
+CREATE TRIGGER trg_salary_audit
+AFTER UPDATE ON employees
+FOR EACH ROW
+BEGIN
+    IF OLD.salary &lt;&gt; NEW.salary THEN
+        INSERT INTO salary_audit(emp_id, old_sal, new_sal)
+        VALUES (OLD.id, OLD.salary, NEW.salary);
+    END IF;
+END //
+DELIMITER ;
+
+UPDATE employees SET salary = 70000 WHERE id = 1;
+SELECT * FROM salary_audit;</pre>
+    <div class="out">+----------+--------+----------+----------+---------------------+
+| audit_id | emp_id | old_sal  | new_sal  | changed_at          |
++----------+--------+----------+----------+---------------------+
+|        1 |      1 | 65000.00 | 70000.00 | 2026-04-10 11:20:05 |
++----------+--------+----------+----------+---------------------+</div>
+    <p>Humne <code>salary_audit</code> mein kuch insert nahi kiya — trigger ne khud hi old aur new salary record kar li!</p>
+  </div>
+
+  <div class="card"><h3>Demo 4 – BEFORE INSERT Trigger (Validation)</h3>
+    <pre class="src">DELIMITER //
+CREATE TRIGGER trg_check_salary
+BEFORE INSERT ON employees
+FOR EACH ROW
+BEGIN
+    IF NEW.salary &lt; 0 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Salary cannot be negative!';
+    END IF;
+END //
+DELIMITER ;
+
+INSERT INTO employees(id, name, dept, salary) VALUES (10, 'Test', 'IT', -5000);</pre>
+    <div class="out">ERROR 1644 (45000): Salary cannot be negative!</div>
+    <p><code>SIGNAL SQLSTATE '45000'</code> custom error throw karta hai aur galat data table mein ghusne hi nahi deta.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+
+  <div class="card">
+    <p><b>Q:</b> Kya <code>DROP TABLE</code> ya <code>TRUNCATE</code> ko <code>ROLLBACK</code> kar sakte hain?<br>
+    <b style="color:var(--green)">A:</b> Nahi! MySQL mein DDL commands (<code>CREATE</code>, <code>DROP</code>, <code>ALTER</code>, <code>TRUNCATE</code>) implicit commit kar dete hain. Sirf DML (<code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>) rollback ho sakte hain.</p>
+
+    <p><b>Q:</b> Agar <code>COMMIT</code> kar diya, uske baad <code>ROLLBACK</code> chalega?<br>
+    <b style="color:var(--green)">A:</b> Nahi, <code>COMMIT</code> ke baad transaction khatam aur permanent ho jata hai.</p>
+
+    <p><b>Q:</b> Trigger aur Stored Procedure mein kya fark hai?<br>
+    <b style="color:var(--green)">A:</b> Procedure ko aap khud <code>CALL</code> karte ho; Trigger kisi table event (INSERT/UPDATE/DELETE) pe apne aap chalta hai.</p>
+
+    <p><b>Q:</b> Kya ek table pe multiple triggers ho sakte hain?<br>
+    <b style="color:var(--green)">A:</b> Haan, har timing + event combination (jaise BEFORE INSERT, AFTER UPDATE) ke liye triggers bana sakte hain.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min) — 10 Marks</h2>
+
+  <div class="card">
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:42%">Question</th><th>Model Answer</th><th style="width:10%">Marks</th></tr>
+      <tr><td>1</td><td>ACID ka full form likho.</td><td>Atomicity, Consistency, Isolation, Durability.</td><td>2</td></tr>
+      <tr><td>2</td><td><code>COMMIT</code> aur <code>ROLLBACK</code> mein kya fark hai?</td><td>COMMIT changes ko permanently save karta hai; ROLLBACK uncommitted changes ko undo karta hai.</td><td>2</td></tr>
+      <tr><td>3</td><td><code>SAVEPOINT</code> kis kaam aata hai?</td><td>Transaction ke beech ek checkpoint banane ke liye, taaki poora undo kiye bina partial rollback kar sakein.</td><td>2</td></tr>
+      <tr><td>4</td><td><code>BEFORE INSERT</code> trigger mein <code>OLD.col</code> milega kya?</td><td>Nahi, INSERT mein sirf <code>NEW</code> row available hoti hai.</td><td>2</td></tr>
+      <tr><td>5</td><td><code>DROP TRIGGER</code> ka syntax likho (agar trigger ka naam <code>trg_audit</code> hai).</td><td><code>DROP TRIGGER IF EXISTS trg_audit;</code></td><td>2</td></tr>
+    </table>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+
+  <div class="card">
+    <ol>
+      <li>Ek <code>accounts</code> table banao (3 rows) aur <code>START TRANSACTION</code> + <code>ROLLBACK</code> se test karo ki balance wapas original hota hai ya nahi.</li>
+      <li>Ek transaction mein 2 updates karo, beech mein <code>SAVEPOINT s1</code> lagao, teesre update ko <code>ROLLBACK TO s1</code> se undo karo, phir <code>COMMIT</code> karo.</li>
+      <li>Ek <code>deleted_employees</code> archive table banao aur <code>AFTER DELETE</code> trigger likho jo har deleted employee ko usme save kare (using <code>OLD</code>).</li>
+      <li><b>Bonus:</b> Ek <code>BEFORE INSERT</code> trigger banao jo <code>employees.name</code> ko automatically Title/Upper case aur email ko lowercase mein convert kar de (<code>SET NEW.email = LOWER(NEW.email)</code>).</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span>START TRANSACTION, COMMIT aur ROLLBACK khud run kiya</span></label>
+    <label><input type="checkbox" data-id="c2"><span>SAVEPOINT aur ROLLBACK TO se partial undo test kiya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>ACID ke chaaro letters ke real-life examples samjhe</span></label>
+    <label><input type="checkbox" data-id="c4"><span>AFTER UPDATE trigger se audit log table fill kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>BEFORE INSERT trigger mein SIGNAL se invalid data roka</span></label>
+  </div>
+
+  <h2 class="sec">💡 Meri Teaching Advice</h2>
+  <div class="tip"><b>1.</b> Transaction sikhate waqt do terminal windows khol ke Isolation dikhao — ek window mein uncommitted UPDATE aur doosri mein purana data dikhega. WOW moment!</div>
+  <div class="tip"><b>2.</b> Triggers ka over-use mat karne dena — batao ki zyada triggers debugging mushkil kar dete hain, isliye sirf auditing aur strict validation ke liye use karein.</div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day14.html"><span class="dir">← PREV</span>Day 14: Stored Procedures aur Functions</a>
+    <a href="day16.html"><span class="dir">NEXT →</span>Day 16: Database Design — ER Diagrams, Normalization</a>
+  </div>
+
+  <footer>🔒 PyHero SQL • Day 15 of 20 • Phase 3 complete! Kal se Phase 4: Real-world Database Design shuru 🚀</footer>
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-sql-d15-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 15 — Events — Click, Input, Forms + Project: Interactive Quiz App | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day15.html">Day 15</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 15 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 15</div>
+    <h1>Events — Click, Input, Forms + Project: Interactive Quiz App</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 45 min</span>
+      <span class="chip">🧑‍🎓 Phase 3 Finale</span>
+      <span class="chip">🎯 addEventListener + e.preventDefault() + Quiz App</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Events kya hote hain? <code>addEventListener</code> syntax</td><td>Analogy + Board</td></tr>
+    <tr><td>10–25 min</td><td>Mouse Events: <code>click</code>, <code>dblclick</code>, <code>mouseover</code></td><td>Live coding</td></tr>
+    <tr><td>25–40 min</td><td>Input &amp; Keyboard Events: <code>input</code>, <code>keydown</code>, <code>e.target</code></td><td>Live coding</td></tr>
+    <tr><td>40–55 min</td><td>Form Submit &amp; <code>e.preventDefault()</code></td><td>Board + Demo</td></tr>
+    <tr><td>55–90 min</td><td>Mini Project: Interactive Quiz App Build</td><td>Guided Coding</td></tr>
+    <tr><td>90–100 min</td><td>Student Test + Project Check</td><td>Student practice</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Phase 3 Wrap-up</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Events kya hain? — Doorbell Analogy</h3>
+    <div class="speak">"Kal humne DOM se page badalna seekha, lekin woh code page load hote hi chal gaya tha. Asli website user ke action ka wait karti hai — jab user button dabaye, type kare, ya form submit kare. Isi signal ko <b>Event</b> kehte hain."</div>
+    <p><b>Doorbell Analogy:</b> Ghar mein doorbell lagi hai (<code>addEventListener</code>). Jab koi bell bajata hai (<code>"click"</code>), tabhi aap darwaza kholne jaate ho (callback function). Pehle se darwaza khol ke nahi baithe rehte!</p>
+    <p>Syntax: <code>button.addEventListener("click", function() { ... });</code></p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Event Object (e) aur e.target</h3>
+    <div class="speak">"Jab koi event hota hai, browser aapke function ko chupke se ek object deta hai — jisko hum aksar <code>e</code> ya <code>event</code> naam dete hain. Isme us event ki poori kundli hoti hai!"</div>
+    <ul>
+      <li><code>e.target</code> — kis exact element par event hua (jaise kis button par click hua).</li>
+      <li><code>e.target.value</code> — input box mein user ne abhi kya type kiya hai.</li>
+      <li><code>e.key</code> — keyboard par kaunsi key dabayi (e.g. <code>"Enter"</code>, <code>"Escape"</code>).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Form Submit aur e.preventDefault()</h3>
+    <div class="speak">"HTML form ki ek purani aadat hai — jaise hi aap Submit button dabate ho, woh poora page reload kar deta hai! Agar page reload ho gaya toh aapka saara JS data aur variables udd jayenge."</div>
+    <p>Is default reload ko rokne ke liye form ke <code>submit</code> event mein sabse pehli line likhte hain:</p>
+    <p><code>e.preventDefault();</code> — "Browser bhai, ruk ja, page reload mat kar, main JS se handle kar lunga!"</p>
+    <div class="warn">⚠️ <b>Common Mistake:</b> Students <code>submit</code> event button par laga dete hain. Hamesha <code>&lt;form&gt;</code> element par <code>submit</code> listener lagao, button par nahi — tabhi Enter key dabane par bhi form submit hoga!</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Event Bubbling (Quick Concept)</h3>
+    <div class="speak">"Agar ek button ek div ke andar hai aur dono par click listener laga hai, toh button click karne par pehle button chalega, phir div — jaise paani mein bulbula neeche se upar aata hai (Bubbling)."</div>
+    <p>Agar parent par event jaane se rokna ho toh <code>e.stopPropagation()</code> use hota hai.</p>
+    <div class="tip">💡 <b>Pro Tip:</b> HTML mein inline <code>onclick="..."</code> likhne se bacho. Hamesha JS file mein <code>addEventListener</code> use karo — isse code clean rehta hai aur ek element par multiple listeners lag sakte hain.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Project Architecture — Interactive Quiz App</h3>
+    <div class="speak">"Aaj hum Phase 3 ke saare concepts — Arrays, Objects, DOM, aur Events — ko jodkar ek asli Interactive Quiz App banayenge."</div>
+    <p><b>Teen hisse:</b></p>
+    <ol>
+      <li><b>Data:</b> Questions ka array of objects (<code>question</code>, <code>options</code>, <code>answer</code>).</li>
+      <li><b>State:</b> <code>currentIndex</code> aur <code>score</code> variables.</li>
+      <li><b>Render &amp; Events:</b> Question screen par dikhao, option click par check karo sahi hai ya galat, score badhao, aur next question dikhao.</li>
+    </ol>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>Common Browser Events &amp; Pattern</h3>
+    <ul>
+      <li><b>Mouse:</b> <code>click</code>, <code>dblclick</code>, <code>mouseenter</code>, <code>mouseleave</code></li>
+      <li><b>Form / Input:</b> <code>input</code> (har keystroke par), <code>change</code> (focus hatne ya select badalne par), <code>submit</code></li>
+      <li><b>Keyboard:</b> <code>keydown</code>, <code>keyup</code></li>
+      <li><b>Window:</b> <code>DOMContentLoaded</code>, <code>scroll</code>, <code>resize</code></li>
+    </ul>
+    <pre class="src">element.addEventListener("eventName", function(e) {
+  // e.preventDefault()  -> default action roko
+  // e.target            -> kis element pe hua
+  // DOM update logic yahan likho
+});</pre>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: Live Character Counter (input event)</h3>
+    <pre class="src">&lt;input id="bio" type="text" placeholder="Apne baare mein likho..."&gt;
+&lt;p&gt;Characters: &lt;span id="count"&gt;0&lt;/span&gt; / 50&lt;/p&gt;
+
+&lt;script&gt;
+  const bio = document.querySelector("#bio");
+  const count = document.querySelector("#count");
+
+  bio.addEventListener("input", function(e) {
+    const len = e.target.value.length;
+    count.textContent = len;
+    count.style.color = len &gt; 50 ? "red" : "green";
+  });
+&lt;/script&gt;</pre>
+    <div class="out">Jaise hi user "Hello" type karta hai: Characters: 5 / 50 (green). 50 cross karne par count red ho jaata hai.</div>
+    <p><code>input</code> event bina submit dabaye har letter par turant fire hota hai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: Form Submit Without Page Reload</h3>
+    <pre class="src">&lt;form id="greet-form"&gt;
+  &lt;input id="username" type="text" placeholder="Naam likho" required&gt;
+  &lt;button type="submit"&gt;Greet Me&lt;/button&gt;
+&lt;/form&gt;
+&lt;p id="msg"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const form = document.querySelector("#greet-form");
+  const input = document.querySelector("#username");
+  const msg = document.querySelector("#msg");
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    msg.textContent = "Namaste, " + input.value + "!";
+    form.reset();
+  });
+&lt;/script&gt;</pre>
+    <div class="out">User "Aarav" likh kar Enter dabata hai → Page reload nahi hota, neeche dikhta hai: "Namaste, Aarav!" aur input box khali ho jaata hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Demo 3: Project — Interactive Quiz App (Complete Core)</h3>
+    <pre class="src">&lt;div id="quiz-box"&gt;
+  &lt;h3 id="question"&gt;&lt;/h3&gt;
+  &lt;div id="options"&gt;&lt;/div&gt;
+  &lt;p id="feedback"&gt;&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  const quiz = [
+    { q: "HTML ka full form kya hai?", opts: ["Hyper Text Markup Language", "High Text Machine Language"], ans: 0 },
+    { q: "CSS mein text color ke liye property?", opts: ["font-color", "color"], ans: 1 },
+    { q: "JS mein constant variable keyword?", opts: ["var", "const"], ans: 1 }
+  ];
+
+  let idx = 0, score = 0;
+  const qEl = document.querySelector("#question");
+  const optsEl = document.querySelector("#options");
+  const fbEl = document.querySelector("#feedback");
+
+  function loadQuestion() {
+    if (idx &gt;= quiz.length) {
+      qEl.textContent = "Quiz Complete! Score: " + score + "/" + quiz.length;
+      optsEl.innerHTML = "";
+      return;
+    }
+    const curr = quiz[idx];
+    qEl.textContent = (idx + 1) + ". " + curr.q;
+    optsEl.innerHTML = "";
+    curr.opts.forEach(function(opt, i) {
+      const btn = document.createElement("button");
+      btn.textContent = opt;
+      btn.addEventListener("click", function() {
+        if (i === curr.ans) {
+          score++;
+          fbEl.textContent = "Sahi jawab!";
+        } else {
+          fbEl.textContent = "Galat jawab!";
+        }
+        idx++;
+        loadQuestion();
+      });
+      optsEl.appendChild(btn);
+    });
+  }
+  loadQuestion();
+&lt;/script&gt;</pre>
+    <div class="out">1. HTML ka full form kya hai? [Hyper Text Markup Language] [High Text Machine Language]<br>Teeno questions ke baad: "Quiz Complete! Score: 3/3"</div>
+    <p>Is project mein Day 13 (objects/arrays), Day 14 (createElement/textContent), aur Day 15 (click events) teeno ek saath use hue hain.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> <code>addEventListener("click", myFunc())</code> likhne par bina click kiye function kyu chal gaya?<br>
+    <b style="color:var(--green)">A:</b> Kyunki <code>myFunc()</code> likhne se function turant call ho jaata hai! Listener ko function ka reference dena hota hai: <code>addEventListener("click", myFunc)</code> — bina parentheses ke.</p>
+
+    <p><b>Q:</b> <code>input</code> aur <code>change</code> event mein kya farak hai?<br>
+    <b style="color:var(--green)">A:</b> <code>input</code> har ek character type karne par turant chalta hai (live search/counter ke liye best). <code>change</code> tab chalta hai jab user typing khatam karke bahar click kare ya dropdown option badle.</p>
+
+    <p><b>Q:</b> Agar mere paas 10 buttons hain toh kya 10 baar <code>addEventListener</code> lagana padega?<br>
+    <b style="color:var(--green)">A:</b> <code>querySelectorAll</code> + <code>forEach</code> se loop mein laga sakte ho, ya aur bhi smart tareeka hai <b>Event Delegation</b> — parent container par ek listener lagao aur <code>e.target</code> se check karo kaunsa button daba.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <div class="card">
+    <p><b>Total Marks: 5</b> (Har sahi jawab = 1 mark)</p>
+    <ol>
+      <li>Form submit hone par page reload rokne ke liye kya likhte hain? <br><i>(Ans: <code>e.preventDefault()</code>)</i></li>
+      <li>Input box ki current value event handler mein kaise milti hai? <br><i>(Ans: <code>e.target.value</code>)</i></li>
+      <li><code>addEventListener("click", handleClick())</code> mein kya galti hai? <br><i>(Ans: <code>()</code> nahi lagana chahiye, warna page load par hi chal jayega)</i></li>
+      <li>Keyboard par kaunsi key press hui, yeh kis property se pata chalta hai? <br><i>(Ans: <code>e.key</code>)</i></li>
+      <li>Form ke saare inputs ek saath clear karne ka built-in method kya hai? <br><i>(Ans: <code>form.reset()</code>)</i></li>
+    </ol>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li><b>Quiz App Upgrade:</b> Class mein banaye Quiz App mein kam se kam 5 questions add karo aur end mein ek "Restart Quiz" button lagao jo <code>idx = 0</code> aur <code>score = 0</code> reset kare.</li>
+      <li><b>Counter App:</b> Teen buttons banao — <code>+</code>, <code>-</code>, aur <code>Reset</code>. Number 0 se neeche nahi jaana chahiye.</li>
+      <li><b>Color Picker:</b> Ek input box aur button banao; user jo color name ya hex code likhe, page ka background wahi ho jaye.</li>
+      <li><b>Bonus Challenge:</b> Quiz App mein har question ke liye 10-second ka countdown dikhao (<code>setInterval</code> ka hint use karke) aur time khatam hone par automatic next question par bhej do.</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span><code>addEventListener</code> se click aur mouse events handle kiye</span></label>
+    <label><input type="checkbox" data-id="c2"><span><code>input</code> event aur <code>e.target.value</code> se live output dikhaya</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Form <code>submit</code> par <code>e.preventDefault()</code> lagakar reload roka</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Interactive Quiz App scratch se build aur test kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Phase 3 (JS Basics) ke saare concepts revise kiye</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day14.html"><span class="dir">← PREV</span>DOM Manipulation — Elements Select, Change, Create</a>
+    <a href="day16.html"><span class="dir">NEXT →</span>ES6+ — Arrow Functions, Template Literals, Destructuring</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d15-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

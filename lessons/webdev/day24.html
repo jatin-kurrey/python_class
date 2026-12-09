@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 24 — Working with Real APIs — Weather App Project | PyHero Web Dev</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="../../index.html"><span class="logo-mark">Py</span>PyHero</a>
+  <a class="link" href="../../index.html">Home</a>
+  <a class="link" href="../../course.html?c=webdev">Web Dev Course</a>
+  <a class="link active" href="day24.html">Day 24</a>
+  <span class="spacer"></span>
+  <span class="pill">Web Dev • Day 24 of 30</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero-mini">
+    <div class="kicker">DAY 24</div>
+    <h1>Working with Real APIs — Weather App Project</h1>
+    <div class="chips">
+      <span class="chip">⏱️ 1 hr 45 min</span>
+      <span class="chip">🧑‍🎓 Phase 5: Real-World Skills</span>
+      <span class="chip">🎯 async/await + Open-Meteo API + Error States</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#timetable">⏰ Time Table</a>
+    <a href="#script">🗣️ Kaise Samjhana Hai</a>
+    <a href="#board">📋 Board Work</a>
+    <a href="#demos">💻 Live Demos</a>
+    <a href="#questions">❓ Questions</a>
+    <a href="#test">📝 Student Test</a>
+    <a href="#homework">🏠 Homework</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+
+  <!-- 1. TIME TABLE -->
+  <h2 class="sec" id="timetable">1️⃣ Kya Padhana Hai — Class Time Table</h2>
+  <table>
+    <tr><th style="width:18%">Time</th><th>Topic</th><th style="width:26%">Method</th></tr>
+    <tr><td>0–10 min</td><td>Real APIs, Endpoints, Query Params aur API Keys</td><td>Board + Discussion</td></tr>
+    <tr><td>10–25 min</td><td><code>async / await</code> + <code>try / catch</code> pattern</td><td>Live coding</td></tr>
+    <tr><td>25–40 min</td><td>UI States: Loading, Success, Error, Empty</td><td>UX Discussion</td></tr>
+    <tr><td>40–75 min</td><td>Weather App Project (Geocoding + Forecast API)</td><td>Guided Build</td></tr>
+    <tr><td>75–90 min</td><td>Testing Edge Cases (Invalid city, Offline)</td><td>Live Demo</td></tr>
+    <tr><td>90–100 min</td><td>Student Test</td><td>Quick Quiz</td></tr>
+    <tr><td>Last 5 min</td><td>Homework + Recap</td><td>Discussion</td></tr>
+  </table>
+
+  <!-- 2. TEACHING SCRIPT -->
+  <h2 class="sec" id="script">2️⃣ Student Ko Kaise Samjhana Hai (Teaching Script)</h2>
+
+  <div class="card">
+    <h3>Step 1: Real API &amp; Query Parameters — Restaurant Order Analogy</h3>
+    <div class="speak">"Day 18 mein humne <code>fetch()</code> seekha tha. Aaj hum ek asli live weather server se data mangwayenge! API URL mein <code>?</code> ke baad jo <code>key=value</code> likhte hain unhe <b>Query Parameters</b> kehte hain — jaise waiter ko batana: 'Ek chai do, <i>sugar=kam</i>&amp;<i>adrak=zyada</i>'."</div>
+    <p>Aaj hum <b>Open-Meteo API</b> use karenge kyunki yeh bilkul free hai aur isme API key ya signup ki zaroorat nahi padti — class mein turant chalta hai!</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: async / await — Clean Asynchronous Code</h3>
+    <div class="speak">"<code>.then().then()</code> likhne se code lamba aur confusing ho jaata hai. Modern JS mein hum function ke aage <code>async</code> aur fetch ke aage <code>await</code> likhte hain — isse code bilkul normal line-by-line code jaisa padhne mein aasan lagta hai."</div>
+    <pre class="src">async function getData(url) {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("Server error: " + res.status);
+    const data = await res.json();
+    return data;
+  } catch (err) {
+    console.error("Failed:", err.message);
+  }
+}</pre>
+    <div class="warn">⚠️ <b>Common Mistake:</b> <code>fetch()</code> 404 ya 500 error par reject nahi hota! Isliye hamesha <code>if (!res.ok) throw new Error(...)</code> check karna zaroori hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: 3 UI States — Professional App ki Pehchan</h3>
+    <div class="speak">"Jab user 'Delhi' search karta hai aur internet slow hai, toh screen khali nahi rehni chahiye. Har API-based app mein 3 states hoti hain:"</div>
+    <ol>
+      <li><b>Loading State:</b> "Fetching weather..." ya spinner dikhao, search button disable karo.</li>
+      <li><b>Success State:</b> Temperature, wind speed, city name cleanly render karo.</li>
+      <li><b>Error State:</b> Agar city na mile ya net band ho, toh friendly red message dikhao: "City nahi mili, dobara try karein."</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Two-Step API Flow (Weather App Architecture)</h3>
+    <div class="speak">"Weather API ko city ka naam ('Mumbai') samajh nahi aata — usse latitude aur longitude chahiye hota hai. Isliye hamara Weather App 2 API calls karega:"</div>
+    <ol>
+      <li><b>Call 1 (Geocoding API):</b> City name → <code>latitude</code>, <code>longitude</code>, <code>name</code>, <code>country</code>.</li>
+      <li><b>Call 2 (Forecast API):</b> <code>lat</code> &amp; <code>lon</code> → current temperature aur wind speed.</li>
+    </ol>
+    <div class="tip">💡 <b>Pro Tip:</b> User ke search input ko URL mein dalne se pehle <code>encodeURIComponent(city)</code> use karo taaki spaces ("New Delhi") URL ko break na karein.</div>
+  </div>
+
+  <!-- 3. BOARD WORK -->
+  <h2 class="sec" id="board">3️⃣ Board Work</h2>
+  <div class="card">
+    <h3>Weather App Data Flow</h3>
+    <pre class="src">[User types "Jaipur"]
+       │
+       ▼ (encodeURIComponent)
+1. Geocoding API: .../search?name=Jaipur&amp;count=1
+       │
+       ▼ (lat: 26.91, lon: 75.78)
+2. Weather API: .../forecast?latitude=26.91&amp;longitude=75.78&amp;current_weather=true
+       │
+       ▼
+[Update DOM: Jaipur, IN | 32°C | Wind 12 km/h]</pre>
+  </div>
+
+  <!-- 4. LIVE DEMOS -->
+  <h2 class="sec" id="demos">4️⃣ Live Demos (Code + Output)</h2>
+
+  <div class="card">
+    <h3>Demo 1: City Search se Lat/Lon Nikalna (Geocoding)</h3>
+    <pre class="src">async function getCoordinates(city) {
+  const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&amp;count=1`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("Geocoding failed");
+  const data = await res.json();
+
+  if (!data.results || data.results.length === 0) {
+    throw new Error("City not found!");
+  }
+  return data.results[0];
+}
+
+getCoordinates("New Delhi").then(loc =&gt; {
+  console.log(loc.name, loc.country, loc.latitude, loc.longitude);
+});</pre>
+    <div class="out">New Delhi India 28.63576 77.22445</div>
+  </div>
+
+  <div class="card">
+    <h3>Demo 2: Complete Weather App (HTML + JS)</h3>
+    <pre class="src">&lt;form id="weather-form"&gt;
+  &lt;input id="city-input" type="text" placeholder="Enter city (e.g. Pune)" required&gt;
+  &lt;button id="search-btn" type="submit"&gt;Check Weather&lt;/button&gt;
+&lt;/form&gt;
+&lt;div id="status"&gt;&lt;/div&gt;
+&lt;div id="result"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+  const form = document.querySelector("#weather-form");
+  const cityInput = document.querySelector("#city-input");
+  const statusEl = document.querySelector("#status");
+  const resultEl = document.querySelector("#result");
+  const btn = document.querySelector("#search-btn");
+
+  form.addEventListener("submit", async function(e) {
+    e.preventDefault();
+    const city = cityInput.value.trim();
+    if (!city) return;
+
+    statusEl.textContent = "Loading weather...";
+    resultEl.textContent = "";
+    btn.disabled = true;
+
+    try {
+      const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&amp;count=1`;
+      const geoRes = await fetch(geoUrl);
+      const geoData = await geoRes.json();
+      if (!geoData.results || !geoData.results.length) {
+        throw new Error("City nahi mili. Spelling check karein.");
+      }
+
+      const { latitude, longitude, name, country } = geoData.results[0];
+      const wxUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&amp;longitude=${longitude}&amp;current_weather=true`;
+      const wxRes = await fetch(wxUrl);
+      const wxData = await wxRes.json();
+
+      const { temperature, windspeed } = wxData.current_weather;
+      statusEl.textContent = "";
+      resultEl.innerHTML = `&lt;h3&gt;${name}, ${country}&lt;/h3&gt;
+        &lt;p&gt;Temperature: &lt;strong&gt;${temperature}°C&lt;/strong&gt;&lt;/p&gt;
+        &lt;p&gt;Wind Speed: ${windspeed} km/h&lt;/p&gt;`;
+    } catch (err) {
+      statusEl.textContent = err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+&lt;/script&gt;</pre>
+    <div class="out">User "Pune" search karta hai → Pehle "Loading weather..." dikhta hai → Phir card mein "Pune, India | Temperature: 28.4°C | Wind Speed: 11.2 km/h" dikhta hai. Galat city "xyz123" par: "City nahi mili. Spelling check karein."</div>
+    <p><code>finally</code> block guarantee karta hai ki success ho ya error, button wapas enable zaroor hoga.</p>
+  </div>
+
+  <!-- 5. QUESTIONS -->
+  <h2 class="sec" id="questions">5️⃣ Students Ke Common Questions</h2>
+  <div class="card">
+    <p><b>Q:</b> Agar main paid API (jaise OpenWeatherMap) use karun toh kya API key frontend JS mein rakhna safe hai?<br>
+    <b style="color:var(--green)">A:</b> Free/public APIs ke liye theek hai, lekin agar paid ya secret API key hai toh usse kabhi frontend JS mein mat rakho — koi bhi View Source / Network tab se chura sakta hai. Secret keys hamesha backend server ya serverless function mein rakhi jaati hain.</p>
+
+    <p><b>Q:</b> CORS error kya hota hai jo kabhi-kabhi API call par aata hai?<br>
+    <b style="color:var(--green)">A:</b> Browser security rule hai (Cross-Origin Resource Sharing). Kuch servers kisi doosri website ke browser JS ko direct data lene se block karte hain. Open-Meteo CORS allow karta hai isliye browser se seedha chalta hai.</p>
+
+    <p><b>Q:</b> <code>try / catch / finally</code> mein <code>finally</code> kab chalta hai?<br>
+    <b style="color:var(--green)">A:</b> Hamesha! Chahe <code>try</code> pass ho ya <code>catch</code> chale, <code>finally</code> zaroor chalega — loading spinner band karne aur button enable karne ke liye best jagah hai.</p>
+  </div>
+
+  <!-- 6. STUDENT TEST -->
+  <h2 class="sec" id="test">6️⃣ Student Test (5 min)</h2>
+  <div class="card">
+    <p><b>Total Marks: 5</b> (Har sahi jawab = 1 mark)</p>
+    <ol>
+      <li><code>await</code> keyword kis tarah ke function ke andar hi use ho sakta hai? <br><i>(Ans: <code>async</code> function)</i></li>
+      <li>404 status aane par <code>fetch()</code> ko catch block mein bhejne ke liye kya check karte hain? <br><i>(Ans: <code>if (!res.ok) throw new Error(...)</code>)</i></li>
+      <li>City name mein space ("New Delhi") ko URL-safe banane ke liye kaunsa function use hota hai? <br><i>(Ans: <code>encodeURIComponent()</code>)</i></li>
+      <li>Loading state ko hamesha clean-up karne ke liye <code>try/catch</code> ka kaunsa block best hai? <br><i>(Ans: <code>finally</code>)</i></li>
+      <li>API-based UI ke 3 main states kaunse hain? <br><i>(Ans: Loading, Success, Error)</i></li>
+    </ol>
+  </div>
+
+  <!-- 7. HOMEWORK -->
+  <h2 class="sec" id="homework">7️⃣ Homework</h2>
+  <div class="card">
+    <ol>
+      <li>Weather App ko clean CSS card design do: gradient background, search bar, temperature bada font, aur wind/weather icon.</li>
+      <li>Last searched city ko <code>localStorage</code> mein save karo taaki page refresh karne par wahi city ka weather automatic load ho jaye.</li>
+      <li>Weather code ke hisaab se emoji/status text dikhao (e.g. Clear Sky, Cloudy, Rainy).</li>
+      <li><b>Bonus Challenge:</b> Ek "Use My Location" button add karo jo browser ke <code>navigator.geolocation.getCurrentPosition()</code> se user ka lat/lon lekar seedha unke shehar ka weather dikhaye!</li>
+    </ol>
+  </div>
+
+  <!-- 8. CHECKLIST -->
+  <h2 class="sec" id="checklist">8️⃣ Aaj ka Checklist</h2>
+  <p class="sub">Checkbox pe click karo — progress automatically save hoti hai. ✔️</p>
+  <div class="checklist" id="checklist-items">
+    <label><input type="checkbox" data-id="c1"><span><code>async / await</code> aur <code>try / catch / finally</code> syntax use kiya</span></label>
+    <label><input type="checkbox" data-id="c2"><span><code>res.ok</code> check karke HTTP errors handle kiye</span></label>
+    <label><input type="checkbox" data-id="c3"><span>Loading, Success, aur Error teeno UI states implement kiye</span></label>
+    <label><input type="checkbox" data-id="c4"><span>Open-Meteo Geocoding + Forecast APIs ko chain kiya</span></label>
+    <label><input type="checkbox" data-id="c5"><span>Working Weather App browser mein test kiya</span></label>
+  </div>
+
+  <!-- PAGER -->
+  <div class="pager">
+    <a href="day23.html"><span class="dir">← PREV</span>Responsive Navigation — Hamburger Menu, Mobile First</a>
+    <a href="day25.html"><span class="dir">NEXT →</span>Portfolio Website — Complete Build</a>
+  </div>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script src="../../js/main.js"></script>
+<script>
+// Checklist with saved progress
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  var key = 'pycourse-webdev-d24-' + cb.dataset.id;
+  try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+  cb.addEventListener('change', function() {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>
